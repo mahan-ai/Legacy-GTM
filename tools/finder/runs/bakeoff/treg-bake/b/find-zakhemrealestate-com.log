@@ -1,0 +1,17 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 2  stopped 3  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 6  passed 6  stopped 0  BALANCED
+label  arrived 20  passed 5  stopped 15  BALANCED
+merge  arrived 5  passed 3  stopped 2  BALANCED
+cap  arrived 3  passed 3  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (3)  pull:zakhemrealestate.com:L, pull:zakhemrealestate.com:A, pull:zakhemrealestate.com:O
+-- label stopped, by reason --
+  label:different_company  (1)  li:zakhemrealestate.com:ACwAABnQBeYBmkUd1uWMZBvy1VcDfrtwRBN2_Kw
+  label:not_target  (14)  li:zakhemrealestate.com:ACwAAAZHzsYBLec-DnMnL_BokBgMFdMV2Axv6D8, tw:zakhemrealestate.com:alain-safieddine, tw:zakhemrealestate.com:alden-schiller, tw:zakhemrealestate.com:matthew-oliver, tw:zakhemrealestate.com:dino-bardossas
+-- merge stopped, by reason --
+  merge:duplicate  (2)  web:zakhemrealestate.com:john-zakhem, web:zakhemrealestate.com:linda-andrus
+[find] 3 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-zakhemrealestate-com-people.csv

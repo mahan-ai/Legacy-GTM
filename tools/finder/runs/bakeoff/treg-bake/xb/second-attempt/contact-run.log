@@ -1,0 +1,35 @@
+[contact] WARNING: treg_kitt did not answer 25 lookup(s) (0 refused, 25 error), first: <urlopen error [Errno 54] Connection reset by peer>. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_quickenrich did not answer 60 lookup(s) (0 refused, 60 error), first: <urlopen error [Errno 8] nodename nor servname provided, or not known>. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_aiark did not answer 52 lookup(s) (0 refused, 52 error), first: <urlopen error [Errno 8] nodename nor servname provided, or not known>. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_tomba did not answer 58 lookup(s) (0 refused, 58 error), first: <urlopen error [Errno 8] nodename nor servname provided, or not known>. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_dropleads did not answer 56 lookup(s) (0 refused, 56 error), first: <urlopen error [Errno 8] nodename nor servname provided, or not known>. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_prospeo did not answer 53 lookup(s) (0 refused, 53 error), first: <urlopen error [Errno 8] nodename nor servname provided, or not known>. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_findymail did not answer 47 lookup(s) (0 refused, 47 error), first: <urlopen error [Errno 8] nodename nor servname provided, or not known>. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_moltsets did not answer 48 lookup(s) (0 refused, 48 error), first: <urlopen error [Errno 8] nodename nor servname provided, or not known>. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_hunter did not answer 46 lookup(s) (0 refused, 46 error), first: <urlopen error [Errno 8] nodename nor servname provided, or not known>. Never read as a miss: those picks went on to the next vendor
+pick  arrived 151  passed 149  stopped 2  BALANCED
+recheck  arrived 4  passed 4  stopped 0  BALANCED
+convention  arrived 145  passed 2  stopped 143  BALANCED
+finders  arrived 143  passed 97  stopped 46  BALANCED
+verify  arrived 99  passed 0  stopped 99  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 149  passed 4  stopped 145  BALANCED
+write  arrived 118  passed 118  stopped 0  BALANCED
+queue  arrived 4  passed 4  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (2)  bake-a-0068, bake-a-0075
+-- convention stopped, by reason --
+  convention:no_pattern  (138)  bake-a-0000, bake-a-0001, bake-a-0002, bake-a-0003, bake-a-0004
+  convention:not_verified  (5)  bake-a-0019, bake-a-0020, bake-a-0023, bake-a-0027, bake-a-0028
+-- finders stopped, by reason --
+  finder:not_found  (27)  bake-a-0002, bake-a-0029, bake-a-0030, bake-a-0031, bake-a-0041
+  finder:vendor_error  (19)  bake-a-0076, bake-a-0096, bake-a-0101, bake-a-0102, bake-a-0104
+-- verify stopped, by reason --
+  verify:unknown  (99)  bake-a-0021, bake-a-0026, bake-a-0000, bake-a-0001, bake-a-0003
+-- outcome stopped, by reason --
+  contact:unverifiable  (85)  bake-a-0000, bake-a-0001, bake-a-0003, bake-a-0005, bake-a-0007
+  contact:not_found  (27)  bake-a-0002, bake-a-0029, bake-a-0030, bake-a-0031, bake-a-0041
+  contact:api_error  (33)  bake-a-0004, bake-a-0006, bake-a-0014, bake-a-0015, bake-a-0016
+[bakeoff xb] contact exit 0
+[bakeoff xb] result tools/finder/runs/bakeoff/treg-bake/xb/result.json

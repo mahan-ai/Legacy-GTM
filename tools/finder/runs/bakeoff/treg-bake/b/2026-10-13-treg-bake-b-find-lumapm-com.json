@@ -1,0 +1,1818 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-lumapm-com",
+ "label": "treg-bake-b-find-lumapm-com",
+ "started": "2026-10-13T13:14:39Z",
+ "ended": "2026-10-13T13:18:22Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 14.976
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 93.002
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 72.061
+  },
+  {
+   "name": "extract",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 89,
+   "passed": 50,
+   "stopped": [
+    {
+     "id": "li:lumapm.com:carl-jackson-79b420156",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:jamie-godek-naaei-faculty-b924b346",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:anita-hord-cam-hccp-naaei-faculty-1720199b",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:lumapm.com:esther-torres",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:lumapm.com:chris-hamrick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:patricia-torres-ortega-cam-aa531252",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:bill-taylor-it-finance",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:christopher-faddoul-camt-9548a429b",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:paul-beckingham-caps",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:chelsey-johnson-arm-cpm-8224b870",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:georgina-felix-juarez-calp-arm-01b66596",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:patricia-torres-ortega-nalp-cam-aa531252",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:angie-mccalment-0500a183",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:hollie-fults-619774a7",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:kathy-whitman-a2009324",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:alonso-caro-962562209",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:carlos-a-vasquez-755860253",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:cristina-gomez-b0761322",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:mark-lockard-40099516b",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:nicholas-fincher-241976168",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lumapm.com:phillip-mcneal-02688a248",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:jennifer-grabham",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "web:lumapm.com:allison-hamrick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:chelsey-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:lauren-lyons",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:paul-beckingham",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:patricia-torresortega",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:patti-gaugh",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:chris-faddoul",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:robert-wiser",
+     "reason": "label:not_target",
+     "detail": "Director of Construction and Asset Preservation"
+    },
+    {
+     "id": "web:lumapm.com:bill-taylor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:lanie-lile",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing and Brand Management"
+    },
+    {
+     "id": "web:lumapm.com:kristi-decarlo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:georgina-juarez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:yamil-turner",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and Development"
+    },
+    {
+     "id": "web:lumapm.com:jimmy-mcclung",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:lumapm.com:kim-moncibais",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:lumapm.com:corean-rhodes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lumapm.com:angie-mccalment",
+     "reason": "label:title_noise",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lumapm.com:ACwAABC26BoBDmYhIV4D6Ie_Krhrnb2jeHV3Wts",
+     "reason": "label:company_mismatch",
+     "detail": "Luma Corp."
+    },
+    {
+     "id": "li:lumapm.com:ACwAABC26BoBDmYhIV4D6Ie_Krhrnb2jeHV3Wts",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAGb83QMBc_nFhP4jyyJS2r87NhuV7mrerRk",
+     "reason": "label:company_mismatch",
+     "detail": "LumaCorp "
+    },
+    {
+     "id": "li:lumapm.com:ACwAAGb83QMBc_nFhP4jyyJS2r87NhuV7mrerRk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAAJmSaYB1UbI_FzDCrzIsrEj0Qx5H-j_YJo",
+     "reason": "label:company_mismatch",
+     "detail": "Lumacorp"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAAJmSaYB1UbI_FzDCrzIsrEj0Qx5H-j_YJo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAARtt4ABogMVM807yYjqyxmHx7f2b2pU1tw",
+     "reason": "label:company_mismatch",
+     "detail": "LumaCorp, Inc"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAARtt4ABogMVM807yYjqyxmHx7f2b2pU1tw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAAWsQQcBLsxOlLi4786wnlEdD9wKui1mmN4",
+     "reason": "label:company_mismatch",
+     "detail": "LumaCorp, Inc"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAAWsQQcBLsxOlLi4786wnlEdD9wKui1mmN4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lumapm.com:rachel-wilson-0a8449294",
+     "reason": "label:company_mismatch",
+     "detail": "LUMA Residential"
+    },
+    {
+     "id": "li:lumapm.com:rachel-wilson-0a8449294",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lumapm.com:sirrena-jones-659323169",
+     "reason": "label:company_mismatch",
+     "detail": "LUMA Residential"
+    },
+    {
+     "id": "li:lumapm.com:sirrena-jones-659323169",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 39.738
+  },
+  {
+   "name": "merge",
+   "arrived": 50,
+   "passed": 44,
+   "stopped": [
+    {
+     "id": "li:lumapm.com:anita-hord",
+     "reason": "merge:duplicate",
+     "detail": "li:lumapm.com:ACwAABUufqYBMiecPw0Kbw2w7c9-QkGkF7sj5BA"
+    },
+    {
+     "id": "web:lumapm.com:anita-hord",
+     "reason": "merge:duplicate",
+     "detail": "li:lumapm.com:ACwAABUufqYBMiecPw0Kbw2w7c9-QkGkF7sj5BA"
+    },
+    {
+     "id": "web:lumapm.com:jim-mattingly",
+     "reason": "merge:duplicate",
+     "detail": "li:lumapm.com:ACwAAGvWxvsBjvGTILkcj_NtmZ9xX97XtxsuksI"
+    },
+    {
+     "id": "web:lumapm.com:ian-mattingly",
+     "reason": "merge:duplicate",
+     "detail": "li:lumapm.com:ianmattinglycpm"
+    },
+    {
+     "id": "web:lumapm.com:chantal-matteson",
+     "reason": "merge:duplicate",
+     "detail": "li:lumapm.com:chantal-matteson-7336b2b4"
+    },
+    {
+     "id": "web:lumapm.com:mike-stephenson",
+     "reason": "merge:duplicate",
+     "detail": "li:lumapm.com:mike-stephenson-626a555"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lumapm.com:anita-hord",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:lumapm.com:ACwAABUufqYBMiecPw0Kbw2w7c9-QkGkF7sj5BA"
+    },
+    {
+     "id": "li:lumapm.com:ACwAAGvWxvsBjvGTILkcj_NtmZ9xX97XtxsuksI",
+     "reason": "merge:name_variant",
+     "detail": "Jim Mattingly (web:lumapm.com:jim-mattingly)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 44,
+   "passed": 44,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00143,
+  "total_usd": 0.2292,
+  "accounts_searched": 1,
+  "people": 44,
+  "usd_per_account": 0.2292,
+  "usd_per_person": 0.0052,
+  "treg_usd": 0.2277
+ },
+ "timings": {
+  "total_seconds": 219.791,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 14.976,
+   "linkedin": 93.002,
+   "website": 72.061,
+   "extract": 0.013,
+   "label": 39.738,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-lumapm-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-lumapm-com-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-lumapm-com-site-email-facts.json",
+  "site_emails": 5,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2292,
+   "by_kind": {
+    "treg_people": 0.2277,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0008
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 32,
+    "distinct_rows": 32,
+    "batches": 1,
+    "answered": 32,
+    "retried": 0,
+    "usd": 0.000759,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lumapm.com",
+    "record_id": "a70ed78d-ae9d-40b8-9132-dfc625de4b39",
+    "identity": {
+     "attio_name": "Luma Residential",
+     "site_name": "LUMA Residential",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lumapm",
+     "linkedin": "https://www.linkedin.com/company/lumapm",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 32
+     },
+     "O": {
+      "status": "passed",
+      "people": 4
+     },
+     "X": {
+      "status": "passed",
+      "people": 26
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lumapm.com/about-us"
+    ],
+    "people_found": 44,
+    "people_banked": 44,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 5,
+     "Leasing manager": 2,
+     "Leasing agent": 32
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 44,
+   "banked": 44,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 5,
+   "Leasing manager": 2,
+   "Leasing agent": 32
+  },
+  "found_via_counts": {
+   "linkedin, website": 5,
+   "website": 5,
+   "linkedin": 34
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "lumapm.com": {
+    "people": [
+     {
+      "name": "Anita Hord",
+      "key": "anita hord",
+      "title": "Chief Operations Officer",
+      "linkedin": "https://www.linkedin.com/in/ACwAABUufqYBMiecPw0Kbw2w7c9-QkGkF7sj5BA",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 4,
+        "year": 2026
+       },
+       "location": "Dallas, Texas, United States"
+      }
+     },
+     {
+      "name": "Paige Neal",
+      "key": "paige neal",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAEZItxkBqm5P5Aesi9tbV5OoEOKKyVKTaeY",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 8,
+        "year": 2024
+       },
+       "location": "Fort Worth, Texas, United States"
+      }
+     },
+     {
+      "name": "Tyla Smith",
+      "key": "tyla smith",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGQdvWQBr07q7X_loe38MnvHSwGkgZVF-nw",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 7,
+        "year": 2026
+       },
+       "location": "Frisco, Texas, United States"
+      }
+     },
+     {
+      "name": "Cardia Askew",
+      "key": "cardia askew",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/ACwAAD1UGSEBXnNS8G5A_MQk8ygJCpoToGgfcBE",
+      "vendors": [
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Dallas, Texas, United States"
+      }
+     },
+     {
+      "name": "Mechelle Payette",
+      "key": "mechelle payette",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/ACwAABC26BoBDmYhIV4D6Ie_Krhrnb2jeHV3Wts",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 8,
+        "year": 2012
+       },
+       "location": "Mesquite, Texas, United States"
+      }
+     },
+     {
+      "name": "Kassi A Lawrence",
+      "key": "kassi lawrence",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGb83QMBc_nFhP4jyyJS2r87NhuV7mrerRk",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Hot Springs, Arkansas, United States"
+      }
+     },
+     {
+      "name": "Steve Matthews",
+      "key": "steve matthews",
+      "title": "Leasing Specialist",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAJmSaYB1UbI_FzDCrzIsrEj0Qx5H-j_YJo",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 4,
+        "year": 2013
+       },
+       "location": "Bedford, Texas, United States"
+      }
+     },
+     {
+      "name": "Katelyn Collins",
+      "key": "katelyn collins",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/ACwAAEp5-8IBiHTO7ftfmKHbG-EyAmhukGRveZk",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Irving, Texas, United States"
+      }
+     },
+     {
+      "name": "Koralis Jimenez",
+      "key": "koralis jimenez",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGOYjoEB1xniZM5g0-PksLtiAg8XYbLqgU4",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Lewisville, Texas, United States"
+      }
+     },
+     {
+      "name": "Pace's Crossing",
+      "key": "paces crossing",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/ACwAAARtt4ABogMVM807yYjqyxmHx7f2b2pU1tw",
+      "vendors": [
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Denton, Texas, United States"
+      }
+     },
+     {
+      "name": "Elise Kent",
+      "key": "elise kent",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAWsQQcBLsxOlLi4786wnlEdD9wKui1mmN4",
+      "vendors": [
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Rowlett, Texas, United States"
+      }
+     },
+     {
+      "name": "elizabet aparicio",
+      "key": "elizabet aparicio",
+      "title": "Leasing Specialist",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGLVHd4BztLUiINWzsp0_W3DVHmwsXLV2O4",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Dallas, Texas, United States"
+      }
+     },
+     {
+      "name": "James Mattingly",
+      "key": "james mattingly",
+      "title": "Principal",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGvWxvsBjvGTILkcj_NtmZ9xX97XtxsuksI",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Dallas, Texas, United States"
+      }
+     },
+     {
+      "name": "Ian Mattingly",
+      "key": "ian mattingly",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/ianmattinglycpm",
+      "vendors": [
+       "icypeas",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "03-2015",
+       "headline": "President at LUMA Residential",
+       "location": "Dallas, Texas, United States",
+       "start": {
+        "month": 3,
+        "year": 2015
+       }
+      }
+     },
+     {
+      "name": "Crystal Moya CPM",
+      "key": "crystal moyacpm",
+      "title": "Vice President Operations",
+      "linkedin": "https://www.linkedin.com/in/crystalmoya",
+      "vendors": [
+       "icypeas",
+       "prospeo",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2025",
+       "headline": "REALTOR, Rental Housing Expert",
+       "location": "Edinburg, Texas, United States",
+       "start": {
+        "month": 1,
+        "year": 2025
+       }
+      }
+     },
+     {
+      "name": "Anita Hord",
+      "key": "anita hord",
+      "title": "Chief Operations Officer",
+      "linkedin": "https://www.linkedin.com/in/anita-hord",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": "ahord@lumapm.com",
+      "email_confidence": null,
+      "extra": {
+       "start_date": "04-2026",
+       "headline": "Executive Vice President, Luma Residential",
+       "location": "Dallas, Texas, United States",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "seniority": "VP"
+      }
+     },
+     {
+      "name": "Chantal Matteson",
+      "key": "chantal matteson",
+      "title": "Vice President Operations",
+      "linkedin": "https://www.linkedin.com/in/chantal-matteson-7336b2b4",
+      "vendors": [
+       "icypeas",
+       "prospeo",
+       "quickenrich",
+       "leadmagic",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "03-2026",
+       "headline": "Multifamily Director of Operations - Cortland",
+       "location": "United States",
+       "phone": true,
+       "email_verified_on": "N/A",
+       "seniority": "VP",
+       "start": {
+        "month": 3,
+        "year": 2026
+       }
+      }
+     },
+     {
+      "name": "Jessica Lauret",
+      "key": "jessica lauret",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/jessica-lauret-6a44b882",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "jlauret@lumapm.com",
+      "email_confidence": null,
+      "extra": {
+       "start_date": "09-2024",
+       "headline": "--",
+       "location": "United States",
+       "phone": true,
+       "email_verified_on": "2026-09-01",
+       "start": {
+        "month": 9,
+        "year": 2024
+       }
+      }
+     },
+     {
+      "name": "CARL JACKSON",
+      "key": "carl jackson",
+      "title": "Chief of Security",
+      "linkedin": "https://www.linkedin.com/in/carl-jackson-79b420156",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Chief of Security at LumaCorp, Inc",
+       "location": "Dallas, Texas, United States",
+       "seniority": "C-Team"
+      }
+     },
+     {
+      "name": "Hollie Allen",
+      "key": "hollie allen",
+      "title": "Leasing Specialist",
+      "linkedin": "https://www.linkedin.com/in/hollie-allen-40b601133",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "06-2020",
+       "headline": "Fundraising Manager at Say YES to Hope",
+       "location": "Dallas, Texas, United States"
+      }
+     },
+     {
+      "name": "Terri Ann Ortega",
+      "key": "terriann ortega",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/terri-ann-ortega-4512822b1",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "09-2023",
+       "headline": "Receptionist/ leasing consultant ",
+       "location": "Arlington, Texas, United States"
+      }
+     },
+     {
+      "name": "Brittany denais",
+      "key": "brittany denais",
+      "title": "leasing agent",
+      "linkedin": "https://www.linkedin.com/in/brittany-denais-a723b8b0",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "leasing agent at LumaCorp, Inc",
+       "location": "Nacogdoches, Texas, United States",
+       "seniority": "Staff"
+      }
+     },
+     {
+      "name": "Chandra Clay",
+      "key": "chandra clay",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/chandra-clay-arm-a4962b33",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "02-2016",
+       "headline": "Assistant Manager at LumaCorp, Inc",
+       "seniority": "Staff",
+       "location": "Garland, Texas",
+       "start": {
+        "month": 2,
+        "year": 2016
+       }
+      }
+     },
+     {
+      "name": "Jamie Godek",
+      "key": "jamie godek",
+      "title": "Director of Training",
+      "linkedin": "https://www.linkedin.com/in/jamie-godek-naaei-faculty-b924b346",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "jgodek@lumapm.com",
+      "email_confidence": 98,
+      "extra": {
+       "seniority": "executive",
+       "department": "education",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Anita Hord",
+      "key": "anita hord",
+      "title": "Executive Vice President",
+      "linkedin": "https://www.linkedin.com/in/anita-hord-cam-hccp-naaei-faculty-1720199b",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "ahord@lumapm.com",
+      "email_confidence": 98,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Kieyana Jordan",
+      "key": "kieyana jordan",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/kieyana-jordan-613a7730a",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "kjordan@lumapm.com",
+      "email_confidence": 96,
+      "extra": {
+       "department": "finance & accounting",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Esther Torres",
+      "key": "esther torres",
+      "title": "N/A",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "etorres@lumapm.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Dallas"
+      }
+     },
+     {
+      "name": "Chris Hamrick",
+      "key": "chris hamrick",
+      "title": "N/A",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "chamrick@lumapm.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Dallas"
+      }
+     },
+     {
+      "name": "Mike Stephenson",
+      "key": "mike stephenson",
+      "title": "Senior Director of Operations",
+      "linkedin": "https://www.linkedin.com/in/mike-stephenson-626a555",
+      "vendors": [
+       "quickenrich",
+       "prospeo",
+       "icypeas",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "mstephenson@lumapm.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Dallas",
+       "start_date": "08-2025",
+       "headline": "Business Performance Systems at BH Management Services, LLC",
+       "start": {
+        "month": 8,
+        "year": 2025
+       }
+      }
+     },
+     {
+      "name": "Patricia Patti",
+      "key": "patricia patti",
+      "title": "Regional Supervisor",
+      "linkedin": "https://www.linkedin.com/in/patricia-torres-ortega-cam-aa531252",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Dallas"
+      }
+     },
+     {
+      "name": "Kathryn Muniz",
+      "key": "kathryn muniz",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/kathryn-muniz-49b201259",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Dallas",
+       "seniority": "Staff",
+       "headline": "Luma Residential"
+      }
+     },
+     {
+      "name": "William Taylor",
+      "key": "william taylor",
+      "title": "Director of Business Information Systems",
+      "linkedin": "https://www.linkedin.com/in/bill-taylor-it-finance",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Dallas"
+      }
+     },
+     {
+      "name": "Christopher Faddoul",
+      "key": "christopher faddoul",
+      "title": "Regional Service Supervisor",
+      "linkedin": "https://www.linkedin.com/in/christopher-faddoul-camt-9548a429b",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "cfaddoul@lumapm.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Dallas"
+      }
+     },
+     {
+      "name": "Taisha Lee",
+      "key": "taisha lee",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/taisha-lee-66050a273",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "tlee@lumapm.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Dallas"
+      }
+     },
+     {
+      "name": "Paul Beckingham",
+      "key": "paul beckingham",
+      "title": "Regional Supervisor",
+      "linkedin": "https://www.linkedin.com/in/paul-beckingham-caps",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "pbeckingham@lumapm.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Dallas"
+      }
+     },
+     {
+      "name": "Chelsey Johnson",
+      "key": "chelsey johnson",
+      "title": "Regional Supervisor",
+      "linkedin": "https://www.linkedin.com/in/chelsey-johnson-arm-cpm-8224b870",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "cjohnson@lumapm.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Dallas"
+      }
+     },
+     {
+      "name": "Georgina Juarez",
+      "key": "georgina juarez",
+      "title": "Operations Support Manager",
+      "linkedin": "https://www.linkedin.com/in/georgina-felix-juarez-calp-arm-01b66596",
+      "vendors": [
+       "quickenrich",
+       "prospeo"
+      ],
+      "email": "gjuarez@lumapm.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Dallas"
+      }
+     },
+     {
+      "name": "Corey Davis",
+      "key": "corey davis",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/coreyjdaviscalp",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Dallas",
+       "seniority": "Staff",
+       "headline": "Human-Centered Leasing & Resident Experience Strategist"
+      }
+     },
+     {
+      "name": "Patricia Torres-Ortega",
+      "key": "patricia torresortega",
+      "title": "Regional Supervisor",
+      "linkedin": "https://www.linkedin.com/in/patricia-torres-ortega-nalp-cam-aa531252",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Dallas"
+      }
+     },
+     {
+      "name": "Angie McCalment",
+      "key": "angie mccalment",
+      "title": "Talent Acquisition Specialist",
+      "linkedin": "https://www.linkedin.com/in/angie-mccalment-0500a183",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Talent Acquisition Specialist | Elevating Employee Journeys at LUMA Residential | Delivering an Edge at Every Stage"
+      }
+     },
+     {
+      "name": "Ashlee Gibson",
+      "key": "ashlee gibson",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/ashlee-gibson-84118a171",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Salesperson at Victoria Secrets",
+       "location": "Houston, Texas",
+       "start": {
+        "month": 6,
+        "year": 2020
+       }
+      }
+     },
+     {
+      "name": "Hollie Fults",
+      "key": "hollie fults",
+      "title": "Real Estate",
+      "linkedin": "https://www.linkedin.com/in/hollie-fults-619774a7",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Real Estate at LumaCorp, Inc"
+      }
+     },
+     {
+      "name": "Jennifer Rylie",
+      "key": "jennifer rylie",
+      "title": "Leasing Specialist",
+      "linkedin": "https://www.linkedin.com/in/jennifer-rylie-a8b04212b",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Specialist at LumaCorp, Inc",
+       "location": "Dallas, Texas"
+      }
+     },
+     {
+      "name": "Kathy Whitman",
+      "key": "kathy whitman",
+      "title": "Exec Vice President",
+      "linkedin": "https://www.linkedin.com/in/kathy-whitman-a2009324",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "VP",
+       "headline": "Exec Vice President at LumaCorp, Inc",
+       "location": "Dallas, Texas"
+      }
+     },
+     {
+      "name": "Pilar C",
+      "key": "pilar ",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/pilarclarkcbe",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Consultant | Apartment & Townhome Leasing \u2022 Resident Relations \u2022 Property Marketing | Future Realtor | DFW-Based",
+       "location": "Grapevine, Texas"
+      }
+     },
+     {
+      "name": "Alexa Trevino",
+      "key": "alexa trevino",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/akt620",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Consultant at LumaCorp, Inc",
+       "location": "Dallas, Texas"
+      }
+     },
+     {
+      "name": "Alonso Caro",
+      "key": "alonso caro",
+      "title": "Mr",
+      "linkedin": "https://www.linkedin.com/in/alonso-caro-962562209",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Mr en LumaCorp, Inc"
+      }
+     },
+     {
+      "name": "Andrea Smith",
+      "key": "andrea smith",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/andrea-smith-30835067",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Consultant at LumaCorp, Inc",
+       "location": "Fort Worth, Texas"
+      }
+     },
+     {
+      "name": "Candice Vasquez",
+      "key": "candice vasquez",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/candice-vasquez-50036319",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Consultant at LumaCorp",
+       "location": "Bedford, Texas"
+      }
+     },
+     {
+      "name": "Carlos Vasquez",
+      "key": "carlos vasquez",
+      "title": "Especialista En Mantenimiento",
+      "linkedin": "https://www.linkedin.com/in/carlos-a-vasquez-755860253",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Especialista en mantenimiento en LUMA Residential"
+      }
+     },
+     {
+      "name": "Cristina Gomez",
+      "key": "cristina gomez",
+      "title": "Departamento Legal",
+      "linkedin": "https://www.linkedin.com/in/cristina-gomez-b0761322",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "departamento legal en LumaCorp, Inc"
+      }
+     },
+     {
+      "name": "Hollie Freeman",
+      "key": "hollie freeman",
+      "title": "Leasing Specialist",
+      "linkedin": "https://www.linkedin.com/in/hollie-freeman-40b601133",
+      "vendors": [
+       "leadmagic",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Specialist",
+       "start": {
+        "month": 6,
+        "year": 2020
+       },
+       "location": "Corsicana, Texas, United States"
+      }
+     },
+     {
+      "name": "Jessica Hill",
+      "key": "jessica hill",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/jessica-hill-75395967",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Consultant at LumaCorp, Inc",
+       "location": "Carrollton, Texas"
+      }
+     },
+     {
+      "name": "Leticia Valdez",
+      "key": "leticia valdez",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/leticia-valdez-874b29134",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Consultant at LumaCorp, Inc",
+       "location": "Carrollton, Texas"
+      }
+     },
+     {
+      "name": "Mark Lockard",
+      "key": "mark lockard",
+      "title": "Maintence Tech",
+      "linkedin": "https://www.linkedin.com/in/mark-lockard-40099516b",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "--"
+      }
+     },
+     {
+      "name": "Michael Marshall",
+      "key": "michael marshall",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/michael-marshall-109172163",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Consultant at LumaCorp, Inc",
+       "location": "Dallas, Texas"
+      }
+     },
+     {
+      "name": "Nicholas Fincher",
+      "key": "nicholas fincher",
+      "title": "Groundskeeper",
+      "linkedin": "https://www.linkedin.com/in/nicholas-fincher-241976168",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "groundskeeper at LumaCorp, Inc"
+      }
+     },
+     {
+      "name": "S Crossing",
+      "key": " crossing",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/pace-s-crossing-314a7120",
+      "vendors": [
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Apartment Community",
+       "location": "Denton, Texas"
+      }
+     },
+     {
+      "name": "Phillip McNeal",
+      "key": "phillip mcneal",
+      "title": "Make Ready",
+      "linkedin": "https://www.linkedin.com/in/phillip-mcneal-02688a248",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Make ready at LUMA Residential"
+      }
+     },
+     {
+      "name": "Anita Hord CAM HCCP NAAEI Faculty",
+      "key": "anita hordcamhccpnaaeifaculty",
+      "title": "Chief Operations Officer",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Dallas, Texas"
+      }
+     },
+     {
+      "name": "Crystal Moya CPM CPO SHCM HCCP",
+      "key": "crystal moyacpmcposhcmhccp",
+      "title": "Vice President Operations",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Dallas, Texas"
+      }
+     },
+     {
+      "name": "Chandra Clay ARM",
+      "key": "chandra clayarm",
+      "title": "Leasing Consultant",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Garland, Texas"
+      }
+     },
+     {
+      "name": "Rachel Wilson",
+      "key": "rachel wilson",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/rachel-wilson-0a8449294",
+      "vendors": [
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Dallas, Texas"
+      }
+     },
+     {
+      "name": "Sirrena Jones",
+      "key": "sirrena jones",
+      "title": "Leasing Specialist",
+      "linkedin": "https://www.linkedin.com/in/sirrena-jones-659323169",
+      "vendors": [
+       "prospeo",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Dallas, Texas"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "not needed"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 30,
+      "emails": 2
+     },
+     "leadsforge": {
+      "people": 23,
+      "emails": 2
+     },
+     "icypeas": {
+      "people": 11,
+      "emails": 3
+     },
+     "prospeo": {
+      "people": 22,
+      "emails": 4
+     },
+     "quickenrich": {
+      "people": 16,
+      "emails": 10
+     },
+     "leadmagic": {
+      "people": 27,
+      "emails": 1
+     },
+     "hunter": {
+      "people": 3,
+      "emails": 3
+     }
+    },
+    "kept": 64,
+    "dropped_non_target": 59,
+    "name_twins_merged": 41,
+    "raw_rows": 195,
+    "gap_levels_asked": [],
+    "company": {
+     "li_name": "LUMA Residential",
+     "li_website": "https://www.lumapm.com",
+     "li_employees": 152,
+     "hunter_pattern": "{f}{last}",
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.2277,
+   "calls": 12,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90333,
+     "p95_ms": 90333
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2606,
+     "p95_ms": 2606
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 2,
+     "usd": 0.1,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3638,
+     "p95_ms": 3638
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1264,
+     "p95_ms": 1264
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0046,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1463,
+     "p95_ms": 1463
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 949,
+     "p95_ms": 949
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0625,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2937,
+     "p95_ms": 2937
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3666,
+     "p95_ms": 3666
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2237,
+     "p95_ms": 2237
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 2,
+     "usd": 0.0097,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 959,
+     "p95_ms": 959
+    }
+   }
+  }
+ }
+}

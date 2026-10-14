@@ -1,0 +1,141 @@
+{
+ "find": {
+  "started_epoch": 1791896523.401352,
+  "ended_epoch": 1791896680.22307,
+  "wall_s": 156.8,
+  "exit": 0,
+  "cost": {
+   "apify_usd": 0.0,
+   "exa_usd": 0.0,
+   "llm_usd": 0.001883,
+   "total_usd": 0.2473,
+   "accounts_searched": 2,
+   "people": 19,
+   "usd_per_account": 0.1236,
+   "usd_per_person": 0.013,
+   "treg_usd": 0.2454
+  }
+ },
+ "contact": {
+  "started_epoch": 1791896728.391243,
+  "ended_epoch": 1791896848.996474,
+  "wall_s": 120.6,
+  "exit": 0,
+  "picks": 19,
+  "cap_usd": 1.91,
+  "cost": {
+   "total_usd": 0.1725,
+   "by_kind": {
+    "catch_all_probe": 0.009,
+    "verify": 0.0345,
+    "treg_kitt_find": 0.0,
+    "treg_quickenrich_find": 0.0242,
+    "treg_aiark_find": 0.0,
+    "treg_tomba_find": 0.0,
+    "treg_dropleads_find": 0.036,
+    "treg_prospeo_find": 0.0245,
+    "treg_findymail_find": 0.0198,
+    "treg_moltsets_find": 0.0,
+    "treg_hunter_find": 0.0245
+   },
+   "found": 8,
+   "usd_per_found": 0.0216
+  },
+  "treg": {
+   "spent_usd": 0.1545,
+   "calls": 74,
+   "by_endpoint": {
+    "aiark.people.email.find": {
+     "calls": 4,
+     "usd": 0.0,
+     "ok": 4,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1299,
+     "p95_ms": 1364
+    },
+    "dropleads.people.email.find": {
+     "calls": 5,
+     "usd": 0.018,
+     "ok": 5,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2211,
+     "p95_ms": 3633
+    },
+    "findymail.search.name": {
+     "calls": 3,
+     "usd": 0.0198,
+     "ok": 3,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2971,
+     "p95_ms": 4882
+    },
+    "hunter.people.email.find": {
+     "calls": 2,
+     "usd": 0.0245,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 11018,
+     "p95_ms": 11018
+    },
+    "moltsets.people.email.find.name": {
+     "calls": 2,
+     "usd": 0.0,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1240,
+     "p95_ms": 1240
+    },
+    "prospeo.people.email.find": {
+     "calls": 4,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 3,
+     "treg_errors": 0,
+     "p50_ms": 752,
+     "p95_ms": 802
+    },
+    "quickenrich.people.email.find": {
+     "calls": 10,
+     "usd": 0.0242,
+     "ok": 10,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 578,
+     "p95_ms": 1115
+    },
+    "tomba.people.email.find": {
+     "calls": 5,
+     "usd": 0.0,
+     "ok": 5,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4897,
+     "p95_ms": 8288
+    },
+    "trykitt.people.email.find": {
+     "calls": 10,
+     "usd": 0.0,
+     "ok": 10,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1582,
+     "p95_ms": 5029
+    },
+    "trykitt.people.email.verify": {
+     "calls": 29,
+     "usd": 0.0435,
+     "ok": 29,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3113,
+     "p95_ms": 5496
+    }
+   }
+  }
+ }
+}

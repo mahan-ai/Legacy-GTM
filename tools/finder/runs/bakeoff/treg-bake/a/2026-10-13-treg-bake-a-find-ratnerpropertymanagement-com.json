@@ -1,0 +1,317 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-a-find-ratnerpropertymanagement-com",
+ "label": "treg-bake-a-find-ratnerpropertymanagement-com",
+ "started": "2026-10-13T13:15:52Z",
+ "ended": "2026-10-13T13:17:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.355
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:ratnerpropertymanagement.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ratnerpropertymanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ratnerpropertymanagement.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ratnerpropertymanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ratnerpropertymanagement.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:ratnerpropertymanagement.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 9.112
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:ratnerpropertymanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 56.489
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.045
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:ratnerpropertymanagement.com:arely-castillo",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:anna-farr",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:shanina-chayempour",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:emily-montoya",
+     "reason": "label:not_target",
+     "detail": "Lead Maintenance Coordinator"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:jacob-ratnerstauber",
+     "reason": "label:not_target",
+     "detail": "Assistant Commercial Property Manager"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:noam-abramson",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:eliana-lieberman",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:ratnerpropertymanagement.com:dena-palmer",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:irene-howell",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 14.357
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000802,
+  "total_usd": 0.0578,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0578,
+  "usd_per_person": 0.0144
+ },
+ "timings": {
+  "total_seconds": 83.358,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.355,
+   "linkedin": 9.112,
+   "website": 56.489,
+   "extract": 0.045,
+   "label": 14.357,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-ratnerpropertymanagement-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-ratnerpropertymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0578,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000182,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ratnerpropertymanagement.com",
+    "record_id": "a3744ec9-4a3f-49e4-b03e-67656f285e7e",
+    "identity": {
+     "attio_name": "Ratner Property Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ratner-property-management",
+     "linkedin": "https://www.linkedin.com/company/ratner-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.ratnerpropertymanagement.com/team"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

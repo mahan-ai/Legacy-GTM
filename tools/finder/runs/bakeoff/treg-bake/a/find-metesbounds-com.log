@@ -1,0 +1,16 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 2  stopped 3  BALANCED
+website  arrived 1  passed 0  stopped 1  BALANCED
+extract  arrived 0  passed 0  stopped 0  BALANCED
+label  arrived 5  passed 3  stopped 2  BALANCED
+merge  arrived 3  passed 3  stopped 0  BALANCED
+cap  arrived 3  passed 3  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (3)  pull:metesbounds.com:L, pull:metesbounds.com:A, pull:metesbounds.com:O
+-- website stopped, by reason --
+  website:no_people  (1)  site:metesbounds.com
+-- label stopped, by reason --
+  label:different_company  (2)  li:metesbounds.com:ACwAAA27cSwBJrXtcqX4tqAaQuduxm53s7qGFCM, li:metesbounds.com:ACwAAApdP30B0NDrx4DPNKCkwc6kD41K1uS4Tts
+[find] 3 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-metesbounds-com-people.csv

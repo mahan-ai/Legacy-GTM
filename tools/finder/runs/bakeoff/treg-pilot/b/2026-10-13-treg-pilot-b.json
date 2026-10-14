@@ -1,0 +1,1860 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-pilot-b",
+ "label": "treg-pilot-b",
+ "started": "2026-10-13T13:02:03Z",
+ "ended": "2026-10-13T13:04:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.637
+  },
+  {
+   "name": "linkedin",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "pull:surewaypropertymanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:surewaypropertymanagement.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 36.427
+  },
+  {
+   "name": "website",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:surewaypropertymanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 74.317
+  },
+  {
+   "name": "extract",
+   "arrived": 37,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "xr:paramountassets.com:9",
+     "reason": "extract:duplicate",
+     "detail": "Richard Dunn / Senior Vice President"
+    },
+    {
+     "id": "xr:paramountassets.com:10",
+     "reason": "extract:duplicate",
+     "detail": "Howard Berman / General Counsel"
+    },
+    {
+     "id": "xr:paramountassets.com:11",
+     "reason": "extract:duplicate",
+     "detail": "Jeffrey Goldstein / Chief Financial Officer"
+    },
+    {
+     "id": "xr:paramountassets.com:12",
+     "reason": "extract:duplicate",
+     "detail": "Joseph Alesso / Director of Development"
+    },
+    {
+     "id": "xr:paramountassets.com:13",
+     "reason": "extract:duplicate",
+     "detail": "Samir Guzman / Director of Leasing & Marketing"
+    },
+    {
+     "id": "xr:paramountassets.com:15",
+     "reason": "extract:duplicate",
+     "detail": "Javier Vera / Director of Construction"
+    },
+    {
+     "id": "xr:paramountassets.com:17",
+     "reason": "extract:duplicate",
+     "detail": "Deborah Vukek / Human Resources"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.102
+  },
+  {
+   "name": "label",
+   "arrived": 79,
+   "passed": 42,
+   "stopped": [
+    {
+     "id": "li:paramountassets.com:ACwAAALOSpwB7dY-IL4MYNwi1xRC2CAyjiixFZ4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAAHZvwBZVdkxwnGlMPjfWUnpIM3jLQY9PQ",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:paramountassets.com:richard-dunn-a5092113",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:paramountassets.com:tim-kupetz-2605a163",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:paramountassets.com:maurice-silvera-25710a265",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:paramountassets.com:solomon-levy-2abb95245",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:paramountassets.com:howard-berman-26676911",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:paramountassets.com:nick-masucci-2b832155",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:paramountassets.com:james-klein-13891475",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:paramountassets.com:key-graham-82163a253",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:paramountassets.com:richard-dunn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:surewaypropertymanagement.com:sureway-propertymanagement",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:ren\u00e9e-nichols-b3762b124",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:adebayo-fagbolagun-54883b182",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:paramountassets.com:richard-dunn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:paramountassets.com:howard-berman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:paramountassets.com:joseph-alesso",
+     "reason": "label:not_target",
+     "detail": "Director of Development"
+    },
+    {
+     "id": "web:paramountassets.com:deborah-vukek",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:paramountassets.com:javier-vera",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:paramountassets.com:deborah-romagnolo",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:paramountassets.com:james-snyder",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:paramountassets.com:jeffrey-beyer",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:paramountassets.com:mayura-ramakrishnan",
+     "reason": "label:not_target",
+     "detail": "Director of Corporate Accounting"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:lisa-tucker",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting / Human Resources"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:seth-ratajski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:ken-wolson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:branden-harris",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager / Field Operations Manager"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:tausha-magrum",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:renee-nichols",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:jeanette-foelster",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:walt-stawaris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:colleen-stawaris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:amanda-misnik",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:katie-mastrangelo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:joseph-wright",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:tara-frontino",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:danielle-saunders",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:paramountassets.com:ACwAAAdCvrEBLfk1fM_YaFirNVBVYpy_1qpzBh8",
+     "reason": "label:company_mismatch",
+     "detail": "Paramount Property Management Inc"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAdCvrEBLfk1fM_YaFirNVBVYpy_1qpzBh8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8",
+     "reason": "label:company_mismatch",
+     "detail": "Urban Realty Trends LLC / Paramount Assets"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAAHZvwBZVdkxwnGlMPjfWUnpIM3jLQY9PQ",
+     "reason": "label:company_mismatch",
+     "detail": "ASC Football Camps"
+    },
+    {
+     "id": "li:paramountassets.com:allenrazam",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:ACwAACIfTHoBlkwG8MESp_FGftC4rzzcjzDrD50",
+     "reason": "label:company_mismatch",
+     "detail": "SureWay  Property Management- PA"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:ACwAACIfTHoBlkwG8MESp_FGftC4rzzcjzDrD50",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:mike-williams-b87b68b",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "tw:surewaypropertymanagement.com:mike-williams",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:devon-eckman",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 38.242
+  },
+  {
+   "name": "merge",
+   "arrived": 42,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:paramountassets.com:helmer-zapata-75596634",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAAdCvrEBLfk1fM_YaFirNVBVYpy_1qpzBh8"
+    },
+    {
+     "id": "tw:paramountassets.com:helmer-zapata",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAAdCvrEBLfk1fM_YaFirNVBVYpy_1qpzBh8"
+    },
+    {
+     "id": "li:paramountassets.com:samir-guzman-4081143a",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8"
+    },
+    {
+     "id": "tw:paramountassets.com:samir-guzman",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8"
+    },
+    {
+     "id": "web:paramountassets.com:samir-guzman",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8"
+    },
+    {
+     "id": "li:paramountassets.com:jeff-goldstein-17521b8",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAAF0tCkBwSLGZV5zKEGhCjpOuexIJwjAA6Y"
+    },
+    {
+     "id": "tw:paramountassets.com:jeffrey-goldstein",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAAF0tCkBwSLGZV5zKEGhCjpOuexIJwjAA6Y"
+    },
+    {
+     "id": "li:paramountassets.com:ronnie-levy-353670160",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAACaKgO8BosXIRtCojCT8GYOZGgxDriTj3s0"
+    },
+    {
+     "id": "tw:paramountassets.com:ronnie-levy",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAACaKgO8BosXIRtCojCT8GYOZGgxDriTj3s0"
+    },
+    {
+     "id": "li:paramountassets.com:javier-vera-31477b2b1",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAEsK5wAB0YKw8WHTn_lV4QXZL2E6IfiQobc"
+    },
+    {
+     "id": "li:paramountassets.com:javier-vera-43b9527",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAEsK5wAB0YKw8WHTn_lV4QXZL2E6IfiQobc"
+    },
+    {
+     "id": "tw:paramountassets.com:javier-vera",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAEsK5wAB0YKw8WHTn_lV4QXZL2E6IfiQobc"
+    },
+    {
+     "id": "tw:paramountassets.com:golden-globe",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:golden-globe-1375b0228"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:justin-dupont-361a5329b",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:ACwAAEiXkzkBbjDwzUCoBHzrZiSVD8votnrbFsY"
+    },
+    {
+     "id": "tw:surewaypropertymanagement.com:justin-dupont",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:ACwAAEiXkzkBbjDwzUCoBHzrZiSVD8votnrbFsY"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:justin-dupont",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:ACwAAEiXkzkBbjDwzUCoBHzrZiSVD8votnrbFsY"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:michael-didomenico-91119652",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:ACwAAAsPsp0Be9a-Xq4aP3kHmB4hNfexr9CNKfc"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:mike-didomenico",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:ACwAAAsPsp0Be9a-Xq4aP3kHmB4hNfexr9CNKfc"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:mike-williams-b87b68b",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0"
+    },
+    {
+     "id": "tw:surewaypropertymanagement.com:mike-williams",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:devon-eckman-36287a13b",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:ACwAACIfTHoBlkwG8MESp_FGftC4rzzcjzDrD50"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:devon-eckman",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:ACwAACIfTHoBlkwG8MESp_FGftC4rzzcjzDrD50"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:adrianna-gattuso",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:adrianna-diguglielmo-gattuso-3b14004b"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:paramountassets.com:helmer-zapata-75596634",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:paramountassets.com:ACwAAAdCvrEBLfk1fM_YaFirNVBVYpy_1qpzBh8"
+    },
+    {
+     "id": "li:paramountassets.com:samir-guzman-4081143a",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8"
+    },
+    {
+     "id": "li:paramountassets.com:jeff-goldstein-17521b8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:paramountassets.com:ACwAAAF0tCkBwSLGZV5zKEGhCjpOuexIJwjAA6Y"
+    },
+    {
+     "id": "li:paramountassets.com:ronnie-levy-353670160",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:paramountassets.com:ACwAACaKgO8BosXIRtCojCT8GYOZGgxDriTj3s0"
+    },
+    {
+     "id": "li:paramountassets.com:javier-vera-31477b2b1",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:paramountassets.com:ACwAAEsK5wAB0YKw8WHTn_lV4QXZL2E6IfiQobc"
+    },
+    {
+     "id": "li:paramountassets.com:javier-vera-43b9527",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:paramountassets.com:ACwAAEsK5wAB0YKw8WHTn_lV4QXZL2E6IfiQobc"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAF0tCkBwSLGZV5zKEGhCjpOuexIJwjAA6Y",
+     "reason": "merge:name_variant",
+     "detail": "Jeffrey Goldstein (tw:paramountassets.com:jeffrey-goldstein)"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of leasing"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:justin-dupont-361a5329b",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:surewaypropertymanagement.com:ACwAAEiXkzkBbjDwzUCoBHzrZiSVD8votnrbFsY"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:michael-didomenico-91119652",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:surewaypropertymanagement.com:ACwAAAsPsp0Be9a-Xq4aP3kHmB4hNfexr9CNKfc"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:mike-williams-b87b68b",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:surewaypropertymanagement.com:ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:devon-eckman-36287a13b",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:surewaypropertymanagement.com:ACwAACIfTHoBlkwG8MESp_FGftC4rzzcjzDrD50"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:ACwAAAsPsp0Be9a-Xq4aP3kHmB4hNfexr9CNKfc",
+     "reason": "merge:name_variant",
+     "detail": "Mike DiDomenico (web:surewaypropertymanagement.com:mike-didomenico)"
+    }
+   ],
+   "seconds": 0.004
+  },
+  {
+   "name": "cap",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001883,
+  "total_usd": 0.2473,
+  "accounts_searched": 2,
+  "people": 19,
+  "usd_per_account": 0.1236,
+  "usd_per_person": 0.013,
+  "treg_usd": 0.2454
+ },
+ "timings": {
+  "total_seconds": 151.729,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.637,
+   "linkedin": 36.427,
+   "website": 74.317,
+   "extract": 0.102,
+   "label": 38.242,
+   "merge": 0.004,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-pilot/b/2026-10-13-treg-pilot-b-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-pilot/b/2026-10-13-treg-pilot-b-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-pilot/b/2026-10-13-treg-pilot-b-site-email-facts.json",
+  "site_emails": 6,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.72,
+   "spent_usd": 0.2473,
+   "by_kind": {
+    "treg_people": 0.2454,
+    "llm_extract": 0.0012,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 25,
+    "distinct_rows": 25,
+    "batches": 1,
+    "answered": 25,
+    "retried": 0,
+    "usd": 0.000672,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 2
+  },
+  "accounts": [
+   {
+    "domain": "paramountassets.com",
+    "record_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+    "identity": {
+     "attio_name": "Paramount Assets",
+     "site_name": "Paramount Assets",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/paramountassets",
+     "linkedin": "https://www.linkedin.com/company/paramountassets",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "passed",
+      "people": 4
+     },
+     "X": {
+      "status": "passed",
+      "people": 20
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://paramountassets.com/about/",
+     "https://paramountassets.com/team/"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 3
+    }
+   },
+   {
+    "domain": "surewaypropertymanagement.com",
+    "record_id": "aae68bad-8b10-49fd-929f-d2098cb719fe",
+    "identity": {
+     "attio_name": "Sureway Property Management",
+     "site_name": "SureWay Property Management and Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sureway-property-management",
+     "linkedin": "https://www.linkedin.com/company/sureway-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 6
+     },
+     "X": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.surewaypropertymanagement.com/about"
+    ],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 19,
+   "banked": 19,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 2
+   },
+   "linkedin_actions": {
+    "keep": 2
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 2
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of operations": 6,
+   "Leasing manager": 2,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 11,
+   "website": 2,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.72,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "paramountassets.com": {
+    "people": [
+     {
+      "name": "HELMER ZAPATA",
+      "key": "helmer zapata",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAdCvrEBLfk1fM_YaFirNVBVYpy_1qpzBh8",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 9,
+        "year": 2009
+       },
+       "location": "Newark, New Jersey, United States"
+      }
+     },
+     {
+      "name": "Samir Guzman",
+      "key": "samir guzman",
+      "title": "Owner / Broker of Record",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2009
+       },
+       "location": "New York City Metropolitan Area"
+      }
+     },
+     {
+      "name": "Richard Dunn",
+      "key": "richard dunn",
+      "title": "Senior Vice President",
+      "linkedin": "https://www.linkedin.com/in/ACwAAALOSpwB7dY-IL4MYNwi1xRC2CAyjiixFZ4",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2007
+       },
+       "location": "Old Bridge, New Jersey, United States"
+      }
+     },
+     {
+      "name": "Jeff Goldstein",
+      "key": "jeff goldstein",
+      "title": "Chief Financial Officer",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAF0tCkBwSLGZV5zKEGhCjpOuexIJwjAA6Y",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 4,
+        "year": 2010
+       },
+       "location": "Florham Park, New Jersey, United States"
+      }
+     },
+     {
+      "name": "Ronnie Levy",
+      "key": "ronnie levy",
+      "title": "CEO",
+      "linkedin": "https://www.linkedin.com/in/ACwAACaKgO8BosXIRtCojCT8GYOZGgxDriTj3s0",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Elizabeth, New Jersey, United States"
+      }
+     },
+     {
+      "name": "Javier Vera",
+      "key": "javier vera",
+      "title": "Director of Operations",
+      "linkedin": "https://www.linkedin.com/in/ACwAAEsK5wAB0YKw8WHTn_lV4QXZL2E6IfiQobc",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Newark, New Jersey, United States"
+      }
+     },
+     {
+      "name": "Howard Berman",
+      "key": "howard berman",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAAHZvwBZVdkxwnGlMPjfWUnpIM3jLQY9PQ",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Warren, New Jersey, United States"
+      }
+     },
+     {
+      "name": "Samir Guzman",
+      "key": "samir guzman",
+      "title": "Owner / Broker of Record",
+      "linkedin": "https://www.linkedin.com/in/samir-guzman-4081143a",
+      "vendors": [
+       "icypeas",
+       "dropleads"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2009",
+       "headline": "Real Estate Broker, Investor & Business Advisor",
+       "location": "Hillsborough, New Jersey, United States",
+       "company_size": 47
+      }
+     },
+     {
+      "name": "HELMER ZAPATA",
+      "key": "helmer zapata",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/helmer-zapata-75596634",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "leadmagic",
+       "dropleads",
+       "prospeo"
+      ],
+      "email": "hzapata@paramountassets.com",
+      "email_confidence": null,
+      "extra": {
+       "start_date": "09-2009",
+       "headline": "REAL ESTATE BROKER",
+       "location": "Newark, New Jersey, United States",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "seniority": "Manager",
+       "company_size": 47
+      }
+     },
+     {
+      "name": "Richard Dunn",
+      "key": "richard dunn",
+      "title": "Senior Vice President",
+      "linkedin": "https://www.linkedin.com/in/richard-dunn-a5092113",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "dropleads",
+       "prospeo"
+      ],
+      "email": "rdunn@paramountassets.com",
+      "email_confidence": 76,
+      "extra": {
+       "start_date": "01-2007",
+       "headline": "Real Estate Executive - Senior Vice President",
+       "location": "Old Bridge, New Jersey, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "accept_all",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "company_size": 47
+      }
+     },
+     {
+      "name": "Daniel Levy",
+      "key": "daniel levy",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/daniel-levy-6420a22b6",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "06-2024",
+       "headline": "Property Manager at Paramount Assets ",
+       "location": "New York, United States",
+       "seniority": "Staff"
+      }
+     },
+     {
+      "name": "Jeff Goldstein",
+      "key": "jeff goldstein",
+      "title": "Chief Financial Officer",
+      "linkedin": "https://www.linkedin.com/in/jeff-goldstein-17521b8",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "dropleads"
+      ],
+      "email": "jgoldstein@paramountassets.com",
+      "email_confidence": null,
+      "extra": {
+       "start_date": "04-2010",
+       "headline": "Chief Financial Officer at Paramount Assets, LLC",
+       "location": "Florham Park, New Jersey, United States",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "company_size": 47
+      }
+     },
+     {
+      "name": "Ronnie Levy",
+      "key": "ronnie levy",
+      "title": "CEO",
+      "linkedin": "https://www.linkedin.com/in/ronnie-levy-353670160",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "dropleads",
+       "prospeo"
+      ],
+      "email": "rlevy@paramountassets.com",
+      "email_confidence": 76,
+      "extra": {
+       "headline": "CEO at Paramount Assets",
+       "location": "Elizabeth, New Jersey, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "accept_all",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "company_size": 47
+      }
+     },
+     {
+      "name": "Javier Vera",
+      "key": "javier vera",
+      "title": "Director of Operations",
+      "linkedin": "https://www.linkedin.com/in/javier-vera-31477b2b1",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Director of Operations at Paramount Assets",
+       "location": "Newark, New Jersey, United States",
+       "seniority": "Director"
+      }
+     },
+     {
+      "name": "Jeffrey Goldstein",
+      "key": "jeffrey goldstein",
+      "title": "Chief Financial Officer",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Newark"
+      }
+     },
+     {
+      "name": "Samir Guzman",
+      "key": "samir guzman",
+      "title": "Director of Leasing & Marketing",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "sguzman@paramountassets.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Newark"
+      }
+     },
+     {
+      "name": "Tim Kupetz",
+      "key": "tim kupetz",
+      "title": "Outside Consultant",
+      "linkedin": "https://www.linkedin.com/in/tim-kupetz-2605a163",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "tkupetz@paramountassets.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Newark"
+      }
+     },
+     {
+      "name": "Javier Vera",
+      "key": "javier vera",
+      "title": "Director of Operations",
+      "linkedin": "https://www.linkedin.com/in/javier-vera-43b9527",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "jvera@paramountassets.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Newark"
+      }
+     },
+     {
+      "name": "Maurice Silvera",
+      "key": "maurice silvera",
+      "title": "Architectural Drafter",
+      "linkedin": "https://www.linkedin.com/in/maurice-silvera-25710a265",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Newark",
+       "seniority": "Staff",
+       "headline": "Sophomore at Brown University"
+      }
+     },
+     {
+      "name": "Solomon Levy",
+      "key": "solomon levy",
+      "title": "project manager",
+      "linkedin": "https://www.linkedin.com/in/solomon-levy-2abb95245",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "slevy@paramountassets.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Newark",
+       "seniority": "Manager",
+       "headline": "Student at Brooklyn College"
+      }
+     },
+     {
+      "name": "Allen Razam",
+      "key": "allen razam",
+      "title": "Senior Leasing Representative",
+      "linkedin": "https://www.linkedin.com/in/allenrazam",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "arazam@paramountassets.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-10-01",
+       "location": "Newark",
+       "seniority": "Staff",
+       "headline": "Director of Real Estate Services"
+      }
+     },
+     {
+      "name": "Howard Berman",
+      "key": "howard berman",
+      "title": "Counsel",
+      "linkedin": "https://www.linkedin.com/in/howard-berman-26676911",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "hberman@paramountassets.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Newark"
+      }
+     },
+     {
+      "name": "Nick Masucci",
+      "key": "nick masucci",
+      "title": "Project manager",
+      "linkedin": "https://www.linkedin.com/in/nick-masucci-2b832155",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "nmasucci@paramountassets.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Newark",
+       "seniority": "Manager",
+       "headline": "Project manager at Paramount Assets"
+      }
+     },
+     {
+      "name": "James Klein",
+      "key": "james klein",
+      "title": "Facilities Manager",
+      "linkedin": "https://www.linkedin.com/in/james-klein-13891475",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "jklein@paramountassets.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Newark"
+      }
+     },
+     {
+      "name": "Emil Katri",
+      "key": "emil katri",
+      "title": "Commercial Leasing Specialist",
+      "linkedin": "https://www.linkedin.com/in/emil-katri-368b9a41",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Commercial Leasing Specialist at Paramount Assets"
+      }
+     },
+     {
+      "name": "Key Graham",
+      "key": "key graham",
+      "title": "Call Center Representative",
+      "linkedin": "https://www.linkedin.com/in/key-graham-82163a253",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "--"
+      }
+     },
+     {
+      "name": "Golden Globe",
+      "key": "golden globe",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/golden-globe-1375b0228",
+      "vendors": [
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "Leasing Manager at Paramount Assets",
+       "location": "Elizabeth, New Jersey"
+      }
+     },
+     {
+      "name": "Javier Vera",
+      "key": "javier vera",
+      "title": "Director of Operations",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Newark, New Jersey"
+      }
+     },
+     {
+      "name": "Ronnie Levy",
+      "key": "ronnie levy",
+      "title": "CEO",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Elizabeth, New Jersey"
+      }
+     },
+     {
+      "name": "Richard Dunn",
+      "key": "richard dunn",
+      "title": "Senior Vice President",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Old Bridge, New Jersey"
+      }
+     },
+     {
+      "name": "GOLDEN GLOBE",
+      "key": "golden globe",
+      "title": "Leasing Manager",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Elizabeth, New Jersey"
+      }
+     },
+     {
+      "name": "HELMER ZAPATA",
+      "key": "helmer zapata",
+      "title": "Leasing Manager",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Newark, New Jersey"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "answered",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "not needed"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 7,
+      "emails": 0
+     },
+     "icypeas": {
+      "people": 7,
+      "emails": 4
+     },
+     "dropleads": {
+      "people": 5,
+      "emails": 4
+     },
+     "quickenrich": {
+      "people": 14,
+      "emails": 12
+     },
+     "leadmagic": {
+      "people": 12,
+      "emails": 6
+     },
+     "prospeo": {
+      "people": 6,
+      "emails": 3
+     },
+     "hunter": {
+      "people": 2,
+      "emails": 2
+     },
+     "leadsforge": {
+      "people": 5,
+      "emails": 0
+     }
+    },
+    "kept": 32,
+    "dropped_non_target": 56,
+    "raw_rows": 116,
+    "gap_levels_asked": [],
+    "company": {
+     "li_name": "Paramount Assets",
+     "li_website": "http://www.paramountassets.com",
+     "li_employees": 43,
+     "hunter_pattern": "{f}{last}",
+     "hunter_accept_all": true
+    }
+   },
+   "surewaypropertymanagement.com": {
+    "people": [
+     {
+      "name": "Adrianna DiGuglielmo Gattuso",
+      "key": "adrianna diguglielmogattuso",
+      "title": "Director of Field Operations",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAqPYjUBTmvid_feMbZo4WxR3eYHzRzaxRI",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 9,
+        "year": 2025
+       },
+       "location": "Greater Philadelphia"
+      }
+     },
+     {
+      "name": "Justin Dupont",
+      "key": "justin dupont",
+      "title": "Chief Operating Officer",
+      "linkedin": "https://www.linkedin.com/in/ACwAAEiXkzkBbjDwzUCoBHzrZiSVD8votnrbFsY",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 3,
+        "year": 2024
+       },
+       "location": "Sicklerville, New Jersey, United States"
+      }
+     },
+     {
+      "name": "Michael DiDomenico",
+      "key": "michael didomenico",
+      "title": "Director of Central Operations",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAsPsp0Be9a-Xq4aP3kHmB4hNfexr9CNKfc",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 11,
+        "year": 2023
+       },
+       "location": "Blackwood, New Jersey, United States"
+      }
+     },
+     {
+      "name": "Mike Williams",
+      "key": "mike williams",
+      "title": "President and Visionary",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 11,
+        "year": 2016
+       },
+       "location": "Greater Philadelphia"
+      }
+     },
+     {
+      "name": "Devon Eckman",
+      "key": "devon eckman",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/ACwAACIfTHoBlkwG8MESp_FGftC4rzzcjzDrD50",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 6,
+        "year": 2017
+       },
+       "location": "Media, Pennsylvania, United States"
+      }
+     },
+     {
+      "name": "Christine Menapace",
+      "key": "christine menapace",
+      "title": "Vice President Operations",
+      "linkedin": "https://www.linkedin.com/in/christine-menapace-68997889",
+      "vendors": [
+       "icypeas",
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2012",
+       "headline": "Vice President at Sureway Propery Management ",
+       "location": "Scottsdale, Arizona, United States",
+       "phone": true,
+       "email_verified_on": "N/A"
+      }
+     },
+     {
+      "name": "Mike Williams",
+      "key": "mike williams",
+      "title": "President and Visionary",
+      "linkedin": "https://www.linkedin.com/in/mike-williams-b87b68b",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "leadmagic",
+       "dropleads",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "11-2016",
+       "headline": "President at SureWay Property Management",
+       "location": "Philadelphia, United States",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "seniority": "C-Team",
+       "company_size": 20
+      }
+     },
+     {
+      "name": "Devon Eckman",
+      "key": "devon eckman",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/devon-eckman-36287a13b",
+      "vendors": [
+       "icypeas",
+       "dropleads"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "06-2017",
+       "headline": "President at SureWay Property Management-PA",
+       "location": "Media, Pennsylvania, United States",
+       "company_size": 20
+      }
+     },
+     {
+      "name": "Justin Dupont",
+      "key": "justin dupont",
+      "title": "Chief Operating Officer",
+      "linkedin": "https://www.linkedin.com/in/justin-dupont-361a5329b",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "leadmagic",
+       "dropleads",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "03-2024",
+       "headline": "Chief Operating Officer at SureWay Property Management",
+       "location": "Sicklerville, New Jersey, United States",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "seniority": "C-Team",
+       "company_size": 20
+      }
+     },
+     {
+      "name": "SureWay Property Management",
+      "key": "sureway propertymanagement",
+      "title": "team",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Marlton"
+      }
+     },
+     {
+      "name": "Branden Harris",
+      "key": "branden harris",
+      "title": "Director of Field Operations",
+      "linkedin": "https://www.linkedin.com/in/branden-harris-8703531a3",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Marlton",
+       "seniority": "Director",
+       "headline": "Director at SureWay Property Management"
+      }
+     },
+     {
+      "name": "Renee Nichols",
+      "key": "renee nichols",
+      "title": "licensed real estate professional",
+      "linkedin": "https://www.linkedin.com/in/ren\u00e9e-nichols-b3762b124",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Marlton"
+      }
+     },
+     {
+      "name": "Adrianna Gattuso",
+      "key": "adrianna gattuso",
+      "title": "Director of Field Operations",
+      "linkedin": "https://www.linkedin.com/in/adrianna-diguglielmo-gattuso-3b14004b",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Marlton",
+       "seniority": "Director",
+       "headline": "Helping owners and tenants manage their properties in NJ and Eastern PA."
+      }
+     },
+     {
+      "name": "Michael DiDomenico",
+      "key": "michael didomenico",
+      "title": "Director of Central Operations",
+      "linkedin": "https://www.linkedin.com/in/michael-didomenico-91119652",
+      "vendors": [
+       "quickenrich",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Marlton"
+      }
+     },
+     {
+      "name": "Adebayo Fagbolagun",
+      "key": "adebayo fagbolagun",
+      "title": "Project Manager",
+      "linkedin": "https://www.linkedin.com/in/adebayo-fagbolagun-54883b182",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "Property Manager at Sureway property and investment limited"
+      }
+     },
+     {
+      "name": "Justin Dupont",
+      "key": "justin dupont",
+      "title": "Chief Operating Officer",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Sicklerville, New Jersey"
+      }
+     },
+     {
+      "name": "Mike Williams",
+      "key": "mike williams",
+      "title": "President and Visionary",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Greater Philadelphia"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "answered",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L2"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 5,
+      "emails": 0
+     },
+     "icypeas": {
+      "people": 4,
+      "emails": 0
+     },
+     "quickenrich": {
+      "people": 8,
+      "emails": 0
+     },
+     "leadmagic": {
+      "people": 5,
+      "emails": 0
+     },
+     "dropleads": {
+      "people": 3,
+      "emails": 0
+     },
+     "prospeo": {
+      "people": 5,
+      "emails": 0
+     },
+     "leadsforge": {
+      "people": 2,
+      "emails": 0
+     }
+    },
+    "kept": 17,
+    "dropped_non_target": 23,
+    "raw_rows": 55,
+    "gap_levels_asked": [
+     "L2"
+    ],
+    "company": {
+     "li_name": "SureWay Property Management",
+     "li_website": "http://www.surewaypropertymanagement.com",
+     "li_employees": 21,
+     "hunter_pattern": null,
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.2454,
+   "calls": 22,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 2,
+     "usd": 0.0,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 23591,
+     "p95_ms": 23591
+    },
+    "findymail.search.employees": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 9425,
+     "p95_ms": 9425
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 2,
+     "usd": 0.004,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3383,
+     "p95_ms": 3383
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 2,
+     "usd": 0.1,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4194,
+     "p95_ms": 4194
+    },
+    "hunter.companies.emails": {
+     "calls": 2,
+     "usd": 0.0245,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2946,
+     "p95_ms": 2946
+    },
+    "icypeas.people.search": {
+     "calls": 2,
+     "usd": 0.0042,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2326,
+     "p95_ms": 2326
+    },
+    "icypeas.people.search.count": {
+     "calls": 2,
+     "usd": 0.0,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2421,
+     "p95_ms": 2421
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 2,
+     "usd": 0.0688,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2946,
+     "p95_ms": 2946
+    },
+    "leadsforge.people.search": {
+     "calls": 2,
+     "usd": 0.005,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 8673,
+     "p95_ms": 8673
+    },
+    "prospeo.people.search": {
+     "calls": 2,
+     "usd": 0.0245,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2346,
+     "p95_ms": 2346
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 3,
+     "usd": 0.0145,
+     "ok": 3,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1239,
+     "p95_ms": 1399
+    }
+   }
+  }
+ }
+}

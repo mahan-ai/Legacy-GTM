@@ -1,0 +1,17 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 2  stopped 3  BALANCED
+website  arrived 1  passed 0  stopped 1  BALANCED
+extract  arrived 0  passed 0  stopped 0  BALANCED
+label  arrived 7  passed 4  stopped 3  BALANCED
+merge  arrived 4  passed 4  stopped 0  BALANCED
+cap  arrived 4  passed 4  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (3)  pull:dlrproperties.net:L, pull:dlrproperties.net:A, pull:dlrproperties.net:O
+-- website stopped, by reason --
+  website:no_people  (1)  site:dlrproperties.net
+-- label stopped, by reason --
+  label:different_company  (1)  li:dlrproperties.net:ACwAAAdUuc4BxqMIaqcR6z45hPeE1Iu2ugWhMa4
+  label:not_target  (2)  li:dlrproperties.net:kieran-hooper-892965115, li:dlrproperties.net:jeffrey-chiles-2133179a
+[find] 4 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-dlrproperties-net-people.csv

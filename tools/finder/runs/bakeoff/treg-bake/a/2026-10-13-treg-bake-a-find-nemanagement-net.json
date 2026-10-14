@@ -1,0 +1,298 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-a-find-nemanagement-net",
+ "label": "treg-bake-a-find-nemanagement-net",
+ "started": "2026-10-13T13:17:25Z",
+ "ended": "2026-10-13T13:18:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.431
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:nemanagement.net:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 7.315
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:nemanagement.net",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:nemanagement.net",
+     "reason": "website:redirected",
+     "detail": "nepropertymanagement.com"
+    }
+   ],
+   "seconds": 36.921
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:nemanagement.net:ACwAAAww7uYB-9964wrW9YDVVqX1VrWkmOlc9GM",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:nemanagement.net:ACwAAAo8zkYBMzB-GntthG57IPBT8uyNQ5chvLU",
+     "reason": "label:not_target",
+     "detail": "Vice President Marketing"
+    },
+    {
+     "id": "li:nemanagement.net:ACwAAAp3sqoBRJDBZhhTPyeihGK7xjY--l-eW2A",
+     "reason": "label:not_target",
+     "detail": "Director of Training and Development "
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nemanagement.net:ACwAAAIoewsBIG1uD81_QARt00QDDZ0VaIzaMuo",
+     "reason": "label:company_mismatch",
+     "detail": "N.E. Construction & Property Management"
+    },
+    {
+     "id": "li:nemanagement.net:ACwAAAIoewsBIG1uD81_QARt00QDDZ0VaIzaMuo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nemanagement.net:ACwAACrciisB_En7ofWoB3KMS5En9SdquzYFJzY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nemanagement.net:ACwAAAIX5TYBRQhNLx0_AIutvD5CuH5KCKDNBtE",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:nemanagement.net:ACwAAAPfuj8BXSvAXxbAYYfkv9N-1-Bx2sCdZZc",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:nemanagement.net:ACwAACL1Qt4BK3IhrehoBvjkCp32a2R85p4t3ZU",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 27.413
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.11,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000633,
+  "total_usd": 0.1106,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1106,
+  "usd_per_person": 0.0092
+ },
+ "timings": {
+  "total_seconds": 75.081,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.431,
+   "linkedin": 7.315,
+   "website": 36.921,
+   "extract": 0.0,
+   "label": 27.413,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-nemanagement-net-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-nemanagement-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1106,
+   "by_kind": {
+    "persona_profile": 0.11,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000425,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nemanagement.net",
+    "record_id": "a9bcf854-318c-427b-80fa-0bc5512dd706",
+    "identity": {
+     "attio_name": "Ne Property Management",
+     "site_name": "NE Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ne-property-management-llc",
+     "linkedin": "https://www.linkedin.com/company/ne-property-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 12
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

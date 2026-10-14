@@ -1,0 +1,17 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 3  stopped 2  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 11  passed 11  stopped 0  BALANCED
+label  arrived 25  passed 4  stopped 21  BALANCED
+merge  arrived 4  passed 3  stopped 1  BALANCED
+cap  arrived 3  passed 3  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (2)  pull:highgates.com:L, pull:highgates.com:O
+-- label stopped, by reason --
+  label:not_target  (20)  li:highgates.com:jenna-southard-213961160, tw:highgates.com:joseph-waldman, tw:highgates.com:sara-sommer, li:highgates.com:ashley-nicole-herbig-48213b1aa, li:highgates.com:jorge-regalado-90338013b
+  label:no_name  (1)  li:highgates.com:kelsey-coa-839b6a397
+-- merge stopped, by reason --
+  merge:duplicate  (1)  web:highgates.com:joseph-waldman
+[find] 3 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-highgates-com-people.csv

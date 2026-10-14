@@ -1,0 +1,34 @@
+[contact] WARNING: treg_tomba did not answer 1 lookup(s) (0 refused, 1 error), first: The read operation timed out. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_dropleads did not answer 133 lookup(s) (0 refused, 133 error), first: <urlopen error [Errno 54] Connection reset by peer>. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_prospeo did not answer 153 lookup(s) (0 refused, 153 error), first: <urlopen error [Errno 8] nodename nor servname provided, or not known>. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_findymail did not answer 153 lookup(s) (0 refused, 153 error), first: <urlopen error [Errno 8] nodename nor servname provided, or not known>. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_moltsets did not answer 153 lookup(s) (0 refused, 153 error), first: <urlopen error [Errno 8] nodename nor servname provided, or not known>. Never read as a miss: those picks went on to the next vendor
+[contact] WARNING: treg_hunter did not answer 153 lookup(s) (0 refused, 153 error), first: <urlopen error [Errno 8] nodename nor servname provided, or not known>. Never read as a miss: those picks went on to the next vendor
+pick  arrived 355  passed 349  stopped 6  BALANCED
+recheck  arrived 63  passed 54  stopped 9  BALANCED
+convention  arrived 289  passed 36  stopped 253  BALANCED
+finders  arrived 253  passed 100  stopped 153  BALANCED
+verify  arrived 136  passed 0  stopped 136  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 349  passed 55  stopped 294  BALANCED
+write  arrived 350  passed 350  stopped 0  BALANCED
+queue  arrived 55  passed 55  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (6)  bake-b-0002, bake-b-0078, bake-b-0128, bake-b-0180, bake-b-0195
+-- recheck stopped, by reason --
+  verify:catch_all  (6)  bake-b-0287, bake-b-0297, bake-b-0303, bake-b-0319, bake-b-0320
+  verify:invalid  (3)  bake-b-0330, bake-b-0332, bake-b-0346
+-- convention stopped, by reason --
+  convention:no_pattern  (137)  bake-b-0000, bake-b-0001, bake-b-0003, bake-b-0004, bake-b-0005
+  convention:not_verified  (116)  bake-b-0019, bake-b-0021, bake-b-0022, bake-b-0023, bake-b-0024
+-- finders stopped, by reason --
+  finder:not_found  (153)  bake-b-0003, bake-b-0005, bake-b-0011, bake-b-0012, bake-b-0013
+-- verify stopped, by reason --
+  verify:unknown  (136)  bake-b-0017, bake-b-0018, bake-b-0027, bake-b-0030, bake-b-0034
+-- outcome stopped, by reason --
+  contact:unverifiable  (136)  bake-b-0000, bake-b-0001, bake-b-0004, bake-b-0006, bake-b-0007
+  contact:not_found  (153)  bake-b-0003, bake-b-0005, bake-b-0011, bake-b-0012, bake-b-0013
+  contact:catch_all_cap  (5)  bake-b-0297, bake-b-0303, bake-b-0319, bake-b-0320, bake-b-0321
+[bakeoff b] contact exit 0
+[bakeoff b] result tools/finder/runs/bakeoff/treg-bake/b/result.json

@@ -1,0 +1,655 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-jmrealty-org",
+ "label": "treg-bake-b-find-jmrealty-org",
+ "started": "2026-10-13T13:17:45Z",
+ "ended": "2026-10-13T13:20:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.575
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:jmrealty.org:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:jmrealty.org:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:jmrealty.org:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 104.596
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:jmrealty.org",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 32.755
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:jmrealty.org:joshua-ostad-148995268",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jmrealty.org:emily-cornicello-897a50331",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jmrealty.org:joel-magbanua-a84b84219",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jmrealty.org:veronika-belvita-533805123",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jmrealty.org:daniel-cornicello-13748225b",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jmrealty.org:jm-estates-financial-consultant-b50520223",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jmrealty.org:jose-montalvo-414707a2",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jmrealty.org:ACwAAAEsgGYBqNrLwQ8KlZKnWM4omgL30WSRkOw",
+     "reason": "label:company_mismatch",
+     "detail": "J&M Realty "
+    },
+    {
+     "id": "li:jmrealty.org:ACwAAAEsgGYBqNrLwQ8KlZKnWM4omgL30WSRkOw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jmrealty.org:ACwAAABs5bYBt8E37rEiNhD6SCv6sr2wMPrYTuE",
+     "reason": "label:company_mismatch",
+     "detail": "J&M Realty corp"
+    },
+    {
+     "id": "li:jmrealty.org:ACwAAABs5bYBt8E37rEiNhD6SCv6sr2wMPrYTuE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jmrealty.org:profitmingo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 30.029
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000651,
+  "total_usd": 0.1429,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.1429,
+  "usd_per_person": 0.0357,
+  "treg_usd": 0.1423
+ },
+ "timings": {
+  "total_seconds": 167.957,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.575,
+   "linkedin": 104.596,
+   "website": 32.755,
+   "extract": 0.0,
+   "label": 30.029,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-jmrealty-org-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-jmrealty-org-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-jmrealty-org-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1429,
+   "by_kind": {
+    "treg_people": 0.1423,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000432,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jmrealty.org",
+    "record_id": "95adc899-75dc-4584-9506-df65cb95e318",
+    "identity": {
+     "attio_name": "J&m Realty Services",
+     "site_name": "J&M Realty Services Corp.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/j&m-realty-services",
+     "linkedin": "https://www.linkedin.com/company/j&m-realty-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "jmrealty.org": {
+    "people": [
+     {
+      "name": "Jeff Kimbrough",
+      "key": "jeff kimbrough",
+      "title": "Owner / Operations and Technical Lead",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAEsgGYBqNrLwQ8KlZKnWM4omgL30WSRkOw",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 2,
+        "year": 2018
+       },
+       "location": "Austin, Texas, United States"
+      }
+     },
+     {
+      "name": "Judd Marmon",
+      "key": "judd marmon",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/ACwAAABs5bYBt8E37rEiNhD6SCv6sr2wMPrYTuE",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Scarsdale, New York, United States"
+      }
+     },
+     {
+      "name": "T MINGO",
+      "key": " mingo",
+      "title": "Real Estate Co Ceo",
+      "linkedin": "https://www.linkedin.com/in/profitmingo",
+      "vendors": [
+       "icypeas",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2015",
+       "headline": "Real Estate Co-CEO |  Commercial Financing Deal Maker. V C, M & A\nJ&M Realty. Boma International.  M I C P  Master's In Commercial Property. Inventor Extraordinaire.",
+       "location": "New York, United States",
+       "start": {
+        "month": 4,
+        "year": 2015
+       }
+      }
+     },
+     {
+      "name": "Jerry Edelman",
+      "key": "jerry edelman",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/jerry-edelman-b216a95",
+      "vendors": [
+       "hunter",
+       "leadmagic"
+      ],
+      "email": "jerry@jmrealty.org",
+      "email_confidence": 99,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "headline": "Pres. at J & M Realty services Corp."
+      }
+     },
+     {
+      "name": "Joshua Ostad",
+      "key": "joshua ostad",
+      "title": "Property Management Intern",
+      "linkedin": "https://www.linkedin.com/in/joshua-ostad-148995268",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "jostad@jmrealty.org",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "New York"
+      }
+     },
+     {
+      "name": "Emily Cornicello",
+      "key": "emily cornicello",
+      "title": "Lease Administ",
+      "linkedin": "https://www.linkedin.com/in/emily-cornicello-897a50331",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Other",
+       "headline": "Lease Administ at J&M Realty Services"
+      }
+     },
+     {
+      "name": "Joel Magbanua",
+      "key": "joel magbanua",
+      "title": "Real Estate Broker",
+      "linkedin": "https://www.linkedin.com/in/joel-magbanua-a84b84219",
+      "vendors": [
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Real Estate Broker at J&M Realty",
+       "location": "Bacolod, Western Visayas"
+      }
+     },
+     {
+      "name": "Veronika Belvita",
+      "key": "veronika belvita",
+      "title": "Employee",
+      "linkedin": "https://www.linkedin.com/in/veronika-belvita-533805123",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "employee chez J&M Realty Services"
+      }
+     },
+     {
+      "name": "Daniel Cornicello",
+      "key": "daniel cornicello",
+      "title": "J & m Realty Services",
+      "linkedin": "https://www.linkedin.com/in/daniel-cornicello-13748225b",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager"
+      }
+     },
+     {
+      "name": "Estates Consultant",
+      "key": "estates consultant",
+      "title": "Real Estate Consultant",
+      "linkedin": "https://www.linkedin.com/in/jm-estates-financial-consultant-b50520223",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "Real Estate Consultant at J&M Realty Services"
+      }
+     },
+     {
+      "name": "Jose Montalvo",
+      "key": "jose montalvo",
+      "title": "Real Estate Investor",
+      "linkedin": "https://www.linkedin.com/in/jose-montalvo-414707a2",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "real estate investor at J&M Realty Services"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L3,L2"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 3,
+      "emails": 0
+     },
+     "icypeas": {
+      "people": 1,
+      "emails": 0
+     },
+     "hunter": {
+      "people": 1,
+      "emails": 1
+     },
+     "leadmagic": {
+      "people": 7,
+      "emails": 1
+     },
+     "quickenrich": {
+      "people": 1,
+      "emails": 1
+     },
+     "prospeo": {
+      "people": 1,
+      "emails": 0
+     }
+    },
+    "kept": 11,
+    "dropped_non_target": 18,
+    "name_twins_merged": 1,
+    "raw_rows": 32,
+    "gap_levels_asked": [
+     "L3",
+     "L2"
+    ],
+    "company": {
+     "li_name": "J&M Realty Services",
+     "li_website": "http://www.jmrealty.org",
+     "li_employees": 20,
+     "hunter_pattern": "{first}",
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.1423,
+   "calls": 12,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90150,
+     "p95_ms": 90150
+    },
+    "findymail.search.employees": {
+     "calls": 2,
+     "usd": 0.0198,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 6348,
+     "p95_ms": 6348
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 5372,
+     "p95_ms": 5372
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.05,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3249,
+     "p95_ms": 3249
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1603,
+     "p95_ms": 1603
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0004,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1662,
+     "p95_ms": 1662
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 852,
+     "p95_ms": 852
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0163,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1585,
+     "p95_ms": 1585
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2426,
+     "p95_ms": 2426
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 857,
+     "p95_ms": 857
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 1,
+     "usd": 0.0048,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 559,
+     "p95_ms": 559
+    }
+   }
+  }
+ }
+}

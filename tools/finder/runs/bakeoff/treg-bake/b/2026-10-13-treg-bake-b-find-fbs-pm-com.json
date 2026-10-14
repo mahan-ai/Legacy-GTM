@@ -1,0 +1,665 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-fbs-pm-com",
+ "label": "treg-bake-b-find-fbs-pm-com",
+ "started": "2026-10-13T13:17:27Z",
+ "ended": "2026-10-13T13:20:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.797
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:fbs-pm.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:fbs-pm.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 104.585
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:fbs-pm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 65.029
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:fbs-pm.com:0",
+     "reason": "extract:title_not_near_name",
+     "detail": "Melissa / Vice President"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:fbs-pm.com:ACwAACX-VVQB5aETs4W1fPiQr8JMz7DXlqia1GU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fbs-pm.com:melissa-demarco-a271694b",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:fbs-pm.com:lucinda-lilley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fbs-pm.com:valerie-higgins-b574a061",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fbs-pm.com:stephen-beitinger-arm-76735b98",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fbs-pm.com:nadia-cervantes-04884534",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fbs-pm.com:yvonne-rosas-01b96b28",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 21.573
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000675,
+  "total_usd": 0.1314,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.1314,
+  "usd_per_person": 0.0438,
+  "treg_usd": 0.1307
+ },
+ "timings": {
+  "total_seconds": 197.99,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 6.797,
+   "linkedin": 104.585,
+   "website": 65.029,
+   "extract": 0.006,
+   "label": 21.573,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-fbs-pm-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-fbs-pm-com-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-fbs-pm-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1314,
+   "by_kind": {
+    "treg_people": 0.1307,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000288,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fbs-pm.com",
+    "record_id": "5c3d77ab-fd6f-40a1-913e-29f8c4f5c649",
+    "identity": {
+     "attio_name": "Fbs Property Management",
+     "site_name": "FBS Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/fbs-property-management",
+     "linkedin": "https://www.linkedin.com/company/fbs-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "fbs-pm.com": {
+    "people": [
+     {
+      "name": "Nicole Wooding",
+      "key": "nicole wooding",
+      "title": "Property Relations Supervisior/Business Development",
+      "linkedin": "https://www.linkedin.com/in/ACwAACX-VVQB5aETs4W1fPiQr8JMz7DXlqia1GU",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 3,
+        "year": 2021
+       },
+       "location": "San Diego Metropolitan Area"
+      }
+     },
+     {
+      "name": "Melissa DeMarco",
+      "key": "melissa demarco",
+      "title": "Vice President",
+      "linkedin": "https://www.linkedin.com/in/melissa-demarco-a271694b",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "melissa@fbs-pm.com",
+      "email_confidence": 94,
+      "extra": {
+       "start_date": "09-2022",
+       "headline": "Vice President at FBS Property Management",
+       "location": "San Diego, California, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "start": {
+        "month": 9,
+        "year": 2022
+       }
+      }
+     },
+     {
+      "name": "Chris De Marco",
+      "key": "chris demarco",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/chris-de-marco-015b038",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "chris@fbs-pm.com",
+      "email_confidence": 93,
+      "extra": {
+       "start_date": "08-1989",
+       "headline": "President",
+       "location": "San Diego, California, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "start": {
+        "month": 8,
+        "year": 1989
+       }
+      }
+     },
+     {
+      "name": "Maria Riley Hart",
+      "key": "mariariley hart",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/maria-riley-hart-1b1b8313",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2002",
+       "headline": "Owner at FBS Property Management",
+       "location": "Englewood, Colorado, United States"
+      }
+     },
+     {
+      "name": "Lucinda Lilley",
+      "key": "lucinda lilley",
+      "title": "Vice President",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "lucinda@fbs-pm.com",
+      "email_confidence": 99,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Valerie Higgins",
+      "key": "valerie higgins",
+      "title": "Property Supervisor",
+      "linkedin": "https://www.linkedin.com/in/valerie-higgins-b574a061",
+      "vendors": [
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": "valerie@fbs-pm.com",
+      "email_confidence": 98,
+      "extra": {
+       "seniority": "senior",
+       "department": "operations",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Diego",
+       "headline": "Property Supervisor at FBS Property Management"
+      }
+     },
+     {
+      "name": "Nicole Wooding",
+      "key": "nicole wooding",
+      "title": "Director of Marketing and Leasing",
+      "linkedin": "https://www.linkedin.com/in/nicole-wooding-244580159",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": "nicole@fbs-pm.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Diego",
+       "seniority": "Director",
+       "headline": "Founder at Chass\u00e9 and Sway Ballroom Dance"
+      }
+     },
+     {
+      "name": "Stephen Beitinger",
+      "key": "stephen beitinger",
+      "title": "Property Supervisor",
+      "linkedin": "https://www.linkedin.com/in/stephen-beitinger-arm-76735b98",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "stephen@fbs-pm.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Diego",
+       "seniority": "Manager",
+       "headline": "Property Supervisor at FBS Property Management"
+      }
+     },
+     {
+      "name": "Nadia Cervantes",
+      "key": "nadia cervantes",
+      "title": "Property Supervisor",
+      "linkedin": "https://www.linkedin.com/in/nadia-cervantes-04884534",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "San Diego",
+       "seniority": "Manager",
+       "headline": "Property Supervisor at FBS Property Management"
+      }
+     },
+     {
+      "name": "Yvonne Rosas",
+      "key": "yvonne rosas",
+      "title": "Property Supervisor",
+      "linkedin": "https://www.linkedin.com/in/yvonne-rosas-01b96b28",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "Property Supervisor at FBS Property Management"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L2"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 3,
+      "emails": 2
+     },
+     "icypeas": {
+      "people": 3,
+      "emails": 2
+     },
+     "hunter": {
+      "people": 4,
+      "emails": 4
+     },
+     "quickenrich": {
+      "people": 6,
+      "emails": 5
+     },
+     "leadmagic": {
+      "people": 7,
+      "emails": 5
+     },
+     "prospeo": {
+      "people": 4,
+      "emails": 4
+     },
+     "leadsforge": {
+      "people": 2,
+      "emails": 2
+     }
+    },
+    "kept": 10,
+    "dropped_non_target": 14,
+    "name_twins_merged": 5,
+    "raw_rows": 45,
+    "gap_levels_asked": [
+     "L2"
+    ],
+    "company": {
+     "li_name": "FBS Property Management",
+     "li_website": "http://www.fbs-pm.com",
+     "li_employees": 10,
+     "hunter_pattern": "{first}",
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.1307,
+   "calls": 11,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90235,
+     "p95_ms": 90235
+    },
+    "findymail.search.employees": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 10736,
+     "p95_ms": 10736
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3583,
+     "p95_ms": 3583
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.05,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2951,
+     "p95_ms": 2951
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1162,
+     "p95_ms": 1162
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0011,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1707,
+     "p95_ms": 1707
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1113,
+     "p95_ms": 1113
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0187,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2491,
+     "p95_ms": 2491
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.005,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 5766,
+     "p95_ms": 5766
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 8400,
+     "p95_ms": 8400
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 1,
+     "usd": 0.0048,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 814,
+     "p95_ms": 814
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-a-find-successrealtyrentals-com",
+ "label": "treg-bake-a-find-successrealtyrentals-com",
+ "started": "2026-10-13T13:15:41Z",
+ "ended": "2026-10-13T13:16:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.992
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:successrealtyrentals.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:successrealtyrentals.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:successrealtyrentals.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:successrealtyrentals.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/success-realty-inc)"
+    }
+   ],
+   "seconds": 10.655
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:successrealtyrentals.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:successrealtyrentals.com",
+     "reason": "website:fetch_errors",
+     "detail": "2"
+    },
+    {
+     "id": "site:successrealtyrentals.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 22.523
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:successrealtyrentals.com:ACwAAALCAKkBk4yGp0YrpPAH2qmhrKwwKXtltVo",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:successrealtyrentals.com:ACwAAAG3ZG8BoeBZ4n8EwBkqtNbmxh8Ent-pDao",
+     "reason": "label:company_mismatch",
+     "detail": "Success Realty Inc"
+    },
+    {
+     "id": "li:successrealtyrentals.com:ACwAAAG3ZG8BoeBZ4n8EwBkqtNbmxh8Ent-pDao",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:successrealtyrentals.com:ACwAAALCAKkBk4yGp0YrpPAH2qmhrKwwKXtltVo",
+     "reason": "label:company_mismatch",
+     "detail": "Success Realty Inc"
+    }
+   ],
+   "seconds": 17.49
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.058,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000426,
+  "total_usd": 0.0724,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0724,
+  "usd_per_person": 0.0724
+ },
+ "timings": {
+  "total_seconds": 52.663,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.992,
+   "linkedin": 10.655,
+   "website": 22.523,
+   "extract": 0.0,
+   "label": 17.49,
+   "merge": 0.003,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-successrealtyrentals-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-successrealtyrentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0724,
+   "by_kind": {
+    "persona_profile": 0.058,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000236,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "successrealtyrentals.com",
+    "record_id": "970c5419-bf0d-4712-90ad-d6022d15557f",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/success-realty-inc",
+     "linkedin": "https://www.linkedin.com/company/success-realty-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'successrealtyrentals'; the company page success-realty-inc does (homepage not read: 0); repair: exa names the page already tried (https://www.linkedin.com/company/success-realty-inc)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

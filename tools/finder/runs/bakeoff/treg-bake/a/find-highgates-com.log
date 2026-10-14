@@ -1,0 +1,14 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 0  stopped 5  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 11  passed 11  stopped 0  BALANCED
+label  arrived 11  passed 1  stopped 10  BALANCED
+merge  arrived 1  passed 1  stopped 0  BALANCED
+cap  arrived 1  passed 1  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (5)  pull:highgates.com:E, pull:highgates.com:L, pull:highgates.com:A, pull:highgates.com:O, pull:highgates.com:X
+-- label stopped, by reason --
+  label:not_target  (10)  web:highgates.com:tulli-waldman, web:highgates.com:bernie-waldman, web:highgates.com:brent-hackworth, web:highgates.com:lori-frericks, web:highgates.com:jeremy-kiser
+[find] 1 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-highgates-com-people.csv

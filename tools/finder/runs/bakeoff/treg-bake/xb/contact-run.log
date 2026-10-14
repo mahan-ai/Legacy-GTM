@@ -1,0 +1,32 @@
+[bakeoff xb] 353 known vendor misses from earlier attempts: not asked again
+pick  arrived 151  passed 149  stopped 2  BALANCED
+recheck  arrived 4  passed 4  stopped 0  BALANCED
+convention  arrived 145  passed 2  stopped 143  BALANCED
+finders  arrived 143  passed 114  stopped 29  BALANCED
+verify  arrived 116  passed 78  stopped 38  BALANCED
+refind  arrived 14  passed 5  stopped 9  BALANCED
+reverify  arrived 5  passed 1  stopped 4  BALANCED
+outcome  arrived 149  passed 82  stopped 67  BALANCED
+write  arrived 131  passed 131  stopped 0  BALANCED
+queue  arrived 82  passed 82  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (2)  bake-a-0068, bake-a-0075
+-- convention stopped, by reason --
+  convention:no_pattern  (138)  bake-a-0000, bake-a-0001, bake-a-0002, bake-a-0003, bake-a-0004
+  convention:not_verified  (5)  bake-a-0019, bake-a-0020, bake-a-0023, bake-a-0027, bake-a-0028
+-- finders stopped, by reason --
+  finder:not_found  (29)  bake-a-0002, bake-a-0029, bake-a-0030, bake-a-0031, bake-a-0041
+-- verify stopped, by reason --
+  verify:catch_all  (21)  bake-a-0118, bake-a-0119, bake-a-0120, bake-a-0121, bake-a-0122
+  verify:invalid  (17)  bake-a-0014, bake-a-0015, bake-a-0016, bake-a-0107, bake-a-0108
+-- refind stopped, by reason --
+  finder:not_found  (9)  bake-a-0107, bake-a-0109, bake-a-0139, bake-a-0141, bake-a-0143
+-- reverify stopped, by reason --
+  verify:invalid  (4)  bake-a-0014, bake-a-0015, bake-a-0016, bake-a-0140
+-- outcome stopped, by reason --
+  contact:not_found  (29)  bake-a-0002, bake-a-0023, bake-a-0027, bake-a-0029, bake-a-0030
+  contact:invalid  (16)  bake-a-0004, bake-a-0006, bake-a-0014, bake-a-0015, bake-a-0016
+  contact:email_taken  (2)  bake-a-0010, bake-a-0084
+  contact:catch_all_cap  (20)  bake-a-0119, bake-a-0120, bake-a-0121, bake-a-0122, bake-a-0123
+[bakeoff xb] contact exit 0
+[bakeoff xb] result tools/finder/runs/bakeoff/treg-bake/xb/result.json

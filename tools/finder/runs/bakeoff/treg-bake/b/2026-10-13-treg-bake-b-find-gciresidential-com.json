@@ -1,0 +1,1380 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-gciresidential-com",
+ "label": "treg-bake-b-find-gciresidential-com",
+ "started": "2026-10-13T13:21:07Z",
+ "ended": "2026-10-13T13:23:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.609
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 91.861
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:gciresidential.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:gciresidential.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:gciresidential.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 28.294
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 48,
+   "passed": 39,
+   "stopped": [
+    {
+     "id": "li:gciresidential.com:ACwAACAPqh0BEiWg14AwYTBuX_nZ98-NHsGo1lo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAgQodMBMcPnhQVl174slJo8iLPcsSMW_ZY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "tw:gciresidential.com:janice-cumbie",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gciresidential.com:bruce-juergens-36a31189",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gciresidential.com:kaylee-olszewski-5089722a2",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gciresidential.com:nicole-wylie-9b8a56200",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gciresidential.com:teresa-rigsbee-7594265b",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gciresidential.com:eddy-moncada-cgc-mba-b888bb39",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gciresidential.com:sciguykai",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:gciresidential.com:ACwAAA6BNVYBGtnlv3L6KiEtfQ5OQOTIvxgVTi0",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAIZ1hABpqEC8-xAtyve2gjvbOofotekYCk",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Companies, Inc. and GCI Residential, LLC"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAIZ1hABpqEC8-xAtyve2gjvbOofotekYCk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAABUzETUBpQzFsi5gL3mvT_ZSDJDe_gs9jQE",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAABzDNa4BMtDeHQt9G_3aXjMSHASppy_m-sM",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAkjPQYBCuZmBolQ6FB1biDS--GdAXz9VcY",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAD9T7ZMBQP8HAPXdQofycdLT0EwMya8Tg5k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAu8JWIBniL6P9rYinbIyJcUn_N3jBvCEWg",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAf1z8wBGQJE-3gOQj3XszoGjpNgHrncuRg",
+     "reason": "label:company_mismatch",
+     "detail": "GCI Residential "
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAf1z8wBGQJE-3gOQj3XszoGjpNgHrncuRg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAF9qoIBaeYGPZmyW9p3RpvyyYcyXZ0btzA",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Companies, Inc."
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAF9qoIBaeYGPZmyW9p3RpvyyYcyXZ0btzA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAACEdOVsByIfx58V_zO0TnSCLtGf4nrdjqd8",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAN1vhcBHAm2qqSHXvjo_eDdf9WolmFMGXI",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAADCN4EBTWUX5oj1w0JsprL-UmVL8QSK-0U",
+     "reason": "label:company_mismatch",
+     "detail": "GCI Residential"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAADCN4EBTWUX5oj1w0JsprL-UmVL8QSK-0U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAPIKaIBqALbPiT9W1DHXN4-f0WoaBV0aSc",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAb8FBYBCzagIEdccIp6K6mE9uM25VlpTDE",
+     "reason": "label:company_mismatch",
+     "detail": "GCI Residential"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAb8FBYBCzagIEdccIp6K6mE9uM25VlpTDE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAALJ8EIBnEIWed3fkXQ93Rw_PrHlPUuLxzQ",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Companies, Inc."
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAALJ8EIBnEIWed3fkXQ93Rw_PrHlPUuLxzQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAABPXw_oB_NkwwNJZGVmQ2mjTb1gLDcQzdLs",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Companies Inc"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAABPXw_oB_NkwwNJZGVmQ2mjTb1gLDcQzdLs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAgQodMBMcPnhQVl174slJo8iLPcsSMW_ZY",
+     "reason": "label:company_mismatch",
+     "detail": "Wolf Real Estate Managment llc"
+    },
+    {
+     "id": "li:gciresidential.com:alishahalls",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 44.553
+  },
+  {
+   "name": "merge",
+   "arrived": 39,
+   "passed": 39,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 39,
+   "passed": 39,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001048,
+  "total_usd": 0.1442,
+  "accounts_searched": 1,
+  "people": 39,
+  "usd_per_account": 0.1442,
+  "usd_per_person": 0.0037,
+  "treg_usd": 0.1362
+ },
+ "timings": {
+  "total_seconds": 166.318,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.609,
+   "linkedin": 91.861,
+   "website": 28.294,
+   "extract": 0.0,
+   "label": 44.553,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-gciresidential-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-gciresidential-com-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-gciresidential-com-site-email-facts.json",
+  "site_emails": 6,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1442,
+   "by_kind": {
+    "treg_people": 0.1362,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0008
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 26,
+    "distinct_rows": 26,
+    "batches": 1,
+    "answered": 26,
+    "retried": 0,
+    "usd": 0.000806,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "gciresidential.com",
+    "record_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+    "identity": {
+     "attio_name": "Gci Residential, | Goldberg Companies, . | Gci Construction | Gci Development",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/gci-residential",
+     "linkedin": "https://www.linkedin.com/company/gci-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 22
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 23
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 39,
+    "people_banked": 39,
+    "by_persona": {
+     "C-suite": 15,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 21
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 39,
+   "banked": 39,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 15,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 21
+  },
+  "found_via_counts": {
+   "linkedin": 39
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "gciresidential.com": {
+    "people": [
+     {
+      "name": "Norman M Glazer",
+      "key": "norman glazer",
+      "title": "Chief Investment Officer",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAh_IHUBjlJ8e2HYYlsZhEynkM9MryFIdGg",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 3,
+        "year": 2026
+       },
+       "location": "United States"
+      }
+     },
+     {
+      "name": "Derek Clager",
+      "key": "derek clager",
+      "title": "Vice President",
+      "linkedin": "https://www.linkedin.com/in/ACwAAA6BNVYBGtnlv3L6KiEtfQ5OQOTIvxgVTi0",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 10,
+        "year": 2025
+       },
+       "location": "United States"
+      }
+     },
+     {
+      "name": "Ron Herman",
+      "key": "ron herman",
+      "title": "Vice President, Residential Operations & Systems",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAIZ1hABpqEC8-xAtyve2gjvbOofotekYCk",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 6,
+        "year": 2019
+       },
+       "location": "Aurora, Ohio, United States"
+      }
+     },
+     {
+      "name": "Drew Bailey",
+      "key": "drew bailey",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAADPFcMkBnkSofjebeaGptnDGb6giaaVMpnQ",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 6,
+        "year": 2026
+       },
+       "location": "Akron, Ohio, United States"
+      }
+     },
+     {
+      "name": "Jordan Goldberg",
+      "key": "jordan goldberg",
+      "title": "Chief Executive Officer",
+      "linkedin": "https://www.linkedin.com/in/ACwAACtKJrsBk6MteOWKF6cW0Zwdee_gIdjy_Z8",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 4,
+        "year": 1999
+       },
+       "location": "Greater Cleveland"
+      }
+     },
+     {
+      "name": "Heather Cameron",
+      "key": "heather cameron",
+      "title": "Vice President",
+      "linkedin": "https://www.linkedin.com/in/ACwAABUzETUBpQzFsi5gL3mvT_ZSDJDe_gs9jQE",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 2,
+        "year": 2024
+       },
+       "location": "Charlotte Metro"
+      }
+     },
+     {
+      "name": "Samantha Belin",
+      "key": "samantha belin",
+      "title": "Vice President Residential, NE ",
+      "linkedin": "https://www.linkedin.com/in/ACwAABzDNa4BMtDeHQt9G_3aXjMSHASppy_m-sM",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 2,
+        "year": 2023
+       },
+       "location": "Cleveland, Ohio, United States"
+      }
+     },
+     {
+      "name": "Josh Pritchard",
+      "key": "josh pritchard",
+      "title": "Benefits Manager",
+      "linkedin": "https://www.linkedin.com/in/ACwAACAPqh0BEiWg14AwYTBuX_nZ98-NHsGo1lo",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 3,
+        "year": 2025
+       },
+       "location": "Cleveland, Ohio, United States"
+      }
+     },
+     {
+      "name": "Marcia Woznicki",
+      "key": "marcia woznicki",
+      "title": "Sr. Vice President",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAkjPQYBCuZmBolQ6FB1biDS--GdAXz9VcY",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 11,
+        "year": 1989
+       },
+       "location": "Chagrin Falls, Ohio, United States"
+      }
+     },
+     {
+      "name": "Laura Rapp",
+      "key": "laura rapp",
+      "title": "Chief Financial Officer",
+      "linkedin": "https://www.linkedin.com/in/ACwAAATCQH4B7LsSBSueVfzn8vAKJl_5ZWcLRes",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 3,
+        "year": 2026
+       },
+       "location": "Greater Cleveland"
+      }
+     },
+     {
+      "name": "Parry Brand",
+      "key": "parry brand",
+      "title": "President, GCI Residential",
+      "linkedin": "https://www.linkedin.com/in/ACwAAD9T7ZMBQP8HAPXdQofycdLT0EwMya8Tg5k",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2005
+       },
+       "location": "Charlotte, North Carolina, United States"
+      }
+     },
+     {
+      "name": "Kaylee Olszewski",
+      "key": "kaylee olszewski",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAEkdE1gBgEmMan7nmwMqmSjxUqev7b0TKnU",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 8,
+        "year": 2026
+       },
+       "location": "United States"
+      }
+     },
+     {
+      "name": "Alison Welborne",
+      "key": "alison welborne",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGNXjM4B2vvpT4FpBEYPCglFR44_fstUPt4",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 5,
+        "year": 2026
+       },
+       "location": "Mount Pleasant, South Carolina, United States"
+      }
+     },
+     {
+      "name": "B Redden",
+      "key": " redden",
+      "title": "Vice President, Residential",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAu8JWIBniL6P9rYinbIyJcUn_N3jBvCEWg",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 5,
+        "year": 2026
+       },
+       "location": "Cleveland, Ohio, United States"
+      }
+     },
+     {
+      "name": "Tara Lewis",
+      "key": "tara lewis",
+      "title": "Chief Innovation Officer",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAf1z8wBGQJE-3gOQj3XszoGjpNgHrncuRg",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2026
+       },
+       "location": "Bowie, Maryland, United States"
+      }
+     },
+     {
+      "name": "Tessa Thomas",
+      "key": "tessa thomas",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAABhYh2sB3wquqHATTylmPS4bw8JW0EKR4yU",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 9,
+        "year": 2024
+       },
+       "location": "Davenport, Florida, United States"
+      }
+     },
+     {
+      "name": "Claudett Bowles",
+      "key": "claudett bowles",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAF9qoIBaeYGPZmyW9p3RpvyyYcyXZ0btzA",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 4,
+        "year": 2012
+       },
+       "location": "Chardon, Ohio, United States"
+      }
+     },
+     {
+      "name": "Makayla Gonzalez",
+      "key": "makayla gonzalez",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAElAUKkBQ69tOip5cHOBmRmx9f6RIAQIMPw",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2026
+       },
+       "location": "United States"
+      }
+     },
+     {
+      "name": "Chris Woznicki",
+      "key": "chris woznicki",
+      "title": "Sr Vice President",
+      "linkedin": "https://www.linkedin.com/in/ACwAACEdOVsByIfx58V_zO0TnSCLtGf4nrdjqd8",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Beachwood, Ohio, United States",
+       "start": {
+        "month": 2,
+        "year": 2002
+       }
+      }
+     },
+     {
+      "name": "Jessika Armstrong",
+      "key": "jessika armstrong",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAFLE4xUBOnS4hABgzhNcGADQ2VlwI-GBTek",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 5,
+        "year": 2026
+       },
+       "location": "Mooresville, North Carolina, United States"
+      }
+     },
+     {
+      "name": "Devon Brown",
+      "key": "devon brown",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAENTfHABZ_NXomeUPiA0Jg_i1cGLB3fF1i8",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 7,
+        "year": 2022
+       },
+       "location": "Willoughby, Ohio, United States"
+      }
+     },
+     {
+      "name": "Parry Cobb",
+      "key": "parry cobb",
+      "title": "Vice President",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAN1vhcBHAm2qqSHXvjo_eDdf9WolmFMGXI",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 9,
+        "year": 2005
+       },
+       "location": "Charlotte Metro"
+      }
+     },
+     {
+      "name": "Emily Parks",
+      "key": "emily parks",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/ACwAAFWqj6IBqQjwe3iWPWwWxIj8ZG95z9aHtJc",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 3,
+        "year": 2026
+       },
+       "location": "Matthews, North Carolina, United States"
+      }
+     },
+     {
+      "name": "Erin Savage",
+      "key": "erin savage",
+      "title": "Leasing Specialist",
+      "linkedin": "https://www.linkedin.com/in/ACwAAADCN4EBTWUX5oj1w0JsprL-UmVL8QSK-0U",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 2,
+        "year": 2008
+       },
+       "location": "Tampa, Florida, United States"
+      }
+     },
+     {
+      "name": "Greg Nichols",
+      "key": "greg nichols",
+      "title": "vice president",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAPIKaIBqALbPiT9W1DHXN4-f0WoaBV0aSc",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Raleigh, North Carolina, United States"
+      }
+     },
+     {
+      "name": "Gabriela Malancea",
+      "key": "gabriela malancea",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGHRsdQBIbGYGVpevTeyAHjvlCE74hNd9M8",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 2,
+        "year": 2025
+       },
+       "location": "Charlotte, North Carolina, United States"
+      }
+     },
+     {
+      "name": "Klara Gorgees",
+      "key": "klara gorgees",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAD_I7icB11Mx2MGd0JNGbM_Dxh0cpn_mWz4",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 9,
+        "year": 2023
+       },
+       "location": "Sterling Heights, Michigan, United States"
+      }
+     },
+     {
+      "name": "Jessica Milo",
+      "key": "jessica milo",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAD11llkBgG0xOwzUDTyiD-n2bCjcNo7JgCo",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "United States"
+      }
+     },
+     {
+      "name": "Cynthia Pacheco",
+      "key": "cynthia pacheco",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAFc8d0kBCM1G_GQy6DTzXjMUG6v8Cgc2xGc",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "North Carolina, United States"
+      }
+     },
+     {
+      "name": "Jessica Vesta",
+      "key": "jessica vesta",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAFa6r8IBCbYu4hCywEK97xMqFtLGVjumfbY",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Concord, North Carolina, United States"
+      }
+     },
+     {
+      "name": "Nancy Oglesby",
+      "key": "nancy oglesby",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAb8FBYBCzagIEdccIp6K6mE9uM25VlpTDE",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Charlotte, North Carolina, United States"
+      }
+     },
+     {
+      "name": "Karla Crenshaw",
+      "key": "karla crenshaw",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAALJ8EIBnEIWed3fkXQ93Rw_PrHlPUuLxzQ",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Columbus, Ohio, United States"
+      }
+     },
+     {
+      "name": "Ola Mercer",
+      "key": "ola mercer",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAABPXw_oB_NkwwNJZGVmQ2mjTb1gLDcQzdLs",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Mentor, Ohio, United States"
+      }
+     },
+     {
+      "name": "Skyy Diaz",
+      "key": "skyy diaz",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAFohtnEBg5nGLBz_IPY93bQbC3Y0tie1wd4",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Wake Forest, North Carolina, United States"
+      }
+     },
+     {
+      "name": "Paulette Simons",
+      "key": "paulette simons",
+      "title": "Senior Leasing Specialist",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAgQodMBMcPnhQVl174slJo8iLPcsSMW_ZY",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 7,
+        "year": 2014
+       },
+       "location": "Youngstown, Ohio, United States"
+      }
+     },
+     {
+      "name": "Janice Cumbie",
+      "key": "janice cumbie",
+      "title": "Manager",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "jcumbie@gciresidential.com",
+      "email_confidence": 99,
+      "extra": {
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Alisha Halls",
+      "key": "alisha halls",
+      "title": "Vice President-SE",
+      "linkedin": "https://www.linkedin.com/in/alishahalls",
+      "vendors": [
+       "quickenrich",
+       "harvest"
+      ],
+      "email": "ahalls@gciresidential.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-22",
+       "location": "Beachwood",
+       "start": {
+        "month": 6,
+        "year": 2021
+       }
+      }
+     },
+     {
+      "name": "Joey Danahy",
+      "key": "joey danahy",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/joey-danahy-b1a096254",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "jdanahy@gciresidential.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Beachwood"
+      }
+     },
+     {
+      "name": "Bruce Juergens",
+      "key": "bruce juergens",
+      "title": "Treasurer",
+      "linkedin": "https://www.linkedin.com/in/bruce-juergens-36a31189",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Beachwood"
+      }
+     },
+     {
+      "name": "Kaylee Olszewski",
+      "key": "kaylee olszewski",
+      "title": "Resident Services Specialist",
+      "linkedin": "https://www.linkedin.com/in/kaylee-olszewski-5089722a2",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "kolszewski@gciresidential.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Beachwood"
+      }
+     },
+     {
+      "name": "Nicole Wylie",
+      "key": "nicole wylie",
+      "title": "Residential Support Manager",
+      "linkedin": "https://www.linkedin.com/in/nicole-wylie-9b8a56200",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "nwylie@gciresidential.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Beachwood"
+      }
+     },
+     {
+      "name": "Eric Bell",
+      "key": "eric bell",
+      "title": "Principal",
+      "linkedin": "https://www.linkedin.com/in/eric-bell-41588a98",
+      "vendors": [
+       "quickenrich",
+       "harvest"
+      ],
+      "email": "ebell@gciresidential.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Beachwood"
+      }
+     },
+     {
+      "name": "Teresa Rigsbee",
+      "key": "teresa rigsbee",
+      "title": "Manager",
+      "linkedin": "https://www.linkedin.com/in/teresa-rigsbee-7594265b",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "trigsbee@gciresidential.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Beachwood"
+      }
+     },
+     {
+      "name": "Eddy Moncada",
+      "key": "eddy moncada",
+      "title": "Project Manager",
+      "linkedin": "https://www.linkedin.com/in/eddy-moncada-cgc-mba-b888bb39",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "emoncada@gciresidential.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Beachwood"
+      }
+     },
+     {
+      "name": "Jose Montes",
+      "key": "jose montes",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/jose-montes-63b470205",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "jmontes@gciresidential.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Beachwood"
+      }
+     },
+     {
+      "name": "Kyle Toth",
+      "key": "kyle toth",
+      "title": "Operations Specialist",
+      "linkedin": "https://www.linkedin.com/in/sciguykai",
+      "vendors": [
+       "quickenrich",
+       "harvest"
+      ],
+      "email": "ktoth@gciresidential.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Beachwood",
+       "start": {
+        "month": 9,
+        "year": 2024
+       }
+      }
+     },
+     {
+      "name": "Victoria Mangeac",
+      "key": "victoria mangeac",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/victoria-mangeac-4312531b1",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "vmangeac@gciresidential.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Beachwood"
+      }
+     },
+     {
+      "name": "Danielle Wood",
+      "key": "danielle wood",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/danielle-wood-671082232",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "dwood@gciresidential.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Beachwood"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "not needed"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 38,
+      "emails": 3
+     },
+     "hunter": {
+      "people": 1,
+      "emails": 1
+     },
+     "quickenrich": {
+      "people": 12,
+      "emails": 11
+     }
+    },
+    "kept": 48,
+    "dropped_non_target": 37,
+    "name_twins_merged": 6,
+    "raw_rows": 91,
+    "gap_levels_asked": [],
+    "company": {
+     "li_name": "Goldberg Companies | GCI Residential",
+     "li_website": "https://www.gciresidential.com/",
+     "li_employees": 187,
+     "hunter_pattern": "{f}{last}",
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.1362,
+   "calls": 12,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90313,
+     "p95_ms": 90313
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1525,
+     "p95_ms": 1525
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 2,
+     "usd": 0.1,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 5221,
+     "p95_ms": 5221
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1061,
+     "p95_ms": 1061
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 983,
+     "p95_ms": 983
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 924,
+     "p95_ms": 924
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2824,
+     "p95_ms": 2824
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2479,
+     "p95_ms": 2479
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 833,
+     "p95_ms": 833
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 2,
+     "usd": 0.0097,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 886,
+     "p95_ms": 886
+    }
+   }
+  }
+ }
+}

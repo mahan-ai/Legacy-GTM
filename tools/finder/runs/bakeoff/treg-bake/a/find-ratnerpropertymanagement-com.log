@@ -1,0 +1,14 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 0  stopped 5  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 11  passed 11  stopped 0  BALANCED
+label  arrived 11  passed 4  stopped 7  BALANCED
+merge  arrived 4  passed 4  stopped 0  BALANCED
+cap  arrived 4  passed 4  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (5)  pull:ratnerpropertymanagement.com:E, pull:ratnerpropertymanagement.com:L, pull:ratnerpropertymanagement.com:A, pull:ratnerpropertymanagement.com:O, pull:ratnerpropertymanagement.com:X
+-- label stopped, by reason --
+  label:not_target  (7)  web:ratnerpropertymanagement.com:arely-castillo, web:ratnerpropertymanagement.com:anna-farr, web:ratnerpropertymanagement.com:shanina-chayempour, web:ratnerpropertymanagement.com:emily-montoya, web:ratnerpropertymanagement.com:jacob-ratnerstauber
+[find] 4 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-ratnerpropertymanagement-com-people.csv

@@ -1,0 +1,387 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-a-find-burkentinerentals-com",
+ "label": "treg-bake-a-find-burkentinerentals-com",
+ "started": "2026-10-13T13:14:17Z",
+ "ended": "2026-10-13T13:16:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.535
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:burkentinerentals.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:burkentinerentals.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:burkentinerentals.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:burkentinerentals.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 15.394
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:burkentinerentals.com",
+     "reason": "website:redirected",
+     "detail": "burkentine.com"
+    }
+   ],
+   "seconds": 66.325
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "xr:burkentinerentals.com:2",
+     "reason": "extract:duplicate",
+     "detail": "MICHAEL BURKENTINE / Owner"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.029
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:burkentinerentals.com:ACwAACWdMeIBOB4DVACgn2TesL6kCdOlXRsoUts",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAABU_A6EB9LjSeVJ_KcPQJi0aqq5yX01kGnY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAABnzwVcB9r1ca0HscH4M4kcEuFIBkBTfEr8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAD8o0AQBxUWbuB9nonq5xb3PeU_-cNqLf6o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAGN2t0ABjlyvpnB7YoTezGSSNu4q1BSCpgo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAFykOfABJJkIzyHpw65YSIi3r3hSyCWHR4g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAFUYpcABeCTgBIctCKInvojL-cenVRCaDh8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAABOWpksB_shG5LUN4-1FmebEkmU0it86oDE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAAJF6bABh4xT5DylRVk7tI0T2zfP8n3tSwU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAABL8TYcB17cV2di_SuhJ62qLrxoWCdYQUf0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management "
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAA8ZE1QBSQuUeVXRbtwbNOf7PiRJrn99gko",
+     "reason": "label:not_target",
+     "detail": "Vice President of Land Acquisition and Development "
+    },
+    {
+     "id": "web:burkentinerentals.com:colby-swartz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:burkentinerentals.com:jesse-snyder",
+     "reason": "label:not_target",
+     "detail": "VP of Asset Management"
+    },
+    {
+     "id": "web:burkentinerentals.com:josh-fry",
+     "reason": "label:not_target",
+     "detail": "VP of Development & Construction"
+    },
+    {
+     "id": "web:burkentinerentals.com:matt-flickinger",
+     "reason": "label:not_target",
+     "detail": "VP of Land Development & Entitlement"
+    },
+    {
+     "id": "web:burkentinerentals.com:ray-grudi",
+     "reason": "label:not_target",
+     "detail": "VP of Finance & Accounting"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:burkentinerentals.com:ACwAACWdMeIBOB4DVACgn2TesL6kCdOlXRsoUts",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAABU_A6EB9LjSeVJ_KcPQJi0aqq5yX01kGnY",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Builders"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAABnzwVcB9r1ca0HscH4M4kcEuFIBkBTfEr8",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAD8o0AQBxUWbuB9nonq5xb3PeU_-cNqLf6o",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Properties"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAGN2t0ABjlyvpnB7YoTezGSSNu4q1BSCpgo",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAFykOfABJJkIzyHpw65YSIi3r3hSyCWHR4g",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAFUYpcABeCTgBIctCKInvojL-cenVRCaDh8",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAABOWpksB_shG5LUN4-1FmebEkmU0it86oDE",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    }
+   ],
+   "seconds": 26.981
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1065,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00101,
+  "total_usd": 0.1145,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.1145,
+  "usd_per_person": 0.0286
+ },
+ "timings": {
+  "total_seconds": 113.265,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 4.535,
+   "linkedin": 15.394,
+   "website": 66.325,
+   "extract": 0.029,
+   "label": 26.981,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-burkentinerentals-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-burkentinerentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1145,
+   "by_kind": {
+    "persona_profile": 0.1065,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000414,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "burkentinerentals.com",
+    "record_id": "70cd42d7-9911-40a9-a9bd-d4187b47973a",
+    "identity": {
+     "attio_name": "Burkentine Property Management",
+     "site_name": "Burkentine",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/burkentine-builders",
+     "linkedin": "https://www.linkedin.com/company/burkentine-builders",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://burkentine.com/",
+     "https://burkentine.com/who-we-are/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

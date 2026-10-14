@@ -1,0 +1,16 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 3  stopped 2  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 1  passed 0  stopped 1  BALANCED
+label  arrived 10  passed 3  stopped 7  BALANCED
+merge  arrived 3  passed 3  stopped 0  BALANCED
+cap  arrived 3  passed 3  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (2)  pull:fbs-pm.com:A, pull:fbs-pm.com:O
+-- extract stopped, by reason --
+  extract:title_not_near_name  (1)  xr:fbs-pm.com:0
+-- label stopped, by reason --
+  label:not_target  (7)  li:fbs-pm.com:ACwAACX-VVQB5aETs4W1fPiQr8JMz7DXlqia1GU, li:fbs-pm.com:melissa-demarco-a271694b, tw:fbs-pm.com:lucinda-lilley, li:fbs-pm.com:valerie-higgins-b574a061, li:fbs-pm.com:stephen-beitinger-arm-76735b98
+[find] 3 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-fbs-pm-com-people.csv

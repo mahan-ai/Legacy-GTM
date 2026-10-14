@@ -1,0 +1,18 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 2  stopped 3  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 10  passed 10  stopped 0  BALANCED
+label  arrived 28  passed 13  stopped 15  BALANCED
+merge  arrived 13  passed 10  stopped 3  BALANCED
+cap  arrived 10  passed 10  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (3)  pull:fortispropertygroup.com:L, pull:fortispropertygroup.com:A, pull:fortispropertygroup.com:O
+-- label stopped, by reason --
+  label:not_target  (13)  li:fortispropertygroup.com:ACwAAAQIjnYBXLeIiaXiiHaaIN3WULIULYbpEtc, li:fortispropertygroup.com:ACwAAChiIBIBEVpD5kbeH5B8_88TXeQ53ypkLRU, li:fortispropertygroup.com:mark-m-9462aa71, li:fortispropertygroup.com:rick-capelluto, li:fortispropertygroup.com:mark-conachen-b0784862
+  label:title_noise  (1)  li:fortispropertygroup.com:denise-antell-827621111
+  label:board_or_advisor  (1)  web:fortispropertygroup.com:louis-kestenbaum
+-- merge stopped, by reason --
+  merge:duplicate  (3)  web:fortispropertygroup.com:joel-kestenbaum, web:fortispropertygroup.com:terrence-storey, web:fortispropertygroup.com:tom-palazzo
+[find] 10 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-fortispropertygroup-com-people.csv

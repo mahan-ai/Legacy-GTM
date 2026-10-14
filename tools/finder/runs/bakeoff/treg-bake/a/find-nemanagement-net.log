@@ -1,0 +1,14 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 5  stopped 0  BALANCED
+website  arrived 1  passed 0  stopped 1  BALANCED
+extract  arrived 0  passed 0  stopped 0  BALANCED
+label  arrived 15  passed 12  stopped 3  BALANCED
+merge  arrived 12  passed 12  stopped 0  BALANCED
+cap  arrived 12  passed 12  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- website stopped, by reason --
+  website:no_people  (1)  site:nemanagement.net
+-- label stopped, by reason --
+  label:not_target  (3)  li:nemanagement.net:ACwAAAww7uYB-9964wrW9YDVVqX1VrWkmOlc9GM, li:nemanagement.net:ACwAAAo8zkYBMzB-GntthG57IPBT8uyNQ5chvLU, li:nemanagement.net:ACwAAAp3sqoBRJDBZhhTPyeihGK7xjY--l-eW2A
+[find] 12 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-nemanagement-net-people.csv

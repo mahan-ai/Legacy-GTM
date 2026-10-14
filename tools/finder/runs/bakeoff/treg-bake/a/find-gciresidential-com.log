@@ -1,0 +1,17 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 5  stopped 0  BALANCED
+website  arrived 1  passed 0  stopped 1  BALANCED
+extract  arrived 0  passed 0  stopped 0  BALANCED
+label  arrived 32  passed 24  stopped 8  BALANCED
+merge  arrived 24  passed 21  stopped 3  BALANCED
+cap  arrived 21  passed 21  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- website stopped, by reason --
+  website:no_people  (1)  site:gciresidential.com
+-- label stopped, by reason --
+  label:not_target  (7)  li:gciresidential.com:ACwAACAPqh0BEiWg14AwYTBuX_nZ98-NHsGo1lo, li:gciresidential.com:ACwAAAM1Fr4B0jqjqKUoe1NRKmD4NXjILW0dHhQ, li:gciresidential.com:ACwAAAFZGdABih-ayYu2S_TpPDQiJZy3MO0NPZQ, li:gciresidential.com:ACwAAAKKzA0BfVvFeUNmGuEGurEwlKzX__FPGJ0, li:gciresidential.com:ACwAABSlFPcBoJ0QQCScTJAefPYGJoh7UIzF8VU
+  label:title_noise  (1)  li:gciresidential.com:ACwAADawriUB9LQZjAORyDCrKGc_pzCd91mXiho
+-- merge stopped, by reason --
+  merge:duplicate  (3)  li:gciresidential.com:ACwAAAkjPQYBCuZmBolQ6FB1biDS--GdAXz9VcY, li:gciresidential.com:ACwAAAPIKaIBqALbPiT9W1DHXN4-f0WoaBV0aSc, li:gciresidential.com:ACwAACEdV8UBJ96A2ebeWSyl3hNo2zJiwXuL0Wc
+[find] 21 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-gciresidential-com-people.csv

@@ -1,0 +1,28 @@
+[contact] WARNING: icypeas did not answer 1 lookup(s) (0 refused, 1 error), first: http_200: still IN_PROGRESS after 60s of polling, search hNeINaEBMJ6yNOJyXc_x. Never read as a miss: those picks went on to the next vendor
+pick  arrived 151  passed 149  stopped 2  BALANCED
+recheck  arrived 4  passed 4  stopped 0  BALANCED
+convention  arrived 145  passed 2  stopped 143  BALANCED
+finders  arrived 143  passed 98  stopped 45  BALANCED
+verify  arrived 100  passed 95  stopped 5  BALANCED
+refind  arrived 4  passed 0  stopped 4  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 149  passed 97  stopped 52  BALANCED
+write  arrived 151  passed 151  stopped 0  BALANCED
+queue  arrived 97  passed 97  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (2)  bake-a-0068, bake-a-0075
+-- convention stopped, by reason --
+  convention:no_pattern  (138)  bake-a-0000, bake-a-0001, bake-a-0002, bake-a-0003, bake-a-0004
+  convention:not_verified  (5)  bake-a-0019, bake-a-0020, bake-a-0023, bake-a-0027, bake-a-0028
+-- finders stopped, by reason --
+  finder:not_found  (45)  bake-a-0002, bake-a-0004, bake-a-0006, bake-a-0014, bake-a-0015
+-- verify stopped, by reason --
+  verify:invalid  (5)  bake-a-0072, bake-a-0097, bake-a-0091, bake-a-0100, bake-a-0076
+-- refind stopped, by reason --
+  finder:not_found  (4)  bake-a-0072, bake-a-0097, bake-a-0091, bake-a-0100
+-- outcome stopped, by reason --
+  contact:not_found  (45)  bake-a-0002, bake-a-0004, bake-a-0006, bake-a-0014, bake-a-0015
+  contact:email_taken  (2)  bake-a-0010, bake-a-0084
+  contact:invalid  (5)  bake-a-0072, bake-a-0076, bake-a-0091, bake-a-0097, bake-a-0100
+[bakeoff a] contact exit 0
+[bakeoff a] result tools/finder/runs/bakeoff/treg-bake/a/result.json

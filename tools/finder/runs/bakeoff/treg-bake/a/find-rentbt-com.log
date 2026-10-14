@@ -1,0 +1,16 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 4  stopped 1  BALANCED
+website  arrived 1  passed 0  stopped 1  BALANCED
+extract  arrived 0  passed 0  stopped 0  BALANCED
+label  arrived 10  passed 4  stopped 6  BALANCED
+merge  arrived 4  passed 4  stopped 0  BALANCED
+cap  arrived 4  passed 4  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (1)  pull:rentbt.com:O
+-- website stopped, by reason --
+  website:no_people  (1)  site:rentbt.com
+-- label stopped, by reason --
+  label:not_target  (6)  li:rentbt.com:ACwAADSFBRABNbjjk0jagmgksK72mD-Lr9HKP0A, li:rentbt.com:ACwAABz-e2gB-Ts3Jwfq6ZyiShDP87dnXCSUS5k, li:rentbt.com:ACwAACw7paMB7KiyTkT27A2vNX2ODo6h-DvYFJU, li:rentbt.com:ACwAACa6OIgBKy87Fo8MpJgeZpkEZp0DtDcjAbo, li:rentbt.com:ACwAACG_rvAB4VPA-uyzmFP5tE_1WEv9oLd21RI
+[find] 4 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-rentbt-com-people.csv

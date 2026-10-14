@@ -1,0 +1,17 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 3  stopped 2  BALANCED
+website  arrived 1  passed 0  stopped 1  BALANCED
+extract  arrived 0  passed 0  stopped 0  BALANCED
+label  arrived 35  passed 9  stopped 26  BALANCED
+merge  arrived 9  passed 9  stopped 0  BALANCED
+cap  arrived 9  passed 9  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (2)  pull:rentbt.com:L, pull:rentbt.com:O
+-- website stopped, by reason --
+  website:no_people  (1)  site:rentbt.com
+-- label stopped, by reason --
+  label:not_target  (23)  li:rentbt.com:ACwAAAFjQb8BclT9KejR-DrbfwkafBfVwjkzFWc, li:rentbt.com:tammyreaves0701, li:rentbt.com:karly-booth-51592128a, li:rentbt.com:gabriel-vargas-318074127, li:rentbt.com:tami-gallagher-134a50195
+  label:different_company  (3)  li:rentbt.com:jesserfeldman, li:rentbt.com:matt-joyce-34257213b, li:rentbt.com:alex-du-bois-a03388171
+[find] 9 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-rentbt-com-people.csv

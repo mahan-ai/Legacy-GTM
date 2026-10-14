@@ -1,0 +1,319 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-precheck",
+ "label": "treg-bake-precheck",
+ "started": "2026-10-13T12:55:04Z",
+ "ended": "2026-10-13T12:58:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 36,
+   "passed": 36,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 36,
+   "passed": 34,
+   "stopped": [
+    {
+     "id": "acct:forrentcleveland.com",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (403); attio name shares no word with 'forrentcleveland'; searched again later, not binned (try 1 of 3)"
+    },
+    {
+     "id": "acct:rtresi.com",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (403); attio name shares no word with 'rtresi'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "flags": [],
+   "seconds": 63.66
+  },
+  {
+   "name": "icp",
+   "arrived": 34,
+   "passed": 27,
+   "stopped": [
+    {
+     "id": "acct:manhattanskyline.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"utilize exclusive brokers/agents in connection with all rentals of real property\""
+    },
+    {
+     "id": "acct:ll-holding.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Current portfolio includes such current and future icons as 425 Park Avenue, 390 Madison Avenue, Terminal Warehouse, and Wynwood Plaza.\""
+    },
+    {
+     "id": "acct:gildredco.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"well-managed and carefully maintained portfolio of business and industrial parks throughout Southern California\""
+    },
+    {
+     "id": "acct:indusrt.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"A Leading Logistics Owner and Developer\""
+    },
+    {
+     "id": "acct:burnham-ward.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"full-service commercial real estate investment and development company\""
+    },
+    {
+     "id": "acct:wrsrealestate.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"full-service commercial real estate development and investment firm\""
+    },
+    {
+     "id": "acct:northrockre.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Comprehensive brokerage, development, and asset management solutions for commercial real estate clients.\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:burkentinerentals.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Burkentine offers townhomes, apartments, and single-family homes for rent within our communities.\""
+    },
+    {
+     "id": "acct:fortispropertygroup.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:henryturley.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:boyle.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:eaglerockproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"providing the best in apartment homes\""
+    },
+    {
+     "id": "acct:hillsproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"comprehensive real estate firm in property management, development, and construction\""
+    },
+    {
+     "id": "acct:risere.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:lumapm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"LUMA Residential manages and transforms a broad array of apartment communities\""
+    },
+    {
+     "id": "acct:paramountassets.com",
+     "reason": "icp:in_icp",
+     "detail": "\"offering a one-stop solution for property services. In residential and commercial.\""
+    },
+    {
+     "id": "acct:gciresidential.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:nemanagement.net",
+     "reason": "icp:in_icp",
+     "detail": "\"traditional apartment homes\""
+    },
+    {
+     "id": "acct:westwoodresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:urbanamerican.net",
+     "reason": "icp:in_icp",
+     "detail": "\"owner and operator of multifamily properties\""
+    },
+    {
+     "id": "acct:phoenix-ri.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Real Estate Development and Property Management\""
+    },
+    {
+     "id": "acct:fbs-pm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:jmrealty.org",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:successrealtyrentals.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:ratnerpropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:zakhemrealestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Zakhem Property Management offers property management services for apartment buildings, single-family homes, duplexes, triplexes, condominiums and townhomes throughout the Denver Metro area.\""
+    },
+    {
+     "id": "acct:highgates.com",
+     "reason": "icp:in_icp",
+     "detail": "\"from acquisition to leasing, is managed with care and precision\""
+    },
+    {
+     "id": "acct:metesbounds.com",
+     "reason": "icp:in_icp",
+     "detail": "\"oversees the daily operations of numerous residential apartments\""
+    },
+    {
+     "id": "acct:dlrproperties.net",
+     "reason": "icp:in_icp",
+     "detail": "\"Commercial and Residential Property Management\""
+    },
+    {
+     "id": "acct:goaltos.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We offer our management services for everything from small condos to large apartment buildings and everything in between.\""
+    },
+    {
+     "id": "acct:rentbt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Browse Apartments\""
+    },
+    {
+     "id": "acct:surewaypropertymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"SureWay Property Management is a licensed residential rental property management company serving landlords and real estate investors throughout New Jersey and Pennsylvania.\""
+    },
+    {
+     "id": "acct:quasarrealestate.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:brownstonenyc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"BNYC manages financing, acquisition, renovation, sales, and property management with an internal team\""
+    }
+   ],
+   "seconds": 86.854
+  }
+ ],
+ "cost": {
+  "total_usd": 0.005388,
+  "llm_usd": 0.005388,
+  "accounts": 36
+ },
+ "timings": {
+  "total_seconds": 150.514,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 63.66,
+   "icp": 86.854
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "tools/finder/runs/bakeoff/treg-bake/2026-10-13-treg-bake-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 34,
+    "retry": 2
+   },
+   "linkedin_actions": {
+    "keep": 35,
+    "none": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [
+    {
+     "domain": "forrentcleveland.com",
+     "attio_name": "Integrity Realty Group",
+     "detail": "homepage not read (403); attio name shares no word with 'forrentcleveland'; searched again later, not binned (try 1 of 3)"
+    },
+    {
+     "domain": "rtresi.com",
+     "attio_name": "Red Tail Residential",
+     "detail": "homepage not read (403); attio name shares no word with 'rtresi'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "confirmed_by": {
+    "attio_name": 33,
+    "none": 2,
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 26,
+   "verdicts": {
+    "in_icp": 17,
+    "unclear": 2,
+    "out_not_pm": 1,
+    "out_commercial": 6
+   },
+   "not_asked": {
+    "icp_status set": 5,
+    "no text": 3
+   },
+   "out": [
+    {
+     "domain": "manhattanskyline.com",
+     "verdict": "out_not_pm",
+     "evidence": "utilize exclusive brokers/agents in connection with all rentals of real property"
+    },
+    {
+     "domain": "ll-holding.com",
+     "verdict": "out_commercial",
+     "evidence": "Current portfolio includes such current and future icons as 425 Park Avenue, 390 Madison Avenue, Terminal Warehouse, and Wynwood Plaza."
+    },
+    {
+     "domain": "gildredco.com",
+     "verdict": "out_commercial",
+     "evidence": "well-managed and carefully maintained portfolio of business and industrial parks throughout Southern California"
+    },
+    {
+     "domain": "indusrt.com",
+     "verdict": "out_commercial",
+     "evidence": "A Leading Logistics Owner and Developer"
+    },
+    {
+     "domain": "burnham-ward.com",
+     "verdict": "out_commercial",
+     "evidence": "full-service commercial real estate investment and development company"
+    },
+    {
+     "domain": "wrsrealestate.com",
+     "verdict": "out_commercial",
+     "evidence": "full-service commercial real estate development and investment firm"
+    },
+    {
+     "domain": "northrockre.com",
+     "verdict": "out_commercial",
+     "evidence": "Comprehensive brokerage, development, and asset management solutions for commercial real estate clients."
+    }
+   ],
+   "usd": 0.005388,
+   "cap_usd": 0.5
+  }
+ }
+}

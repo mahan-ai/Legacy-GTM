@@ -1,0 +1,1182 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-rentbt-com",
+ "label": "treg-bake-b-find-rentbt-com",
+ "started": "2026-10-13T13:20:47Z",
+ "ended": "2026-10-13T13:23:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.638
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:rentbt.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rentbt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 120.18
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:rentbt.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 30.259
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 35,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:rentbt.com:ACwAAAFjQb8BclT9KejR-DrbfwkafBfVwjkzFWc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:jesserfeldman",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:matt-joyce-34257213b",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:tammyreaves0701",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:karly-booth-51592128a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:gabriel-vargas-318074127",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:tami-gallagher-134a50195",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:reino-kerwin-gabriel-adaza-iii-661130120",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:lauren-orozco-08913b133",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:taylor-jayne-fairman-93b265209",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:haley-gonzaba-05152b122",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:christopher-henderson-b1b059215",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:marcelo-orozco-43648424a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:david-gross-31b73a232",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:maximino-antonio-iv-t-a4084517a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:hannah-grace-kimura-b485b4203",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:daniel-rowen-agustin-1976b3239",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:tiffany-tran-475099171",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:sakshiverma32",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:jacob-colacion",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:alex-du-bois-a03388171",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:ngisidro",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:christielepage",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:bituinevia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:jacobrivas-",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentbt.com:garrett-maddex",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentbt.com:matt-joyce-34257213b",
+     "reason": "label:company_mismatch",
+     "detail": "Stockyards Brick & Timber"
+    }
+   ],
+   "seconds": 34.916
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000776,
+  "total_usd": 0.2454,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.2454,
+  "usd_per_person": 0.0273,
+  "treg_usd": 0.2446
+ },
+ "timings": {
+  "total_seconds": 186.994,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.638,
+   "linkedin": 120.18,
+   "website": 30.259,
+   "extract": 0.0,
+   "label": 34.916,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-rentbt-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-rentbt-com-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-rentbt-com-site-email-facts.json",
+  "site_emails": 5,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2454,
+   "by_kind": {
+    "treg_people": 0.2446,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 22,
+    "distinct_rows": 22,
+    "batches": 1,
+    "answered": 22,
+    "retried": 0,
+    "usd": 0.000611,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rentbt.com",
+    "record_id": "aaa317a5-4de4-4b20-aa4a-21fa83692491",
+    "identity": {
+     "attio_name": "Brick+timber",
+     "site_name": "Brick + Timber",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/brick-timber",
+     "linkedin": "https://www.linkedin.com/company/brick-timber",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 8
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 27
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "rentbt.com": {
+    "people": [
+     {
+      "name": "Sam Holeman",
+      "key": "sam holeman",
+      "title": "Resident Manager",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAFjQb8BclT9KejR-DrbfwkafBfVwjkzFWc",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "year": 2024
+       },
+       "location": "San Francisco, California, United States"
+      }
+     },
+     {
+      "name": "Cinjin Pantaleon",
+      "key": "cinjin pantaleon",
+      "title": "Leasing Agent | Parkmerced",
+      "linkedin": "https://www.linkedin.com/in/ACwAABTY5rMBbaJ-iKGtLLic2-wV8gRS_jgPVRI",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 8,
+        "year": 2026
+       },
+       "location": "Hercules, California, United States"
+      }
+     },
+     {
+      "name": "Shanna Cancino",
+      "key": "shanna cancino",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/scancino",
+      "vendors": [
+       "icypeas",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2024",
+       "headline": "Happiness creator",
+       "location": "San Francisco, United States",
+       "start": {
+        "month": 1,
+        "year": 2024
+       }
+      }
+     },
+     {
+      "name": "Jesse Feldman",
+      "key": "jesse feldman",
+      "title": "Partner",
+      "linkedin": "https://www.linkedin.com/in/jesserfeldman",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "02-2022",
+       "headline": "Partner at Brick & Timber Collective",
+       "location": "San Francisco, United States"
+      }
+     },
+     {
+      "name": "Glenn Gilmore",
+      "key": "glenn gilmore",
+      "title": "Founder",
+      "linkedin": "https://www.linkedin.com/in/glenngilmore",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "08-2013",
+       "headline": "Private Equity \u2022 Real Estate ",
+       "location": "San Francisco, California, United States"
+      }
+     },
+     {
+      "name": "Matt Joyce",
+      "key": "matt joyce",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/matt-joyce-34257213b",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "06-2013",
+       "headline": "--",
+       "location": "Chicago, United States"
+      }
+     },
+     {
+      "name": "Jason Alexander",
+      "key": "jason alexander",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/jasonalexander32",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "harvest"
+      ],
+      "email": "jason@rentbt.com",
+      "email_confidence": null,
+      "extra": {
+       "start_date": "05-2023",
+       "headline": "Real Estate Agent",
+       "location": "San Francisco, California, United States",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "start": {
+        "month": 5,
+        "year": 2023
+       }
+      }
+     },
+     {
+      "name": "Sh'Nea Griggs",
+      "key": "shnea griggs",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/sh-nea-griggs-ba8757139",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2026",
+       "headline": "Leasing consultant/ operations assistant ",
+       "location": "Oakland, California, United States"
+      }
+     },
+     {
+      "name": "Pieter R Vos",
+      "key": "pieter vos",
+      "title": "Residential Sales and Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/pieterrvos",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "pieter@rentbt.com",
+      "email_confidence": 79,
+      "extra": {
+       "start_date": "01-2026",
+       "headline": "Leasing Agent at Brick + Timber in the San Francisco Bay Area | DRE # 02213247",
+       "department": "finance & accounting",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco",
+       "seniority": "Staff",
+       "start": {
+        "month": 1,
+        "year": 2026
+       }
+      }
+     },
+     {
+      "name": "Tammy Reaves",
+      "key": "tammy reaves",
+      "title": "Quality Control Manager",
+      "linkedin": "https://www.linkedin.com/in/tammyreaves0701",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "tammy@rentbt.com",
+      "email_confidence": 99,
+      "extra": {
+       "seniority": "senior",
+       "department": "operations"
+      }
+     },
+     {
+      "name": "Karly Booth",
+      "key": "karly booth",
+      "title": "Revenue Manager",
+      "linkedin": "https://www.linkedin.com/in/karly-booth-51592128a",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "karly@rentbt.com",
+      "email_confidence": 97,
+      "extra": {
+       "seniority": "senior",
+       "department": "management"
+      }
+     },
+     {
+      "name": "Gabriel Vargas",
+      "key": "gabriel vargas",
+      "title": "Quality Control Manager",
+      "linkedin": "https://www.linkedin.com/in/gabriel-vargas-318074127",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "gabriel@rentbt.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "operations"
+      }
+     },
+     {
+      "name": "Tami Gallagher",
+      "key": "tami gallagher",
+      "title": "Revenue Manager",
+      "linkedin": "https://www.linkedin.com/in/tami-gallagher-134a50195",
+      "vendors": [
+       "hunter",
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "tami@rentbt.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "management",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco",
+       "headline": "Manager Revenue Management @ Brick+Timber"
+      }
+     },
+     {
+      "name": "Reino Adaza",
+      "key": "reino adaza",
+      "title": "Team Leader",
+      "linkedin": "https://www.linkedin.com/in/reino-kerwin-gabriel-adaza-iii-661130120",
+      "vendors": [
+       "hunter",
+       "quickenrich"
+      ],
+      "email": "reino@rentbt.com",
+      "email_confidence": 99,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco"
+      }
+     },
+     {
+      "name": "Lauren Orozco",
+      "key": "lauren orozco",
+      "title": "Leasing Project Manager",
+      "linkedin": "https://www.linkedin.com/in/lauren-orozco-08913b133",
+      "vendors": [
+       "hunter",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": "lauren@rentbt.com",
+      "email_confidence": 99,
+      "extra": {
+       "seniority": "senior",
+       "department": "finance & accounting",
+       "headline": "Leasing Manager | DRE Licensed",
+       "location": "Chico, California"
+      }
+     },
+     {
+      "name": "Taylor Fairman",
+      "key": "taylor fairman",
+      "title": "Project Manager",
+      "linkedin": "https://www.linkedin.com/in/taylor-jayne-fairman-93b265209",
+      "vendors": [
+       "hunter",
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "taylor@rentbt.com",
+      "email_confidence": 99,
+      "extra": {
+       "seniority": "senior",
+       "department": "management",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco"
+      }
+     },
+     {
+      "name": "Haley Gonzaba",
+      "key": "haley gonzaba",
+      "title": "Manager",
+      "linkedin": "https://www.linkedin.com/in/haley-gonzaba-05152b122",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "haley@rentbt.com",
+      "email_confidence": 98,
+      "extra": {
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Christopher Henderson",
+      "key": "christopher henderson",
+      "title": "Resident Manager",
+      "linkedin": "https://www.linkedin.com/in/christopher-henderson-b1b059215",
+      "vendors": [
+       "hunter",
+       "quickenrich"
+      ],
+      "email": "chris@rentbt.com",
+      "email_confidence": 98,
+      "extra": {
+       "seniority": "senior",
+       "department": "operations",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "San Francisco"
+      }
+     },
+     {
+      "name": "Sue Caudill",
+      "key": "sue caudill",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/sue-caudill-416b52333",
+      "vendors": [
+       "hunter",
+       "leadmagic",
+       "prospeo",
+       "leadsforge"
+      ],
+      "email": "sue@rentbt.com",
+      "email_confidence": 95,
+      "extra": {
+       "department": "finance & accounting",
+       "seniority": "Staff",
+       "headline": "--",
+       "location": "San Francisco, California"
+      }
+     },
+     {
+      "name": "Marcelo Orozco",
+      "key": "marcelo orozco",
+      "title": "Field Manager",
+      "linkedin": "https://www.linkedin.com/in/marcelo-orozco-43648424a",
+      "vendors": [
+       "hunter",
+       "quickenrich"
+      ],
+      "email": "marcelo@rentbt.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "management",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco"
+      }
+     },
+     {
+      "name": "David Gross",
+      "key": "david gross",
+      "title": "Resident Manager",
+      "linkedin": "https://www.linkedin.com/in/david-gross-31b73a232",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "david@rentbt.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco"
+      }
+     },
+     {
+      "name": "Maximino Antonio",
+      "key": "maximino antonio",
+      "title": "team leader",
+      "linkedin": "https://www.linkedin.com/in/maximino-antonio-iv-t-a4084517a",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "maximino@rentbt.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco"
+      }
+     },
+     {
+      "name": "Jonathan Greer",
+      "key": "jonathan greer",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/jonathandcgreer",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": "jonathan@rentbt.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-10-01",
+       "location": "San Francisco",
+       "seniority": "Staff",
+       "headline": "Leasing Agent at Brick+Timber"
+      }
+     },
+     {
+      "name": "Hannah Kimura",
+      "key": "hannah kimura",
+      "title": "Support Team Lead",
+      "linkedin": "https://www.linkedin.com/in/hannah-grace-kimura-b485b4203",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": "hannah@rentbt.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco",
+       "seniority": "Manager",
+       "headline": "Operations Supervisor"
+      }
+     },
+     {
+      "name": "Daniel Agustin",
+      "key": "daniel agustin",
+      "title": "Accounts Payable II",
+      "linkedin": "https://www.linkedin.com/in/daniel-rowen-agustin-1976b3239",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "daniel@rentbt.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco",
+       "seniority": "Staff",
+       "headline": "AU Accountant | Accounts Payable II"
+      }
+     },
+     {
+      "name": "Tiffany Tran",
+      "key": "tiffany tran",
+      "title": "Move Out Manager",
+      "linkedin": "https://www.linkedin.com/in/tiffany-tran-475099171",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "tiffany@rentbt.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco",
+       "seniority": "Other",
+       "headline": "Senior Administrator at Brick+Timber"
+      }
+     },
+     {
+      "name": "Michelle Stenz",
+      "key": "michelle stenz",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/michelle-stenz-6020b7183",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": "michelle@rentbt.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco",
+       "seniority": "Staff",
+       "headline": "Licensed Real Estate Agent"
+      }
+     },
+     {
+      "name": "Sakshi Verma",
+      "key": "sakshi verma",
+      "title": "Leasing Coordinator",
+      "linkedin": "https://www.linkedin.com/in/sakshiverma32",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": "sakshi@rentbt.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco",
+       "seniority": "Staff",
+       "headline": "Leasing Coordinator at Brick+Timber"
+      }
+     },
+     {
+      "name": "Jacob Colacion",
+      "key": "jacob colacion",
+      "title": "Resident Manager",
+      "linkedin": "https://www.linkedin.com/in/jacob-colacion",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "jacob@rentbt.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "San Francisco",
+       "seniority": "Manager",
+       "headline": "."
+      }
+     },
+     {
+      "name": "Alex du Bois",
+      "key": "alex dubois",
+      "title": "Defezfezf",
+      "linkedin": "https://www.linkedin.com/in/alex-du-bois-a03388171",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "defezfezf chez AGPM 2656 VAN NESS LP"
+      }
+     },
+     {
+      "name": "Nikki Isidro",
+      "key": "nikki isidro",
+      "title": "Compliance Clerk",
+      "linkedin": "https://www.linkedin.com/in/ngisidro",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Treasury Associate"
+      }
+     },
+     {
+      "name": "Christie Lepage",
+      "key": "christie lepage",
+      "title": "Residential Prop",
+      "linkedin": "https://www.linkedin.com/in/christielepage",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Residential Property Manager | Freelance Digital Designer"
+      }
+     },
+     {
+      "name": "Bituin Evia",
+      "key": "bituin evia",
+      "title": "Financial Reporting",
+      "linkedin": "https://www.linkedin.com/in/bituinevia",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Financial Reporting"
+      }
+     },
+     {
+      "name": "Jacob Rivas",
+      "key": "jacob rivas",
+      "title": "Communications Adminstrator",
+      "linkedin": "https://www.linkedin.com/in/jacobrivas-",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Communications Administrator @ Brick+Timber | Exploring Recruitment & Talent Acquisition"
+      }
+     },
+     {
+      "name": "Garrett Maddex",
+      "key": "garrett maddex",
+      "title": "Resident Manager",
+      "linkedin": "https://www.linkedin.com/in/garrett-maddex",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "Experienced Property Manager | Multifamily, Commercial, and Mixed-Use Assets | Driving Efficiency & Tenant Satisfaction"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L3,L2"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 5,
+      "emails": 2
+     },
+     "icypeas": {
+      "people": 7,
+      "emails": 2
+     },
+     "quickenrich": {
+      "people": 16,
+      "emails": 16
+     },
+     "hunter": {
+      "people": 12,
+      "emails": 12
+     },
+     "leadmagic": {
+      "people": 18,
+      "emails": 12
+     },
+     "prospeo": {
+      "people": 7,
+      "emails": 7
+     },
+     "leadsforge": {
+      "people": 2,
+      "emails": 2
+     }
+    },
+    "kept": 35,
+    "dropped_non_target": 87,
+    "name_twins_merged": 7,
+    "raw_rows": 155,
+    "gap_levels_asked": [
+     "L3",
+     "L2"
+    ],
+    "company": {
+     "li_name": "Brick+Timber",
+     "li_website": "http://www.rentbt.com",
+     "li_employees": 81,
+     "hunter_pattern": "{first}",
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.2446,
+   "calls": 13,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90256,
+     "p95_ms": 90256
+    },
+    "findymail.search.employees": {
+     "calls": 2,
+     "usd": 0.0198,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 15836,
+     "p95_ms": 15836
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3067,
+     "p95_ms": 3067
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.05,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2654,
+     "p95_ms": 2654
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0735,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1245,
+     "p95_ms": 1245
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0027,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1039,
+     "p95_ms": 1039
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 871,
+     "p95_ms": 871
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0625,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1667,
+     "p95_ms": 1667
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1977,
+     "p95_ms": 1977
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1781,
+     "p95_ms": 1781
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 2,
+     "usd": 0.0097,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1078,
+     "p95_ms": 1078
+    }
+   }
+  }
+ }
+}

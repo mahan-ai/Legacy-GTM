@@ -1,0 +1,15 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 5  stopped 0  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 30  passed 30  stopped 0  BALANCED
+label  arrived 68  passed 31  stopped 37  BALANCED
+merge  arrived 31  passed 24  stopped 7  BALANCED
+cap  arrived 24  passed 24  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- label stopped, by reason --
+  label:not_target  (35)  li:risere.com:ACwAAEDOTF4BDYhuoI-7iHx4DSFFTLxdLobI9zE, li:risere.com:ACwAAAbhzTEBNYQaLmSPa3sF0lbNHpbxx45FVfg, li:risere.com:ACwAABI4hdsBBXjXuUNoGxR2PVQWr8OGBG-JtdI, li:risere.com:ACwAAAHdLikBmAbeeItq9107Vp4xOX7arClYN24, li:risere.com:ACwAAA2xA-8BhlSSaOsRnEWR32G49gynMVVtlOw
+  label:different_company  (2)  li:risere.com:ACwAAAGMuJkBJoHipgBC6Orodnqcaezzel6P0Oo, li:risere.com:ACwAAF8mCqgBcRJ0sJEeim9pvdEaKz2S_iOLyoM
+-- merge stopped, by reason --
+  merge:duplicate  (7)  web:risere.com:greg-hunter, web:risere.com:ryan-holmes, li:risere.com:ACwAAAHXi7oBzBH6nuLdkby0jUGNyQKBs4BggUU, web:risere.com:greg-blais, web:risere.com:courtney-gordon
+[find] 24 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-risere-com-people.csv

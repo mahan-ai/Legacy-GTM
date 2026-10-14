@@ -1,0 +1,587 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-ratnerpropertymanagement-com",
+ "label": "treg-bake-b-find-ratnerpropertymanagement-com",
+ "started": "2026-10-13T13:18:06Z",
+ "ended": "2026-10-13T13:21:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.718
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:ratnerpropertymanagement.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:ratnerpropertymanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 101.59
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:ratnerpropertymanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 56.107
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.037
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:ratnerpropertymanagement.com:yaakov-subar-27373718a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:dena-palmer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:arely-castillo",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:anna-farr",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:shanina-chayempour",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:emily-montoya",
+     "reason": "label:not_target",
+     "detail": "Lead Maintenance Coordinator"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:irene-howell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:jacob-ratnerstauber",
+     "reason": "label:not_target",
+     "detail": "Assistant Commercial Property Manager"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:noam-abramson",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:eliana-lieberman",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ratnerpropertymanagement.com:adom-ratner-stauber-6070002a",
+     "reason": "label:company_mismatch",
+     "detail": "Ratner Property Management"
+    },
+    {
+     "id": "li:ratnerpropertymanagement.com:adom-ratner-stauber-6070002a",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ratnerpropertymanagement.com:adom-stauber-bb97643",
+     "reason": "label:company_mismatch",
+     "detail": "ratner property management"
+    },
+    {
+     "id": "li:ratnerpropertymanagement.com:adom-stauber-bb97643",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.525
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:ratnerpropertymanagement.com:adom-ratnerstauber",
+     "reason": "merge:duplicate",
+     "detail": "li:ratnerpropertymanagement.com:adom-ratner-stauber-6070002a"
+    },
+    {
+     "id": "web:ratnerpropertymanagement.com:sruli-perlman",
+     "reason": "merge:duplicate",
+     "detail": "li:ratnerpropertymanagement.com:sruli-perlman-829859222"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000865,
+  "total_usd": 0.0425,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0425,
+  "usd_per_person": 0.0085,
+  "treg_usd": 0.0416
+ },
+ "timings": {
+  "total_seconds": 175.977,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.718,
+   "linkedin": 101.59,
+   "website": 56.107,
+   "extract": 0.037,
+   "label": 16.525,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-ratnerpropertymanagement-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-ratnerpropertymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0425,
+   "by_kind": {
+    "treg_people": 0.0416,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000211,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ratnerpropertymanagement.com",
+    "record_id": "a3744ec9-4a3f-49e4-b03e-67656f285e7e",
+    "identity": {
+     "attio_name": "Ratner Property Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ratner-property-management",
+     "linkedin": "https://www.linkedin.com/company/ratner-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.ratnerpropertymanagement.com/team"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "ratnerpropertymanagement.com": {
+    "people": [
+     {
+      "name": "Adom Ratner-Stauber",
+      "key": "adom ratnerstauber",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/adom-ratner-stauber-6070002a",
+      "vendors": [
+       "icypeas",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-1993",
+       "headline": "--",
+       "location": "Los Angeles, California, United States"
+      }
+     },
+     {
+      "name": "Shaya Stauber",
+      "key": "shaya stauber",
+      "title": "CFO",
+      "linkedin": "https://www.linkedin.com/in/shaya-stauber-85bb57132",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Real Estate Investor",
+       "location": "Los Angeles, California, United States"
+      }
+     },
+     {
+      "name": "Sruli Perlman",
+      "key": "sruli perlman",
+      "title": "Chief Executive Officer",
+      "linkedin": "https://www.linkedin.com/in/sruli-perlman-829859222",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2022",
+       "headline": "CEO - Ratner Property Management",
+       "location": "Los Angeles, California, United States",
+       "seniority": "C-Team"
+      }
+     },
+     {
+      "name": "adom stauber",
+      "key": "adom stauber",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/adom-stauber-bb97643",
+      "vendors": [
+       "icypeas",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Owner, ratner property management and Real Estate Specialist",
+       "location": "Los Angeles, California, United States"
+      }
+     },
+     {
+      "name": "Yaakov Subar",
+      "key": "yaakov subar",
+      "title": "Asset manager",
+      "linkedin": "https://www.linkedin.com/in/yaakov-subar-27373718a",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Studio City",
+       "seniority": "Manager",
+       "headline": "Asset manager at Ratner Property Management"
+      }
+     },
+     {
+      "name": "Josh Goranson",
+      "key": "josh goranson",
+      "title": "Director of Leasing & Marketing",
+      "linkedin": "https://www.linkedin.com/in/josh-goranson-072214b3",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Director",
+       "headline": "Leasing Administrator at Ratner Property Management"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L2"
+    },
+    "people_by_vendor": {
+     "icypeas": {
+      "people": 4,
+      "emails": 0
+     },
+     "prospeo": {
+      "people": 3,
+      "emails": 0
+     },
+     "leadmagic": {
+      "people": 3,
+      "emails": 0
+     },
+     "quickenrich": {
+      "people": 1,
+      "emails": 0
+     }
+    },
+    "kept": 6,
+    "dropped_non_target": 8,
+    "name_twins_merged": 0,
+    "raw_rows": 19,
+    "gap_levels_asked": [
+     "L2"
+    ],
+    "company": {
+     "hunter_pattern": null,
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.0416,
+   "calls": 11,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90134,
+     "p95_ms": 90134
+    },
+    "findymail.search.employees": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 8475,
+     "p95_ms": 8475
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2955,
+     "p95_ms": 2955
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1332,
+     "p95_ms": 1332
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 805,
+     "p95_ms": 805
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0015,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1415,
+     "p95_ms": 1415
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1160,
+     "p95_ms": 1160
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0088,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1370,
+     "p95_ms": 1370
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2570,
+     "p95_ms": 2570
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1518,
+     "p95_ms": 1518
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 1,
+     "usd": 0.0048,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 805,
+     "p95_ms": 805
+    }
+   }
+  }
+ }
+}

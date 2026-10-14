@@ -1,0 +1,17 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 2  stopped 3  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 18  passed 18  stopped 0  BALANCED
+label  arrived 20  passed 6  stopped 14  BALANCED
+merge  arrived 6  passed 4  stopped 2  BALANCED
+cap  arrived 4  passed 4  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (3)  pull:goaltos.com:L, pull:goaltos.com:A, pull:goaltos.com:O
+-- label stopped, by reason --
+  label:not_target  (13)  web:goaltos.com:justin-accola, web:goaltos.com:chris-kooij, web:goaltos.com:mark-linden, web:goaltos.com:elizabeth-krejcik, web:goaltos.com:stacy-fredrickson
+  label:title_noise  (1)  web:goaltos.com:claudia-paredes
+-- merge stopped, by reason --
+  merge:duplicate  (2)  web:goaltos.com:arend-accola, web:goaltos.com:mike-kooij
+[find] 4 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-goaltos-com-people.csv

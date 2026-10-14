@@ -1,0 +1,17 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 4  stopped 1  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 10  passed 9  stopped 1  BALANCED
+label  arrived 20  passed 4  stopped 16  BALANCED
+merge  arrived 4  passed 4  stopped 0  BALANCED
+cap  arrived 4  passed 4  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (1)  pull:burkentinerentals.com:O
+-- extract stopped, by reason --
+  extract:duplicate  (1)  xr:burkentinerentals.com:2
+-- label stopped, by reason --
+  label:different_company  (9)  li:burkentinerentals.com:ACwAACWdMeIBOB4DVACgn2TesL6kCdOlXRsoUts, li:burkentinerentals.com:ACwAABU_A6EB9LjSeVJ_KcPQJi0aqq5yX01kGnY, li:burkentinerentals.com:ACwAABnzwVcB9r1ca0HscH4M4kcEuFIBkBTfEr8, li:burkentinerentals.com:ACwAAD8o0AQBxUWbuB9nonq5xb3PeU_-cNqLf6o, li:burkentinerentals.com:ACwAAGN2t0ABjlyvpnB7YoTezGSSNu4q1BSCpgo
+  label:not_target  (7)  li:burkentinerentals.com:ACwAABL8TYcB17cV2di_SuhJ62qLrxoWCdYQUf0, li:burkentinerentals.com:ACwAAA8ZE1QBSQuUeVXRbtwbNOf7PiRJrn99gko, web:burkentinerentals.com:colby-swartz, web:burkentinerentals.com:jesse-snyder, web:burkentinerentals.com:josh-fry
+[find] 4 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-burkentinerentals-com-people.csv

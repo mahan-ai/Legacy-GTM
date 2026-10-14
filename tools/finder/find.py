@@ -142,6 +142,19 @@ def _clients(clients: dict | None, fixtures_dir: str | None, cfg: dict) -> dict:
     return _real_clients()
 
 
+def _people_source(accounts: list[Account], stage, *, clients: dict, config: dict,
+                   budget: Budget, suffix: str = '', stats: dict | None = None):
+    """The `linkedin` station's people source: the four Apify persona pulls
+    (default), or treg's vendors when the run was started `--source treg`
+    (`treg_people.py`, same contract). Nothing else in the run changes."""
+    if clients.get('source') == 'treg':
+        from . import treg_people
+        return treg_people.run_pulls(accounts, stage, treg=clients.get('treg'), config=config,
+                                     budget=budget, suffix=suffix, stats=stats)
+    return pulls_mod.run_pulls(accounts, stage, apify=clients.get('apify'), config=config,
+                               budget=budget, suffix=suffix)
+
+
 # ----------------------------------------------------------------- stations
 
 
@@ -342,8 +355,8 @@ def _repair_step(stage, searched: list[Account], identities: dict[str, Identity]
                        detail=after.detail.rsplit('; ', 1)[-1][:300])
     if not repaired:
         return []
-    records, status = pulls_mod.run_pulls(repaired, stage, apify=clients.get('apify'),
-                                          config=config, budget=budget, suffix=':r')
+    records, status = _people_source(repaired, stage, clients=clients, config=config,
+                                     budget=budget, suffix=':r', stats=clients.get('treg_stats'))
     pull_status.update(status)
     return records
 
@@ -583,6 +596,8 @@ def _cost(budget: Budget, searched: int, people: int) -> dict:
         'people': people,
         'usd_per_account': round(total / searched, 4) if searched else None,
         'usd_per_person': round(total / people, 4) if people else None,
+        # a `--source treg` run's people source (treg_people.py) only
+        **({'treg_usd': round(by_kind['treg_people'], 4)} if 'treg_people' in by_kind else {}),
     }
 
 
@@ -613,7 +628,7 @@ def _refs(accounts_file: str | None, account_domain: str | None) -> list[dict]:
 def find_batch(*, accounts_file: str | None = None, account_domain: str | None = None,
                label: str, cap_usd: float | None = None, fixtures_dir: str | None = None,
                runs_directory: str | None = None, use_model: bool = True,
-               clients: dict | None = None) -> tuple[int, dict]:
+               clients: dict | None = None, source: str = 'linkedin') -> tuple[int, dict]:
     """Runs the nine stations and returns `(exit_code, report)`. Exit 2 is a
     usage error caught before any spend (label already used, bad or
     oversized accounts input); 1 is an unbalanced ledger or an unwritten
@@ -653,7 +668,17 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
     ledger = Ledger('finder', FIND_REASONS, FIND_FLAGS)
     for name in FIND_STAGES:
         ledger.stage(name)
-    c = _clients(clients, fixtures_dir, cfg)
+    c = dict(_clients(clients, fixtures_dir, cfg))
+    if source == 'treg':
+        # the people source is treg's vendors (`treg_people.py`); its calls are
+        # logged beside the run's CSVs, and capped by the run's own budget
+        c['source'] = 'treg'
+        c['treg_stats'] = {}
+        if c.get('treg') is None and not fixtures_dir:
+            from .treg import TregClient
+            c['treg'] = TregClient.from_env(
+                log_path=os.path.join(directory, f'{run_id}-treg-calls.jsonl'),
+                cap_usd=cfg['usd_per_run'])
     model = c.get('model') if use_model else None
 
     searched: list[Account] = []
@@ -681,8 +706,9 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
             ledger.stage('identity'), searched, fetch=c['fetch'], config=cfg,
             unread_before=unread_history(directory), today=date)
         searched = [a for a in searched if a not in binned and a not in retry]
-        li, pull_status = pulls_mod.run_pulls(
-            searched, ledger.stage('linkedin'), apify=c.get('apify'), config=cfg, budget=budget)
+        li, pull_status = _people_source(
+            searched, ledger.stage('linkedin'), clients=c, config=cfg, budget=budget,
+            stats=c.get('treg_stats'))
         li += _repair_step(ledger.stage('linkedin'), searched, identities, homes, pull_status,
                            clients=c, config=cfg, budget=budget, records=li)
         web, site_status = teampage_mod.read_team_pages(
@@ -745,6 +771,10 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         # A replay's unread homepages are never counted as tries (unread_history).
         'fixtures': fixtures_dir,
     }
+    if source == 'treg':
+        extra['source'] = 'treg'
+        extra['treg_accounts'] = c.get('treg_stats') or {}
+        extra['treg_calls'] = c['treg'].summary() if c.get('treg') is not None else None
     report_path, report = report_mod.write_report(
         tool='finder', label=label, ledger=ledger, started=started, ended=_now_iso(),
         cost=_cost(budget, len(searched), len(people)), applied=False, extra=extra,
@@ -998,6 +1028,9 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument('--fixtures', default=None,
                         help='replay mode: every service answers from this directory, no network')
     parser.add_argument('--runs-dir', default=None, dest='runs_dir', help=argparse.SUPPRESS)
+    parser.add_argument('--source', choices=('linkedin', 'treg'), default='linkedin',
+                        help="the linkedin station's people source: the Apify persona pulls "
+                             "(default) or treg's vendors (treg_people.py; needs TREG_TOKEN)")
     parser.add_argument('--no-model', action='store_true', dest='no_model',
                         help='skip the cheap model: team pages are not read and titles the '
                              'rules cannot decide stop label:unclassified')
@@ -1035,7 +1068,7 @@ def main(argv: list[str] | None = None) -> int:
     exit_code, _report = find_batch(
         accounts_file=args.accounts_file, account_domain=args.account, label=args.label,
         cap_usd=args.cap_usd, fixtures_dir=args.fixtures, runs_directory=args.runs_dir,
-        use_model=not args.no_model)
+        use_model=not args.no_model, source=args.source)
     return exit_code
 
 

@@ -1,0 +1,536 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-pilot-a",
+ "label": "treg-pilot-a",
+ "started": "2026-10-13T13:02:03Z",
+ "ended": "2026-10-13T13:04:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.441
+  },
+  {
+   "name": "linkedin",
+   "arrived": 10,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "pull:paramountassets.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:paramountassets.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:surewaypropertymanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:surewaypropertymanagement.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:surewaypropertymanagement.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.863
+  },
+  {
+   "name": "website",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:surewaypropertymanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 77.984
+  },
+  {
+   "name": "extract",
+   "arrived": 31,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "xr:paramountassets.com:11",
+     "reason": "extract:duplicate",
+     "detail": "Deborah Vukek / Human Resources"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.134
+  },
+  {
+   "name": "label",
+   "arrived": 42,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:surewaypropertymanagement.com:ACwAAEc5Fn0BlN8Z-ukaLb-5J7xXCRutm73zlpA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:ACwAACIfTHoBlkwG8MESp_FGftC4rzzcjzDrD50",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:ACwAAC-SQhQBldVwHAorG5WDl9JnbDPbSkvYOgw",
+     "reason": "label:not_target",
+     "detail": "Field Operations Manager"
+    },
+    {
+     "id": "web:paramountassets.com:richard-dunn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:paramountassets.com:howard-berman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:paramountassets.com:joseph-alesso",
+     "reason": "label:not_target",
+     "detail": "Director of Development"
+    },
+    {
+     "id": "web:paramountassets.com:deborah-vukek",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:paramountassets.com:javier-vera",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:paramountassets.com:deborah-romagnolo",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:paramountassets.com:james-snyder",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:paramountassets.com:jeffrey-beyer",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:paramountassets.com:mayura-ramakrishnan",
+     "reason": "label:not_target",
+     "detail": "Director of Corporate Accounting"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:devon-eckman",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:lisa-tucker",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting / Human Resources"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:seth-ratajski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:ken-wolson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:branden-harris",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager / Field Operations Manager"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:tausha-magrum",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:renee-nichols",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:jeanette-foelster",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:walt-stawaris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:colleen-stawaris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:amanda-misnik",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:katie-mastrangelo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:joseph-wright",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:tara-frontino",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:danielle-saunders",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8",
+     "reason": "label:company_mismatch",
+     "detail": "Urban Realty Trends LLC / Paramount Assets"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAdCvrEBLfk1fM_YaFirNVBVYpy_1qpzBh8",
+     "reason": "label:company_mismatch",
+     "detail": "Paramount Property Management Inc"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAdCvrEBLfk1fM_YaFirNVBVYpy_1qpzBh8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:ACwAACIfTHoBlkwG8MESp_FGftC4rzzcjzDrD50",
+     "reason": "label:company_mismatch",
+     "detail": "SureWay  Property Management- PA"
+    }
+   ],
+   "seconds": 30.394
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:paramountassets.com:jeffrey-goldstein",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAAF0tCkBwSLGZV5zKEGhCjpOuexIJwjAA6Y"
+    },
+    {
+     "id": "web:paramountassets.com:samir-guzman",
+     "reason": "merge:duplicate",
+     "detail": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:michael-williams",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:justin-dupont",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:ACwAAEiXkzkBbjDwzUCoBHzrZiSVD8votnrbFsY"
+    },
+    {
+     "id": "web:surewaypropertymanagement.com:mike-didomenico",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypropertymanagement.com:ACwAAAsPsp0Be9a-Xq4aP3kHmB4hNfexr9CNKfc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:paramountassets.com:ACwAAAF0tCkBwSLGZV5zKEGhCjpOuexIJwjAA6Y",
+     "reason": "merge:name_variant",
+     "detail": "Jeffrey Goldstein (web:paramountassets.com:jeffrey-goldstein)"
+    },
+    {
+     "id": "li:paramountassets.com:ACwAAAg0GkgBNYPivv8eSNGq1cYK5QBOlIKGRe8",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of leasing"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0",
+     "reason": "merge:name_variant",
+     "detail": "Michael Williams (web:surewaypropertymanagement.com:michael-williams)"
+    },
+    {
+     "id": "li:surewaypropertymanagement.com:ACwAAAsPsp0Be9a-Xq4aP3kHmB4hNfexr9CNKfc",
+     "reason": "merge:name_variant",
+     "detail": "Mike DiDomenico (web:surewaypropertymanagement.com:mike-didomenico)"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.158,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001873,
+  "total_usd": 0.1599,
+  "accounts_searched": 2,
+  "people": 10,
+  "usd_per_account": 0.0799,
+  "usd_per_person": 0.016
+ },
+ "timings": {
+  "total_seconds": 124.818,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.441,
+   "linkedin": 13.863,
+   "website": 77.984,
+   "extract": 0.134,
+   "label": 30.394,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-pilot/a/2026-10-13-treg-pilot-a-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-pilot/a/2026-10-13-treg-pilot-a-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 1.0,
+   "spent_usd": 0.1599,
+   "by_kind": {
+    "persona_profile": 0.158,
+    "llm_extract": 0.0014,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000468,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 2
+  },
+  "accounts": [
+   {
+    "domain": "paramountassets.com",
+    "record_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+    "identity": {
+     "attio_name": "Paramount Assets",
+     "site_name": "Paramount Assets",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/paramountassets",
+     "linkedin": "https://www.linkedin.com/company/paramountassets",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://paramountassets.com/about/",
+     "https://paramountassets.com/team/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 1
+    }
+   },
+   {
+    "domain": "surewaypropertymanagement.com",
+    "record_id": "aae68bad-8b10-49fd-929f-d2098cb719fe",
+    "identity": {
+     "attio_name": "Sureway Property Management",
+     "site_name": "SureWay Property Management and Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sureway-property-management",
+     "linkedin": "https://www.linkedin.com/company/sureway-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.surewaypropertymanagement.com/about"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 2
+   },
+   "linkedin_actions": {
+    "keep": 2
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 2
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 4,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 5,
+   "linkedin": 4,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 1.0,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

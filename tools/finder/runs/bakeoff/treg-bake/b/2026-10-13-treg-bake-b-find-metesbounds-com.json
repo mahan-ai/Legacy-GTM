@@ -1,0 +1,787 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-metesbounds-com",
+ "label": "treg-bake-b-find-metesbounds-com",
+ "started": "2026-10-13T13:18:34Z",
+ "ended": "2026-10-13T13:21:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.153
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:metesbounds.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:metesbounds.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:metesbounds.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 115.067
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:metesbounds.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 32.187
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:metesbounds.com:ACwAAA27cSwBJrXtcqX4tqAaQuduxm53s7qGFCM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAApdP30B0NDrx4DPNKCkwc6kD41K1uS4Tts",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAAK_9kEBOpkfDt4iG7ZH-OSw9TFdERSWnLk",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAAVDGBsBZm6FLP3GI0O1Kaw7e4CI4anW-Bw",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:jordan-barton-27b0178a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:tess-estrada-8ab7061a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:ashley-zuest-192b5875",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:allison-susee-522502132",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:casandra-schultz-422272162",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:sandra-woodward-000b0b239",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:tim-alex-99a1a4240",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:kathryn-fitzgerald-0264046a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:metesbounds.com:patricia-berg-42637443",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:metesbounds.com:ACwAABLK430B6BzdsBfFv5bLY8aGUSkBbOnVaEc",
+     "reason": "label:company_mismatch",
+     "detail": "Metes & Bounds Management Company"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAABLK430B6BzdsBfFv5bLY8aGUSkBbOnVaEc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAA6aVzIBVell3mDS3r4P_oBeO21IcvBusgE",
+     "reason": "label:company_mismatch",
+     "detail": "Metes & Bounds, Inc."
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAA6aVzIBVell3mDS3r4P_oBeO21IcvBusgE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAApdP30B0NDrx4DPNKCkwc6kD41K1uS4Tts",
+     "reason": "label:company_mismatch",
+     "detail": "Metes & Bounds Valuation Services"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAAav89wBwo-_R8f1ptmfIie1kwmOPm9v-ig",
+     "reason": "label:company_mismatch",
+     "detail": "Metes & Bounds"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAAav89wBwo-_R8f1ptmfIie1kwmOPm9v-ig",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAAK_9kEBOpkfDt4iG7ZH-OSw9TFdERSWnLk",
+     "reason": "label:company_mismatch",
+     "detail": "Metes& Bounds Real Estate"
+    },
+    {
+     "id": "li:metesbounds.com:ACwAAAVDGBsBZm6FLP3GI0O1Kaw7e4CI4anW-Bw",
+     "reason": "label:company_mismatch",
+     "detail": "Metes and Bounds Surveying"
+    }
+   ],
+   "seconds": 30.906
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00068,
+  "total_usd": 0.1528,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.1528,
+  "usd_per_person": 0.0382,
+  "treg_usd": 0.1521
+ },
+ "timings": {
+  "total_seconds": 179.313,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.153,
+   "linkedin": 115.067,
+   "website": 32.187,
+   "extract": 0.0,
+   "label": 30.906,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-metesbounds-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-metesbounds-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1528,
+   "by_kind": {
+    "treg_people": 0.1521,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000477,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "metesbounds.com",
+    "record_id": "a90879e0-472a-4b29-b890-9c320c87b4ac",
+    "identity": {
+     "attio_name": "Metes And Bounds",
+     "site_name": "Metes & Bounds Management Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/metes-and-bounds",
+     "linkedin": "https://www.linkedin.com/company/metes-and-bounds",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "metesbounds.com": {
+    "people": [
+     {
+      "name": "Duncan Susee",
+      "key": "duncan susee",
+      "title": "Chief Executive Officer",
+      "linkedin": "https://www.linkedin.com/in/ACwAABLK430B6BzdsBfFv5bLY8aGUSkBbOnVaEc",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 5,
+        "year": 1997
+       },
+       "location": "Shakopee, Minnesota, United States"
+      }
+     },
+     {
+      "name": "David G Barton",
+      "key": "david barton",
+      "title": "Real Estate Broker",
+      "linkedin": "https://www.linkedin.com/in/ACwAAA27cSwBJrXtcqX4tqAaQuduxm53s7qGFCM",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 2,
+        "year": 1998
+       },
+       "location": "Atlanta Metropolitan Area"
+      }
+     },
+     {
+      "name": "Anne DunningtonSiergiej",
+      "key": "anne dunningtonsiergiej",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/ACwAAA6aVzIBVell3mDS3r4P_oBeO21IcvBusgE",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Philadelphia, Pennsylvania, United States"
+      }
+     },
+     {
+      "name": "Aaron B Chonka",
+      "key": "aaron chonka",
+      "title": "Residential Appraiser/Owner",
+      "linkedin": "https://www.linkedin.com/in/ACwAAApdP30B0NDrx4DPNKCkwc6kD41K1uS4Tts",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 11,
+        "year": 2010
+       },
+       "location": "Scottsdale, Arizona, United States"
+      }
+     },
+     {
+      "name": "Jennifer Archuleta",
+      "key": "jennifer archuleta",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAav89wBwo-_R8f1ptmfIie1kwmOPm9v-ig",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Chama, New Mexico, United States"
+      }
+     },
+     {
+      "name": "Richard Binder",
+      "key": "richard binder",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAK_9kEBOpkfDt4iG7ZH-OSw9TFdERSWnLk",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Edgartown, Massachusetts, United States"
+      }
+     },
+     {
+      "name": "Ralph Heil",
+      "key": "ralph heil",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAVDGBsBZm6FLP3GI0O1Kaw7e4CI4anW-Bw",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Coram, New York, United States"
+      }
+     },
+     {
+      "name": "Jan Susee",
+      "key": "jan susee",
+      "title": "Founder",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "N/A"
+      }
+     },
+     {
+      "name": "Jordan Barton",
+      "key": "jordan barton",
+      "title": "Associate Broker",
+      "linkedin": "https://www.linkedin.com/in/jordan-barton-27b0178a",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "N/A",
+       "seniority": "Staff",
+       "headline": "Associate Broker @ Metes & Bounds Realty"
+      }
+     },
+     {
+      "name": "Tess Estrada",
+      "key": "tess estrada",
+      "title": "Lic Real Estate Broker",
+      "linkedin": "https://www.linkedin.com/in/tess-estrada-8ab7061a",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "N/A"
+      }
+     },
+     {
+      "name": "Ashley Zuest",
+      "key": "ashley zuest",
+      "title": "Compliance Specialist",
+      "linkedin": "https://www.linkedin.com/in/ashley-zuest-192b5875",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Compliance Specialist at Metes and Bounds"
+      }
+     },
+     {
+      "name": "Allison Susee",
+      "key": "allison susee",
+      "title": "Creative Consultant",
+      "linkedin": "https://www.linkedin.com/in/allison-susee-522502132",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Creative Consultant at Self Employed"
+      }
+     },
+     {
+      "name": "Casandra Schultz",
+      "key": "casandra schultz",
+      "title": "Caretaker",
+      "linkedin": "https://www.linkedin.com/in/casandra-schultz-422272162",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Caretaker at Metes and Bounds"
+      }
+     },
+     {
+      "name": "Sandra Woodward",
+      "key": "sandra woodward",
+      "title": "Metes and Bounds",
+      "linkedin": "https://www.linkedin.com/in/sandra-woodward-000b0b239",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Apartment Caretaker at Metes and Bounds"
+      }
+     },
+     {
+      "name": "Tim Alex",
+      "key": "tim alex",
+      "title": "Apartment Maintenances",
+      "linkedin": "https://www.linkedin.com/in/tim-alex-99a1a4240",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Apartment Maintenances at Metes and Bounds"
+      }
+     },
+     {
+      "name": "Kathryn Fitzgerald",
+      "key": "kathryn fitzgerald",
+      "title": "Metes and Bounds",
+      "linkedin": "https://www.linkedin.com/in/kathryn-fitzgerald-0264046a",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "manager at Metes and Bounds"
+      }
+     },
+     {
+      "name": "Patricia Berg",
+      "key": "patricia berg",
+      "title": "Manager",
+      "linkedin": "https://www.linkedin.com/in/patricia-berg-42637443",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "manager at Metes and Bounds"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L3,L2"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 7,
+      "emails": 0
+     },
+     "quickenrich": {
+      "people": 3,
+      "emails": 0
+     },
+     "leadmagic": {
+      "people": 8,
+      "emails": 0
+     },
+     "prospeo": {
+      "people": 1,
+      "emails": 0
+     }
+    },
+    "kept": 17,
+    "dropped_non_target": 34,
+    "name_twins_merged": 2,
+    "raw_rows": 55,
+    "gap_levels_asked": [
+     "L3",
+     "L2"
+    ],
+    "company": {
+     "li_name": "Metes and Bounds",
+     "li_website": "http://metesbounds.com",
+     "li_employees": 45,
+     "hunter_pattern": "{f}{last}",
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.1521,
+   "calls": 12,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90200,
+     "p95_ms": 90200
+    },
+    "findymail.search.employees": {
+     "calls": 2,
+     "usd": 0.0,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 15561,
+     "p95_ms": 15561
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1654,
+     "p95_ms": 1654
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.05,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4136,
+     "p95_ms": 4136
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1006,
+     "p95_ms": 1006
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1610,
+     "p95_ms": 1610
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1414,
+     "p95_ms": 1414
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0413,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1709,
+     "p95_ms": 1709
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.005,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 6290,
+     "p95_ms": 6290
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1019,
+     "p95_ms": 1019
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 1,
+     "usd": 0.0048,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 857,
+     "p95_ms": 857
+    }
+   }
+  }
+ }
+}

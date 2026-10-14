@@ -838,7 +838,8 @@ def _pick_stage(picks, stage, *, people, companies, accounts, holders, today: da
             continue
         stage.pass_on(rid)
         person = PickPerson(account=account, first_name=first, last_name=last,
-                            job_title=Attio.value(record, 'job_title'), record_id=rid)
+                            job_title=Attio.value(record, 'job_title'), record_id=rid,
+                            linkedin=Attio.value(record, 'linkedin'))
         if sendable:
             person.email, person.email_source = email, 'on_file'
         elif pending:

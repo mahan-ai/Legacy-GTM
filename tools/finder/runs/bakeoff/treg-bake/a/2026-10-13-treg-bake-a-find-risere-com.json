@@ -1,0 +1,563 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-a-find-risere-com",
+ "label": "treg-bake-a-find-risere-com",
+ "started": "2026-10-13T13:14:17Z",
+ "ended": "2026-10-13T13:24:22Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 82.977
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:risere.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:risere.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 13.415
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:risere.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:risere.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 472.694
+  },
+  {
+   "name": "extract",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.054
+  },
+  {
+   "name": "label",
+   "arrived": 68,
+   "passed": 31,
+   "stopped": [
+    {
+     "id": "li:risere.com:ACwAAEDOTF4BDYhuoI-7iHx4DSFFTLxdLobI9zE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAAAbhzTEBNYQaLmSPa3sF0lbNHpbxx45FVfg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAABI4hdsBBXjXuUNoGxR2PVQWr8OGBG-JtdI",
+     "reason": "label:not_target",
+     "detail": "Construction Estimator"
+    },
+    {
+     "id": "li:risere.com:ACwAAAGMuJkBJoHipgBC6Orodnqcaezzel6P0Oo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAAAHdLikBmAbeeItq9107Vp4xOX7arClYN24",
+     "reason": "label:not_target",
+     "detail": "Vice President of Information Technology"
+    },
+    {
+     "id": "li:risere.com:ACwAAA2xA-8BhlSSaOsRnEWR32G49gynMVVtlOw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:risere.com:ACwAAAr-y70Bq0-a1y4np3DtbToJSp7H5zC34Ro",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development"
+    },
+    {
+     "id": "li:risere.com:ACwAAAL8fSQBQ3rIUqV9x2BShmrTaiWOo9hXLIM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAAAJPLVABL-YlueXW4BOb3hMzHVrW_B8CpT8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAAAciXY4B4aMIMvJzUTMF16T8X2TH87teNBQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAAAK9TAYBQhPeR4Ho4VPJwKZuOlDkcRudbvI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAAF8mCqgBcRJ0sJEeim9pvdEaKz2S_iOLyoM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:jeremy-doss",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Development"
+    },
+    {
+     "id": "web:risere.com:paul-morgan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:cameron-hooper",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development"
+    },
+    {
+     "id": "web:risere.com:jac-heflin",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:risere.com:eric-heninger",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:risere.com:ben-mclendon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:brandon-spencer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:casey-anderson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:brian-sudduth",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:brad-chilton",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:risere.com:kristy-anderson",
+     "reason": "label:not_target",
+     "detail": "Property Controller"
+    },
+    {
+     "id": "web:risere.com:tesa-spray",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:risere.com:brett-johnson",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:risere.com:mona-vogele",
+     "reason": "label:not_target",
+     "detail": "Director, People and Talent Development"
+    },
+    {
+     "id": "web:risere.com:chris-jackson",
+     "reason": "label:not_target",
+     "detail": "National Facilities Director"
+    },
+    {
+     "id": "web:risere.com:fania-childree",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:carol-seawood",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:marcus-dallas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:ashley-browne",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:charles-vancleave",
+     "reason": "label:not_target",
+     "detail": "Senior Financial Analyst"
+    },
+    {
+     "id": "web:risere.com:bradley-albury",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:risere.com:carla-ashley",
+     "reason": "label:not_target",
+     "detail": "Development Coordinator"
+    },
+    {
+     "id": "web:risere.com:vyron-bernard",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:brendan-giblin",
+     "reason": "label:not_target",
+     "detail": "Construction Project Manager"
+    },
+    {
+     "id": "web:risere.com:robert-kovacs",
+     "reason": "label:not_target",
+     "detail": "Construction Project Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:risere.com:ACwAABBKpiMBCBNFzQNWSLXLrkRmzTRL5j8Ou7A",
+     "reason": "label:company_mismatch",
+     "detail": "RISE Real Estate"
+    },
+    {
+     "id": "li:risere.com:ACwAABBKpiMBCBNFzQNWSLXLrkRmzTRL5j8Ou7A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:risere.com:ACwAACppglUBCiDpNxAndOF7TEqQrrIwEFdQdV4",
+     "reason": "label:company_mismatch",
+     "detail": "Rise estate"
+    },
+    {
+     "id": "li:risere.com:ACwAACppglUBCiDpNxAndOF7TEqQrrIwEFdQdV4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:risere.com:ACwAAAHI53cBKSKIiPO_P1s5x7PFiMKDdMJRd-c",
+     "reason": "label:company_mismatch",
+     "detail": "Rise Real Estate Group"
+    },
+    {
+     "id": "li:risere.com:ACwAAAHI53cBKSKIiPO_P1s5x7PFiMKDdMJRd-c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:risere.com:ACwAAAw7180BwI20zASNXPLqsnjjSIB3GAQH9OA",
+     "reason": "label:company_mismatch",
+     "detail": "Rise Group Real Estate"
+    },
+    {
+     "id": "li:risere.com:ACwAAAw7180BwI20zASNXPLqsnjjSIB3GAQH9OA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:risere.com:ACwAAAwRA5QBEFIo6knYUp1IIA8sUkUrBJhzS_M",
+     "reason": "label:company_mismatch",
+     "detail": "Rise Real Estate"
+    },
+    {
+     "id": "li:risere.com:ACwAAAwRA5QBEFIo6knYUp1IIA8sUkUrBJhzS_M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:risere.com:ACwAAEmpivcB5vSnsrrP9rTa0gy1Yhu69k9A5SM",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:risere.com:ACwAAEC-_0wBUtipgC8EeWz41S-Sj0g68xkA-J4",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:risere.com:ACwAAGBLSeIB7mFxDU2H1zIRPxtO_cpckepU4Zg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:risere.com:ACwAAD8kKFkBQr7SAuOiLR4e-YwOL5gPF4NHmYs",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 33.311
+  },
+  {
+   "name": "merge",
+   "arrived": 31,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "web:risere.com:greg-hunter",
+     "reason": "merge:duplicate",
+     "detail": "li:risere.com:ACwAAAvydUoBqljnhTci2nh8m3_sLW2_04xFp40"
+    },
+    {
+     "id": "web:risere.com:ryan-holmes",
+     "reason": "merge:duplicate",
+     "detail": "li:risere.com:ACwAAEUbiOkBmp5l2hyAMp44qNKlSAMrxt7s-KE"
+    },
+    {
+     "id": "li:risere.com:ACwAAAHXi7oBzBH6nuLdkby0jUGNyQKBs4BggUU",
+     "reason": "merge:duplicate",
+     "detail": "li:risere.com:ACwAABxU8QMB-WQ-v5P76YtQKVq-6fkDV7K4uiY"
+    },
+    {
+     "id": "web:risere.com:greg-blais",
+     "reason": "merge:duplicate",
+     "detail": "li:risere.com:ACwAABxU8QMB-WQ-v5P76YtQKVq-6fkDV7K4uiY"
+    },
+    {
+     "id": "web:risere.com:courtney-gordon",
+     "reason": "merge:duplicate",
+     "detail": "li:risere.com:ACwAAAPog6sBQYlZe_DWrOHir8L83daybDlJc44"
+    },
+    {
+     "id": "li:risere.com:ACwAAEC-_0wBUtipgC8EeWz41S-Sj0g68xkA-J4",
+     "reason": "merge:duplicate",
+     "detail": "li:risere.com:ACwAAEmpivcB5vSnsrrP9rTa0gy1Yhu69k9A5SM"
+    },
+    {
+     "id": "web:risere.com:alana-savoie",
+     "reason": "merge:duplicate",
+     "detail": "li:risere.com:ACwAAAfq6KQB9uy8iBRfofC2pf29cSJfnlGy3KE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:risere.com:ACwAAAHXi7oBzBH6nuLdkby0jUGNyQKBs4BggUU",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:risere.com:ACwAABxU8QMB-WQ-v5P76YtQKVq-6fkDV7K4uiY"
+    },
+    {
+     "id": "li:risere.com:ACwAAEC-_0wBUtipgC8EeWz41S-Sj0g68xkA-J4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:risere.com:ACwAAEmpivcB5vSnsrrP9rTa0gy1Yhu69k9A5SM"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 24,
+   "passed": 24,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.21,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001593,
+  "total_usd": 0.2186,
+  "accounts_searched": 1,
+  "people": 24,
+  "usd_per_account": 0.2186,
+  "usd_per_person": 0.0091
+ },
+ "timings": {
+  "total_seconds": 602.452,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 82.977,
+   "linkedin": 13.415,
+   "website": 472.694,
+   "extract": 0.054,
+   "label": 33.311,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-risere-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-risere-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2186,
+   "by_kind": {
+    "persona_profile": 0.21,
+    "exa_search": 0.007,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 21,
+    "distinct_rows": 21,
+    "batches": 1,
+    "answered": 21,
+    "retried": 0,
+    "usd": 0.000609,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "risere.com",
+    "record_id": "a6b57100-e564-4675-8436-84aef7093c8d",
+    "identity": {
+     "attio_name": "Rise A Real Estate Company",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rise-a-real-estate-company",
+     "linkedin": "https://www.linkedin.com/company/rise-a-real-estate-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 14
+     },
+     "L": {
+      "status": "passed",
+      "people": 8
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://risere.com/about/"
+    ],
+    "people_found": 24,
+    "people_banked": 24,
+    "by_persona": {
+     "C-suite": 9,
+     "Head of operations": 2,
+     "Leasing manager": 8,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 24,
+   "banked": 24,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Head of operations": 2,
+   "Leasing manager": 8,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 19,
+   "linkedin, website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

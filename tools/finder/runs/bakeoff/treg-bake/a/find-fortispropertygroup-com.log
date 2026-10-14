@@ -1,0 +1,19 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 2  stopped 3  BALANCED
+website  arrived 1  passed 0  stopped 1  BALANCED
+extract  arrived 0  passed 0  stopped 0  BALANCED
+label  arrived 8  passed 3  stopped 5  BALANCED
+merge  arrived 3  passed 3  stopped 0  BALANCED
+cap  arrived 3  passed 3  stopped 0  BALANCED
+result  arrived 1  passed 0  stopped 1  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (3)  pull:fortispropertygroup.com:L, pull:fortispropertygroup.com:A, pull:fortispropertygroup.com:O
+-- website stopped, by reason --
+  website:model_error  (1)  site:fortispropertygroup.com
+-- label stopped, by reason --
+  label:not_target  (3)  li:fortispropertygroup.com:ACwAAA8r2sYByzVVY-M0ilRrbJKs7jhr5rApBvA, li:fortispropertygroup.com:ACwAADV1Uk8BAe0-MMQX8e-HwhUL1usUnjJpV94, li:fortispropertygroup.com:ACwAAAQIjnYBXLeIiaXiiHaaIN3WULIULYbpEtc
+  label:title_noise  (2)  li:fortispropertygroup.com:ACwAAAjQSM0BEwwM2APsGOyhtC7ttn8DhRcFUlI, li:fortispropertygroup.com:ACwAABwIxV8BEgrKGNLP82U8-7oFMqh3vwZR_6k
+-- result stopped, by reason --
+  result:source_failed  (1)  acct:fortispropertygroup.com
+[find] 3 people; 0 account(s) marked searched, 1 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-fortispropertygroup-com-people.csv

@@ -1,0 +1,753 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-zakhemrealestate-com",
+ "label": "treg-bake-b-find-zakhemrealestate-com",
+ "started": "2026-10-13T13:18:17Z",
+ "ended": "2026-10-13T13:21:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.726
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:zakhemrealestate.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:zakhemrealestate.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:zakhemrealestate.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 109.804
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.093
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:zakhemrealestate.com:ACwAABnQBeYBmkUd1uWMZBvy1VcDfrtwRBN2_Kw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:zakhemrealestate.com:ACwAAAZHzsYBLec-DnMnL_BokBgMFdMV2Axv6D8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:zakhemrealestate.com:alain-safieddine",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:zakhemrealestate.com:alden-schiller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:zakhemrealestate.com:matthew-oliver",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:zakhemrealestate.com:dino-bardossas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zakhemrealestate.com:ndhlela-tawanda-a499122a5",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zakhemrealestate.com:maryam-nateghi-193523170",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zakhemrealestate.com:serina-lacombe-012b2998",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zakhemrealestate.com:adam-tybor-9a3a49129",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zakhemrealestate.com:andrew-namasaka-528a28212",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zakhemrealestate.com:dino-bardossas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zakhemrealestate.com:alain-safieddine",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zakhemrealestate.com:alden-schiller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zakhemrealestate.com:matthew-oliver",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:zakhemrealestate.com:ACwAABnQBeYBmkUd1uWMZBvy1VcDfrtwRBN2_Kw",
+     "reason": "label:company_mismatch",
+     "detail": "Renteria Real Estate"
+    },
+    {
+     "id": "li:zakhemrealestate.com:ACwAAAZHzsYBLec-DnMnL_BokBgMFdMV2Axv6D8",
+     "reason": "label:company_mismatch",
+     "detail": "Zakhem and Company,"
+    },
+    {
+     "id": "li:zakhemrealestate.com:john-w-zakhem-bb453117",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.935
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:zakhemrealestate.com:john-zakhem",
+     "reason": "merge:duplicate",
+     "detail": "li:zakhemrealestate.com:john-w-zakhem-bb453117"
+    },
+    {
+     "id": "web:zakhemrealestate.com:linda-andrus",
+     "reason": "merge:duplicate",
+     "detail": "li:zakhemrealestate.com:linda-andrus-720-495-4277-433bb147"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000872,
+  "total_usd": 0.093,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.093,
+  "usd_per_person": 0.031,
+  "treg_usd": 0.0921
+ },
+ "timings": {
+  "total_seconds": 173.564,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.726,
+   "linkedin": 109.804,
+   "website": 42.093,
+   "extract": 0.006,
+   "label": 20.935,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-zakhemrealestate-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-zakhemrealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.093,
+   "by_kind": {
+    "treg_people": 0.0921,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000337,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "zakhemrealestate.com",
+    "record_id": "a766011c-ca71-4752-9c0d-db898433bc21",
+    "identity": {
+     "attio_name": "Zakhem Real Estate / Property Management Group",
+     "site_name": "Zakhem Real Estate Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/zakhem-real-estate-property-management",
+     "linkedin": "https://www.linkedin.com/company/zakhem-real-estate-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://zakhemrealestate.com/our-team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "zakhemrealestate.com": {
+    "people": [
+     {
+      "name": "Renee Renteria",
+      "key": "renee renteria",
+      "title": "Broker/Owner ",
+      "linkedin": "https://www.linkedin.com/in/ACwAABnQBeYBmkUd1uWMZBvy1VcDfrtwRBN2_Kw",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2017
+       },
+       "location": "Denver Metropolitan Area"
+      }
+     },
+     {
+      "name": "Gloria Roberts",
+      "key": "gloria roberts",
+      "title": "Office Manager/Personal Assitant to Managing Broker",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAZHzsYBLec-DnMnL_BokBgMFdMV2Axv6D8",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Denver, Colorado, United States"
+      }
+     },
+     {
+      "name": "John w Zakhem",
+      "key": "john zakhem",
+      "title": "Company Owner",
+      "linkedin": "https://www.linkedin.com/in/john-w-zakhem-bb453117",
+      "vendors": [
+       "icypeas",
+       "harvest",
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "05-2017",
+       "headline": "Managing Partner - Champion Diversified Private Equity and Zakhem Real Estate Group",
+       "location": "Denver, Colorado, United States",
+       "start": {
+        "month": 5,
+        "year": 2017
+       },
+       "phone": true,
+       "email_verified_on": "N/A"
+      }
+     },
+     {
+      "name": "Linda Andrus - --",
+      "key": "linda andrus",
+      "title": "Managing Broker",
+      "linkedin": "https://www.linkedin.com/in/linda-andrus-720-495-4277-433bb147",
+      "vendors": [
+       "icypeas",
+       "prospeo",
+       "harvest",
+       "quickenrich",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "04-2015",
+       "headline": "Real Estate Broker at Zakhem Real Estate / Property Management Group",
+       "location": "Denver, Colorado, United States",
+       "start": {
+        "month": 4,
+        "year": 2015
+       },
+       "phone": true,
+       "email_verified_on": "N/A"
+      }
+     },
+     {
+      "name": "Mike Zakhem",
+      "key": "mike zakhem",
+      "title": "Co-Owner",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Denver"
+      }
+     },
+     {
+      "name": "Alain Safieddine",
+      "key": "alain safieddine",
+      "title": "Broker Associate",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Denver"
+      }
+     },
+     {
+      "name": "Alden Schiller",
+      "key": "alden schiller",
+      "title": "Broker Associate",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Denver"
+      }
+     },
+     {
+      "name": "Matthew Oliver",
+      "key": "matthew oliver",
+      "title": "Broker Associate",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Denver"
+      }
+     },
+     {
+      "name": "Dino Bardossas",
+      "key": "dino bardossas",
+      "title": "Broker Associate",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Denver"
+      }
+     },
+     {
+      "name": "Ndhlela Tawanda",
+      "key": "ndhlela tawanda",
+      "title": "Clearing Ajents",
+      "linkedin": "https://www.linkedin.com/in/ndhlela-tawanda-a499122a5",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Other",
+       "headline": "Clearing ajents at Zakhem Real Estate / Property Management Group"
+      }
+     },
+     {
+      "name": "Maryam Nateghi",
+      "key": "maryam nateghi",
+      "title": "Account Manager",
+      "linkedin": "https://www.linkedin.com/in/maryam-nateghi-193523170",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "--"
+      }
+     },
+     {
+      "name": "Serina Lacombe",
+      "key": "serina lacombe",
+      "title": "Property Manager & Real Estate Broker",
+      "linkedin": "https://www.linkedin.com/in/serina-lacombe-012b2998",
+      "vendors": [
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "Property Manager & Real Estate Broker at Zakhem Real Estate / Property Management Group"
+      }
+     },
+     {
+      "name": "Adam Tybor",
+      "key": "adam tybor",
+      "title": "Real Estate Broker Property Management",
+      "linkedin": "https://www.linkedin.com/in/adam-tybor-9a3a49129",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "Real Estate Broker | Denver"
+      }
+     },
+     {
+      "name": "Andrew Namasaka",
+      "key": "andrew namasaka",
+      "title": "Food and Beverage Manager",
+      "linkedin": "https://www.linkedin.com/in/andrew-namasaka-528a28212",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "Food and Beverage Manager at Zakhem Real Estate / Property Management Group"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L3,L2"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 4,
+      "emails": 0
+     },
+     "icypeas": {
+      "people": 2,
+      "emails": 0
+     },
+     "quickenrich": {
+      "people": 7,
+      "emails": 0
+     },
+     "prospeo": {
+      "people": 2,
+      "emails": 0
+     },
+     "leadsforge": {
+      "people": 1,
+      "emails": 0
+     },
+     "leadmagic": {
+      "people": 5,
+      "emails": 0
+     }
+    },
+    "kept": 14,
+    "dropped_non_target": 4,
+    "name_twins_merged": 4,
+    "raw_rows": 25,
+    "gap_levels_asked": [
+     "L3",
+     "L2"
+    ],
+    "company": {
+     "li_name": "Zakhem Real Estate / Property Management Group",
+     "li_website": "https://www.zakhemrealestate.com/",
+     "li_employees": 18,
+     "hunter_pattern": null,
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.0921,
+   "calls": 12,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90107,
+     "p95_ms": 90107
+    },
+    "findymail.search.employees": {
+     "calls": 2,
+     "usd": 0.0,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 9877,
+     "p95_ms": 9877
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2935,
+     "p95_ms": 2935
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.05,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3012,
+     "p95_ms": 3012
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 921,
+     "p95_ms": 921
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0008,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 999,
+     "p95_ms": 999
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 771,
+     "p95_ms": 771
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.01,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1565,
+     "p95_ms": 1565
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2165,
+     "p95_ms": 2165
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 914,
+     "p95_ms": 914
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 1,
+     "usd": 0.0048,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 451,
+     "p95_ms": 451
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-a-find-highgates-com",
+ "label": "treg-bake-a-find-highgates-com",
+ "started": "2026-10-13T13:16:29Z",
+ "ended": "2026-10-13T13:17:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.656
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:highgates.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:highgates.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:highgates.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:highgates.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:highgates.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:highgates.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 15.609
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.218
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:highgates.com:tulli-waldman",
+     "reason": "label:not_target",
+     "detail": "VP ASSET & PROPERTY MANAGEMENT USA"
+    },
+    {
+     "id": "web:highgates.com:bernie-waldman",
+     "reason": "label:not_target",
+     "detail": "VP Asset & Property Management UK"
+    },
+    {
+     "id": "web:highgates.com:brent-hackworth",
+     "reason": "label:not_target",
+     "detail": "VP CONSTRUCTION & DEVELOPMENT"
+    },
+    {
+     "id": "web:highgates.com:lori-frericks",
+     "reason": "label:not_target",
+     "detail": "Financial Controllerof Construction & Development"
+    },
+    {
+     "id": "web:highgates.com:jeremy-kiser",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:highgates.com:brenda-jackson",
+     "reason": "label:not_target",
+     "detail": "Construction Operations Coordinator"
+    },
+    {
+     "id": "web:highgates.com:kathy-mcintyre",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:highgates.com:michelle-shaver",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:highgates.com:chris-lawson",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Director"
+    },
+    {
+     "id": "web:highgates.com:sara-sommer",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 10.912
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000657,
+  "total_usd": 0.0677,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0677,
+  "usd_per_person": 0.0677
+ },
+ "timings": {
+  "total_seconds": 67.417,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.656,
+   "linkedin": 15.609,
+   "website": 39.218,
+   "extract": 0.021,
+   "label": 10.912,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-highgates-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-highgates-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0677,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000142,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "highgates.com",
+    "record_id": "a8f3b871-b74c-466d-a2cc-72931d85cda7",
+    "identity": {
+     "attio_name": "Highgates Residential",
+     "site_name": "Highgates Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/highgates-group",
+     "linkedin": "https://www.linkedin.com/company/highgates-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://highgates.com/our-team/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

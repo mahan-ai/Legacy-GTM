@@ -1,0 +1,17 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 5  stopped 0  BALANCED
+website  arrived 1  passed 0  stopped 1  BALANCED
+extract  arrived 0  passed 0  stopped 0  BALANCED
+label  arrived 56  passed 31  stopped 25  BALANCED
+merge  arrived 31  passed 30  stopped 1  BALANCED
+cap  arrived 30  passed 30  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- website stopped, by reason --
+  website:no_people  (1)  site:nemanagement.net
+-- label stopped, by reason --
+  label:not_target  (24)  li:nemanagement.net:ACwAACi9jSgBH9bEzPx-heo4CMlylq3R1TwLUX4, li:nemanagement.net:janie-bailey-0369924a, li:nemanagement.net:grace-jones-22792419, li:nemanagement.net:mary-gron-7083631b, li:nemanagement.net:tarishapike
+  label:no_name  (1)  li:nemanagement.net:%D9%87%D8%A7%D8%B4%D9%85-%D9%85%D9%88%D9%84%D9%88%DB%8C-30954814b
+-- merge stopped, by reason --
+  merge:duplicate  (1)  tw:nemanagement.net:caelan-burkhart
+[find] 30 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-nemanagement-net-people.csv

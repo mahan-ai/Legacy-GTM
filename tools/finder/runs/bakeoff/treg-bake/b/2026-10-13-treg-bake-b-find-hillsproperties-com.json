@@ -1,0 +1,2463 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-hillsproperties-com",
+ "label": "treg-bake-b-find-hillsproperties-com",
+ "started": "2026-10-13T13:14:39Z",
+ "ended": "2026-10-13T13:17:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 9.12
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 93.194
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:hillsproperties.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 48.518
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 105,
+   "passed": 66,
+   "stopped": [
+    {
+     "id": "li:hillsproperties.com:abbas-el-ali-72ba893b",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:gamal-yousif-0a4461318",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:davidgreathouse",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:ella-calibo-234042296",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:allan-g-5b671719",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:laura-deckert-0a723687",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:workermail-worker-790a0123b",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:chris-vandemoer-73b897171",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:mary-b-robbins-94b182146",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:navid-ramezani-9a491b280",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:noah-williams-austin-20000037",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:catherine-zupan-93b82a22b",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:alyssa-mcmanus-918186211",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:taylor-j-bizzarro-98753696",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:danielle-hasty-ba7781152",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:jeff-gibson-5013b372",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:taariq-jackson-6a8602294",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:alyssa-pittman-68283a58",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:vincetrevino",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:stephanie-dill-7249079",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:david-heusinkveld-70b2551a3",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:donna-gaenge-08276211",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:jennifer-mason-ba594955",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:nakirah-still-7618122a9",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:crystal-hawkey-cam-naaei-faculty-37025a26",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:isabel-reynolds-684382200",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:madison-parcell-429485168",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:todd-mitchel-998797157",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:zsolt-erdelyi-1aa15826b",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:leah-poling-769162161",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:jennifer-clodfelter-9b49416a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:lori-morris-1a2893114",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:michael-copfer-1170b98",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:sara-hendricks-0141225",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:amritpal-singh-1b000a172",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:anthony-haney-a12a28187",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:jamal-nesfield-836264196",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:jennifer-zeller-ba594955",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillsproperties.com:jon-sexton-8bb88223",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hillsproperties.com:ACwAABFvg9IBAcfqZrW1mPii7HEhDP4JvRigbFc",
+     "reason": "label:company_mismatch",
+     "detail": "Hills Property Management"
+    },
+    {
+     "id": "li:hillsproperties.com:ACwAABFvg9IBAcfqZrW1mPii7HEhDP4JvRigbFc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hillsproperties.com:abbas-el-ali-72ba893b",
+     "reason": "label:company_mismatch",
+     "detail": "Estate Hills Properties"
+    },
+    {
+     "id": "li:hillsproperties.com:gamal-yousif-0a4461318",
+     "reason": "label:company_mismatch",
+     "detail": "Home Hills Properties"
+    },
+    {
+     "id": "li:hillsproperties.com:davidgreathouse",
+     "reason": "label:company_mismatch",
+     "detail": "Forest Hills Properties"
+    },
+    {
+     "id": "li:hillsproperties.com:workermail-worker-790a0123b",
+     "reason": "label:company_mismatch",
+     "detail": "Estate Hills Properties"
+    },
+    {
+     "id": "li:hillsproperties.com:chris-vandemoer-73b897171",
+     "reason": "label:company_mismatch",
+     "detail": "Buffalo Hills Properties, Inc."
+    },
+    {
+     "id": "li:hillsproperties.com:navid-ramezani-9a491b280",
+     "reason": "label:company_mismatch",
+     "detail": "Golden Hills Properties"
+    }
+   ],
+   "seconds": 33.379
+  },
+  {
+   "name": "merge",
+   "arrived": 66,
+   "passed": 66,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 66,
+   "passed": 66,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000949,
+  "total_usd": 0.2921,
+  "accounts_searched": 1,
+  "people": 66,
+  "usd_per_account": 0.2921,
+  "usd_per_person": 0.0044,
+  "treg_usd": 0.2912
+ },
+ "timings": {
+  "total_seconds": 184.212,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 9.12,
+   "linkedin": 93.194,
+   "website": 48.518,
+   "extract": 0.0,
+   "label": 33.379,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-hillsproperties-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-hillsproperties-com-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-hillsproperties-com-site-email-facts.json",
+  "site_emails": 11,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2921,
+   "by_kind": {
+    "treg_people": 0.2912,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 35,
+    "distinct_rows": 35,
+    "batches": 1,
+    "answered": 35,
+    "retried": 0,
+    "usd": 0.000538,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hillsproperties.com",
+    "record_id": "a6244dfb-368e-4d29-a261-8cdb96368717",
+    "identity": {
+     "attio_name": "Hills Properties",
+     "site_name": "HILLS Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hills-properties",
+     "linkedin": "https://www.linkedin.com/company/hills-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "A": {
+      "status": "passed",
+      "people": 31
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 68
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 66,
+    "people_banked": 66,
+    "by_persona": {
+     "C-suite": 29,
+     "Head of operations": 1,
+     "Leasing manager": 5,
+     "Leasing agent": 31
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 66,
+   "banked": 66,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 29,
+   "Head of operations": 1,
+   "Leasing manager": 5,
+   "Leasing agent": 31
+  },
+  "found_via_counts": {
+   "linkedin": 63,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "hillsproperties.com": {
+    "people": [
+     {
+      "name": "Ja'nyia Lewis",
+      "key": "janyia lewis",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAFtczRsBfrHUcWdMEvLz4MIzV7rcEmjamUY",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 7,
+        "year": 2026
+       },
+       "location": "Bowling Green, Kentucky, United States"
+      }
+     },
+     {
+      "name": "Morgan Jones",
+      "key": "morgan jones",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAEApKlcBdARXDEH23s9tvEjGix1W_SpGSSY",
+      "vendors": [
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 6,
+        "year": 2026
+       },
+       "location": "Hamilton, Ohio, United States"
+      }
+     },
+     {
+      "name": "Alli Blank",
+      "key": "alli blank",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAG4MnLIB90u5Fn4XwH6CSvp-ZRsMrax2I88",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Cincinnati, Ohio, United States"
+      }
+     },
+     {
+      "name": "Joha Juarez",
+      "key": "joha juarez",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAEclKOcB4Y3nAun5iHeb-Y2aeg62zQ9gtek",
+      "vendors": [
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 11,
+        "year": 2025
+       },
+       "location": "Dayton, Ohio, United States"
+      }
+     },
+     {
+      "name": "Stephanie Barr",
+      "key": "stephanie barr",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAABFvg9IBAcfqZrW1mPii7HEhDP4JvRigbFc",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2013
+       },
+       "location": "Dayton, Ohio, United States"
+      }
+     },
+     {
+      "name": "Jennifer Yafanero",
+      "key": "jennifer yafanero",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAErf1HkBvyK_7ATJv7tz7h-p9v4NY_yX-Jk",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Mason, Ohio, United States"
+      }
+     },
+     {
+      "name": "Savanna Coleman",
+      "key": "savanna coleman",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAADo5VyUBOghJzvTIeQ0FIlmGxKaZPiQxhm0",
+      "vendors": [
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Coral Springs, Florida, United States"
+      }
+     },
+     {
+      "name": "Starla Loschinskey",
+      "key": "starla loschinskey",
+      "title": "Leasing Agent",
+      "linkedin": "https://www.linkedin.com/in/ACwAAG8MuC0ByZuOz-G9uuw6HlcEjMBaOiCg7Z0",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Mason, Ohio, United States"
+      }
+     },
+     {
+      "name": "Abbas El Ali",
+      "key": "abbas elali",
+      "title": "CEO",
+      "linkedin": "https://www.linkedin.com/in/abbas-el-ali-72ba893b",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "04-2021",
+       "headline": "Investor | Realtor | Founder & CEO at Estate Hills Properties",
+       "location": "\u062f\u0628\u064a \u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0627\u0644\u0645\u062a\u062d\u062f\u0629"
+      }
+     },
+     {
+      "name": "Justin Seger",
+      "key": "justin seger",
+      "title": "Chief Operating Officer",
+      "linkedin": "https://www.linkedin.com/in/justin-seger-1480aa39",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "03-2024",
+       "headline": "Chief Operating Officer at HILLS Properties",
+       "location": "Cincinnati, Ohio, United States",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "seniority": "C-Team",
+       "start": {
+        "month": 3,
+        "year": 2024
+       }
+      }
+     },
+     {
+      "name": "Gamal E Yousif",
+      "key": "gamal yousif",
+      "title": "Chief Executive Officer",
+      "linkedin": "https://www.linkedin.com/in/gamal-yousif-0a4461318",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "07-2024",
+       "headline": "Chief Executive Officer",
+       "location": "Douba\u00ef, \u00c9mirats arabes unis"
+      }
+     },
+     {
+      "name": "Marcus DuPlessis",
+      "key": "marcus duplessis",
+      "title": "Partner, COO",
+      "linkedin": "https://www.linkedin.com/in/marcus-duplessis-60208b6",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2019",
+       "headline": "Partner, COO at Seven Hills Properties",
+       "location": "San Francisco, United States"
+      }
+     },
+     {
+      "name": "EUGENE MARAIS",
+      "key": "eugene marais",
+      "title": "Principal",
+      "linkedin": "https://www.linkedin.com/in/eugene-marais-620bb278",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2010",
+       "headline": "PRINCIPAL",
+       "location": "Cape Town, Western Cape, South Africa"
+      }
+     },
+     {
+      "name": "Geoff Goetz",
+      "key": "geoff goetz",
+      "title": "Managing Partner",
+      "linkedin": "https://www.linkedin.com/in/geoff-goetz",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "10-2006",
+       "headline": "Managing Partner at Black Hills Properties",
+       "location": "Denver, United States"
+      }
+     },
+     {
+      "name": "David Greathouse",
+      "key": "david greathouse",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/davidgreathouse",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2022",
+       "headline": "Entrepreneur",
+       "location": "Bastrop, Texas, United States"
+      }
+     },
+     {
+      "name": "Luis Belmonte",
+      "key": "luis belmonte",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/luis-belmonte-54257211",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Owner, Seven Hills Properties",
+       "location": "San Francisco, California, United States"
+      }
+     },
+     {
+      "name": "Kevin Winfree",
+      "key": "kevin winfree",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/kevinwinfree",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2005",
+       "headline": "Real Estate Professional",
+       "location": "Richmond, United States"
+      }
+     },
+     {
+      "name": "Theo Painter",
+      "key": "theo painter",
+      "title": "Co-Owner and founder",
+      "linkedin": "https://www.linkedin.com/in/theo-painter-4a300611",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-1994",
+       "headline": "Co-Owner & VP of Operations at Silicon Hills Design",
+       "location": "Austin, Texas, United States"
+      }
+     },
+     {
+      "name": "Aaron Guttman",
+      "key": "aaron guttman",
+      "title": "Chief Financial Officer",
+      "linkedin": "https://www.linkedin.com/in/aaron-guttman-77b98327",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "03-2024",
+       "headline": "Real Estate Development",
+       "location": "Cincinnati, Ohio, United States",
+       "seniority": "C-Team",
+       "start": {
+        "month": 3,
+        "year": 2024
+       }
+      }
+     },
+     {
+      "name": "Bryan Barbre",
+      "key": "bryan barbre",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/bryan-barbre-89923411",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2019",
+       "headline": "Owner",
+       "location": "Seattle, United States"
+      }
+     },
+     {
+      "name": "Ella Calibo",
+      "key": "ella calibo",
+      "title": "Executive Administrator to the CEO",
+      "linkedin": "https://www.linkedin.com/in/ella-calibo-234042296",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "03-2026",
+       "headline": "Detail-Oriented Executive Assistant to Real Estate Agent | Expertise in Calendar Management, Meeting Coordination, and Client Communication",
+       "location": "\u062f\u0628\u064a \u062f\u0628\u064a \u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0627\u0644\u0645\u062a\u062d\u062f\u0629"
+      }
+     },
+     {
+      "name": "Robin Mongeau",
+      "key": "robin mongeau",
+      "title": "Broker/Owner",
+      "linkedin": "https://www.linkedin.com/in/robin-mongeau-88433b17",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "04-2011",
+       "headline": "Broker /owner at River Hills Properties   BRANCH LOCATION #4!",
+       "location": "R\u00e9gion d\u2019Utica-Rome"
+      }
+     },
+     {
+      "name": "Ross Snellings",
+      "key": "ross snellings",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/ross-snellings-54230451",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-1995",
+       "headline": "Real Estate",
+       "location": "United States"
+      }
+     },
+     {
+      "name": "Mohamad Hawila",
+      "key": "mohamad hawila",
+      "title": "Chief Executive Officer",
+      "linkedin": "https://www.linkedin.com/in/mohamad-hawila-b81b2486",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2023",
+       "headline": "CEO & Founder of Luxury Hills Properties LLC",
+       "location": "Dubai, Verenigde Arabische Emiraten"
+      }
+     },
+     {
+      "name": "Andrew Calderaro",
+      "key": "andrew calderaro",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/andrew-calderaro-2abaa8180",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "leadmagic",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "11-2025",
+       "headline": "Senior in Sales and Business Marketing Student|Graduating in Spring 2025|Open to Opportunities",
+       "location": "Kalamazoo, United States",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "seniority": "Staff",
+       "start": {
+        "month": 11,
+        "year": 2025
+       }
+      }
+     },
+     {
+      "name": "Christine Malpartida",
+      "key": "christine malpartida",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/christine-malpartida-6997678",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "05-2014",
+       "headline": "Owner at Flowering Hills Properties",
+       "location": "Saint Petersburg, Florida, United States"
+      }
+     },
+     {
+      "name": "Jake Fazeli",
+      "key": "jake fazeli",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/jake-fazeli-12811a10",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "12-2019",
+       "headline": "Entrepreneur",
+       "location": "Newport Beach, California, United States"
+      }
+     },
+     {
+      "name": "Brandon E Mosher",
+      "key": "brandon mosher",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/brandonmosher",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "09-2016",
+       "headline": "President at The Mosher Team at River Hills Properties LLC",
+       "location": "Little Falls, New York, United States"
+      }
+     },
+     {
+      "name": "Connie Trolle",
+      "key": "connie trolle",
+      "title": "Owner/Broker",
+      "linkedin": "https://www.linkedin.com/in/connie-trolle-0699bb14",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2003",
+       "headline": "Owner/Broker at Litchfield Hills Properties, LLC",
+       "location": "New York, United States"
+      }
+     },
+     {
+      "name": "Shamon Gharst",
+      "key": "shamon gharst",
+      "title": "Co-Founder and CEO",
+      "linkedin": "https://www.linkedin.com/in/shamon-gharst-mph-cphq-0a785876",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "10-2022",
+       "headline": "Public Health advocate with over 10 years experience in Patient Safety/Quality Improvement",
+       "location": "Charlotte, North Carolina, United States"
+      }
+     },
+     {
+      "name": "Allan G",
+      "key": "allan ",
+      "title": "Vice President of Strategic Projects",
+      "linkedin": "https://www.linkedin.com/in/allan-g-5b671719",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "06-2007",
+       "headline": "Retired",
+       "location": "Cincinnati, Ohio, United States"
+      }
+     },
+     {
+      "name": "Laura Deckert",
+      "key": "laura deckert",
+      "title": "Vice President",
+      "linkedin": "https://www.linkedin.com/in/laura-deckert-0a723687",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2009",
+       "headline": "--",
+       "location": "Bad Homburg, Hesse, Deutschland"
+      }
+     },
+     {
+      "name": "Joan Taylor Knox",
+      "key": "joantaylor knox",
+      "title": "Broker/Owner",
+      "linkedin": "https://www.linkedin.com/in/joan-taylor-knox-86897663",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-1963",
+       "headline": "Broker/Owner at Hidden Hills Properties",
+       "location": "Huntington Beach, California, United States"
+      }
+     },
+     {
+      "name": "Katie Handwerker-Dattalo",
+      "key": "katie handwerkerdattalo",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/kdattalo",
+      "vendors": [
+       "icypeas",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2024",
+       "headline": "Leasing Consultant",
+       "location": "Columbus, Ohio, United States"
+      }
+     },
+     {
+      "name": "Sarah Hills-Mollenhauer",
+      "key": "sarah hillsmollenhauer",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/sarah-hills-mollenhauer-43339410",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "11-2016",
+       "headline": "Greener Hills Properties",
+       "location": "Cedar Rapids, Iowa, United States"
+      }
+     },
+     {
+      "name": "Sara Jergens",
+      "key": "sara jergens",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/sarajergens",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "saraj@hillsproperties.com",
+      "email_confidence": 95,
+      "extra": {
+       "start_date": "06-2021",
+       "headline": "Leasing Consultant at HILLS Properties",
+       "location": "Dayton, Ohio, United States",
+       "department": "finance & accounting",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "seniority": "Staff",
+       "start": {
+        "month": 6,
+        "year": 2021
+       }
+      }
+     },
+     {
+      "name": "Carl Sullinger",
+      "key": "carl sullinger",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/carl-sullinger-080b6123",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Co-Owner, Torrey Hills Properties LLC",
+       "location": "Saratoga, California, United States"
+      }
+     },
+     {
+      "name": "Wyna Urmy",
+      "key": "wyna urmy",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/wyna-urmy-61a966a5",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2001",
+       "headline": "Owner",
+       "location": "Greenbrier, Arkansas, United States"
+      }
+     },
+     {
+      "name": "Naresh Thakur",
+      "key": "naresh thakur",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/naresh-thakur-2bb48133",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Owner, Shimla Hills Properties",
+       "location": "Shimla, Himachal Pradesh, Inde"
+      }
+     },
+     {
+      "name": "Max Schoenberger",
+      "key": "max schoenberger",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/max-schoenberger-41b75526",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Owner, South Hills Properties",
+       "location": "Covina, California, United States"
+      }
+     },
+     {
+      "name": "Roger Uhrhahn",
+      "key": "roger uhrhahn",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/roger-uhrhahn-9790132b",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "07-2005",
+       "headline": "Owner at Willow Hills Properties",
+       "location": "United States"
+      }
+     },
+     {
+      "name": "Carol Craig",
+      "key": "carol craig",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/carol-craig-8b52a165",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "03-1985",
+       "headline": "Owner",
+       "location": "Hastings, Nebraska, United States"
+      }
+     },
+     {
+      "name": "Taylor Owens",
+      "key": "taylor owens",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/taylor-owens-9397b8204",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich"
+      ],
+      "email": "tayloro@hillsproperties.com",
+      "email_confidence": 95,
+      "extra": {
+       "start_date": "10-2023",
+       "headline": "Leasing Consultant",
+       "location": "Louisville, Kentucky, United States",
+       "seniority": "senior",
+       "department": "sales",
+       "phone": true,
+       "email_verified_on": "2026-09-15"
+      }
+     },
+     {
+      "name": "Alisha Ferguson",
+      "key": "alisha ferguson",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/alisha-ferguson-12232624b",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "alishaf@hillsproperties.com",
+      "email_confidence": 79,
+      "extra": {
+       "start_date": "04-2022",
+       "headline": "--",
+       "location": "Middletown, Ohio, United States",
+       "department": "finance & accounting",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "seniority": "Staff",
+       "start": {
+        "month": 4,
+        "year": 2022
+       }
+      }
+     },
+     {
+      "name": "Aya James",
+      "key": "aya james",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/aya-james-550944300",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2025",
+       "headline": "Real Estate/Multifamily Housing/Rep.",
+       "location": "Louisville, Kentucky, United States",
+       "seniority": "Staff",
+       "start": {
+        "month": 1,
+        "year": 2025
+       }
+      }
+     },
+     {
+      "name": "Chelsea Doyen-Thomas",
+      "key": "chelsea doyenthomas",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/chelsea-doyen-thomas-6420a21a",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "08-2006",
+       "headline": "Owner, Cedar Hills Properties & Management LLC",
+       "location": "Marion, Iowa, United States"
+      }
+     },
+     {
+      "name": "Savannah Grayson",
+      "key": "savannah grayson",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/savannahgrayson",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "09-2024",
+       "headline": "--",
+       "location": "Greenwood, Indiana, United States",
+       "phone": true,
+       "email_verified_on": "N/A",
+       "start": {
+        "month": 9,
+        "year": 2024
+       }
+      }
+     },
+     {
+      "name": "workermail worker",
+      "key": "workermail worker",
+      "title": "Chief Executive Officer",
+      "linkedin": "https://www.linkedin.com/in/workermail-worker-790a0123b",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Chief Executive Officer at Estate Hills Properties",
+       "location": "Cape West, Afrique du Sud"
+      }
+     },
+     {
+      "name": "Paul S Kaufman",
+      "key": "paul kaufman",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/paul-s-kaufman-55547914",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Owner, beverly hills properties",
+       "location": "Beverly Hills, California, United States"
+      }
+     },
+     {
+      "name": "Chris Vandemoer",
+      "key": "chris vandemoer",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/chris-vandemoer-73b897171",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "President at Buffalo Hills Properties, Inc.",
+       "location": "Denver, United States"
+      }
+     },
+     {
+      "name": "Mary B Robbins",
+      "key": "mary robbins",
+      "title": "Real Estate Broker/Owner",
+      "linkedin": "https://www.linkedin.com/in/mary-b-robbins-94b182146",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Real Estate Broker/Owner at Fletcher Hills Properties\nProperty Management",
+       "location": "San Diego County, California, United States"
+      }
+     },
+     {
+      "name": "Navid Ramezani",
+      "key": "navid ramezani",
+      "title": "Group CEO",
+      "linkedin": "https://www.linkedin.com/in/navid-ramezani-9a491b280",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Group CEO at Golden Hills Properties",
+       "location": "Douba\u00ef, \u00c9mirats arabes unis"
+      }
+     },
+     {
+      "name": "Marqua Luckey",
+      "key": "marqua luckey",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/marqua-luckey-74b794128",
+      "vendors": [
+       "icypeas",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Leasing Consultant at Hills Properties",
+       "location": "Stafford, Texas, United States"
+      }
+     },
+     {
+      "name": "Noah Williams-Austin",
+      "key": "noah williamsaustin",
+      "title": "Business Manager",
+      "linkedin": "https://www.linkedin.com/in/noah-williams-austin-20000037",
+      "vendors": [
+       "hunter",
+       "harvest"
+      ],
+      "email": "noahw@hillsproperties.com",
+      "email_confidence": 99,
+      "extra": {
+       "seniority": "senior",
+       "department": "sales",
+       "start": {
+        "month": 10,
+        "year": 2021
+       },
+       "location": "Lexington, Kentucky, United States"
+      }
+     },
+     {
+      "name": "Catherine Zupan",
+      "key": "catherine zupan",
+      "title": "Business Manager",
+      "linkedin": "https://www.linkedin.com/in/catherine-zupan-93b82a22b",
+      "vendors": [
+       "hunter",
+       "quickenrich"
+      ],
+      "email": "catherinez@hillsproperties.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "sales",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Cincinnati"
+      }
+     },
+     {
+      "name": "Alyssa McManus",
+      "key": "alyssa mcmanus",
+      "title": "Business Manager",
+      "linkedin": "https://www.linkedin.com/in/alyssa-mcmanus-918186211",
+      "vendors": [
+       "hunter",
+       "leadmagic"
+      ],
+      "email": "alyssam@hillsproperties.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "sales",
+       "headline": "Sales Professional"
+      }
+     },
+     {
+      "name": "Taylor Bizzarro",
+      "key": "taylor bizzarro",
+      "title": "Real Estate Manager",
+      "linkedin": "https://www.linkedin.com/in/taylor-j-bizzarro-98753696",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "taylorb@hillsproperties.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "sales"
+      }
+     },
+     {
+      "name": "Danielle Hasty",
+      "key": "danielle hasty",
+      "title": "Business Manager",
+      "linkedin": "https://www.linkedin.com/in/danielle-hasty-ba7781152",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "danielleh@hillsproperties.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "sales"
+      }
+     },
+     {
+      "name": "Cierra Metzcar",
+      "key": "cierra metzcar",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/cierra-metzcar-7ba6b51a2",
+      "vendors": [
+       "hunter",
+       "prospeo"
+      ],
+      "email": "cierram@hillsproperties.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "finance & accounting",
+       "hunter_status": "valid",
+       "location": "Cincinnati, Ohio"
+      }
+     },
+     {
+      "name": "Jeff Gibson",
+      "key": "jeff gibson",
+      "title": "Service Manager",
+      "linkedin": "https://www.linkedin.com/in/jeff-gibson-5013b372",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "jeffg@hillsproperties.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "management",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Lexi Braun",
+      "key": "lexi braun",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/lexi-braun-43a85a1b9",
+      "vendors": [
+       "hunter",
+       "quickenrich",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "lexib@hillsproperties.com",
+      "email_confidence": 77,
+      "extra": {
+       "seniority": "senior",
+       "department": "finance & accounting",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Cincinnati",
+       "start": {
+        "month": 7,
+        "year": 2023
+       }
+      }
+     },
+     {
+      "name": "Katie Handwerker",
+      "key": "katie handwerker",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/kchandwerker",
+      "vendors": [
+       "hunter",
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "katieh@hillsproperties.com",
+      "email_confidence": 98,
+      "extra": {
+       "department": "finance & accounting",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Cincinnati",
+       "seniority": "Staff",
+       "headline": "Leasing Consultant"
+      }
+     },
+     {
+      "name": "Taariq Jackson",
+      "key": "taariq jackson",
+      "title": "Heating and Air Conditioning Specialist",
+      "linkedin": "https://www.linkedin.com/in/taariq-jackson-6a8602294",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "taariqj@hillsproperties.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "operations",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Jaylon Harris",
+      "key": "jaylon harris",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/jaylon-harris-3435a1212",
+      "vendors": [
+       "hunter",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "jaylonh@hillsproperties.com",
+      "email_confidence": 95,
+      "extra": {
+       "department": "finance & accounting",
+       "seniority": "Staff",
+       "headline": "--",
+       "location": "Dayton, Ohio",
+       "start": {
+        "month": 4,
+        "year": 2025
+       }
+      }
+     },
+     {
+      "name": "Sydney Bode",
+      "key": "sydney bode",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/sydneybode",
+      "vendors": [
+       "hunter",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": "sydneyb@hillsproperties.com",
+      "email_confidence": 95,
+      "extra": {
+       "department": "finance & accounting",
+       "hunter_status": "valid",
+       "seniority": "Staff",
+       "location": "Cincinnati, Ohio"
+      }
+     },
+     {
+      "name": "Alyssa Pittman",
+      "key": "alyssa pittman",
+      "title": "Manager",
+      "linkedin": "https://www.linkedin.com/in/alyssa-pittman-68283a58",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "alyssap@hillsproperties.com",
+      "email_confidence": 78,
+      "extra": {
+       "seniority": "senior",
+       "department": "management",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Meredith Gaenge",
+      "key": "meredith gaenge",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/meredith-gaenge-1897291b4",
+      "vendors": [
+       "hunter",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "meredithg@hillsproperties.com",
+      "email_confidence": 78,
+      "extra": {
+       "department": "finance & accounting",
+       "hunter_status": "valid",
+       "seniority": "Staff",
+       "headline": "Leasing Consultant at HILLS Properties",
+       "location": "Cincinnati, Ohio"
+      }
+     },
+     {
+      "name": "Vince Trevino",
+      "key": "vince trevino",
+      "title": "Procurement & Plans Specialist",
+      "linkedin": "https://www.linkedin.com/in/vincetrevino",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Cincinnati"
+      }
+     },
+     {
+      "name": "Murray Guttman",
+      "key": "murray guttman",
+      "title": "Founder",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Cincinnati"
+      }
+     },
+     {
+      "name": "Stephanie Dill",
+      "key": "stephanie dill",
+      "title": "Counsel",
+      "linkedin": "https://www.linkedin.com/in/stephanie-dill-7249079",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Cincinnati",
+       "seniority": "Staff",
+       "headline": "A strategic-minded, versatile, and results-driven professional with extensive experience managing a wide range of commercial transactions as in-house and outside counsel for a variety of organizations"
+      }
+     },
+     {
+      "name": "David Heusinkveld",
+      "key": "david heusinkveld",
+      "title": "Director of Commercial Real Estate",
+      "linkedin": "https://www.linkedin.com/in/david-heusinkveld-70b2551a3",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Cincinnati"
+      }
+     },
+     {
+      "name": "Donna Gaenge",
+      "key": "donna gaenge",
+      "title": "Office Manager",
+      "linkedin": "https://www.linkedin.com/in/donna-gaenge-08276211",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Indianapolis"
+      }
+     },
+     {
+      "name": "Island Club",
+      "key": "island club",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/island-club-9b10b2140",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "island@hillsproperties.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Cincinnati",
+       "seniority": "Staff",
+       "headline": "Leasing Consultant at Hills Properties"
+      }
+     },
+     {
+      "name": "Layla Oehler",
+      "key": "layla oehler",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/layla-oehler-670502297",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "laylao@hillsproperties.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Cincinnati"
+      }
+     },
+     {
+      "name": "Jennifer Mason",
+      "key": "jennifer mason",
+      "title": "Yardi Support Specialist",
+      "linkedin": "https://www.linkedin.com/in/jennifer-mason-ba594955",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Cincinnati",
+       "seniority": "Staff",
+       "headline": "Yardi Support Specialist at HILLS Properties"
+      }
+     },
+     {
+      "name": "Nakirah Still",
+      "key": "nakirah still",
+      "title": "Business Manager",
+      "linkedin": "https://www.linkedin.com/in/nakirah-still-7618122a9",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Cincinnati"
+      }
+     },
+     {
+      "name": "Joshua Bosworth",
+      "key": "joshua bosworth",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/joshua-bosworth-uc2026",
+      "vendors": [
+       "quickenrich",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Cincinnati"
+      }
+     },
+     {
+      "name": "Crystal Hawkey",
+      "key": "crystal hawkey",
+      "title": "District Manager",
+      "linkedin": "https://www.linkedin.com/in/crystal-hawkey-cam-naaei-faculty-37025a26",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "crystalh@hillsproperties.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Cincinnati"
+      }
+     },
+     {
+      "name": "Jenny B",
+      "key": "jenny ",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/jenny-b-5a8694105",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Cincinnati"
+      }
+     },
+     {
+      "name": "Isabel Reynolds",
+      "key": "isabel reynolds",
+      "title": "Business Manager",
+      "linkedin": "https://www.linkedin.com/in/isabel-reynolds-684382200",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "isabelr@hillsproperties.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Cincinnati"
+      }
+     },
+     {
+      "name": "Kaitlin Pong",
+      "key": "kaitlin pong",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/pong-kaitlin",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Cincinnati"
+      }
+     },
+     {
+      "name": "Madison Parcell",
+      "key": "madison parcell",
+      "title": "Diector of Information Technology",
+      "linkedin": "https://www.linkedin.com/in/madison-parcell-429485168",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Cincinnati",
+       "seniority": "Other",
+       "headline": "Director of Information Technology"
+      }
+     },
+     {
+      "name": "Todd Mitchel",
+      "key": "todd mitchel",
+      "title": "Small Business Owner",
+      "linkedin": "https://www.linkedin.com/in/todd-mitchel-998797157",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "C-Team",
+       "headline": "Small Business Owner at Hills Properties",
+       "location": "Marblehead, Massachusetts"
+      }
+     },
+     {
+      "name": "Zsolt Erdelyi",
+      "key": "zsolt erdelyi",
+      "title": "Manual Labor Worker",
+      "linkedin": "https://www.linkedin.com/in/zsolt-erdelyi-1aa15826b",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Other",
+       "headline": "Manual labor worker at HILLS Properties"
+      }
+     },
+     {
+      "name": "Leah Poling",
+      "key": "leah poling",
+      "title": "Creator",
+      "linkedin": "https://www.linkedin.com/in/leah-poling-769162161",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing consultant for HILLS Properties"
+      }
+     },
+     {
+      "name": "Taylor Cross",
+      "key": "taylor cross",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/taylor-cross-038936a7",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Consultant | Dedicated to Exceptional Customer Service & Strong Team Leadership"
+      }
+     },
+     {
+      "name": "Jennifer Clodfelter",
+      "key": "jennifer clodfelter",
+      "title": "VP of Tax and Family Office",
+      "linkedin": "https://www.linkedin.com/in/jennifer-clodfelter-9b49416a",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "VP",
+       "headline": "VP of Tax and Family Office"
+      }
+     },
+     {
+      "name": "Lindsey Fugate",
+      "key": "lindsey fugate",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/lindsey-fugate-1b993b206",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Founder at Zentocity Skin Care",
+       "location": "Beavercreek, Ohio",
+       "start": {
+        "month": 7,
+        "year": 2019
+       }
+      }
+     },
+     {
+      "name": "Lori Morris",
+      "key": "lori morris",
+      "title": "Account Executive",
+      "linkedin": "https://www.linkedin.com/in/lori-morris-1a2893114",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Account Executive at Hills Properties"
+      }
+     },
+     {
+      "name": "Michael Copfer",
+      "key": "michael copfer",
+      "title": "Vice President, Land Acquisition",
+      "linkedin": "https://www.linkedin.com/in/michael-copfer-1170b98",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "VP",
+       "headline": "Vice President, Land Acquisition at Hills Properties"
+      }
+     },
+     {
+      "name": "Morgan Giroud",
+      "key": "morgan giroud",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/morgan-giroud-b57214218",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Consultant",
+       "location": "Greenwood, Indiana",
+       "start": {
+        "month": 8,
+        "year": 2022
+       }
+      }
+     },
+     {
+      "name": "Sara Hendricks",
+      "key": "sara hendricks",
+      "title": "Vice President",
+      "linkedin": "https://www.linkedin.com/in/sara-hendricks-0141225",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "VP",
+       "headline": "Vice President Property Management at HILLS Properties"
+      }
+     },
+     {
+      "name": "Adrian Cross",
+      "key": "adrian cross",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/adrian-cross-038936a7",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Consultant | Dedicated to Exceptional Customer Service & Strong Team Leadership"
+      }
+     },
+     {
+      "name": "Amritpal Singh",
+      "key": "amritpal singh",
+      "title": "Lorry Driver",
+      "linkedin": "https://www.linkedin.com/in/amritpal-singh-1b000a172",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Lorry driver at Hills Properties"
+      }
+     },
+     {
+      "name": "Anthony Haney",
+      "key": "anthony haney",
+      "title": "Laborer",
+      "linkedin": "https://www.linkedin.com/in/anthony-haney-a12a28187",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Laborer at HILLS Properties"
+      }
+     },
+     {
+      "name": "Dominique Lavan",
+      "key": "dominique lavan",
+      "title": "Sales and Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/dominique-lavan-9256bb132",
+      "vendors": [
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Sales And Leasing Consultant at Hills Properties",
+       "location": "Houston, Texas"
+      }
+     },
+     {
+      "name": "Jamal Nesfield",
+      "key": "jamal nesfield",
+      "title": "Professional Driver",
+      "linkedin": "https://www.linkedin.com/in/jamal-nesfield-836264196",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "--"
+      }
+     },
+     {
+      "name": "Jennifer Zeller",
+      "key": "jennifer zeller",
+      "title": "Yardi Support Specialist",
+      "linkedin": "https://www.linkedin.com/in/jennifer-zeller-ba594955",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Yardi Support Specialist at HILLS Properties"
+      }
+     },
+     {
+      "name": "Jon Sexton",
+      "key": "jon sexton",
+      "title": "Estimator",
+      "linkedin": "https://www.linkedin.com/in/jon-sexton-8bb88223",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Pre-Construction Estimator at HILLS Properties"
+      }
+     },
+     {
+      "name": "Jordan Fuqua-Bey",
+      "key": "jordan fuquabey",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/jordan-fuqua-bey-a0533a281",
+      "vendors": [
+       "leadmagic",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "--",
+       "start": {
+        "month": 9,
+        "year": 2023
+       },
+       "location": "Dayton, Ohio, United States"
+      }
+     },
+     {
+      "name": "Brandon Guttman",
+      "key": "brandon guttman",
+      "title": "Principal",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Cincinnati, Ohio"
+      }
+     },
+     {
+      "name": "Layla Marks CALP",
+      "key": "layla markscalp",
+      "title": "Leasing Consultant",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Cincinnati, Ohio"
+      }
+     },
+     {
+      "name": "Kevin Junker",
+      "key": "kevin junker",
+      "title": "Director of Purchasing and Operations",
+      "linkedin": "https://www.linkedin.com/in/kevin-junker-64a58967",
+      "vendors": [
+       "prospeo",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Cincinnati, Ohio"
+      }
+     },
+     {
+      "name": "Krista Hollingsworth",
+      "key": "krista hollingsworth",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/krista-hollingsworth-805387126",
+      "vendors": [
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Springboro, Ohio"
+      }
+     },
+     {
+      "name": "Kristin Riggs",
+      "key": "kristin riggs",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/kristin-riggs-233956109",
+      "vendors": [
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Fishers, Indiana"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "not needed"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 28,
+      "emails": 7
+     },
+     "leadsforge": {
+      "people": 23,
+      "emails": 6
+     },
+     "icypeas": {
+      "people": 45,
+      "emails": 3
+     },
+     "quickenrich": {
+      "people": 24,
+      "emails": 10
+     },
+     "leadmagic": {
+      "people": 33,
+      "emails": 8
+     },
+     "prospeo": {
+      "people": 20,
+      "emails": 7
+     },
+     "hunter": {
+      "people": 17,
+      "emails": 17
+     }
+    },
+    "kept": 105,
+    "dropped_non_target": 61,
+    "name_twins_merged": 45,
+    "raw_rows": 254,
+    "gap_levels_asked": [],
+    "company": {
+     "li_name": "HILLS Properties",
+     "li_website": "http://www.hillsproperties.com/",
+     "li_employees": 147,
+     "hunter_pattern": "{first}{l}",
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.2912,
+   "calls": 12,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 91223,
+     "p95_ms": 91223
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1917,
+     "p95_ms": 1917
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 2,
+     "usd": 0.1,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 5242,
+     "p95_ms": 5242
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0735,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2420,
+     "p95_ms": 2420
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.019,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3242,
+     "p95_ms": 3242
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1200,
+     "p95_ms": 1200
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0625,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1821,
+     "p95_ms": 1821
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3972,
+     "p95_ms": 3972
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 5286,
+     "p95_ms": 5286
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 2,
+     "usd": 0.0097,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1758,
+     "p95_ms": 1758
+    }
+   }
+  }
+ }
+}

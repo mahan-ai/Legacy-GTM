@@ -1,0 +1,16 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 2  stopped 3  BALANCED
+website  arrived 1  passed 0  stopped 1  BALANCED
+extract  arrived 0  passed 0  stopped 0  BALANCED
+label  arrived 6  passed 4  stopped 2  BALANCED
+merge  arrived 4  passed 4  stopped 0  BALANCED
+cap  arrived 4  passed 4  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (3)  pull:successrealtyrentals.com:L, pull:successrealtyrentals.com:A, pull:successrealtyrentals.com:O
+-- website stopped, by reason --
+  website:no_people  (1)  site:successrealtyrentals.com
+-- label stopped, by reason --
+  label:not_target  (2)  li:successrealtyrentals.com:ginagyourrealtor4life, li:successrealtyrentals.com:celida-marrujo-913b9898
+[find] 4 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-successrealtyrentals-com-people.csv

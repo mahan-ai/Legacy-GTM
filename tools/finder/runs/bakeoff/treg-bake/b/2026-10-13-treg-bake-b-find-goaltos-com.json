@@ -1,0 +1,727 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-goaltos-com",
+ "label": "treg-bake-b-find-goaltos-com",
+ "started": "2026-10-13T13:20:40Z",
+ "ended": "2026-10-13T13:23:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.111
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:goaltos.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:goaltos.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:goaltos.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 112.483
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.687
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.031
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:goaltos.com:christopher-kooij-9baa09140",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goaltos.com:justin-accola",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:goaltos.com:chris-kooij",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goaltos.com:mark-linden",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:goaltos.com:stacy-fredrickson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:goaltos.com:ryan-jacobsen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goaltos.com:laura-sweeden",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:goaltos.com:wagny-decembre",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:goaltos.com:claudia-paredes",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:goaltos.com:alexander-charneski",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:goaltos.com:ian-bendo",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:goaltos.com:ariel-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:goaltos.com:natasha-charneski",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:goaltos.com:nikki-bargerstock",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:goaltos.com:wagnyd",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:goaltos.com:julie-mcguire-b18a6816",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:goaltos.com:mike-kooij",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:goaltos.com:elizabeth-krejcik",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 32.397
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:goaltos.com:jacob-jefferies",
+     "reason": "merge:duplicate",
+     "detail": "li:goaltos.com:jake-jefferies-88aa7b1a"
+    },
+    {
+     "id": "web:goaltos.com:arend-accola",
+     "reason": "merge:duplicate",
+     "detail": "li:goaltos.com:arend-accola-0b436689"
+    },
+    {
+     "id": "web:goaltos.com:mike-kooij",
+     "reason": "merge:duplicate",
+     "detail": "li:goaltos.com:mikekooij"
+    },
+    {
+     "id": "web:goaltos.com:matthew-accola",
+     "reason": "merge:duplicate",
+     "detail": "li:goaltos.com:matt-accola-8160a6115"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:goaltos.com:matt-accola-8160a6115",
+     "reason": "merge:name_variant",
+     "detail": "Matthew Accola (web:goaltos.com:matthew-accola)"
+    },
+    {
+     "id": "li:goaltos.com:jake-jefferies-88aa7b1a",
+     "reason": "merge:name_variant",
+     "detail": "Jacob Jefferies (web:goaltos.com:jacob-jefferies)"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000889,
+  "total_usd": 0.1626,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.1626,
+  "usd_per_person": 0.0232,
+  "treg_usd": 0.1617
+ },
+ "timings": {
+  "total_seconds": 182.712,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.111,
+   "linkedin": 112.483,
+   "website": 35.687,
+   "extract": 0.031,
+   "label": 32.397,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-goaltos-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-goaltos-com-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-goaltos-com-site-email-facts.json",
+  "site_emails": 5,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1626,
+   "by_kind": {
+    "treg_people": 0.1617,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000421,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "goaltos.com",
+    "record_id": "aa79ee60-fbf3-4d2f-933c-dc48f7a8d855",
+    "identity": {
+     "attio_name": "Altos Realty Advisors",
+     "site_name": "Altos Realty Advisors",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/altos-realty-advisors-inc.",
+     "linkedin": "https://www.linkedin.com/company/altos-realty-advisors-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.goaltos.com/our-staff"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "goaltos.com": {
+    "people": [
+     {
+      "name": "Jake Jefferies",
+      "key": "jake jefferies",
+      "title": "Principal",
+      "linkedin": "https://www.linkedin.com/in/jake-jefferies-88aa7b1a",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "jake@goaltos.com",
+      "email_confidence": 98,
+      "extra": {
+       "start_date": "03-2016",
+       "headline": "Principal, Altos Realty Advisors, Inc.",
+       "location": "San Francisco, United States",
+       "seniority": "senior",
+       "department": "education",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "start": {
+        "month": 3,
+        "year": 2016
+       }
+      }
+     },
+     {
+      "name": "Arend Accola",
+      "key": "arend accola",
+      "title": "President/Managing Broker",
+      "linkedin": "https://www.linkedin.com/in/arend-accola-0b436689",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "leadmagic",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "arend@goaltos.com",
+      "email_confidence": 99,
+      "extra": {
+       "start_date": "03-2006",
+       "headline": "Principal",
+       "location": "Denver, Colorado, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "start": {
+        "month": 3,
+        "year": 2006
+       }
+      }
+     },
+     {
+      "name": "Mike Kooij",
+      "key": "mike kooij",
+      "title": "Principal",
+      "linkedin": "https://www.linkedin.com/in/mikekooij",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "mike@goaltos.com",
+      "email_confidence": 95,
+      "extra": {
+       "start_date": "11-2020",
+       "headline": "Principal at Altos Realty Advisors, Inc.",
+       "location": "Denver, Colorado, United States",
+       "seniority": "senior",
+       "department": "education",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "start": {
+        "month": 11,
+        "year": 2020
+       }
+      }
+     },
+     {
+      "name": "Matt Accola",
+      "key": "matt accola",
+      "title": "Principal",
+      "linkedin": "https://www.linkedin.com/in/matt-accola-8160a6115",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "matt@goaltos.com",
+      "email_confidence": 96,
+      "extra": {
+       "start_date": "03-2016",
+       "headline": "Principal, Altos Realty Advisors, Inc.",
+       "location": "San Francisco, United States",
+       "seniority": "senior",
+       "department": "education",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "start": {
+        "month": 3,
+        "year": 2016
+       }
+      }
+     },
+     {
+      "name": "Wagny Decembre",
+      "key": "wagny decembre",
+      "title": "Real Estate Broker",
+      "linkedin": "https://www.linkedin.com/in/wagnyd",
+      "vendors": [
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": "wagny@goaltos.com",
+      "email_confidence": 98,
+      "extra": {
+       "department": "finance & accounting",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Sunnyvale",
+       "seniority": "Manager",
+       "headline": "Property Manager/Real Estate Broker"
+      }
+     },
+     {
+      "name": "Christopher Kooij",
+      "key": "christopher kooij",
+      "title": "Senior property manager / broker",
+      "linkedin": "https://www.linkedin.com/in/christopher-kooij-9baa09140",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "leadsforge"
+      ],
+      "email": "chrisk@goaltos.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Sunnyvale",
+       "seniority": "Manager",
+       "headline": "Senior property manager / broker Altos Realty Advisors inc."
+      }
+     },
+     {
+      "name": "Julie McGuire",
+      "key": "julie mcguire",
+      "title": "Licensed Real Estate Broker",
+      "linkedin": "https://www.linkedin.com/in/julie-mcguire-b18a6816",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Sunnyvale",
+       "seniority": "Manager",
+       "headline": "Real Estate Broker"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L3,L2"
+    },
+    "people_by_vendor": {
+     "icypeas": {
+      "people": 4,
+      "emails": 4
+     },
+     "hunter": {
+      "people": 5,
+      "emails": 5
+     },
+     "quickenrich": {
+      "people": 6,
+      "emails": 5
+     },
+     "leadmagic": {
+      "people": 7,
+      "emails": 6
+     },
+     "prospeo": {
+      "people": 6,
+      "emails": 5
+     },
+     "harvest": {
+      "people": 4,
+      "emails": 4
+     },
+     "leadsforge": {
+      "people": 5,
+      "emails": 5
+     }
+    },
+    "kept": 7,
+    "dropped_non_target": 38,
+    "name_twins_merged": 13,
+    "raw_rows": 78,
+    "gap_levels_asked": [
+     "L3",
+     "L2"
+    ],
+    "company": {
+     "li_name": "Altos Realty Advisors, Inc.",
+     "li_website": "http://www.goaltos.com",
+     "li_employees": 17,
+     "hunter_pattern": "{first}",
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.1617,
+   "calls": 13,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90316,
+     "p95_ms": 90316
+    },
+    "findymail.search.employees": {
+     "calls": 2,
+     "usd": 0.0,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 11181,
+     "p95_ms": 11181
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4298,
+     "p95_ms": 4298
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.05,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3788,
+     "p95_ms": 3788
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.049,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2433,
+     "p95_ms": 2433
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0015,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1708,
+     "p95_ms": 1708
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1034,
+     "p95_ms": 1034
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.025,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2217,
+     "p95_ms": 2217
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2634,
+     "p95_ms": 2634
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2473,
+     "p95_ms": 2473
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 2,
+     "usd": 0.0097,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 965,
+     "p95_ms": 965
+    }
+   }
+  }
+ }
+}

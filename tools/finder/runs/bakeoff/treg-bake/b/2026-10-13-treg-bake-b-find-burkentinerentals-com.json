@@ -1,0 +1,905 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-burkentinerentals-com",
+ "label": "treg-bake-b-find-burkentinerentals-com",
+ "started": "2026-10-13T13:14:39Z",
+ "ended": "2026-10-13T13:18:17Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 9.282
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:burkentinerentals.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 101.664
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:burkentinerentals.com",
+     "reason": "website:redirected",
+     "detail": "burkentine.com"
+    }
+   ],
+   "seconds": 60.633
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.025
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:burkentinerentals.com:ACwAAGIEAvwB2LXBYZzCpTz74fsF0Pdikut9v2c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAACg0j-EBE4Tj4sCMR5CvW_6ihHjeyrC4VFM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkentinerentals.com:colby-swartz-70093110",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:burkentinerentals.com:burkentine-properties",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkentinerentals.com:haili-batts-808b9a308",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:burkentinerentals.com:colby-swartz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:burkentinerentals.com:jesse-snyder",
+     "reason": "label:not_target",
+     "detail": "VP of Asset Management"
+    },
+    {
+     "id": "web:burkentinerentals.com:ray-grudi",
+     "reason": "label:not_target",
+     "detail": "VP of Finance & Accounting"
+    },
+    {
+     "id": "web:burkentinerentals.com:josh-fry",
+     "reason": "label:not_target",
+     "detail": "VP of Development & Construction"
+    },
+    {
+     "id": "web:burkentinerentals.com:matt-flickinger",
+     "reason": "label:not_target",
+     "detail": "VP of Land Development & Entitlement"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:burkentinerentals.com:ACwAACWdMeIBOB4DVACgn2TesL6kCdOlXRsoUts",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAACWdMeIBOB4DVACgn2TesL6kCdOlXRsoUts",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAB4evfgB68wTfMc3bhlY9PqsabHog_mbFYU",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAB4evfgB68wTfMc3bhlY9PqsabHog_mbFYU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAGN2t0ABjlyvpnB7YoTezGSSNu4q1BSCpgo",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAGN2t0ABjlyvpnB7YoTezGSSNu4q1BSCpgo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAFykOfABJJkIzyHpw65YSIi3r3hSyCWHR4g",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAFykOfABJJkIzyHpw65YSIi3r3hSyCWHR4g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAFUYpcABeCTgBIctCKInvojL-cenVRCaDh8",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAFUYpcABeCTgBIctCKInvojL-cenVRCaDh8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAD8o0AQBxUWbuB9nonq5xb3PeU_-cNqLf6o",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Properties"
+    },
+    {
+     "id": "li:burkentinerentals.com:ACwAAD8o0AQBxUWbuB9nonq5xb3PeU_-cNqLf6o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkentinerentals.com:michael-b-16a410157",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:michael-b-16a410157",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkentinerentals.com:diana-v-garc\u00eda-69b996101",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:diana-v-garc\u00eda-69b996101",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkentinerentals.com:taylor-munce-28b08992",
+     "reason": "label:company_mismatch",
+     "detail": "Burkentine Real Estate Group"
+    },
+    {
+     "id": "li:burkentinerentals.com:taylor-munce-28b08992",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 40.382
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "web:burkentinerentals.com:bryan-burkentine",
+     "reason": "merge:duplicate",
+     "detail": "li:burkentinerentals.com:ACwAAB4evfgB68wTfMc3bhlY9PqsabHog_mbFYU"
+    },
+    {
+     "id": "web:burkentinerentals.com:michael-burkentine",
+     "reason": "merge:duplicate",
+     "detail": "li:burkentinerentals.com:michael-b-16a410157"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001095,
+  "total_usd": 0.106,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.106,
+  "usd_per_person": 0.0062,
+  "treg_usd": 0.1049
+ },
+ "timings": {
+  "total_seconds": 211.988,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 9.282,
+   "linkedin": 101.664,
+   "website": 60.633,
+   "extract": 0.025,
+   "label": 40.382,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-burkentinerentals-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-burkentinerentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.106,
+   "by_kind": {
+    "treg_people": 0.1049,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000619,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "burkentinerentals.com",
+    "record_id": "70cd42d7-9911-40a9-a9bd-d4187b47973a",
+    "identity": {
+     "attio_name": "Burkentine Property Management",
+     "site_name": "Burkentine",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/burkentine-builders",
+     "linkedin": "https://www.linkedin.com/company/burkentine-builders",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 11
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://burkentine.com/who-we-are/"
+    ],
+    "people_found": 17,
+    "people_banked": 17,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing manager": 1,
+     "Leasing agent": 11
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 17,
+   "banked": 17,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing manager": 1,
+   "Leasing agent": 11
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 4,
+   "linkedin": 11
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "burkentinerentals.com": {
+    "people": [
+     {
+      "name": "Alex Kicas",
+      "key": "alex kicas",
+      "title": "Land Development Manager",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGIEAvwB2LXBYZzCpTz74fsF0Pdikut9v2c",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 5,
+        "year": 2025
+       },
+       "location": "United States"
+      }
+     },
+     {
+      "name": "Michael B",
+      "key": "michael ",
+      "title": "Company Owner",
+      "linkedin": "https://www.linkedin.com/in/ACwAACWdMeIBOB4DVACgn2TesL6kCdOlXRsoUts",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2007
+       },
+       "location": "Hanover, Pennsylvania, United States"
+      }
+     },
+     {
+      "name": "Bryan Burkentine",
+      "key": "bryan burkentine",
+      "title": "Co-Owner",
+      "linkedin": "https://www.linkedin.com/in/ACwAAB4evfgB68wTfMc3bhlY9PqsabHog_mbFYU",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2011
+       },
+       "location": "Hanover, Pennsylvania, United States"
+      }
+     },
+     {
+      "name": "Christie Blevins",
+      "key": "christie blevins",
+      "title": "Corporate Leasing Specialist",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGN2t0ABjlyvpnB7YoTezGSSNu4q1BSCpgo",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 9,
+        "year": 2025
+       },
+       "location": "York, Pennsylvania, United States"
+      }
+     },
+     {
+      "name": "Hannah Mayberry",
+      "key": "hannah mayberry",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAFykOfABJJkIzyHpw65YSIi3r3hSyCWHR4g",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "United States"
+      }
+     },
+     {
+      "name": "Nafiysa Gordon",
+      "key": "nafiysa gordon",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAFUYpcABeCTgBIctCKInvojL-cenVRCaDh8",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 3,
+        "year": 2025
+       },
+       "location": "Harrisburg, Pennsylvania, United States"
+      }
+     },
+     {
+      "name": "Trina Rawles",
+      "key": "trina rawles",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAD8o0AQBxUWbuB9nonq5xb3PeU_-cNqLf6o",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "York, Pennsylvania, United States"
+      }
+     },
+     {
+      "name": "Yasmin Eusebe",
+      "key": "yasmin eusebe",
+      "title": "Burkentine",
+      "linkedin": "https://www.linkedin.com/in/ACwAACg0j-EBE4Tj4sCMR5CvW_6ihHjeyrC4VFM",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 6,
+        "year": 2026
+       },
+       "location": "Greater Harrisburg Area"
+      }
+     },
+     {
+      "name": "Colby Swartz",
+      "key": "colby swartz",
+      "title": "Vice President of Capital Markets & Investment Strategy",
+      "linkedin": "https://www.linkedin.com/in/colby-swartz-70093110",
+      "vendors": [
+       "icypeas",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "11-2020",
+       "headline": "Family Office Advisory | CRE Development | Investment Strategist | Revenue Growth Expert | Capital Markets Guru | Adjunct Professor",
+       "location": "Washington DC, United States",
+       "start": {
+        "month": 11,
+        "year": 2020
+       }
+      }
+     },
+     {
+      "name": "Michael Burkentine",
+      "key": "michael burkentine",
+      "title": "Company Owner",
+      "linkedin": "https://www.linkedin.com/in/michael-b-16a410157",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2007",
+       "headline": "Owner of Burkentine Real Estate Group",
+       "location": "Hanover, Pennsylvania, United States"
+      }
+     },
+     {
+      "name": "Diana V Garca",
+      "key": "diana garca",
+      "title": "Corporate Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/diana-v-garc\u00eda-69b996101",
+      "vendors": [
+       "icypeas",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "12-2025",
+       "headline": "Lease Compliance Specialist",
+       "location": "Hanover, Pennsylvania, United States",
+       "start": {
+        "month": 12,
+        "year": 2025
+       }
+      }
+     },
+     {
+      "name": "Taylor Munce",
+      "key": "taylor munce",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/taylor-munce-28b08992",
+      "vendors": [
+       "icypeas",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "10-2024",
+       "headline": "Sales Professional at Sleep Number",
+       "location": "Plano, Texas, United States",
+       "start": {
+        "month": 10,
+        "year": 2024
+       }
+      }
+     },
+     {
+      "name": "Burkentine Properties",
+      "key": "burkentine properties",
+      "title": "N/A",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Hanover"
+      }
+     },
+     {
+      "name": "Brooke-Lynn Elmo",
+      "key": "brookelynn elmo",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/brooke-lynn-elmo-305a6b334",
+      "vendors": [
+       "leadmagic",
+       "prospeo",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "--"
+      }
+     },
+     {
+      "name": "Christina Alexander",
+      "key": "christina alexander",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/christina-alexander-79252a305",
+      "vendors": [
+       "leadmagic",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Specialist",
+       "location": "Hanover, Pennsylvania"
+      }
+     },
+     {
+      "name": "Haili Batts",
+      "key": "haili batts",
+      "title": "Lease Compliance Specialist",
+      "linkedin": "https://www.linkedin.com/in/haili-batts-808b9a308",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "--"
+      }
+     },
+     {
+      "name": "Kerri Fitzkee",
+      "key": "kerri fitzkee",
+      "title": "Leasing Specialist",
+      "linkedin": "https://www.linkedin.com/in/kerri-fitzkee-b11680262",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Consultant"
+      }
+     },
+     {
+      "name": "Madison Martin",
+      "key": "madison martin",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/madison-m-martin",
+      "vendors": [
+       "leadmagic",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Consultant | B.S. in Business Management & Marketing | Hardworking, team player, dedicated to driving results",
+       "location": "Hanover, Pennsylvania"
+      }
+     },
+     {
+      "name": "Michele Gladfelter",
+      "key": "michele gladfelter",
+      "title": "Leasing Consultant",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Hanover, Pennsylvania"
+      }
+     },
+     {
+      "name": "Andrew Becker",
+      "key": "andrew becker",
+      "title": "Leasing Agent",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Hanover, Pennsylvania"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L3"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 11,
+      "emails": 0
+     },
+     "icypeas": {
+      "people": 4,
+      "emails": 0
+     },
+     "quickenrich": {
+      "people": 1,
+      "emails": 0
+     },
+     "leadmagic": {
+      "people": 5,
+      "emails": 0
+     },
+     "prospeo": {
+      "people": 1,
+      "emails": 0
+     },
+     "leadsforge": {
+      "people": 5,
+      "emails": 0
+     }
+    },
+    "kept": 20,
+    "dropped_non_target": 25,
+    "name_twins_merged": 7,
+    "raw_rows": 53,
+    "gap_levels_asked": [
+     "L3"
+    ],
+    "company": {
+     "li_name": "Burkentine Real Estate Group",
+     "li_website": "http://burkentine.com",
+     "li_employees": 73,
+     "hunter_pattern": null,
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.1049,
+   "calls": 11,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90298,
+     "p95_ms": 90298
+    },
+    "findymail.search.employees": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 8210,
+     "p95_ms": 8210
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3139,
+     "p95_ms": 3139
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.05,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3035,
+     "p95_ms": 3035
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 974,
+     "p95_ms": 974
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0023,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1268,
+     "p95_ms": 1268
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 921,
+     "p95_ms": 921
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0213,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1664,
+     "p95_ms": 1664
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2554,
+     "p95_ms": 2554
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1198,
+     "p95_ms": 1198
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 1,
+     "usd": 0.0048,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 960,
+     "p95_ms": 960
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 3  stopped 2  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 30  passed 30  stopped 0  BALANCED
+label  arrived 89  passed 21  stopped 68  BALANCED
+merge  arrived 21  passed 14  stopped 7  BALANCED
+cap  arrived 14  passed 14  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (2)  pull:boyle.com:L, pull:boyle.com:A
+-- label stopped, by reason --
+  label:not_target  (58)  li:boyle.com:ACwAAAyDtTABmqft6cfJS53b5ALMeRvYfO-snUY, li:boyle.com:ACwAAGh1gHgBKxzAeHjRMYImLkWutm764DjylW4, li:boyle.com:ACwAACUtmyMBRksJrmnGXmEwFmrJSux_Tq2Xw7w, li:boyle.com:ACwAAAnVyQgBlCPijB9s6KYbdW6luLvSmQrhABo, li:boyle.com:zachterhune
+  label:different_company  (4)  li:boyle.com:ACwAABZFz7gBR3Wd3vNwnuP0K7Dg5V0TwMsh9lE, li:boyle.com:erica-mccaa-378666168, web:boyle.com:nick-moorehead, web:boyle.com:james-toner
+  label:side_business  (2)  tw:boyle.com:nick-moorehead, tw:boyle.com:james-toner
+  label:board_or_advisor  (3)  web:boyle.com:paul-boyle, web:boyle.com:henry-morgan, web:boyle.com:bayard-morgan
+  label:not_current  (1)  web:boyle.com:bayard-boyle
+-- merge stopped, by reason --
+  merge:duplicate  (7)  li:boyle.com:mark-halperin-061768206, tw:boyle.com:mark-halperin, web:boyle.com:mark-halperin, web:boyle.com:matt-hayden, web:boyle.com:phil-fawcett
+[find] 14 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-boyle-com-people.csv

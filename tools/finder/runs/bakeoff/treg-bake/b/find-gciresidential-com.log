@@ -1,0 +1,15 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 5  stopped 0  BALANCED
+website  arrived 1  passed 0  stopped 1  BALANCED
+extract  arrived 0  passed 0  stopped 0  BALANCED
+label  arrived 48  passed 39  stopped 9  BALANCED
+merge  arrived 39  passed 39  stopped 0  BALANCED
+cap  arrived 39  passed 39  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- website stopped, by reason --
+  website:no_people  (1)  site:gciresidential.com
+-- label stopped, by reason --
+  label:not_target  (8)  li:gciresidential.com:ACwAACAPqh0BEiWg14AwYTBuX_nZ98-NHsGo1lo, tw:gciresidential.com:janice-cumbie, li:gciresidential.com:bruce-juergens-36a31189, li:gciresidential.com:kaylee-olszewski-5089722a2, li:gciresidential.com:nicole-wylie-9b8a56200
+  label:different_company  (1)  li:gciresidential.com:ACwAAAgQodMBMcPnhQVl174slJo8iLPcsSMW_ZY
+[find] 39 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-gciresidential-com-people.csv

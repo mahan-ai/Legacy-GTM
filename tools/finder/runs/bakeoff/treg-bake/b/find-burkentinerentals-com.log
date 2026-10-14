@@ -1,0 +1,16 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 4  stopped 1  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 9  passed 9  stopped 0  BALANCED
+label  arrived 29  passed 19  stopped 10  BALANCED
+merge  arrived 19  passed 17  stopped 2  BALANCED
+cap  arrived 17  passed 17  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (1)  pull:burkentinerentals.com:O
+-- label stopped, by reason --
+  label:not_target  (10)  li:burkentinerentals.com:ACwAAGIEAvwB2LXBYZzCpTz74fsF0Pdikut9v2c, li:burkentinerentals.com:ACwAACg0j-EBE4Tj4sCMR5CvW_6ihHjeyrC4VFM, li:burkentinerentals.com:colby-swartz-70093110, tw:burkentinerentals.com:burkentine-properties, li:burkentinerentals.com:haili-batts-808b9a308
+-- merge stopped, by reason --
+  merge:duplicate  (2)  web:burkentinerentals.com:bryan-burkentine, web:burkentinerentals.com:michael-burkentine
+[find] 17 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-burkentinerentals-com-people.csv

@@ -1,0 +1,864 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-fortispropertygroup-com",
+ "label": "treg-bake-b-find-fortispropertygroup-com",
+ "started": "2026-10-13T13:14:39Z",
+ "ended": "2026-10-13T13:18:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.651
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:fortispropertygroup.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:fortispropertygroup.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:fortispropertygroup.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 114.107
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:fortispropertygroup.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 56.984
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 28,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:fortispropertygroup.com:ACwAAAQIjnYBXLeIiaXiiHaaIN3WULIULYbpEtc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fortispropertygroup.com:ACwAAChiIBIBEVpD5kbeH5B8_88TXeQ53ypkLRU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fortispropertygroup.com:mark-m-9462aa71",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fortispropertygroup.com:denise-antell-827621111",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:fortispropertygroup.com:rick-capelluto",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fortispropertygroup.com:mark-conachen-b0784862",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fortispropertygroup.com:akiva-kobre-84b0aa9",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fortispropertygroup.com:chris-greil-b39b725",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fortispropertygroup.com:mark-moseson-9462aa71",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fortispropertygroup.com:keilla-rivas-0b92b874",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fortispropertygroup.com:louis-kestenbaum",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:fortispropertygroup.com:donna-jordan",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:fortispropertygroup.com:michael-dockins",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Chase Tower"
+    },
+    {
+     "id": "web:fortispropertygroup.com:adam-hirtz",
+     "reason": "label:not_target",
+     "detail": "Sr. Property Manager, Aspen"
+    },
+    {
+     "id": "web:fortispropertygroup.com:casey-drake",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fortispropertygroup.com:ACwAAALdrwwB0l3gaq2ndb9O9DgzvtUmZb2pzCs",
+     "reason": "label:company_mismatch",
+     "detail": "Fortis Property Management"
+    },
+    {
+     "id": "li:fortispropertygroup.com:ACwAAALdrwwB0l3gaq2ndb9O9DgzvtUmZb2pzCs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fortispropertygroup.com:leo-anguiano-rpa-fma-sma-6463812",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:fortispropertygroup.com:james-jackson-171443113",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:fortispropertygroup.com:michael-regan",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 33.242
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:fortispropertygroup.com:joel-kestenbaum",
+     "reason": "merge:duplicate",
+     "detail": "li:fortispropertygroup.com:joel-kestenbaum-11022657"
+    },
+    {
+     "id": "web:fortispropertygroup.com:terrence-storey",
+     "reason": "merge:duplicate",
+     "detail": "li:fortispropertygroup.com:terrence-storey-052487242"
+    },
+    {
+     "id": "web:fortispropertygroup.com:tom-palazzo",
+     "reason": "merge:duplicate",
+     "detail": "li:fortispropertygroup.com:partom-palazzo"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001255,
+  "total_usd": 0.1481,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.1481,
+  "usd_per_person": 0.0148,
+  "treg_usd": 0.1398
+ },
+ "timings": {
+  "total_seconds": 204.992,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.651,
+   "linkedin": 114.107,
+   "website": 56.984,
+   "extract": 0.008,
+   "label": 33.242,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-fortispropertygroup-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-fortispropertygroup-com-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-fortispropertygroup-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1481,
+   "by_kind": {
+    "treg_people": 0.1398,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000573,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fortispropertygroup.com",
+    "record_id": "6ef9afa6-3915-40c6-8bd3-3f5b7014acc7",
+    "identity": {
+     "attio_name": "Fortis Property Group",
+     "site_name": "Fortis Corporate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/fortis-property-group1",
+     "linkedin": "https://www.linkedin.com/company/fortis-property-group1",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 18
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://fortispropertygroup.com/team",
+     "https://fortispropertygroup.com/uploads/press/132.pdf"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 10
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 10
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "linkedin, website": 3,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "fortispropertygroup.com": {
+    "people": [
+     {
+      "name": "Jonathan R",
+      "key": "jonathan ",
+      "title": "Director",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAQIjnYBXLeIiaXiiHaaIN3WULIULYbpEtc",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "year": 2016
+       },
+       "location": "New York City Metropolitan Area"
+      }
+     },
+     {
+      "name": "Mikael Levey",
+      "key": "mikael levey",
+      "title": "Chief Executive Officer",
+      "linkedin": "https://www.linkedin.com/in/ACwAAALdrwwB0l3gaq2ndb9O9DgzvtUmZb2pzCs",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 2,
+        "year": 2021
+       },
+       "location": "New York, New York, United States"
+      }
+     },
+     {
+      "name": "Arl Ellaga",
+      "key": "arl ellaga",
+      "title": "Manager",
+      "linkedin": "https://www.linkedin.com/in/ACwAAChiIBIBEVpD5kbeH5B8_88TXeQ53ypkLRU",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 10,
+        "year": 2025
+       },
+       "location": "Greater Edmonton Metropolitan Area"
+      }
+     },
+     {
+      "name": "Mark M",
+      "key": "mark ",
+      "title": "Senior Vice President",
+      "linkedin": "https://www.linkedin.com/in/mark-m-9462aa71",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "03-2018",
+       "headline": "Senior Vice President at Fortis Property Group",
+       "location": "New York, United States",
+       "seniority": "VP",
+       "start": {
+        "month": 3,
+        "year": 2018
+       }
+      }
+     },
+     {
+      "name": "Leo Anguiano RPA",
+      "key": "leo anguianorpa",
+      "title": "Chief Eng",
+      "linkedin": "https://www.linkedin.com/in/leo-anguiano-rpa-fma-sma-6463812",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "03-2013",
+       "headline": "Sr. Chief Engineer at Fortis Property Group",
+       "location": "Addison, Texas, United States",
+       "phone": true,
+       "email_verified_on": "N/A"
+      }
+     },
+     {
+      "name": "Denise Antell",
+      "key": "denise antell",
+      "title": "Chief of Staff to President",
+      "linkedin": "https://www.linkedin.com/in/denise-antell-827621111",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "02-2020",
+       "headline": "Executive Assistant ",
+       "location": "Smithtown, New York, United States"
+      }
+     },
+     {
+      "name": "John Campa",
+      "key": "john campa",
+      "title": "Chief Accounting Officer",
+      "linkedin": "https://www.linkedin.com/in/john-campa-97a14532",
+      "vendors": [
+       "icypeas",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2014",
+       "headline": "Chief Accounting Officer at Fortis Property Group LLC",
+       "location": "New York, United States",
+       "start": {
+        "year": 2014
+       }
+      }
+     },
+     {
+      "name": "Louis Kestenbaum",
+      "key": "louis kestenbaum",
+      "title": "Founder/Chairman",
+      "linkedin": "https://www.linkedin.com/in/louis-kestenbaum-a8040357",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-1987",
+       "headline": "Chairman at ODA Primary Health Care Center",
+       "location": "Brooklyn, New York, United States"
+      }
+     },
+     {
+      "name": "James Jackson",
+      "key": "james jackson",
+      "title": "Chief Engineer",
+      "linkedin": "https://www.linkedin.com/in/james-jackson-171443113",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Chief Engineer at Fortis Property Group",
+       "location": "Garland, Texas, United States"
+      }
+     },
+     {
+      "name": "Joel Kestenbaum",
+      "key": "joel kestenbaum",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/joel-kestenbaum-11022657",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "President at Fortis Property Group",
+       "location": "Brooklyn, New York, United States"
+      }
+     },
+     {
+      "name": "Terrence Storey",
+      "key": "terrence storey",
+      "title": "Chief Financial Officer",
+      "linkedin": "https://www.linkedin.com/in/terrence-storey-052487242",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "tstorey@fortispropertygroup.com",
+      "email_confidence": 85,
+      "extra": {
+       "headline": "Chief Financial Officer at Fortis Property Group ",
+       "seniority": "executive",
+       "department": "finance & accounting",
+       "hunter_status": "valid",
+       "location": "Brooklyn, New York",
+       "start_date": "12-2005"
+      }
+     },
+     {
+      "name": "Rick Capelluto",
+      "key": "rick capelluto",
+      "title": "Vice President, Real Estate",
+      "linkedin": "https://www.linkedin.com/in/rick-capelluto",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Brooklyn",
+       "seniority": "VP",
+       "headline": "Fortis Property Group"
+      }
+     },
+     {
+      "name": "Mark Conachen",
+      "key": "mark conachen",
+      "title": "assistant chief engineer",
+      "linkedin": "https://www.linkedin.com/in/mark-conachen-b0784862",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Brooklyn"
+      }
+     },
+     {
+      "name": "Akiva Kobre",
+      "key": "akiva kobre",
+      "title": "senior vice president",
+      "linkedin": "https://www.linkedin.com/in/akiva-kobre-84b0aa9",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "akobre@fortispropertygroup.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Brooklyn"
+      }
+     },
+     {
+      "name": "Chris Greil",
+      "key": "chris greil",
+      "title": "Senior Project Manager",
+      "linkedin": "https://www.linkedin.com/in/chris-greil-b39b725",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Brooklyn",
+       "seniority": "Manager",
+       "headline": "*"
+      }
+     },
+     {
+      "name": "Mark Moseson",
+      "key": "mark moseson",
+      "title": "Senior Vice President",
+      "linkedin": "https://www.linkedin.com/in/mark-moseson-9462aa71",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Brooklyn"
+      }
+     },
+     {
+      "name": "Keilla Rivas",
+      "key": "keilla rivas",
+      "title": "Office Manager",
+      "linkedin": "https://www.linkedin.com/in/keilla-rivas-0b92b874",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "krivas@fortispropertygroup.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Brooklyn",
+       "seniority": "Manager",
+       "headline": "Office Manager at Fortis Property Group"
+      }
+     },
+     {
+      "name": "Tom Palazzo",
+      "key": "tom palazzo",
+      "title": "Chief Financial Officer",
+      "linkedin": "https://www.linkedin.com/in/partom-palazzo",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "C-Team"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L3,L2"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 6,
+      "emails": 1
+     },
+     "icypeas": {
+      "people": 8,
+      "emails": 1
+     },
+     "leadmagic": {
+      "people": 6,
+      "emails": 2
+     },
+     "quickenrich": {
+      "people": 7,
+      "emails": 2
+     },
+     "prospeo": {
+      "people": 2,
+      "emails": 1
+     },
+     "hunter": {
+      "people": 1,
+      "emails": 1
+     },
+     "leadsforge": {
+      "people": 1,
+      "emails": 1
+     }
+    },
+    "kept": 18,
+    "dropped_non_target": 43,
+    "name_twins_merged": 5,
+    "raw_rows": 75,
+    "gap_levels_asked": [
+     "L3",
+     "L2"
+    ],
+    "company": {
+     "li_name": "Fortis Property Group",
+     "li_website": "https://fortispropertygroup.com/",
+     "li_employees": 32,
+     "hunter_pattern": "{f}{last}",
+     "hunter_accept_all": true
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.1398,
+   "calls": 13,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90314,
+     "p95_ms": 90314
+    },
+    "findymail.search.employees": {
+     "calls": 2,
+     "usd": 0.0,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 10824,
+     "p95_ms": 10824
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4504,
+     "p95_ms": 4504
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.05,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 7336,
+     "p95_ms": 7336
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1597,
+     "p95_ms": 1597
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0042,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1901,
+     "p95_ms": 1901
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1462,
+     "p95_ms": 1462
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.025,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2280,
+     "p95_ms": 2280
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4705,
+     "p95_ms": 4705
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2119,
+     "p95_ms": 2119
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 2,
+     "usd": 0.0097,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1761,
+     "p95_ms": 1761
+    }
+   }
+  }
+ }
+}

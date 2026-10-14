@@ -1,0 +1,2356 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-risere-com",
+ "label": "treg-bake-b-find-risere-com",
+ "started": "2026-10-13T13:14:39Z",
+ "ended": "2026-10-13T13:24:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 83.047
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 94.713
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:risere.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:risere.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 360.79
+  },
+  {
+   "name": "extract",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.07
+  },
+  {
+   "name": "label",
+   "arrived": 110,
+   "passed": 38,
+   "stopped": [
+    {
+     "id": "li:risere.com:ACwAABjq8xgB3TCFH80L3Jh3eoZ6HIjp1KRSQ4g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAAAI0PGsBD26ktcgZeee41StLcmLX_reIR7s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAAEjqUywB3HjaGzr7aoR4iLmNyDgSm68cmbI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAAAGMuJkBJoHipgBC6Orodnqcaezzel6P0Oo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAAAt_xMYBsROKQWn5CyQDjA7yxxYbGcUsk5I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAAEDOTF4BDYhuoI-7iHx4DSFFTLxdLobI9zE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ACwAAAf8W2YBW4kDT53XSSe6gyjHw1BBRKusBNI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:paul-morgan-40648513",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:jeremydossrise",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:lee-hutchins-b28b8410",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:brandon-spencer-72610234",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:brian-sudduth",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:casey-beard",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:didier-louis-2ba21113a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ashley-browne-cpm%c2%ae-arm%c2%ae-cam-a938b921",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:faniabraaf",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:jody-dawson-945a63206",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:deontaeguy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:brendan-giblin-a061b516",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:oliviapoventud",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:gwendolyn-naquin-915533138",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:kently-bedford-2a444246",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:risere.com:eric-cardenas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:risere.com:buffy-lockette",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:risere.com:vyron-bernard",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:risere.com:marcus-dallas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:risere.com:carol-seawood",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:sara-nichols-aia-ncarb-9a142bb",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:jerry-shafer-7165aa292",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:bnsalk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:marcusedallas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:adreina-jackson-26485a181",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:cori-gallagher-09a579130",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:jackiemlyon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:chas-bryant-140a8519b",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:angela-hagen-38b460308",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:deshanna-van-cleave-05b51b269",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:emily-skinner-b52b8b1b3",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:jessica-hannon-shrm-cp-39951226",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:laney-trepanier-75550924a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:melissa-middleton-b183263b6",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:ryan-bogdanowicz-6506b2207",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:scott-jordan-7b969925a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:sharon-williams-479360386",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:evan-riggle-551779142",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:risere.com:renee-parham-4a6066120",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:risere.com:brian-sudduthaialeedap",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:jeremy-doss",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Development"
+    },
+    {
+     "id": "web:risere.com:paul-morgan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:cameron-hooper",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development"
+    },
+    {
+     "id": "web:risere.com:jac-heflin",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:risere.com:eric-heninger",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:risere.com:ben-mclendon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:brandon-spencer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:casey-anderson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:brian-sudduth",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:brad-chilton",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:risere.com:kristy-anderson",
+     "reason": "label:not_target",
+     "detail": "Property Controller"
+    },
+    {
+     "id": "web:risere.com:tesa-spray",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:risere.com:brett-johnson",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:risere.com:mona-vogele",
+     "reason": "label:not_target",
+     "detail": "Director, People and Talent Development"
+    },
+    {
+     "id": "web:risere.com:chris-jackson",
+     "reason": "label:not_target",
+     "detail": "National Facilities Director"
+    },
+    {
+     "id": "web:risere.com:fania-childree",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:carol-seawood",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:marcus-dallas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:ashley-browne",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:charles-vancleave",
+     "reason": "label:not_target",
+     "detail": "Senior Financial Analyst"
+    },
+    {
+     "id": "web:risere.com:bradley-albury",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:risere.com:carla-ashley",
+     "reason": "label:not_target",
+     "detail": "Development Coordinator"
+    },
+    {
+     "id": "web:risere.com:vyron-bernard",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:risere.com:brendan-giblin",
+     "reason": "label:not_target",
+     "detail": "Construction Project Manager"
+    },
+    {
+     "id": "web:risere.com:robert-kovacs",
+     "reason": "label:not_target",
+     "detail": "Construction Project Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:risere.com:ACwAABjq8xgB3TCFH80L3Jh3eoZ6HIjp1KRSQ4g",
+     "reason": "label:company_mismatch",
+     "detail": "HomeBridge For Seniors"
+    },
+    {
+     "id": "li:risere.com:ACwAAAI0PGsBD26ktcgZeee41StLcmLX_reIR7s",
+     "reason": "label:company_mismatch",
+     "detail": "ValveMan"
+    },
+    {
+     "id": "li:risere.com:ACwAAEjqUywB3HjaGzr7aoR4iLmNyDgSm68cmbI",
+     "reason": "label:company_mismatch",
+     "detail": "Harris Law Firm, PC"
+    },
+    {
+     "id": "li:risere.com:ACwAAAsiiuABrU21rL6LhnocdZUJOsldxYAQ8-k",
+     "reason": "label:company_mismatch",
+     "detail": "Rise Real Estate Solutions LLC"
+    },
+    {
+     "id": "li:risere.com:ACwAAAsiiuABrU21rL6LhnocdZUJOsldxYAQ8-k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:risere.com:ACwAAAHI53cBKSKIiPO_P1s5x7PFiMKDdMJRd-c",
+     "reason": "label:company_mismatch",
+     "detail": "Rise Real Estate Group"
+    },
+    {
+     "id": "li:risere.com:ACwAAAHI53cBKSKIiPO_P1s5x7PFiMKDdMJRd-c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:risere.com:ACwAABBKpiMBCBNFzQNWSLXLrkRmzTRL5j8Ou7A",
+     "reason": "label:company_mismatch",
+     "detail": "RISE Real Estate"
+    },
+    {
+     "id": "li:risere.com:ACwAABBKpiMBCBNFzQNWSLXLrkRmzTRL5j8Ou7A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:risere.com:ACwAAAw7180BwI20zASNXPLqsnjjSIB3GAQH9OA",
+     "reason": "label:company_mismatch",
+     "detail": "Rise Group Real Estate"
+    },
+    {
+     "id": "li:risere.com:ACwAAAw7180BwI20zASNXPLqsnjjSIB3GAQH9OA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:risere.com:ACwAAGBLSeIB7mFxDU2H1zIRPxtO_cpckepU4Zg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:risere.com:ACwAAAwRA5QBEFIo6knYUp1IIA8sUkUrBJhzS_M",
+     "reason": "label:company_mismatch",
+     "detail": "Rise Real Estate"
+    },
+    {
+     "id": "li:risere.com:ACwAAAwRA5QBEFIo6knYUp1IIA8sUkUrBJhzS_M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:risere.com:ACwAAAf8W2YBW4kDT53XSSe6gyjHw1BBRKusBNI",
+     "reason": "label:company_mismatch",
+     "detail": "LELE SWEETS"
+    },
+    {
+     "id": "li:risere.com:lori-matos-150952263",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    }
+   ],
+   "seconds": 66.211
+  },
+  {
+   "name": "merge",
+   "arrived": 38,
+   "passed": 33,
+   "stopped": [
+    {
+     "id": "web:risere.com:courtney-gordon",
+     "reason": "merge:duplicate",
+     "detail": "li:risere.com:courtney-gordon-cpm-arm-523b6119"
+    },
+    {
+     "id": "web:risere.com:greg-hunter",
+     "reason": "merge:duplicate",
+     "detail": "li:risere.com:greghunter3"
+    },
+    {
+     "id": "web:risere.com:greg-blais",
+     "reason": "merge:duplicate",
+     "detail": "li:risere.com:greg-blais-62b22a113"
+    },
+    {
+     "id": "web:risere.com:alana-savoie",
+     "reason": "merge:duplicate",
+     "detail": "li:risere.com:alana-savoie-4845a038"
+    },
+    {
+     "id": "web:risere.com:ryan-holmes",
+     "reason": "merge:duplicate",
+     "detail": "li:risere.com:ryan-holmes-a0935b284"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "cap",
+   "arrived": 33,
+   "passed": 33,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001783,
+  "total_usd": 0.2928,
+  "accounts_searched": 1,
+  "people": 33,
+  "usd_per_account": 0.2928,
+  "usd_per_person": 0.0089,
+  "treg_usd": 0.284
+ },
+ "timings": {
+  "total_seconds": 604.839,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 83.047,
+   "linkedin": 94.713,
+   "website": 360.79,
+   "extract": 0.07,
+   "label": 66.211,
+   "merge": 0.008,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-risere-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-risere-com-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-risere-com-site-email-facts.json",
+  "site_emails": 7,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2928,
+   "by_kind": {
+    "treg_people": 0.284,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0011
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 44,
+    "distinct_rows": 44,
+    "batches": 2,
+    "answered": 44,
+    "retried": 0,
+    "usd": 0.001072,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "risere.com",
+    "record_id": "a6b57100-e564-4675-8436-84aef7093c8d",
+    "identity": {
+     "attio_name": "Rise A Real Estate Company",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rise-a-real-estate-company",
+     "linkedin": "https://www.linkedin.com/company/rise-a-real-estate-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 10
+     },
+     "A": {
+      "status": "passed",
+      "people": 9
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 59
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://risere.com/about/"
+    ],
+    "people_found": 33,
+    "people_banked": 33,
+    "by_persona": {
+     "C-suite": 10,
+     "Head of operations": 2,
+     "Leasing manager": 11,
+     "Leasing agent": 10
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 33,
+   "banked": 33,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 10,
+   "Head of operations": 2,
+   "Leasing manager": 11,
+   "Leasing agent": 10
+  },
+  "found_via_counts": {
+   "linkedin": 27,
+   "linkedin, website": 5,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "risere.com": {
+    "people": [
+     {
+      "name": "Luke Smith",
+      "key": "luke smith",
+      "title": "Co-Founder",
+      "linkedin": "https://www.linkedin.com/in/ACwAABjq8xgB3TCFH80L3Jh3eoZ6HIjp1KRSQ4g",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 6,
+        "year": 2025
+       },
+       "location": "Los Angeles Metropolitan Area"
+      }
+     },
+     {
+      "name": "Gilbert Welsford Jr",
+      "key": "gilbert welsfordjr",
+      "title": "Founder and CEO",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAI0PGsBD26ktcgZeee41StLcmLX_reIR7s",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2011
+       },
+       "location": "Arlington, Virginia, United States"
+      }
+     },
+     {
+      "name": "Natasha C",
+      "key": "natasha ",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/ACwAABq3tjEBITCHcWzb1QkuGzZYXA35CQPLsbA",
+      "vendors": [
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 3,
+        "year": 2026
+       },
+       "location": "Jacksonville, Florida, United States"
+      }
+     },
+     {
+      "name": "William Rodriguez",
+      "key": "william rodriguez",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/ACwAAEsCbs0B4qZ3D-zagWsLf9HIqbeEJglN9vQ",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 10,
+        "year": 2023
+       },
+       "location": "Gainesville, Florida, United States"
+      }
+     },
+     {
+      "name": "Gina Hansen",
+      "key": "gina hansen",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAhijA8BpLPb9w_xoCLddDsHLHYmKd_bNu0",
+      "vendors": [
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 9,
+        "year": 2025
+       },
+       "location": "Ponte Vedra Beach, Florida, United States"
+      }
+     },
+     {
+      "name": "Kolette Harris",
+      "key": "kolette harris",
+      "title": "Chief Operating Officer",
+      "linkedin": "https://www.linkedin.com/in/ACwAAEjqUywB3HjaGzr7aoR4iLmNyDgSm68cmbI",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2023
+       },
+       "location": "United States"
+      }
+     },
+     {
+      "name": "Jami Mayall",
+      "key": "jami mayall",
+      "title": "Founder",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAsiiuABrU21rL6LhnocdZUJOsldxYAQ8-k",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2025
+       },
+       "location": "Pensacola, Florida, United States"
+      }
+     },
+     {
+      "name": "Kevin Smith",
+      "key": "kevin smith",
+      "title": "Leasing Specialist",
+      "linkedin": "https://www.linkedin.com/in/ACwAAEor4eAB6OVlOPzvOwLQqaF0QghPJzP5p6o",
+      "vendors": [
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 8,
+        "year": 2024
+       },
+       "location": "Dallas-Fort Worth Metroplex"
+      }
+     },
+     {
+      "name": "Chris Fordinal",
+      "key": "chris fordinal",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAHI53cBKSKIiPO_P1s5x7PFiMKDdMJRd-c",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 11,
+        "year": 2023
+       },
+       "location": "Burbank, California, United States"
+      }
+     },
+     {
+      "name": "Abby Shephard",
+      "key": "abby shephard",
+      "title": "Broker Associate with eXp Realty ~ DRE # 01491508",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAGMuJkBJoHipgBC6Orodnqcaezzel6P0Oo",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 4,
+        "year": 2023
+       },
+       "location": "Folsom, California, United States"
+      }
+     },
+     {
+      "name": "Travis Wilcox",
+      "key": "travis wilcox",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/ACwAABBKpiMBCBNFzQNWSLXLrkRmzTRL5j8Ou7A",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 2,
+        "year": 2025
+       },
+       "location": "Denver, Colorado, United States"
+      }
+     },
+     {
+      "name": "James Quintero",
+      "key": "james quintero",
+      "title": "Managing Partner",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAw7180BwI20zASNXPLqsnjjSIB3GAQH9OA",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2021
+       },
+       "location": "San Francisco Bay Area"
+      }
+     },
+     {
+      "name": "Belinda Buford",
+      "key": "belinda buford",
+      "title": "Broker Associate",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAt_xMYBsROKQWn5CyQDjA7yxxYbGcUsk5I",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "year": 2012
+       },
+       "location": "Huntsville, Alabama, United States"
+      }
+     },
+     {
+      "name": "Terrell Holmes",
+      "key": "terrell holmes",
+      "title": "Real Estate Investor",
+      "linkedin": "https://www.linkedin.com/in/ACwAAEDOTF4BDYhuoI-7iHx4DSFFTLxdLobI9zE",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "United States"
+      }
+     },
+     {
+      "name": "Hannah S",
+      "key": "hannah ",
+      "title": "Leasing and Marketing Agent",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGBLSeIB7mFxDU2H1zIRPxtO_cpckepU4Zg",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 9,
+        "year": 2025
+       },
+       "location": "Monmouth Beach, New Jersey, United States"
+      }
+     },
+     {
+      "name": "Landon Simpson",
+      "key": "landon simpson",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/ACwAAEjEs7UBoBgWnOuSQ9x7kYpF6dggxl4RE3Q",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2025
+       },
+       "location": "Ruston, Louisiana, United States"
+      }
+     },
+     {
+      "name": "Christina Eury",
+      "key": "christina eury",
+      "title": "Company Owner",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAwRA5QBEFIo6knYUp1IIA8sUkUrBJhzS_M",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 12,
+        "year": 2020
+       },
+       "location": "Laurel, Maryland, United States"
+      }
+     },
+     {
+      "name": "Lisa Wade",
+      "key": "lisa wade",
+      "title": "Business Owner",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAf8W2YBW4kDT53XSSe6gyjHw1BBRKusBNI",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 10,
+        "year": 2024
+       },
+       "location": "Los Angeles, California, United States"
+      }
+     },
+     {
+      "name": "Porsha Wilcott",
+      "key": "porsha wilcott",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/ACwAAFVGmMABfPbU0dD2NK8D4KeTFiqlJKXAnek",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Shreveport, Louisiana, United States"
+      }
+     },
+     {
+      "name": "Courtney Gordon",
+      "key": "courtney gordon",
+      "title": "Chief Operating Officer",
+      "linkedin": "https://www.linkedin.com/in/courtney-gordon-cpm-arm-523b6119",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "leadmagic",
+       "prospeo",
+       "harvest"
+      ],
+      "email": "courtney.gordon@risere.com",
+      "email_confidence": 95,
+      "extra": {
+       "start_date": "11-2015",
+       "headline": "Chief Operating Officer at RISE: A Real Estate Company",
+       "location": "Valdosta, Georgia, United States",
+       "seniority": "executive",
+       "department": "operations",
+       "hunter_status": "valid",
+       "start": {
+        "month": 11,
+        "year": 2015
+       }
+      }
+     },
+     {
+      "name": "Jacquelyn Heflin",
+      "key": "jacquelyn heflin",
+      "title": "Executive Vice President of Operations",
+      "linkedin": "https://www.linkedin.com/in/jac1827",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "jacquelyn.heflin@risere.com",
+      "email_confidence": 77,
+      "extra": {
+       "start_date": "10-2025",
+       "headline": "Experienced District Manager @ amh | Real Estate, Property Management 20+ years | Multiple HOA Board President | NRHC",
+       "location": "Jacksonville, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "start": {
+        "month": 10,
+        "year": 2025
+       }
+      }
+     },
+     {
+      "name": "Paul Morgan",
+      "key": "paul morgan",
+      "title": "Senior Vice President, LEED AP",
+      "linkedin": "https://www.linkedin.com/in/paul-morgan-40648513",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "harvest"
+      ],
+      "email": "paul.morgan@risere.com",
+      "email_confidence": 95,
+      "extra": {
+       "start_date": "09-2001",
+       "headline": "Senior Vice President at RISE: A Real Estate Company",
+       "location": "Jacksonville, Florida, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "start": {
+        "month": 9,
+        "year": 2001
+       }
+      }
+     },
+     {
+      "name": "Jeremy Doss",
+      "key": "jeremy doss",
+      "title": "Senior Vice President",
+      "linkedin": "https://www.linkedin.com/in/jeremydossrise",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "jdoss@risere.com",
+      "email_confidence": 88,
+      "extra": {
+       "start_date": "05-2001",
+       "headline": "Senior Vice President at RISE Real Estate",
+       "location": "Valdosta, Georgia, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "start": {
+        "month": 5,
+        "year": 2001
+       }
+      }
+     },
+     {
+      "name": "Greg Hunter",
+      "key": "greg hunter",
+      "title": "Chief Financial Officer",
+      "linkedin": "https://www.linkedin.com/in/greghunter3",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "ghunter@risere.com",
+      "email_confidence": 88,
+      "extra": {
+       "start_date": "01-2007",
+       "headline": "Chief Financial Officer at RISE: A Real Estate Company",
+       "location": "Valdosta, Georgia, United States",
+       "seniority": "executive",
+       "department": "finance & accounting",
+       "hunter_status": "valid",
+       "start": {
+        "month": 5,
+        "year": 2007
+       }
+      }
+     },
+     {
+      "name": "Lee Hutchins",
+      "key": "lee hutchins",
+      "title": "Vice President of Project Management",
+      "linkedin": "https://www.linkedin.com/in/lee-hutchins-b28b8410",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "harvest"
+      ],
+      "email": "lee.hutchins@risere.com",
+      "email_confidence": 77,
+      "extra": {
+       "start_date": "01-2026",
+       "headline": "Vice President Of Development at Corner Lot Development Group",
+       "location": "Jacksonville, Florida, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "start": {
+        "month": 8,
+        "year": 2026
+       }
+      }
+     },
+     {
+      "name": "Greg Blais",
+      "key": "greg blais",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/greg-blais-62b22a113",
+      "vendors": [
+       "icypeas",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "02-1999",
+       "headline": "President at RISE: A Real Estate Company",
+       "location": "Valdosta, Georgia, United States",
+       "start": {
+        "month": 2,
+        "year": 1999
+       }
+      }
+     },
+     {
+      "name": "Ramon Sanchez IV",
+      "key": "ramon sancheziv",
+      "title": "Multi-Site Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/ramon-sanchez-iv-58b88720a",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "ramon.sanchez@risere.com",
+      "email_confidence": 95,
+      "extra": {
+       "start_date": "11-2025",
+       "headline": "Student at University of Florida",
+       "location": "Port Saint Lucie, Florida, United States",
+       "seniority": "senior",
+       "department": "finance & accounting",
+       "phone": true,
+       "email_verified_on": "N/A",
+       "start": {
+        "month": 11,
+        "year": 2025
+       }
+      }
+     },
+     {
+      "name": "Adylene Rembert",
+      "key": "adylene rembert",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/adylene-rembert-b12714a4",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "08-2020",
+       "headline": "Innovating the Leasing Landscape \nRanked #26 Nationwide in JTurner Student Housing ORA 2023!",
+       "location": "Daytona Beach, Florida, United States",
+       "phone": true,
+       "email_verified_on": "N/A",
+       "start": {
+        "month": 8,
+        "year": 2020
+       }
+      }
+     },
+     {
+      "name": "Aja McCullers",
+      "key": "aja mccullers",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/aja-mccullers-3a5478a7",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "04-2019",
+       "headline": "Leasing Consultant",
+       "location": "United States",
+       "seniority": "Staff",
+       "start": {
+        "month": 4,
+        "year": 2019
+       }
+      }
+     },
+     {
+      "name": "Leah Hervieux",
+      "key": "leah hervieux",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/leah-hervieux-589437243",
+      "vendors": [
+       "icypeas",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "02-2022",
+       "headline": "Leasing Manager at RISE A Real Estate Company",
+       "location": "Ruston, Louisiana, United States",
+       "start": {
+        "month": 2,
+        "year": 2022
+       }
+      }
+     },
+     {
+      "name": "Pollyanna Burton",
+      "key": "pollyanna burton",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/pollyanna-burton-27bbb9225",
+      "vendors": [
+       "icypeas",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "04-2022",
+       "headline": "Self Motivated Hard Worker",
+       "location": "Oxford, Ohio, United States"
+      }
+     },
+     {
+      "name": "Brandon Spencer",
+      "key": "brandon spencer",
+      "title": "Vice President of Project Managment",
+      "linkedin": "https://www.linkedin.com/in/brandon-spencer-72610234",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "brandon.spencer@risere.com",
+      "email_confidence": 95,
+      "extra": {
+       "start_date": "02-2026",
+       "headline": "Development Project Manager at RISE A Real Estate Company",
+       "seniority": "executive",
+       "department": "executive",
+       "location": "Jacksonville, Florida",
+       "start": {
+        "month": 2,
+        "year": 2026
+       }
+      }
+     },
+     {
+      "name": "Brian Sudduth",
+      "key": "brian sudduth",
+      "title": "Vice President of Project Management",
+      "linkedin": "https://www.linkedin.com/in/brian-sudduth",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "02-2026",
+       "headline": "Development Project Manager at RISE A Real Estate Company",
+       "seniority": "VP",
+       "location": "Atlanta, Georgia",
+       "start": {
+        "month": 2,
+        "year": 2026
+       }
+      }
+     },
+     {
+      "name": "Casey Beard",
+      "key": "casey beard",
+      "title": "General Manager",
+      "linkedin": "https://www.linkedin.com/in/casey-beard",
+      "vendors": [
+       "hunter",
+       "leadmagic"
+      ],
+      "email": "casey.beard@risere.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "executive",
+       "headline": "Community Manager"
+      }
+     },
+     {
+      "name": "Alana Savoie",
+      "key": "alana savoie",
+      "title": "Vice President of Student Operations",
+      "linkedin": "https://www.linkedin.com/in/alana-savoie-4845a038",
+      "vendors": [
+       "hunter",
+       "harvest"
+      ],
+      "email": "alana.savoie@risere.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "executive",
+       "department": "education",
+       "hunter_status": "valid",
+       "start": {
+        "month": 10,
+        "year": 2009
+       },
+       "location": "Lafayette, Louisiana, United States"
+      }
+     },
+     {
+      "name": "Didier Louis",
+      "key": "didier louis",
+      "title": "General Manager",
+      "linkedin": "https://www.linkedin.com/in/didier-louis-2ba21113a",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "didier.louis@risere.com",
+      "email_confidence": 91,
+      "extra": {
+       "seniority": "senior",
+       "department": "management",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Ryan Holmes",
+      "key": "ryan holmes",
+      "title": "Chief Executive Officer",
+      "linkedin": "https://www.linkedin.com/in/ryan-holmes-a0935b284",
+      "vendors": [
+       "hunter",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "rholmes@risere.com",
+      "email_confidence": 85,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "headline": "Chief Executive Officer at RISE A Real Estate Company",
+       "location": "Jacksonville, Florida"
+      }
+     },
+     {
+      "name": "Ashley Browne",
+      "key": "ashley browne",
+      "title": "Regional Director",
+      "linkedin": "https://www.linkedin.com/in/ashley-browne-cpm%c2%ae-arm%c2%ae-cam-a938b921",
+      "vendors": [
+       "hunter",
+       "quickenrich"
+      ],
+      "email": "ashley.browne@risere.com",
+      "email_confidence": 79,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Jacksonville"
+      }
+     },
+     {
+      "name": "Fania Childree",
+      "key": "fania childree",
+      "title": "Director of University Partnerships",
+      "linkedin": "https://www.linkedin.com/in/faniabraaf",
+      "vendors": [
+       "hunter",
+       "leadmagic"
+      ],
+      "email": "fania.childree@risere.com",
+      "email_confidence": 78,
+      "extra": {
+       "seniority": "executive",
+       "department": "marketing",
+       "hunter_status": "valid",
+       "headline": "Marketing Manager at RISE: A Real Estate Company"
+      }
+     },
+     {
+      "name": "Jody Dawson",
+      "key": "jody dawson",
+      "title": "General Manager",
+      "linkedin": "https://www.linkedin.com/in/jody-dawson-945a63206",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "jody.dawson@risere.com",
+      "email_confidence": 75,
+      "extra": {
+       "seniority": "senior",
+       "department": "management",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Dontae Guy",
+      "key": "dontae guy",
+      "title": "General Manager",
+      "linkedin": "https://www.linkedin.com/in/deontaeguy",
+      "vendors": [
+       "hunter",
+       "quickenrich"
+      ],
+      "email": "deontae.guy@risere.com",
+      "email_confidence": 74,
+      "extra": {
+       "seniority": "senior",
+       "department": "management",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Jacksonville"
+      }
+     },
+     {
+      "name": "Brendan Giblin",
+      "key": "brendan giblin",
+      "title": "Project Manager",
+      "linkedin": "https://www.linkedin.com/in/brendan-giblin-a061b516",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "brendan.giblin@risere.com",
+      "email_confidence": 97,
+      "extra": {
+       "seniority": "senior",
+       "department": "management"
+      }
+     },
+     {
+      "name": "Olivia Poventud",
+      "key": "olivia poventud",
+      "title": "Leasing Coordinator",
+      "linkedin": "https://www.linkedin.com/in/oliviapoventud",
+      "vendors": [
+       "hunter",
+       "harvest"
+      ],
+      "email": "olivia.poventud@risere.com",
+      "email_confidence": 95,
+      "extra": {
+       "department": "finance & accounting",
+       "start": {
+        "month": 11,
+        "year": 2025
+       },
+       "location": "Jacksonville, Florida, United States"
+      }
+     },
+     {
+      "name": "Gwendolyn Naquin",
+      "key": "gwendolyn naquin",
+      "title": "Area Manager",
+      "linkedin": "https://www.linkedin.com/in/gwendolyn-naquin-915533138",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "gnaquin@risere.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "management",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Kently Bedford",
+      "key": "kently bedford",
+      "title": "Technical Support Manager",
+      "linkedin": "https://www.linkedin.com/in/kently-bedford-2a444246",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "kently.bedford@risere.com",
+      "email_confidence": 95,
+      "extra": {
+       "seniority": "senior",
+       "department": "support"
+      }
+     },
+     {
+      "name": "Eric Cardenas",
+      "key": "eric cardenas",
+      "title": "Author",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Jacksonville"
+      }
+     },
+     {
+      "name": "Buffy Lockette",
+      "key": "buffy lockette",
+      "title": "Author",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Jacksonville"
+      }
+     },
+     {
+      "name": "Vyron Bernard",
+      "key": "vyron bernard",
+      "title": "Development Project Manager",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Jacksonville"
+      }
+     },
+     {
+      "name": "Marcus Dallas",
+      "key": "marcus dallas",
+      "title": "Regional Director",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "marcus.dallas@risere.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Jacksonville"
+      }
+     },
+     {
+      "name": "Carol Seawood",
+      "key": "carol seawood",
+      "title": "Regional Director",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "cseawood@risere.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Jacksonville"
+      }
+     },
+     {
+      "name": "Anaixa Morales",
+      "key": "anaixa morales",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/anaixa-morales-138064b9",
+      "vendors": [
+       "quickenrich",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "anaixa.morales@risere.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Jacksonville",
+       "start": {
+        "month": 1,
+        "year": 2024
+       }
+      }
+     },
+     {
+      "name": "Sarah Walter",
+      "key": "sarah walter",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/sarah-walter-340292302",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Jacksonville",
+       "seniority": "C-Team",
+       "headline": "Integrated Marketing Communications Student at University of Mississippi",
+       "start": {
+        "month": 9,
+        "year": 2025
+       }
+      }
+     },
+     {
+      "name": "Lori Matos",
+      "key": "lori matos",
+      "title": "Leasing Marketing Manager",
+      "linkedin": "https://www.linkedin.com/in/lori-matos-150952263",
+      "vendors": [
+       "quickenrich",
+       "prospeo",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Jacksonville",
+       "start": {
+        "month": 4,
+        "year": 2024
+       }
+      }
+     },
+     {
+      "name": "Sara Nichols",
+      "key": "sara nichols",
+      "title": "Development Project Manager",
+      "linkedin": "https://www.linkedin.com/in/sara-nichols-aia-ncarb-9a142bb",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "sara.nichols@risere.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Jacksonville"
+      }
+     },
+     {
+      "name": "Jerry Shafer",
+      "key": "jerry shafer",
+      "title": "General Manager",
+      "linkedin": "https://www.linkedin.com/in/jerry-shafer-7165aa292",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Jacksonville"
+      }
+     },
+     {
+      "name": "Julius Sanford",
+      "key": "julius sanford",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/julius-sanford-89a82b286",
+      "vendors": [
+       "quickenrich",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Jacksonville",
+       "start": {
+        "month": 10,
+        "year": 2022
+       }
+      }
+     },
+     {
+      "name": "Benjamin Salkind",
+      "key": "benjamin salkind",
+      "title": "General Manager",
+      "linkedin": "https://www.linkedin.com/in/bnsalk",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Jacksonville"
+      }
+     },
+     {
+      "name": "Marcus D",
+      "key": "marcus ",
+      "title": "Regional Director",
+      "linkedin": "https://www.linkedin.com/in/marcusedallas",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "marcus.dallas@risere.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Jacksonville"
+      }
+     },
+     {
+      "name": "Adreina Jackson",
+      "key": "adreina jackson",
+      "title": "General Manager",
+      "linkedin": "https://www.linkedin.com/in/adreina-jackson-26485a181",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Jacksonville"
+      }
+     },
+     {
+      "name": "Cori Gallagher",
+      "key": "cori gallagher",
+      "title": "Rise a Real Estate Company",
+      "linkedin": "https://www.linkedin.com/in/cori-gallagher-09a579130",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "C-Team",
+       "headline": "Property Management"
+      }
+     },
+     {
+      "name": "Jackie Lyon",
+      "key": "jackie lyon",
+      "title": "Strategic Operations and Systems Training Manager",
+      "linkedin": "https://www.linkedin.com/in/jackiemlyon",
+      "vendors": [
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Other",
+       "headline": "Operations and Training Strategist - Multifamily Property Expert",
+       "location": "Fort Lauderdale, Florida"
+      }
+     },
+     {
+      "name": "Chas Bryant",
+      "key": "chas bryant",
+      "title": "Rise a Real Estate Company",
+      "linkedin": "https://www.linkedin.com/in/chas-bryant-140a8519b",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "C-Team"
+      }
+     },
+     {
+      "name": "Morgan Matlock",
+      "key": "morgan matlock",
+      "title": "Leasing & Marketing Manager",
+      "linkedin": "https://www.linkedin.com/in/morgan-matlock-a89a00227",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Other"
+      }
+     },
+     {
+      "name": "Angela Hagen",
+      "key": "angela hagen",
+      "title": "Rise a Real Estate Company",
+      "linkedin": "https://www.linkedin.com/in/angela-hagen-38b460308",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "C-Team",
+       "headline": "Executive Assistant at RISE A Real Estate Company"
+      }
+     },
+     {
+      "name": "Deshanna van Cleave",
+      "key": "deshanna vancleave",
+      "title": "Rise a Real Estate Company",
+      "linkedin": "https://www.linkedin.com/in/deshanna-van-cleave-05b51b269",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "C-Team",
+       "headline": "Financial Analyst at RISE A Real Estate Company"
+      }
+     },
+     {
+      "name": "Emily Skinner",
+      "key": "emily skinner",
+      "title": "Rise a Real Estate Company",
+      "linkedin": "https://www.linkedin.com/in/emily-skinner-b52b8b1b3",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "C-Team",
+       "headline": "Student at Youngstown State University"
+      }
+     },
+     {
+      "name": "Jessica Hannon",
+      "key": "jessica hannon",
+      "title": "Rise a Real Estate Company",
+      "linkedin": "https://www.linkedin.com/in/jessica-hannon-shrm-cp-39951226",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "C-Team",
+       "headline": "Human Resources Generalist | SHRM-CP"
+      }
+     },
+     {
+      "name": "Laney Trepanier",
+      "key": "laney trepanier",
+      "title": "Rise a Real Estate Company",
+      "linkedin": "https://www.linkedin.com/in/laney-trepanier-75550924a",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "C-Team",
+       "headline": "Area Manager at RISE A Real Estate Company"
+      }
+     },
+     {
+      "name": "Melissa Middleton",
+      "key": "melissa middleton",
+      "title": "Strategic Financial Operations Specialist",
+      "linkedin": "https://www.linkedin.com/in/melissa-middleton-b183263b6",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Other",
+       "headline": "Strategic Financial Operations Specialist at RISE A Real Estate Company"
+      }
+     },
+     {
+      "name": "Ryan Bogdanowicz",
+      "key": "ryan bogdanowicz",
+      "title": "Rise a Real Estate Company",
+      "linkedin": "https://www.linkedin.com/in/ryan-bogdanowicz-6506b2207",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "C-Team",
+       "headline": "Student at Florida Polytechnic University"
+      }
+     },
+     {
+      "name": "Scott Jordan",
+      "key": "scott jordan",
+      "title": "Rise a Real Estate Company",
+      "linkedin": "https://www.linkedin.com/in/scott-jordan-7b969925a",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "C-Team",
+       "headline": "Maintenance Manager at RISE A Real Estate Company"
+      }
+     },
+     {
+      "name": "Sharon Williams",
+      "key": "sharon williams",
+      "title": "Real Estate Managerjacksonville",
+      "linkedin": "https://www.linkedin.com/in/sharon-williams-479360386",
+      "vendors": [
+       "leadmagic",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Other",
+       "headline": "Strategic Operations Director | Semiconductor Manufacturing & Supply Chain Optimization",
+       "start": {
+        "month": 1,
+        "year": 2018
+       },
+       "location": "Jacksonville, Florida, United States"
+      }
+     },
+     {
+      "name": "Evan Riggle",
+      "key": "evan riggle",
+      "title": "Senior Vice President",
+      "linkedin": "https://www.linkedin.com/in/evan-riggle-551779142",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "VP",
+       "headline": "Senior Vice President"
+      }
+     },
+     {
+      "name": "Renee Parham",
+      "key": "renee parham",
+      "title": "Graphic Design and Production Specialist",
+      "linkedin": "https://www.linkedin.com/in/renee-parham-4a6066120",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Graphic Design and Production Specialist"
+      }
+     },
+     {
+      "name": "Brian Sudduth AIA LEED AP",
+      "key": "brian sudduthaialeedap",
+      "title": "Vice President of Project Management",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Atlanta Metropolitan Area"
+      }
+     },
+     {
+      "name": "Courtney Gordon CPM ARM",
+      "key": "courtney gordoncpmarm",
+      "title": "Chief Operating Officer",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Valdosta, Georgia"
+      }
+     },
+     {
+      "name": "Natasha Cullen",
+      "key": "natasha cullen",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/natasha-c-49514a106",
+      "vendors": [
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Jacksonville, Florida"
+      }
+     },
+     {
+      "name": "Kerigan Johnson",
+      "key": "kerigan johnson",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/kerigan-johnson-2975b8229",
+      "vendors": [
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Gainesville, Florida"
+      }
+     },
+     {
+      "name": "Melia Neville",
+      "key": "melia neville",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/melia-neville-b84bb91a9",
+      "vendors": [
+       "prospeo",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Orange Park, Florida"
+      }
+     },
+     {
+      "name": "Makayla Morales",
+      "key": "makayla morales",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/makayla-morales-9b6801269",
+      "vendors": [
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 8,
+        "year": 2023
+       },
+       "location": "United States"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "not needed"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 41,
+      "emails": 12
+     },
+     "leadsforge": {
+      "people": 19,
+      "emails": 7
+     },
+     "icypeas": {
+      "people": 14,
+      "emails": 8
+     },
+     "hunter": {
+      "people": 20,
+      "emails": 20
+     },
+     "leadmagic": {
+      "people": 25,
+      "emails": 7
+     },
+     "prospeo": {
+      "people": 18,
+      "emails": 8
+     },
+     "quickenrich": {
+      "people": 19,
+      "emails": 9
+     }
+    },
+    "kept": 80,
+    "dropped_non_target": 76,
+    "name_twins_merged": 46,
+    "raw_rows": 235,
+    "gap_levels_asked": [],
+    "company": {
+     "li_name": "RISE A Real Estate Company",
+     "li_website": "http://risere.com/",
+     "li_employees": 244,
+     "hunter_pattern": "{first}.{last}",
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.284,
+   "calls": 12,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90270,
+     "p95_ms": 90270
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4290,
+     "p95_ms": 4290
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 2,
+     "usd": 0.1,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 5994,
+     "p95_ms": 5994
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0735,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1570,
+     "p95_ms": 1570
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0068,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2403,
+     "p95_ms": 2403
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 932,
+     "p95_ms": 932
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0625,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2447,
+     "p95_ms": 2447
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.005,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 7117,
+     "p95_ms": 7117
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3886,
+     "p95_ms": 3886
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 2,
+     "usd": 0.0097,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 948,
+     "p95_ms": 948
+    }
+   }
+  }
+ }
+}

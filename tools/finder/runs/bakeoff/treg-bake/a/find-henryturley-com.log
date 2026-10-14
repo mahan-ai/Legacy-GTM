@@ -1,0 +1,17 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 4  stopped 1  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 7  passed 7  stopped 0  BALANCED
+label  arrived 17  passed 13  stopped 4  BALANCED
+merge  arrived 13  passed 11  stopped 2  BALANCED
+cap  arrived 11  passed 11  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- linkedin stopped, by reason --
+  linkedin:empty  (1)  pull:henryturley.com:O
+-- label stopped, by reason --
+  label:not_target  (3)  li:henryturley.com:ACwAAAe0tqEBXklNIqOatDa1eZjaZrIisdI4aAE, web:henryturley.com:lori-gabbard, web:henryturley.com:gary-smith
+  label:different_company  (1)  li:henryturley.com:ACwAAAJ2AdkBkZft3SakuCHgWtybs-T8xVXlRh4
+-- merge stopped, by reason --
+  merge:duplicate  (2)  web:henryturley.com:alex-turley, web:henryturley.com:brian-boone
+[find] 11 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-henryturley-com-people.csv

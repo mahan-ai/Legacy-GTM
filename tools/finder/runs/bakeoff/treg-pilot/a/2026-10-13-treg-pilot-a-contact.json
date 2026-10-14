@@ -1,0 +1,648 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-pilot-a-contact",
+ "label": "treg-pilot-a-contact",
+ "started": "2026-10-13T13:05:28Z",
+ "ended": "2026-10-13T13:06:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "bake-a-0000",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0001",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0002",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0003",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0004",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0005",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0006",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0007",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0008",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0009",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "finders",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "bake-a-0005",
+     "reason": "finder:off_domain",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0006",
+     "reason": "finder:off_domain",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0007",
+     "reason": "finder:off_domain",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0008",
+     "reason": "finder:off_domain",
+     "detail": ""
+    },
+    {
+     "id": "bake-a-0009",
+     "reason": "finder:off_domain",
+     "detail": ""
+    }
+   ],
+   "seconds": 10.845
+  },
+  {
+   "name": "verify",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.381
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "bake-a-0008",
+     "reason": "contact:email_taken",
+     "detail": "agattuso@surewaypm.com also found for bake-a-0007"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "queue",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.1661,
+  "by_kind": {
+   "catch_all_probe": 0.0001,
+   "findymail_find": 0.166,
+   "verify": 0.0001
+  },
+  "found": 9,
+  "usd_per_found": 0.0185
+ },
+ "timings": {
+  "total_seconds": 23.227,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 0.001,
+   "finders": 10.845,
+   "verify": 12.381,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.0,
+   "write": 0.0,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": null,
+  "today": "2026-10-13",
+  "rows": [
+   {
+    "record_id": "bake-a-0000",
+    "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+    "domain": "paramountassets.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "bakeoff"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "sguzman@paramountassets.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "sguzman@paramountassets.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "bake-a-0001",
+    "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+    "domain": "paramountassets.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "bakeoff"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "rlevy@paramountassets.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "rlevy@paramountassets.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "bake-a-0002",
+    "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+    "domain": "paramountassets.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "bakeoff"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jgoldstein@paramountassets.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "jgoldstein@paramountassets.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "bake-a-0003",
+    "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+    "domain": "paramountassets.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "bakeoff"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jvera@paramountassets.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "jvera@paramountassets.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "bake-a-0004",
+    "account_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+    "domain": "paramountassets.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "bakeoff"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "hzapata@paramountassets.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "hzapata@paramountassets.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "bake-a-0005",
+    "account_id": "aae68bad-8b10-49fd-929f-d2098cb719fe",
+    "domain": "surewaypropertymanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "bakeoff"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "mwilliams@surewaypm.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "mwilliams@surewaypm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "bake-a-0006",
+    "account_id": "aae68bad-8b10-49fd-929f-d2098cb719fe",
+    "domain": "surewaypropertymanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "bakeoff"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jdupont@surewaypm.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "jdupont@surewaypm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "bake-a-0007",
+    "account_id": "aae68bad-8b10-49fd-929f-d2098cb719fe",
+    "domain": "surewaypropertymanagement.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "bakeoff"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "agattuso@surewaypm.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "agattuso@surewaypm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "bake-a-0008",
+    "account_id": "aae68bad-8b10-49fd-929f-d2098cb719fe",
+    "domain": "surewaypropertymanagement.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "bakeoff"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:email_taken",
+    "detail": "agattuso@surewaypm.com also found for bake-a-0007",
+    "email": "agattuso@surewaypm.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "bake-a-0009",
+    "account_id": "aae68bad-8b10-49fd-929f-d2098cb719fe",
+    "domain": "surewaypropertymanagement.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "bakeoff"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "mdidomenico@surewaypm.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "mdidomenico@surewaypm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-13"
+    },
+    "written": false,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 9,
+   "found_catch_all": 0,
+   "not_found": 1,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "bake-a-0008"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 1.0,
+   "spent_usd": 0.1661,
+   "by_kind": {
+    "catch_all_probe": 0.0001,
+    "findymail_find": 0.166,
+    "verify": 0.0001
+   }
+  },
+  "catch_all": {
+   "paramountassets.com": "No",
+   "surewaypropertymanagement.com": "No"
+  },
+  "catch_all_control": {
+   "paramountassets.com": {
+    "addresses": [
+     "tzcasrrquhjn@paramountassets.com",
+     "gjcikrmxtqkt@paramountassets.com",
+     "wmyllmuuimqe@paramountassets.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "surewaypropertymanagement.com": {
+    "addresses": [
+     "cnlxwtbwadrg@surewaypropertymanagement.com",
+     "akvpltmdekmr@surewaypropertymanagement.com",
+     "ozocpixloyms@surewaypropertymanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "paramountassets.com",
+    "record_id": "a7607ef7-df29-4032-a206-e49b0d1bca88",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [],
+    "skipped": [
+     "email_convention"
+    ]
+   }
+  ],
+  "conventions": {
+   "paramountassets.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 10
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

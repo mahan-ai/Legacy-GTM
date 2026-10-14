@@ -1,0 +1,15 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 5  stopped 0  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 30  passed 30  stopped 0  BALANCED
+label  arrived 110  passed 38  stopped 72  BALANCED
+merge  arrived 38  passed 33  stopped 5  BALANCED
+cap  arrived 33  passed 33  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- label stopped, by reason --
+  label:different_company  (5)  li:risere.com:ACwAABjq8xgB3TCFH80L3Jh3eoZ6HIjp1KRSQ4g, li:risere.com:ACwAAAI0PGsBD26ktcgZeee41StLcmLX_reIR7s, li:risere.com:ACwAAEjqUywB3HjaGzr7aoR4iLmNyDgSm68cmbI, li:risere.com:ACwAAAGMuJkBJoHipgBC6Orodnqcaezzel6P0Oo, li:risere.com:ACwAAAf8W2YBW4kDT53XSSe6gyjHw1BBRKusBNI
+  label:not_target  (67)  li:risere.com:ACwAAAt_xMYBsROKQWn5CyQDjA7yxxYbGcUsk5I, li:risere.com:ACwAAEDOTF4BDYhuoI-7iHx4DSFFTLxdLobI9zE, li:risere.com:paul-morgan-40648513, li:risere.com:jeremydossrise, li:risere.com:lee-hutchins-b28b8410
+-- merge stopped, by reason --
+  merge:duplicate  (5)  web:risere.com:courtney-gordon, web:risere.com:greg-hunter, web:risere.com:greg-blais, web:risere.com:alana-savoie, web:risere.com:ryan-holmes
+[find] 33 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-risere-com-people.csv

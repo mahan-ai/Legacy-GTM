@@ -1,0 +1,769 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-highgates-com",
+ "label": "treg-bake-b-find-highgates-com",
+ "started": "2026-10-13T13:18:22Z",
+ "ended": "2026-10-13T13:21:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.808
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:highgates.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:highgates.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 108.651
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.136
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.01
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:highgates.com:jenna-southard-213961160",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:highgates.com:joseph-waldman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:highgates.com:sara-sommer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:highgates.com:ashley-nicole-herbig-48213b1aa",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:highgates.com:jorge-regalado-90338013b",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:highgates.com:bernie-waldman-b306a4193",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:highgates.com:fnu-dorje-wangmo-2267591b6",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:highgates.com:cobra-cobra-004484277",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:highgates.com:haim-raz-4188b114a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:highgates.com:kelsey-coa-839b6a397",
+     "reason": "label:no_name",
+     "detail": ""
+    },
+    {
+     "id": "li:highgates.com:jason-g-327b70130",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:highgates.com:tulli-waldman",
+     "reason": "label:not_target",
+     "detail": "VP ASSET & PROPERTY MANAGEMENT USA"
+    },
+    {
+     "id": "web:highgates.com:bernie-waldman",
+     "reason": "label:not_target",
+     "detail": "VP Asset & Property Management UK"
+    },
+    {
+     "id": "web:highgates.com:brent-hackworth",
+     "reason": "label:not_target",
+     "detail": "VP CONSTRUCTION & DEVELOPMENT"
+    },
+    {
+     "id": "web:highgates.com:lori-frericks",
+     "reason": "label:not_target",
+     "detail": "Financial Controllerof Construction & Development"
+    },
+    {
+     "id": "web:highgates.com:jeremy-kiser",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:highgates.com:brenda-jackson",
+     "reason": "label:not_target",
+     "detail": "Construction Operations Coordinator"
+    },
+    {
+     "id": "web:highgates.com:kathy-mcintyre",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:highgates.com:michelle-shaver",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:highgates.com:chris-lawson",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Director"
+    },
+    {
+     "id": "web:highgates.com:sara-sommer",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 20.067
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:highgates.com:joseph-waldman",
+     "reason": "merge:duplicate",
+     "detail": "li:highgates.com:joseph-waldman-93b83952"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000619,
+  "total_usd": 0.1433,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.1433,
+  "usd_per_person": 0.0478,
+  "treg_usd": 0.1427
+ },
+ "timings": {
+  "total_seconds": 165.673,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.808,
+   "linkedin": 108.651,
+   "website": 36.136,
+   "extract": 0.01,
+   "label": 20.067,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-highgates-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-highgates-com-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-highgates-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1433,
+   "by_kind": {
+    "treg_people": 0.1427,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000312,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "highgates.com",
+    "record_id": "a8f3b871-b74c-466d-a2cc-72931d85cda7",
+    "identity": {
+     "attio_name": "Highgates Residential",
+     "site_name": "Highgates Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/highgates-group",
+     "linkedin": "https://www.linkedin.com/company/highgates-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://highgates.com/our-team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "highgates.com": {
+    "people": [
+     {
+      "name": "Tulli Waldman",
+      "key": "tulli waldman",
+      "title": "Principal",
+      "linkedin": "https://www.linkedin.com/in/tulli-waldman-15b573b6",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "tulli@highgates.com",
+      "email_confidence": 67,
+      "extra": {
+       "start_date": "01-2016",
+       "headline": "Multifamily & BTR Developer at Highgates",
+       "location": "Lakewood, New Jersey, United States",
+       "seniority": "senior",
+       "department": "education",
+       "hunter_status": "accept_all",
+       "phone": true,
+       "email_verified_on": "2026-09-15"
+      }
+     },
+     {
+      "name": "Madison Tori Miller",
+      "key": "madisontori miller",
+      "title": "Leasing Professional",
+      "linkedin": "https://www.linkedin.com/in/madison-tori-miller-b85b916b",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "03-2025",
+       "headline": "Property Management",
+       "location": "Louisville, Kentucky, United States"
+      }
+     },
+     {
+      "name": "Jenna Southard",
+      "key": "jenna southard",
+      "title": "Onboarding Specialist",
+      "linkedin": "https://www.linkedin.com/in/jenna-southard-213961160",
+      "vendors": [
+       "hunter",
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "jenna@highgates.com",
+      "email_confidence": 79,
+      "extra": {
+       "seniority": "senior",
+       "department": "hr",
+       "hunter_status": "accept_all",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "N/A",
+       "headline": "Onboarding Manager at Highgates Management"
+      }
+     },
+     {
+      "name": "Joseph Waldman",
+      "key": "joseph waldman",
+      "title": "Developer",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "joseph@highgates.com",
+      "email_confidence": 67,
+      "extra": {
+       "department": "it",
+       "hunter_status": "accept_all"
+      }
+     },
+     {
+      "name": "Sara Sommer",
+      "key": "sara sommer",
+      "title": "Financial ControllerAsset & Property Management USA",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "sara@highgates.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "N/A"
+      }
+     },
+     {
+      "name": "Ashley Herbig",
+      "key": "ashley herbig",
+      "title": "Cleaning Specialist",
+      "linkedin": "https://www.linkedin.com/in/ashley-nicole-herbig-48213b1aa",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "N/A",
+       "seniority": "Staff",
+       "headline": "driven,self motivated experienced detailed cleaning technician for over 10 years"
+      }
+     },
+     {
+      "name": "Joseph Waldman",
+      "key": "joseph waldman",
+      "title": "Founder and CEO",
+      "linkedin": "https://www.linkedin.com/in/joseph-waldman-93b83952",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "joseph@highgates.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "N/A",
+       "seniority": "C-Team",
+       "headline": "Multifamily Land Developer & Builder at Highgates"
+      }
+     },
+     {
+      "name": "Jorge Regalado",
+      "key": "jorge regalado",
+      "title": "Asistance Front Office Manager",
+      "linkedin": "https://www.linkedin.com/in/jorge-regalado-90338013b",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "N/A",
+       "seniority": "Manager",
+       "headline": "Asistance Front Office Manager at The Inn Of Chicago Magnificent Mile"
+      }
+     },
+     {
+      "name": "Bernie Waldman",
+      "key": "bernie waldman",
+      "title": "Highgates",
+      "linkedin": "https://www.linkedin.com/in/bernie-waldman-b306a4193",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "harvest"
+      ],
+      "email": "bernie@highgates.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "N/A",
+       "seniority": "Manager",
+       "headline": "W Realty Group - Highgates",
+       "start": {
+        "month": 1,
+        "year": 2020
+       }
+      }
+     },
+     {
+      "name": "Fnu Wangmo",
+      "key": "fnu wangmo",
+      "title": "Cook",
+      "linkedin": "https://www.linkedin.com/in/fnu-dorje-wangmo-2267591b6",
+      "vendors": [
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Cook at Highgates Group",
+       "location": "Queens, New York"
+      }
+     },
+     {
+      "name": "Cobra Cobra",
+      "key": "cobra cobra",
+      "title": "Mason",
+      "linkedin": "https://www.linkedin.com/in/cobra-cobra-004484277",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Mason at Highgates Group"
+      }
+     },
+     {
+      "name": "Haim Raz",
+      "key": "haim raz",
+      "title": "Solutions Architect",
+      "linkedin": "https://www.linkedin.com/in/haim-raz-4188b114a",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Solutions Architect at Highgates Group"
+      }
+     },
+     {
+      "name": "Kelsey",
+      "key": "kelsey ",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/kelsey-coa-839b6a397",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Leasing Consultant at Highgates Residential"
+      }
+     },
+     {
+      "name": "Jason G",
+      "key": "jason ",
+      "title": "General Manager",
+      "linkedin": "https://www.linkedin.com/in/jason-g-327b70130",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "General Manager at Highgates Group"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L3,L2"
+    },
+    "people_by_vendor": {
+     "icypeas": {
+      "people": 2,
+      "emails": 1
+     },
+     "hunter": {
+      "people": 3,
+      "emails": 3
+     },
+     "quickenrich": {
+      "people": 7,
+      "emails": 5
+     },
+     "leadmagic": {
+      "people": 11,
+      "emails": 4
+     },
+     "harvest": {
+      "people": 1,
+      "emails": 1
+     },
+     "prospeo": {
+      "people": 1,
+      "emails": 0
+     }
+    },
+    "kept": 14,
+    "dropped_non_target": 26,
+    "name_twins_merged": 1,
+    "raw_rows": 51,
+    "gap_levels_asked": [
+     "L3",
+     "L2"
+    ],
+    "company": {
+     "hunter_pattern": "{first}",
+     "hunter_accept_all": true
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.1427,
+   "calls": 13,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90120,
+     "p95_ms": 90120
+    },
+    "findymail.search.employees": {
+     "calls": 2,
+     "usd": 0.0,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 10066,
+     "p95_ms": 10066
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3048,
+     "p95_ms": 3048
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.05,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4338,
+     "p95_ms": 4338
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 927,
+     "p95_ms": 927
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0008,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1295,
+     "p95_ms": 1295
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1152,
+     "p95_ms": 1152
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0262,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1378,
+     "p95_ms": 1378
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.005,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3344,
+     "p95_ms": 3344
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 852,
+     "p95_ms": 852
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 2,
+     "usd": 0.0097,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 582,
+     "p95_ms": 582
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,428 @@
+{
+ "label": "treg-pilot",
+ "accounts": 2,
+ "pool": {
+  "unique_people": 16,
+  "confirmed": 0,
+  "status": {
+   "unverified": 16
+  },
+  "found_by": {
+   "a+b": 9,
+   "b": 7
+  }
+ },
+ "systems": {
+  "a": {
+   "volume": {
+    "unique_people": 9,
+    "by_level": {
+     "L4": 5,
+     "L3": 3,
+     "L2": 1,
+     "L1": 0
+    },
+    "confirmed": 0,
+    "confirmed_by_level": {
+     "L4": 0,
+     "L3": 0,
+     "L2": 0,
+     "L1": 0
+    },
+    "recall_of_pool": null,
+    "only_this_system": 0,
+    "only_this_system_confirmed": 0,
+    "accounts_with_L3_L4": 2,
+    "accounts_with_nobody": 0
+   },
+   "quality": {
+    "status": {
+     "unverified": 9
+    },
+    "precision": null,
+    "sendable_emails": 9,
+    "referee": {
+     "unchecked": 9
+    },
+    "deliverable_rate_of_sendable": 0.0,
+    "self_grade": {
+     "Verified": 9
+    }
+   },
+   "depth": {
+    "with_any_linkedin": 1.0,
+    "with_public_linkedin": 0.0,
+    "with_sendable_email": 1.0,
+    "with_deliverable_email": 0.0,
+    "extra_fields": {}
+   },
+   "outcome": {
+    "sequence_ready": 0,
+    "sequence_ready_by_level": {
+     "L4": 0,
+     "L3": 0,
+     "L2": 0,
+     "L1": 0
+    },
+    "sequence_ready_not_rejected": 0,
+    "per_account": 0.0
+   },
+   "cost": {
+    "find_usd": 0.1599,
+    "contact_usd": 0.1661,
+    "total_usd": 0.326,
+    "per_account": 0.163,
+    "per_confirmed_person": null,
+    "per_deliverable_email": null,
+    "per_sequence_ready": null
+   },
+   "speed": {
+    "find_s": 129.6,
+    "contact_s": 35.7,
+    "total_s": 165.3
+   },
+   "vendors": {
+    "email_source": {
+     "findymail": 9
+    }
+   }
+  },
+  "b": {
+   "volume": {
+    "unique_people": 16,
+    "by_level": {
+     "L4": 6,
+     "L3": 5,
+     "L2": 2,
+     "L1": 3
+    },
+    "confirmed": 0,
+    "confirmed_by_level": {
+     "L4": 0,
+     "L3": 0,
+     "L2": 0,
+     "L1": 0
+    },
+    "recall_of_pool": null,
+    "only_this_system": 7,
+    "only_this_system_confirmed": 0,
+    "accounts_with_L3_L4": 2,
+    "accounts_with_nobody": 0
+   },
+   "quality": {
+    "status": {
+     "unverified": 16
+    },
+    "precision": null,
+    "sendable_emails": 14,
+    "referee": {
+     "unchecked": 14
+    },
+    "deliverable_rate_of_sendable": 0.0,
+    "self_grade": {
+     "Verified": 14
+    }
+   },
+   "depth": {
+    "with_any_linkedin": 1.0,
+    "with_public_linkedin": 0.438,
+    "with_sendable_email": 0.875,
+    "with_deliverable_email": 0.0,
+    "extra_fields": {
+     "start": 7,
+     "location": 14,
+     "start_date": 7,
+     "headline": 13,
+     "company_size": 6,
+     "phone": 10,
+     "email_verified_on": 10,
+     "seniority": 9,
+     "department": 1,
+     "hunter_status": 1
+    }
+   },
+   "outcome": {
+    "sequence_ready": 0,
+    "sequence_ready_by_level": {
+     "L4": 0,
+     "L3": 0,
+     "L2": 0,
+     "L1": 0
+    },
+    "sequence_ready_not_rejected": 0,
+    "per_account": 0.0
+   },
+   "cost": {
+    "find_usd": 0.2473,
+    "contact_usd": 0.1545,
+    "total_usd": 0.4018,
+    "per_account": 0.2009,
+    "per_confirmed_person": null,
+    "per_deliverable_email": null,
+    "per_sequence_ready": null
+   },
+   "speed": {
+    "find_s": 156.8,
+    "contact_s": 120.6,
+    "total_s": 277.4
+   },
+   "vendors": {
+    "people": {
+     "icypeas": 10,
+     "harvest": 10,
+     "dropleads": 7,
+     "quickenrich": 12,
+     "leadmagic": 11,
+     "prospeo": 10,
+     "hunter": 1,
+     "leadsforge": 6
+    },
+    "confirmed": {
+     "icypeas": 0,
+     "harvest": 0,
+     "dropleads": 0,
+     "quickenrich": 0,
+     "leadmagic": 0,
+     "prospeo": 0,
+     "hunter": 0,
+     "leadsforge": 0
+    },
+    "only_source": {
+     "leadmagic": 1
+    },
+    "email_source": {
+     "on_file": 6,
+     "treg_findymail": 1,
+     "treg_quickenrich": 3,
+     "treg_prospeo": 1,
+     "convention": 2,
+     "treg_dropleads": 1
+    },
+    "treg_find_calls": {
+     "spent_usd": 0.2454,
+     "calls": 22,
+     "by_endpoint": {
+      "dropleads.people.search": {
+       "calls": 2,
+       "usd": 0.0,
+       "ok": 2,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 23591,
+       "p95_ms": 23591
+      },
+      "findymail.search.employees": {
+       "calls": 1,
+       "usd": 0.0,
+       "ok": 1,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 9425,
+       "p95_ms": 9425
+      },
+      "harvestapi.linkedin.company.profile": {
+       "calls": 2,
+       "usd": 0.004,
+       "ok": 2,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 3383,
+       "p95_ms": 3383
+      },
+      "harvestapi.linkedin.leads.search": {
+       "calls": 2,
+       "usd": 0.1,
+       "ok": 2,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 4194,
+       "p95_ms": 4194
+      },
+      "hunter.companies.emails": {
+       "calls": 2,
+       "usd": 0.0245,
+       "ok": 2,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 2946,
+       "p95_ms": 2946
+      },
+      "icypeas.people.search": {
+       "calls": 2,
+       "usd": 0.0042,
+       "ok": 2,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 2326,
+       "p95_ms": 2326
+      },
+      "icypeas.people.search.count": {
+       "calls": 2,
+       "usd": 0.0,
+       "ok": 2,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 2421,
+       "p95_ms": 2421
+      },
+      "leadmagic.x.employee-finder": {
+       "calls": 2,
+       "usd": 0.0688,
+       "ok": 2,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 2946,
+       "p95_ms": 2946
+      },
+      "leadsforge.people.search": {
+       "calls": 2,
+       "usd": 0.005,
+       "ok": 2,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 8673,
+       "p95_ms": 8673
+      },
+      "prospeo.people.search": {
+       "calls": 2,
+       "usd": 0.0245,
+       "ok": 2,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 2346,
+       "p95_ms": 2346
+      },
+      "quickenrich.people.search.domain": {
+       "calls": 3,
+       "usd": 0.0145,
+       "ok": 3,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 1239,
+       "p95_ms": 1399
+      }
+     }
+    },
+    "treg_contact_calls": {
+     "spent_usd": 0.1545,
+     "calls": 74,
+     "by_endpoint": {
+      "aiark.people.email.find": {
+       "calls": 4,
+       "usd": 0.0,
+       "ok": 4,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 1299,
+       "p95_ms": 1364
+      },
+      "dropleads.people.email.find": {
+       "calls": 5,
+       "usd": 0.018,
+       "ok": 5,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 2211,
+       "p95_ms": 3633
+      },
+      "findymail.search.name": {
+       "calls": 3,
+       "usd": 0.0198,
+       "ok": 3,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 2971,
+       "p95_ms": 4882
+      },
+      "hunter.people.email.find": {
+       "calls": 2,
+       "usd": 0.0245,
+       "ok": 2,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 11018,
+       "p95_ms": 11018
+      },
+      "moltsets.people.email.find.name": {
+       "calls": 2,
+       "usd": 0.0,
+       "ok": 2,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 1240,
+       "p95_ms": 1240
+      },
+      "prospeo.people.email.find": {
+       "calls": 4,
+       "usd": 0.0245,
+       "ok": 1,
+       "errors": 3,
+       "treg_errors": 0,
+       "p50_ms": 752,
+       "p95_ms": 802
+      },
+      "quickenrich.people.email.find": {
+       "calls": 10,
+       "usd": 0.0242,
+       "ok": 10,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 578,
+       "p95_ms": 1115
+      },
+      "tomba.people.email.find": {
+       "calls": 5,
+       "usd": 0.0,
+       "ok": 5,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 4897,
+       "p95_ms": 8288
+      },
+      "trykitt.people.email.find": {
+       "calls": 10,
+       "usd": 0.0,
+       "ok": 10,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 1582,
+       "p95_ms": 5029
+      },
+      "trykitt.people.email.verify": {
+       "calls": 29,
+       "usd": 0.0435,
+       "ok": 29,
+       "errors": 0,
+       "treg_errors": 0,
+       "p50_ms": 3113,
+       "p95_ms": 5496
+      }
+     }
+    }
+   }
+  }
+ },
+ "email_head_to_head_on_a_people": {
+  "a": {
+   "people": 9,
+   "sendable": 9,
+   "referee": {
+    "unchecked": 9
+   },
+   "deliverable": 0,
+   "contact_usd": 0.1661,
+   "per_deliverable": null,
+   "contact_s": 35.7,
+   "email_source": {
+    "findymail": 9
+   }
+  }
+ },
+ "hybrid_a_plus_b": {
+  "unique_people": 16,
+  "confirmed": 0,
+  "sequence_ready": 0,
+  "per_account": 0.0,
+  "total_usd": 0.7278
+ }
+}

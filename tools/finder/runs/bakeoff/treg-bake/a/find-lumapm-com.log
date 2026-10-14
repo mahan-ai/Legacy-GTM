@@ -1,0 +1,14 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 5  stopped 0  BALANCED
+website  arrived 1  passed 1  stopped 0  BALANCED
+extract  arrived 25  passed 25  stopped 0  BALANCED
+label  arrived 42  passed 21  stopped 21  BALANCED
+merge  arrived 21  passed 16  stopped 5  BALANCED
+cap  arrived 16  passed 16  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- label stopped, by reason --
+  label:not_target  (21)  li:lumapm.com:ACwAAAm_tW4BxXCzbFjkyYCeYs9SKqe6yFCxBfA, li:lumapm.com:ACwAAAT-svgBnhIeVH4exqp-nm5a_7F9GMDZS9k, li:lumapm.com:ACwAAAMh7TQBMicT7VQHzo4qzF3RHmatdZ6d7O8, web:lumapm.com:jennifer-grabham, web:lumapm.com:allison-hamrick
+-- merge stopped, by reason --
+  merge:duplicate  (5)  web:lumapm.com:anita-hord, web:lumapm.com:ian-mattingly, web:lumapm.com:mike-stephenson, web:lumapm.com:chantal-matteson, web:lumapm.com:jim-mattingly
+[find] 16 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-lumapm-com-people.csv

@@ -693,6 +693,11 @@ def build_vendors(config: dict, env: Mapping[str, str], *,
     vendors: list[Finder] = []
     for vendor_name in order:
         entry = _VENDOR_REGISTRY.get(vendor_name)
+        if entry is None and vendor_name.startswith('treg_'):
+            # treg-served finders (`treg_finders.py`), only when a run's
+            # finder_order names them (the treg bake-off, 2026-10-13)
+            from .treg_finders import VENDORS as _TREG_VENDORS
+            entry = _TREG_VENDORS.get(vendor_name)
         if entry is None:
             continue
         cls, env_key = entry

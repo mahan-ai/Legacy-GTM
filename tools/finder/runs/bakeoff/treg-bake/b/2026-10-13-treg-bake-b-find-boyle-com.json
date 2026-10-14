@@ -1,0 +1,2043 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-boyle-com",
+ "label": "treg-bake-b-find-boyle-com",
+ "started": "2026-10-13T13:14:39Z",
+ "ended": "2026-10-13T13:18:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.21
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:boyle.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:boyle.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 103.223
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:boyle.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 66.526
+  },
+  {
+   "name": "extract",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:boyle.com:1",
+     "reason": "extract:site_email",
+     "detail": "paul@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:2",
+     "reason": "extract:site_email",
+     "detail": "bayard@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:3",
+     "reason": "extract:site_email",
+     "detail": "pfawcett@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:5",
+     "reason": "extract:site_email",
+     "detail": "mhayden@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:6",
+     "reason": "extract:site_email",
+     "detail": "henry@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:7",
+     "reason": "extract:site_email",
+     "detail": "bayardm@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:8",
+     "reason": "extract:site_email",
+     "detail": "denaf@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:9",
+     "reason": "extract:site_email",
+     "detail": "deeanneh@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:10",
+     "reason": "extract:site_email",
+     "detail": "jerraleeh@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:11",
+     "reason": "extract:site_email",
+     "detail": "tomh@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:12",
+     "reason": "extract:site_email",
+     "detail": "judl@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:13",
+     "reason": "extract:site_email",
+     "detail": "noahm@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:14",
+     "reason": "extract:site_email",
+     "detail": "sharonmc@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:15",
+     "reason": "extract:site_email",
+     "detail": "kathyp@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:16",
+     "reason": "extract:site_email",
+     "detail": "danielp@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:17",
+     "reason": "extract:site_email",
+     "detail": "jasonw@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:18",
+     "reason": "extract:site_email",
+     "detail": "ksmith@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:19",
+     "reason": "extract:site_email",
+     "detail": "garyt@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:21",
+     "reason": "extract:site_email",
+     "detail": "kevinc@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:22",
+     "reason": "extract:site_email",
+     "detail": "blessley@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:23",
+     "reason": "extract:site_email",
+     "detail": "zacht@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:24",
+     "reason": "extract:site_email",
+     "detail": "theresal@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:25",
+     "reason": "extract:site_email",
+     "detail": "kirstend@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:26",
+     "reason": "extract:site_email",
+     "detail": "mmurphy@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:27",
+     "reason": "extract:site_email",
+     "detail": "rong@boyle.com"
+    },
+    {
+     "id": "xr:boyle.com:28",
+     "reason": "extract:site_email",
+     "detail": "nickm@boyle.com"
+    }
+   ],
+   "seconds": 0.126
+  },
+  {
+   "name": "label",
+   "arrived": 89,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "li:boyle.com:ACwAAAyDtTABmqft6cfJS53b5ALMeRvYfO-snUY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:ACwAABZFz7gBR3Wd3vNwnuP0K7Dg5V0TwMsh9lE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:ACwAAGh1gHgBKxzAeHjRMYImLkWutm764DjylW4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:ACwAACUtmyMBRksJrmnGXmEwFmrJSux_Tq2Xw7w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:ACwAAAnVyQgBlCPijB9s6KYbdW6luLvSmQrhABo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:zachterhune",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:kathy-pampuro-b599a3166",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:harold-moss-57953710",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:mark-halperin-02ba84154",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:gary-thompson-506409309",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:joel-fulmer-805462b",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:jason-walters",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:cary-whitehead",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:russell-bloodworth",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:les-binkley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:tayler-mccloud-26480255",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:dena-forbes-954b3378",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:mark-traylor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:steve-peay",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:tom-hutton-930112395",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:jeff-haynes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:austin-white-972357106",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:lisa-gregory",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:adam-ballash-b4530ba",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:kent-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:nick-moorehead",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:james-toner",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:deeanne-holland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:sharon-mitchellcocita",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:joe-eckhart-b1a5383a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:claudia-cano-3911682ab",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:somer-olmstead",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:ashley-fowler-569219139",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:debbie-james-06b696106",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:brent-janan-0553ab34",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:boyle.com:virginia-rowland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:holt-madden-23aa2aba",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:jerralee-hopper-2275ba347",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:erica-mccaa-378666168",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:anderson-blume-86bbba23b",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:bilawal-ahmed-485887327",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:kimberly-moore-5b2a543b1",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:boyle.com:john-harlin-2b6ab599",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:russell-bloodworth",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:paul-boyle",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:boyle.com:bayard-boyle",
+     "reason": "label:not_current",
+     "detail": "Co-Chairman Emeritus"
+    },
+    {
+     "id": "web:boyle.com:henry-morgan",
+     "reason": "label:board_or_advisor",
+     "detail": "Vice Chairman"
+    },
+    {
+     "id": "web:boyle.com:bayard-morgan",
+     "reason": "label:board_or_advisor",
+     "detail": "Vice Chairman"
+    },
+    {
+     "id": "web:boyle.com:dena-forbes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:deeanne-holland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:jerralee-hopper",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:tom-hutton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:jud-lindsey",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:boyle.com:noah-mckinney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:sharon-mitchellcocita",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:kathy-pampuro",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:daniel-parker",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:boyle.com:jason-walters",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:kent-smith",
+     "reason": "label:not_target",
+     "detail": "Development Manager, and Engineer"
+    },
+    {
+     "id": "web:boyle.com:gary-thompson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:les-binkley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:kevin-clynes",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:boyle.com:zach-terhune",
+     "reason": "label:not_target",
+     "detail": "Assistant Treasurer"
+    },
+    {
+     "id": "web:boyle.com:theresa-locastro",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:kirsten-desiderio",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:boyle.com:marina-murphy",
+     "reason": "label:not_target",
+     "detail": "Statewide Marketing Director"
+    },
+    {
+     "id": "web:boyle.com:nick-moorehead",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:boyle.com:james-toner",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:boyle.com:ACwAAAqQxRkB1I-j9FxPH_xXhVGZ8ogvupkaw_A",
+     "reason": "label:company_mismatch",
+     "detail": "Boyle Investment Management Limited"
+    },
+    {
+     "id": "li:boyle.com:ACwAAAqQxRkB1I-j9FxPH_xXhVGZ8ogvupkaw_A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:boyle.com:ACwAABZFz7gBR3Wd3vNwnuP0K7Dg5V0TwMsh9lE",
+     "reason": "label:company_mismatch",
+     "detail": "Christopher Kay Homes"
+    },
+    {
+     "id": "li:boyle.com:ACwAABAyjUwBLzh2EnTVp4SJslXN0YESK6mOqe8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:boyle.com:garrott-braswell-43306220b",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "tw:boyle.com:phil-fawcett",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "tw:boyle.com:thomas-mcdaniel",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "tw:boyle.com:bo-lessley",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:boyle.com:bo-lessley",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 61.026
+  },
+  {
+   "name": "merge",
+   "arrived": 21,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:boyle.com:mark-halperin-061768206",
+     "reason": "merge:duplicate",
+     "detail": "li:boyle.com:ACwAADRwEEkBGR4iF4eJ5txQvhI9OcfPkaP7-j4"
+    },
+    {
+     "id": "tw:boyle.com:mark-halperin",
+     "reason": "merge:duplicate",
+     "detail": "li:boyle.com:ACwAADRwEEkBGR4iF4eJ5txQvhI9OcfPkaP7-j4"
+    },
+    {
+     "id": "web:boyle.com:mark-halperin",
+     "reason": "merge:duplicate",
+     "detail": "li:boyle.com:ACwAADRwEEkBGR4iF4eJ5txQvhI9OcfPkaP7-j4"
+    },
+    {
+     "id": "web:boyle.com:matt-hayden",
+     "reason": "merge:duplicate",
+     "detail": "li:boyle.com:matt-hayden-45063513"
+    },
+    {
+     "id": "web:boyle.com:phil-fawcett",
+     "reason": "merge:duplicate",
+     "detail": "tw:boyle.com:phil-fawcett"
+    },
+    {
+     "id": "web:boyle.com:ron-gant",
+     "reason": "merge:duplicate",
+     "detail": "tw:boyle.com:ron-gant"
+    },
+    {
+     "id": "web:boyle.com:bo-lessley",
+     "reason": "merge:duplicate",
+     "detail": "tw:boyle.com:bo-lessley"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:boyle.com:mark-halperin-061768206",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:boyle.com:ACwAADRwEEkBGR4iF4eJ5txQvhI9OcfPkaP7-j4"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001934,
+  "total_usd": 0.2287,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.2287,
+  "usd_per_person": 0.0163,
+  "treg_usd": 0.2267
+ },
+ "timings": {
+  "total_seconds": 232.113,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.21,
+   "linkedin": 103.223,
+   "website": 66.526,
+   "extract": 0.126,
+   "label": 61.026,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-boyle-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-boyle-com-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-boyle-com-site-email-facts.json",
+  "site_emails": 11,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.2287,
+   "by_kind": {
+    "treg_people": 0.2267,
+    "llm_extract": 0.001,
+    "llm_persona": 0.001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 43,
+    "distinct_rows": 43,
+    "batches": 2,
+    "answered": 43,
+    "retried": 0,
+    "usd": 0.000952,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "boyle.com",
+    "record_id": "a2967aba-33b9-4958-84f5-c17897109edf",
+    "identity": {
+     "attio_name": "Boyle Investment Company",
+     "site_name": "Boyle Investment Company",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/boyle-investment-co-tn",
+     "linkedin": "https://www.linkedin.com/company/boyle-investment-co-tn",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 58
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://boyle.com/about/memphis-team/"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 12,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 12,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 6,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "boyle.com": {
+    "people": [
+     {
+      "name": "Lee Boyle",
+      "key": "lee boyle",
+      "title": "Vice President",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAyDtTABmqft6cfJS53b5ALMeRvYfO-snUY",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Dallas, Texas, United States"
+      }
+     },
+     {
+      "name": "Brian Kirabira",
+      "key": "brian kirabira",
+      "title": "Chief Operating Officer",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAqQxRkB1I-j9FxPH_xXhVGZ8ogvupkaw_A",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 4,
+        "year": 2016
+       },
+       "location": "Kampala, Central Region, Uganda"
+      }
+     },
+     {
+      "name": "Michael Bates",
+      "key": "michael bates",
+      "title": "Business Owner",
+      "linkedin": "https://www.linkedin.com/in/ACwAABZFz7gBR3Wd3vNwnuP0K7Dg5V0TwMsh9lE",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2022
+       },
+       "location": "Nashville Metropolitan Area"
+      }
+     },
+     {
+      "name": "Jeff Haynes",
+      "key": "jeff haynes",
+      "title": "Partner",
+      "linkedin": "https://www.linkedin.com/in/ACwAABAyjUwBLzh2EnTVp4SJslXN0YESK6mOqe8",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "year": 2001
+       },
+       "location": "Nashville, Tennessee, United States"
+      }
+     },
+     {
+      "name": "Mark Halperin",
+      "key": "mark halperin",
+      "title": "Chief Operating Officer ",
+      "linkedin": "https://www.linkedin.com/in/ACwAADRwEEkBGR4iF4eJ5txQvhI9OcfPkaP7-j4",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 1,
+        "year": 2013
+       },
+       "location": "Memphis, Tennessee, United States"
+      }
+     },
+     {
+      "name": "Vasiliy Lapin",
+      "key": "vasiliy lapin",
+      "title": "Director of Operations",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGg8kqMBapTztjzg8pGauNKgRd6n4cpDNhg",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Davao, Davao Region, Philippines"
+      }
+     },
+     {
+      "name": "Theresa Locastro",
+      "key": "theresa locastro",
+      "title": "Vice President",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGh1gHgBKxzAeHjRMYImLkWutm764DjylW4",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Memphis, Tennessee, United States"
+      }
+     },
+     {
+      "name": "mark halperin",
+      "key": "mark halperin",
+      "title": "Executive Vice President",
+      "linkedin": "https://www.linkedin.com/in/ACwAACUtmyMBRksJrmnGXmEwFmrJSux_Tq2Xw7w",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Memphis, Tennessee, United States"
+      }
+     },
+     {
+      "name": "Shellie Moses",
+      "key": "shellie moses",
+      "title": "Vice President,",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAnVyQgBlCPijB9s6KYbdW6luLvSmQrhABo",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Memphis, Tennessee, United States"
+      }
+     },
+     {
+      "name": "Matt Hayden",
+      "key": "matt hayden",
+      "title": "President and CEO",
+      "linkedin": "https://www.linkedin.com/in/matt-hayden-45063513",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "mhayden@boyle.com",
+      "email_confidence": 97,
+      "extra": {
+       "start_date": "09-2022",
+       "headline": "President and CEO, Boyle Investment Company",
+       "location": "Memphis, Tennessee, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "start": {
+        "month": 9,
+        "year": 2022
+       }
+      }
+     },
+     {
+      "name": "Zachary Terhune",
+      "key": "zachary terhune",
+      "title": "Vice President",
+      "linkedin": "https://www.linkedin.com/in/zachterhune",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2023",
+       "headline": "VP @ Boyle Investment Company",
+       "location": "Memphis, Tennessee, United States",
+       "seniority": "VP",
+       "start": {
+        "month": 1,
+        "year": 2023
+       }
+      }
+     },
+     {
+      "name": "Kathy Pampuro",
+      "key": "kathy pampuro",
+      "title": "Executive Vice President",
+      "linkedin": "https://www.linkedin.com/in/kathy-pampuro-b599a3166",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "kathyp@boyle.com",
+      "email_confidence": 98,
+      "extra": {
+       "start_date": "01-2022",
+       "headline": "Executive Vice President at Boyle Investment Company",
+       "location": "Memphis, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "start": {
+        "month": 1,
+        "year": 2022
+       }
+      }
+     },
+     {
+      "name": "Harold Moss",
+      "key": "harold moss",
+      "title": "Senior Vice President",
+      "linkedin": "https://www.linkedin.com/in/harold-moss-57953710",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "03-2020",
+       "headline": "Senior Vice President at Boyle Investment Company",
+       "location": "Memphis, Tennessee, United States",
+       "seniority": "VP",
+       "start": {
+        "month": 3,
+        "year": 2020
+       }
+      }
+     },
+     {
+      "name": "Paul Boyle",
+      "key": "paul boyle",
+      "title": "President",
+      "linkedin": "https://www.linkedin.com/in/paul-boyle-8b9859174",
+      "vendors": [
+       "icypeas",
+       "harvest",
+       "hunter",
+       "quickenrich"
+      ],
+      "email": "paul@boyle.com",
+      "email_confidence": 98,
+      "extra": {
+       "headline": "President at Boyle Investment Company",
+       "location": "Memphis, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15"
+      }
+     },
+     {
+      "name": "henry morgan",
+      "key": "henry morgan",
+      "title": "president",
+      "linkedin": "https://www.linkedin.com/in/henry-morgan-12a16a46",
+      "vendors": [
+       "icypeas",
+       "harvest",
+       "hunter"
+      ],
+      "email": "henry@boyle.com",
+      "email_confidence": 98,
+      "extra": {
+       "headline": "president at Boyle Investment Company",
+       "location": "Memphis, Tennessee, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "mark halperin",
+      "key": "mark halperin",
+      "title": "Executive Vice President",
+      "linkedin": "https://www.linkedin.com/in/mark-halperin-02ba84154",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Executive Vice President at Boyle Investment Company",
+       "location": "Memphis, Tennessee, United States"
+      }
+     },
+     {
+      "name": "Mark Halperin",
+      "key": "mark halperin",
+      "title": "Chief Operating Officer",
+      "linkedin": "https://www.linkedin.com/in/mark-halperin-061768206",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2013",
+       "headline": "Chief Operating Officer at Boyle Investment Company",
+       "location": "Memphis, Tennessee, United States",
+       "seniority": "C-Team"
+      }
+     },
+     {
+      "name": "Gary Thompson",
+      "key": "gary thompson",
+      "title": "Senior Vice President",
+      "linkedin": "https://www.linkedin.com/in/gary-thompson-506409309",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "garyt@boyle.com",
+      "email_confidence": 98,
+      "extra": {
+       "headline": "Senior Vice President at Boyle Investment Company",
+       "location": "Memphis, Tennessee, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Garrott Braswell",
+      "key": "garrott braswell",
+      "title": "Leasing Associate",
+      "linkedin": "https://www.linkedin.com/in/garrott-braswell-43306220b",
+      "vendors": [
+       "icypeas",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "garrottb@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "start_date": "05-2025",
+       "headline": "Associate Broker at Avison Young",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis",
+       "seniority": "Staff",
+       "start": {
+        "month": 5,
+        "year": 2025
+       }
+      }
+     },
+     {
+      "name": "Joel Fulmer",
+      "key": "joel fulmer",
+      "title": "Senior Vice President",
+      "linkedin": "https://www.linkedin.com/in/joel-fulmer-805462b",
+      "vendors": [
+       "icypeas",
+       "leadmagic",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-1972",
+       "headline": "Senior Vice President at Boyle Investment Company",
+       "seniority": "VP",
+       "start": {
+        "month": 1,
+        "year": 1972
+       },
+       "location": "Memphis, Tennessee, United States"
+      }
+     },
+     {
+      "name": "Jason Walters",
+      "key": "jason walters",
+      "title": "Vice President",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "jasonw@boyle.com",
+      "email_confidence": 99,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Phil Fawcett",
+      "key": "phil fawcett",
+      "title": "Partner",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "pfawcett@boyle.com",
+      "email_confidence": 99,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Thomas Mcdaniel",
+      "key": "thomas mcdaniel",
+      "title": "Partner",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "tmcdaniel@boyle.com",
+      "email_confidence": 99,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Cary Whitehead",
+      "key": "cary whitehead",
+      "title": "Executive Vice President",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "cwhitehead@boyle.com",
+      "email_confidence": 99,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Russell Bloodworth",
+      "key": "russell bloodworth",
+      "title": "Executive Vice President",
+      "linkedin": null,
+      "vendors": [
+       "hunter",
+       "quickenrich"
+      ],
+      "email": "rbloodworth@boyle.com",
+      "email_confidence": 98,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Les Binkley",
+      "key": "les binkley",
+      "title": "Vice President",
+      "linkedin": null,
+      "vendors": [
+       "hunter",
+       "quickenrich"
+      ],
+      "email": "lesb@boyle.com",
+      "email_confidence": 98,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Tayler Mccloud",
+      "key": "tayler mccloud",
+      "title": "Office Manager",
+      "linkedin": "https://www.linkedin.com/in/tayler-mccloud-26480255",
+      "vendors": [
+       "hunter",
+       "leadmagic"
+      ],
+      "email": "tmccloud@boyle.com",
+      "email_confidence": 98,
+      "extra": {
+       "seniority": "senior",
+       "department": "administrative",
+       "hunter_status": "valid",
+       "headline": "Office Manager"
+      }
+     },
+     {
+      "name": "Debbie Shelton",
+      "key": "debbie shelton",
+      "title": "Senior Vice President And Chief Accounting Officer",
+      "linkedin": null,
+      "vendors": [
+       "hunter",
+       "quickenrich"
+      ],
+      "email": "deb@boyle.com",
+      "email_confidence": 98,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Dena Forbes",
+      "key": "dena forbes",
+      "title": "Vice President",
+      "linkedin": "https://www.linkedin.com/in/dena-forbes-954b3378",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "denaf@boyle.com",
+      "email_confidence": 98,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Mark Traylor",
+      "key": "mark traylor",
+      "title": "Director",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "mtraylor@boyle.com",
+      "email_confidence": 98,
+      "extra": {
+       "seniority": "executive",
+       "department": "management",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Steve Peay",
+      "key": "steve peay",
+      "title": "Senior Vice President",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "stevep@boyle.com",
+      "email_confidence": 98,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive"
+      }
+     },
+     {
+      "name": "Morgan Bayard",
+      "key": "morgan bayard",
+      "title": "President And Ceo",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "bayardm@boyle.com",
+      "email_confidence": 97,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Tom Hutton",
+      "key": "tom hutton",
+      "title": "Senior Vice President",
+      "linkedin": "https://www.linkedin.com/in/tom-hutton-930112395",
+      "vendors": [
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "tomh@boyle.com",
+      "email_confidence": 97,
+      "extra": {
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "valid",
+       "phone": true,
+       "email_verified_on": "2026-06-22",
+       "location": "Memphis",
+       "headline": "Senior Vice President at Boyle Investment Company",
+       "start": {
+        "month": 1,
+        "year": 2001
+       }
+      }
+     },
+     {
+      "name": "Jeff Haynes",
+      "key": "jeff haynes",
+      "title": "Director",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "jhaynes@boyle.com",
+      "email_confidence": 97,
+      "extra": {
+       "seniority": "executive",
+       "department": "management",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Austin White",
+      "key": "austin white",
+      "title": "Office Team",
+      "linkedin": "https://www.linkedin.com/in/austin-white-972357106",
+      "vendors": [
+       "hunter"
+      ],
+      "email": "awhite@boyle.com",
+      "email_confidence": 99,
+      "extra": {
+       "department": "administrative"
+      }
+     },
+     {
+      "name": "Lisa Gregory",
+      "key": "lisa gregory",
+      "title": "Community Development Manager",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "lgregory@boyle.com",
+      "email_confidence": 99,
+      "extra": {
+       "seniority": "senior",
+       "department": "management",
+       "hunter_status": "valid"
+      }
+     },
+     {
+      "name": "Adam Ballash",
+      "key": "adam ballash",
+      "title": "Development Manager",
+      "linkedin": "https://www.linkedin.com/in/adam-ballash-b4530ba",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "aballash@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis",
+       "seniority": "Other",
+       "headline": "Development Manager at Boyle Investment Company"
+      }
+     },
+     {
+      "name": "Kent Smith",
+      "key": "kent smith",
+      "title": "Facilities And Development Manager",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "ksmith@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-22",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Nick Moorehead",
+      "key": "nick moorehead",
+      "title": "Account Executive, Boyle Insurance Agency, Inc.",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "nickm@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "James P Toner",
+      "key": "james toner",
+      "title": "Vice President, Boyle Insurance Agency, Inc.",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "jimt@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Ron Gant",
+      "key": "ron gant",
+      "title": "President",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "rong@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "DeeAnne Holland",
+      "key": "deeanne holland",
+      "title": "Manager",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "deeanneh@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Mark J Halperin",
+      "key": "mark halperin",
+      "title": "Executive Vice President & Chief Operating Officer",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich",
+       "leadsforge"
+      ],
+      "email": "mjh@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Sharon Mitchell-Cocita",
+      "key": "sharon mitchellcocita",
+      "title": "Vice President",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "sharonmc@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Bo Lessley",
+      "key": "bo lessley",
+      "title": "Treasurer and Chief Financial Officer",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "blessley@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Joe Eckhart",
+      "key": "joe eckhart",
+      "title": "building manger",
+      "linkedin": "https://www.linkedin.com/in/joe-eckhart-b1a5383a",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "jeckhart@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Claudia Cano",
+      "key": "claudia cano",
+      "title": "Commercial and Retail Manager",
+      "linkedin": "https://www.linkedin.com/in/claudia-cano-3911682ab",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "hunter"
+      ],
+      "email": "ccano@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis",
+       "seniority": "Other",
+       "headline": "Commercial and Retail Manager l Residential Asset Manager",
+       "department": "management"
+      }
+     },
+     {
+      "name": "Somer Olmstead",
+      "key": "somer olmstead",
+      "title": "Commercial Property Management",
+      "linkedin": "https://www.linkedin.com/in/somer-olmstead",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "solmstead@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis",
+       "seniority": "Manager",
+       "headline": "Commercial Property Management at Boyle Investment Company"
+      }
+     },
+     {
+      "name": "Ashley Fowler",
+      "key": "ashley fowler",
+      "title": "Commerical Property Management",
+      "linkedin": "https://www.linkedin.com/in/ashley-fowler-569219139",
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "afowler@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Debbie James",
+      "key": "debbie james",
+      "title": "Accounts Payable Specialist",
+      "linkedin": "https://www.linkedin.com/in/debbie-james-06b696106",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "debbiej@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis",
+       "seniority": "Staff",
+       "headline": "Accounts Payable Specialist at Boyle Investment Company"
+      }
+     },
+     {
+      "name": "Brent Janan",
+      "key": "brent janan",
+      "title": "Associate Director",
+      "linkedin": "https://www.linkedin.com/in/brent-janan-0553ab34",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "bjanan@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis",
+       "seniority": "Director",
+       "headline": "Boyle Investment Company"
+      }
+     },
+     {
+      "name": "Virginia Rowland",
+      "key": "virginia rowland",
+      "title": "Manager",
+      "linkedin": null,
+      "vendors": [
+       "quickenrich"
+      ],
+      "email": "virginiar@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Holt Madden",
+      "key": "holt madden",
+      "title": "Office Team",
+      "linkedin": "https://www.linkedin.com/in/holt-madden-23aa2aba",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Boyle Investment Company"
+      }
+     },
+     {
+      "name": "Jerralee Hopper",
+      "key": "jerralee hopper",
+      "title": "Vice President",
+      "linkedin": "https://www.linkedin.com/in/jerralee-hopper-2275ba347",
+      "vendors": [
+       "leadmagic",
+       "quickenrich",
+       "leadsforge"
+      ],
+      "email": "jerraleeh@boyle.com",
+      "email_confidence": null,
+      "extra": {
+       "seniority": "VP",
+       "headline": "--",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Erica McCaa",
+      "key": "erica mccaa",
+      "title": "Commercial Lines Account Manager",
+      "linkedin": "https://www.linkedin.com/in/erica-mccaa-378666168",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Commercial Lines Account Manager at Boyle Investments"
+      }
+     },
+     {
+      "name": "Anderson Blume",
+      "key": "anderson blume",
+      "title": "Financial Development Intern",
+      "linkedin": "https://www.linkedin.com/in/anderson-blume-86bbba23b",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Finance Student & Intern"
+      }
+     },
+     {
+      "name": "Bilawal Ahmed",
+      "key": "bilawal ahmed",
+      "title": "Writing Work",
+      "linkedin": "https://www.linkedin.com/in/bilawal-ahmed-485887327",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "--"
+      }
+     },
+     {
+      "name": "Kimberly Moore",
+      "key": "kimberly moore",
+      "title": "Accounts Payable Specialist",
+      "linkedin": "https://www.linkedin.com/in/kimberly-moore-5b2a543b1",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Accounts Payable Specialist at Boyle Investment Company"
+      }
+     },
+     {
+      "name": "John Harlin",
+      "key": "john harlin",
+      "title": "Development",
+      "linkedin": "https://www.linkedin.com/in/john-harlin-2b6ab599",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "--"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L2"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 19,
+      "emails": 7
+     },
+     "icypeas": {
+      "people": 11,
+      "emails": 6
+     },
+     "hunter": {
+      "people": 22,
+      "emails": 22
+     },
+     "leadmagic": {
+      "people": 22,
+      "emails": 12
+     },
+     "prospeo": {
+      "people": 8,
+      "emails": 5
+     },
+     "leadsforge": {
+      "people": 9,
+      "emails": 7
+     },
+     "quickenrich": {
+      "people": 23,
+      "emails": 23
+     }
+    },
+    "kept": 59,
+    "dropped_non_target": 59,
+    "name_twins_merged": 22,
+    "raw_rows": 174,
+    "gap_levels_asked": [
+     "L2"
+    ],
+    "company": {
+     "li_name": "Boyle Investment Company",
+     "li_website": "https://www.boyle.com/",
+     "li_employees": 86,
+     "hunter_pattern": "{first}.{last}",
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.2267,
+   "calls": 12,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90306,
+     "p95_ms": 90306
+    },
+    "findymail.search.employees": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 10932,
+     "p95_ms": 10932
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1954,
+     "p95_ms": 1954
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.05,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4844,
+     "p95_ms": 4844
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0735,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3733,
+     "p95_ms": 3733
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0046,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2286,
+     "p95_ms": 2286
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1352,
+     "p95_ms": 1352
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0625,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4174,
+     "p95_ms": 4174
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3656,
+     "p95_ms": 3656
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3531,
+     "p95_ms": 3531
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 2,
+     "usd": 0.0097,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2319,
+     "p95_ms": 2319
+    }
+   }
+  }
+ }
+}

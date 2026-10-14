@@ -1,0 +1,429 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-a-find-gciresidential-com",
+ "label": "treg-bake-a-find-gciresidential-com",
+ "started": "2026-10-13T13:17:18Z",
+ "ended": "2026-10-13T13:19:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.78
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:gciresidential.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:gciresidential.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 13.948
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:gciresidential.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:gciresidential.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:gciresidential.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 39.234
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 32,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "li:gciresidential.com:ACwAACAPqh0BEiWg14AwYTBuX_nZ98-NHsGo1lo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAM1Fr4B0jqjqKUoe1NRKmD4NXjILW0dHhQ",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAFZGdABih-ayYu2S_TpPDQiJZy3MO0NPZQ",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAADawriUB9LQZjAORyDCrKGc_pzCd91mXiho",
+     "reason": "label:title_noise",
+     "detail": "Senior Human Resources Business Partner"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAKKzA0BfVvFeUNmGuEGurEwlKzX__FPGJ0",
+     "reason": "label:not_target",
+     "detail": "Sr. Vice President, Human Resources"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAABSlFPcBoJ0QQCScTJAefPYGJoh7UIzF8VU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAIr5t4B10aIFcjgWErzg5ul1u6Os8S0_zs",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician 1"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAK6bGsBFc5OsvHtQfgTP_dDbh6n9QKJ5e0",
+     "reason": "label:not_target",
+     "detail": "Vice President, Marketing and Communications"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:gciresidential.com:ACwAABF2ogMBxR1LIxUWo3mSUg8mTkHa6In2Zko",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAANqVBcBQtM2n1CkZoAYGKIbBwJCxjBfdHw",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAD9T7ZMBQP8HAPXdQofycdLT0EwMya8Tg5k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAN1vhcBHAm2qqSHXvjo_eDdf9WolmFMGXI",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAIZ1hABpqEC8-xAtyve2gjvbOofotekYCk",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Companies, Inc. and GCI Residential, LLC"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAIZ1hABpqEC8-xAtyve2gjvbOofotekYCk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAPIKaIBqALbPiT9W1DHXN4-f0WoaBV0aSc",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAkjPQYBCuZmBolQ6FB1biDS--GdAXz9VcY",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAJlWRUByWdDCrOIEIWBrLo1OlGoM-Ai_Dg",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAACEdOVsByIfx58V_zO0TnSCLtGf4nrdjqd8",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAABUzETUBpQzFsi5gL3mvT_ZSDJDe_gs9jQE",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAu8JWIBniL6P9rYinbIyJcUn_N3jBvCEWg",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAABTGbdEBS48XiMrIWg9ogsiMovcyBRr4ZNw",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Companies, Inc. and GCI Residential, LLC"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAABTGbdEBS48XiMrIWg9ogsiMovcyBRr4ZNw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAA6BNVYBGtnlv3L6KiEtfQ5OQOTIvxgVTi0",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAf1z8wBGQJE-3gOQj3XszoGjpNgHrncuRg",
+     "reason": "label:company_mismatch",
+     "detail": "GCI Residential "
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAf1z8wBGQJE-3gOQj3XszoGjpNgHrncuRg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAACEdV8UBJ96A2ebeWSyl3hNo2zJiwXuL0Wc",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAABzDNa4BMtDeHQt9G_3aXjMSHASppy_m-sM",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 46.585
+  },
+  {
+   "name": "merge",
+   "arrived": 24,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "li:gciresidential.com:ACwAAAkjPQYBCuZmBolQ6FB1biDS--GdAXz9VcY",
+     "reason": "merge:duplicate",
+     "detail": "li:gciresidential.com:ACwAABF2ogMBxR1LIxUWo3mSUg8mTkHa6In2Zko"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAPIKaIBqALbPiT9W1DHXN4-f0WoaBV0aSc",
+     "reason": "merge:duplicate",
+     "detail": "li:gciresidential.com:ACwAAANqVBcBQtM2n1CkZoAYGKIbBwJCxjBfdHw"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAACEdV8UBJ96A2ebeWSyl3hNo2zJiwXuL0Wc",
+     "reason": "merge:duplicate",
+     "detail": "li:gciresidential.com:ACwAACEdOVsByIfx58V_zO0TnSCLtGf4nrdjqd8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:gciresidential.com:ACwAAAkjPQYBCuZmBolQ6FB1biDS--GdAXz9VcY",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:gciresidential.com:ACwAABF2ogMBxR1LIxUWo3mSUg8mTkHa6In2Zko"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAAAPIKaIBqALbPiT9W1DHXN4-f0WoaBV0aSc",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:gciresidential.com:ACwAAANqVBcBQtM2n1CkZoAYGKIbBwJCxjBfdHw"
+    },
+    {
+     "id": "li:gciresidential.com:ACwAACEdV8UBJ96A2ebeWSyl3hNo2zJiwXuL0Wc",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:gciresidential.com:ACwAACEdOVsByIfx58V_zO0TnSCLtGf4nrdjqd8"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1915,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001105,
+  "total_usd": 0.1996,
+  "accounts_searched": 1,
+  "people": 21,
+  "usd_per_account": 0.1996,
+  "usd_per_person": 0.0095
+ },
+ "timings": {
+  "total_seconds": 101.547,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.78,
+   "linkedin": 13.948,
+   "website": 39.234,
+   "extract": 0.0,
+   "label": 46.585,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-gciresidential-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-gciresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1996,
+   "by_kind": {
+    "persona_profile": 0.1915,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 16,
+    "distinct_rows": 16,
+    "batches": 1,
+    "answered": 16,
+    "retried": 0,
+    "usd": 0.00073,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "gciresidential.com",
+    "record_id": "a7e1a5cf-b1c9-44e9-b6e4-928aea033609",
+    "identity": {
+     "attio_name": "Gci Residential, | Goldberg Companies, . | Gci Construction | Gci Development",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/gci-residential",
+     "linkedin": "https://www.linkedin.com/company/gci-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 18
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 21,
+    "people_banked": 21,
+    "by_persona": {
+     "C-suite": 15,
+     "Head of operations": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 21,
+   "banked": 21,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 15,
+   "Head of operations": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 21
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

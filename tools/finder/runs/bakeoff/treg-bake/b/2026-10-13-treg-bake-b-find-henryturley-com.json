@@ -1,0 +1,840 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-henryturley-com",
+ "label": "treg-bake-b-find-henryturley-com",
+ "started": "2026-10-13T13:14:39Z",
+ "ended": "2026-10-13T13:17:50Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.0
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:henryturley.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 107.947
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 54.433
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.018
+  },
+  {
+   "name": "label",
+   "arrived": 26,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:henryturley.com:ACwAAAJ2AdkBkZft3SakuCHgWtybs-T8xVXlRh4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "tw:henryturley.com:henry-turley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "tw:henryturley.com:emily-dowdy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:henryturley.com:tommy-rauch-811b3615a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:henryturley.com:jamel-barnes-b51496195",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:henryturley.com:seth-shewmaker-305b4017a",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:henryturley.com:elizabeth-tagg-aab483105",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:henryturley.com:torlandriajohnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:henryturley.com:ashley-mikulski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:henryturley.com:lori-gabbard",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:henryturley.com:gary-smith",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:henryturley.com:ACwAAAJ2AdkBkZft3SakuCHgWtybs-T8xVXlRh4",
+     "reason": "label:company_mismatch",
+     "detail": "Turley Cotton Co. Inc"
+    },
+    {
+     "id": "web:henryturley.com:kevin-clarkson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.213
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:henryturley.com:brian-boone",
+     "reason": "merge:duplicate",
+     "detail": "li:henryturley.com:brian-boone-cpa-b3ba4514"
+    },
+    {
+     "id": "web:henryturley.com:alex-turley",
+     "reason": "merge:duplicate",
+     "detail": "li:henryturley.com:alex-turley-98510054"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000746,
+  "total_usd": 0.1604,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.1604,
+  "usd_per_person": 0.0123,
+  "treg_usd": 0.1597
+ },
+ "timings": {
+  "total_seconds": 189.612,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.0,
+   "linkedin": 107.947,
+   "website": 54.433,
+   "extract": 0.018,
+   "label": 24.213,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-henryturley-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-henryturley-com-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-henryturley-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1604,
+   "by_kind": {
+    "treg_people": 0.1597,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000361,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "henryturley.com",
+    "record_id": "a1b1090c-3e2e-4e54-bee9-3409e1f80b61",
+    "identity": {
+     "attio_name": "Henry Turley Company",
+     "site_name": "Henry Turley Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/henry-turley-comany",
+     "linkedin": "https://www.linkedin.com/company/henry-turley-comany",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.henryturley.com/about/our-team/"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 8,
+     "Leasing manager": 2,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Leasing manager": 2,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "website": 4,
+   "linkedin, website": 2,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "henryturley.com": {
+    "people": [
+     {
+      "name": "Natalie Chhim",
+      "key": "natalie chhim",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAFT9xrQBFPUhA0JHuwqLfPvJench67-r2t4",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start": {
+        "month": 5,
+        "year": 2025
+       },
+       "location": "Jackson, Tennessee, United States"
+      }
+     },
+     {
+      "name": "Alyssia Yancey",
+      "key": "alyssia yancey",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGmIQI8BEvetW2DcFqVjEvOVg1LkRZLeM_s",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Memphis, Tennessee, United States"
+      }
+     },
+     {
+      "name": "Calvin Turley",
+      "key": "calvin turley",
+      "title": "president",
+      "linkedin": "https://www.linkedin.com/in/ACwAAAJ2AdkBkZft3SakuCHgWtybs-T8xVXlRh4",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Memphis, Tennessee, United States"
+      }
+     },
+     {
+      "name": "Laurel Moore",
+      "key": "laurel moore",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/ACwAAGHowdgB6EqoM3PIWWoztjDl0GScDHMI5KY",
+      "vendors": [
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Jackson, Tennessee, United States"
+      }
+     },
+     {
+      "name": "Brian Boone",
+      "key": "brian boone",
+      "title": "Chief Financial Officer",
+      "linkedin": "https://www.linkedin.com/in/brian-boone-cpa-b3ba4514",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest"
+      ],
+      "email": "bboone@henryturley.com",
+      "email_confidence": 75,
+      "extra": {
+       "start_date": "03-2022",
+       "headline": "Chief Financial Officer at Henry Turley Company",
+       "location": "Memphis, Tennessee, United States",
+       "seniority": "executive",
+       "department": "finance & accounting",
+       "hunter_status": "accept_all",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "start": {
+        "month": 3,
+        "year": 2022
+       }
+      }
+     },
+     {
+      "name": "Michelle Ingram Risher",
+      "key": "michelle ingramrisher",
+      "title": "Chief Operating Officer",
+      "linkedin": "https://www.linkedin.com/in/michelle-ingram-risher-4b4b3343",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "mrisher@henryturley.com",
+      "email_confidence": 75,
+      "extra": {
+       "start_date": "01-2024",
+       "headline": "Chief Operating Officer",
+       "location": "Memphis, Tennessee, United States",
+       "seniority": "executive",
+       "department": "operations",
+       "hunter_status": "accept_all",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "start": {
+        "month": 1,
+        "year": 2024
+       }
+      }
+     },
+     {
+      "name": "Alex Turley",
+      "key": "alex turley",
+      "title": "Chief Executive Officer",
+      "linkedin": "https://www.linkedin.com/in/alex-turley-98510054",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "quickenrich",
+       "leadmagic",
+       "prospeo",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": "aturley@henryturley.com",
+      "email_confidence": 75,
+      "extra": {
+       "start_date": "02-2021",
+       "headline": "Chief Executive Officer at Henry Turley Company",
+       "location": "Memphis, Tennessee, United States",
+       "seniority": "executive",
+       "department": "executive",
+       "hunter_status": "accept_all",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "start": {
+        "month": 2,
+        "year": 2021
+       }
+      }
+     },
+     {
+      "name": "Angel Gatewood",
+      "key": "angel gatewood",
+      "title": "Leasing Consultant",
+      "linkedin": "https://www.linkedin.com/in/angelgatewood",
+      "vendors": [
+       "icypeas",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "01-2024",
+       "headline": "DSW",
+       "location": "Memphis, Tennessee, United States",
+       "start": {
+        "month": 8,
+        "year": 2024
+       }
+      }
+     },
+     {
+      "name": "Henry Turley",
+      "key": "henry turley",
+      "title": "Developer",
+      "linkedin": null,
+      "vendors": [
+       "hunter",
+       "quickenrich"
+      ],
+      "email": "hturley@henryturley.com",
+      "email_confidence": 85,
+      "extra": {
+       "department": "it",
+       "hunter_status": "accept_all",
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis"
+      }
+     },
+     {
+      "name": "Emily Dowdy",
+      "key": "emily dowdy",
+      "title": "Commercial Property Management",
+      "linkedin": null,
+      "vendors": [
+       "hunter"
+      ],
+      "email": "edowdy@henryturley.com",
+      "email_confidence": 17,
+      "extra": {
+       "department": "management"
+      }
+     },
+     {
+      "name": "Tommy Rauch",
+      "key": "tommy rauch",
+      "title": "Lead Project Manager",
+      "linkedin": "https://www.linkedin.com/in/tommy-rauch-811b3615a",
+      "vendors": [
+       "quickenrich",
+       "leadmagic"
+      ],
+      "email": "trauch@henryturley.com",
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "2026-09-15",
+       "location": "Memphis",
+       "seniority": "Manager",
+       "headline": "Project Manager | Development and Asset Management Specialist"
+      }
+     },
+     {
+      "name": "Lance Henderson",
+      "key": "lance henderson",
+      "title": "Vice President of Operations, CFO",
+      "linkedin": "https://www.linkedin.com/in/lance-henderson-a7454314",
+      "vendors": [
+       "quickenrich",
+       "leadmagic",
+       "prospeo"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "phone": true,
+       "email_verified_on": "N/A",
+       "location": "Memphis",
+       "seniority": "VP",
+       "headline": "Vice President of Operations, CFO at Henry Turley Comany"
+      }
+     },
+     {
+      "name": "Jamel Barnes",
+      "key": "jamel barnes",
+      "title": "Janitor",
+      "linkedin": "https://www.linkedin.com/in/jamel-barnes-b51496195",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Sanitation Worker at Hostess"
+      }
+     },
+     {
+      "name": "Seth Shewmaker",
+      "key": "seth shewmaker",
+      "title": "Groundskeeper",
+      "linkedin": "https://www.linkedin.com/in/seth-shewmaker-305b4017a",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "Groundskeeper at Henry Turley Company"
+      }
+     },
+     {
+      "name": "Elizabeth Tagg",
+      "key": "elizabeth tagg",
+      "title": "Support Services Manager",
+      "linkedin": "https://www.linkedin.com/in/elizabeth-tagg-aab483105",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "Support Services Manager at Henry Turley Comany"
+      }
+     },
+     {
+      "name": "Tori Johnson",
+      "key": "tori johnson",
+      "title": "Business Manager",
+      "linkedin": "https://www.linkedin.com/in/torlandriajohnson",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "Business Manager excelling in property operations and administration"
+      }
+     },
+     {
+      "name": "Lekethea Hamilton",
+      "key": "lekethea hamilton",
+      "title": "Leasing Manager",
+      "linkedin": "https://www.linkedin.com/in/lekethea-hamilton-b8484334b",
+      "vendors": [
+       "leadmagic",
+       "harvest",
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Manager",
+       "headline": "Leasing Manager at Henry Turley Company",
+       "location": "Memphis, Tennessee, United States"
+      }
+     },
+     {
+      "name": "Ashley Mikulski",
+      "key": "ashley mikulski",
+      "title": "Director of Communications",
+      "linkedin": "https://www.linkedin.com/in/ashley-mikulski",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Director",
+       "headline": "Director of Communications"
+      }
+     },
+     {
+      "name": "Brian Boone CPA",
+      "key": "brian boonecpa",
+      "title": "Chief Financial Officer",
+      "linkedin": null,
+      "vendors": [
+       "leadsforge"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "location": "Memphis, Tennessee"
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L3"
+    },
+    "people_by_vendor": {
+     "harvest": {
+      "people": 9,
+      "emails": 3
+     },
+     "icypeas": {
+      "people": 4,
+      "emails": 3
+     },
+     "hunter": {
+      "people": 5,
+      "emails": 5
+     },
+     "quickenrich": {
+      "people": 6,
+      "emails": 5
+     },
+     "leadmagic": {
+      "people": 11,
+      "emails": 4
+     },
+     "prospeo": {
+      "people": 4,
+      "emails": 3
+     },
+     "leadsforge": {
+      "people": 4,
+      "emails": 2
+     }
+    },
+    "kept": 19,
+    "dropped_non_target": 52,
+    "name_twins_merged": 8,
+    "raw_rows": 95,
+    "gap_levels_asked": [
+     "L3"
+    ],
+    "company": {
+     "li_name": "Henry Turley Company",
+     "li_website": "http://www.henryturley.com",
+     "li_employees": 50,
+     "hunter_pattern": "{f}{last}",
+     "hunter_accept_all": true
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.1597,
+   "calls": 12,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90421,
+     "p95_ms": 90421
+    },
+    "findymail.search.employees": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 14964,
+     "p95_ms": 14964
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2540,
+     "p95_ms": 2540
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.05,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3570,
+     "p95_ms": 3570
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2510,
+     "p95_ms": 2510
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0015,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2223,
+     "p95_ms": 2223
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1520,
+     "p95_ms": 1520
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.0475,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3049,
+     "p95_ms": 3049
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4961,
+     "p95_ms": 4961
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2600,
+     "p95_ms": 2600
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 2,
+     "usd": 0.0097,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2054,
+     "p95_ms": 2054
+    }
+   }
+  }
+ }
+}

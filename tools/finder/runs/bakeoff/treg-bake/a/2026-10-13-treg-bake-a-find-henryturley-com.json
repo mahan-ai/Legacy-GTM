@@ -1,0 +1,284 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-a-find-henryturley-com",
+ "label": "treg-bake-a-find-henryturley-com",
+ "started": "2026-10-13T13:14:17Z",
+ "ended": "2026-10-13T13:15:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.943
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:henryturley.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 15.682
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 66.902
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.02
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:henryturley.com:ACwAAAe0tqEBXklNIqOatDa1eZjaZrIisdI4aAE",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:henryturley.com:ACwAAAJ2AdkBkZft3SakuCHgWtybs-T8xVXlRh4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:henryturley.com:lori-gabbard",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:henryturley.com:gary-smith",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:henryturley.com:ACwAAAJ2AdkBkZft3SakuCHgWtybs-T8xVXlRh4",
+     "reason": "label:company_mismatch",
+     "detail": "Turley Cotton Co. Inc"
+    },
+    {
+     "id": "web:henryturley.com:kevin-clarkson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.016
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:henryturley.com:alex-turley",
+     "reason": "merge:duplicate",
+     "detail": "li:henryturley.com:ACwAAAtn0XUBra8kVXcFb8HVuNNOC2LsivDTUNg"
+    },
+    {
+     "id": "web:henryturley.com:brian-boone",
+     "reason": "merge:duplicate",
+     "detail": "li:henryturley.com:ACwAAAMAZB8BpCpJxUf3z3KBze8Nx4t3QZboZUA"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.115,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000599,
+  "total_usd": 0.1156,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.1156,
+  "usd_per_person": 0.0105
+ },
+ "timings": {
+  "total_seconds": 92.564,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.943,
+   "linkedin": 15.682,
+   "website": 66.902,
+   "extract": 0.02,
+   "label": 7.016,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-henryturley-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-henryturley-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1156,
+   "by_kind": {
+    "persona_profile": 0.115,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000108,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "henryturley.com",
+    "record_id": "a1b1090c-3e2e-4e54-bee9-3409e1f80b61",
+    "identity": {
+     "attio_name": "Henry Turley Company",
+     "site_name": "Henry Turley Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/henry-turley-comany",
+     "linkedin": "https://www.linkedin.com/company/henry-turley-comany",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 4
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.henryturley.com/about/our-team/"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 6,
+     "Leasing manager": 2,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Leasing manager": 2,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 2,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

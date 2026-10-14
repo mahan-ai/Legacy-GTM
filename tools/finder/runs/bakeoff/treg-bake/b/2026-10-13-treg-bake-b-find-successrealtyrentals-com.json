@@ -1,0 +1,570 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-b-find-successrealtyrentals-com",
+ "label": "treg-bake-b-find-successrealtyrentals-com",
+ "started": "2026-10-13T13:17:51Z",
+ "ended": "2026-10-13T13:20:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.753
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:successrealtyrentals.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:successrealtyrentals.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:successrealtyrentals.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 120.582
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:successrealtyrentals.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:successrealtyrentals.com",
+     "reason": "website:fetch_errors",
+     "detail": "2"
+    },
+    {
+     "id": "site:successrealtyrentals.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 22.368
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:successrealtyrentals.com:ginagyourrealtor4life",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:successrealtyrentals.com:celida-marrujo-913b9898",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:successrealtyrentals.com:angelacochoa",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:successrealtyrentals.com:successrealtyca",
+     "reason": "label:company_mismatch",
+     "detail": "Success Realty Inc"
+    },
+    {
+     "id": "li:successrealtyrentals.com:successrealtyca",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:successrealtyrentals.com:ginagyourrealtor4life",
+     "reason": "label:company_mismatch",
+     "detail": "Success Realty Inc"
+    }
+   ],
+   "seconds": 16.776
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000453,
+  "total_usd": 0.1161,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.1161,
+  "usd_per_person": 0.029,
+  "treg_usd": 0.1087
+ },
+ "timings": {
+  "total_seconds": 161.48,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.753,
+   "linkedin": 120.582,
+   "website": 22.368,
+   "extract": 0.0,
+   "label": 16.776,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-successrealtyrentals-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-successrealtyrentals-com-accounts.csv",
+  "site_email_facts": "tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-successrealtyrentals-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1161,
+   "by_kind": {
+    "treg_people": 0.1087,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000242,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "successrealtyrentals.com",
+    "record_id": "970c5419-bf0d-4712-90ad-d6022d15557f",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/success-realty-inc",
+     "linkedin": "https://www.linkedin.com/company/success-realty-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'successrealtyrentals'; the company page success-realty-inc does (homepage not read: 0)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "source": "treg",
+  "treg_accounts": {
+   "successrealtyrentals.com": {
+    "people": [
+     {
+      "name": "Angela Ochoa",
+      "key": "angela ochoa",
+      "title": "BROKER/Owner/Property Manager",
+      "linkedin": "https://www.linkedin.com/in/angelacochoa",
+      "vendors": [
+       "icypeas",
+       "hunter",
+       "leadmagic",
+       "prospeo",
+       "leadsforge"
+      ],
+      "email": "angela@successrealtyrentals.com",
+      "email_confidence": 99,
+      "extra": {
+       "start_date": "07-2001",
+       "headline": "Associate of Arts - AA at El Paso Community College",
+       "location": "El Paso, Texas, United States",
+       "department": "finance & accounting",
+       "hunter_status": "valid",
+       "seniority": "C-Team"
+      }
+     },
+     {
+      "name": "Terry Jarrouche",
+      "key": "terry jarrouche",
+      "title": "Owner / Broker",
+      "linkedin": "https://www.linkedin.com/in/successrealtyca",
+      "vendors": [
+       "icypeas",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "07-2016",
+       "headline": "Broker / Owner at Success Realty Inc",
+       "location": "San Jose, California, United States",
+       "start": {
+        "month": 7,
+        "year": 2016
+       }
+      }
+     },
+     {
+      "name": "ROGER CREVELLE",
+      "key": "roger crevelle",
+      "title": "Owner",
+      "linkedin": "https://www.linkedin.com/in/roger-crevelle-5a254529",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "headline": "Owner, HomeLife Success Realty Inc.,Brokerage",
+       "location": "Toronto, Ontario, Canada"
+      }
+     },
+     {
+      "name": "Gina Gonzales",
+      "key": "gina gonzales",
+      "title": "2021 President Women's Council of Realtors",
+      "linkedin": "https://www.linkedin.com/in/ginagyourrealtor4life",
+      "vendors": [
+       "icypeas",
+       "harvest"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "10-2019",
+       "headline": "2021 President Women's Council of Realtors at Success Realty Inc",
+       "location": "San Francisco, United States",
+       "start": {
+        "month": 10,
+        "year": 2019
+       }
+      }
+     },
+     {
+      "name": "Kerry Johnson",
+      "key": "kerry johnson",
+      "title": "Owner/Broker",
+      "linkedin": "https://www.linkedin.com/in/successrealtyinc",
+      "vendors": [
+       "icypeas"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "start_date": "05-2005",
+       "headline": "Broker at Success Realty Inc.",
+       "location": "Provo, Utah, United States"
+      }
+     },
+     {
+      "name": "Celida Marrujo",
+      "key": "celida marrujo",
+      "title": "20 Yrs of Experience i Love People and i Love to Help Families with their Real Estate Needs",
+      "linkedin": "https://www.linkedin.com/in/celida-marrujo-913b9898",
+      "vendors": [
+       "leadmagic"
+      ],
+      "email": null,
+      "email_confidence": null,
+      "extra": {
+       "seniority": "Staff",
+       "headline": "22 yrs of experience!!! I love people and I love to help families with their real estate needs. AT SUCCESS REALTY, INC."
+      }
+     }
+    ],
+    "vendor_status": {
+     "harvest": "answered",
+     "icypeas": "answered",
+     "hunter": "answered",
+     "quickenrich": "answered",
+     "leadmagic": "answered",
+     "dropleads": "error",
+     "leadsforge": "answered",
+     "prospeo": "answered",
+     "crustdata": "skipped",
+     "findymail_gap": "asked L3,L2"
+    },
+    "people_by_vendor": {
+     "icypeas": {
+      "people": 5,
+      "emails": 1
+     },
+     "hunter": {
+      "people": 1,
+      "emails": 1
+     },
+     "leadmagic": {
+      "people": 2,
+      "emails": 1
+     },
+     "prospeo": {
+      "people": 1,
+      "emails": 1
+     },
+     "leadsforge": {
+      "people": 1,
+      "emails": 1
+     },
+     "harvest": {
+      "people": 2,
+      "emails": 0
+     }
+    },
+    "kept": 6,
+    "dropped_non_target": 2,
+    "name_twins_merged": 6,
+    "raw_rows": 18,
+    "gap_levels_asked": [
+     "L3",
+     "L2"
+    ],
+    "company": {
+     "li_name": "Success Realty Inc",
+     "li_website": "http://www.successrealtypros.com",
+     "li_employees": 21,
+     "hunter_pattern": "{first}",
+     "hunter_accept_all": false
+    }
+   }
+  },
+  "treg_calls": {
+   "spent_usd": 0.1087,
+   "calls": 12,
+   "by_endpoint": {
+    "dropleads.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 90120,
+     "p95_ms": 90120
+    },
+    "findymail.search.employees": {
+     "calls": 2,
+     "usd": 0.0,
+     "ok": 2,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 16552,
+     "p95_ms": 16552
+    },
+    "harvestapi.linkedin.company.profile": {
+     "calls": 1,
+     "usd": 0.002,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 3592,
+     "p95_ms": 3592
+    },
+    "harvestapi.linkedin.leads.search": {
+     "calls": 1,
+     "usd": 0.05,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2163,
+     "p95_ms": 2163
+    },
+    "hunter.companies.emails": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 930,
+     "p95_ms": 930
+    },
+    "icypeas.people.search": {
+     "calls": 1,
+     "usd": 0.0027,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1387,
+     "p95_ms": 1387
+    },
+    "icypeas.people.search.count": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 933,
+     "p95_ms": 933
+    },
+    "leadmagic.x.employee-finder": {
+     "calls": 1,
+     "usd": 0.005,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1509,
+     "p95_ms": 1509
+    },
+    "leadsforge.people.search": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2085,
+     "p95_ms": 2085
+    },
+    "prospeo.people.search": {
+     "calls": 1,
+     "usd": 0.0245,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1266,
+     "p95_ms": 1266
+    },
+    "quickenrich.people.search.domain": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 834,
+     "p95_ms": 834
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-a-find-eaglerockproperties-com",
+ "label": "treg-bake-a-find-eaglerockproperties-com",
+ "started": "2026-10-13T13:14:17Z",
+ "ended": "2026-10-13T13:15:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.991
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:eaglerockproperties.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:eaglerockproperties.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 13.361
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:eaglerockproperties.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:eaglerockproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 22.748
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:eaglerockproperties.com:ACwAAABokOcB9Jk1Whv4kCj8eFbpM1le3Ab9M_Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:eaglerockproperties.com:ACwAAE_zQGsB-ylJbg7Ez0TxWpBW_HWfnZxJxY0",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:eaglerockproperties.com:ACwAAA39rfABQ6fEdf7WPJt-YT7J-Joe9-DlZEo",
+     "reason": "label:not_target",
+     "detail": "Director of Operations, Technology & Marketing"
+    },
+    {
+     "id": "li:eaglerockproperties.com:ACwAADblrVcByNEJkO3HxI1Q3ADs9offLXInbi8",
+     "reason": "label:not_target",
+     "detail": "Construction Project Manager"
+    },
+    {
+     "id": "li:eaglerockproperties.com:ACwAAA02HUkBpZSfXFiWV0ds1vhm-bX9uMIcbkI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:eaglerockproperties.com:ACwAAAsQeVcB4FmNQjV8u38mB2_QzcQzKJiyLEk",
+     "reason": "label:not_target",
+     "detail": "Superintendent"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:eaglerockproperties.com:ACwAAAHrRhoB5QDmJgouX8j8Rz0W7unb-DhMx9M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.814
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.126,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000522,
+  "total_usd": 0.1335,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1335,
+  "usd_per_person": 0.0111
+ },
+ "timings": {
+  "total_seconds": 56.915,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.991,
+   "linkedin": 13.361,
+   "website": 22.748,
+   "extract": 0.0,
+   "label": 19.814,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-eaglerockproperties-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-eaglerockproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1335,
+   "by_kind": {
+    "persona_profile": 0.126,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000261,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "eaglerockproperties.com",
+    "record_id": "a4e4b0b1-d9f6-4fa8-96c7-e7f50336c26e",
+    "identity": {
+     "attio_name": "Eagle Rock Properties",
+     "site_name": "Eagle Rock Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/eaglerockmanagement",
+     "linkedin": "https://www.linkedin.com/company/eaglerockmanagement",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 12
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

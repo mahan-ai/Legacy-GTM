@@ -1,0 +1,376 @@
+{
+ "find": {
+  "started_epoch": 1791897279.315542,
+  "ended_epoch": 1791897887.460719,
+  "wall_s": 608.1,
+  "exit": 0,
+  "cost": {
+   "total_usd": 3.4483,
+   "people": 355
+  },
+  "per_account_s": {
+   "burkentinerentals.com": 217.7,
+   "fortispropertygroup.com": 207.6,
+   "henryturley.com": 191.6,
+   "boyle.com": 235.4,
+   "eaglerockproperties.com": 168.2,
+   "hillsproperties.com": 186.2,
+   "risere.com": 608.1,
+   "lumapm.com": 223.4,
+   "fbs-pm.com": 199.9,
+   "jmrealty.org": 174.6,
+   "successrealtyrentals.com": 165.0,
+   "ratnerpropertymanagement.com": 180.9,
+   "zakhemrealestate.com": 178.4,
+   "highgates.com": 172.3,
+   "metesbounds.com": 183.1,
+   "dlrproperties.net": 160.9,
+   "goaltos.com": 184.9,
+   "rentbt.com": 189.0,
+   "gciresidential.com": 168.5,
+   "nemanagement.net": 170.6
+  },
+  "failed": []
+ },
+ "contact_first_attempt": {
+  "started_epoch": 1791897914.1323369,
+  "ended_epoch": 1791901686.009151,
+  "wall_s": 3771.9,
+  "exit": 0,
+  "picks": 355,
+  "cap_usd": 35.51,
+  "cost": {
+   "total_usd": 0.9042,
+   "by_kind": {
+    "catch_all_probe": 0.09,
+    "verify": 0.3225,
+    "treg_kitt_find": 0.305,
+    "treg_quickenrich_find": 0.0725,
+    "treg_aiark_find": 0.1053,
+    "treg_tomba_find": 0.0089,
+    "treg_dropleads_find": 0.0,
+    "treg_prospeo_find": 0.0,
+    "treg_findymail_find": 0.0,
+    "treg_moltsets_find": 0.0,
+    "treg_hunter_find": 0.0
+   },
+   "found": 0,
+   "usd_per_found": null
+  },
+  "treg": {
+   "spent_usd": 0.9043,
+   "calls": 1962,
+   "by_endpoint": {
+    "aiark.people.email.find": {
+     "calls": 167,
+     "usd": 0.1053,
+     "ok": 167,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1328,
+     "p95_ms": 32263
+    },
+    "dropleads.people.email.find": {
+     "calls": 157,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 157,
+     "treg_errors": 0,
+     "p50_ms": 0,
+     "p95_ms": 3
+    },
+    "findymail.search.name": {
+     "calls": 157,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 157,
+     "treg_errors": 0,
+     "p50_ms": 0,
+     "p95_ms": 0
+    },
+    "hunter.people.email.find": {
+     "calls": 157,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 157,
+     "treg_errors": 0,
+     "p50_ms": 0,
+     "p95_ms": 0
+    },
+    "moltsets.people.email.find.name": {
+     "calls": 157,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 157,
+     "treg_errors": 0,
+     "p50_ms": 0,
+     "p95_ms": 0
+    },
+    "prospeo.people.email.find": {
+     "calls": 157,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 157,
+     "treg_errors": 0,
+     "p50_ms": 0,
+     "p95_ms": 0
+    },
+    "quickenrich.people.email.find": {
+     "calls": 192,
+     "usd": 0.0725,
+     "ok": 192,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 530,
+     "p95_ms": 802
+    },
+    "tomba.people.email.find": {
+     "calls": 158,
+     "usd": 0.0089,
+     "ok": 52,
+     "errors": 106,
+     "treg_errors": 0,
+     "p50_ms": 1,
+     "p95_ms": 50703
+    },
+    "trykitt.people.email.find": {
+     "calls": 253,
+     "usd": 0.305,
+     "ok": 253,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4889,
+     "p95_ms": 7682
+    },
+    "trykitt.people.email.verify": {
+     "calls": 407,
+     "usd": 0.4125,
+     "ok": 275,
+     "errors": 132,
+     "treg_errors": 0,
+     "p50_ms": 2900,
+     "p95_ms": 6443
+    }
+   }
+  },
+  "note": "network outage on the operator machine 15:21-15:28; 1,023 calls failed status 0 (transport); first 939 calls clean"
+ },
+ "contact_second_attempt": {
+  "started_epoch": 1791902064.808178,
+  "ended_epoch": 1791905563.552551,
+  "wall_s": 3498.7,
+  "exit": 0,
+  "picks": 355,
+  "cap_usd": 35.51,
+  "cost": {
+   "total_usd": 0.4547,
+   "by_kind": {
+    "catch_all_probe": 0.09,
+    "verify": 0.3225,
+    "treg_kitt_find": 0.01,
+    "treg_quickenrich_find": 0.0,
+    "treg_aiark_find": 0.0053,
+    "treg_tomba_find": 0.0089,
+    "treg_dropleads_find": 0.018,
+    "treg_prospeo_find": 0.0,
+    "treg_findymail_find": 0.0,
+    "treg_moltsets_find": 0.0,
+    "treg_hunter_find": 0.0
+   },
+   "found": 0,
+   "usd_per_found": null
+  },
+  "treg": {
+   "spent_usd": 0.4547,
+   "calls": 1846,
+   "by_endpoint": {
+    "aiark.people.email.find": {
+     "calls": 146,
+     "usd": 0.0053,
+     "ok": 146,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 1187,
+     "p95_ms": 10516
+    },
+    "dropleads.people.email.find": {
+     "calls": 154,
+     "usd": 0.018,
+     "ok": 21,
+     "errors": 133,
+     "treg_errors": 0,
+     "p50_ms": 2,
+     "p95_ms": 30006
+    },
+    "findymail.search.name": {
+     "calls": 153,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 153,
+     "treg_errors": 0,
+     "p50_ms": 0,
+     "p95_ms": 1
+    },
+    "hunter.people.email.find": {
+     "calls": 153,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 153,
+     "treg_errors": 0,
+     "p50_ms": 0,
+     "p95_ms": 2
+    },
+    "moltsets.people.email.find.name": {
+     "calls": 153,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 153,
+     "treg_errors": 0,
+     "p50_ms": 0,
+     "p95_ms": 1
+    },
+    "prospeo.people.email.find": {
+     "calls": 153,
+     "usd": 0.0,
+     "ok": 0,
+     "errors": 153,
+     "treg_errors": 0,
+     "p50_ms": 0,
+     "p95_ms": 1
+    },
+    "quickenrich.people.email.find": {
+     "calls": 176,
+     "usd": 0.0,
+     "ok": 176,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 611,
+     "p95_ms": 1060
+    },
+    "tomba.people.email.find": {
+     "calls": 155,
+     "usd": 0.0089,
+     "ok": 154,
+     "errors": 1,
+     "treg_errors": 0,
+     "p50_ms": 7493,
+     "p95_ms": 50753
+    },
+    "trykitt.people.email.find": {
+     "calls": 192,
+     "usd": 0.01,
+     "ok": 192,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 4841,
+     "p95_ms": 7019
+    },
+    "trykitt.people.email.verify": {
+     "calls": 411,
+     "usd": 0.4125,
+     "ok": 275,
+     "errors": 136,
+     "treg_errors": 0,
+     "p50_ms": 2794,
+     "p95_ms": 8492
+    }
+   }
+  },
+  "note": "DNS drop on the operator machine ~16:32: verify calls failed status 0"
+ },
+ "contact": {
+  "started_epoch": 1791907424.3989172,
+  "ended_epoch": 1791910228.638387,
+  "wall_s": 2804.2,
+  "exit": 0,
+  "picks": 355,
+  "cap_usd": 35.51,
+  "cost": {
+   "total_usd": 2.4323,
+   "by_kind": {
+    "catch_all_probe": 0.09,
+    "verify": 0.6435,
+    "treg_kitt_find": 0.0,
+    "treg_quickenrich_find": 0.0,
+    "treg_aiark_find": 0.0,
+    "treg_tomba_find": 0.0,
+    "treg_dropleads_find": 0.576,
+    "treg_prospeo_find": 0.392,
+    "treg_findymail_find": 0.4158,
+    "treg_moltsets_find": 0.07,
+    "treg_hunter_find": 0.245
+   },
+   "found": 128,
+   "usd_per_found": 0.019
+  },
+  "treg": {
+   "spent_usd": 1.7698,
+   "calls": 1159,
+   "by_endpoint": {
+    "dropleads.people.email.find": {
+     "calls": 134,
+     "usd": 0.036,
+     "ok": 134,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2681,
+     "p95_ms": 14533
+    },
+    "findymail.search.name": {
+     "calls": 142,
+     "usd": 0.4158,
+     "ok": 142,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 6579,
+     "p95_ms": 16045
+    },
+    "hunter.people.email.find": {
+     "calls": 118,
+     "usd": 0.245,
+     "ok": 118,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 9073,
+     "p95_ms": 10785
+    },
+    "moltsets.people.email.find.name": {
+     "calls": 123,
+     "usd": 0.07,
+     "ok": 123,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 393,
+     "p95_ms": 725
+    },
+    "prospeo.people.email.find": {
+     "calls": 152,
+     "usd": 0.2695,
+     "ok": 16,
+     "errors": 136,
+     "treg_errors": 0,
+     "p50_ms": 523,
+     "p95_ms": 853
+    },
+    "tomba.people.email.find": {
+     "calls": 1,
+     "usd": 0.0,
+     "ok": 1,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 14130,
+     "p95_ms": 14130
+    },
+    "trykitt.people.email.verify": {
+     "calls": 489,
+     "usd": 0.7335,
+     "ok": 489,
+     "errors": 0,
+     "treg_errors": 0,
+     "p50_ms": 2914,
+     "p95_ms": 6563
+    }
+   }
+  }
+ }
+}

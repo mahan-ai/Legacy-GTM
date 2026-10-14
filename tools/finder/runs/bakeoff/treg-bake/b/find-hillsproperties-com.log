@@ -1,0 +1,17 @@
+account  arrived 1  passed 1  stopped 0  BALANCED
+identity  arrived 1  passed 1  stopped 0  BALANCED
+linkedin  arrived 5  passed 5  stopped 0  BALANCED
+website  arrived 1  passed 0  stopped 1  BALANCED
+extract  arrived 0  passed 0  stopped 0  BALANCED
+label  arrived 105  passed 66  stopped 39  BALANCED
+merge  arrived 66  passed 66  stopped 0  BALANCED
+cap  arrived 66  passed 66  stopped 0  BALANCED
+result  arrived 1  passed 1  stopped 0  BALANCED
+-- website stopped, by reason --
+  website:no_people  (1)  site:hillsproperties.com
+-- label stopped, by reason --
+  label:different_company  (10)  li:hillsproperties.com:abbas-el-ali-72ba893b, li:hillsproperties.com:gamal-yousif-0a4461318, li:hillsproperties.com:davidgreathouse, li:hillsproperties.com:laura-deckert-0a723687, li:hillsproperties.com:workermail-worker-790a0123b
+  label:title_noise  (1)  li:hillsproperties.com:ella-calibo-234042296
+  label:not_target  (27)  li:hillsproperties.com:allan-g-5b671719, li:hillsproperties.com:noah-williams-austin-20000037, li:hillsproperties.com:catherine-zupan-93b82a22b, li:hillsproperties.com:alyssa-mcmanus-918186211, li:hillsproperties.com:taylor-j-bizzarro-98753696
+  label:side_business  (1)  li:hillsproperties.com:todd-mitchel-998797157
+[find] 66 people; 1 account(s) marked searched, 0 not (a source could not run: their people are in the people CSV and still get banked, the account comes back in a later find); 0 with persona-model rows unanswered: tools/finder/runs/bakeoff/treg-bake/b/2026-10-13-treg-bake-b-find-hillsproperties-com-people.csv

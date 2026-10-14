@@ -1,0 +1,276 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-treg-bake-a-find-rentbt-com",
+ "label": "treg-bake-a-find-rentbt-com",
+ "started": "2026-10-13T13:16:53Z",
+ "ended": "2026-10-13T13:17:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.403
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:rentbt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:rentbt.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 12.404
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:rentbt.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 25.348
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:rentbt.com:ACwAADSFBRABNbjjk0jagmgksK72mD-Lr9HKP0A",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:rentbt.com:ACwAABz-e2gB-Ts3Jwfq6ZyiShDP87dnXCSUS5k",
+     "reason": "label:not_target",
+     "detail": "Resident Property Manager"
+    },
+    {
+     "id": "li:rentbt.com:ACwAACw7paMB7KiyTkT27A2vNX2ODo6h-DvYFJU",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator, Team Lead"
+    },
+    {
+     "id": "li:rentbt.com:ACwAACa6OIgBKy87Fo8MpJgeZpkEZp0DtDcjAbo",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator - Senior Team Lead"
+    },
+    {
+     "id": "li:rentbt.com:ACwAACG_rvAB4VPA-uyzmFP5tE_1WEv9oLd21RI",
+     "reason": "label:not_target",
+     "detail": "Sales Agent"
+    },
+    {
+     "id": "li:rentbt.com:ACwAAAFjQb8BclT9KejR-DrbfwkafBfVwjkzFWc",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.471
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0985,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000288,
+  "total_usd": 0.0988,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0988,
+  "usd_per_person": 0.0247
+ },
+ "timings": {
+  "total_seconds": 46.627,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.403,
+   "linkedin": 12.404,
+   "website": 25.348,
+   "extract": 0.0,
+   "label": 6.471,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-rentbt-com-people.csv",
+  "accounts_csv": "tools/finder/runs/bakeoff/treg-bake/a/2026-10-13-treg-bake-a-find-rentbt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0988,
+   "by_kind": {
+    "persona_profile": 0.0985,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 8.8e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rentbt.com",
+    "record_id": "aaa317a5-4de4-4b20-aa4a-21fa83692491",
+    "identity": {
+     "attio_name": "Brick+timber",
+     "site_name": "Brick + Timber",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/brick-timber",
+     "linkedin": "https://www.linkedin.com/company/brick-timber",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}
