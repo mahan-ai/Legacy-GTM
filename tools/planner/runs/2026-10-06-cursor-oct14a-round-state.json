@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-13T23:00:27Z",
- "updated": "2026-10-14T08:16:42Z",
+ "updated": "2026-10-14T08:28:18Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct14a-b2-cursor-state.json",
@@ -556,7 +556,7 @@
  },
  "dispatch": {
   "b1": {
-   "status": "dry",
+   "status": "done",
    "gate": {
     "ok": true,
     "checks": [
@@ -593,22 +593,21 @@
      {
       "check": "no unexpected holds",
       "ok": true,
-      "detail": "none unexpected (5 held as the review already stopped them, 0 rejected by Luka, 19 drafts awaiting approval)"
+      "detail": "none unexpected (5 held as the review already stopped them, 0 rejected by Luka)"
      },
      {
       "check": "push count = approved + content picks",
       "ok": true,
-      "detail": "would push 16: email 8 vs approved 0 + content 8, LinkedIn 8"
+      "detail": "would push 35: email 27 vs approved 19 + content 8, LinkedIn 8"
      }
     ],
-    "would_push": 16,
+    "would_push": 35,
     "manual": [
      "8 of 10 LinkedIn picks go to the engine: confirm they are the ones linkedin_approve_queue.py queued (the judge passed them)",
      "8 content picks go out with this push: if Luka said to hold the content lane, stop",
      "Draft campaigns: their leads wait until activated, and dispatch never activates. Tell Luka they need his go to activate: li/mentorship/L4/luka/no-note, li/mentorship/L4/luka/note, li/podcast/L4/mahan/no-note"
     ],
     "holds": {
-     "gate:hook_not_approved": 19,
      "preflight:hook": 3,
      "dispatch:not_in_queue": 2
     },
@@ -618,8 +617,21 @@
      "li/podcast/L4/mahan/no-note"
     ]
    },
-   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b1-dispatch-dry-check-2.json",
-   "at": "2026-10-14T08:04:46Z"
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b1-dispatch.json",
+   "at": "2026-10-14T08:28:18Z",
+   "approved": 19,
+   "flipped": 19,
+   "dry_report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b1-dispatch-dry-check-3.json",
+   "dispatch_started": 1791966059.533459,
+   "pushed": 35,
+   "held": 5,
+   "held_by_reason": {
+    "preflight:hook": 3,
+    "dispatch:not_in_queue": 2
+   },
+   "balanced": true,
+   "day": "2026-10-14",
+   "error": null
   },
   "b2": {
    "status": "dry",
