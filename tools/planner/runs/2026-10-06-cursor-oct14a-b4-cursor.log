@@ -82,3 +82,61 @@ attio writes skipped: 0
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct14a-b4-f1-contact.json --label cursor-oct14a-b4-c1 --cap-usd 2.00 --apply   [2026-10-14T00:03:17Z]
+[contact] WARNING: prospeo did not answer 27 lookup(s) (0 refused, 27 error), first: http_400: INTERNAL_ERROR. Never read as a miss: those picks went on to the next vendor
+pick  arrived 60  passed 57  stopped 3  BALANCED
+recheck  arrived 1  passed 1  stopped 0  BALANCED
+convention  arrived 56  passed 16  stopped 40  BALANCED
+finders  arrived 40  passed 19  stopped 21  BALANCED
+verify  arrived 35  passed 29  stopped 6  BALANCED
+refind  arrived 3  passed 0  stopped 3  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 57  passed 30  stopped 27  BALANCED
+write  arrived 57  passed 57  stopped 0  BALANCED
+queue  arrived 30  passed 30  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (3)  1efa39dc-b3ad-4695-b5b8-55e583f1b349, 3db65226-5d8d-411c-8a13-18a2db0b6055, a100c749-f000-4c47-ad04-38d00a02de7f
+-- convention stopped, by reason --
+  convention:no_pattern  (20)  3cfd798c-5081-478d-b186-fffcf9e2a04b, 7471d8db-eb6c-4070-a9fa-174710b11e03, 5bd60d21-56e2-4259-8e87-5ad797f1c8cb, 1092f38d-0465-4529-a1d7-e7c4e432d08c, 38641383-c4b5-4d7b-864d-4bbfd7995cba
+  convention:not_verified  (20)  011fb1d5-3294-49e7-a1c1-19cc4e4c9a1f, 52405146-9d29-4e32-bff8-3f78ed96f26f, 69778126-3124-40c4-a8a2-e6f52f104945, 7be6dc94-81d4-4f53-8768-f45c923037d0, 91582eb8-d486-4c51-b8b2-150489f67c9e
+-- finders stopped, by reason --
+  finder:not_found  (21)  7471d8db-eb6c-4070-a9fa-174710b11e03, 38641383-c4b5-4d7b-864d-4bbfd7995cba, 85ca7217-a65d-4a9e-8f31-2450001a4acf, 98f61ffe-ec2b-41a4-b2e5-17774bf1b3b2, 9c45c2a1-907a-4e2b-95be-9c3c5fc49ba4
+-- verify stopped, by reason --
+  verify:invalid  (5)  2d133a11-2c77-421c-84a5-dbe39b0b0a40, 8e7f7be5-d732-4c8c-a41f-e6979dd8e801, 0556f053-e412-41bc-b655-b36bb7edf9a8, b4f9daea-ba27-4411-ab90-b432291a1970, c1222561-754c-4c81-a807-f558cab1953f
+  verify:catch_all  (1)  3ca889f7-adbf-443b-baaf-db8f8dcae0d7
+-- refind stopped, by reason --
+  finder:not_found  (3)  2d133a11-2c77-421c-84a5-dbe39b0b0a40, 8e7f7be5-d732-4c8c-a41f-e6979dd8e801, 0556f053-e412-41bc-b655-b36bb7edf9a8
+-- outcome stopped, by reason --
+  contact:not_found  (21)  011fb1d5-3294-49e7-a1c1-19cc4e4c9a1f, 52405146-9d29-4e32-bff8-3f78ed96f26f, 69778126-3124-40c4-a8a2-e6f52f104945, 7471d8db-eb6c-4070-a9fa-174710b11e03, 91582eb8-d486-4c51-b8b2-150489f67c9e
+  contact:invalid  (2)  2d133a11-2c77-421c-84a5-dbe39b0b0a40, 8e7f7be5-d732-4c8c-a41f-e6979dd8e801
+  contact:api_error  (3)  b4f9daea-ba27-4411-ab90-b432291a1970, 0556f053-e412-41bc-b655-b36bb7edf9a8, c1222561-754c-4c81-a807-f558cab1953f
+  contact:email_taken  (1)  f7134458-a9d8-48cc-a9cf-2e1e16f10b57
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct14a-b4-cohort.txt --date 2026-10-06 --today 2026-10-14 --label cursor-oct14a-b4-r1 --facts /workspace/tools/research/runs/2026-10-13-cursor-oct14a-b4-listings-facts.json   [2026-10-14T00:22:30Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 23  passed 23  stopped 0  BALANCED
+fill  arrived 188  passed 53  stopped 135  BALANCED
+route  arrived 53  passed 53  stopped 0  BALANCED
+research  arrived 16  passed 0  stopped 16  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:no_persona  (23)  09c7a360-634c-498c-8863-49778dcad5d9, 6448705a-77f2-468d-ba1d-a2ea1a5ff79e, fc0574fd-deae-4d23-b26f-05a767aee7d9, ddc55649-7d4a-428f-8a98-1c817a7c6188, e39a1680-56b1-4750-8993-46a8892631e2
+  fill:lookup_failed  (27)  38641383-c4b5-4d7b-864d-4bbfd7995cba, 1efa39dc-b3ad-4695-b5b8-55e583f1b349, f7134458-a9d8-48cc-a9cf-2e1e16f10b57, 209af719-bccc-4dc1-8159-6851ef48dbef, 82bc61aa-7c7d-450c-99f2-a31db575e6b3
+  fill:level_taken  (85)  25af380f-d15d-4c4e-acdc-2db7ecc8b4d6, 13cc394c-3bb7-4ea1-ac1d-2ea3b8012a12, f773b81a-99b1-40ac-8566-4aee457dc308, 9d23b1d7-f10f-434a-9951-ad46f7967273, d77ca5e8-8974-4390-9726-930c0b7d3cf0
+-- research stopped, by reason --
+  research:hook_pending  (16)  7be6dc94-81d4-4f53-8768-f45c923037d0, 5bd60d21-56e2-4259-8e87-5ad797f1c8cb, 67fb854e-229b-4896-a50c-bde11b5ccd3b, 7a91cf9b-3ad5-4d56-8fd5-a0ae2e0b964b, eadae221-d2b2-4523-abcb-3aa7675d4d8c
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b4-r1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b4-r1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b4-r1-presence-needed.json (36 to read)
+picks by channel: Email 53, LinkedIn 0
+accounts by size: 11-50 13, 51-250 10
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct14a-b4-c2-input.json --label cursor-oct14a-b4-c2 --cap-usd 1.46 --apply   [2026-10-14T00:22:43Z]
