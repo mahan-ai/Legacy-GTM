@@ -28,9 +28,17 @@
    "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
    "pid": 12154,
    "ended": "2026-10-13T23:42:19Z"
+  },
+  "contact": {
+   "status": "running",
+   "started": "2026-10-14T00:02:36Z",
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "pid": 27343
   }
  },
- "facts": [],
+ "facts": [
+  "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings-facts.json"
+ ],
  "listings": [
   {
    "run_id": "2026-10-13-cursor-oct14a-b3-listings",
@@ -39,22 +47,13 @@
     "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-02.md",
     "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-03.md",
     "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-04.md"
-   ]
+   ],
+   "ingested": true
   }
  ],
- "tasks": [
-  {
-   "kind": "listings",
-   "prompts": [
-    "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-01.md",
-    "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-02.md",
-    "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-03.md",
-    "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-04.md"
-   ]
-  }
- ],
+ "tasks": [],
  "next": "contact",
- "current": "prepare",
+ "current": "contact",
  "contact": {
   "rounds": 0,
   "rounds_attempted": 0,
@@ -62,10 +61,12 @@
   "found": 0,
   "failed": 0,
   "by_round": [],
-  "notes": []
+  "notes": [],
+  "replanned": 0,
+  "f1_done": true
  },
  "summary": {},
  "created": "2026-10-13T23:00:27Z",
- "updated": "2026-10-13T23:42:19Z",
+ "updated": "2026-10-14T00:03:33Z",
  "p2_picks": 58
 }

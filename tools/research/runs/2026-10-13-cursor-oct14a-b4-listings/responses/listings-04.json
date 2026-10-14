@@ -1,0 +1,85 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "e88c2fa8-e087-4a01-a5a1-d17acd764f4c",
+      "domain": "cororealty.com",
+      "name": "Coro Realty Advisors",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://cororealtyadvisors.propertycapsule.com/web/property/search?cid=6",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Fulton Cotton Mill Lofts",
+        "address_full": "170 Boulevard SE, Atlanta, GA 30312",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://livefultoncottonmill.com/floorplans/studio/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Fulton Cotton Mill Lofts is in the residential search linked from cororealty.com, and the community floor-plan page shows a studio available now."
+      },
+      "evidence": "The studio page says only 1 left, Building C Floor 1, 707 sq ft, $1,674 a month, available now. No list date.",
+      "unknowns": "The leasing page does not print the Coro name. Other Coro loft communities were not checked for vacancies."
+    },
+    {
+      "account_id": "e9279a5b-c05e-4cb3-ab3b-c5a276390957",
+      "domain": "appletoncorporation.com",
+      "name": "Appleton Corporation",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://appletoncorporation.com/residential",
+      "category": "none",
+      "listing": null,
+      "evidence": "Appleton Corporation's residential page lists managed communities (Bedford Terrace, Hawley Manor, senior communities, and others) and does not show an available unit or floor plan.",
+      "unknowns": "Individual community sites were not found with a current vacancy."
+    },
+    {
+      "account_id": "e9bb0851-5cf4-49e0-9e43-2d6bc3958006",
+      "domain": "hovdeproperties.com",
+      "name": "Hovde Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 3,
+      "feed_url": "https://hovdeapartments.com/apartment-community/lamphouse-apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bedroom at Lamphouse Apartments",
+        "address_full": "203 East Main Street, Waunakee, WI 53597",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://hovdeapartments.com/apartment-community/lamphouse-apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "hovdeapartments.com is Hovde Properties' leasing site, and Lamphouse is also on hovdeproperties.com/residential/."
+      },
+      "evidence": "The Lamphouse page publishes one-, two-, and three-bedroom floor plans at 203 East Main Street. Woodsview Apartments and Ovation 309 are on the same leasing site. No list date.",
+      "unknowns": "Did not get a unit count or which floor plan has an open apartment today."
+    },
+    {
+      "account_id": "eb5945b5-3f94-4801-b9f7-46bd0d967085",
+      "domain": "mvhp-llc.com",
+      "name": "MultiVersity Housing Partners",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://mvhp-llc.com/properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "The properties page is an owned-and-managed investment portfolio (512 Green Street, Turnberry Ridge, Preserve at Heinz, and others) and does not list a vacant unit or floor plan.",
+      "unknowns": "Did not find a consumer leasing site that names MultiVersity as the manager of a current vacancy."
+    },
+    {
+      "account_id": "ebe369e5-b0b6-4a9f-b5bc-a52aa8e1f388",
+      "domain": "unitedresidentialproperties.com",
+      "name": "United Residential Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.unitedresidentialproperties.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "United Residential Properties describes Southeast apartment management from Macon, Georgia. The homepage and about page name no community with an open floor plan, and /communities/ was blocked.",
+      "unknowns": "A communities directory may exist behind the block. Overlook Gardens in Macon is managed by Woodruff, not this firm."
+    }
+  ]
+}

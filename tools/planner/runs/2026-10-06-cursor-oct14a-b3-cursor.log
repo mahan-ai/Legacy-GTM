@@ -44,3 +44,40 @@ TASK listings: 4 prompt file(s)
   tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-02.md
   tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-03.md
   tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-04.md
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run contact   [2026-10-14T00:02:36Z]
+
+$ /usr/bin/python3 -u -m tools.research listings ingest /workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/responses/listings-01.json /workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/responses/listings-02.json /workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/responses/listings-03.json /workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/responses/listings-04.json --run 2026-10-13-cursor-oct14a-b3-listings   [2026-10-14T00:02:36Z]
+facts /workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings-facts.json  (34 facts: with_days 2, no_days 10, none 8)
+listings  arrived 20  passed 20  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b3-listings-listings-ingest.json
+[exit 0]
+[plan lock: waited 41s]   [2026-10-14T00:03:17Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct14a-b3-cohort.txt --date 2026-10-06 --today 2026-10-14 --label cursor-oct14a-b3-f1 --facts /workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings-facts.json   [2026-10-14T00:03:17Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 25  stopped 0  BALANCED
+fill  arrived 173  passed 58  stopped 115  BALANCED
+route  arrived 58  passed 58  stopped 0  BALANCED
+research  arrived 16  passed 0  stopped 16  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:no_persona  (24)  869dc407-1a7a-409a-bf81-fefd35815d8e, 04f60af0-f1d6-4dd3-a641-2d3dc08e07ac, c2637990-578f-4b41-b1ef-90b2e3aa7798, 44734fe8-e728-45c9-8064-b9ffd48c9bf1, ca2e1688-8605-4017-acad-b68e2c62ffad
+  fill:level_taken  (91)  f877bc99-8cde-4909-b549-86c8273d7944, 38e44201-f30a-41e1-9c74-73d4e62ed85d, 4413e647-cfc8-4841-8f2e-f4024d1dfbf9, dc36b680-a23c-4c77-aa28-007c2f9dab93, be02e876-3d5c-4d0a-9f72-4bfb8a22fcea
+-- research stopped, by reason --
+  research:hook_pending  (16)  58102349-88c1-4133-ba38-a6bdc4ecf8e5, 76cc375d-b91f-4e9b-865e-e81298085dc8, e6b02b7a-f8ed-4509-904a-f6adb130d6ca, ebda2d5a-21e3-47fa-a129-1341d92397ea, 2a2b94fb-94b3-451f-9c7d-d515627c80eb
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b3-f1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b3-f1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b3-f1-presence-needed.json (36 to read)
+picks by channel: Email 58, LinkedIn 0
+accounts by size: 11-50 13, 51-250 12
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct14a-b3-f1-contact.json --label cursor-oct14a-b3-c1 --cap-usd 2.00 --apply   [2026-10-14T00:03:33Z]

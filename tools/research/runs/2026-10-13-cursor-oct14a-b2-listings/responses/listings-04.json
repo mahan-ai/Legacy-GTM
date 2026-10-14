@@ -1,0 +1,105 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "d11f7dc0-a1b6-4ac7-8993-a0b882eece45",
+      "domain": "summitpmg.com",
+      "name": "Summit Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 3,
+      "feed_url": "https://summitpmg.com/property/brandywine-lofts-farmstead-lofts/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bedroom at Brandywine Lofts",
+        "address_full": "418 O'Brien Farm Rd, South Burlington, VT",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://summitpmg.com/property/brandywine-lofts-farmstead-lofts/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Summit Properties' Brandywine Lofts page says available apartments include studios, 1-bedrooms, and 2-bedrooms at 418 O'Brien Farm Rd, South Burlington, VT."
+      },
+      "evidence": "The Brandywine Lofts and Farmstead Lofts page on summitpmg.com states those three floor plans are available and offers an online application. No per-unit listed date is published.",
+      "unknowns": "The page does not give a vacant-unit count, so 3 is the number of floor-plan types named as available, not a unit census. Other Summit communities were not checked unit by unit. ZIP was not on the page."
+    },
+    {
+      "account_id": "d1a83fb0-bc56-4a63-8d43-735b0660dc86",
+      "domain": "rlpmg.com",
+      "name": "RL Property Management",
+      "listing_model": "per-address",
+      "live_listings": 15,
+      "feed_url": "https://rlp.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "900 Robmeyer Dr",
+        "address_full": "900 Robmeyer Dr, Columbus, OH 43207",
+        "days": 36,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-08",
+        "source_url": "https://www.zillow.com/homes/900-Robmeyer-Dr-Columbus,-OH-43207_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Buildium feed lists 900 Robmeyer Dr, Columbus, OH 43207, 3 bed, 1,200 sqft, $1,799. The Zillow rental names RL Property Management and shows a 2026-10-12 price change to $1,799."
+      },
+      "evidence": "Fifteen homes were on the Buildium feed. Zillow's latest Listed for rent for 900 Robmeyer Dr is 2026-09-08, which is 36 days before 2026-10-14. 85 Eastmoor Blvd was listed 2026-07-21 (85 days) and was not used.",
+      "unknowns": "106 N High St and 640 S Champion Ave did not resolve to a rental price history. 264 Hemlock Ravine Dr resolved to a for-sale condo page, not the rental."
+    },
+    {
+      "account_id": "d1c5488e-720e-4bac-91fb-8f1e82d1011a",
+      "domain": "hhredstone.com",
+      "name": "HH Red Stone Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://hhredstone.com/portfolio/",
+      "category": "none",
+      "listing": null,
+      "evidence": "hhredstone.com describes a student-housing and multifamily portfolio, including HH Midtown and Century Towers, but does not publish a vacancy feed. Apartments.com for HH Midtown showed studio, 2-bedroom, and 4-bedroom floor plans as Not Available.",
+      "unknowns": "A current vacant unit at another HH Red Stone community was not found. The portfolio page does not say which communities have an open unit today."
+    },
+    {
+      "account_id": "d1db085d-fefe-4f37-ac37-68f89d289bc8",
+      "domain": "kendev.com",
+      "name": "Kenmore Development",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://kendev.com/properties/kenmore-ny-apartments-tremont-place/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bedroom at Tremont Place Apartments",
+        "address_full": "2520-2526 Elmwood Ave, Kenmore, NY 14217",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://kendev.com/properties/kenmore-ny-apartments-tremont-place/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Kenmore Development's Tremont Place page says the 1-bedroom is Available Now at 2520-2526 Elmwood Ave, Kenmore, NY 14217. The 2-bedroom on that page is unavailable."
+      },
+      "evidence": "Tremont Place lists the 1-bedroom as Available Now. Delaware Park lists a 1-bedroom available now through November, and Niagara Apartments lists 1-bedroom and 2-bedroom available now. No listed dates are published.",
+      "unknowns": "4 is the count of floor plans stated as available, not a vacant-unit count. Kendev Studios listed its studio and 1-bedroom suites as unavailable."
+    },
+    {
+      "account_id": "d31a982a-645d-476d-888e-35ab6ad50d4f",
+      "domain": "investekmanagement.com",
+      "name": "Investek Management",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://horizonpointe.investekmanagement.com/floorplans/2-bed-pond-view",
+      "category": "no_days",
+      "listing": {
+        "name": "Apartment 113 at Horizon Pointe Villas",
+        "address_full": "1001 Claudia Lane, Apt 113, Findlay, OH 45840",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://horizonpointe.investekmanagement.com/floorplans/2-bed-pond-view",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The 2 Bed Pond View page on horizonpointe.investekmanagement.com lists Apartment #113 at $1,775 with a 10/20/2026 availability date. RentCafe lists the community as managed by Investek Management Services, LLC."
+      },
+      "evidence": "That floor-plan page also lists Apartment #111 at $1,775 available 10/22/2026. The date is a move-in date, not a listed-for-rent date, so no day count is reported.",
+      "unknowns": "Other Investek communities were not fully inventoried, so 2 is only the open units on this floor plan. A RentCafe row labeled WAIT1V2P also showed availability Now; it was not used because it is not a unit number."
+    }
+  ]
+}

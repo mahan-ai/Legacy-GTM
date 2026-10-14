@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "d42940dd-445b-47ec-be8b-8ac0090099d3",
+      "domain": "ogdencapproperties.com",
+      "name": "Ogden CAP Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 12,
+      "feed_url": "https://www.ogdencapproperties.com/property-listing",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bedroom at Windsor Court",
+        "address_full": "155 East 31st Street, New York, NY 10016",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.ogdencapproperties.com/windsor-court-new-york-ny",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Windsor Court is on Ogden CAP Properties' property-listing page, and that building page offers studio, one-, and two-bedroom apartments with Check Availability."
+      },
+      "evidence": "The Windsor Court page at 155 East 31st Street, New York, NY 10016 shows one-bedroom apartments and 12 floor-plan codes with Check Availability. Days on market were not published.",
+      "unknowns": "Did not unit-count the other Ogden buildings (Dorchester Towers, One Lincoln Plaza, Biltmore Plaza, Normandie Court, 155WEST68)."
+    },
+    {
+      "account_id": "d66ea7b5-c30c-424e-94ec-e75b792dfb0c",
+      "domain": "induscommunities.com",
+      "name": "Indus Communities",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://www.induscommunities.com/communities",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed A at Beechnut Grove",
+        "address_full": "7511 Beechnut St, Houston, TX 77074",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.beechnutgrove.com/apartments/tx/houston/floor-plans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Indus Communities' communities page links Rates & Availability to Beechnut Grove, and the floor-plan widget is the Indus Management Houston location."
+      },
+      "evidence": "Beechnut Grove's floor-plan inventory on 2026-10-14 showed plan A (1 bed, 640 sq ft, from $840, 1 unit), plan B (3 units), and plan C (3 units), 7 units total. No list date was published.",
+      "unknowns": "Other Indus communities (Chestnut Hill, Costa Verde, Cantera, Costa Maya, El Sol del Rio, and others) were not unit-counted."
+    },
+    {
+      "account_id": "d69a42cf-2b26-432b-8341-8b2ec5f9af25",
+      "domain": "stonehengeadvisors.com",
+      "name": "Stonehenge Advisors",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.stonehengeadvisors.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Elm On 63rd",
+        "address_full": "2079 North 63rd Street, Philadelphia, PA 19151",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.theelmon63rd.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Stonehenge Advisors' homepage features The Elm On 63rd and links to theelmon63rd.com, which is leasing apartments."
+      },
+      "evidence": "The Elm On 63rd site was live with office hours, an apartment search, and a tour prompt. No per-unit list date was on the page.",
+      "unknowns": "Did not open floor-plan inventory for The Elm, The Lofts at 509 Vine, The Reyburn, The Linden University City, or West Lofts. The site says the firm manages 11 apartment buildings."
+    },
+    {
+      "account_id": "d8926bdb-48c8-48c5-9110-881e733c5e7d",
+      "domain": "davidsonrealtyinc.com",
+      "name": "Davidson Realty",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.davidsonrealtyinc.com/property-management",
+      "category": "none",
+      "listing": null,
+      "evidence": "Davidson Realty's property-management page and the Propertyware page at davidsonpropertymanagementinc.propertyware.com describe rental management but show no available homes. /fl/for-rent resolves to the brokerage homepage.",
+      "unknowns": "A logged-in or scripted property search might hide rentals; none were visible on the public pages checked."
+    },
+    {
+      "account_id": "dc4e49a1-4e02-4287-81d4-7c5bb3731403",
+      "domain": "crawfordhoying.com",
+      "name": "Crawford Hoying",
+      "listing_model": "apartment-community",
+      "live_listings": 65,
+      "feed_url": "https://www.crawfordhoying.com/residential",
+      "category": "no_days",
+      "listing": {
+        "name": "the Baton Rouge 222 2-bed at French Run",
+        "address_full": "6801 Bordeaux Ct, Reynoldsburg, OH 43068",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.frenchrunapartments.com/apartments/oh/reynoldsburg/floor-plans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "French Run is linked from Crawford Hoying's rent menu, and its floor-plan widget is the Crawford Communities Reynoldsburg location."
+      },
+      "evidence": "French Run inventory showed Baton Rouge 222 (2 bed, 5 units from $1,450), plus Baton Rouge 221 (5) and New Orleans 220 (3). Atlas, The Lane, and Current at The Banks added 8, 6, and 38 available units. Green|House and LVQ are labeled Kaufman communities and were not counted.",
+      "unknowns": "No per-unit listed date. Other Crawford neighborhoods were not opened."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "bd636c60-125c-436b-b9cb-dc4390de862c",
+      "domain": "bartlein.com",
+      "name": "Bartlein & Company, Inc.",
+      "listing_model": "mixed",
+      "live_listings": 32,
+      "feed_url": "https://www.bartlein.com/wp-content/uploads/2021/07/SBList.pdf",
+      "category": "with_days",
+      "listing": {
+        "name": "2166 Hardinge Ave #D",
+        "address_full": "2166 Hardinge Ave #D, Summerland, CA 93067",
+        "days": 37,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-07",
+        "source_url": "https://www.zillow.com/homes/2166-Hardinge-Avenue-Summerland,-CA-93067_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Santa Barbara rental list PDF dated October 13, 2026 shows 2166 Hardinge #D, 2/1, $3,275, available now. Zillow price history lists it for rent on 2026-09-07 and a 2026-09-13 price change to $3,275; the description tells applicants to come to Bartlein and Company, Inc. at 3944 State Street."
+      },
+      "evidence": "Zillow price history for 2166 Hardinge Ave #D, Summerland, CA 93067 has latest Listed for rent on 2026-09-07; 2026-10-14 minus that date is 37 days. The same unit and $3,275 rent are on the Bartlein Santa Barbara rental-list PDF linked from bartlein.com/rentals/.",
+      "unknowns": "Isla Vista PDF dated July 10, 2026 says those units are leased. Commercial PDF not used. 1701 Anacapa St #31 shows only price changes back through 2026-05-27, so its listed date is older than 70 days and was not used. Several other addresses had no Zillow rental history or resolved to the wrong city."
+    },
+    {
+      "account_id": "c0482546-f25e-4f42-898b-46a88da830c6",
+      "domain": "excelsiorcomm.com",
+      "name": "Excelsior Communities",
+      "listing_model": "apartment-community",
+      "live_listings": 145,
+      "feed_url": "https://excelsiorcommunities.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Apartment G at LaCroix Court",
+        "address_full": "12 LaCroix Court Drive, Apartment G, Rochester, NY 14609",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://excelsiorcommunities.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "excelsiorcomm.com/our-communities lists LaCroix Court at 14 LaCroix Court Drive, Irondequoit. The AppFolio feed for those same communities includes 12 LaCroix Court Drive, Apartment G, Rochester, NY 14609, 2 bd / 2 ba, $1,659."
+      },
+      "evidence": "The firm's communities page and excelsiorcommunities.appfolio.com/listings show the same buildings (LaCroix Court, Alexander Street, Eaton Street, Harris Hill, Redman Road). Apartment G is a live 2-bed on that feed. No per-unit listed date was used because this is an apartment-community operator.",
+      "unknowns": "No Zillow listed-for-rent date was pulled for individual units."
+    },
+    {
+      "account_id": "c114d4a0-9458-451a-ab9e-704bf1e22672",
+      "domain": "trlawing.com",
+      "name": "T.R. Lawing Realty",
+      "listing_model": "per-address",
+      "live_listings": 114,
+      "feed_url": "https://trlawingrealty.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "9113 Meadow Vista Road",
+        "address_full": "9113 Meadow Vista Road, Charlotte, NC 28213",
+        "days": 56,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-19",
+        "source_url": "https://www.zillow.com/homes/9113-Meadow-Vista-Road-Charlotte,-NC-28213_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "trlawingrealty.appfolio.com listing detail for 9113 Meadow Vista Road, Charlotte, NC 28213 shows 2 bd / 2 ba and rent $1,380, available now. Zillow's latest Listed for rent row is 2026-08-19 at $1,380, and the page city is Charlotte."
+      },
+      "evidence": "Zillow price history for 9113 Meadow Vista Rd, Charlotte, NC 28213 shows Listed for rent on 2026-08-19. 2026-10-14 minus that date is 56 days. The same address and $1,380 rent are on the T.R. Lawing AppFolio feed today.",
+      "unknowns": "7409 Lockmont Dr was listed for rent 2026-08-03 (72 days) and was not used. Most of the other 114 feed listings were not dated. A few Zillow URLs resolved to the wrong city."
+    },
+    {
+      "account_id": "c1152f9a-f7cc-4f7f-97a7-1294f408498d",
+      "domain": "collegetownproperties.com",
+      "name": "CollegeTown Properties",
+      "listing_model": "mixed",
+      "live_listings": 159,
+      "feed_url": "https://www.collegetownproperties.com/rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "136 Magnolia Bluff Dr #49",
+        "address_full": "136 Magnolia Bluff Dr #49, Athens, GA 30601",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.collegetownproperties.com/rentals/136magnoliabluff/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The address is a property card on collegetownproperties.com/rentals/ and the property page describes Home 136, a 4-bed at The Retreat South, from $2,800, in northeast Athens."
+      },
+      "evidence": "collegetownproperties.com/rentals/ links 159 property pages, including 136 Magnolia Bluff Dr #49. collegetownproperties.appfolio.com/listings returned no listing items. No Zillow rental whose rent matched a CollegeTown page was dated inside 30-69 days.",
+      "unknowns": "AppFolio vacancy feed was empty. Zillow's 294 Moreland Ave rental (listed 2026-10-07 at about $2,500) does not match the site's from-$4,800 figure, so it was not used. Days for 136 Magnolia Bluff Dr #49 were not found; the Zillow page for that street was an off-market estimate, not a rental."
+    },
+    {
+      "account_id": "c1e0e466-50ca-4df6-b97a-ff580cdda2e6",
+      "domain": "bridgehomes.com",
+      "name": "Bridge Homes",
+      "listing_model": "mixed",
+      "live_listings": 2,
+      "feed_url": "https://www.bridgehomes.com/new-homes/holly-cove",
+      "category": "no_days",
+      "listing": {
+        "name": "the Mia 3-bed at Holly Cove",
+        "address_full": "Holly Cove, Orange Park, FL",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.bridgehomes.com/new-homes/holly-cove",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "bridgehomes.com/new-homes/holly-cove describes Holly Cove Townhomes in Orange Park, Florida, professionally managed by Bridge Homes, and shows the Mia floor plan (3 bed, 2.5 bath) with Apply Now."
+      },
+      "evidence": "The Holly Cove page is live and offers the Mia and Jade floor plans for lease. The single-home Rently widgets on the city listing pages (Charlotte u13723 and Atlanta u13409) and the all-homes widget rendered 0 results.",
+      "unknowns": "No street address or listed date for a specific Holly Cove unit. The scattered-home Rently feeds returned no property rows."
+    }
+  ]
+}

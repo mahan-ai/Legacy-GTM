@@ -1,0 +1,71 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "c64fce83-32ed-4ade-ae0a-01f8875cac0f",
+      "domain": "mynicheapartments.com",
+      "name": "MyNiche Apartments",
+      "listing_model": "apartment-community",
+      "live_listings": 27,
+      "feed_url": "https://www.mynicheapartments.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Davenport 1-bed at The Grove at Ardsley Park",
+        "address_full": "122 E 62nd St, Savannah, GA 31405",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://groveatardsleypark.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "mynicheapartments.com/apartment/the-grove-savannah links to groveatardsleypark.com and lists thegrove@mynicheapartments.com. That community page advertises the Davenport floor plan as 1 bed and 1 bath."
+      },
+      "evidence": "MyNiche's site lists 27 apartment communities. The Grove at Ardsley Park page at 122 E 62nd St, Savannah shows the Davenport, Telfair, and Lafayette floor plans with availability links. No per-unit listed date was found.",
+      "unknowns": "The RentCafe floor-plan URLs returned a bot challenge, so a specific vacant unit number and any listed date were not confirmed."
+    },
+    {
+      "account_id": "c68eecf6-ef89-4b63-8aed-7f63c0f76bbc",
+      "domain": "ahpm.biz",
+      "name": "American Heritage Property Management",
+      "listing_model": "per-address",
+      "live_listings": 70,
+      "feed_url": "https://americanheritagepm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1633 Chadwick Circle",
+        "address_full": "1633 Chadwick Circle, Apt D, Lancaster, PA 17603",
+        "days": 35,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-09",
+        "source_url": "https://www.zillow.com/homes/1633-Chadwick-Circle-Lancaster,-PA-17603_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "americanheritagepm.appfolio.com lists 1633 Chadwick Circle, D, Lancaster, PA 17603 at $1,395, 2 bd / 1 ba. Listing pages on that feed name American Heritage Property Management LLC and www.ahpm.biz. Zillow shows the same apartment at $1,395/mo and latest Listed for rent on 2026-09-09."
+      },
+      "evidence": "Zillow price history for 1633 Chadwick Cir APT D, Lancaster, PA 17603 shows Listed for rent on 2026-09-09, then a price change on 2026-09-29. 2026-10-14 minus 2026-09-09 is 35 days. The address and $1,395 rent are on the AHPM AppFolio feed.",
+      "unknowns": "Older feed ids were past 70 days, including 617 N 9th St Apt 2R listed 2026-05-21 and 2214 Valley Rd listed 2026-06-17. 2133 Wexford Rd had a Zillow rental page with no price history. 920 W King St did not resolve to York. A few feed rows are office, storage, or parking and were not used."
+    },
+    {
+      "account_id": "c79b05f3-47c2-4bb7-a079-d14f2802197a",
+      "domain": "countrysidepm.com",
+      "name": "Countryside Property Management",
+      "listing_model": "per-address",
+      "live_listings": 80,
+      "feed_url": "https://countryside.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "3445 N Soledad Ave",
+        "address_full": "3445 N Soledad Ave, Clovis, CA 93619",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-12",
+        "source_url": "https://www.zillow.com/homes/3445-N-Soledad-Avenue-Clovis,-CA-93619_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio detail names Countryside Property Management, phone (559) 578-3034, which matches the Clovis office on countrysidepm.com, and links to countrysidepm.com/leasing-guidelines. Rent is $2,550, 4 bd / 2.5 ba. The Zillow description repeats that same Wilson Homes / Loma Vista text."
+      },
+      "evidence": "Zillow price history for 3445 N Soledad Ave, Clovis, CA 93619 shows Listed for rent on 2026-08-12 and a price change on 2026-09-10. 2026-10-14 minus 2026-08-12 is 63 days. The listing is on countryside.appfolio.com today.",
+      "unknowns": "3431 Marengo Ave was listed for rent 2026-07-01 (105 days) and was not used. 3364 Mayfair Drive South did not resolve to a Fresno rental page. A few $185 Coldwell Avenue rows look non-residential and were skipped."
+    }
+  ]
+}

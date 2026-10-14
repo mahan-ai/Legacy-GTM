@@ -1,0 +1,95 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "d6932a3b-f5ba-43a3-8a61-0d34031c68bf",
+      "domain": "cflpropmanagement.com",
+      "name": "CFL Property Management",
+      "listing_model": "per-address",
+      "live_listings": 60,
+      "feed_url": "https://cflpropmanagement.managebuilding.com/Resident/Public/Rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "3465 Balsam Drive",
+        "address_full": "3465 Balsam Drive, Winter Park, FL 32792",
+        "days": 42,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/3465-Balsam-Drive-Winter-Park,-FL-32792_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Buildium feed at cflpropmanagement.managebuilding.com lists 3465 Balsam Drive, Winter Park, FL 32792, 3 bed, 2 bath, $2,500. Zillow's rental page matches that address and the same description, and the 10/12/2026 price is $2,500. The homepage names CFL Property Management and Central Florida Property Management."
+      },
+      "evidence": "Zillow price history for 3465 Balsam Dr shows the latest Listed for rent on 2026-09-02 at $2,599 and a price change on 2026-10-12 to $2,500. 2026-10-14 minus 2026-09-02 is 42 days. Homes listed 2026-07-31 (9861 Lenox St), 2026-07-28 (2404 Gallery View Dr), and 2026-05-21 (14126 Econ Woods Ln) are past 70 days.",
+      "unknowns": "Price history for 3623 E Esther St and 2012 Mountleigh Trl was cut off before a Listed for rent row, so those were not dated. The Buildium page shows 60 listings."
+    },
+    {
+      "account_id": "d84fd497-6f9a-4776-b511-02416a1cc8e9",
+      "domain": "whitneymgmt.com",
+      "name": "Whitney Management Corp.",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://whitneymgmt.com/portfolio.php",
+      "category": "none",
+      "listing": null,
+      "evidence": "Whitney Management Corp. publishes a multifamily portfolio by state, including affordable and LIHTC communities such as Georgetown Woods Senior Apartments, and a description of Pointe 400. None of those pages lists an open unit or floor plan.",
+      "unknowns": "No RentCafe, AppFolio, or available-units page for a Whitney community was found."
+    },
+    {
+      "account_id": "da491315-63e9-48c9-b507-6ade55c471c5",
+      "domain": "rosenblumcompanies.com",
+      "name": "The Rosenblum Companies",
+      "listing_model": "mixed",
+      "live_listings": 1,
+      "feed_url": "https://www.industrieapartments.com/floorplans.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "the B1 1-bed at Industrie Apartments",
+        "address_full": "745 Broadway, Albany, NY 12207",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.industrieapartments.com/floorplans.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "rosenblumcompanies.com/property/industrie-apartments/ describes Industrie Apartments at 745 Broadway, Albany, and links to industrieapartments.com/floorplans.aspx. That page shows Apartment Type B1, 1 bed, 1 bath, 803 sq ft, 1 available, starting at $1,915."
+      },
+      "evidence": "The Industrie floor-plan page shows Apartment Type B1 with 1 available, starting at $1,915. The Rosenblum property page is the firm's own write-up of that building.",
+      "unknowns": "Sol Apartments is also on the Rosenblum site, but no open unit was confirmed there. No listed date was on the B1 row. Other Industrie plans in the extract did not show an available count."
+    },
+    {
+      "account_id": "dae906f1-d1c3-4aed-8759-9f32342e0176",
+      "domain": "calibratemanagement.com",
+      "name": "Calibrate Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://www.rentsilverpines.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 09 at Silver Pines",
+        "address_full": "2099 Silver Bell Road, Eagan, MN 55122",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentcafe.com/apartments/mn/eagan/silver-pines/default.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "rentsilverpines.com says Silver Pines is proudly managed by Calibrate Property Management. RentCafe for Silver Pines, 2099 Silver Bell Road, Eagan, MN, updated today, lists unit 09, 1 bed, $1,225, available now."
+      },
+      "evidence": "RentCafe shows unit 09 available now at $1,225 and unit 02, a 2-bed, at $1,550 available now. The community site names Calibrate Property Management.",
+      "unknowns": "Calibrate's own homepage has a Communities section but no unit list. Apartments.com shows 13 Calibrate communities; only Silver Pines units were confirmed. Zillow also shows unit 06, which was not on the RentCafe extract."
+    },
+    {
+      "account_id": "dbb89dad-3917-4d23-a98d-1a55b7f7a5af",
+      "domain": "michaeldevelopment.com",
+      "name": "Michael Development",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://michaeldevelopment.com/berrywood-apartments/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Michael Development's residential page describes Berrywood Apartments, 85 units in Baxter, MN, and links to berrywoodapartments.com. The RentCafe floor-plan URL loaded only the community header and no available unit.",
+      "unknowns": "No open floor plan or unit was visible on the RentCafe floor-plan page, so a live vacancy was not confirmed."
+    }
+  ]
+}

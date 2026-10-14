@@ -1,0 +1,105 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "c76878d6-f8b6-4907-bd9f-17a788106e3d",
+      "domain": "prescottgroup.com",
+      "name": "Prescott Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "prescottgroup.com describes Prescott Group as an investment, development, construction, and property-management platform. Property pages such as Regents Park and The Shelby are developments, not a live residential rental feed. No AppFolio, Buildium, or available-rentals page was found.",
+      "unknowns": "The Dallas community at liveatprescottapts.com is a different operator (leasing email prescottmgt@zenlivingmgmt.com) and was not counted. Whether Prescott Realty Group has unlisted multifamily vacancies was not verified."
+    },
+    {
+      "account_id": "c98336df-02a6-43de-808c-266178cb1e07",
+      "domain": "bronsteinproperties.com",
+      "name": "Bronstein Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 9,
+      "feed_url": "https://bronstein.mns.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit G6 at 133 Seaman Ave",
+        "address_full": "133 Seaman Ave, Unit G6, New York, NY",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://bronstein.mns.com/mh/Inwood",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Bronstein Properties' own MNS availability page lists 133 Seaman Ave Unit G6, a 3-bed at $3,043, under the Bronstein header."
+      },
+      "evidence": "bronsteinproperties.com says the firm manages about 6,500 apartments and points renters to building availabilities. The Inwood page on bronstein.mns.com showed 9 live units on 2026-10-14, including Unit G6.",
+      "unknowns": "ZIP was not on the page. Brooklyn, Queens, and other Upper Manhattan neighborhoods were not counted, so 9 is only the Inwood slice. No per-unit listed date was published."
+    },
+    {
+      "account_id": "cc4f874b-742b-4e4c-b8df-08392a973816",
+      "domain": "rainieratx.com",
+      "name": "Rainier Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 137,
+      "feed_url": "https://rainieratx.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 206 at Kensington Terrace",
+        "address_full": "2215 Lawnmont Avenue, #206, Austin, TX 78756",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://rainieratx.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The unit is on rainieratx.appfolio.com/listings, the feed linked from rainieratx.com, titled Kensington Terrace A1, 1 bed, $899, available now."
+      },
+      "evidence": "Rainier Properties' AppFolio feed listed 137 unique residential units on 2026-10-14, including Unit 206 at Kensington Terrace (2215 Lawnmont Avenue #206). Days were not dated because these are community units.",
+      "unknowns": "Individual Zillow listed-for-rent dates were not pulled for the 137 units."
+    },
+    {
+      "account_id": "cc55b1fc-fe32-49b2-9390-2ffb6a8aabb2",
+      "domain": "lakeviewassociates.com",
+      "name": "Lakeview Associates, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 7,
+      "feed_url": "https://lakeviewassociates.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "2738 N Pine Grove",
+        "address_full": "2738 N. Pine Grove, #1012, Chicago, IL 60614",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://lakeviewassociates.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Studio #1012 at $1,385, available 11/5/26, is on Lakeview Associates' AppFolio feed. The matching Zillow rental is the same unit in Chicago."
+      },
+      "evidence": "Seven units were live on the AppFolio feed. Zillow's latest Listed for rent for 2738 N Pine Grove #1012 is 2026-09-21, which is 23 days before 2026-10-14, so it is named without a day count. 620 W Belmont was listed 2026-07-09 (97 days) and was not used.",
+      "unknowns": "Zillow did not return a rental price history for 2337 N Geneva #219 or 2350 N Cambridge #B8 after two URL attempts. 2922 N Burling #1 had no rental price history on the page that resolved."
+    },
+    {
+      "account_id": "ce9731d3-dd69-417d-90d8-618fa891ef77",
+      "domain": "wilmingtonforrent.com",
+      "name": "SPM Residential Services",
+      "listing_model": "per-address",
+      "live_listings": 45,
+      "feed_url": "https://www.wilmingtonforrent.com/homes-for-rent-in-north-carolina",
+      "category": "with_days",
+      "listing": {
+        "name": "2822 Southern Magnolia Dr",
+        "address_full": "2822 Southern Magnolia Dr, Winnabow, NC 28479",
+        "days": 65,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-10",
+        "source_url": "https://www.zillow.com/homes/2822-Southern-Magnolia-Dr-Winnabow,-NC-28479_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The house is on SPM's homes-for-rent page at $2,095, 3 bed/2 bath, available immediately. Zillow's latest Listed for rent is 2026-08-10, with a 2026-10-07 price change to $2,095, and the listing uses SPM's Resident Benefits Package language."
+      },
+      "evidence": "The NestHub feed showed 45 homes. Latest Listed for rent on Zillow for 2822 Southern Magnolia Dr is 2026-08-10, which is 65 days before 2026-10-14. 54 Castle Bay Dr (listed 2026-06-30, 106 days) and 249 N Carolina Ave (listed 2026-06-05) were older and were not used.",
+      "unknowns": "726 Wine Cellar Cir's live Zillow price history hid the Listed for rent row behind Show more. A stale HotPads/Zillow snippet said Listed Apr 7 with no usable year, so that house was not selected. Apartment-community pages were not inventoried separately from the 45 homes."
+    }
+  ]
+}
