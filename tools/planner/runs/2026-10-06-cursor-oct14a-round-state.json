@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-13T23:00:27Z",
- "updated": "2026-10-14T01:41:49Z",
+ "updated": "2026-10-14T07:08:28Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct14a-b2-cursor-state.json",
@@ -541,8 +541,255 @@
   "drafted": "2026-10-14T01:34:55Z",
   "written": "2026-10-14T01:41:49Z"
  },
- "approval": null,
- "dispatch": {},
+ "approval": {
+  "text": "Luka approved round cursor-oct14a, batches b1,b2,b3,b4: \"All approved\"",
+  "at": "2026-10-14T06:55:05Z",
+  "texts": [
+   "Luka approved round cursor-oct14a, batches b1,b2,b3,b4: \"All approved\""
+  ],
+  "batches": [
+   "b1",
+   "b2",
+   "b3",
+   "b4"
+  ]
+ },
+ "dispatch": {
+  "b1": {
+   "status": "dry",
+   "gate": {
+    "ok": false,
+    "checks": [
+     {
+      "check": "balanced",
+      "ok": true,
+      "detail": "balanced True"
+     },
+     {
+      "check": "provider smartlead",
+      "ok": true,
+      "detail": "provider 'smartlead'"
+     },
+     {
+      "check": "every routed campaign active",
+      "ok": false,
+      "detail": "li-mentorship-l4-luka-no-note li/mentorship/L4/luka/no-note: Draft; li-mentorship-l4-luka-note li/mentorship/L4/luka/note: Draft; li-podcast-l4-mahan-no-note li/podcast/L4/mahan/no-note: Draft; needs activation: [{'campaign_id': 'li-podcast-l4-mahan-no-note', 'name': 'li/podcast/L4/mahan/no-note', 'pushed': 1, 'channel': 'LinkedIn'}, {'campaign_id': 'li-mentorship-l4-luka-note', 'name': 'li/mentorship/L4/luka/note', 'pushed': 1, 'channel': 'LinkedIn'}]"
+     },
+     {
+      "check": "routing bounded to this batch",
+      "ok": true,
+      "detail": "40 people on the allowlist"
+     },
+     {
+      "check": "one campaign per person",
+      "ok": true,
+      "detail": "40 people, each pinned to one campaign"
+     },
+     {
+      "check": "at most 4 people per company",
+      "ok": true,
+      "detail": "max 3 at one company"
+     },
+     {
+      "check": "no unexpected holds",
+      "ok": true,
+      "detail": "none unexpected (5 held as the review already stopped them, 0 rejected by Luka, 19 drafts awaiting approval)"
+     },
+     {
+      "check": "push count = approved + content picks",
+      "ok": true,
+      "detail": "would push 16: email 8 vs approved 0 + content 8, LinkedIn 8"
+     }
+    ],
+    "would_push": 16,
+    "manual": [
+     "8 of 10 LinkedIn picks go to the engine: confirm they are the ones linkedin_approve_queue.py queued (the judge passed them)",
+     "8 content picks go out with this push: if Luka said to hold the content lane, stop"
+    ],
+    "holds": {
+     "gate:hook_not_approved": 19,
+     "preflight:hook": 3,
+     "dispatch:not_in_queue": 2
+    }
+   },
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b1-dispatch-dry-check.json",
+   "at": "2026-10-14T06:58:01Z"
+  },
+  "b2": {
+   "status": "dry",
+   "gate": {
+    "ok": true,
+    "checks": [
+     {
+      "check": "balanced",
+      "ok": true,
+      "detail": "balanced True"
+     },
+     {
+      "check": "provider smartlead",
+      "ok": true,
+      "detail": "provider 'smartlead'"
+     },
+     {
+      "check": "every routed campaign active",
+      "ok": true,
+      "detail": "10 campaigns, all active"
+     },
+     {
+      "check": "routing bounded to this batch",
+      "ok": true,
+      "detail": "45 people on the allowlist"
+     },
+     {
+      "check": "one campaign per person",
+      "ok": true,
+      "detail": "45 people, each pinned to one campaign"
+     },
+     {
+      "check": "at most 4 people per company",
+      "ok": true,
+      "detail": "max 4 at one company"
+     },
+     {
+      "check": "no unexpected holds",
+      "ok": true,
+      "detail": "none unexpected (4 held as the review already stopped them, 0 rejected by Luka, 29 drafts awaiting approval)"
+     },
+     {
+      "check": "push count = approved + content picks",
+      "ok": true,
+      "detail": "would push 12: email 12 vs approved 0 + content 12"
+     }
+    ],
+    "would_push": 12,
+    "manual": [
+     "12 content picks go out with this push: if Luka said to hold the content lane, stop"
+    ],
+    "holds": {
+     "gate:hook_not_approved": 29,
+     "preflight:hook": 4
+    }
+   },
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b2-dispatch-dry-check.json",
+   "at": "2026-10-14T07:01:05Z"
+  },
+  "b3": {
+   "status": "dry",
+   "gate": {
+    "ok": true,
+    "checks": [
+     {
+      "check": "balanced",
+      "ok": true,
+      "detail": "balanced True"
+     },
+     {
+      "check": "provider smartlead",
+      "ok": true,
+      "detail": "provider 'smartlead'"
+     },
+     {
+      "check": "every routed campaign active",
+      "ok": true,
+      "detail": "10 campaigns, all active"
+     },
+     {
+      "check": "routing bounded to this batch",
+      "ok": true,
+      "detail": "45 people on the allowlist"
+     },
+     {
+      "check": "one campaign per person",
+      "ok": true,
+      "detail": "45 people, each pinned to one campaign"
+     },
+     {
+      "check": "at most 4 people per company",
+      "ok": true,
+      "detail": "max 3 at one company"
+     },
+     {
+      "check": "no unexpected holds",
+      "ok": true,
+      "detail": "none unexpected (1 held as the review already stopped them, 0 rejected by Luka, 28 drafts awaiting approval)"
+     },
+     {
+      "check": "push count = approved + content picks",
+      "ok": true,
+      "detail": "would push 16: email 16 vs approved 0 + content 16"
+     }
+    ],
+    "would_push": 16,
+    "manual": [
+     "16 content picks go out with this push: if Luka said to hold the content lane, stop"
+    ],
+    "holds": {
+     "gate:hook_not_approved": 28,
+     "preflight:hook": 1
+    }
+   },
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b3-dispatch-dry-check.json",
+   "at": "2026-10-14T07:04:23Z"
+  },
+  "b4": {
+   "status": "dry",
+   "gate": {
+    "ok": true,
+    "checks": [
+     {
+      "check": "balanced",
+      "ok": true,
+      "detail": "balanced True"
+     },
+     {
+      "check": "provider smartlead",
+      "ok": true,
+      "detail": "provider 'smartlead'"
+     },
+     {
+      "check": "every routed campaign active",
+      "ok": true,
+      "detail": "9 campaigns, all active"
+     },
+     {
+      "check": "routing bounded to this batch",
+      "ok": true,
+      "detail": "42 people on the allowlist"
+     },
+     {
+      "check": "one campaign per person",
+      "ok": true,
+      "detail": "42 people, each pinned to one campaign"
+     },
+     {
+      "check": "at most 4 people per company",
+      "ok": true,
+      "detail": "max 3 at one company"
+     },
+     {
+      "check": "no unexpected holds",
+      "ok": true,
+      "detail": "none unexpected (4 held as the review already stopped them, 0 rejected by Luka, 26 drafts awaiting approval)"
+     },
+     {
+      "check": "push count = approved + content picks",
+      "ok": true,
+      "detail": "would push 12: email 12 vs approved 0 + content 12"
+     }
+    ],
+    "would_push": 12,
+    "manual": [
+     "12 content picks go out with this push: if Luka said to hold the content lane, stop"
+    ],
+    "holds": {
+     "gate:hook_not_approved": 26,
+     "dispatch:not_in_queue": 4
+    }
+   },
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b4-dispatch-dry-check.json",
+   "at": "2026-10-14T07:08:28Z"
+  }
+ },
  "writeback": null,
  "updated_by": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f"
 }
