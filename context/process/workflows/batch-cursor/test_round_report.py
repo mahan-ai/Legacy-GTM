@@ -407,6 +407,10 @@ def gate_case(root, b='b1', approved=3, before=False, **mut):
     for k, v in mut.items():
         if k == 'campaign_status':
             rep['report']['preflight']['campaigns']['c1']['status'] = v
+        elif k == 'campaign_flags':
+            rep['report']['preflight']['campaigns']['c1']['flags'] = v
+        elif k == 'campaign_failures':
+            rep['report']['preflight']['campaigns']['c1']['failures'] = v
         elif k == 'provider':
             rep['report']['provider'] = v
         elif k == 'balanced':
@@ -432,6 +436,15 @@ def test_gate_checks_one_at_a_time():
         check('approved count unreadable', gate_case(root, approved=None),
               (False, ['push count = approved + content picks']))
         check('inactive campaign', gate_case(root, campaign_status='paused'), (False, ['every routed campaign active']))
+        # 10-14 cursor-oct14a-b1: a Draft flagged draft_needs_activation is the
+        # push-then-activate order, not a fault; an unflagged or failing one is.
+        check('flagged Draft passes', gate_case(root, campaign_status='draft',
+                                                campaign_flags=['preflight:draft_needs_activation']), (True, []))
+        check('unflagged Draft fails', gate_case(root, campaign_status='draft'),
+              (False, ['every routed campaign active']))
+        check('flagged Draft with a failure fails',
+              gate_case(root, campaign_status='draft', campaign_flags=['preflight:draft_needs_activation'],
+                        campaign_failures=['status is Completed']), (False, ['every routed campaign active']))
         check('wrong provider', gate_case(root, provider='instantly'), (False, ['provider smartlead']))
         check('redacted provider, env says smartlead', gate_case(root, provider='redacted'), (True, []))
         check('redacted provider, env says other', gate_case(root, provider='redacted', provider_env='instantly'),

@@ -261,19 +261,27 @@ def gate(rep: dict, *, plan: dict, routing: dict, review: dict, approved: int | 
     if not used:            # an older routing file: every segment's campaigns
         used = sorted({str(c) for v in routing.values() if isinstance(v, dict) for c in v.get('campaigns') or []})
     camps = ((body.get('preflight') or {}).get('campaigns')) or {}
-    bad = []
+    bad, drafts = [], []
     for cid in used:
         c = camps.get(cid)
+        status = str((c or {}).get('status') or '').lower()
         if c is None:
             bad.append(f'{cid} not judged by pre-flight')
-        elif str(c.get('status') or '').lower() != 'active' or c.get('failures') or c.get('blocking_codes'):
-            bad.append(f"{cid} {c.get('name')}: {c.get('status_name') or c.get('status')}"
-                       + (f", failures {c.get('failures') or c.get('blocking_codes')}"
-                          if c.get('failures') or c.get('blocking_codes') else ''))
-    if body.get('needs_activation'):
-        bad.append(f"needs activation: {body.get('needs_activation')}")
+        elif c.get('failures') or c.get('blocking_codes'):
+            bad.append(f"{cid} {c.get('name')}: {c.get('status_name') or c.get('status')}, "
+                       f"failures {c.get('failures') or c.get('blocking_codes')}")
+        elif status == 'draft' and 'preflight:draft_needs_activation' in (c.get('flags') or []):
+            # The Claude Code order, not a fault: leads go into a Draft, THEN
+            # it is activated (a platform refuses to activate an empty one),
+            # and dispatch never activates (preflight.judge_campaign,
+            # tools/ingest/CLAUDE.md). 10-14: this check failed b1 on three
+            # Draft LinkedIn campaigns that 10-09 b19 had pushed into.
+            drafts.append(f"{c.get('name') or cid}")
+        elif status != 'active':
+            bad.append(f"{cid} {c.get('name')}: {c.get('status_name') or c.get('status')}")
     add('every routed campaign active', not bad and bool(used),
-        '; '.join(bad) if bad else f'{len(used)} campaigns, all active' if used else 'no routed campaign')
+        '; '.join(bad) if bad else (f'{len(used)} campaigns, all active or Draft awaiting activation'
+                                     if used else 'no routed campaign'))
 
     # Without the `people` allowlist dispatch sweeps the whole queue (791
     # people on one batch, 2026-09-15), so its absence fails the gate.
@@ -334,11 +342,14 @@ def gate(rep: dict, *, plan: dict, routing: dict, review: dict, approved: int | 
             + (f', LinkedIn {li_push}' if li_total else '')
             + ('' if email_push + li_push == n else f'; the report pushes {n}, not {email_push + li_push}'))
     manual = [f'{content} content picks go out with this push: if Luka said to hold the content lane, stop']
+    if drafts:
+        manual.append(f'Draft campaigns: their leads wait until activated, and dispatch never activates. '
+                      f'Tell Luka they need his go to activate: {", ".join(drafts)}')
     if li_total:
         manual.insert(0, f'{li_push} of {li_total} LinkedIn picks go to the engine: confirm they are the ones '
                          f'linkedin_approve_queue.py queued (the judge passed them)')
     return {'ok': all(c['ok'] for c in checks), 'checks': checks, 'would_push': n, 'manual': manual,
-            'holds': dict(Counter(r for _, r in holds(rep)))}
+            'holds': dict(Counter(r for _, r in holds(rep))), 'drafts': drafts}
 
 
 def print_gate(B: str, g: dict, report: str | None) -> None:
