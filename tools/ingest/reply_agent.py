@@ -6781,6 +6781,14 @@ class Agent:
                   "problems": problems}
         draft["reply_text"] = after
         draft.setdefault("edits", []).append({"at": at, "by": user, "removed": removed, "added": added})
+        offered = draft.get("offered") or {}
+        if offered and cal_mod.block_text([str(d.get("label") or "") for d in offered.get("days") or []],
+                                          str(offered.get("link") or "")) not in after:
+            # The edit took the availability block out or rewrote it (Martin
+            # Ensbury, 2026-10-14: no call ask): Send no longer tracks those
+            # times, so it never refuses the draft over a block that is gone.
+            draft["offered"] = None
+            record["times_removed"] = True
 
         def not_pending(base: dict, theirs: dict) -> str | None:
             return None if theirs.get("status") == "pending" else f"the draft is {theirs.get('status')}"
@@ -9380,6 +9388,35 @@ def selftest() -> list[str]:
                and text_to_html(paras[0]) not in sentE and rLate.get("action") == "noop"
                and (sE.data.get(aE.draft_key(dE)) or {}).get("reply_text") == draftE2.get("reply_text"),
                failures)
+        aT, fT, sT = make()
+        fT.history = history()
+        fT.model_outputs = [dict(yes_out, auto_send_ok=False), dict(yes_out, auto_send_ok=False)]
+        labelsT, linkT = ["Thu Oct 15, 1-3pm ET", "Mon Oct 19, 1-3pm ET"], "https://cal.com/x/y"
+        blockT = cal_mod.block_text(labelsT, linkT)
+        offeredT = {"days": [{"label": x, "ranges": [["2026-10-15T17:00:00Z", "2026-10-15T19:00:00Z"]]}
+                             for x in labelsT], "link": linkT, "calendar": None}
+
+        def with_times(mid: str) -> str:
+            r_ = aT.handle_reply(event(mid=mid))
+            d_ = r_.get("draft_id") or "x"
+            rec_ = dict(sT.data.get(aT.draft_key(d_)) or {})
+            rec_.update(reply_text=f"Thanks Dana.\n\n{blockT}\n\n{SIGN_OFF}", offered=offeredT)
+            sT.data[aT.draft_key(d_)] = rec_
+            return d_
+        dT = with_times("<edt1@mail.com>")
+        rTs = aT.handle_action({"type": "view_submission", "user": {"name": "luka"}, "draft_id": dT,
+                                "text": "Thanks Dana. What does your week look like?"})
+        draftT2 = dict(sT.data.get(aT.draft_key(dT)) or {})
+        dK = with_times("<edt2@mail.com>")
+        rKs = aT.handle_action({"type": "view_submission", "user": {"name": "luka"}, "draft_id": dK,
+                                "text": f"Thanks so much Dana.\n\n{blockT}"})
+        draftK2 = dict(sT.data.get(aT.draft_key(dK)) or {})
+        _check("Edit that takes the times block out (Martin, 2026-10-14): the draft stops tracking those times, so "
+               "Send never refuses it over stale times; an edit that keeps the block keeps them",
+               rTs.get("action") == "edited" and draftT2.get("offered") is None
+               and stale_times(draftT2, now + timedelta(days=30)) == ""
+               and rKs.get("action") == "edited" and (draftK2.get("offered") or {}).get("link") == linkT
+               and blockT in draftK2.get("reply_text", ""), failures)
         _check("edit_body / edited_text / edit_diff: the sign-off round-trips; Luka's own sign-off is kept",
                edited_text(edit_body("Hi\n\nBest,\nLuka")) == "Hi\n\nBest,\nLuka"
                and edited_text("Hi\n\nThanks,\nLuka") == "Hi\n\nThanks,\nLuka" and edited_text("  ") == ""
