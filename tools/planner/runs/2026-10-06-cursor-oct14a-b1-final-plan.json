@@ -496,15 +496,21 @@
   },
   "walk": {
    "facts": true,
-   "fell_back": 2,
+   "fell_back": 4,
    "no_row_fits": 0,
-   "facts_pending": 6,
+   "facts_pending": 0,
    "landed": [
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "status": "Live",
-     "count": 4
+     "count": 2
+    },
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 2
     },
     {
      "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
@@ -1363,7 +1369,10 @@
    "company_domain": "resideliving.com",
    "job_title": "Leasing Manager",
    "head_row": 9,
-   "vars": {},
+   "vars": {
+    "listing_name": "unit 0505 at Reside at 2727"
+   },
+   "vars_expire": "2026-10-16",
    "use_cases": [
     "slow-listing"
    ],
@@ -1521,7 +1530,10 @@
    "company_domain": "resideliving.com",
    "job_title": "Leasing Consultant",
    "head_row": 11,
-   "vars": {},
+   "vars": {
+    "listing_name": "unit 0505 at Reside at 2727"
+   },
+   "vars_expire": "2026-10-16",
    "use_cases": [
     "intro"
    ],
@@ -1738,7 +1750,7 @@
    "email": "jayhakimian@hakimian.com",
    "verification": "Verified",
    "verified_on": "2026-10-14",
-   "slice": "Ops/L4/sales",
+   "slice": "Ops/L4/content",
    "function": "Ops",
    "level": "L4",
    "persona": "C-suite",
@@ -1746,15 +1758,15 @@
    "sub_niches": [
     "Owner-operator"
    ],
-   "lane": "sales",
+   "lane": "content",
    "channel": "Email",
    "linkedin": "https://www.linkedin.com/in/ACwAACOmyEgBfYoUi_emRw9U-2YjDYHfp6jkooE",
    "tried_use_cases": [],
-   "campaign_row": 2,
+   "campaign_row": 6,
    "campaign_ids": [
-    "4086413"
+    "4091649"
    ],
-   "use_case": "slow-listing",
+   "use_case": "advice",
    "needs_contact": false,
    "persona_source": "record",
    "company_domain": "hakimian.com",
@@ -1762,7 +1774,7 @@
    "head_row": 2,
    "vars": {},
    "use_cases": [
-    "slow-listing"
+    "advice"
    ],
    "segment_key": "Property Management / Owner-operator / 11-50 / C-suite / Executive / Owner / no-track",
    "hold": false,
@@ -1915,7 +1927,10 @@
    "company_domain": "redpeak.com",
    "job_title": "Centralized leasing agent",
    "head_row": 11,
-   "vars": {},
+   "vars": {
+    "listing_name": "unit 77.311 at The Brit"
+   },
+   "vars_expire": "2026-10-16",
    "use_cases": [
     "intro"
    ],
@@ -2150,7 +2165,10 @@
    "company_domain": "sacdelt.com",
    "job_title": "President",
    "head_row": 2,
-   "vars": {},
+   "vars": {
+    "listing_name": "7724 Woodchuck Way"
+   },
+   "vars_expire": "2026-10-16",
    "use_cases": [
     "slow-listing"
    ],
@@ -2569,7 +2587,7 @@
    "email": "tweisbrot@accreditedpm.com",
    "verification": "Verified",
    "verified_on": "2026-10-14",
-   "slice": "Ops/L4/sales",
+   "slice": "Ops/L4/content",
    "function": "Ops",
    "level": "L4",
    "persona": "C-suite",
@@ -2577,15 +2595,15 @@
    "sub_niches": [
     "Third-party PM"
    ],
-   "lane": "sales",
+   "lane": "content",
    "channel": "Email",
    "linkedin": "https://www.linkedin.com/in/ACwAAAIStkQBN3s82T7LRPVqcM6DL6-d_Nm9oXA",
    "tried_use_cases": [],
-   "campaign_row": 2,
+   "campaign_row": 6,
    "campaign_ids": [
-    "4086413"
+    "4091649"
    ],
-   "use_case": "slow-listing",
+   "use_case": "advice",
    "needs_contact": false,
    "persona_source": "record",
    "company_domain": "accreditedpm.com",
@@ -2593,7 +2611,7 @@
    "head_row": 2,
    "vars": {},
    "use_cases": [
-    "slow-listing"
+    "advice"
    ],
    "segment_key": "Property Management / Third-party PM / 11-50 / VP/Director / Executive / Owner / no-track",
    "hold": false,
@@ -2802,11 +2820,12 @@
  "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
  "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
  "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
- "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b1-final-contact.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b1-final2-contact.json",
  "facts_paths": [
   "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b1-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-listings2-facts.json",
   "tools/finder/runs/2026-10-14-cursor-oct14a-b1-presence-presence-facts.json"
  ],
- "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b1-final-facts-needed.json",
- "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b1-final-presence-needed.json"
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b1-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b1-final2-presence-needed.json"
 }
