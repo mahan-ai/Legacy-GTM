@@ -455,3 +455,14 @@ batch cursor-oct14a-b2 | stage hooks-write: done | next stage: hooks-judge
 contact: 5 rounds, $0.61 of $2.00, 45 found
 TASK write: 1 prompt file(s)
   tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/write-01.md
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run hooks-judge   [2026-10-14T01:01:54Z]
+
+$ /usr/bin/python3 -u -m tools.research ingest write /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/responses/write-01.json --run 2026-10-14-cursor-oct14a-b2-hooks   [2026-10-14T01:01:54Z]
+write  arrived 9  passed 9  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare judge --run 2026-10-14-cursor-oct14a-b2-hooks   [2026-10-14T01:01:54Z]
+/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/judge-01.md
+exa: $0.18 total, $0.015/person (target $0.20), not adapted
+[exit 0]

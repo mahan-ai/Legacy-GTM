@@ -50,6 +50,13 @@
    "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
    "pid": 42866,
    "ended": "2026-10-14T00:52:30Z"
+  },
+  "hooks-write": {
+   "status": "done",
+   "started": "2026-10-14T01:01:54Z",
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "pid": 48300,
+   "ended": "2026-10-14T01:01:54Z"
   }
  },
  "facts": [
@@ -77,23 +84,15 @@
  ],
  "tasks": [
   {
-   "kind": "openers",
+   "kind": "write",
    "prompts": [
-    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-openers/prompts/openers-01.md",
-    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-openers/prompts/openers-02.md"
-   ]
-  },
-  {
-   "kind": "identify",
-   "prompts": [
-    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-01.md",
-    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-02.md",
-    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-03.md"
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-01.md",
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-02.md"
    ]
   }
  ],
- "next": "hooks-write",
- "current": "contact2",
+ "next": "hooks-judge",
+ "current": "hooks-write",
  "contact": {
   "rounds": 6,
   "rounds_attempted": 6,
@@ -195,7 +194,7 @@
  },
  "summary": {},
  "created": "2026-10-13T23:00:27Z",
- "updated": "2026-10-14T00:52:30Z",
+ "updated": "2026-10-14T01:01:54Z",
  "p2_picks": 55,
  "presence_facts": "tools/finder/runs/2026-10-14-cursor-oct14a-b1-presence-presence-facts.json",
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-uncovered-facts-needed.json",
@@ -214,6 +213,10 @@
     "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-01.md",
     "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-02.md",
     "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-03.md"
+   ],
+   "write": [
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-01.md",
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-02.md"
    ]
   }
  }

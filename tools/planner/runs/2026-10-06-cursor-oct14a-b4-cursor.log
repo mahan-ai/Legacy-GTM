@@ -415,3 +415,13 @@ batch cursor-oct14a-b4 | stage contact: done | next stage: contact2
 contact: 6 rounds, $0.70 of $2.00, 38 found
 TASK listings: 1 prompt file(s)
   tools/research/runs/2026-10-14-cursor-oct14a-b4-listings2/prompts/listings-01.md
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run contact2   [2026-10-14T01:01:54Z]
+
+$ /usr/bin/python3 -u -m tools.research listings ingest /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-listings2/responses/listings-01.json --run 2026-10-14-cursor-oct14a-b4-listings2   [2026-10-14T01:01:54Z]
+facts /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-listings2-facts.json  (3 facts: with_days 1, no_days 0, none 0)
+listings  arrived 1  passed 1  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-listings2-listings-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct14a-b4-cohort.txt --date 2026-10-06 --today 2026-10-14 --label cursor-oct14a-b4-final2 --facts /workspace/tools/research/runs/2026-10-13-cursor-oct14a-b4-listings-facts.json --facts /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-listings2-facts.json   [2026-10-14T01:01:54Z]
