@@ -1,0 +1,892 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-rivercrestrealty-com",
+ "label": "loop-oct14rec-find-rivercrestrealty-com",
+ "started": "2026-10-14T15:06:05Z",
+ "ended": "2026-10-14T15:07:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.001
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:rivercrestrealty.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run gBlkDDY6AxQAnN08r fetched 2026-10-14T13:35:37Z, $0.0675 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.041
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 48.684
+  },
+  {
+   "name": "extract",
+   "arrived": 55,
+   "passed": 55,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:rivercrestrealty.com:0",
+     "reason": "extract:site_email",
+     "detail": "ajohnson@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:1",
+     "reason": "extract:site_email",
+     "detail": "aadams@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:2",
+     "reason": "extract:site_email",
+     "detail": "bernenwein@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:3",
+     "reason": "extract:site_email",
+     "detail": "bholder@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:4",
+     "reason": "extract:site_email",
+     "detail": "csmith@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:5",
+     "reason": "extract:site_email",
+     "detail": "cmcagy@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:6",
+     "reason": "extract:site_email",
+     "detail": "cgalvan@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:7",
+     "reason": "extract:site_email",
+     "detail": "calphin@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:8",
+     "reason": "extract:site_email",
+     "detail": "dallwood@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:9",
+     "reason": "extract:site_email",
+     "detail": "dlucchi@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:10",
+     "reason": "extract:site_email",
+     "detail": "dgustavson@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:11",
+     "reason": "extract:site_email",
+     "detail": "dcook@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:12",
+     "reason": "extract:site_email",
+     "detail": "dgeorge@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:13",
+     "reason": "extract:site_email",
+     "detail": "dwagner@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:14",
+     "reason": "extract:site_email",
+     "detail": "dgaines@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:15",
+     "reason": "extract:site_email",
+     "detail": "ftong@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:16",
+     "reason": "extract:site_email",
+     "detail": "hsmith@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:17",
+     "reason": "extract:site_email",
+     "detail": "hthorpe@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:18",
+     "reason": "extract:site_email",
+     "detail": "hvitaliano@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:19",
+     "reason": "extract:site_email",
+     "detail": "jcalhoun@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:20",
+     "reason": "extract:site_email",
+     "detail": "jnye@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:21",
+     "reason": "extract:site_email",
+     "detail": "jgibson@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:22",
+     "reason": "extract:site_email",
+     "detail": "jterry@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:23",
+     "reason": "extract:site_email",
+     "detail": "jfarinella@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:24",
+     "reason": "extract:site_email",
+     "detail": "jconder@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:25",
+     "reason": "extract:site_email",
+     "detail": "jjohnson@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:26",
+     "reason": "extract:site_email",
+     "detail": "jbullitis@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:27",
+     "reason": "extract:site_email",
+     "detail": "jgaines@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:28",
+     "reason": "extract:site_email",
+     "detail": "kstines@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:29",
+     "reason": "extract:site_email",
+     "detail": "kchaney@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:30",
+     "reason": "extract:site_email",
+     "detail": "kgriffin@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:31",
+     "reason": "extract:site_email",
+     "detail": "ktalada@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:32",
+     "reason": "extract:site_email",
+     "detail": "knemes@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:33",
+     "reason": "extract:site_email",
+     "detail": "kwandle@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:34",
+     "reason": "extract:site_email",
+     "detail": "lwicker@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:35",
+     "reason": "extract:site_email",
+     "detail": "mhalloran@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:36",
+     "reason": "extract:site_email",
+     "detail": "mholderman@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:37",
+     "reason": "extract:site_email",
+     "detail": "nhammonds@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:38",
+     "reason": "extract:site_email",
+     "detail": "nroberts@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:40",
+     "reason": "extract:site_email",
+     "detail": "qorlovitz@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:41",
+     "reason": "extract:site_email",
+     "detail": "rscialdone@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:42",
+     "reason": "extract:site_email",
+     "detail": "rmaynard@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:43",
+     "reason": "extract:site_email",
+     "detail": "rdecora@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:45",
+     "reason": "extract:site_email",
+     "detail": "smckinley@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:46",
+     "reason": "extract:site_email",
+     "detail": "scranford@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:47",
+     "reason": "extract:site_email",
+     "detail": "swright@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:48",
+     "reason": "extract:site_email",
+     "detail": "swerb@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:49",
+     "reason": "extract:site_email",
+     "detail": "seisenacher@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:50",
+     "reason": "extract:site_email",
+     "detail": "tmastromatteo@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:51",
+     "reason": "extract:site_email",
+     "detail": "tlake@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:52",
+     "reason": "extract:site_email",
+     "detail": "thamby@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:53",
+     "reason": "extract:site_email",
+     "detail": "ysanders@rivercrestrealty.com"
+    },
+    {
+     "id": "xr:rivercrestrealty.com:54",
+     "reason": "extract:site_email",
+     "detail": "zzhou@rivercrestrealty.com"
+    }
+   ],
+   "seconds": 0.095
+  },
+  {
+   "name": "label",
+   "arrived": 74,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:rivercrestrealty.com:ACwAAA4NNY4B4WkYO0S6kZ3gXP9eTElGTznQcG4",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant & Leasing Agent "
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAB8TXwwBZihgRlT6-ojuNWsoeJswMW58f0A",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAABFJRN0BKuoPsV_yNEZAVldPo-E2mAwkAt4",
+     "reason": "label:not_target",
+     "detail": "Retail Leasing Associate & Property Manager"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAELRUW4BfqpH6xQQ1yweKFbGXQc4mQapy5w",
+     "reason": "label:not_target",
+     "detail": "Facilities Maintenance Manager"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAAADfKQBKYJCQIIZlI5xC8dG5EMsh-pwxCg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:alexis-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:allison-adams",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:rivercrestrealty.com:brian-holder",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:camille-smith",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:rivercrestrealty.com:cece-mcagy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:choli-galvan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:christy-alphin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:damain-allwood",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rivercrestrealty.com:darlene-lucchi",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:rivercrestrealty.com:david-gustavson",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:rivercrestrealty.com:deanna-cook",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rivercrestrealty.com:denise-george",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:denise-wagner",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:devin-gaines",
+     "reason": "label:not_target",
+     "detail": "Multi-family Operations Manager"
+    },
+    {
+     "id": "web:rivercrestrealty.com:franchesca-tong",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:rivercrestrealty.com:heather-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:heather-thorpe",
+     "reason": "label:not_target",
+     "detail": "Legal Department Director"
+    },
+    {
+     "id": "web:rivercrestrealty.com:helen-vitaliano",
+     "reason": "label:not_target",
+     "detail": "Retail Leasing/Property Manager"
+    },
+    {
+     "id": "web:rivercrestrealty.com:james-calhoun",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:janet-nye",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:rivercrestrealty.com:jeannie-gibson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rivercrestrealty.com:jenny-terry",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:jessie-farinella",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rivercrestrealty.com:jimmy-conder",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:joanna-johnson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rivercrestrealty.com:john-bullitis",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Management Director"
+    },
+    {
+     "id": "web:rivercrestrealty.com:kathy-stines",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:katie-chaney",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:rivercrestrealty.com:kay-griffin",
+     "reason": "label:not_target",
+     "detail": "Tenant Coordinator"
+    },
+    {
+     "id": "web:rivercrestrealty.com:kaylee-talada",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:rivercrestrealty.com:keith-nemes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:kristy-wandle",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:rivercrestrealty.com:lisa-wicker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:mike-halloran",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rivercrestrealty.com:monica-holderman",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:rivercrestrealty.com:naima-hammonds",
+     "reason": "label:not_target",
+     "detail": "Retail Leasing Administrator"
+    },
+    {
+     "id": "web:rivercrestrealty.com:natalie-roberts",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:nicholas-schumanwerb",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:quintin-orlovitz",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:rivercrestrealty.com:rachel-scialdone",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:rivercrestrealty.com:rebecca-maynard",
+     "reason": "label:not_target",
+     "detail": "Retail Leasing/Property Manager"
+    },
+    {
+     "id": "web:rivercrestrealty.com:rhiannon-decora",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:robert-stutz",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rivercrestrealty.com:sharon-cranford",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:susan-eisenacher",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:rivercrestrealty.com:tammy-mastromatteo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:tim-lake",
+     "reason": "label:not_target",
+     "detail": "Asset Management Director"
+    },
+    {
+     "id": "web:rivercrestrealty.com:tina-hamby",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:yolanda-sanders",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rivercrestrealty.com:zi-zhou",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rivercrestrealty.com:ACwAAAQ4t2kBVgfWrQyrXRXOxckBBZnRGrg56K0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAABqTLYBjAzgCO-ICJ42N8eUjS4B6j0K_6E",
+     "reason": "label:company_mismatch",
+     "detail": "Rivercrest Realty"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAABqTLYBjAzgCO-ICJ42N8eUjS4B6j0K_6E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAAUJh2cBxyqZrPzNrhaB4Smki8CMEROyV4I",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAABW-uPoBsI3cM0gyyvDJNaPMWCjYk7bwxHU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAATqYd8Bw8hkPTZtTmGjsL8QC2qD8HO6NhI",
+     "reason": "label:company_mismatch",
+     "detail": "Rivercrest Realty Associates, LLC"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAATqYd8Bw8hkPTZtTmGjsL8QC2qD8HO6NhI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAAM5AFsBKoLSLbn0iQg48Ew5aRLEyEFUouA",
+     "reason": "label:company_mismatch",
+     "detail": "Rivercrest Realty"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAAM5AFsBKoLSLbn0iQg48Ew5aRLEyEFUouA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAACtTWAB9xXsfA_ta-H7TKRnegq8hO5KVQE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAAIsZO4B727cBUqL613lVgrWKztOYrrfmbY",
+     "reason": "label:company_mismatch",
+     "detail": "Rivercrest Realty"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAAIsZO4B727cBUqL613lVgrWKztOYrrfmbY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAABPyOKcBk1Zd2OhvzYHwBLD9es-u21NLRoY",
+     "reason": "label:company_mismatch",
+     "detail": "Rivercrest Realty Associates"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAABPyOKcBk1Zd2OhvzYHwBLD9es-u21NLRoY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAAZusJoBMoEXwmanuzIkYoZo-lvl1loQbMs",
+     "reason": "label:company_mismatch",
+     "detail": "Rivercrest Realty Associates"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAAZusJoBMoEXwmanuzIkYoZo-lvl1loQbMs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 31.995
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:rivercrestrealty.com:brian-ernenwein",
+     "reason": "merge:duplicate",
+     "detail": "li:rivercrestrealty.com:ACwAAATqYd8Bw8hkPTZtTmGjsL8QC2qD8HO6NhI"
+    },
+    {
+     "id": "li:rivercrestrealty.com:ACwAAAIsZO4B727cBUqL613lVgrWKztOYrrfmbY",
+     "reason": "merge:duplicate",
+     "detail": "li:rivercrestrealty.com:ACwAAAM5AFsBKoLSLbn0iQg48Ew5aRLEyEFUouA"
+    },
+    {
+     "id": "web:rivercrestrealty.com:jonathan-gaines",
+     "reason": "merge:duplicate",
+     "detail": "li:rivercrestrealty.com:ACwAAAM5AFsBKoLSLbn0iQg48Ew5aRLEyEFUouA"
+    },
+    {
+     "id": "web:rivercrestrealty.com:spencer-wright",
+     "reason": "merge:duplicate",
+     "detail": "li:rivercrestrealty.com:ACwAAASS9uIBe23R9k4qp5c6gtJSFtqua5Ub2_w"
+    },
+    {
+     "id": "web:rivercrestrealty.com:sean-mckinley",
+     "reason": "merge:duplicate",
+     "detail": "li:rivercrestrealty.com:ACwAAAFYlS8BI1waiXpf1NuiQ8RQ3qCyDQl2M0o"
+    },
+    {
+     "id": "web:rivercrestrealty.com:stan-werb",
+     "reason": "merge:duplicate",
+     "detail": "li:rivercrestrealty.com:ACwAAAAD5q8BthNzNW6EbYsH9SDu6IxcN0YcQZc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rivercrestrealty.com:ACwAAAIsZO4B727cBUqL613lVgrWKztOYrrfmbY",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rivercrestrealty.com:ACwAAAM5AFsBKoLSLbn0iQg48Ew5aRLEyEFUouA"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001195,
+  "total_usd": 0.0012,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0012,
+  "usd_per_person": 0.0001
+ },
+ "timings": {
+  "total_seconds": 81.817,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.001,
+   "linkedin": 0.041,
+   "website": 48.684,
+   "extract": 0.095,
+   "label": 31.995,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-rivercrestrealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-rivercrestrealty-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-rivercrestrealty-com-site-email-facts.json",
+  "site_emails": 5,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0012,
+   "by_kind": {
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 21,
+    "distinct_rows": 21,
+    "batches": 1,
+    "answered": 21,
+    "retried": 0,
+    "usd": 0.000504,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rivercrestrealty.com",
+    "record_id": "e1d58642-e274-495c-8b73-fd703d9f16d8",
+    "identity": {
+     "attio_name": "Rivercrest Realty Investors",
+     "site_name": "Rivercrest Realty Investors",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rivercrest-realty-investors",
+     "linkedin": "https://www.linkedin.com/company/rivercrest-realty-investors",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rivercrestrealty.com/staff/"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of leasing": 2,
+     "Head of operations": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of leasing": 2,
+   "Head of operations": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 8,
+   "linkedin, website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

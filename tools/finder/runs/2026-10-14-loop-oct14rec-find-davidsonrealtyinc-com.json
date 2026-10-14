@@ -1,0 +1,316 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-davidsonrealtyinc-com",
+ "label": "loop-oct14rec-find-davidsonrealtyinc-com",
+ "started": "2026-10-14T15:00:59Z",
+ "ended": "2026-10-14T15:02:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.373
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:davidsonrealtyinc.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run 3gnQafnD38LMS3S9h fetched 2026-10-14T13:31:25Z, $0.0550 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.036
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 81.486
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAACjIewkBmk0anm9D-jjxCsJks2msryjcSgA",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAABG-iywBNG8nzDQFqz3FSEObvmDaJoB-Fts",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAAAGHaWMBirQqlVEjd0QRObaZLeBt_lt6hYI",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAAAKD9UEB3SwNwQqHMz3FplqRpAj4Ax2q7-c",
+     "reason": "label:franchise_owner",
+     "detail": "Independent Business Owner"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAACvdU4ABf0PDOWdJhduEOd9pSWBgHhGYsPM",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAAAIswVoBwUNggReT2FvwjITHE16_WkfN9iY",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAAAIOqgoBe5D69-4BdmJLb-aIS8FTOCL2UKk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAAAGNb1ABdQZueRj0mLPKl5tk1D6w_aOTXy0",
+     "reason": "label:not_target",
+     "detail": "NOCATEE Certified Agent"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAAAJbBB8BYBvA4AZVF_1sANvU3eukqYc0Jyg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAACqsxnEBAWvtJFJnM44n4MqVfAB6xIuFya8",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAAAyDBcEBFw7wxJC6qOQ9j1UKX4pAQZPRMyU",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAAAG7bNMBHcukTmS5IVH_yPRywq1DCJLQdQU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:davidsonrealtyinc.com:sherry-davidson",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAADaCk6sBxJXohStSKuF7OL3sXKrIRIphNTY",
+     "reason": "label:company_mismatch",
+     "detail": "Davidson Realty"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAADaCk6sBxJXohStSKuF7OL3sXKrIRIphNTY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davidsonrealtyinc.com:ACwAAAG7bNMBHcukTmS5IVH_yPRywq1DCJLQdQU",
+     "reason": "label:company_mismatch",
+     "detail": "Sk\u00e5l"
+    }
+   ],
+   "seconds": 16.158
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "web:davidsonrealtyinc.com:sam-davidson",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/sherrydavidson"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000456,
+  "total_usd": 0.0005,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0005,
+  "usd_per_person": 0.0002
+ },
+ "timings": {
+  "total_seconds": 99.056,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.373,
+   "linkedin": 0.036,
+   "website": 81.486,
+   "extract": 0.002,
+   "label": 16.158,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-davidsonrealtyinc-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-davidsonrealtyinc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0005,
+   "by_kind": {
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000212,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "davidsonrealtyinc.com",
+    "record_id": "d8926bdb-48c8-48c5-9110-881e733c5e7d",
+    "identity": {
+     "attio_name": "Davidson Property Management",
+     "site_name": "Davidson Realty Inc.",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/davidson-realty-inc-",
+     "linkedin": "https://www.linkedin.com/company/davidson-realty-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.davidsonrealtyinc.com/team/davidson-development"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

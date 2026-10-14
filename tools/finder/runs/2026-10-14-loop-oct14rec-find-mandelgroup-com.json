@@ -1,0 +1,408 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-mandelgroup-com",
+ "label": "loop-oct14rec-find-mandelgroup-com",
+ "started": "2026-10-14T14:57:28Z",
+ "ended": "2026-10-14T14:58:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.451
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:mandelgroup.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run CmJgXO7Z8gxuwFRoO fetched 2026-10-14T12:55:01Z, $0.1025 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.031
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.18
+  },
+  {
+   "name": "extract",
+   "arrived": 20,
+   "passed": 20,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.045
+  },
+  {
+   "name": "label",
+   "arrived": 53,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "li:mandelgroup.com:ACwAAABfCBoBD6gS_e6CBmnZn73UNGPCkCybNAI",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "li:mandelgroup.com:ACwAAAAWdpkBt1Q1Fwd-sT21UPF-kI-80PculJY",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Acquisitions & Dispositions"
+    },
+    {
+     "id": "li:mandelgroup.com:ACwAAC9fR0sBwk_KoRZWQ-SbwXJFL0sHo7_kNjo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mandelgroup.com:ACwAAAE8deYBEl46gktIpusA5QlkmqUsfthbtCU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mandelgroup.com:ACwAAA8bHC0Bza_7HDZTUXcfWioJ0l0T4MOCmu4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mandelgroup.com:ACwAAANiLmYBvBqa_Z8zA1SU0YJAXqaP10ni9ug",
+     "reason": "label:not_target",
+     "detail": "Vice President Development"
+    },
+    {
+     "id": "li:mandelgroup.com:ACwAAAjSoZMBzb-kxei6SNgOE3szjzSbvosJ8Xk",
+     "reason": "label:not_target",
+     "detail": "Sr. Project Manager, Construction/Development"
+    },
+    {
+     "id": "li:mandelgroup.com:ACwAAApO0v4BNrZiPFFakJwsvO6bShvrNsNaiAw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mandelgroup.com:ACwAAFm8aPkBN8JAmnZxspw0c1HIfLGBpRMi9NE",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "web:mandelgroup.com:jason-babcock",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President | Acquisitions & Dispositions"
+    },
+    {
+     "id": "web:mandelgroup.com:caleb-vick",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:mandelgroup.com:dan-katt",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "web:mandelgroup.com:sarah-hillenbrand",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mandelgroup.com:ryan-rue",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mandelgroup.com:caleb-vredenbregt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mandelgroup.com:elizabeth-riedel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mandelgroup.com:andrea-pasqualetto",
+     "reason": "label:not_target",
+     "detail": "Director of Investor Relations & Asset Management"
+    },
+    {
+     "id": "web:mandelgroup.com:justine-williams",
+     "reason": "label:not_target",
+     "detail": "Investor Relations & Asset Management Coordinator"
+    },
+    {
+     "id": "web:mandelgroup.com:lauren-doro",
+     "reason": "label:not_target",
+     "detail": "Senior Financial Analyst"
+    },
+    {
+     "id": "web:mandelgroup.com:roddy-ames",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mandelgroup.com:andrea-delray",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mandelgroup.com:jessica-yanny",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mandelgroup.com:mary-kurth",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mandelgroup.com:ACwAAAPAs6UBgh_pSzi2nLQk6OYWJ__Xo5AEMkg",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:mandelgroup.com:ACwAAAD1Zc4BAZCQPd4bBvdMqgR0loPWinMm6zU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mandelgroup.com:ACwAAApO0v4BNrZiPFFakJwsvO6bShvrNsNaiAw",
+     "reason": "label:company_mismatch",
+     "detail": "Sandy's Home Design , LLC"
+    },
+    {
+     "id": "li:mandelgroup.com:ACwAAGkmbtoB-CAbLbgca2cVvP89Yzja3HOl2Q8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mandelgroup.com:ACwAAFm8aPkBN8JAmnZxspw0c1HIfLGBpRMi9NE",
+     "reason": "label:company_mismatch",
+     "detail": "Mandel Group M\u00fcnchen"
+    },
+    {
+     "id": "web:mandelgroup.com:bob-monnat",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mandelgroup.com:steven-ruff",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 29.641
+  },
+  {
+   "name": "merge",
+   "arrived": 30,
+   "passed": 26,
+   "stopped": [
+    {
+     "id": "web:mandelgroup.com:angie-achenbach",
+     "reason": "merge:duplicate",
+     "detail": "li:mandelgroup.com:ACwAAAHPVsEBPQZ-maMK7HyKYbvbSrDa14kU5Ng"
+    },
+    {
+     "id": "web:mandelgroup.com:steven-ruff",
+     "reason": "merge:duplicate",
+     "detail": "li:mandelgroup.com:ACwAAAPAs6UBgh_pSzi2nLQk6OYWJ__Xo5AEMkg"
+    },
+    {
+     "id": "web:mandelgroup.com:phillip-aiello",
+     "reason": "merge:duplicate",
+     "detail": "li:mandelgroup.com:ACwAAAAhrf0BI4w8roUXvZwTTUwab3unb9WO_So"
+    },
+    {
+     "id": "web:mandelgroup.com:bob-monnat",
+     "reason": "merge:duplicate",
+     "detail": "li:mandelgroup.com:ACwAAAD1Zc4BAZCQPd4bBvdMqgR0loPWinMm6zU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:mandelgroup.com:barry-mandel",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/barry-mandel-49455623"
+    }
+   ],
+   "seconds": 0.003
+  },
+  {
+   "name": "cap",
+   "arrived": 26,
+   "passed": 26,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000985,
+  "total_usd": 0.001,
+  "accounts_searched": 1,
+  "people": 26,
+  "usd_per_account": 0.001,
+  "usd_per_person": 0.0
+ },
+ "timings": {
+  "total_seconds": 62.351,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.451,
+   "linkedin": 0.031,
+   "website": 32.18,
+   "extract": 0.045,
+   "label": 29.641,
+   "merge": 0.003,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-mandelgroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-mandelgroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.001,
+   "by_kind": {
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 16,
+    "distinct_rows": 16,
+    "batches": 1,
+    "answered": 16,
+    "retried": 0,
+    "usd": 0.000448,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mandelgroup.com",
+    "record_id": "c482bf40-fa3d-41dc-af88-feb7d3044b1c",
+    "identity": {
+     "attio_name": "Mandel Group",
+     "site_name": "Mandel Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mandel-group-inc.",
+     "linkedin": "https://www.linkedin.com/company/mandel-group-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/mandel-group-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 33
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://mandelgroup.com/about/our-team/"
+    ],
+    "people_found": 26,
+    "people_banked": 26,
+    "by_persona": {
+     "C-suite": 9,
+     "Leasing agent": 17
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 26,
+   "banked": 26,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Leasing agent": 17
+  },
+  "found_via_counts": {
+   "linkedin": 20,
+   "website": 2,
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

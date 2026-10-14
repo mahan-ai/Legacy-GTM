@@ -1,0 +1,367 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-gbtrealty-com",
+ "label": "loop-oct14rec-find-gbtrealty-com",
+ "started": "2026-10-14T15:00:05Z",
+ "ended": "2026-10-14T15:00:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.785
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:gbtrealty.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run 5nCi414rvQiaIM9ct fetched 2026-10-14T13:30:38Z, $0.0875 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.039
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:gbtrealty.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 26.863
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 32,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:gbtrealty.com:ACwAAATXGogBVkb49TdyL3GI7AjXtGp8lyx8pwc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development | Retail "
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAAjN-MMBZF_Sr6CbhXVCJFoW5qo2TdaFAho",
+     "reason": "label:not_target",
+     "detail": "Vice President-Acquisitions & Development"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAACg51LoBMyAvYYCZVXZCb6IVS_y9h_p38PY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAABJZYcABA-q5AbLMGK1soJ3HlMPmdyI4qOI",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Construction"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAACLTHJ4BrVMjbcvut9ealGmziftCWaVVkv8",
+     "reason": "label:not_target",
+     "detail": "Sr. VP of Acquisitions"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAABMVIMBsOEWbyYRgWmqzHGA-NxRn1jcFNE",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Investments"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAAcf9JsB-PhoW6ZzkNFfsrjCgpgjmOm32K4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAA_Vb1QBvDt3MAxb0jM56Mivq0o3sz5CL1I",
+     "reason": "label:not_target",
+     "detail": "Managing Director - Net Lease Division"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAAD-BcMB9nHzvIkSsWCD_wuYBABtMeV44K0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAAFFKlMBMHa3Mmys7R-iLd_986Fvsevwm28",
+     "reason": "label:not_target",
+     "detail": "Vice President of Acquisitions"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAAF3j9IBQ9xRvOVt2_EHWY4pX_ogtHiBBjs",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Management"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAAnSSQgBg999md8Liec-lEk96enDBaE4hlk",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President (Legal)"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAAHPVpsBw9uc3_uAjwlVirxsGtpWEsveBkU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAAHCvZEBBNcUEJY1Fq7pjwMUDJdS7vekhyw",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development Services"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAAJSB58BPtJ8K7_z8oKrUFQxppbCoa5a_DI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAABrXCecBunS7iooeh_zF0QCWr5NumJDVtKM",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAAU1ohQBtbK99hnClNfy2ki-RY07OIe0RPc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Net Lease Development"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAAHZ440BzPAcUmq9UTmQrqEKPAWpZJHZsSg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gbtrealty.com:ACwAAASgdkABsXYy-iJm5R7x7ghnh60E7NvTFCc",
+     "reason": "label:not_target",
+     "detail": "VP of Development & Operations"
+    },
+    {
+     "id": "web:gbtrealty.com:craig-cole",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Acquisitions"
+    }
+   ],
+   "flags": [],
+   "seconds": 23.194
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:gbtrealty.com:brian-dawson",
+     "reason": "merge:duplicate",
+     "detail": "li:gbtrealty.com:ACwAAAMmYbAB4htzlsVEod6oLUggXEsHVBs9-ZQ"
+    },
+    {
+     "id": "web:gbtrealty.com:george-tomlin",
+     "reason": "merge:duplicate",
+     "detail": "li:gbtrealty.com:ACwAAAStRp0BjfOnqHlgaYQskN22qszo4ar3wvY"
+    },
+    {
+     "id": "web:gbtrealty.com:jeff-pape",
+     "reason": "merge:duplicate",
+     "detail": "li:gbtrealty.com:ACwAAAJPg6QB6aw2Ku_c2j8mAw7cUn6A1CMu_U0"
+    },
+    {
+     "id": "web:gbtrealty.com:trey-culpepper",
+     "reason": "merge:duplicate",
+     "detail": "li:gbtrealty.com:ACwAAAUTwnsBH1SgTgdluOBLZiPB_IqDmZa-O4Q"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:gbtrealty.com:ACwAAAJPg6QB6aw2Ku_c2j8mAw7cUn6A1CMu_U0",
+     "reason": "merge:name_variant",
+     "detail": "Jeff Pape (web:gbtrealty.com:jeff-pape)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000635,
+  "total_usd": 0.0076,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0076,
+  "usd_per_person": 0.0009
+ },
+ "timings": {
+  "total_seconds": 50.901,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.785,
+   "linkedin": 0.039,
+   "website": 26.863,
+   "extract": 0.019,
+   "label": 23.194,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-gbtrealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-gbtrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0076,
+   "by_kind": {
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000284,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "gbtrealty.com",
+    "record_id": "c8f937a8-5acb-4b17-8047-23a6f7ed8743",
+    "identity": {
+     "attio_name": "Gbt Realty",
+     "site_name": "GBT Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/gbt-realty",
+     "linkedin": "https://www.linkedin.com/company/gbt-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 27
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.gbtrealty.com/about"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

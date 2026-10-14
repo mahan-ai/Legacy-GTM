@@ -1,0 +1,459 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-prescottgroup-com",
+ "label": "loop-oct14rec-find-prescottgroup-com",
+ "started": "2026-10-14T14:56:47Z",
+ "ended": "2026-10-14T14:58:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.515
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:prescottgroup.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run aFh6VsUPU4HMgC5ox fetched 2026-10-14T12:55:01Z, $0.0675 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.018
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:prescottgroup.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 71.217
+  },
+  {
+   "name": "extract",
+   "arrived": 26,
+   "passed": 26,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.066
+  },
+  {
+   "name": "label",
+   "arrived": 45,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:prescottgroup.com:ACwAAABjT9kBKeelkVEZgcB0wYwytVmpW1i684A",
+     "reason": "label:not_target",
+     "detail": "Head of Asset Management"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAAAfMJE8B-C7wvyq7Uh9SZgaB1pTEUOmSFEk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAABaa6ScBZnnm1JF2j5gGzAat8p4fcr7RaeI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAABhyqbABOT7NXJ0Gj5PNDg6_GHOLbkui3TA",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Chief Executive Officer"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAACxgEIcBm9miRIfGKtTv2w34oLCiuXF0lnA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAAAHXnZ0B_ME7wluw3ss4yze4JYmx4PeoUdg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAABZf9C4BVvISdKZCP9-7SF1sOz5_5QSSxWQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAAAwHcgoBAFj7cQIx-z3wQEbo6kbHNAH_PS0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAABHnfNIB3tTsPRfdr-iL-6TbhI7ohrWsN6c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:prescottgroup.com:brian-leslie",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director"
+    },
+    {
+     "id": "web:prescottgroup.com:gerald-casey",
+     "reason": "label:not_target",
+     "detail": "Senior Managing Director"
+    },
+    {
+     "id": "web:prescottgroup.com:brian-driesse",
+     "reason": "label:not_target",
+     "detail": "Head of Asset Management"
+    },
+    {
+     "id": "web:prescottgroup.com:wes-oquinn",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Advisor"
+    },
+    {
+     "id": "web:prescottgroup.com:blake-latson",
+     "reason": "label:not_target",
+     "detail": "Director, Acquisitions"
+    },
+    {
+     "id": "web:prescottgroup.com:frank-cofer",
+     "reason": "label:not_target",
+     "detail": "Director, Asset Management"
+    },
+    {
+     "id": "web:prescottgroup.com:amber-baker",
+     "reason": "label:not_target",
+     "detail": "Director, Property Management"
+    },
+    {
+     "id": "web:prescottgroup.com:rachell-fauble",
+     "reason": "label:not_target",
+     "detail": "Director, Human Resources"
+    },
+    {
+     "id": "web:prescottgroup.com:hayden-fields",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:prescottgroup.com:will-guerriero",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:prescottgroup.com:natalie-young",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:prescottgroup.com:davis-field",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:prescottgroup.com:jack-mason",
+     "reason": "label:not_target",
+     "detail": "Senior Acquisitions Analyst"
+    },
+    {
+     "id": "web:prescottgroup.com:austin-kellner",
+     "reason": "label:not_target",
+     "detail": "Fund Analyst"
+    },
+    {
+     "id": "web:prescottgroup.com:amit-kaluskar",
+     "reason": "label:board_or_advisor",
+     "detail": "Advisor"
+    },
+    {
+     "id": "web:prescottgroup.com:amy-scherrer",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:prescottgroup.com:kathryn-adams",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:prescottgroup.com:yvonne-stuckey",
+     "reason": "label:not_target",
+     "detail": "Property Administrator"
+    },
+    {
+     "id": "web:prescottgroup.com:joyce-sanderson",
+     "reason": "label:title_noise",
+     "detail": "Senior Executive Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:prescottgroup.com:ACwAAARSZEUBerrNDPPUPpMX_ZScsxKlEIArhqY",
+     "reason": "label:company_mismatch",
+     "detail": "Prescott Realty Group"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAAARSZEUBerrNDPPUPpMX_ZScsxKlEIArhqY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAAAearBgBzTtRcOSP-rT6t7H5xql8WN0Y918",
+     "reason": "label:company_mismatch",
+     "detail": "Prescott Group Capital Management"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAAAearBgBzTtRcOSP-rT6t7H5xql8WN0Y918",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAAAAhe8wBnW0ujE5CARp0DrS0OZadNpm6NZE",
+     "reason": "label:company_mismatch",
+     "detail": "Prescott Realty Group"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAAAAhe8wBnW0ujE5CARp0DrS0OZadNpm6NZE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAAAC1iL8B50kT5Ob-CJ-KJhsHjQjDNYTfWhA",
+     "reason": "label:company_mismatch",
+     "detail": "Prescott Development"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAAAC1iL8B50kT5Ob-CJ-KJhsHjQjDNYTfWhA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:prescottgroup.com:steve-abney",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.714
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:prescottgroup.com:sandy-wilson",
+     "reason": "merge:duplicate",
+     "detail": "li:prescottgroup.com:ACwAAAWXhQIBVpfACEDXuCAUez1p_HRveC2BTqg"
+    },
+    {
+     "id": "web:prescottgroup.com:suzan-mitchener",
+     "reason": "merge:duplicate",
+     "detail": "li:prescottgroup.com:ACwAAD0dri8BJ7Xbxhqdw1q-aZFTcdefRBmNErc"
+    },
+    {
+     "id": "web:prescottgroup.com:vance-detwiler",
+     "reason": "merge:duplicate",
+     "detail": "li:prescottgroup.com:ACwAAAAhe8wBnW0ujE5CARp0DrS0OZadNpm6NZE"
+    },
+    {
+     "id": "web:prescottgroup.com:steve-abney",
+     "reason": "merge:duplicate",
+     "detail": "li:prescottgroup.com:ACwAAB2MF7YBZ-Z-dA3GnfodBjP-lS6FGhavmfQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:prescottgroup.com:ACwAAAWXhQIBVpfACEDXuCAUez1p_HRveC2BTqg",
+     "reason": "merge:name_variant",
+     "detail": "Sandy Wilson (web:prescottgroup.com:sandy-wilson)"
+    },
+    {
+     "id": "li:prescottgroup.com:ACwAAB2MF7YBZ-Z-dA3GnfodBjP-lS6FGhavmfQ",
+     "reason": "merge:name_variant",
+     "detail": "Steve Abney (web:prescottgroup.com:steve-abney)"
+    },
+    {
+     "id": "web:prescottgroup.com:jori-oneal",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/jori-o-neal-808a329b"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00112,
+  "total_usd": 0.0011,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0011,
+  "usd_per_person": 0.0001
+ },
+ "timings": {
+  "total_seconds": 104.531,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 12.515,
+   "linkedin": 0.018,
+   "website": 71.217,
+   "extract": 0.066,
+   "label": 20.714,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-prescottgroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-prescottgroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0011,
+   "by_kind": {
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000332,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "prescottgroup.com",
+    "record_id": "c76878d6-f8b6-4907-bd9f-17a788106e3d",
+    "identity": {
+     "attio_name": "Prescott Group",
+     "site_name": "Prescott Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/prescottgroup",
+     "linkedin": "https://www.linkedin.com/company/prescottgroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://prescottgroup.com/team/"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 12,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 12,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "website": 3,
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

@@ -1,0 +1,510 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-triplecrowncorp-com",
+ "label": "loop-oct14rec-find-triplecrowncorp-com",
+ "started": "2026-10-14T14:56:18Z",
+ "ended": "2026-10-14T14:57:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.364
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:triplecrowncorp.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run yVvGIu45AtcXRg54b fetched 2026-10-14T12:53:19Z, $0.0900 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.02
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.782
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 32,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "li:triplecrowncorp.com:ACwAAAMIJw0BXqFB0opZycgkA9KxfXAqZOtxWMs",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAFZ8LYsB9KTvgHBSv2TDXHmqCI6sEwgnUTA",
+     "reason": "label:not_target",
+     "detail": "Director of Construction & Field Operations"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAAgcmScBA5eu1b0ko0ZqZM7v4H6ahViOrPU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAC_ymugBZF0KAfoyThhVilLmU5ETeaxH3y4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAATMU-YBZbQ1BJrVLU_IsgMruU_vCa76Ts4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABKs-fwB0WCneS-Z6l-YCQYfktDtWVEyFt8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAD3DJzAB_AsPvXMWzhl2420-0rswOaRVCA4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:triplecrowncorp.com:nicolas-disanto",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:triplecrowncorp.com:ACwAAA8YrZcBENpIm2AhJc2Apfq983yZgdYo400",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAA8YrZcBENpIm2AhJc2Apfq983yZgdYo400",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAACUGX_EBlGOvQZ59rmq90tUaYO5RAtTVxhg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAEg93XQB90A1GROgk2N-Nr6VphAnouV_X5k",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAEg93XQB90A1GROgk2N-Nr6VphAnouV_X5k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAAMIJw0BXqFB0opZycgkA9KxfXAqZOtxWMs",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corp Bradenton, Fl"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAAa2-8kBEvFxPnsgKZOrvJ72Jy5JhyQkLjU",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAAa2-8kBEvFxPnsgKZOrvJ72Jy5JhyQkLjU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAFReojgB-WLtm9ExzGCAqM90EGBCVPqee3s",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAFReojgB-WLtm9ExzGCAqM90EGBCVPqee3s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAF4hTvQBiJDD-O4GfeJ8KVnqw-KxGHoigyQ",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAF4hTvQBiJDD-O4GfeJ8KVnqw-KxGHoigyQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAAPFB1UBAHTvK7SAe-YCeZhZ7UKzHzkdWXE",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAAPFB1UBAHTvK7SAe-YCeZhZ7UKzHzkdWXE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAC-zd6QBc3BGcho-kIz_CVC1k9m-JeBFDrs",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAC-zd6QBc3BGcho-kIz_CVC1k9m-JeBFDrs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABNl5BAB2RdMSA_G3AroijTAshsG42YhfDk",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABNl5BAB2RdMSA_G3AroijTAshsG42YhfDk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABTvgnMBJuRve77klUHzLXqkA2eYDXkttq4",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABTvgnMBJuRve77klUHzLXqkA2eYDXkttq4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAC_ymugBZF0KAfoyThhVilLmU5ETeaxH3y4",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABkRQVEBBH8l4fp4bOF-Yn27aHukJc-kMKc",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABkRQVEBBH8l4fp4bOF-Yn27aHukJc-kMKc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAACosiwIB3bdJr04V8GtGHRG4Ldi0-7zxjI4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAATMU-YBZbQ1BJrVLU_IsgMruU_vCa76Ts4",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Publications"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAAKgfigBuJVGNdej-AAz74UUM-s1CleWfJM",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAFRVWYwBPwZMJ0h4KQJJRhajTX8VwHDaTEw",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAFRVWYwBPwZMJ0h4KQJJRhajTX8VwHDaTEw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABwnGEgBLPIEIpEYzIdrUgzJHefgLwwySIw",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABwnGEgBLPIEIpEYzIdrUgzJHefgLwwySIw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAARTMRABdF56thFZBM--2w8iVhc06lKWl84",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAARTMRABdF56thFZBM--2w8iVhc06lKWl84",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABKs-fwB0WCneS-Z6l-YCQYfktDtWVEyFt8",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Renovation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAAzPwCsBR3ILLNf4j7cEjD4C8tmJEfEy_TU",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAAzPwCsBR3ILLNf4j7cEjD4C8tmJEfEy_TU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABWlqWsBi1A0Top_dW8BR_W3J7kVo5B7xeo",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABWlqWsBi1A0Top_dW8BR_W3J7kVo5B7xeo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAADwf4SwBRCZaQPc5mgNDr_je4be6HQwYg_0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAD3DJzAB_AsPvXMWzhl2420-0rswOaRVCA4",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Remodeling"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAEJzPOMBYg8xolThqrSFZz1gFUtj3VoPn0c",
+     "reason": "label:company_mismatch",
+     "detail": "Triple Crown Corporation"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAAEJzPOMBYg8xolThqrSFZz1gFUtj3VoPn0c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:triplecrowncorp.com:christopher-disanto",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 35.034
+  },
+  {
+   "name": "merge",
+   "arrived": 24,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "li:triplecrowncorp.com:ACwAAFRVWYwBPwZMJ0h4KQJJRhajTX8VwHDaTEw",
+     "reason": "merge:duplicate",
+     "detail": "li:triplecrowncorp.com:ACwAAAPFB1UBAHTvK7SAe-YCeZhZ7UKzHzkdWXE"
+    },
+    {
+     "id": "web:triplecrowncorp.com:christopher-disanto",
+     "reason": "merge:duplicate",
+     "detail": "li:triplecrowncorp.com:ACwAABNl5BAB2RdMSA_G3AroijTAshsG42YhfDk"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:triplecrowncorp.com:ACwAAFRVWYwBPwZMJ0h4KQJJRhajTX8VwHDaTEw",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:triplecrowncorp.com:ACwAAAPFB1UBAHTvK7SAe-YCeZhZ7UKzHzkdWXE"
+    },
+    {
+     "id": "li:triplecrowncorp.com:ACwAABNl5BAB2RdMSA_G3AroijTAshsG42YhfDk",
+     "reason": "merge:name_variant",
+     "detail": "Christopher DiSanto (web:triplecrowncorp.com:christopher-disanto)"
+    },
+    {
+     "id": "web:triplecrowncorp.com:mark-disanto",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/mark-disanto-01238013"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001043,
+  "total_usd": 0.001,
+  "accounts_searched": 1,
+  "people": 22,
+  "usd_per_account": 0.001,
+  "usd_per_person": 0.0
+ },
+ "timings": {
+  "total_seconds": 77.22,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.364,
+   "linkedin": 0.02,
+   "website": 40.782,
+   "extract": 0.019,
+   "label": 35.034,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-triplecrowncorp-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-triplecrowncorp-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.001,
+   "by_kind": {
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 19,
+    "distinct_rows": 19,
+    "batches": 1,
+    "answered": 19,
+    "retried": 0,
+    "usd": 0.000527,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "triplecrowncorp.com",
+    "record_id": "c8bd1643-94aa-472b-bda8-7d50114f9921",
+    "identity": {
+     "attio_name": "Triple Crown",
+     "site_name": "TripleCrownCorp",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/triple-crown-corporation",
+     "linkedin": "https://www.linkedin.com/company/triple-crown-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 28
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.triplecrowncorp.com/about-us/"
+    ],
+    "people_found": 22,
+    "people_banked": 22,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing manager": 1,
+     "Leasing agent": 14
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 22,
+   "banked": 22,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing manager": 1,
+   "Leasing agent": 14
+  },
+  "found_via_counts": {
+   "linkedin": 19,
+   "website": 2,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

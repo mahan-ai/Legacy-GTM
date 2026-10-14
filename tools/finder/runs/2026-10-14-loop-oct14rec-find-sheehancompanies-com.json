@@ -1,0 +1,313 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-sheehancompanies-com",
+ "label": "loop-oct14rec-find-sheehancompanies-com",
+ "started": "2026-10-14T15:02:53Z",
+ "ended": "2026-10-14T15:04:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.727
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:sheehancompanies.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run fdFEug8lNjYfPMnjK fetched 2026-10-14T13:32:38Z, $0.0375 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.032
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 50.206
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "xr:sheehancompanies.com:1",
+     "reason": "extract:duplicate",
+     "detail": "James J. Curtis, Jr. / President"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:sheehancompanies.com:ACwAADi0bBQBkq1W1xYAsbx_Tx8Z2jRd8I-wM-4",
+     "reason": "label:not_target",
+     "detail": "Maintenance Operations Coordinator"
+    },
+    {
+     "id": "li:sheehancompanies.com:ACwAACi6UY4BaBhks_52UhGKzy7M-hd-GhRzk50",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sheehancompanies.com:james-curtis",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:sheehancompanies.com:robertcurtis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sheehancompanies.com:patrick-adams",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sheehancompanies.com:barbara-deery",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:sheehancompanies.com:angie-deichman",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:sheehancompanies.com:michelle-lacer",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:sheehancompanies.com:taylor-woodmansee",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sheehancompanies.com:ACwAACp84iMBlfaf0MP_zE1gpXCcqruimbpR3pU",
+     "reason": "label:company_mismatch",
+     "detail": "Sheehan"
+    },
+    {
+     "id": "li:sheehancompanies.com:ACwAACp84iMBlfaf0MP_zE1gpXCcqruimbpR3pU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheehancompanies.com:ACwAAAXr0hYB7iNqedQ56Fk8bHKBuUe3BQC0dxI",
+     "reason": "label:company_mismatch",
+     "detail": "The Sheehan Co"
+    },
+    {
+     "id": "li:sheehancompanies.com:ACwAAAXr0hYB7iNqedQ56Fk8bHKBuUe3BQC0dxI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.063
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:sheehancompanies.com:charles-townsend",
+     "reason": "merge:duplicate",
+     "detail": "li:sheehancompanies.com:ACwAAACbcFkBbl3-FWgGSbXqZSrkwkXL6He3MFE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sheehancompanies.com:ACwAAACbcFkBbl3-FWgGSbXqZSrkwkXL6He3MFE",
+     "reason": "merge:name_variant",
+     "detail": "Charles Townsend (web:sheehancompanies.com:charles-townsend)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000938,
+  "total_usd": 0.0009,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0009,
+  "usd_per_person": 0.0002
+ },
+ "timings": {
+  "total_seconds": 76.05,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.727,
+   "linkedin": 0.032,
+   "website": 50.206,
+   "extract": 0.021,
+   "label": 24.063,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-sheehancompanies-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-sheehancompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0009,
+   "by_kind": {
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000355,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sheehancompanies.com",
+    "record_id": "d58c311c-826a-4875-bb48-fc4f7d7678ae",
+    "identity": {
+     "attio_name": "Sheehan Property Management",
+     "site_name": "Sheehan Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sheehan",
+     "linkedin": "https://www.linkedin.com/company/sheehan",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.sheehancompanies.com/team"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

@@ -1,0 +1,542 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-cororealty-com",
+ "label": "loop-oct14rec-find-cororealty-com",
+ "started": "2026-10-14T14:54:06Z",
+ "ended": "2026-10-14T14:55:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.989
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:cororealty.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run x6E0EaGFXTzt3mTaj fetched 2026-10-14T12:52:37Z, $0.0675 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.017
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 44.582
+  },
+  {
+   "name": "extract",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:cororealty.com:29",
+     "reason": "extract:site_email",
+     "detail": "jsylvester@cororealty.com"
+    }
+   ],
+   "seconds": 0.04
+  },
+  {
+   "name": "label",
+   "arrived": 49,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:cororealty.com:ACwAAEI4PpcBMb8jWnZZS4HTyyEXzbytLpxT1Z4",
+     "reason": "label:not_target",
+     "detail": "CRE Acquisitions and Operations Analyst"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAADv-IABXV_jI45WRUnO-SyET7KE25SnFUY",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Management"
+    },
+    {
+     "id": "li:cororealty.com:ACwAABHBwSABWn075juqqNvhH5aTBqxh-J44mAE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAAZ6dPkBzAYCq0O69dMgMy5hfkfVTWZ7zJ8",
+     "reason": "label:not_target",
+     "detail": "Vice President, Acquisitions and General Counsel"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAAC7Xz4BzZ39Q2Jxlc_WQDVEsyxgch_Fcdo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAAA9qxUB_rCh_Ju1nYHq0HC_MiZ5SK4nUBU",
+     "reason": "label:not_target",
+     "detail": "Vice President \u2014 Asset Management at Coro Realty Advisors, LLC"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAAUqdIsBIMb44hQW5SmYs_0y71UavDnAVRI",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "web:cororealty.com:garret-brouwer",
+     "reason": "label:not_target",
+     "detail": "Vice President, Acquisitions & General Counsel"
+    },
+    {
+     "id": "web:cororealty.com:chris-mcclure",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cororealty.com:marissa-lowe",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cororealty.com:julie-brown",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant, Office Manager"
+    },
+    {
+     "id": "web:cororealty.com:ansley-nixon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cororealty.com:adam-holland",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "web:cororealty.com:john-grozine",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "web:cororealty.com:phillip-rogers",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "web:cororealty.com:brennan-delmerico",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cororealty.com:smith-levenson",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "web:cororealty.com:taylor-hill",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cororealty.com:jimmye-jamerson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cororealty.com:michael-coleman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cororealty.com:shannon-ferguson",
+     "reason": "label:not_target",
+     "detail": "Controller \u2013 JHH/JHTH"
+    },
+    {
+     "id": "web:cororealty.com:michael-serrato",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:cororealty.com:kristin-house",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:cororealty.com:christopher-byington",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:cororealty.com:rich-anastasi",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:cororealty.com:josh-studrawa",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:cororealty.com:david-song",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:cororealty.com:pat-bennett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cororealty.com:bart-cross",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cororealty.com:jasmyn-sylvester",
+     "reason": "label:not_target",
+     "detail": "Director, Property Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cororealty.com:ACwAACa_Q0kBa_Bm7uybLk89HpW6aTpV7yH2kzk",
+     "reason": "label:company_mismatch",
+     "detail": "Coro Realty Advisors, LLC"
+    },
+    {
+     "id": "li:cororealty.com:ACwAACa_Q0kBa_Bm7uybLk89HpW6aTpV7yH2kzk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAASvY5QBzVXJA8EUfKzBekzJPcVpONfinaY",
+     "reason": "label:company_mismatch",
+     "detail": "Coro Realty Advisors, LLC"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAASvY5QBzVXJA8EUfKzBekzJPcVpONfinaY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cororealty.com:ACwAABHJPWEBerFRdoX1w_ieDA_RTEpIhH4UvBw",
+     "reason": "label:company_mismatch",
+     "detail": "Coro Realty Advisors, LLC"
+    },
+    {
+     "id": "li:cororealty.com:ACwAABHJPWEBerFRdoX1w_ieDA_RTEpIhH4UvBw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAAFnshoBVqVrgnyNwoZgBaIp4buN0NvvN54",
+     "reason": "label:company_mismatch",
+     "detail": "Coro Realty Advisors, LLC"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAAFnshoBVqVrgnyNwoZgBaIp4buN0NvvN54",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAAItWPQBNRmhs9Wos8AYge852YaLwiA6jas",
+     "reason": "label:company_mismatch",
+     "detail": "Coro Realty Advisors, LLC"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAAItWPQBNRmhs9Wos8AYge852YaLwiA6jas",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cororealty.com:ACwAABrl9kYBt8isuglC4Rs54p-PYtbbHvzsN4s",
+     "reason": "label:company_mismatch",
+     "detail": "Coro Realty Advisors, LLC"
+    },
+    {
+     "id": "li:cororealty.com:ACwAABrl9kYBt8isuglC4Rs54p-PYtbbHvzsN4s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAACN8XYBcdy7MWpvqUYG5JrDMzed3W8irc8",
+     "reason": "label:company_mismatch",
+     "detail": "Coro Realty Advisors, LLC"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAACN8XYBcdy7MWpvqUYG5JrDMzed3W8irc8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAAk9cfQByuULiYje37y2eMPg2i0quCxtz10",
+     "reason": "label:company_mismatch",
+     "detail": "Coro Realty Advisors, LLC"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAAk9cfQByuULiYje37y2eMPg2i0quCxtz10",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAFU3vfMBGTwLSEZlVQ3nqdRMOurGzwpGChQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAAMXIZMBHKh8smSxp65XFVA0QeyruDmepYc",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:cororealty.com:hans-buchhierl",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.048
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:cororealty.com:ACwAAAk9cfQByuULiYje37y2eMPg2i0quCxtz10",
+     "reason": "merge:duplicate",
+     "detail": "li:cororealty.com:ACwAACa_Q0kBa_Bm7uybLk89HpW6aTpV7yH2kzk"
+    },
+    {
+     "id": "web:cororealty.com:dana-newby",
+     "reason": "merge:duplicate",
+     "detail": "li:cororealty.com:ACwAAASvY5QBzVXJA8EUfKzBekzJPcVpONfinaY"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAFU3vfMBGTwLSEZlVQ3nqdRMOurGzwpGChQ",
+     "reason": "merge:duplicate",
+     "detail": "li:cororealty.com:ACwAABHJPWEBerFRdoX1w_ieDA_RTEpIhH4UvBw"
+    },
+    {
+     "id": "web:cororealty.com:hans-buchhierl",
+     "reason": "merge:duplicate",
+     "detail": "li:cororealty.com:ACwAABHJPWEBerFRdoX1w_ieDA_RTEpIhH4UvBw"
+    },
+    {
+     "id": "web:cororealty.com:robert-fransen",
+     "reason": "merge:duplicate",
+     "detail": "li:cororealty.com:ACwAAAF7rkcBpEPcamfds0dAfBs1toge3FialbE"
+    },
+    {
+     "id": "web:cororealty.com:john-lundeen",
+     "reason": "merge:duplicate",
+     "detail": "li:cororealty.com:ACwAAAItWPQBNRmhs9Wos8AYge852YaLwiA6jas"
+    },
+    {
+     "id": "web:cororealty.com:andrea-kenney",
+     "reason": "merge:duplicate",
+     "detail": "li:cororealty.com:ACwAABrl9kYBt8isuglC4Rs54p-PYtbbHvzsN4s"
+    },
+    {
+     "id": "web:cororealty.com:trina-joseph",
+     "reason": "merge:duplicate",
+     "detail": "li:cororealty.com:ACwAAAI-JKYB_rY0_BTf9ru4HxDSpttEoyIIp9Y"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cororealty.com:ACwAAAk9cfQByuULiYje37y2eMPg2i0quCxtz10",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:cororealty.com:ACwAACa_Q0kBa_Bm7uybLk89HpW6aTpV7yH2kzk"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAFU3vfMBGTwLSEZlVQ3nqdRMOurGzwpGChQ",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:cororealty.com:ACwAABHJPWEBerFRdoX1w_ieDA_RTEpIhH4UvBw"
+    },
+    {
+     "id": "li:cororealty.com:ACwAAAF7rkcBpEPcamfds0dAfBs1toge3FialbE",
+     "reason": "merge:name_variant",
+     "detail": "Robert Fransen (web:cororealty.com:robert-fransen)"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001124,
+  "total_usd": 0.0011,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0011,
+  "usd_per_person": 0.0001
+ },
+ "timings": {
+  "total_seconds": 69.678,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.989,
+   "linkedin": 0.017,
+   "website": 44.582,
+   "extract": 0.04,
+   "label": 24.048,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-cororealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-cororealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0011,
+   "by_kind": {
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 20,
+    "distinct_rows": 20,
+    "batches": 1,
+    "answered": 20,
+    "retried": 0,
+    "usd": 0.000389,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cororealty.com",
+    "record_id": "e88c2fa8-e087-4a01-a5a1-d17acd764f4c",
+    "identity": {
+     "attio_name": "Coro Realty",
+     "site_name": "Coro Realty Advisors",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/coro-realty-advisors-llc",
+     "linkedin": "https://www.linkedin.com/company/coro-realty-advisors-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.cororealty.com/about",
+     "https://www.cororealty.com/jasmyn-sylvester"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of leasing": 2,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of leasing": 2,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 6,
+   "linkedin": 4,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

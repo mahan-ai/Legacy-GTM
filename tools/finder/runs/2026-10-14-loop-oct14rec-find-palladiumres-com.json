@@ -1,0 +1,265 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-palladiumres-com",
+ "label": "loop-oct14rec-find-palladiumres-com",
+ "started": "2026-10-14T14:55:27Z",
+ "ended": "2026-10-14T14:56:24Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.624
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:palladiumres.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run 11BH7tcejsZHiLtIX fetched 2026-10-14T12:52:37Z, $0.0625 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.011
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:palladiumres.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 43.951
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:palladiumres.com:ACwAAEbTy3EB1S-OAVXqsyqN_1XQvYGQvHpQJcQ",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:palladiumres.com:ACwAAFYZ8twBKbO_iQ-nmxFas42UZd9SoI3S754",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:palladiumres.com:ACwAAFnjdJcB8AsAGUIwHvpvb-4wvWu8KRmm7y0",
+     "reason": "label:company_mismatch",
+     "detail": "Palladium Real Estate Developers Llp"
+    },
+    {
+     "id": "li:palladiumres.com:ACwAAFnjdJcB8AsAGUIwHvpvb-4wvWu8KRmm7y0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 9.693
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "web:palladiumres.com:tina-christiansen",
+     "reason": "merge:duplicate",
+     "detail": "li:palladiumres.com:ACwAAAZw2YkBKOSF8bz-PLc7rqy9x3MIVyA34WU"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000399,
+  "total_usd": 0.0074,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.0074,
+  "usd_per_person": 0.0005
+ },
+ "timings": {
+  "total_seconds": 55.281,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.624,
+   "linkedin": 0.011,
+   "website": 43.951,
+   "extract": 0.002,
+   "label": 9.693,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-palladiumres-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-palladiumres-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0074,
+   "by_kind": {
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000117,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "palladiumres.com",
+    "record_id": "b56333e7-14e3-4470-8635-d805eab89304",
+    "identity": {
+     "attio_name": "Palladium Real Estate Services",
+     "site_name": "Palladium Real Estate Services",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/palladium-real-estate-services",
+     "linkedin": "https://www.linkedin.com/company/palladium-real-estate-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://palladiumres.com/the-palladium-team/john-mckenna/",
+     "https://palladiumres.com/the-palladium-team/tina-christiansen/"
+    ],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 12
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 12
+  },
+  "found_via_counts": {
+   "linkedin": 14,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

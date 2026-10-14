@@ -1,0 +1,356 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-canvaspg-com",
+ "label": "loop-oct14rec-find-canvaspg-com",
+ "started": "2026-10-14T15:05:28Z",
+ "ended": "2026-10-14T15:06:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.757
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:canvaspg.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run 0n1N7NiSqGZcKCGua fetched 2026-10-14T13:35:04Z, $0.0350 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.023
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 57.854
+  },
+  {
+   "name": "extract",
+   "arrived": 22,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "xr:canvaspg.com:1",
+     "reason": "extract:title_not_near_name",
+     "detail": "Al Tylis / Board of Directors"
+    },
+    {
+     "id": "xr:canvaspg.com:2",
+     "reason": "extract:title_not_near_name",
+     "detail": "Cole Charnas / Board of Directors"
+    },
+    {
+     "id": "xr:canvaspg.com:5",
+     "reason": "extract:title_not_near_name",
+     "detail": "Daniel Gilbert / Advisor"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:canvaspg.com:ACwAAFOnwUcBMCn5wY2XMsIa9UCcfh1_wCYJoVg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:canvaspg.com:ACwAAEgdxuAB_vx_D89znWVTeYGI78EWdDMP1FY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:canvaspg.com:ACwAAAbSKnIBdFxyhyD5g3c2jJ8xuhy_2ZLBv-M",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:canvaspg.com:kristen-kenney",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "web:canvaspg.com:debra-hess",
+     "reason": "label:board_or_advisor",
+     "detail": "Advisor"
+    },
+    {
+     "id": "web:canvaspg.com:eon-ramoutar",
+     "reason": "label:not_target",
+     "detail": "Construction"
+    },
+    {
+     "id": "web:canvaspg.com:ryan-lichtenberg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:canvaspg.com:eva-matos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:canvaspg.com:igli-jaupi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:canvaspg.com:kendall-pelzer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:canvaspg.com:molly-spears",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:canvaspg.com:daniel-cooper",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:canvaspg.com:jonalyn-gumban",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:canvaspg.com:denise-santos",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:canvaspg.com:rachel-phillips",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:canvaspg.com:patricia-cerda",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:canvaspg.com:samantha-rodriguez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:canvaspg.com:leah-filsaime",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:canvaspg.com:alexander-guzman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:canvaspg.com:sam-moon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:canvaspg.com:kimanie-robinson",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 19.437
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:canvaspg.com:robert-morgenstern",
+     "reason": "merge:duplicate",
+     "detail": "li:canvaspg.com:ACwAAACENpEBiSX5lhICNtFoTbugW0lebRFFM4U"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001151,
+  "total_usd": 0.0012,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0012,
+  "usd_per_person": 0.0004
+ },
+ "timings": {
+  "total_seconds": 78.099,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.757,
+   "linkedin": 0.023,
+   "website": 57.854,
+   "extract": 0.027,
+   "label": 19.437,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-canvaspg-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-canvaspg-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0012,
+   "by_kind": {
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000251,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "canvaspg.com",
+    "record_id": "e2054be1-d66c-476f-9d24-5771551e12f8",
+    "identity": {
+     "attio_name": "Canvas Property Group",
+     "site_name": "Canvas",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/canvas-property-group",
+     "linkedin": "https://www.linkedin.com/company/canvas-property-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://canvaspg.com/team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

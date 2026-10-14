@@ -1,0 +1,289 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-mvhp-llc-com",
+ "label": "loop-oct14rec-find-mvhp-llc-com",
+ "started": "2026-10-14T14:55:27Z",
+ "ended": "2026-10-14T14:56:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.041
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:mvhp-llc.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run HuvQSLgz4kFox2nzY fetched 2026-10-14T12:53:19Z, $0.0400 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.014
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.594
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.024
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:mvhp-llc.com:ACwAACosuG8B9500wjv8nYUzBjuOO2EWgULzHqM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mvhp-llc.com:ACwAAFxf4Q8BpRLmWBvGEaYRRxKAD-xo-QUkWTQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:mvhp-llc.com:kristen-ostach",
+     "reason": "label:not_target",
+     "detail": "SVP of Acquisitions and Investments"
+    },
+    {
+     "id": "web:mvhp-llc.com:charles-brace",
+     "reason": "label:not_target",
+     "detail": "Corporate Graphic Design and Marketing"
+    },
+    {
+     "id": "web:mvhp-llc.com:alexandra-liston",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mvhp-llc.com:ACwAAAWQX18BKul_GBBEIQoVgm0ugxiKo9rEH7k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mvhp-llc.com:anthony-magnelli",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.357
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:mvhp-llc.com:christopher-feeley",
+     "reason": "merge:duplicate",
+     "detail": "li:mvhp-llc.com:ACwAAAHm4pABvxEZxS8r6mThYAD73UNi_BaL6Os"
+    },
+    {
+     "id": "web:mvhp-llc.com:bryanna-xander",
+     "reason": "merge:duplicate",
+     "detail": "li:mvhp-llc.com:ACwAABGe-J4BdXx-b_idnIBgZ-4TdgSOchYrroQ"
+    },
+    {
+     "id": "web:mvhp-llc.com:anthony-magnelli",
+     "reason": "merge:duplicate",
+     "detail": "li:mvhp-llc.com:ACwAAAWQX18BKul_GBBEIQoVgm0ugxiKo9rEH7k"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mvhp-llc.com:ACwAABGe-J4BdXx-b_idnIBgZ-4TdgSOchYrroQ",
+     "reason": "merge:persona_conflict",
+     "detail": "Head of leasing vs Head of operations"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000687,
+  "total_usd": 0.0007,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0007,
+  "usd_per_person": 0.0001
+ },
+ "timings": {
+  "total_seconds": 60.031,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.041,
+   "linkedin": 0.014,
+   "website": 41.594,
+   "extract": 0.024,
+   "label": 17.357,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-mvhp-llc-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-mvhp-llc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0007,
+   "by_kind": {
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000231,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mvhp-llc.com",
+    "record_id": "eb5945b5-3f94-4801-b9f7-46bd0d967085",
+    "identity": {
+     "attio_name": "Multiversity Housing Partners",
+     "site_name": "MultiVersity Housing Partners",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/multiversity-housing-partners-llc",
+     "linkedin": "https://www.linkedin.com/company/multiversity-housing-partners-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'mvhpllc'; the site's title carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://mvhp-llc.com/meet-the-team/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

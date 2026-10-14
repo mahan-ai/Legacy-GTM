@@ -1,0 +1,341 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-schochet-com",
+ "label": "loop-oct14rec-find-schochet-com",
+ "started": "2026-10-14T15:04:24Z",
+ "ended": "2026-10-14T15:06:38Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.301
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:schochet.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run a8OZmZCZrSxVTIbqP fetched 2026-10-14T13:33:59Z, $0.0500 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.023
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:schochet.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 111.648
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.032
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:schochet.com:ACwAAADnVLEBvElzsIpeBXJcnLo-2QvceFgxWFo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:schochet.com:ACwAACBh-GUB_Xbr6lhYQxyxkPZ5fS3AwMtqC9g",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:schochet.com:ACwAABXLWroBAEGgnaRqhG2R3PpKoMW2gjU-Kac",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:schochet.com:ACwAAADmPvABVYxB7vaCZaPFJhLqGgDeY85BLjs",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "li:schochet.com:ACwAAAAB5qsBhtxemDwrDnYteVBDC7z6Czr4jCI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:schochet.com:ACwAAAE0i4UBk8ph-ImPOC8_kMyljQKXxOVg2cM",
+     "reason": "label:not_target",
+     "detail": "Vice President of Acquisitions and Development"
+    },
+    {
+     "id": "li:schochet.com:ACwAAF6G8DIBd_wjcJbpEwtGJw5nLlMK2XRZFik",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:schochet.com:theresa-morris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:schochet.com:erin-nangle",
+     "reason": "label:not_target",
+     "detail": "vice president of human resources"
+    },
+    {
+     "id": "web:schochet.com:albert-rodiger",
+     "reason": "label:not_target",
+     "detail": "vice president of acquisitions and development"
+    },
+    {
+     "id": "web:schochet.com:scott-cole",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:schochet.com:angela-cruz",
+     "reason": "label:not_target",
+     "detail": "director of compliance"
+    },
+    {
+     "id": "web:schochet.com:robert-weber",
+     "reason": "label:not_target",
+     "detail": "vice president of construction management"
+    },
+    {
+     "id": "web:schochet.com:domenica-cuscina",
+     "reason": "label:not_target",
+     "detail": "portfolio manager"
+    },
+    {
+     "id": "web:schochet.com:ana-rivera",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:schochet.com:cindy-gomes",
+     "reason": "label:not_target",
+     "detail": "portfolio manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:schochet.com:ACwAAAAB5qsBhtxemDwrDnYteVBDC7z6Czr4jCI",
+     "reason": "label:company_mismatch",
+     "detail": "Schochet Consulting, LLC"
+    }
+   ],
+   "seconds": 18.335
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:schochet.com:richard-henken",
+     "reason": "merge:duplicate",
+     "detail": "li:schochet.com:ACwAAAFBKHwBV4GRgiB70VBgS2MDApm4RiwIIx0"
+    },
+    {
+     "id": "web:schochet.com:kimberly-quint",
+     "reason": "merge:duplicate",
+     "detail": "li:schochet.com:ACwAAADzeAUBXQyAHTTDJuFJb8SlrOwtR47s3Yc"
+    },
+    {
+     "id": "web:schochet.com:brian-tewksbury",
+     "reason": "merge:duplicate",
+     "detail": "li:schochet.com:ACwAAAFqWNIB4WWEatwk9yYXOk2cmgrG4zAb4q8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000948,
+  "total_usd": 0.0009,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0009,
+  "usd_per_person": 0.0002
+ },
+ "timings": {
+  "total_seconds": 131.339,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.301,
+   "linkedin": 0.023,
+   "website": 111.648,
+   "extract": 0.032,
+   "label": 18.335,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-schochet-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-schochet-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0009,
+   "by_kind": {
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000245,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "schochet.com",
+    "record_id": "c92fa570-1340-4eeb-bf2d-5d748db421a2",
+    "identity": {
+     "attio_name": "The Schochet Companies",
+     "site_name": "The Schochet Companies >",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-schochet-companies",
+     "linkedin": "https://www.linkedin.com/company/the-schochet-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.schochet.com/About-Us/Executive-Team"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

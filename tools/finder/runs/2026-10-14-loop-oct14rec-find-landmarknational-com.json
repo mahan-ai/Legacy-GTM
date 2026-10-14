@@ -1,0 +1,330 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-landmarknational-com",
+ "label": "loop-oct14rec-find-landmarknational-com",
+ "started": "2026-10-14T14:55:27Z",
+ "ended": "2026-10-14T14:56:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.07
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:landmarknational.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run aTmuyeNlph0DqHCIv fetched 2026-10-14T12:52:37Z, $0.0675 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.013
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:landmarknational.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 29.657
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 26,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:landmarknational.com:ACwAAAlRzrEBPpfD9elAhnt2ZLCRFq211kK4Lds",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:landmarknational.com:ACwAABUu7E4BZgl1Vp295CYyVoM_tdfCUjdteH8",
+     "reason": "label:not_target",
+     "detail": "Sr. Operations and Marketing Manager"
+    },
+    {
+     "id": "li:landmarknational.com:ACwAAEIHhDEB_EnZZw4y51EUyDtRjKUYXFdodAA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:landmarknational.com:ACwAAEUYyKkBV8Y0jwtmrH9RS4DCmPxPPpV6W2s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:landmarknational.com:william-imhoff",
+     "reason": "label:not_target",
+     "detail": "Executive Director of Finance"
+    },
+    {
+     "id": "web:landmarknational.com:bradley-rash",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:landmarknational.com:jessica-mercado",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:landmarknational.com:wes-chambers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:landmarknational.com:cassie-edwards",
+     "reason": "label:not_target",
+     "detail": "Human Resources Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:landmarknational.com:ACwAABgUpXcBuS6NtvilD2UhP3LA0WJfaQ9FHsg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:landmarknational.com:ACwAAAIOpqsBL0s7rnKxouqWdv1PMen7KgEhmAc",
+     "reason": "label:company_mismatch",
+     "detail": "Landmark Reatly LLC"
+    },
+    {
+     "id": "li:landmarknational.com:ACwAAAIOpqsBL0s7rnKxouqWdv1PMen7KgEhmAc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.816
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:landmarknational.com:jonathan-marcus",
+     "reason": "merge:duplicate",
+     "detail": "li:landmarknational.com:ACwAAAQC714BjhuXOZ0ETl6yt86czmSTtC0Magg"
+    },
+    {
+     "id": "li:landmarknational.com:ACwAABIr4qkBkY_WNXGKw2hjFcLYM528uHh5Zjk",
+     "reason": "merge:duplicate",
+     "detail": "li:landmarknational.com:ACwAAAZZZAUBShEOLfmacyMP-mKCupTzJIsa9Y0"
+    },
+    {
+     "id": "web:landmarknational.com:larry-busgeon",
+     "reason": "merge:duplicate",
+     "detail": "li:landmarknational.com:ACwAAAZZZAUBShEOLfmacyMP-mKCupTzJIsa9Y0"
+    },
+    {
+     "id": "li:landmarknational.com:ACwAAD9br3MBmZZ4-y8zVZNroX-dahbS8IlNUTI",
+     "reason": "merge:duplicate",
+     "detail": "li:landmarknational.com:ACwAADjbQXUBpxWko-B0NHhplWyIUiecigSZQ0I"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:landmarknational.com:ACwAABIr4qkBkY_WNXGKw2hjFcLYM528uHh5Zjk",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:landmarknational.com:ACwAAAZZZAUBShEOLfmacyMP-mKCupTzJIsa9Y0"
+    },
+    {
+     "id": "li:landmarknational.com:ACwAAD9br3MBmZZ4-y8zVZNroX-dahbS8IlNUTI",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:landmarknational.com:ACwAADjbQXUBpxWko-B0NHhplWyIUiecigSZQ0I"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000554,
+  "total_usd": 0.0006,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0006,
+  "usd_per_person": 0.0
+ },
+ "timings": {
+  "total_seconds": 48.568,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.07,
+   "linkedin": 0.013,
+   "website": 29.657,
+   "extract": 0.011,
+   "label": 17.816,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-landmarknational-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-landmarknational-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0006,
+   "by_kind": {
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000258,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "landmarknational.com",
+    "record_id": "e0c45337-3ca5-4304-a443-0b21521d61cd",
+    "identity": {
+     "attio_name": "Landmark Realty",
+     "site_name": "Landmark",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/83172963",
+     "linkedin": "https://www.linkedin.com/company/83172963",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://landmarknational.com/leadership"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing manager": 2,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing manager": 2,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 11,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

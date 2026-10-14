@@ -1,0 +1,327 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-ogdencapproperties-com",
+ "label": "loop-oct14rec-find-ogdencapproperties-com",
+ "started": "2026-10-14T15:05:22Z",
+ "ended": "2026-10-14T15:06:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.771
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:ogdencapproperties.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run eCYsvkvuRra0sx4qo fetched 2026-10-14T13:34:31Z, $0.0825 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.033
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:ogdencapproperties.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:ogdencapproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 24.621
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:ogdencapproperties.com:ACwAAEXunzsB9bjL1bGdqVyaOpe2GDMXhCcRbyk",
+     "reason": "label:not_target",
+     "detail": "Vice President of Security and Technology"
+    },
+    {
+     "id": "li:ogdencapproperties.com:ACwAAADfDTgBabalXZ6ggX98INPMe2pSTSh6ueA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ogdencapproperties.com:ACwAACW7BQcBRLDyFMqq7VtWM_Wq3wZ--49EWdg",
+     "reason": "label:not_target",
+     "detail": "Property Management Assistant"
+    },
+    {
+     "id": "li:ogdencapproperties.com:ACwAAGbp4HABknHqv0OXynm5_O9lpYbPwW8rJc8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ogdencapproperties.com:ACwAAAFrT2MBlCCN-_jHbdaCtvjAPC-jR4HunYo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ogdencapproperties.com:ACwAAAN6jm8BfCnnkl9IU4adKGemrzUutZ_1kBk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ogdencapproperties.com:ACwAAAJ66EMBLpwThD5KzRxRpqkOrt0fG7hovjs",
+     "reason": "label:title_noise",
+     "detail": "Assistant to Owner's Representative"
+    },
+    {
+     "id": "li:ogdencapproperties.com:ACwAAFKA3psBzXRzo60p49lOcQRTo0znkxnN5UY",
+     "reason": "label:not_target",
+     "detail": "Membership Operations Coordinator"
+    },
+    {
+     "id": "li:ogdencapproperties.com:ACwAAFSpDyEByeWuAkNq8fifPELWE66HBootQ0Y",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:ogdencapproperties.com:ACwAAEAb2GIBtK5GQucTaiCLoHb5nlLAIcp8cd4",
+     "reason": "label:not_target",
+     "detail": "Commerical real estate analyst"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ogdencapproperties.com:ACwAAAc0_6cB6yYAAIVjD8KmTTwQXjlEC3yzMz4",
+     "reason": "label:company_mismatch",
+     "detail": "Ogdencap prop llc"
+    },
+    {
+     "id": "li:ogdencapproperties.com:ACwAAAc0_6cB6yYAAIVjD8KmTTwQXjlEC3yzMz4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.798
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:ogdencapproperties.com:ACwAAFKcOTUBqiy3y5cylQbxNkQiFnD6nJAOlmk",
+     "reason": "merge:duplicate",
+     "detail": "li:ogdencapproperties.com:ACwAAB4RIZwB-7iRY78VoXb6v-p6Xs2H6ZIFlP8"
+    },
+    {
+     "id": "li:ogdencapproperties.com:ACwAAATcGxUBR01A08pyHm4uoeXGRGSUEhvHO7U",
+     "reason": "merge:duplicate",
+     "detail": "li:ogdencapproperties.com:ACwAACVAUzEBxD6x45qpLsHNzSYGWS2t3YXrJH8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ogdencapproperties.com:ACwAAFKcOTUBqiy3y5cylQbxNkQiFnD6nJAOlmk",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:ogdencapproperties.com:ACwAAB4RIZwB-7iRY78VoXb6v-p6Xs2H6ZIFlP8"
+    },
+    {
+     "id": "li:ogdencapproperties.com:ACwAAATcGxUBR01A08pyHm4uoeXGRGSUEhvHO7U",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:ogdencapproperties.com:ACwAACVAUzEBxD6x45qpLsHNzSYGWS2t3YXrJH8"
+    }
+   ],
+   "seconds": 0.004
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000372,
+  "total_usd": 0.0074,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0074,
+  "usd_per_person": 0.0006
+ },
+ "timings": {
+  "total_seconds": 52.227,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.771,
+   "linkedin": 0.033,
+   "website": 24.621,
+   "extract": 0.0,
+   "label": 25.798,
+   "merge": 0.004,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-ogdencapproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-ogdencapproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0074,
+   "by_kind": {
+    "exa_search": 0.007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000372,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "ogdencapproperties.com",
+    "record_id": "d42940dd-445b-47ec-be8b-8ac0090099d3",
+    "identity": {
+     "attio_name": "Ogden Cap Properties",
+     "site_name": "Ogden CAP Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ogden-cap-properties-llc",
+     "linkedin": "https://www.linkedin.com/company/ogden-cap-properties-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 25
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 2,
+     "Head of operations": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 2,
+   "Head of operations": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 13
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

@@ -1,0 +1,300 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-bridgehomes-com",
+ "label": "loop-oct14rec-find-bridgehomes-com",
+ "started": "2026-10-14T14:55:27Z",
+ "ended": "2026-10-14T14:56:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.593
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:bridgehomes.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run WE0eDVbuP45GT6ArN fetched 2026-10-14T12:52:37Z, $0.0625 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.019
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:bridgehomes.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 20.326
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:bridgehomes.com:ACwAADwoXuIBEOw_XC_mBqwtZvUERsP-AMap-zI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bridgehomes.com:ACwAAAflt8gBH96G8UxsBIBe9N_Ety2qRpTDo1g",
+     "reason": "label:not_target",
+     "detail": "VP of Marketing & Revenue Management"
+    },
+    {
+     "id": "li:bridgehomes.com:ACwAAAPX728B74qUt_NSd-LA5Q2NAsEUUnNUP2A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bridgehomes.com:ACwAADhwBs8BsdFnoDNw935DuaWrFE3Pnq1Hl_U",
+     "reason": "label:not_target",
+     "detail": "Vice President of New Construction"
+    },
+    {
+     "id": "li:bridgehomes.com:ACwAAAnlmMwBa8n0h24TTM9GUJIJGwJ2AS_AJDM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bridgehomes.com:ACwAAGJEdRkBedyVRSng7anRg6R1AprmQcU4bRU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bridgehomes.com:ACwAAAKqSvAB_0OctE1mzrpI11ETKu2-NMPbz9c",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:bridgehomes.com:ACwAAGTP5mEBcfn6ZwdKg9P4aoKO1_MXrcLWS2U",
+     "reason": "label:not_target",
+     "detail": "Client Operations Analyst"
+    },
+    {
+     "id": "li:bridgehomes.com:ACwAACvokxAB_0nXbRv_y0f2dNF-dK_RbyCtl8o",
+     "reason": "label:not_target",
+     "detail": "Senior Field Superintendent"
+    },
+    {
+     "id": "li:bridgehomes.com:ACwAABlwaowBZuxAVD-jzOx2Dq51NB_m3m-YVYg",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bridgehomes.com:ACwAADwoXuIBEOw_XC_mBqwtZvUERsP-AMap-zI",
+     "reason": "label:company_mismatch",
+     "detail": "Fort Garlic Farm LCC"
+    },
+    {
+     "id": "li:bridgehomes.com:ACwAAAK2prUBwMFhlLilFfq9T4RxOT068JDCS5A",
+     "reason": "label:company_mismatch",
+     "detail": "Bridge Homes Powered by Apollo"
+    },
+    {
+     "id": "li:bridgehomes.com:ACwAAAK2prUBwMFhlLilFfq9T4RxOT068JDCS5A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.637
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000555,
+  "total_usd": 0.0006,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0006,
+  "usd_per_person": 0.0001
+ },
+ "timings": {
+  "total_seconds": 42.575,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.593,
+   "linkedin": 0.019,
+   "website": 20.326,
+   "extract": 0.0,
+   "label": 21.637,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-bridgehomes-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-bridgehomes-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0006,
+   "by_kind": {
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000283,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bridgehomes.com",
+    "record_id": "c1e0e466-50ca-4df6-b97a-ff580cdda2e6",
+    "identity": {
+     "attio_name": "Bridge Homes",
+     "site_name": "Bridge Homes",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bridgehomes",
+     "linkedin": "https://www.linkedin.com/company/bridgehomes",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "Head of operations": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of operations": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

@@ -1,0 +1,458 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-cullinanproperties-com",
+ "label": "loop-oct14rec-find-cullinanproperties-com",
+ "started": "2026-10-14T14:55:27Z",
+ "ended": "2026-10-14T14:56:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.49
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:cullinanproperties.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run FZwwDXQ9YKSrEwRgh fetched 2026-10-14T12:52:37Z, $0.0750 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.012
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 53.568
+  },
+  {
+   "name": "extract",
+   "arrived": 26,
+   "passed": 26,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 48,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:cullinanproperties.com:ACwAAAL6lmEBD0in171b1lfs4MLpiHOTCMbUJAo",
+     "reason": "label:not_target",
+     "detail": "Vice President Marketing"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAAAWJ-TgBxllp-R9cf0BCEtLVd0jiRTbve8E",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAAAFptkEBe1vSQuS-1ylHx1bPdj3sJ6Jvthc",
+     "reason": "label:not_target",
+     "detail": "Senior Construction Manager "
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAADG9Z3MBoSimEOGRKYWStx1ojMtrf1aFY2k",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAAAHdMGYBtL60WJmBSTZbt2mn_Wnh8jz5o_U",
+     "reason": "label:not_target",
+     "detail": "EVP, Construction"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAAC0WYnsBX9e4D-JwPYxrvr1lyf2IC10xezk",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the Chief Strategy Officer & Human Resources Generalist"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAABQe_20BbQkgh28OktcpZDIE_dGioC5seRk",
+     "reason": "label:not_target",
+     "detail": "Vice President, Investments & Strategic Initiatives"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAAAAMe8MBm43nLAP16-oS4iqr4KZ3N-7Pr4s",
+     "reason": "label:not_target",
+     "detail": "Executive VP of Business Development & Investor Relations"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAAAOMKcgBqGwpjzDtCJNPUGTv62l9nfOutkc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAAAJI-_8Bhj9BAva-CujoU0yRrs5DL-VD9bw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAAGmjCRUBLprQLJL1OdGp6mhvaybJw6Z2ggc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAAAZ5Wf4B08Nwqx_SCGkQuIK7z7PQKVIc4DU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAAAWwe08Byt3YKSLb-bdu_uB2ahnSsw73x5w",
+     "reason": "label:not_target",
+     "detail": "Senior Analyst, Leasing & Tenant Coordination"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAAAp5a8QBLpfP1g42S7YZIRvNlX08KY4-VNo",
+     "reason": "label:not_target",
+     "detail": "Vice President , Development & Healthcare Division"
+    },
+    {
+     "id": "web:cullinanproperties.com:diane-cullinanoberhelman",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:cullinanproperties.com:dan-jutzi",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Development and Construction"
+    },
+    {
+     "id": "web:cullinanproperties.com:janet-frietsch",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Human Resources"
+    },
+    {
+     "id": "web:cullinanproperties.com:kristy-johns",
+     "reason": "label:not_target",
+     "detail": "Vice President, Marketing"
+    },
+    {
+     "id": "web:cullinanproperties.com:bryce-barnes",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development & Healthcare"
+    },
+    {
+     "id": "web:cullinanproperties.com:mike-cooper",
+     "reason": "label:not_target",
+     "detail": "VP, Development & Construction"
+    },
+    {
+     "id": "web:cullinanproperties.com:brian-coleman",
+     "reason": "label:not_target",
+     "detail": "VP, Construction"
+    },
+    {
+     "id": "web:cullinanproperties.com:cindy-young",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cullinanproperties.com:alyssa-houska",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:cullinanproperties.com:austin-west",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cullinanproperties.com:bobby-manalang",
+     "reason": "label:not_target",
+     "detail": "Buildings & Ground Maintenance"
+    },
+    {
+     "id": "web:cullinanproperties.com:darhanda-words",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:cullinanproperties.com:dave-utt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cullinanproperties.com:diane-briggs",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:cullinanproperties.com:jason-mcgee",
+     "reason": "label:not_target",
+     "detail": "Maintenance Engineer"
+    },
+    {
+     "id": "web:cullinanproperties.com:jill-sitter",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cullinanproperties.com:jim-testin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cullinanproperties.com:jody-diorio",
+     "reason": "label:not_target",
+     "detail": "Human Resources Coordinator"
+    },
+    {
+     "id": "web:cullinanproperties.com:kyle-essex",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cullinanproperties.com:lanie-wiley",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cullinanproperties.com:ACwAAAKqR2EBM_DUareyJVX-PLK0Qz1fU2uqliw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAACGtMtUBTLF3FnAaA4kMy1UDhG3iLxtlM5c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAABeCxpUBgP_3XrmIDcAugZ4IPQdO6S8yJFA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:cullinanproperties.com:ACwAAAJI-_8Bhj9BAva-CujoU0yRrs5DL-VD9bw",
+     "reason": "label:company_mismatch",
+     "detail": "e and e investments"
+    },
+    {
+     "id": "web:cullinanproperties.com:ginger-benz",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:cullinanproperties.com:eric-okleshen",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 30.481
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:cullinanproperties.com:ginger-benz",
+     "reason": "merge:duplicate",
+     "detail": "li:cullinanproperties.com:ACwAAAKqR2EBM_DUareyJVX-PLK0Qz1fU2uqliw"
+    },
+    {
+     "id": "web:cullinanproperties.com:wayne-wozniak",
+     "reason": "merge:duplicate",
+     "detail": "li:cullinanproperties.com:ACwAAAE8IWkBJCdmNnMkHTqSdvzukw7oXbpeKEY"
+    },
+    {
+     "id": "web:cullinanproperties.com:maria-popetoliopoulos",
+     "reason": "merge:duplicate",
+     "detail": "li:cullinanproperties.com:ACwAAAFoVfEB4QPmnisG4QnIY4L6gmXTamtM0PE"
+    },
+    {
+     "id": "web:cullinanproperties.com:eric-okleshen",
+     "reason": "merge:duplicate",
+     "detail": "li:cullinanproperties.com:ACwAABeCxpUBgP_3XrmIDcAugZ4IPQdO6S8yJFA"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000952,
+  "total_usd": 0.001,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.001,
+  "usd_per_person": 0.0001
+ },
+ "timings": {
+  "total_seconds": 84.58,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.49,
+   "linkedin": 0.012,
+   "website": 53.568,
+   "extract": 0.027,
+   "label": 30.481,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-cullinanproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-cullinanproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.001,
+   "by_kind": {
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000498,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cullinanproperties.com",
+    "record_id": "e07e87d8-51d5-4b78-b85f-b58b6b1244a4",
+    "identity": {
+     "attio_name": "Cullinan Properties",
+     "site_name": "Cullinan Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cullinan-properties",
+     "linkedin": "https://www.linkedin.com/company/cullinan-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 22
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://cullinanproperties.com/team/"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 2,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 2,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "linkedin": 4,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

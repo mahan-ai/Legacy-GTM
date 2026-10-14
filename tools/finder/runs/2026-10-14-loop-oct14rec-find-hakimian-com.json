@@ -1,0 +1,328 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-hakimian-com",
+ "label": "loop-oct14rec-find-hakimian-com",
+ "started": "2026-10-14T14:59:38Z",
+ "ended": "2026-10-14T15:00:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.362
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:hakimian.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run o0LMqyiN0hapBlQcM fetched 2026-10-14T13:30:38Z, $0.0450 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.028
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:hakimian.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 54.201
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:hakimian.com:ACwAAD1mhSIB5cHGzDZIiod44ibwygsvXx2iVtk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hakimian.com:ACwAAAiPEvMBqfqS5Cs45Laki3mH-FmIJK12DuI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hakimian.com:ACwAAEI0wmIBA3W1H87iZfgjAc-iM2LQ2dNrwZs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hakimian.com:ACwAABJmX-MBoFmoVLTMPfMYN_8UYNaDFUHQzKE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hakimian.com:ACwAAFhuI7MB3zcxrgAatat8Nc58L_6Etd5cFb4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hakimian.com:rex-hakimian",
+     "reason": "label:not_target",
+     "detail": "Executive Director, Acquisition & Finance"
+    },
+    {
+     "id": "web:hakimian.com:shawn-hakimian",
+     "reason": "label:not_target",
+     "detail": "Executive Director, Marketing and Sales"
+    },
+    {
+     "id": "web:hakimian.com:adam-hakimian",
+     "reason": "label:not_target",
+     "detail": "Executive Director, Construction & Planning"
+    },
+    {
+     "id": "web:hakimian.com:kevin-gorjian",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Marketing & Design"
+    },
+    {
+     "id": "web:hakimian.com:michael-hakimian",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Construction"
+    },
+    {
+     "id": "web:hakimian.com:jay-hakimian",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Design & Construction"
+    },
+    {
+     "id": "web:hakimian.com:edwin-fernandez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hakimian.com:ACwAABxjWmUB02PrrRbW7VBAy6EmqC9tiNMHHwo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hakimian.com:ACwAAAasnEQBvFkPXRrtJIxhTYq8bkeEjQjBEkc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.591
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:hakimian.com:ACwAAB8wioIB4a5mKdMMLFYUaWcOixVgRI7v1WM",
+     "reason": "merge:duplicate",
+     "detail": "li:hakimian.com:ACwAAAM2m-AB3eAJd6OfPLmTqa6ndMooHP9gbiQ"
+    },
+    {
+     "id": "web:hakimian.com:joe-hakimian",
+     "reason": "merge:duplicate",
+     "detail": "li:hakimian.com:ACwAACOmyEgBfYoUi_emRw9U-2YjDYHfp6jkooE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hakimian.com:ACwAAB8wioIB4a5mKdMMLFYUaWcOixVgRI7v1WM",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:hakimian.com:ACwAAAM2m-AB3eAJd6OfPLmTqa6ndMooHP9gbiQ"
+    },
+    {
+     "id": "li:hakimian.com:ACwAACOmyEgBfYoUi_emRw9U-2YjDYHfp6jkooE",
+     "reason": "merge:name_variant",
+     "detail": "Joe Hakimian (web:hakimian.com:joe-hakimian)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000959,
+  "total_usd": 0.008,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.008,
+  "usd_per_person": 0.0016
+ },
+ "timings": {
+  "total_seconds": 80.201,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.362,
+   "linkedin": 0.028,
+   "website": 54.201,
+   "extract": 0.019,
+   "label": 25.591,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-hakimian-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-hakimian-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.008,
+   "by_kind": {
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000361,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hakimian.com",
+    "record_id": "c22b8ad6-bec4-4b5b-b88f-0b25cd4a0d39",
+    "identity": {
+     "attio_name": "The Hakimian Organization",
+     "site_name": "The Hakimian Organization",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-hakimian-organization",
+     "linkedin": "https://www.linkedin.com/company/the-hakimian-organization",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.hakimian.com/?page=bios"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "website": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

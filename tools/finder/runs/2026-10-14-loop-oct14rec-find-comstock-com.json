@@ -1,0 +1,359 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-comstock-com",
+ "label": "loop-oct14rec-find-comstock-com",
+ "started": "2026-10-14T14:55:27Z",
+ "ended": "2026-10-14T14:56:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.634
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:comstock.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run NybdfKIPhZ6Ni8ish fetched 2026-10-14T12:52:37Z, $0.1100 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:comstock.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 18.011
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:comstock.com:ACwAADWPR-sBNMCY692YkiU58vr5XROXbxAhFf8",
+     "reason": "label:not_target",
+     "detail": "IT Support Specialist I"
+    },
+    {
+     "id": "li:comstock.com:ACwAABW6B3kBQR4N6DMvzcxig-fgojFK0Xjd7Ts",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:comstock.com:ACwAAA4P6r4B8ma8hB4aI6EHyqrAbI1R7GoUaFA",
+     "reason": "label:not_target",
+     "detail": "Vice President and Head of Information Technology"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAo-wmkBUpF1QcHXjHDlkY7LJFzDvWraKp8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAVHVm0BYkbydY0V8qBfJfWLoRzmjwtzoqk",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAGPCusBTC31eo3MgUPHa-m8Ap-8xra8RpI",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAK4_2kB2jO78wf2fshIRZo0KWcO8xnQCok",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Development"
+    },
+    {
+     "id": "li:comstock.com:ACwAABDebOQBwByyZhf6Aeqccfvjp3UUhAAO_Tw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAEbbCUBsb0aAgoc1MfpeLTharzksYDv0fQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAFu-DQBczkJCy5d_2VU3v3liSfdl-gXqQc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAEF1mABS7dyer-BwEYHFpm48N6PGKwIqmY",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Accounting & Finance"
+    },
+    {
+     "id": "li:comstock.com:ACwAADY1s8UBvfnShLMC34PcQKeVeDq0rRYXLno",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAq-WvYBKIiPuv1fJ-c2aTR552EnKzT8LQE",
+     "reason": "label:not_target",
+     "detail": "Lead Engineer 3"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAWU_g0BtDYDLsoor1zjcAnt3uKmaYXiiU4",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Acquisitions and Capital Markets"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAbg0Z4Bn-R8re7sUhdGj76zxczy85SjtkQ",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Property and Asset Management"
+    },
+    {
+     "id": "li:comstock.com:ACwAAEeUxn0BaYwY-Wx7PSppRddqPZNPQEEBAvU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:comstock.com:ACwAAETksa4BB9I3GdPmM643643epiY7dyJY-aA",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "li:comstock.com:ACwAAB63IU4BMZFUCmnGqkqgV3c4UhdOwU1EljQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:comstock.com:ACwAACGsNzkBReEx4GB0MTRDcPTSk_2cyUzFEK0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAEEbM8BO__Tfk78RYWo6fr0vELroIIHXwc",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant, Property Accounting & Treasury Operations "
+    },
+    {
+     "id": "li:comstock.com:ACwAAFGeQx8Bs0EX6iNDL5LxKtcew6lBWOh1DX8",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:comstock.com:ACwAAAFu-DQBczkJCy5d_2VU3v3liSfdl-gXqQc",
+     "reason": "label:company_mismatch",
+     "detail": "Comstock Holdings & DCS Real Estate Investments"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAJI0NMBRkTbXyvqs-fzx_qhlTfdzKjFlIM",
+     "reason": "label:company_mismatch",
+     "detail": "Comstock"
+    },
+    {
+     "id": "li:comstock.com:ACwAAAJI0NMBRkTbXyvqs-fzx_qhlTfdzKjFlIM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 26.113
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000465,
+  "total_usd": 0.0005,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.0005,
+  "usd_per_person": 0.0
+ },
+ "timings": {
+  "total_seconds": 44.769,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.634,
+   "linkedin": 0.01,
+   "website": 18.011,
+   "extract": 0.0,
+   "label": 26.113,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-comstock-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-comstock-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0005,
+   "by_kind": {
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000362,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "comstock.com",
+    "record_id": "c5ba34e0-5bf0-45e6-9458-a98efcdde6ae",
+    "identity": {
+     "attio_name": "Comstock Companies",
+     "site_name": "Comstock Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/comstockcompanies",
+     "linkedin": "https://www.linkedin.com/company/comstockcompanies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 36
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 15,
+    "people_banked": 15,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 2,
+     "Head of operations": 2,
+     "Leasing manager": 4,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 15,
+   "banked": 15,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 2,
+   "Head of operations": 2,
+   "Leasing manager": 4,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 15
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

@@ -1,0 +1,301 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-excelsiorcomm-com",
+ "label": "loop-oct14rec-find-excelsiorcomm-com",
+ "started": "2026-10-14T15:03:14Z",
+ "ended": "2026-10-14T15:04:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.202
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:excelsiorcomm.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run o2dHXDVfgm5f37vJP fetched 2026-10-14T13:32:38Z, $0.0275 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.028
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.799
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.028
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:excelsiorcomm.com:ACwAAA9GwnYBry1mclDpdvtAj7jSfJbOUF3Y-Jc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:excelsiorcomm.com:ami-notis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:excelsiorcomm.com:ittay-mendelson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:excelsiorcomm.com:seth-field",
+     "reason": "label:not_target",
+     "detail": "Director of Finance and Accounting"
+    },
+    {
+     "id": "web:excelsiorcomm.com:aaron-chasen",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:excelsiorcomm.com:john-laclair",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:excelsiorcomm.com:cathy-craft",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:excelsiorcomm.com:erin-lessner",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:excelsiorcomm.com:carol-fox",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:excelsiorcomm.com:kara-kowalski",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:excelsiorcomm.com:wayne-lessner",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:excelsiorcomm.com:ryley-phoenix",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:excelsiorcomm.com:kelly-rivera",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:excelsiorcomm.com:lydia-santiago",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:excelsiorcomm.com:rebecca-townsend",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 20.629
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000725,
+  "total_usd": 0.0007,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0007,
+  "usd_per_person": 0.0003
+ },
+ "timings": {
+  "total_seconds": 55.686,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.202,
+   "linkedin": 0.028,
+   "website": 33.799,
+   "extract": 0.028,
+   "label": 20.629,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-excelsiorcomm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-excelsiorcomm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0007,
+   "by_kind": {
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000244,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "excelsiorcomm.com",
+    "record_id": "c0482546-f25e-4f42-898b-46a88da830c6",
+    "identity": {
+     "attio_name": "Excelsior Communities",
+     "site_name": "Excelsior Communities",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/excelsior-communities",
+     "linkedin": "https://www.linkedin.com/company/excelsior-communities",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.excelsiorcomm.com/about-us"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

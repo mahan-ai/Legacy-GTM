@@ -1,0 +1,534 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-crawfordhoying-com",
+ "label": "loop-oct14rec-find-crawfordhoying-com",
+ "started": "2026-10-14T14:56:24Z",
+ "ended": "2026-10-14T14:57:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.034
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:crawfordhoying.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run nDglbsuSM4yq0Lnwh fetched 2026-10-14T12:53:19Z, $0.2275 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.014
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.59
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "xr:crawfordhoying.com:1",
+     "reason": "extract:title_not_near_name",
+     "detail": "Bob Hoying / Principals"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 84,
+   "passed": 35,
+   "stopped": [
+    {
+     "id": "li:crawfordhoying.com:ACwAAALsyTsB2l3sk_AasBHlcRNY-gdA1Q86Rk4",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Marketing and Communications"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAACFMeqsB8fjzXh6DX46j5BSxN7b1w2rR6CY",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Finance"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAACQm48oBABUWuOTuyjyOxoS8gf9lOW80z-I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAACFqoeABQAsmfdGcd8WNiJ4m5mae0QjytVw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAA09iWEBTdaO_rDharkoNCiEyM07RZjISJg",
+     "reason": "label:not_target",
+     "detail": "Sr. Vice President, Accounting"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAATJdC4BzTiUYgrlOVDyKjVRN_RoAI5wsY8",
+     "reason": "label:not_target",
+     "detail": "District Property Manager - Cincinnati"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAocRj4BjzL9eC1uQCp_ReVNpbveRgAGGA8",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Asset Management"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAEcNx4BjO-Lp8TsvokMysucrsHbeRnnFEQ",
+     "reason": "label:not_target",
+     "detail": "Vice President of Commercial Property Management"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAADIZU4IBsegIblbEvfNl0uLaht92vwE8osc",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Human Resources"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAABZDW64B4Asr1tkFRFRJ-hWt61bVnxEy8Qc",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President of Information Technology"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAjkvKgBEWdE93q2-LOp-YoOEkmPK30ctjo",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAECfkEBjnYRiLmC23rRHAJmBjQm98C1hEI",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Industrial Development"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAE6kQsBGE1grUz29FY6s8WHekwp86Q2sOE",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President of Talent Acquisition"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAABNFlmcB8u7NUQ4sojJMfPuggoS9eL-uSGs",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAACERsasBUM6QWd9BMFpewL9SqyzBrDSxldk",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President of Finance"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAACTmokBX4yeMI8aKvNO6eI-PARh1AC9DoE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAABbOsosBwH13bHHRu5QYobgdelScq62I0SY",
+     "reason": "label:not_target",
+     "detail": "Vice President of Corporate Accounting"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAC9jklgBJRDamVaNEHcimvvu-JnUG4LAx50",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Accounting"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAI5xZoBHAPWxyloD3rvMUC9TF6zJ1uzGuY",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Development and Design"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAABfG2x0BiWtZMkiwTGor7MynpTY2tPTlg5c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAALeujABmQh2Dd_Kiuq0Emkc0cM8I5isGmU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAABpE04BqejK9ocv9rPJKUzbzyTkTIYNtuA",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Legal Affairs"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAACfcvisBPNOhOVnydlIQxua9MuecHrD7IL8",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAC4V5KkBayIi0YBgawK1Lb7LjIqhYKt2VEw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Real Estate Development"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAaaKA0BEaNtCflGMBBCZwvUb_p9sdDjdc0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Real Estate Development"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAA7EGhMBpO9DWbkdoydJl9ABXRLNFAS2z6U",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Property Management"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAE3fRQwBezF9TQh3zjGiModnbKmc67sif2M",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management Facilities"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAIIaI8B--sjtBPumugZsod8s3cZ4I3H9ZE",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Marketing"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAA5D7pIB-ed_nepHVMhlE7o5f7aUt793_9Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAmc5sABat9lk665RV1b1wCHDL4ysUZSQ5g",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAADRj0BsBMY7RBf4A_2ij_DrzOmUlfu1iQ3M",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAABMLOpIBlyzroVi96Dmd8WjDYRJMMey03ys",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Real Estate Development"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAA4zKWsBbEpQRmBrh7kcyLP28GNLz9IZfQw",
+     "reason": "label:title_noise",
+     "detail": "HR Business Partner - Benefits & Compensation"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAARcGJUBij33RV4zTytL9IQm4iytLmiXogs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAKxL74BhGiRTMYCrKBoqLSI9E8xM8D9b6A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAACva4gMBTMWRvbfL_ilPD638mm5vccSCaZ8",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President of Treasury Management"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAEKtTHYBVRxwHZGw0lKI4w5iFqVZMUfvTNs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAACFPYBUBB-DurG2ZRqFAmQuPhsuFZu7to78",
+     "reason": "label:not_target",
+     "detail": "Vice President Real Estate Development"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAKue4UB8bMr9jHePwe1KNDZmJWzHyTvwA8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Real Estate Development"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAACabdVABnhAMigmhigBbbVIB938caoRGF6M",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAraWDMBD_9ozQTtk8qhFuNS3-s8mG8WnxI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAmdFL4BCf7Ch5jOsTBCCclETRQX9b_q75A",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAALYNdkBWKlKVxy6yK-6NY5p-vXRTSSFf9c",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President of Property Accounting"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAACU5z8YBQ7frHIter-IlF4A86cL6IjlX-c4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAFbI9i4BxfY0E-NhHoXW48rQhdfFi_FWTL8",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management- Facilities"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAFw-avYBAQQnPd-VpyX3JWh1m1F4CySoggk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAF6fzccBuM2FffYUxRodrhEO-xUUM2RPQBQ",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAACN49SoBcVcazHfPfPu9kZ35A5_5s3CUgD0",
+     "reason": "label:not_target",
+     "detail": "Community Manager III"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAFMpbkBHisldmd17Hw5gRe0KHYMrZWyJf4",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:crawfordhoying.com:ACwAAAFNBJEB_TNwcruVXQiLB6KxEZlG_lmaHzQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:crawfordhoying.com:brent-crawford",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 33.808
+  },
+  {
+   "name": "merge",
+   "arrived": 35,
+   "passed": 31,
+   "stopped": [
+    {
+     "id": "li:crawfordhoying.com:ACwAAAGZzTcBkyXtWNzSIiMMxI27O5r8R0JC_IE",
+     "reason": "merge:duplicate",
+     "detail": "li:crawfordhoying.com:ACwAAAHRH2gB6Lltg9j8rk3vxYFr7of9xPQCE7E"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAFzkf4BLPCeuI6cjQgORfSvns4m_BoaVRo",
+     "reason": "merge:duplicate",
+     "detail": "li:crawfordhoying.com:ACwAAAHRH2gB6Lltg9j8rk3vxYFr7of9xPQCE7E"
+    },
+    {
+     "id": "web:crawfordhoying.com:brent-crawford",
+     "reason": "merge:duplicate",
+     "detail": "li:crawfordhoying.com:ACwAAAHRH2gB6Lltg9j8rk3vxYFr7of9xPQCE7E"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAACGBkfABppYN-8mTraPRkqEnvGhftZAzWPY",
+     "reason": "merge:duplicate",
+     "detail": "li:crawfordhoying.com:ACwAABv49i8B8KnxFrcxwEDuWEf5eHX_Nz3eZo8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:crawfordhoying.com:ACwAAAGZzTcBkyXtWNzSIiMMxI27O5r8R0JC_IE",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:crawfordhoying.com:ACwAAAHRH2gB6Lltg9j8rk3vxYFr7of9xPQCE7E"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAAAFzkf4BLPCeuI6cjQgORfSvns4m_BoaVRo",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:crawfordhoying.com:ACwAAAHRH2gB6Lltg9j8rk3vxYFr7of9xPQCE7E"
+    },
+    {
+     "id": "li:crawfordhoying.com:ACwAACGBkfABppYN-8mTraPRkqEnvGhftZAzWPY",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:crawfordhoying.com:ACwAABv49i8B8KnxFrcxwEDuWEf5eHX_Nz3eZo8"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 31,
+   "passed": 31,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000782,
+  "total_usd": 0.0008,
+  "accounts_searched": 1,
+  "people": 31,
+  "usd_per_account": 0.0008,
+  "usd_per_person": 0.0
+ },
+ "timings": {
+  "total_seconds": 68.455,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.034,
+   "linkedin": 0.014,
+   "website": 32.59,
+   "extract": 0.008,
+   "label": 33.808,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-crawfordhoying-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-crawfordhoying-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0008,
+   "by_kind": {
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000535,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "crawfordhoying.com",
+    "record_id": "dc4e49a1-4e02-4287-81d4-7c5bb3731403",
+    "identity": {
+     "attio_name": "Crawford Hoying",
+     "site_name": "Crawford Hoying",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/crawford-hoying",
+     "linkedin": "https://www.linkedin.com/company/crawford-hoying",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 83
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.crawfordhoying.com/about"
+    ],
+    "people_found": 31,
+    "people_banked": 31,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of leasing": 2,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 20
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 31,
+   "banked": 31,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of leasing": 2,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 20
+  },
+  "found_via_counts": {
+   "linkedin": 30,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

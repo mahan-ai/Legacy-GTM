@@ -1,0 +1,378 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-shannonpropertymanagement-com",
+ "label": "loop-oct14rec-find-shannonpropertymanagement-com",
+ "started": "2026-10-14T15:04:04Z",
+ "ended": "2026-10-14T15:05:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.894
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:shannonpropertymanagement.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run 6UtvdTfn3gJaFhjrd fetched 2026-10-14T13:33:06Z, $0.0325 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.02
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:shannonpropertymanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 60.882
+  },
+  {
+   "name": "extract",
+   "arrived": 24,
+   "passed": 24,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.677
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:shannonpropertymanagement.com:ACwAAAPbHLYBINiaEUIRrQ_3b1Oad2jv3HZUj6g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:shannonpropertymanagement.com:ACwAAB0UwUYBvGtN1a65fA5ekYcHm-rWgUfOaeY",
+     "reason": "label:not_target",
+     "detail": "Sr. Leasing and Operations Manager"
+    },
+    {
+     "id": "li:shannonpropertymanagement.com:ACwAAC0yxbsBLbJlvzRncf0yEiFrP8jImaAx-hY",
+     "reason": "label:not_target",
+     "detail": "Sr. Maintenance & Operations Manager"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:amy-shannon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:rebecka-lecieleci",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:anna-amaya",
+     "reason": "label:not_target",
+     "detail": "Human Resources Manager"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:shaye-hendrix",
+     "reason": "label:not_target",
+     "detail": "Sr. Leasing and Operations Manager"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:anthony-velasquez",
+     "reason": "label:not_target",
+     "detail": "Sr. Maintenance and Operations Manager"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:sabranae-guidry",
+     "reason": "label:not_target",
+     "detail": "Sr. Property Manager"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:luis-montoya",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:olivia-petee",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:erik-finchler",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:hilda-cuervas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:josu-gonzalez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:alejandro-herrero",
+     "reason": "label:not_target",
+     "detail": "Senior Maintenance Coordinator"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:nereida-nerypila",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:alma-cristino",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:samantha-reyes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:ireri-sarauz",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:mirla-ojeda",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordination Manager"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:david-mancera",
+     "reason": "label:not_target",
+     "detail": "Lead Inspector/Estimator"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:arnie-moreno",
+     "reason": "label:not_target",
+     "detail": "Maintenance Team"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:milton-mendieta",
+     "reason": "label:not_target",
+     "detail": "Maintenance Team"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:luis-abad",
+     "reason": "label:not_target",
+     "detail": "Maintenance Team"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:shannonpropertymanagement.com:ACwAAAPbHLYBINiaEUIRrQ_3b1Oad2jv3HZUj6g",
+     "reason": "label:company_mismatch",
+     "detail": "Shannon Property Services"
+    }
+   ],
+   "seconds": 18.113
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:shannonpropertymanagement.com:steven-shannon",
+     "reason": "merge:duplicate",
+     "detail": "li:shannonpropertymanagement.com:ACwAAAZNpwoBwQ98Fltmu8kLXbFT9oJcvF-W_W8"
+    },
+    {
+     "id": "web:shannonpropertymanagement.com:greg-shannon",
+     "reason": "merge:duplicate",
+     "detail": "li:shannonpropertymanagement.com:ACwAABSzjHsBVrALJbzI0fSFkh_S54CqS5E9Xew"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:shannonpropertymanagement.com:ACwAABSzjHsBVrALJbzI0fSFkh_S54CqS5E9Xew",
+     "reason": "merge:name_variant",
+     "detail": "Greg Shannon (web:shannonpropertymanagement.com:greg-shannon)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001174,
+  "total_usd": 0.0012,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0012,
+  "usd_per_person": 0.0004
+ },
+ "timings": {
+  "total_seconds": 81.587,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.894,
+   "linkedin": 0.02,
+   "website": 60.882,
+   "extract": 0.677,
+   "label": 18.113,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-shannonpropertymanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-shannonpropertymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0012,
+   "by_kind": {
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000261,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "shannonpropertymanagement.com",
+    "record_id": "e2fd2e9c-1fff-4299-8142-eb74f0718d61",
+    "identity": {
+     "attio_name": "Shannon Property Management",
+     "site_name": "Shannon Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/shannon-property-management",
+     "linkedin": "https://www.linkedin.com/company/shannon-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://shannonpropertymanagement.com/about-us"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

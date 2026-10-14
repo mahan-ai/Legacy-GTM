@@ -1,0 +1,285 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-pghnexus-com",
+ "label": "loop-oct14rec-find-pghnexus-com",
+ "started": "2026-10-14T15:04:44Z",
+ "ended": "2026-10-14T15:05:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.07
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:pghnexus.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run w7dzh1vhHFbB4uhDL fetched 2026-10-14T13:34:31Z, $0.0450 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.031
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:pghnexus.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 23.569
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:pghnexus.com:ACwAAFmthhEBoDN-aNs8S3WvxvgW0-ZO4xviv98",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:pghnexus.com:ACwAABwkFRQBZgqwH9Vp2sjKL0HzRYVrAmuZAzg",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pghnexus.com:ACwAAAAuqKMBOBJtelYTisyRN4Au3x8lzOt38a0",
+     "reason": "label:company_mismatch",
+     "detail": "Nexus Real Estate Development Services"
+    },
+    {
+     "id": "li:pghnexus.com:ACwAAAAuqKMBOBJtelYTisyRN4Au3x8lzOt38a0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pghnexus.com:ACwAAAAASeQB6EAeEBlY-hMIUIDeXMh5Qhww8eM",
+     "reason": "label:company_mismatch",
+     "detail": "Nexus Real Estate Advisors"
+    },
+    {
+     "id": "li:pghnexus.com:ACwAAAAASeQB6EAeEBlY-hMIUIDeXMh5Qhww8eM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pghnexus.com:ACwAAG7boTEBGKR2F5IHw7Wzaj1jChtMQ2t4gLU",
+     "reason": "label:company_mismatch",
+     "detail": "Nexus Real Estate Ads"
+    },
+    {
+     "id": "li:pghnexus.com:ACwAAG7boTEBGKR2F5IHw7Wzaj1jChtMQ2t4gLU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pghnexus.com:ACwAACWnFjgBvN3foj8NbMCLLYSN7LZLZm3hLZQ",
+     "reason": "label:company_mismatch",
+     "detail": "Nexus Real Estate Services"
+    },
+    {
+     "id": "li:pghnexus.com:ACwAACWnFjgBvN3foj8NbMCLLYSN7LZLZm3hLZQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.375
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000381,
+  "total_usd": 0.0004,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0004,
+  "usd_per_person": 0.0001
+ },
+ "timings": {
+  "total_seconds": 41.046,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.07,
+   "linkedin": 0.031,
+   "website": 23.569,
+   "extract": 0.0,
+   "label": 16.375,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-pghnexus-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-pghnexus-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0004,
+   "by_kind": {
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000219,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pghnexus.com",
+    "record_id": "dfad8b3b-bb17-4c49-a8f0-8ef4f1fa1cc2",
+    "identity": {
+     "attio_name": "Nexus Real Estate",
+     "site_name": "Nexus Real Estate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pghnexus",
+     "linkedin": "https://www.linkedin.com/company/pghnexus",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

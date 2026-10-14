@@ -1,0 +1,474 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-trlawing-com",
+ "label": "loop-oct14rec-find-trlawing-com",
+ "started": "2026-10-14T14:56:12Z",
+ "ended": "2026-10-14T14:57:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.966
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:trlawing.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run 4undFK2ZuYagbA5XO fetched 2026-10-14T12:53:19Z, $0.0400 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.013
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:trlawing.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 66.966
+  },
+  {
+   "name": "extract",
+   "arrived": 38,
+   "passed": 38,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.162
+  },
+  {
+   "name": "label",
+   "arrived": 46,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:trlawing.com:ACwAAAJSVT8BEVj5DIwU834YVEoynMpKVEP23GM",
+     "reason": "label:not_target",
+     "detail": "Accounting Specialist"
+    },
+    {
+     "id": "li:trlawing.com:ACwAAAgFpU0BmprrAy7SwM70WjNsVM5paGBphAU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:trlawing.com:ACwAAAFmO5cBKUeUk8Rlqcv6YAo9s3mydNSPpEY",
+     "reason": "label:not_target",
+     "detail": "Officer & Property Manager"
+    },
+    {
+     "id": "li:trlawing.com:ACwAACPwfdoBaEA2dgiudOe5d3PcM-piRY1ynHM",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:trlawing.com:ACwAABqPjxcBRG2OEuM_PVEqLvpyMMEcICttjmk",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:trlawing.com:brenda-armstrong",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:trlawing.com:yvonne-fitzsimmons",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:trlawing.com:thad-tedgantt",
+     "reason": "label:not_target",
+     "detail": "SENIOR PROPERTY MANAGER"
+    },
+    {
+     "id": "web:trlawing.com:avery-knightrempson",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER/EVICTIONS"
+    },
+    {
+     "id": "web:trlawing.com:donald-manley",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:trlawing.com:marie-markhammikuleza",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER/EVICTIONS"
+    },
+    {
+     "id": "web:trlawing.com:sallie-myrick",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER (Charlotte/Albemarle)"
+    },
+    {
+     "id": "web:trlawing.com:sylvia-newton",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:trlawing.com:debbie-philbeck",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER (Shelby)"
+    },
+    {
+     "id": "web:trlawing.com:jeff-philbeck",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER (Shelby)"
+    },
+    {
+     "id": "web:trlawing.com:amy-preslar",
+     "reason": "label:not_target",
+     "detail": "Property Manager (Albemarle)"
+    },
+    {
+     "id": "web:trlawing.com:amber-stroupcollins",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER (Shelby)"
+    },
+    {
+     "id": "web:trlawing.com:micah-whittle",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER"
+    },
+    {
+     "id": "web:trlawing.com:nica-bridges",
+     "reason": "label:not_target",
+     "detail": "ASST. PROPERTY MANAGER (Shelby)"
+    },
+    {
+     "id": "web:trlawing.com:thomas-dacier",
+     "reason": "label:not_target",
+     "detail": "ASST. PROPERTY MANAGER"
+    },
+    {
+     "id": "web:trlawing.com:gena-houckhorton",
+     "reason": "label:not_target",
+     "detail": "ASST. PROPERTY MANAGER"
+    },
+    {
+     "id": "web:trlawing.com:gloria-love",
+     "reason": "label:not_target",
+     "detail": "ASST. PROPERTY MANAGER"
+    },
+    {
+     "id": "web:trlawing.com:kim-osburn",
+     "reason": "label:not_target",
+     "detail": "ASST. PROPERTY MANAGER (Albemarle)"
+    },
+    {
+     "id": "web:trlawing.com:brylee-powell",
+     "reason": "label:not_target",
+     "detail": "ASST. PROPERTY MANAGER (Shelby)"
+    },
+    {
+     "id": "web:trlawing.com:stacy-barker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trlawing.com:matthew-frey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trlawing.com:carl-joseph",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trlawing.com:sherry-keller",
+     "reason": "label:not_target",
+     "detail": "ACCOUNTING SUPERVISOR"
+    },
+    {
+     "id": "web:trlawing.com:dianna-reel",
+     "reason": "label:not_target",
+     "detail": "ACCOUNTING ASSISTANT/SECURITY DEPOSITS"
+    },
+    {
+     "id": "web:trlawing.com:cynthia-brownlee",
+     "reason": "label:not_target",
+     "detail": "MAINTENANCE FACILITATOR"
+    },
+    {
+     "id": "web:trlawing.com:edmund-deas",
+     "reason": "label:not_target",
+     "detail": "MAINTENANCE SUPERVISOR"
+    },
+    {
+     "id": "web:trlawing.com:tom-rempson",
+     "reason": "label:not_target",
+     "detail": "MAINTENANCE SUPERVISOR (Shelby)"
+    },
+    {
+     "id": "web:trlawing.com:dave-weldon",
+     "reason": "label:not_target",
+     "detail": "MAINTENANCE FACILITATOR (Shelby)"
+    },
+    {
+     "id": "web:trlawing.com:debbie-burns",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:trlawing.com:mary-jofowler",
+     "reason": "label:not_target",
+     "detail": "HUMAN RESOURCES/PAYROLL"
+    },
+    {
+     "id": "web:trlawing.com:ashley-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:trlawing.com:ACwAAADcXEEBBAZNfEoGBfbb5s-nP5d1T-HNMx8",
+     "reason": "label:company_mismatch",
+     "detail": "TR Lawing Realty, Inc"
+    },
+    {
+     "id": "li:trlawing.com:ACwAAADcXEEBBAZNfEoGBfbb5s-nP5d1T-HNMx8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:trlawing.com:ACwAAAgFpU0BmprrAy7SwM70WjNsVM5paGBphAU",
+     "reason": "label:company_mismatch",
+     "detail": "Dwight Lawing Realty"
+    },
+    {
+     "id": "li:trlawing.com:ACwAACWlyxEB2XuyE8zL4Zac_VxI3_gH1hF9eL8",
+     "reason": "label:company_mismatch",
+     "detail": "TR Lawing Realty, Inc"
+    },
+    {
+     "id": "li:trlawing.com:ACwAACWlyxEB2XuyE8zL4Zac_VxI3_gH1hF9eL8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:trlawing.com:ACwAAA17snYB-1uT_7AHDlK4yr_30RrpjMTGxAc",
+     "reason": "label:company_mismatch",
+     "detail": "TR Lawing Realty, Inc"
+    },
+    {
+     "id": "li:trlawing.com:ACwAAA17snYB-1uT_7AHDlK4yr_30RrpjMTGxAc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:trlawing.com:thomas-lawing",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:trlawing.com:dottie-ciarrocchi",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 26.407
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:trlawing.com:jonah-brown",
+     "reason": "merge:duplicate",
+     "detail": "li:trlawing.com:ACwAACWlyxEB2XuyE8zL4Zac_VxI3_gH1hF9eL8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:trlawing.com:david-cunningham",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/davideacunningham"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001481,
+  "total_usd": 0.0015,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0015,
+  "usd_per_person": 0.0002
+ },
+ "timings": {
+  "total_seconds": 94.515,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.966,
+   "linkedin": 0.013,
+   "website": 66.966,
+   "extract": 0.162,
+   "label": 26.407,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-trlawing-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-trlawing-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0015,
+   "by_kind": {
+    "llm_extract": 0.0011,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000413,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "trlawing.com",
+    "record_id": "c114d4a0-9458-451a-ab9e-704bf1e22672",
+    "identity": {
+     "attio_name": "T.r. Lawing Realty",
+     "site_name": "T.R. Lawing Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/tr-lawing-realty-inc",
+     "linkedin": "https://www.linkedin.com/company/tr-lawing-realty-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.trlawing.com/our-team"
+    ],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 6,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

@@ -1,0 +1,269 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-unitedresidentialproperties-com",
+ "label": "loop-oct14rec-find-unitedresidentialproperties-com",
+ "started": "2026-10-14T15:03:22Z",
+ "ended": "2026-10-14T15:04:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.938
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:unitedresidentialproperties.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run rpC9PSQXyoY0jc3eB fetched 2026-10-14T13:32:38Z, $0.0375 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.032
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:unitedresidentialproperties.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:unitedresidentialproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 27.65
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:unitedresidentialproperties.com:perry-lloyd",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF MAINTENANCE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:unitedresidentialproperties.com:henry-persons",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.395
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:unitedresidentialproperties.com:shannon-walton",
+     "reason": "merge:duplicate",
+     "detail": "li:unitedresidentialproperties.com:ACwAAAOPEtQBce-0RzvepRmQ6phmZNSwpLIXEac"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:unitedresidentialproperties.com:ACwAAAOPEtQBce-0RzvepRmQ6phmZNSwpLIXEac",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAOPEtQBce-0RzvepRmQ6phmZNSwpLIXEac -> https://www.linkedin.com/in/shannon-walton-384bb517"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000479,
+  "total_usd": 0.0075,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0075,
+  "usd_per_person": 0.0009
+ },
+ "timings": {
+  "total_seconds": 39.023,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.938,
+   "linkedin": 0.032,
+   "website": 27.65,
+   "extract": 0.006,
+   "label": 10.395,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-unitedresidentialproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-unitedresidentialproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0075,
+   "by_kind": {
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000132,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "unitedresidentialproperties.com",
+    "record_id": "ebe369e5-b0b6-4a9f-b5bc-a52aa8e1f388",
+    "identity": {
+     "attio_name": "United Residential Properties",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/united-residential-properties",
+     "linkedin": "https://www.linkedin.com/company/united-residential-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.unitedresidentialproperties.com/about-us/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

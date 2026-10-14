@@ -1,0 +1,265 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-axisresidential-com",
+ "label": "loop-oct14rec-find-axisresidential-com",
+ "started": "2026-10-14T15:02:11Z",
+ "ended": "2026-10-14T15:02:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.432
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:axisresidential.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run dwayI7IyechwaamRf fetched 2026-10-14T13:31:48Z, $0.0700 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.026
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:axisresidential.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 14.191
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:axisresidential.com:ACwAADeiSzoBNCXtR2xVGYIEozsfhINHRMB-RN8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:axisresidential.com:ACwAAF2gCYcBxpmAJK5nzoOKgWWXxeqWGriYAIc",
+     "reason": "label:not_target",
+     "detail": "Sales And Marketing Specialist"
+    },
+    {
+     "id": "li:axisresidential.com:ACwAADyMDpQBHWMm2WHmsFy5ZylM69ASFGbvRQg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:axisresidential.com:ACwAAE9mW-YBUR--Pdx19POmx5m1v0rQefRYZGk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:axisresidential.com:ACwAACmiB4kB6l9wCft58cH_jIJ5Wi6MZqsKKEw",
+     "reason": "label:not_target",
+     "detail": "Human Resources Generalist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:axisresidential.com:ACwAACY3nYkBe7UE6vgdeH6d9MqfEMc16jlTw9Y",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 22.253
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000396,
+  "total_usd": 0.0004,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.0004,
+  "usd_per_person": 0.0
+ },
+ "timings": {
+  "total_seconds": 36.902,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.432,
+   "linkedin": 0.026,
+   "website": 14.191,
+   "extract": 0.0,
+   "label": 22.253,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-axisresidential-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-axisresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0004,
+   "by_kind": {
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000266,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "axisresidential.com",
+    "record_id": "c11fee64-8d64-44b6-8a30-d269a0660cd6",
+    "identity": {
+     "attio_name": "Axis-Residential",
+     "site_name": "Axis-Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/axis-residential",
+     "linkedin": "https://www.linkedin.com/company/axis-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 20
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 15,
+    "people_banked": 15,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 2,
+     "Leasing agent": 12
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 15,
+   "banked": 15,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 2,
+   "Leasing agent": 12
+  },
+  "found_via_counts": {
+   "linkedin": 15
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

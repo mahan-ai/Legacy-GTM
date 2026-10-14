@@ -1,0 +1,265 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-collegetowncommunities-com",
+ "label": "loop-oct14rec-find-collegetowncommunities-com",
+ "started": "2026-10-14T15:06:20Z",
+ "ended": "2026-10-14T15:06:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.021
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:collegetowncommunities.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run e2LMOjYkdC06Z3pCH fetched 2026-10-14T13:36:15Z, $0.0375 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.027
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:collegetowncommunities.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.424
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:collegetowncommunities.com:ACwAAEHsrKQBH4O4DGLEe7NMFXBQhFkVkUsok5I",
+     "reason": "label:not_target",
+     "detail": "Community Manager "
+    },
+    {
+     "id": "li:collegetowncommunities.com:ACwAAEe5MQwB67yY5rqBzlwpILaHU6gWu4MLMSk",
+     "reason": "label:not_target",
+     "detail": "Community Assistant"
+    },
+    {
+     "id": "li:collegetowncommunities.com:ACwAABrRDAQBjzGrPZte32cCqI7N3g9BEaQxJ9o",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:collegetowncommunities.com:ACwAABrRDAQBjzGrPZte32cCqI7N3g9BEaQxJ9o",
+     "reason": "label:company_mismatch",
+     "detail": "Hineni Group Digital LLC"
+    }
+   ],
+   "seconds": 6.021
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:collegetowncommunities.com:ACwAAE6c9RMBNi5BZB7Diio3k80ZY7oZfxkXO-8",
+     "reason": "merge:duplicate",
+     "detail": "li:collegetowncommunities.com:ACwAADhXtIcB2mhJA_GJuBLu1dliQqLwvmeuJJc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:collegetowncommunities.com:ACwAAE6c9RMBNi5BZB7Diio3k80ZY7oZfxkXO-8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:collegetowncommunities.com:ACwAADhXtIcB2mhJA_GJuBLu1dliQqLwvmeuJJc"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000298,
+  "total_usd": 0.0003,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0003,
+  "usd_per_person": 0.0001
+ },
+ "timings": {
+  "total_seconds": 29.493,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.021,
+   "linkedin": 0.027,
+   "website": 22.424,
+   "extract": 0.0,
+   "label": 6.021,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-collegetowncommunities-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-collegetowncommunities-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0003,
+   "by_kind": {
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 7.6e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "collegetowncommunities.com",
+    "record_id": "c3315b88-5e4a-4b56-ac7e-e895d67efdfd",
+    "identity": {
+     "attio_name": "College Town Communities",
+     "site_name": "College Town Communities",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/college-town-communities",
+     "linkedin": "https://www.linkedin.com/company/college-town-communities",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

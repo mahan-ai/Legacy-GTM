@@ -1,0 +1,300 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-firstrealtymgt-com",
+ "label": "loop-oct14rec-find-firstrealtymgt-com",
+ "started": "2026-10-14T15:03:53Z",
+ "ended": "2026-10-14T15:04:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.006
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:firstrealtymgt.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run Lbgr6UQK6HHgknkEF fetched 2026-10-14T13:32:38Z, $0.0775 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.032
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:firstrealtymgt.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.385
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:firstrealtymgt.com:ACwAAAH_-3kBHSYSFiIrs9G1wCPT2W3rI_5bZ04",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAAAMtZKkBdsBN7sfiRkxO9oLeiaxX2g9_bd4",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAAAZrx_UBXiqkExSSLzxuTi7j5viKgoqfebs",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the Senior Vice President/PropertyManagements"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAACjbeBEBHWixODTTzSfOejNp2Cdcf2ZjP0I",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAAAHCqlABsCrdP677yuQyqUVYsHrwwkvWt_Y",
+     "reason": "label:not_target",
+     "detail": "Senior Maintenance Manager - Apartment Operations"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAAAQmp1EBoPL-rYUZbgM2tfwE4iVqJC9Om10",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAABsJ7lsBm-kwy03i-zua2WVH-5BMeU4FeWk",
+     "reason": "label:not_target",
+     "detail": "Leasing & Assistant Property Manager"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAAAjLwE8BTip1z1NRddPaJY9IBJdyTl6JSk0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAAEJNpLcBc8CFDbCXrBTLgS6RgM79xsiT6eM",
+     "reason": "label:not_target",
+     "detail": "Operations Maintenance Specialist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:firstrealtymgt.com:ACwAABRlqpkBv0xX36RKWU9SQHWDaGEK4UdAc6w",
+     "reason": "label:company_mismatch",
+     "detail": "First Realty Managment"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAABRlqpkBv0xX36RKWU9SQHWDaGEK4UdAc6w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAAAinySgB2WMo72S5CoMKN-RAU12P6pfWKxU",
+     "reason": "label:company_mismatch",
+     "detail": "First Realty Management Group, Inc."
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAAAinySgB2WMo72S5CoMKN-RAU12P6pfWKxU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.614
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000518,
+  "total_usd": 0.0005,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0005,
+  "usd_per_person": 0.0
+ },
+ "timings": {
+  "total_seconds": 49.037,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.006,
+   "linkedin": 0.032,
+   "website": 22.385,
+   "extract": 0.0,
+   "label": 25.614,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-firstrealtymgt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-firstrealtymgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0005,
+   "by_kind": {
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000336,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "firstrealtymgt.com",
+    "record_id": "e12e3099-f8cf-44d2-9898-9b5778035b21",
+    "identity": {
+     "attio_name": "First Realty Management",
+     "site_name": "First Realty Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/first-realty-management",
+     "linkedin": "https://www.linkedin.com/company/first-realty-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 23
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 2,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 2,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin": 14
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

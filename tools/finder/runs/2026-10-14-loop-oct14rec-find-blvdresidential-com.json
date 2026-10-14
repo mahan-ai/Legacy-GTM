@@ -1,0 +1,383 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-blvdresidential-com",
+ "label": "loop-oct14rec-find-blvdresidential-com",
+ "started": "2026-10-14T15:05:18Z",
+ "ended": "2026-10-14T15:06:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.062
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:blvdresidential.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run 4EVQ49swMb6IsSzKZ fetched 2026-10-14T13:34:31Z, $0.0600 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.021
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:blvdresidential.com",
+     "reason": "website:fetch_errors",
+     "detail": "13"
+    },
+    {
+     "id": "site:blvdresidential.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 41.965
+  },
+  {
+   "name": "extract",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.045
+  },
+  {
+   "name": "label",
+   "arrived": 39,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:blvdresidential.com:ACwAAABAh44BuEzZcQD-b0UqN3kMdXSUqiK7e-U",
+     "reason": "label:not_target",
+     "detail": "Residential Real Estate Agent"
+    },
+    {
+     "id": "li:blvdresidential.com:ACwAABosMBMBwPTt02kKoFfqYOYxO9DH8VdEHjM",
+     "reason": "label:title_noise",
+     "detail": "Human Resources Business Partner"
+    },
+    {
+     "id": "li:blvdresidential.com:ACwAAAGjDIMBCG9weeFlthyirwPIgluCphZRsJM",
+     "reason": "label:title_noise",
+     "detail": "Human Resources Business Partner"
+    },
+    {
+     "id": "li:blvdresidential.com:ACwAAAOq56wBgkMM9G7jVNKjMZV0BZ07Hern6Co",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:blvdresidential.com:ACwAADAmPSoBLQwzZz5zHNHx2gtJfJ9YiMA1zxw",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:scott-cattaneo",
+     "reason": "label:not_target",
+     "detail": "Director, Accounting & Admin Services"
+    },
+    {
+     "id": "web:blvdresidential.com:michael-mencaccy",
+     "reason": "label:not_target",
+     "detail": "Director of Construction, Maintenance"
+    },
+    {
+     "id": "web:blvdresidential.com:mindy-wiidanen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:blvdresidential.com:lentice-carter",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:blvdresidential.com:amy-dockendorf",
+     "reason": "label:not_target",
+     "detail": "Strategy & Marketing Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:sabrina-cosentino",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:irish-delfin",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:jacob-nelson",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:pamela-petersen",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:ivy-preston",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:linly-smith",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:jennifer-gutierrez",
+     "reason": "label:not_target",
+     "detail": "Associate Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:claudine-hileman",
+     "reason": "label:not_target",
+     "detail": "Associate Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:amy-nunes",
+     "reason": "label:not_target",
+     "detail": "Associate Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:candace-cook",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:sarah-greco",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:brittany-green",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:ana-huntley",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:blvdresidential.com:lydia-shoff",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:blvdresidential.com:cody-blanc",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:blvdresidential.com:selena-gillette",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 16.222
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:blvdresidential.com:scott-mencaccy",
+     "reason": "merge:duplicate",
+     "detail": "li:blvdresidential.com:ACwAAAQiVekBd6mMyNa_qwDakFvWKPVQqRCJmNk"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000912,
+  "total_usd": 0.0079,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0079,
+  "usd_per_person": 0.0006
+ },
+ "timings": {
+  "total_seconds": 58.315,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.062,
+   "linkedin": 0.021,
+   "website": 41.965,
+   "extract": 0.045,
+   "label": 16.222,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-blvdresidential-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-blvdresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0079,
+   "by_kind": {
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000206,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "blvdresidential.com",
+    "record_id": "b52422ac-2b86-4584-8fad-aa5a8df83d66",
+    "identity": {
+     "attio_name": "Blvd Residential",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/blvdres",
+     "linkedin": "https://www.linkedin.com/company/blvdres",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.blvdresidential.com/leadership-team/"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 2,
+     "Leasing manager": 3,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 2,
+   "Leasing manager": 3,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 10,
+   "website": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

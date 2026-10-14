@@ -1,0 +1,281 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-reedypropertygroup-com",
+ "label": "loop-oct14rec-find-reedypropertygroup-com",
+ "started": "2026-10-14T14:57:52Z",
+ "ended": "2026-10-14T14:58:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.856
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:reedypropertygroup.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run K84GBHrlfDR6gaHqo fetched 2026-10-14T13:30:00Z, $0.0450 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.026
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:reedypropertygroup.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:reedypropertygroup.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 29.43
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:reedypropertygroup.com:ACwAAALYEhwBERAeoihhBGDW4AsWw7Tvi_Sn4tA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:reedypropertygroup.com:ACwAAD8WRZYBkyJUPcQ-g5u5ApRY83olxp1D-Fo",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "li:reedypropertygroup.com:ACwAAAFHa9kBY-rUDtSYtoqD_3dupAbRxdPMrDQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:reedypropertygroup.com:ACwAABQwLcABK0eR6of2fO3p3ioq_BhPBE6XkM0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:reedypropertygroup.com:ACwAAAtA9qgBuqEhA_-euQkYCBipLf40oWojUvk",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:reedypropertygroup.com:ACwAAADV92oBjdAkFKRgVp0kNfhFza2d8oLK6wA",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:reedypropertygroup.com:ACwAAALYEhwBERAeoihhBGDW4AsWw7Tvi_Sn4tA",
+     "reason": "label:company_mismatch",
+     "detail": "Reedy Property Consultants, Inc"
+    },
+    {
+     "id": "li:reedypropertygroup.com:ACwAAFq0qMgBp7Ptavx9K_NNDH86PE99K3GOozQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.767
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000325,
+  "total_usd": 0.0073,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0073,
+  "usd_per_person": 0.0015
+ },
+ "timings": {
+  "total_seconds": 51.079,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.856,
+   "linkedin": 0.026,
+   "website": 29.43,
+   "extract": 0.0,
+   "label": 20.767,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-reedypropertygroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-reedypropertygroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0073,
+   "by_kind": {
+    "exa_search": 0.007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000325,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "reedypropertygroup.com",
+    "record_id": "e1abfc49-7b6e-4fa0-bb65-d7cda8e64ae5",
+    "identity": {
+     "attio_name": "Reedy Property Group",
+     "site_name": "Reedy Property Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/reedy-property-group",
+     "linkedin": "https://www.linkedin.com/company/reedy-property-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

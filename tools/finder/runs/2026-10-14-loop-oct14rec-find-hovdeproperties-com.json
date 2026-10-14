@@ -1,0 +1,478 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-hovdeproperties-com",
+ "label": "loop-oct14rec-find-hovdeproperties-com",
+ "started": "2026-10-14T14:57:29Z",
+ "ended": "2026-10-14T14:59:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.067
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:hovdeproperties.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run U2cmf0gfdYn6JOdLR fetched 2026-10-14T12:55:42Z, $0.0375 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.011
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 62.951
+  },
+  {
+   "name": "extract",
+   "arrived": 48,
+   "passed": 48,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.062
+  },
+  {
+   "name": "label",
+   "arrived": 55,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:hovdeproperties.com:ACwAAAiXP2YBhdIsXoHiR7d-izufCdB9sNPnRaQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hovdeproperties.com:ACwAAAD9gs8B1Dt4TZqHqeIZIdCbcpZ1ubsFvUQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hovdeproperties.com:amanda-umhoefer",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:hovdeproperties.com:andrew-hovde",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:andrew-rynning",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hovdeproperties.com:ben-fawcett",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:hovdeproperties.com:chris-shumway",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities and Engineering"
+    },
+    {
+     "id": "web:hovdeproperties.com:chuck-lawrence",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:clint-murray",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hovdeproperties.com:constance-akale",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hovdeproperties.com:cristian-crespo",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:hovdeproperties.com:cynthia-evinrude",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hovdeproperties.com:danae-marsh",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:dave-herboek",
+     "reason": "label:not_target",
+     "detail": "Facilities Maintenance Technician"
+    },
+    {
+     "id": "web:hovdeproperties.com:edwin-santiago",
+     "reason": "label:not_target",
+     "detail": "Lead Technician"
+    },
+    {
+     "id": "web:hovdeproperties.com:elisa-jungkans",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:ellen-poole",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:erik-burns",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hovdeproperties.com:hannah-schaenzer",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:hovdeproperties.com:isaac-testa",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:jessica-wagner",
+     "reason": "label:not_target",
+     "detail": "Area Property Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:jessica-zebell",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:joseph-gohagen",
+     "reason": "label:not_target",
+     "detail": "Facilities Maintenance Technician"
+    },
+    {
+     "id": "web:hovdeproperties.com:joseph-young",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:hovdeproperties.com:julia-melzer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hovdeproperties.com:karen-steffes",
+     "reason": "label:not_target",
+     "detail": "Family Office Accountant"
+    },
+    {
+     "id": "web:hovdeproperties.com:kermit-bergs",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:hovdeproperties.com:lucia-gomez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:mark-yochens",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:hovdeproperties.com:michael-gardner",
+     "reason": "label:not_target",
+     "detail": "Facilities Engineer"
+    },
+    {
+     "id": "web:hovdeproperties.com:michael-maskalunas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hovdeproperties.com:michael-wroblewski",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:hovdeproperties.com:mick-conrad",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hovdeproperties.com:morgan-garske",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:nataraj-hauser",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hovdeproperties.com:onyxxander-olmstead",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:hovdeproperties.com:rick-wirth",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:hovdeproperties.com:ryan-williamson",
+     "reason": "label:not_target",
+     "detail": "Lead Technician"
+    },
+    {
+     "id": "web:hovdeproperties.com:sean-scholl",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:steve-hovde",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:hovdeproperties.com:tammy-dain",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:taylor-erdman",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:hovdeproperties.com:zachary-wells",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hovdeproperties.com:ACwAAA5p8UgBs3A0Exmv2U7xvYMHao0_AvNVO7I",
+     "reason": "label:company_mismatch",
+     "detail": "Hovde Property Maintenance, LLC"
+    },
+    {
+     "id": "li:hovdeproperties.com:ACwAAA5p8UgBs3A0Exmv2U7xvYMHao0_AvNVO7I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 29.747
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:hovdeproperties.com:randy-guenther",
+     "reason": "merge:duplicate",
+     "detail": "li:hovdeproperties.com:ACwAAAQUefIBfKLq773NKfqNDQtkDxSsNSu3r6E"
+    },
+    {
+     "id": "web:hovdeproperties.com:ethan-schwenker",
+     "reason": "merge:duplicate",
+     "detail": "li:hovdeproperties.com:ACwAAAX0o80BiKaxpu5b9dawv_gPWpe5P30tluo"
+    },
+    {
+     "id": "web:hovdeproperties.com:lauren-ott",
+     "reason": "merge:duplicate",
+     "detail": "li:hovdeproperties.com:ACwAACI2oikBjO9e4ORtUBtjyDbRFx5DWcIWgp4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hovdeproperties.com:ACwAAAQUefIBfKLq773NKfqNDQtkDxSsNSu3r6E",
+     "reason": "merge:name_variant",
+     "detail": "Randy Guenther (web:hovdeproperties.com:randy-guenther)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00116,
+  "total_usd": 0.0012,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0012,
+  "usd_per_person": 0.0001
+ },
+ "timings": {
+  "total_seconds": 97.839,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 5.067,
+   "linkedin": 0.011,
+   "website": 62.951,
+   "extract": 0.062,
+   "label": 29.747,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-hovdeproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-hovdeproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0012,
+   "by_kind": {
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000414,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hovdeproperties.com",
+    "record_id": "e9bb0851-5cf4-49e0-9e43-2d6bc3958006",
+    "identity": {
+     "attio_name": "Hovde Properties",
+     "site_name": "Hovde Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hovde-properties",
+     "linkedin": "https://www.linkedin.com/company/hovde-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://hovdeproperties.com/our-team/"
+    ],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 4,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

@@ -1,0 +1,451 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-redpeak-com",
+ "label": "loop-oct14rec-find-redpeak-com",
+ "started": "2026-10-14T14:55:27Z",
+ "ended": "2026-10-14T14:57:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.768
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:redpeak.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run 8aRHpoJqPvVlPRzcQ fetched 2026-10-14T12:52:37Z, $0.0925 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.012
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 66.25
+  },
+  {
+   "name": "extract",
+   "arrived": 20,
+   "passed": 20,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.057
+  },
+  {
+   "name": "label",
+   "arrived": 49,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:redpeak.com:ACwAAACMuwYBwLQxafhstQd6xaknD0X69rMLcPw",
+     "reason": "label:not_target",
+     "detail": "Director, People Operations"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAAFXsKoBCPsok3oEMeMys_EhWPVJQz5B0v4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:redpeak.com:ACwAABhLpCsBb7OA3c_0Y9CQGdcmnEUZ1RY7iMQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAB95uA0BI5brzKBH88xuUXYAn4dgsoD_NF8",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAAQwB1sBRGA6y0Jj2i3GReM29xEnF0mFAGs",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "li:redpeak.com:ACwAABczXpYB5lR__YPbdDOWIWl6MK4DKoXBhjE",
+     "reason": "label:not_target",
+     "detail": "Property Accounting Manager"
+    },
+    {
+     "id": "li:redpeak.com:ACwAABIJdOgBhNZtYY-N4CB0bEjP3FssFTM2aD0",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:redpeak.com:ACwAABSdXbQBxhpFhj_aBhc4ye9CLsDEbcNJlMo",
+     "reason": "label:not_target",
+     "detail": "Operations Property Manager"
+    },
+    {
+     "id": "li:redpeak.com:ACwAACwo4vsBZiZchI-h_79HCJzK8HVHrBvSack",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAAxNMVoB6cS3pR1gzOT7l_rrxPcFKAsJR2k",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAB8N7_ABu4eQn4FDOyxqajl-8RMJ2SNfSmw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAALcG78BJ5vighvoG_oDsJ3qDGSe_e9_Umw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAAkUEPEBIvEVNAN1hvb4buZj6QCXgNBIsWg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:redpeak.com:ACwAACnlyHoBRzBb98kcJRpIzEW2bmxzXv3ntQo",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAEi1_dUBg9YCStuIc6H9KDB_UChlzHJNVX4",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAGtCZHcBSPry2770vS15OtG6IBDmuX31MPM",
+     "reason": "label:not_target",
+     "detail": "Marketing agency "
+    },
+    {
+     "id": "web:redpeak.com:ali-cole",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:redpeak.com:nick-courchaine",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:redpeak.com:amber-hildebrand",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:redpeak.com:jammie-bandor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:redpeak.com:geoff-roth",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:redpeak.com:kailey-hassanwolff",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:redpeak.com:jayde-kelley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:redpeak.com:lori-snider",
+     "reason": "label:not_target",
+     "detail": "Director of People Operations"
+    },
+    {
+     "id": "web:redpeak.com:cody-conklin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:redpeak.com:asra-naseer",
+     "reason": "label:not_target",
+     "detail": "Human Resources Manager"
+    },
+    {
+     "id": "web:redpeak.com:shaun-stansall",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities Management"
+    },
+    {
+     "id": "web:redpeak.com:chelsea-fredell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:redpeak.com:brian-lynch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:redpeak.com:daniel-peterson",
+     "reason": "label:not_target",
+     "detail": "Manager of Maintenance Systems and Process"
+    },
+    {
+     "id": "web:redpeak.com:andy-frick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:redpeak.com:leslie-parker",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:redpeak.com:mariah-cue",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:redpeak.com:ACwAAAFXsKoBCPsok3oEMeMys_EhWPVJQz5B0v4",
+     "reason": "label:company_mismatch",
+     "detail": "ReGen Lab"
+    },
+    {
+     "id": "li:redpeak.com:ACwAABIJdOgBhNZtYY-N4CB0bEjP3FssFTM2aD0",
+     "reason": "label:company_mismatch",
+     "detail": "RedPeak Wellness"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAAxNMVoB6cS3pR1gzOT7l_rrxPcFKAsJR2k",
+     "reason": "label:company_mismatch",
+     "detail": "RedPeak Technologies"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAB8N7_ABu4eQn4FDOyxqajl-8RMJ2SNfSmw",
+     "reason": "label:company_mismatch",
+     "detail": "Redpeak Marketing and Advertising pvt ltd"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAALcG78BJ5vighvoG_oDsJ3qDGSe_e9_Umw",
+     "reason": "label:company_mismatch",
+     "detail": "RedPeak Properties"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAAEBKhYBxnByUJBbN0d4SXzxURgMmJg4_ak",
+     "reason": "label:company_mismatch",
+     "detail": "RedPeak Properties"
+    },
+    {
+     "id": "li:redpeak.com:ACwAAAEBKhYBxnByUJBbN0d4SXzxURgMmJg4_ak",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:redpeak.com:ACwAADooyDkBNECH6Exm2frhxgBeo_sFzCgddxM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 51.285
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:redpeak.com:faith-aids",
+     "reason": "merge:duplicate",
+     "detail": "li:redpeak.com:ACwAAAJQmCIBnH9meWlIX5gVcH5jp1ifyZo57BA"
+    },
+    {
+     "id": "web:redpeak.com:craig-kalman",
+     "reason": "merge:duplicate",
+     "detail": "li:redpeak.com:ACwAAAMrcqQBL9RsRP4aQwb86vork_qXUnrLrLA"
+    },
+    {
+     "id": "web:redpeak.com:josh-foley",
+     "reason": "merge:duplicate",
+     "detail": "li:redpeak.com:ACwAAAG0-qcBQoYKftttSUOrhEr5-U-uZrqS-FY"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001506,
+  "total_usd": 0.0015,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0015,
+  "usd_per_person": 0.0001
+ },
+ "timings": {
+  "total_seconds": 118.373,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.768,
+   "linkedin": 0.012,
+   "website": 66.25,
+   "extract": 0.057,
+   "label": 51.285,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-redpeak-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-redpeak-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0015,
+   "by_kind": {
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0009
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 19,
+    "distinct_rows": 19,
+    "batches": 1,
+    "answered": 19,
+    "retried": 0,
+    "usd": 0.000878,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "redpeak.com",
+    "record_id": "bc5b7161-9345-444e-a186-d2bdf7b26fa3",
+    "identity": {
+     "attio_name": "Redpeak",
+     "site_name": "RedPeak",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/redpeak",
+     "linkedin": "https://www.linkedin.com/company/redpeak",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 29
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://redpeak.com/our-team/"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin": 10,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

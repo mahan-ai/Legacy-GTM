@@ -1,0 +1,334 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-madisonapartmentgroup-com",
+ "label": "loop-oct14rec-find-madisonapartmentgroup-com",
+ "started": "2026-10-14T14:56:14Z",
+ "ended": "2026-10-14T14:57:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.076
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:madisonapartmentgroup.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run ORIIlSwrxql4FmwQF fetched 2026-10-14T12:53:19Z, $0.1000 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.031
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:madisonapartmentgroup.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:madisonapartmentgroup.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 31.383
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.032
+  },
+  {
+   "name": "label",
+   "arrived": 41,
+   "passed": 33,
+   "stopped": [
+    {
+     "id": "li:madisonapartmentgroup.com:ACwAAC_mDnsBx6AvsKHRh7OyGHY4U77kp7fTKus",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:madisonapartmentgroup.com:ACwAABFvEJ4BxppxhunN2gxrPyAe4irYm3YjCMA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:madisonapartmentgroup.com:john-spaeder",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:madisonapartmentgroup.com:dawn-jackson",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:madisonapartmentgroup.com:fred-brown",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:madisonapartmentgroup.com:allison-strickland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:madisonapartmentgroup.com:richard-garcia",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:madisonapartmentgroup.com:bethany-glass",
+     "reason": "label:not_target",
+     "detail": "Training Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:madisonapartmentgroup.com:ACwAAAFXfpYBvoUzV-BdpEOkenvLDApEDI-Gg04",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:madisonapartmentgroup.com:ACwAAA7EUTgBQvanamRvvg0Yi9nhkJU9lwguEKk",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:madisonapartmentgroup.com:ACwAAA7I_T4BgD1-RrO38YjZ4nSH6NeA8Lmx3-s",
+     "reason": "label:company_mismatch",
+     "detail": "Madison Apartment Home Group - Madison Spring Woods"
+    },
+    {
+     "id": "li:madisonapartmentgroup.com:ACwAAA7I_T4BgD1-RrO38YjZ4nSH6NeA8Lmx3-s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:madisonapartmentgroup.com:ACwAAAZUITYB7YZ-CnCFsjAZT6hJ2o8GeYMsRT8",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "web:madisonapartmentgroup.com:christine-murray",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 37.084
+  },
+  {
+   "name": "merge",
+   "arrived": 33,
+   "passed": 31,
+   "stopped": [
+    {
+     "id": "web:madisonapartmentgroup.com:jean-merenda",
+     "reason": "merge:duplicate",
+     "detail": "li:madisonapartmentgroup.com:ACwAAAG4pcoB2ezcel54G1lsfd8Pl9JMblUd6M0"
+    },
+    {
+     "id": "web:madisonapartmentgroup.com:joe-mullen",
+     "reason": "merge:duplicate",
+     "detail": "li:madisonapartmentgroup.com:ACwAAAY1x-YB4qaic_pwbf9lwDcahtBlbuuhedk"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:madisonapartmentgroup.com:ACwAAAY1x-YB4qaic_pwbf9lwDcahtBlbuuhedk",
+     "reason": "merge:name_variant",
+     "detail": "Joe Mullen (web:madisonapartmentgroup.com:joe-mullen)"
+    }
+   ],
+   "seconds": 0.003
+  },
+  {
+   "name": "cap",
+   "arrived": 31,
+   "passed": 31,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000966,
+  "total_usd": 0.008,
+  "accounts_searched": 1,
+  "people": 31,
+  "usd_per_account": 0.008,
+  "usd_per_person": 0.0003
+ },
+ "timings": {
+  "total_seconds": 69.609,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.076,
+   "linkedin": 0.031,
+   "website": 31.383,
+   "extract": 0.032,
+   "label": 37.084,
+   "merge": 0.003,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-madisonapartmentgroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-madisonapartmentgroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.008,
+   "by_kind": {
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000563,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "madisonapartmentgroup.com",
+    "record_id": "b6dc61fc-e4a5-4390-9a5d-e61e66ea1f80",
+    "identity": {
+     "attio_name": "Madison Apartment Group",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/madison-apartment-group",
+     "linkedin": "https://www.linkedin.com/company/madison-apartment-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 32
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.madisonapartmentgroup.com/managementteam"
+    ],
+    "people_found": 31,
+    "people_banked": 31,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 7,
+     "Leasing manager": 3,
+     "Leasing agent": 18
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 31,
+   "banked": 31,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 7,
+   "Leasing manager": 3,
+   "Leasing agent": 18
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 28,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

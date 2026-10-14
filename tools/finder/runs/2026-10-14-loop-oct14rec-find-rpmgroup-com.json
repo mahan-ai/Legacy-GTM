@@ -1,0 +1,462 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-rpmgroup-com",
+ "label": "loop-oct14rec-find-rpmgroup-com",
+ "started": "2026-10-14T15:00:48Z",
+ "ended": "2026-10-14T15:02:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.848
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:rpmgroup.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run rkM65Bel4s23hg4NW fetched 2026-10-14T13:31:25Z, $0.0675 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.031
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 63.601
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.042
+  },
+  {
+   "name": "label",
+   "arrived": 37,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:rpmgroup.com:ACwAAAKAbg4BJPmFvoyZF-3KGKdjzqVCAAWHDic",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAX57YMBKGB0TnKgcMaexNq78gqTW9USBng",
+     "reason": "label:not_target",
+     "detail": "Commercial Sales Associate"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAD2i6QsBlYKeeP4rgzKOu-GtDarRihz4T6k",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAFR8esBD3VcsepG7nTtrjzP7B6q_FvVg4Q",
+     "reason": "label:not_target",
+     "detail": "Commercial Real Estate Agent"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAADDMnEB7vb16b1KOakxG5hY1JrEhTshWg8",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAeERMgBDj8KN5azlQPllXjCjnzsQWnBeBo",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAMeDA4BZKqL7_7R7c0lw6VWaeQYs8-2Lkc",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAFYdv0Bab3WeJGOqnvKJvzGbDE8oT5acYU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAF7w_oEB33BZK4zyz87KP1gUUr1gkvNyt9w",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAABfto_oB9MTRCIG2KvXbC7OxzV6BsPeoxTQ",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAjY5ucB9NBoFNCkTWp5roRU6uuwS-eWPTQ",
+     "reason": "label:not_current",
+     "detail": "Past President"
+    },
+    {
+     "id": "web:rpmgroup.com:caroline-otwell",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing & Brand Strategy"
+    },
+    {
+     "id": "web:rpmgroup.com:fred-perkins",
+     "reason": "label:board_or_advisor",
+     "detail": "Strategic Advisor"
+    },
+    {
+     "id": "web:rpmgroup.com:john-markbogar",
+     "reason": "label:not_target",
+     "detail": "Commercial Research Analyst"
+    },
+    {
+     "id": "web:rpmgroup.com:tom-cole",
+     "reason": "label:not_target",
+     "detail": "Commercial Sales & Leasing"
+    },
+    {
+     "id": "web:rpmgroup.com:john-lindsey",
+     "reason": "label:not_target",
+     "detail": "Commercial Sales & Leasing"
+    },
+    {
+     "id": "web:rpmgroup.com:padgett-mangan",
+     "reason": "label:not_target",
+     "detail": "Commercial Sales & Leasing"
+    },
+    {
+     "id": "web:rpmgroup.com:andy-newberg",
+     "reason": "label:not_target",
+     "detail": "Commercial Sales & Leasing"
+    },
+    {
+     "id": "web:rpmgroup.com:kyle-patton",
+     "reason": "label:not_target",
+     "detail": "Commercial Sales & Leasing"
+    },
+    {
+     "id": "web:rpmgroup.com:andrea-faulkner",
+     "reason": "label:not_target",
+     "detail": "Director of Commercial Property Management"
+    },
+    {
+     "id": "web:rpmgroup.com:vicki-brown",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager - Freeway Medical Building"
+    },
+    {
+     "id": "web:rpmgroup.com:william-gilbert",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician - Freeway Medical Building"
+    },
+    {
+     "id": "web:rpmgroup.com:fui-ocloo",
+     "reason": "label:not_target",
+     "detail": "Condominium Association Coordinator - RPM Management"
+    },
+    {
+     "id": "web:rpmgroup.com:lanett-detar",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager - Prospect Building"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rpmgroup.com:ACwAAAHW6zABxY50EKqiVa_K0oB88IMTuoZqztE",
+     "reason": "label:company_mismatch",
+     "detail": "Coldwell Banker RPM Group"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAHW6zABxY50EKqiVa_K0oB88IMTuoZqztE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAeERMgBDj8KN5azlQPllXjCjnzsQWnBeBo",
+     "reason": "label:company_mismatch",
+     "detail": "Partners Real Estate Group "
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAejpZsBNSjXfLQjQe3kyRicELLXGZHtDxI",
+     "reason": "label:company_mismatch",
+     "detail": "Rector Phillips Morse"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAejpZsBNSjXfLQjQe3kyRicELLXGZHtDxI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAMeDA4BZKqL7_7R7c0lw6VWaeQYs8-2Lkc",
+     "reason": "label:company_mismatch",
+     "detail": "STARCADE Family Amusement Centre"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAF7w_oEB33BZK4zyz87KP1gUUr1gkvNyt9w",
+     "reason": "label:company_mismatch",
+     "detail": "Advent Bioceuticals llp"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAA52-3MBQ_hP_cF7KuP_M06TJPrSAI3Z8Cw",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAIa8xMBxzKT_Rmi_oAKi2TeJpNpSsFTbZU",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAJZ3I8Bans3Bp9L_JN9i2Gexl4GRKesKXk",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAANCLh8BMGDOqZcCNvGN3huFkZ7Md2tJ8Bs",
+     "reason": "label:company_mismatch",
+     "detail": "Rector Phillips Morse"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAANCLh8BMGDOqZcCNvGN3huFkZ7Md2tJ8Bs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAZwuccBqLhBLIjke4bijMm6x1xWooKLKr4",
+     "reason": "label:company_mismatch",
+     "detail": "Rector Phillips Morse"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAZwuccBqLhBLIjke4bijMm6x1xWooKLKr4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:rpmgroup.com:reed-gibbons",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:rpmgroup.com:todd-woerpel",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 56.005
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:rpmgroup.com:karen-upton",
+     "reason": "merge:duplicate",
+     "detail": "li:rpmgroup.com:ACwAAAHW6zABxY50EKqiVa_K0oB88IMTuoZqztE"
+    },
+    {
+     "id": "li:rpmgroup.com:ACwAAAZwuccBqLhBLIjke4bijMm6x1xWooKLKr4",
+     "reason": "merge:duplicate",
+     "detail": "li:rpmgroup.com:ACwAAAejpZsBNSjXfLQjQe3kyRicELLXGZHtDxI"
+    },
+    {
+     "id": "web:rpmgroup.com:kris-upton",
+     "reason": "merge:duplicate",
+     "detail": "li:rpmgroup.com:ACwAAANCLh8BMGDOqZcCNvGN3huFkZ7Md2tJ8Bs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rpmgroup.com:ACwAAAZwuccBqLhBLIjke4bijMm6x1xWooKLKr4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rpmgroup.com:ACwAAAejpZsBNSjXfLQjQe3kyRicELLXGZHtDxI"
+    },
+    {
+     "id": "web:rpmgroup.com:reed-gibbons",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/reed-gibbons-04a26916"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001789,
+  "total_usd": 0.0018,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0018,
+  "usd_per_person": 0.0002
+ },
+ "timings": {
+  "total_seconds": 120.529,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.848,
+   "linkedin": 0.031,
+   "website": 63.601,
+   "extract": 0.042,
+   "label": 56.005,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-rpmgroup-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-rpmgroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0018,
+   "by_kind": {
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0009
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000943,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rpmgroup.com",
+    "record_id": "d26e3eee-a0a8-47c9-8e90-ed049cc972ab",
+    "identity": {
+     "attio_name": "Rpm Group",
+     "site_name": "RPM Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rpmgroup-arkansas",
+     "linkedin": "https://www.linkedin.com/company/rpmgroup-arkansas",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rpmgroup.com/team/2/commercial-investment/",
+     "https://www.rpmgroup.com/team/3/property-management/",
+     "https://www.rpmgroup.com/team/7/leadership-and-principals/"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 4,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 4,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 5,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

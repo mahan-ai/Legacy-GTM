@@ -1,0 +1,232 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-birgorealty-com",
+ "label": "loop-oct14rec-find-birgorealty-com",
+ "started": "2026-10-14T14:59:42Z",
+ "ended": "2026-10-14T15:00:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.309
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:birgorealty.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/birgocapital -> https://www.linkedin.com/company/birgo-realty"
+    },
+    {
+     "id": "pull:birgorealty.com:M:r",
+     "reason": "linkedin:cached",
+     "detail": "run niNqhUX5fw7DBlCvO fetched 2026-10-14T13:30:38Z, $0.0750 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 25.887
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:birgorealty.com",
+     "reason": "website:redirected",
+     "detail": "birgo.com"
+    }
+   ],
+   "seconds": 49.01
+  },
+  {
+   "name": "extract",
+   "arrived": 65,
+   "passed": 65,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.053
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000514,
+  "total_usd": 0.0375,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0375,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 75.259,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.309,
+   "linkedin": 25.887,
+   "website": 49.01,
+   "extract": 0.053,
+   "label": 0.0,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": false,
+ "unbalanced": [
+  "label: arrived 8 != passed 0 + stopped 0; unaccounted (8) ['li:birgorealty.com:ACwAAAxKLOMBEtTO0m7APCzvXGtk7Z7G8GiXF18', 'li:birgorealty.com:ACwAAAD7kPIBufHAfPGqtciLepe2YjtbJl_RjqI', 'li:birgorealty.com:ACwAAAGkktkBupa09No2Of7wHpInW9cQkEcvY-w', 'li:birgorealty.com:ACwAAAUsEw8BXpjjT2wvm6XunGdTckyvzhzbLhw', 'li:birgorealty.com:ACwAABV3MzABL6pELcFBl1EqpwhivmBPfkC3ois', 'li:birgorealty.com:ACwAABofJvoB4IO4uV_6d_NCi9I1gXv4Du9ScVs', 'li:birgorealty.com:ACwAABVp1FQB3dbHDPyWmpnP5oNv8uGoao_4L9Q', 'li:birgorealty.com:ACwAAEmrDTcBfEouaVdai1VItFNhlLJAvjOsLB0']; phantom (0) []",
+  "label: row li:birgorealty.com:ACwAAAD7kPIBufHAfPGqtciLepe2YjtbJl_RjqI arrived twice"
+ ],
+ "report": {
+  "people_csv": null,
+  "accounts_csv": null,
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0375,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {},
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "birgorealty.com",
+    "record_id": "c761e415-d185-4d96-900d-976dfd5e1f0c",
+    "identity": {
+     "attio_name": "Birgo Realty",
+     "site_name": "Birgo Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/birgocapital",
+     "linkedin": "https://www.linkedin.com/company/birgo-realty",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/birgocapital -> https://www.linkedin.com/company/birgo-realty",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 26
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.birgo.com/about"
+    ],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "birgorealty.com",
+     "old": "https://www.linkedin.com/company/birgocapital",
+     "new": "https://www.linkedin.com/company/birgo-realty",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-birgorealty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

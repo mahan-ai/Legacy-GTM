@@ -1,0 +1,264 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14rec-find-summitpmg-com",
+ "label": "loop-oct14rec-find-summitpmg-com",
+ "started": "2026-10-14T15:01:42Z",
+ "ended": "2026-10-14T15:04:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.158
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:summitpmg.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run thWKRBKAAPNSnkRXk fetched 2026-10-14T13:31:48Z, $0.0300 billed on loop-oct14rec (recovered from the 10-14 live tests), $0 here"
+    }
+   ],
+   "seconds": 0.017
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:summitpmg.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 157.715
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:summitpmg.com:ACwAABpDagYBLaiuSofhz1y0Hgp_5xQFuu-NWLM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:summitpmg.com:andrew-miller",
+     "reason": "label:not_target",
+     "detail": "Director of Development"
+    },
+    {
+     "id": "web:summitpmg.com:stacey-morissey",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:summitpmg.com:chris-boffa",
+     "reason": "label:not_target",
+     "detail": "Director of Construction Management"
+    }
+   ],
+   "flags": [],
+   "seconds": 3.809
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:summitpmg.com:nicole-wanteevans",
+     "reason": "merge:duplicate",
+     "detail": "li:summitpmg.com:ACwAAACAO0gBWop_U0WAGTKO06S_eVpYbpv5Go4"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000372,
+  "total_usd": 0.0004,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0004,
+  "usd_per_person": 0.0001
+ },
+ "timings": {
+  "total_seconds": 161.709,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.158,
+   "linkedin": 0.017,
+   "website": 157.715,
+   "extract": 0.009,
+   "label": 3.809,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-summitpmg-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14rec-find-summitpmg-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0004,
+   "by_kind": {
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 5.9e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "summitpmg.com",
+    "record_id": "d11f7dc0-a1b6-4ac7-8993-a0b882eece45",
+    "identity": {
+     "attio_name": "Summit Properties",
+     "site_name": "Summit Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/summit-properties-vt",
+     "linkedin": "https://www.linkedin.com/company/summit-properties-vt",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://summitpmg.com/about/leadership/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 2,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 2,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "website": 5,
+   "linkedin, website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}
