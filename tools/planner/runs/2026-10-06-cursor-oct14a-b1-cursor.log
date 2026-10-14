@@ -579,3 +579,38 @@ report /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-14-cursor-oct14a-b1-openers --apply   [2026-10-14T01:24:26Z]
+run 2026-10-14-cursor-oct14a-b1-openers
+  036cb8fe-ab61-44b1-bf4f-f86261cf5154  hook_status=draft  outreach_hook='The Davenport 1-bed at The Grove at Ardsley Park is up for rent in Savannah.'
+  6348c16a-8b6f-421f-9e48-bb3bdfabf1c8  hook_status=draft  outreach_hook='Unit 0505 at Reside at 2727, a studio, is up for rent.'
+  b9fb3a43-618c-4b76-834e-8b7582535ba0  hook_status=draft  outreach_hook='Over in Orange Park, the Mia 3-bed at Holly Cove is up for rent.'
+  04e006f0-2071-46fe-9c1a-ee861fe746e4  hook_status=draft  outreach_hook='Up for rent in Cherry Hill is the 2-bedroom at Enclave at Woodcrest Station.'
+  2cab6112-2c21-4e44-80ec-be49eb71baaf  hook_status=draft  outreach_hook='In Lincoln Park, unit 0505 at Reside at 2727 is for rent.'
+  6a4768b1-c9ac-442d-bdf2-f5f44d32dd77  hook_status=draft  outreach_hook='The Mia 3-bed at Holly Cove is for rent in Orange Park.'
+  dba4a1c4-5b3b-4fa1-979d-dd6c454b9cc7  hook_status=draft  outreach_hook='9113 Meadow Vista Road is available now in Charlotte.'
+  6adaff7e-cfd0-48c2-a49e-742c1ccdf931  hook_status=draft  outreach_hook="Listed for rent is the 1-bedroom at Daniel's Creek."
+  f991d69f-d448-4ef3-a75e-a218e4d2ab40  hook_status=draft  outreach_hook="Denver's unit 77.311 at The Brit is up for rent."
+  68acc309-5116-476b-b380-ddf04820683b  hook_status=draft  outreach_hook='The 1-bedroom at Legacy Mill in Athens is up for rent.'
+  873ae6fa-def8-4c51-a466-d99fb2ceaa66  hook_status=draft  outreach_hook='7724 Woodchuck Way has been up for rent in Citrus Heights since August.'
+  893d6161-06bd-4fdb-84a1-d6c942c4c6eb  hook_status=draft  outreach_hook='At 122 E 62nd St in Savannah, the Davenport 1-bed at The Grove at Ardsley Park is up for rent.'
+  9b58cd5a-d5c9-4bd1-9c07-fb7232a5ca04  hook_status=draft  outreach_hook='For lease in Orange Park, the Mia 3-bed at Holly Cove is a 3 bed and 2.5 bath.'
+  810e4652-6c46-4ffe-877d-5ad9edfb75ca  hook_status=draft  outreach_hook='The Creekside 1-bed at Jacobs Woods is up for rent from $2,577.'
+  c5f4c7ba-f0db-4264-9fb4-e216dc1aae6e  hook_status=draft  outreach_hook='Apartment G at LaCroix Court rents for $1,659 in Rochester.'
+  a9445775-2a24-4de7-b17a-fac77d166ee1  hook_status=draft  outreach_hook='From $2,800, 136 Magnolia Bluff Dr #49 is up for rent in northeast Athens.'
+stamp  arrived 16  passed 16  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-14-cursor-oct14a-b1-hooks --apply   [2026-10-14T01:24:33Z]
+stamp  arrived 11  passed 11  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct14a-b1-final-routing.json --label cursor-oct14a-b1-review --apply   [2026-10-14T01:24:38Z]
+REVIEW   40 picks, 19 personalized rendered, 19 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft
+             10  review:not_email
+              8  review:not_personalized
+              3  review:missing_variable
+
+run report: /workspace/tools/ingest/runs/2026-10-14-cursor-oct14a-b1-review.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/linkedin_approve_queue.py 2026-10-06 cursor-oct14a-b1 --apply   [2026-10-14T01:24:57Z]
