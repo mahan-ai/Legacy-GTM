@@ -1,0 +1,250 @@
+{
+ "label": "cursor-oct14a",
+ "batch": "b1",
+ "B": "cursor-oct14a-b1",
+ "plan_date": "2026-10-06",
+ "today": "2026-10-14",
+ "plan_today": "2026-10-14",
+ "cohort": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-cohort.txt",
+ "max_rounds": 6,
+ "budget": 2.0,
+ "skip_sweep": true,
+ "sheet_snapshot": null,
+ "no_push": false,
+ "push_main": true,
+ "round": true,
+ "linkedin": true,
+ "presence": {
+  "pid": 12913,
+  "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+  "label": "cursor-oct14a-b1-presence",
+  "started": "2026-10-13T23:42:30Z",
+  "log": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-presence.log",
+  "exit": 0,
+  "ok": true
+ },
+ "final": {
+  "plan": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-final-plan.json",
+  "routing": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-final-routing.json",
+  "research": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-final-research.json",
+  "emailable": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-final-research-emailable.json"
+ },
+ "stages": {
+  "prepare": {
+   "status": "done",
+   "started": "2026-10-13T23:42:04Z",
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "pid": 12152,
+   "ended": "2026-10-13T23:42:30Z"
+  },
+  "contact": {
+   "status": "done",
+   "started": "2026-10-14T00:02:36Z",
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "pid": 27341,
+   "ended": "2026-10-14T00:33:09Z"
+  },
+  "contact2": {
+   "status": "done",
+   "started": "2026-10-14T00:50:44Z",
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "pid": 42866,
+   "ended": "2026-10-14T00:52:30Z"
+  },
+  "hooks-write": {
+   "status": "done",
+   "started": "2026-10-14T01:01:54Z",
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "pid": 48300,
+   "ended": "2026-10-14T01:01:54Z"
+  },
+  "hooks-judge": {
+   "status": "done",
+   "started": "2026-10-14T01:13:14Z",
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "pid": 52990,
+   "ended": "2026-10-14T01:13:14Z"
+  },
+  "finish": {
+   "status": "done",
+   "started": "2026-10-14T01:24:25Z",
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "pid": 57949,
+   "ended": "2026-10-14T01:25:13Z"
+  }
+ },
+ "facts": [
+  "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b1-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-listings2-facts.json"
+ ],
+ "listings": [
+  {
+   "run_id": "2026-10-13-cursor-oct14a-b1-listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-01.md",
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-02.md",
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-03.md",
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-04.md"
+   ],
+   "ingested": true
+  },
+  {
+   "run_id": "2026-10-14-cursor-oct14a-b1-listings2",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-listings2/prompts/listings-01.md"
+   ],
+   "ingested": true
+  }
+ ],
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
+ "current": "finish",
+ "contact": {
+  "rounds": 6,
+  "rounds_attempted": 6,
+  "spend": 0.4848,
+  "found": 30,
+  "failed": 41,
+  "by_round": [
+   {
+    "round": 1,
+    "picks": 44,
+    "cap": 2.0,
+    "spend": 0.3578,
+    "outcomes": {
+     "found_verified": 23,
+     "found_catch_all": 0,
+     "not_found": 20,
+     "invalid": 1,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 2,
+    "picks": 13,
+    "cap": 1.3,
+    "spend": 0.1099,
+    "outcomes": {
+     "found_verified": 5,
+     "found_catch_all": 0,
+     "not_found": 8,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 3,
+    "picks": 5,
+    "cap": 0.5,
+    "spend": 0.0168,
+    "outcomes": {
+     "found_verified": 1,
+     "found_catch_all": 0,
+     "not_found": 4,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 4,
+    "picks": 4,
+    "cap": 0.4,
+    "spend": 0.0001,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 4,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 5,
+    "picks": 4,
+    "cap": 0.4,
+    "spend": 0.0001,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 4,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 6,
+    "picks": 1,
+    "cap": 0.1,
+    "spend": 0.0001,
+    "outcomes": {
+     "found_verified": 1,
+     "found_catch_all": 0,
+     "not_found": 0,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   }
+  ],
+  "notes": [],
+  "replanned": 6,
+  "f1_done": true,
+  "rounds_closed": true,
+  "final_picks": 40,
+  "with_email": 30
+ },
+ "summary": {
+  "final_picks": 40,
+  "with_email": 30,
+  "contact_spend_usd": 0.4848,
+  "contact_rounds": 6,
+  "review_render_tail": "REVIEW   40 picks, 19 personalized rendered, 19 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n             10  review:not_email\n              8  review:not_personalized\n              3  review:missing_variable\n\nrun report: /workspace/tools/ingest/runs/2026-10-14-cursor-oct14a-b1-review.json",
+  "presence": {
+   "ok": true
+  },
+  "linkedin_queue": "approved+queued Kyle Kraner podcast li-podcast-l4-luka-no-note queued\napproved+queued Tina Christiansen podcast li-podcast-l4-luka-note queued\napproved+queued Rob Weinstein sales li-sales-l4-luka-no-note queued\napproved+queued Stephanie Haefner podcast li-podcast-l4-mahan-no-note queued\napproved+queued Madison Rogers sales li-sales-l4-luka-no-note queued\nskip James B | stamped False | hook False | name 'James' 'B'\napproved+queued Amanda P Jones mentorship li-mentorship-l4-luka-note queued\ncursor-oct14a-b1: 8 of 10 LinkedIn picks approved and queued"
+ },
+ "created": "2026-10-13T23:00:27Z",
+ "updated": "2026-10-14T01:25:13Z",
+ "p2_picks": 55,
+ "presence_facts": "tools/finder/runs/2026-10-14-cursor-oct14a-b1-presence-presence-facts.json",
+ "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-uncovered-facts-needed.json",
+ "uncovered": 0,
+ "writes": {
+  "openers": {
+   "run_id": "2026-10-14-cursor-oct14a-b1-openers",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-openers/prompts/openers-01.md",
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-openers/prompts/openers-02.md"
+   ]
+  },
+  "hooks": {
+   "run_id": "2026-10-14-cursor-oct14a-b1-hooks",
+   "identify": [
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-01.md",
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-02.md",
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-03.md"
+   ],
+   "write": [
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-01.md",
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-02.md"
+   ],
+   "judge": [
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-01.md",
+    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-02.md"
+   ]
+  }
+ },
+ "linkedin_queued": true,
+ "linkedin_queue_tail": "approved+queued Kyle Kraner podcast li-podcast-l4-luka-no-note queued\napproved+queued Tina Christiansen podcast li-podcast-l4-luka-note queued\napproved+queued Rob Weinstein sales li-sales-l4-luka-no-note queued\napproved+queued Stephanie Haefner podcast li-podcast-l4-mahan-no-note queued\napproved+queued Madison Rogers sales li-sales-l4-luka-no-note queued\nskip James B | stamped False | hook False | name 'James' 'B'\napproved+queued Amanda P Jones mentorship li-mentorship-l4-luka-note queued\ncursor-oct14a-b1: 8 of 10 LinkedIn picks approved and queued"
+}

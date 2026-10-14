@@ -1,0 +1,469 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b3-find-rosenblumcompanies-com",
+ "label": "cursor-oct14a-b3-find-rosenblumcompanies-com",
+ "started": "2026-10-13T23:21:37Z",
+ "ended": "2026-10-13T23:23:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.825
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:rosenblumcompanies.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rosenblumcompanies.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:rosenblumcompanies.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.46
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 73.897
+  },
+  {
+   "name": "extract",
+   "arrived": 41,
+   "passed": 41,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.056
+  },
+  {
+   "name": "label",
+   "arrived": 43,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:rosenblumcompanies.com:russ-maher",
+     "reason": "label:not_target",
+     "detail": "Corporate Plaza Building Engineer"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:paul-bogarski",
+     "reason": "label:not_target",
+     "detail": "Corporate Plaza Building Engineer"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:mike-briggs",
+     "reason": "label:not_target",
+     "detail": "Great Oaks Office Park Building Engineer"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:bob-gorman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:kathleen-lee",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:cara-brown",
+     "reason": "label:not_target",
+     "detail": "HUMAN RESOURCES DIRECTOR"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:matthew-carrasquillo",
+     "reason": "label:not_target",
+     "detail": "ASSISTANT COMMUNITY MANAGER"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:angela-cioffi",
+     "reason": "label:not_target",
+     "detail": "Director of Construction Management"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:dwayne-compton",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:aaron-davis",
+     "reason": "label:not_target",
+     "detail": "ACCOUNTING SPECIALIST"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:greg-depaolis",
+     "reason": "label:not_target",
+     "detail": "BUILDING ENGINEER"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:micha-devilliers",
+     "reason": "label:not_target",
+     "detail": "ACCOUNTANT"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:david-eck",
+     "reason": "label:not_target",
+     "detail": "BUILDING ENGINEER"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:katey-fischer",
+     "reason": "label:not_target",
+     "detail": "ADMINISTRATIVE SYSTEMS COORDINATOR"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:zachery-gohl",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF ACQUISITION & DEVELOPMENT"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:mark-hannon",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:kori-hannock",
+     "reason": "label:not_target",
+     "detail": "ASSISTANT COMMUNITY MANAGER"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:alex-keyes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:lucy-jimison",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:ben-knapp",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:mackenzie-kump",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:stephanie-labelle",
+     "reason": "label:not_target",
+     "detail": "BUILDING ENGINEER"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:zakiyah-lewis",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:aiden-lambert",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:lou-liuzzi",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:billy-mott",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:don-newcomb",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:jesus-peralta",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:daniel-phillips",
+     "reason": "label:not_target",
+     "detail": "SENIOR PROPERTY MANAGER"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:blake-pobran",
+     "reason": "label:not_target",
+     "detail": "Lead Building Engineer"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:randy-pobran",
+     "reason": "label:not_target",
+     "detail": "Lead Building Engineer"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:gabe-salvesen",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:crystal-scorsone",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:nadia-smirnova",
+     "reason": "label:not_target",
+     "detail": "FINANCE DIRECTOR"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:marshall-vanburen",
+     "reason": "label:not_target",
+     "detail": "Senior Community Manager"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:jonathan-usher",
+     "reason": "label:not_target",
+     "detail": "BUILDING ENGINEER"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:david-yerke",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:lisa-zarrillo",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF PROPERTY MANAGEMENT"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rosenblumcompanies.com:ACwAAAELoC8BglBfhog558rToT1fJrtL0rlbZsc",
+     "reason": "label:company_mismatch",
+     "detail": "The Rosenblum Company"
+    },
+    {
+     "id": "li:rosenblumcompanies.com:ACwAAAELoC8BglBfhog558rToT1fJrtL0rlbZsc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:rosenblumcompanies.com:seth-rosenblum",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 8.416
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:rosenblumcompanies.com:jeffrey-mirel",
+     "reason": "merge:duplicate",
+     "detail": "li:rosenblumcompanies.com:ACwAAAEcAtEBhfrJIGAd7OrDGYtaeBBty7f6IFQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rosenblumcompanies.com:ACwAAAEcAtEBhfrJIGAd7OrDGYtaeBBty7f6IFQ",
+     "reason": "merge:name_variant",
+     "detail": "Jeffrey Mirel (web:rosenblumcompanies.com:jeffrey-mirel)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000887,
+  "total_usd": 0.0689,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0689,
+  "usd_per_person": 0.0172
+ },
+ "timings": {
+  "total_seconds": 95.654,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.825,
+   "linkedin": 10.46,
+   "website": 73.897,
+   "extract": 0.056,
+   "label": 8.416,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-rosenblumcompanies-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-rosenblumcompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0689,
+   "by_kind": {
+    "persona_profile": 0.068,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000146,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rosenblumcompanies.com",
+    "record_id": "da491315-63e9-48c9-b507-6ade55c471c5",
+    "identity": {
+     "attio_name": "The Rosenblum Companies",
+     "site_name": "The Rosenblum Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-rosenblum-companies",
+     "linkedin": "https://www.linkedin.com/company/the-rosenblum-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rosenblumcompanies.com/company/#team",
+     "https://www.rosenblumcompanies.com/team-member-milestones/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "linkedin, website": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

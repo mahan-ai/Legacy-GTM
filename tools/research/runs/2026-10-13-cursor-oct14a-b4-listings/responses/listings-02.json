@@ -1,0 +1,95 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "dfad8b3b-bb17-4c49-a8f0-8ef4f1fa1cc2",
+      "domain": "pghnexus.com",
+      "name": "Nexus Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 300,
+      "feed_url": "https://pghnexus.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 1501 at The Venue",
+        "address_full": "625 Stanwix St, #1501, Pittsburgh, PA 15222",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://pghnexus.appfolio.com/listings/detail/5641f2a7-984e-4813-833a-a0ac3e0fd85b",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The unit is on the pghnexus AppFolio listings feed linked from pghnexus.com/listings."
+      },
+      "evidence": "The AppFolio feed showed 300 listing cards on 2026-10-14, including 625 Stanwix St #1501 at The Venue, $1,515, available 12/22/26. Available dates are move-in dates, not list dates.",
+      "unknowns": "Did not pull Zillow price history, so no days-on-market figure for any unit."
+    },
+    {
+      "account_id": "e07e87d8-51d5-4b78-b85f-b58b6b1244a4",
+      "domain": "cullinanproperties.com",
+      "name": "Cullinan Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://cullinanproperties.com/multifamily/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Cullinan Properties' multifamily pages describe developments (Lofts at Euclid, Knoxville Pointe, Apartments at Grand Prairie, Residences at Streets of St. Charles) and do not publish a vacancy feed.",
+      "unknowns": "Did not find a leasing site that names Cullinan as the current manager of a vacant unit."
+    },
+    {
+      "account_id": "e0c45337-3ca5-4304-a443-0b21521d61cd",
+      "domain": "landmarknational.com",
+      "name": "Landmark",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://landmarknational.com/regions",
+      "category": "no_days",
+      "listing": {
+        "name": "the Gardens A4 1-bed at Willow Creek",
+        "address_full": "201 W. 99th Terrace, Kansas City, MO 64114",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.willowcreekaptskc.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "landmarknational.com/regions links Willow Creek to willowcreekaptskc.com, whose floor-plans page prices Gardens A4."
+      },
+      "evidence": "Willow Creek's floor-plans page lists Gardens A4, a 1-bed/1-bath of 886 sq ft starting at $1,119, plus Gardens A5, A6, A7, A8, B4, and B6 with starting rents. No list date.",
+      "unknowns": "Counted only the floor plans visible on that page. The regions page links many more communities that were not unit-counted."
+    },
+    {
+      "account_id": "e12e3099-f8cf-44d2-9898-9b5778035b21",
+      "domain": "firstrealtymgt.com",
+      "name": "First Realty Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.firstrealtymgt.com/apartments/ma/boston/",
+      "category": "no_days",
+      "listing": {
+        "name": "Atrio Boston",
+        "address_full": "18 Haviland Street, Boston, MA 02115",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.firstrealtymgt.com/apartments/ma/boston/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "First Realty Management's Boston apartments page lists Atrio Boston at 18 Haviland St and links the community site."
+      },
+      "evidence": "The Boston page names Atrio Boston, and atrioboston.com/boston/atrio-boston/conventional/ is a live studio, 1-, and 2-bedroom floor-plan page. No unit-level list date was in the page text.",
+      "unknowns": "Other First Realty city pages were not opened, so the live count is only the Boston community confirmed here."
+    },
+    {
+      "account_id": "e1d58642-e274-495c-8b73-fd703d9f16d8",
+      "domain": "rivercrestrealty.com",
+      "name": "Rivercrest Realty Investors",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://rivercrestrealty.com/other-properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "The public site sends retail to a CommercialCafe search and lists multifamily, office, and storage as portfolio sections. The multifamily page returned a captcha and no residential vacancy.",
+      "unknowns": "The multifamily portfolio page could not be read past the captcha."
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b3-find-dreyfuss-net",
+ "label": "cursor-oct14a-b3-find-dreyfuss-net",
+ "started": "2026-10-13T23:20:42Z",
+ "ended": "2026-10-13T23:21:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.35
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:dreyfuss.net:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:dreyfuss.net:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:dreyfuss.net:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.505
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.749
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:dreyfuss.net:2",
+     "reason": "extract:site_email",
+     "detail": "lcline@dreyfuss.net"
+    }
+   ],
+   "seconds": 0.047
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:dreyfuss.net:ACwAABGRCWgBel3os0IweN_i_Vut-Gr9vffll5I",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:dreyfuss.net:jackie-wert",
+     "reason": "label:not_target",
+     "detail": "Sr. Director of Property Management"
+    },
+    {
+     "id": "web:dreyfuss.net:meaghan-pacious",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:dreyfuss.net:linda-cline",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "web:dreyfuss.net:brandy-clark",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:dreyfuss.net:robert-harrison",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:dreyfuss.net:latoya-thorne",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:dreyfuss.net:luis-cabrera",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:dreyfuss.net:rosemary-diaz",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:dreyfuss.net:jef-frederick",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:dreyfuss.net:aaron-ebert",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dreyfuss.net:ACwAAAdH4-0BNFrm8Hs4oNqYpCPILgwFDUzeaFI",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    }
+   ],
+   "seconds": 7.267
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.093,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00073,
+  "total_usd": 0.0937,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0937,
+  "usd_per_person": 0.0117
+ },
+ "timings": {
+  "total_seconds": 53.918,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.35,
+   "linkedin": 10.505,
+   "website": 35.749,
+   "extract": 0.047,
+   "label": 7.267,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-dreyfuss-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-dreyfuss-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0937,
+   "by_kind": {
+    "persona_profile": 0.093,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000117,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dreyfuss.net",
+    "record_id": "d17e82de-3823-42f9-8d06-5f6bac3b4365",
+    "identity": {
+     "attio_name": "Dreyfuss Management",
+     "site_name": "Dreyfuss Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dreyfuss-management-llc",
+     "linkedin": "https://www.linkedin.com/company/dreyfuss-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.dreyfuss.net/staff"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

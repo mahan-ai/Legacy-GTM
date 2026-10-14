@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-14-cursor-oct14a-b3-listings2",
+ "generated_at": "2026-10-14T00:50:44Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "c9b92ee7-c15e-4049-bb68-7909b8eeeb14",
+   "domain": "marcushawaii.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow price history for 555 South St #4004, Honolulu, HI 96813 has the latest Listed for rent on 8/13/2026 at $3,450, then a price change to $3,350 on 10/13/2026. 2026-10-14 minus 2026-08-13 is 62 days, and the unit is still on https://marcushawaii.appfolio.com/listings."
+  },
+  {
+   "scope": "account",
+   "account_id": "c9b92ee7-c15e-4049-bb68-7909b8eeeb14",
+   "domain": "marcushawaii.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_name",
+   "value": "555 South St Apt 4004",
+   "source_url": "https://www.zillow.com/homes/555-South-St-4004-Honolulu,-HI-96813_rb/",
+   "evidence": "On the Marcus Hawaii AppFolio feed today at $3,350 as 555 South St, Apt 4004; the detail page names Marcus Property Management LLC. Zillow's page for that Honolulu unit shows the same $3,350 after the 10/13/2026 price change. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "c9b92ee7-c15e-4049-bb68-7909b8eeeb14",
+   "domain": "marcushawaii.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_days",
+   "value": "62",
+   "source_url": "https://www.zillow.com/homes/555-South-St-4004-Honolulu,-HI-96813_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-14 minus listed 2026-08-13"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-14-cursor-oct14a-b2-listings2-listings-ingest",
+ "label": "cursor-oct14a-b2-listings2-listings-ingest",
+ "started": "2026-10-14T00:32:27Z",
+ "ended": "2026-10-14T00:32:27Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-14-cursor-oct14a-b2-listings2",
+  "today": "2026-10-14",
+  "facts_path": "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b2-listings2-facts.json",
+  "facts_written": 5,
+  "by_category": {
+   "with_days": 0,
+   "no_days": 2,
+   "none": 1
+  },
+  "accounts": [
+   {
+    "account_id": "c7d85bc8-afd3-4a1c-aa89-2a82163c50c7",
+    "domain": "beanstalkres.com",
+    "name": "Beanstalk Real Estate Solutions",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "cca58ffe-52cd-4067-937e-d889eac03f25",
+    "domain": "tandeminc.net",
+    "name": "Tandem",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "cd1bef8b-cc26-4d01-a2d3-71e75582a8d8",
+    "domain": "tessiergroup.com",
+    "name": "The Tessier Group",
+    "listing_model": "per-address",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

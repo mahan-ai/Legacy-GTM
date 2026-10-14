@@ -1,0 +1,283 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b1-find-resideliving-com",
+ "label": "cursor-oct14a-b1-find-resideliving-com",
+ "started": "2026-10-13T23:13:31Z",
+ "ended": "2026-10-13T23:14:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.282
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:resideliving.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:resideliving.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:resideliving.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.484
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:resideliving.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.583
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:resideliving.com:ACwAAAy9YAgBe8mhfGjkGBHHHC5ycpDGliNyzeI",
+     "reason": "label:not_target",
+     "detail": "Vice President - Strategic Initiatives & Technology"
+    },
+    {
+     "id": "li:resideliving.com:ACwAACZoyFAB5Ilm9JVlR5ve7K1oQq5eJ_UFlbI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:resideliving.com:ACwAAD8dE6cB3o6nFWfqo13uhSvCw5wzqdOc31Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:resideliving.com:ACwAADd055wBQJHxuEOpOkKYQO5PAK-oI6JgG5A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:resideliving.com:ACwAADSTztQBpVuqMbweOcJ54eowNAP5oUgheZ0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:resideliving.com:ACwAABksYtgBLBExvNxXQEVc2OFMlkVS1I0KSx8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Residential Property Management"
+    }
+   ],
+   "flags": [],
+   "seconds": 8.776
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.106,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000274,
+  "total_usd": 0.1063,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.1063,
+  "usd_per_person": 0.0133
+ },
+ "timings": {
+  "total_seconds": 32.125,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.282,
+   "linkedin": 10.484,
+   "website": 12.583,
+   "extract": 0.0,
+   "label": 8.776,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b1-find-resideliving-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b1-find-resideliving-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1063,
+   "by_kind": {
+    "persona_profile": 0.106,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000126,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "resideliving.com",
+    "record_id": "b7f382c9-084d-4a3f-913d-70b0334a6db0",
+    "identity": {
+     "attio_name": "Reside Living",
+     "site_name": "Reside Living",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/reside-living",
+     "linkedin": "https://www.linkedin.com/company/reside-living",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "Leasing manager": 3,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Leasing manager": 3,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

@@ -1,0 +1,330 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b4-find-induscommunities-com",
+ "label": "cursor-oct14a-b4-find-induscommunities-com",
+ "started": "2026-10-13T23:23:15Z",
+ "ended": "2026-10-13T23:24:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.43
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:induscommunities.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:induscommunities.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:induscommunities.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.485
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.155
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:induscommunities.com:ajay-gupta",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:induscommunities.com:avani-narang",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Marketing & Digital Communications"
+    },
+    {
+     "id": "web:induscommunities.com:saumil-shah",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:induscommunities.com:janak-desai",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Advisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:induscommunities.com:ACwAAAAZxKkBmJrFMyc0NnrMT8rk5X9kYincxJk",
+     "reason": "label:company_mismatch",
+     "detail": "Indus Management Group"
+    },
+    {
+     "id": "li:induscommunities.com:ACwAAAAZxKkBmJrFMyc0NnrMT8rk5X9kYincxJk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:induscommunities.com:ACwAAAEZFHQB2CF4POdJIqsZOgB_cTV2QVNjd6s",
+     "reason": "label:company_mismatch",
+     "detail": "Indus Management Group"
+    },
+    {
+     "id": "li:induscommunities.com:ACwAAAEZFHQB2CF4POdJIqsZOgB_cTV2QVNjd6s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:induscommunities.com:ACwAADJ2magBO1teND--STR4NZorcsZUzvQRpAE",
+     "reason": "label:company_mismatch",
+     "detail": "Indus Management"
+    },
+    {
+     "id": "li:induscommunities.com:ACwAADJ2magBO1teND--STR4NZorcsZUzvQRpAE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:induscommunities.com:ACwAAAH2jPEBoZd1Q39nqjk3xMwK6Qdhv0x9kR0",
+     "reason": "label:company_mismatch",
+     "detail": "Indus Management Group"
+    },
+    {
+     "id": "li:induscommunities.com:ACwAAAH2jPEBoZd1Q39nqjk3xMwK6Qdhv0x9kR0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.845
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:induscommunities.com:pete-yuan",
+     "reason": "merge:duplicate",
+     "detail": "li:induscommunities.com:ACwAAAEZFHQB2CF4POdJIqsZOgB_cTV2QVNjd6s"
+    },
+    {
+     "id": "web:induscommunities.com:manu-gupta",
+     "reason": "merge:duplicate",
+     "detail": "li:induscommunities.com:ACwAAAL7u1MB7q0ucSWaIkE-CIsTcrJzdwPq6Gk"
+    },
+    {
+     "id": "web:induscommunities.com:nitin-garg",
+     "reason": "merge:duplicate",
+     "detail": "li:induscommunities.com:ACwAAAH2jPEBoZd1Q39nqjk3xMwK6Qdhv0x9kR0"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.114,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000785,
+  "total_usd": 0.1148,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.1148,
+  "usd_per_person": 0.0096
+ },
+ "timings": {
+  "total_seconds": 57.922,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.43,
+   "linkedin": 10.485,
+   "website": 31.155,
+   "extract": 0.007,
+   "label": 15.845,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b4-find-induscommunities-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b4-find-induscommunities-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1148,
+   "by_kind": {
+    "persona_profile": 0.114,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000251,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "induscommunities.com",
+    "record_id": "d66ea7b5-c30c-424e-94ec-e75b792dfb0c",
+    "identity": {
+     "attio_name": "Indus Communities",
+     "site_name": "Indus Communities",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/indus-management-group",
+     "linkedin": "https://www.linkedin.com/company/indus-management-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.induscommunities.com/management"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 3,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 3,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 1,
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

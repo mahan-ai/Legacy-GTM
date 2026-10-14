@@ -1,0 +1,100 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-14-cursor-oct14a-b2-hooks-ingest-3",
+ "label": "cursor-oct14a-b2-hooks-ingest",
+ "started": "2026-10-14T01:13:14Z",
+ "ended": "2026-10-14T01:13:14Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "judge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "7fd5867e-d5e2-4d8e-a2b4-344214f121d6",
+     "reason": "judge:hold",
+     "detail": "gone from the company: WilmingtonBiz on 2025-12-17 calls Dave Sweyer former owner of Community Association Management Services and founder of Vantaca, and names Ben Currin as that software company's CEO; Sweyer Property Management named Brad Johnson CEO in August 2022, and the current SPM about page lists Michelle McDermott as president, not Dave. LinkedIn as of September 2026 lists Founder of Vantaca as his current role, so the CEO title on the record does not hold"
+    }
+   ],
+   "flags": [
+    {
+     "id": "43970dce-34a7-448a-a042-4ab116d87b35",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "43970dce-34a7-448a-a042-4ab116d87b35",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "654779fa-57ad-4bb4-8337-0dd83559e7df",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "654779fa-57ad-4bb4-8337-0dd83559e7df",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "a68fa437-a081-4477-99d5-1a393bbc0e42",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "a68fa437-a081-4477-99d5-1a393bbc0e42",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "a9d9dcf0-ea0c-41ae-807b-2df707b95a15",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "a9d9dcf0-ea0c-41ae-807b-2df707b95a15",
+     "reason": "judge:model_reject",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.002
+  }
+ ],
+ "cost": {
+  "exa_searches": 26,
+  "exa_usd": 0.182,
+  "exa_usd_by_person": {
+   "7fd5867e-d5e2-4d8e-a2b4-344214f121d6": 0.014,
+   "a5ea515a-a631-426e-9e58-9a90c863bebb": 0.021,
+   "43970dce-34a7-448a-a042-4ab116d87b35": 0.014,
+   "4662cf23-dbf5-46e4-a8f6-d6d73b9f83b9": 0.021,
+   "654779fa-57ad-4bb4-8337-0dd83559e7df": 0.014,
+   "181b289d-d8a4-42b7-aa30-66df4e68e2e7": 0.014,
+   "a9d9dcf0-ea0c-41ae-807b-2df707b95a15": 0.014,
+   "5b5cc6b3-c4c8-4e09-b962-14a86ee68a78": 0.014,
+   "66378400-a266-43a7-9d80-7a44651f75f1": 0.014,
+   "a68fa437-a081-4477-99d5-1a393bbc0e42": 0.014,
+   "9bbc6d92-6fb3-4b38-9309-a5a96241bb6a": 0.014,
+   "0a0441e4-1644-4eee-b540-c46d04dc968d": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.0152
+ },
+ "timings": {
+  "total_seconds": 0.002,
+  "by_stage": {
+   "judge": 0.002
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "stopped": 4,
+   "judged": 8
+  },
+  "dig_list": []
+ }
+}

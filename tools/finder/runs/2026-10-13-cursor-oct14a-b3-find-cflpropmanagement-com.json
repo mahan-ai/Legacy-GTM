@@ -1,0 +1,338 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b3-find-cflpropmanagement-com",
+ "label": "cursor-oct14a-b3-find-cflpropmanagement-com",
+ "started": "2026-10-13T23:21:14Z",
+ "ended": "2026-10-13T23:22:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.253
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:cflpropmanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:cflpropmanagement.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:cflpropmanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.487
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.588
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:cflpropmanagement.com:ACwAAAUz_KIBakRH9W3aA-d9Ymf3uKpHsX6Voyw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAAB4cYmMBAwJJ-zOWjbOQ8Le9DHF0CznWaYA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAAAV4w0MBcMPAewZwPQ8_hYoL3FSsrpNAKfk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAAB8R18UBD5FuHUEwXLyzA7KBEQJ9kG82glM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAAB0nLtAB26tS6C_WuyUTC1sb-hg8NMtWzt4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAAAJrLfsBMLJKV1UhfnYUiXEojeIIL0IkXGk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAACl0s1oB5RbBZ0msKX3uFs1oBMHW7axFaGc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAABTORIkBbo_GareHxe1OjspgJ0iMmAYu2cQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAACZ-b2ABYKJR8BUkOiD2b_vz-LnFHTHTs4Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAAAH52oUBqIVDaBIHXEM88K8b3gTuv5EigO4",
+     "reason": "label:not_target",
+     "detail": "Lic.Interior Designer- Realtor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cflpropmanagement.com:ACwAAAUz_KIBakRH9W3aA-d9Ymf3uKpHsX6Voyw",
+     "reason": "label:company_mismatch",
+     "detail": "Property partners of Central Florida"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAAAV4w0MBcMPAewZwPQ8_hYoL3FSsrpNAKfk",
+     "reason": "label:company_mismatch",
+     "detail": "Property Services of Central Florida"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAAB8R18UBD5FuHUEwXLyzA7KBEQJ9kG82glM",
+     "reason": "label:company_mismatch",
+     "detail": "Central Florida Property Maintenance"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAAB0nLtAB26tS6C_WuyUTC1sb-hg8NMtWzt4",
+     "reason": "label:company_mismatch",
+     "detail": "Central Florida Property Solutions Inc"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAAAJrLfsBMLJKV1UhfnYUiXEojeIIL0IkXGk",
+     "reason": "label:company_mismatch",
+     "detail": "407 Properties"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAACl0s1oB5RbBZ0msKX3uFs1oBMHW7axFaGc",
+     "reason": "label:company_mismatch",
+     "detail": "Central Florida Property Claims, LLC"
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAABTORIkBbo_GareHxe1OjspgJ0iMmAYu2cQ",
+     "reason": "label:company_mismatch",
+     "detail": "Central Florida Property Services "
+    },
+    {
+     "id": "li:cflpropmanagement.com:ACwAACZ-b2ABYKJR8BUkOiD2b_vz-LnFHTHTs4Y",
+     "reason": "label:company_mismatch",
+     "detail": "Central Florida property pros"
+    }
+   ],
+   "seconds": 14.071
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.102,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000801,
+  "total_usd": 0.1028,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.1028,
+  "usd_per_person": 0.0257
+ },
+ "timings": {
+  "total_seconds": 51.408,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.253,
+   "linkedin": 10.487,
+   "website": 26.588,
+   "extract": 0.009,
+   "label": 14.071,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-cflpropmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-cflpropmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1028,
+   "by_kind": {
+    "persona_profile": 0.102,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000284,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cflpropmanagement.com",
+    "record_id": "d6932a3b-f5ba-43a3-8a61-0d34031c68bf",
+    "identity": {
+     "attio_name": "Central Florida Property Management",
+     "site_name": "Central Florida Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/central-florida-property-management",
+     "linkedin": "https://www.linkedin.com/company/central-florida-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'cflpropmanagement'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 12
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://cflpropmanagement.com/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

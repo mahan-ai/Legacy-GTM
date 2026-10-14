@@ -1,0 +1,1160 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-14-cursor-oct14a-b3-openers",
+ "label": "cursor-oct14a-b3-openers",
+ "started": "2026-10-14T00:51:08Z",
+ "today": "2026-10-14",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct14a-b3-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "58102349-88c1-4133-ba38-a6bdc4ecf8e5": {
+   "record_id": "58102349-88c1-4133-ba38-a6bdc4ecf8e5",
+   "account_id": "c9b92ee7-c15e-4049-bb68-7909b8eeeb14",
+   "first_name": "Steve",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "marcushawaii.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "555 South St Apt 4004",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c9b92ee7-c15e-4049-bb68-7909b8eeeb14",
+     "domain": "marcushawaii.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 555 South St #4004, Honolulu, HI 96813 has the latest Listed for rent on 8/13/2026 at $3,450, then a price change to $3,350 on 10/13/2026. 2026-10-14 minus 2026-08-13 is 62 days, and the unit is still on https://marcushawaii.appfolio.com/listings."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c9b92ee7-c15e-4049-bb68-7909b8eeeb14",
+     "domain": "marcushawaii.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "555 South St Apt 4004",
+     "source_url": "https://www.zillow.com/homes/555-South-St-4004-Honolulu,-HI-96813_rb/",
+     "evidence": "On the Marcus Hawaii AppFolio feed today at $3,350 as 555 South St, Apt 4004; the detail page names Marcus Property Management LLC. Zillow's page for that Honolulu unit shows the same $3,350 after the 10/13/2026 price change. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "c9b92ee7-c15e-4049-bb68-7909b8eeeb14",
+     "domain": "marcushawaii.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_days",
+     "value": "62",
+     "source_url": "https://www.zillow.com/homes/555-South-St-4004-Honolulu,-HI-96813_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-14 minus listed 2026-08-13"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "8",
+    "08",
+    "10",
+    "13",
+    "14",
+    "62",
+    "350",
+    "450",
+    "555",
+    "2026",
+    "4004",
+    "96813"
+   ],
+   "body": ""
+  },
+  "15a743d6-5935-4977-9fad-593f7c59c0e5": {
+   "record_id": "15a743d6-5935-4977-9fad-593f7c59c0e5",
+   "account_id": "cc226431-542c-4a55-b5a0-ce2a7297ce8e",
+   "first_name": "Valerie",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "fciresidential.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Atl\u00e1ntico at Miramar",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cc226431-542c-4a55-b5a0-ce2a7297ce8e",
+     "domain": "fciresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The FCI search page shows 16 South Florida communities with an available date and starting rent. Atl\u00e1ntico at Miramar is one of them, available 10/15/2026."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cc226431-542c-4a55-b5a0-ce2a7297ce8e",
+     "domain": "fciresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Atl\u00e1ntico at Miramar",
+     "source_url": "https://www.fciresidential.com/pages/search.asp",
+     "evidence": "The apartment search on fciresidential.com lists Atl\u00e1ntico at Miramar, 12121 SW 43 Street, Miramar, FL 33025, 1/2/3 bedroom, from $2080, available 10/15/2026, and the community site says luxury living redefined by FCI Residential. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "15",
+    "16",
+    "43",
+    "2026",
+    "2080",
+    "12121",
+    "33025"
+   ],
+   "body": ""
+  },
+  "f2cf97f3-4851-4646-9e6b-e964455052ed": {
+   "record_id": "f2cf97f3-4851-4646-9e6b-e964455052ed",
+   "account_id": "c8bd1643-94aa-472b-bda8-7d50114f9921",
+   "first_name": "Jodi",
+   "job_title": "Commercial Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "triplecrowncorp.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "apartment 511UKD at Union Knoll",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c8bd1643-94aa-472b-bda8-7d50114f9921",
+     "domain": "triplecrowncorp.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Valley floor-plan page lists apartment 511UKD, a 2-bed/2.5-bath at 1,494 sq ft, rent $1,915, date available 11/1/2026, with Apply Now. The available-units index also shows Academy and Wayfair units."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c8bd1643-94aa-472b-bda8-7d50114f9921",
+     "domain": "triplecrowncorp.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "apartment 511UKD at Union Knoll",
+     "source_url": "https://unionknoll.triplecrowncorp.com/floorplans/valley",
+     "evidence": "Union Knoll is on triplecrowncorp.com and the availability page is on unionknoll.triplecrowncorp.com; the page says the community is developed, built, and managed by Triple Crown Corporation. Valley unit 511UKD is listed at $1,915, available 11/1/2026. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "11",
+    "494",
+    "511",
+    "915",
+    "2026"
+   ],
+   "body": ""
+  },
+  "163a436c-c0f8-4e8c-a571-4010ce242554": {
+   "record_id": "163a436c-c0f8-4e8c-a571-4010ce242554",
+   "account_id": "c8bd1643-94aa-472b-bda8-7d50114f9921",
+   "first_name": "Anastasia",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "triplecrowncorp.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "apartment 511UKD at Union Knoll",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c8bd1643-94aa-472b-bda8-7d50114f9921",
+     "domain": "triplecrowncorp.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Valley floor-plan page lists apartment 511UKD, a 2-bed/2.5-bath at 1,494 sq ft, rent $1,915, date available 11/1/2026, with Apply Now. The available-units index also shows Academy and Wayfair units."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c8bd1643-94aa-472b-bda8-7d50114f9921",
+     "domain": "triplecrowncorp.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "apartment 511UKD at Union Knoll",
+     "source_url": "https://unionknoll.triplecrowncorp.com/floorplans/valley",
+     "evidence": "Union Knoll is on triplecrowncorp.com and the availability page is on unionknoll.triplecrowncorp.com; the page says the community is developed, built, and managed by Triple Crown Corporation. Valley unit 511UKD is listed at $1,915, available 11/1/2026. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "11",
+    "494",
+    "511",
+    "915",
+    "2026"
+   ],
+   "body": ""
+  },
+  "3c802b46-0300-478a-97c2-3f3f860457d8": {
+   "record_id": "3c802b46-0300-478a-97c2-3f3f860457d8",
+   "account_id": "d1e7eacb-d3e4-4ca2-acb4-e40f1f412635",
+   "first_name": "Spring",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "fosheeresidential.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Unit 3505A at The Reserve at Billingsley Place",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d1e7eacb-d3e4-4ca2-acb4-e40f1f412635",
+     "domain": "fosheeresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Foshee communities archive page 1 lists at least 12 Alabama communities, including The Reserve at Billingsley Place, and links to page 2. Rently lists Unit 3505A there as available."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d1e7eacb-d3e4-4ca2-acb4-e40f1f412635",
+     "domain": "fosheeresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Unit 3505A at The Reserve at Billingsley Place",
+     "source_url": "https://homes.rently.com/apartments-for-rent/communities/56180",
+     "evidence": "fosheeresidential.com/communities lists The Reserve at Billingsley Place, 3501 Reserve Circle, Montgomery, AL 36116, as a Foshee community with View Availability. Rently shows Unit 3505A, 2 bed, 2 bath, 1227 sq ft, as an available self-guided-tour unit at that community. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "12",
+    "1227",
+    "3501",
+    "3505",
+    "36116"
+   ],
+   "body": ""
+  },
+  "60925fd6-601e-456a-a352-c297f4f36bc5": {
+   "record_id": "60925fd6-601e-456a-a352-c297f4f36bc5",
+   "account_id": "dae906f1-d1c3-4aed-8759-9f32342e0176",
+   "first_name": "Kevin",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "calibratemanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Unit 09 at Silver Pines",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "dae906f1-d1c3-4aed-8759-9f32342e0176",
+     "domain": "calibratemanagement.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; RentCafe shows unit 09 available now at $1,225 and unit 02, a 2-bed, at $1,550 available now. The community site names Calibrate Property Management."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "dae906f1-d1c3-4aed-8759-9f32342e0176",
+     "domain": "calibratemanagement.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Unit 09 at Silver Pines",
+     "source_url": "https://www.rentcafe.com/apartments/mn/eagan/silver-pines/default.aspx",
+     "evidence": "rentsilverpines.com says Silver Pines is proudly managed by Calibrate Property Management. RentCafe for Silver Pines, 2099 Silver Bell Road, Eagan, MN, updated today, lists unit 09, 1 bed, $1,225, available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "02",
+    "09",
+    "225",
+    "550",
+    "2099"
+   ],
+   "body": ""
+  },
+  "3af79458-120b-47cf-9743-5462de167d63": {
+   "record_id": "3af79458-120b-47cf-9743-5462de167d63",
+   "account_id": "e2054be1-d66c-476f-9d24-5771551e12f8",
+   "first_name": "Ryan",
+   "job_title": "Senior Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "canvaspg.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Apartment 2V at 10 Downing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e2054be1-d66c-476f-9d24-5771551e12f8",
+     "domain": "canvaspg.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Canvas listing page shows one apartment, 2V at 10 Downing, at $4,850. A Zillow lookup for 10 Downing Street returned apartment 4H, advertised by Stonehenge for SP 10 Downing LLC, not unit 2V and not Canvas."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e2054be1-d66c-476f-9d24-5771551e12f8",
+     "domain": "canvaspg.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Apartment 2V at 10 Downing",
+     "source_url": "https://canvaspg.com/luxury-rentals-listing-page/",
+     "evidence": "canvaspg.com/luxury-rentals-listing-page/ is Canvas's luxury-rentals page and currently shows Apartment 2V at 10 Downing Street, New York, NY 10014, studio, 1 bath, rent $4,850. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "10",
+    "850",
+    "10014"
+   ],
+   "body": ""
+  },
+  "38e44201-f30a-41e1-9c74-73d4e62ed85d": {
+   "record_id": "38e44201-f30a-41e1-9c74-73d4e62ed85d",
+   "account_id": "c8bd1643-94aa-472b-bda8-7d50114f9921",
+   "first_name": "Mark",
+   "job_title": "Chief Executive Officer (CEO)",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "triplecrowncorp.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "apartment 511UKD at Union Knoll",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c8bd1643-94aa-472b-bda8-7d50114f9921",
+     "domain": "triplecrowncorp.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Valley floor-plan page lists apartment 511UKD, a 2-bed/2.5-bath at 1,494 sq ft, rent $1,915, date available 11/1/2026, with Apply Now. The available-units index also shows Academy and Wayfair units."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c8bd1643-94aa-472b-bda8-7d50114f9921",
+     "domain": "triplecrowncorp.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "apartment 511UKD at Union Knoll",
+     "source_url": "https://unionknoll.triplecrowncorp.com/floorplans/valley",
+     "evidence": "Union Knoll is on triplecrowncorp.com and the availability page is on unionknoll.triplecrowncorp.com; the page says the community is developed, built, and managed by Triple Crown Corporation. Valley unit 511UKD is listed at $1,915, available 11/1/2026. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "11",
+    "494",
+    "511",
+    "915",
+    "2026"
+   ],
+   "body": ""
+  },
+  "308cd75f-6bb3-4d30-8f8e-8f8eb1ceb27d": {
+   "record_id": "308cd75f-6bb3-4d30-8f8e-8f8eb1ceb27d",
+   "account_id": "cc226431-542c-4a55-b5a0-ce2a7297ce8e",
+   "first_name": "Jennifer",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "fciresidential.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Atl\u00e1ntico at Miramar",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cc226431-542c-4a55-b5a0-ce2a7297ce8e",
+     "domain": "fciresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The FCI search page shows 16 South Florida communities with an available date and starting rent. Atl\u00e1ntico at Miramar is one of them, available 10/15/2026."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cc226431-542c-4a55-b5a0-ce2a7297ce8e",
+     "domain": "fciresidential.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Atl\u00e1ntico at Miramar",
+     "source_url": "https://www.fciresidential.com/pages/search.asp",
+     "evidence": "The apartment search on fciresidential.com lists Atl\u00e1ntico at Miramar, 12121 SW 43 Street, Miramar, FL 33025, 1/2/3 bedroom, from $2080, available 10/15/2026, and the community site says luxury living redefined by FCI Residential. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "15",
+    "16",
+    "43",
+    "2026",
+    "2080",
+    "12121",
+    "33025"
+   ],
+   "body": ""
+  },
+  "7576ebd2-1e07-4309-92ca-4a252f980c9e": {
+   "record_id": "7576ebd2-1e07-4309-92ca-4a252f980c9e",
+   "account_id": "dd3c0107-5634-4842-90b0-2975b36547fd",
+   "first_name": "Thomas",
+   "job_title": "Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "sympaticorealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Jasmin 1-bed at Aviara Green Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "dd3c0107-5634-4842-90b0-2975b36547fd",
+     "domain": "sympaticorealestate.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Apartment Finder lists the Jasmin 1-bed at Aviara Green with 2 units available and rent from $1,833 to $2,384. The property page is on Sympatico's site, which also has a Now Leasing contact."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "dd3c0107-5634-4842-90b0-2975b36547fd",
+     "domain": "sympaticorealestate.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "the Jasmin 1-bed at Aviara Green Apartments",
+     "source_url": "https://www.apartmentfinder.com/Florida/West-Palm-Beach-Apartments/Aviara-Green-Apartments-c2wzeeg",
+     "evidence": "sympaticorealestate.com/properties/aviara-green-apartments/ is Sympatico's page for Aviara Green at 2157 S Haverhill Road, West Palm Beach. Apartment Finder, last updated 1 day ago, shows the Jasmin floor plan, 1 bed, 873 sq ft, $1,833, with 2 units available. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "384",
+    "833",
+    "873",
+    "2157"
+   ],
+   "body": ""
+  },
+  "f3fada64-a439-4792-94c3-1352b6c5ae4a": {
+   "record_id": "f3fada64-a439-4792-94c3-1352b6c5ae4a",
+   "account_id": "dae906f1-d1c3-4aed-8759-9f32342e0176",
+   "first_name": "Julia",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "calibratemanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Unit 09 at Silver Pines",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "dae906f1-d1c3-4aed-8759-9f32342e0176",
+     "domain": "calibratemanagement.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; RentCafe shows unit 09 available now at $1,225 and unit 02, a 2-bed, at $1,550 available now. The community site names Calibrate Property Management."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "dae906f1-d1c3-4aed-8759-9f32342e0176",
+     "domain": "calibratemanagement.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Unit 09 at Silver Pines",
+     "source_url": "https://www.rentcafe.com/apartments/mn/eagan/silver-pines/default.aspx",
+     "evidence": "rentsilverpines.com says Silver Pines is proudly managed by Calibrate Property Management. RentCafe for Silver Pines, 2099 Silver Bell Road, Eagan, MN, updated today, lists unit 09, 1 bed, $1,225, available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "02",
+    "09",
+    "225",
+    "550",
+    "2099"
+   ],
+   "body": ""
+  },
+  "36c4b297-0a7b-43f3-97e0-07489d2eee2f": {
+   "record_id": "36c4b297-0a7b-43f3-97e0-07489d2eee2f",
+   "account_id": "cf2ba454-2551-4823-afbe-4943c5556880",
+   "first_name": "Jeff",
+   "job_title": "Vice President of Leasing Operations",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "ardentcommunities.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "641 Lazelle Rd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cf2ba454-2551-4823-afbe-4943c5556880",
+     "domain": "ardentcommunities.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; AppFolio shows nine priced home and condo rentals plus many community waitlist cards. Zillow home pages for 5930 Whitewood Way, 6163 Kirklington Circle, 56 Traditions Way, 7364 Grand Bahama Drive, and 3090 Foxbridge Drive resolved to off-market value pages with no Listed for rent row."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cf2ba454-2551-4823-afbe-4943c5556880",
+     "domain": "ardentcommunities.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "641 Lazelle Rd",
+     "source_url": "https://ardentpm.appfolio.com/listings",
+     "evidence": "ardentcommunities.com links Apply Now to ardentpm.appfolio.com/listings. That feed lists 641 Lazelle Rd., Westerville, OH 43081, 2 bed, $1,950, available now, titled as a townhouse. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "56",
+    "641",
+    "950",
+    "3090",
+    "5930",
+    "6163",
+    "7364",
+    "43081"
+   ],
+   "body": ""
+  },
+  "1207186c-564b-439f-a01c-891eee01e276": {
+   "record_id": "1207186c-564b-439f-a01c-891eee01e276",
+   "account_id": "e212f356-5914-48c3-aaef-ec09c6be0206",
+   "first_name": "Julie",
+   "job_title": "Director of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "wtprops.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "736 North Terrace",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e212f356-5914-48c3-aaef-ec09c6be0206",
+     "domain": "wtprops.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's latest Listed for rent for 736 North Terrace is 2026-09-24 at $1,099, which is 20 days before 2026-10-14, under the 30-day line. 630 N 7th St unit B was listed 2026-07-09 and 713 Wallace St unit A was listed 2026-07-22, both past 70 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e212f356-5914-48c3-aaef-ec09c6be0206",
+     "domain": "wtprops.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "736 North Terrace",
+     "source_url": "https://www.zillow.com/homes/736-North-Terrace-Philadelphia,-PA-19123_rb/",
+     "evidence": "wtprops.com/listings points at ShowMojo, and applications go to watchtowerpropertyco.appfolio.com. AppFolio lists 736 North Terrace Unit F, Philadelphia, PA 19123, a studio at $1,099 available now. Zillow shows 736 North Terrace as a studio for rent at $1,099. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "7",
+    "07",
+    "09",
+    "10",
+    "14",
+    "20",
+    "22",
+    "24",
+    "30",
+    "70",
+    "099",
+    "630",
+    "713",
+    "736",
+    "2026",
+    "19123"
+   ],
+   "body": ""
+  },
+  "c2c712e4-3f0c-47c7-b286-6f87bc381d28": {
+   "record_id": "c2c712e4-3f0c-47c7-b286-6f87bc381d28",
+   "account_id": "da491315-63e9-48c9-b507-6ade55c471c5",
+   "first_name": "Matthew",
+   "job_title": "Director of Operations - Hone Coworks and Launchbox",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "rosenblumcompanies.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the B1 1-bed at Industrie Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "da491315-63e9-48c9-b507-6ade55c471c5",
+     "domain": "rosenblumcompanies.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The Industrie floor-plan page shows Apartment Type B1 with 1 available, starting at $1,915. The Rosenblum property page is the firm's own write-up of that building."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "da491315-63e9-48c9-b507-6ade55c471c5",
+     "domain": "rosenblumcompanies.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "the B1 1-bed at Industrie Apartments",
+     "source_url": "https://www.industrieapartments.com/floorplans.aspx",
+     "evidence": "rosenblumcompanies.com/property/industrie-apartments/ describes Industrie Apartments at 745 Broadway, Albany, and links to industrieapartments.com/floorplans.aspx. That page shows Apartment Type B1, 1 bed, 1 bath, 803 sq ft, 1 available, starting at $1,915. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "745",
+    "803",
+    "915"
+   ],
+   "body": ""
+  },
+  "1a528a93-14f3-4381-a3d8-d4a2ab424c5c": {
+   "record_id": "1a528a93-14f3-4381-a3d8-d4a2ab424c5c",
+   "account_id": "cdfa1584-7094-4fdd-9091-6b3881a707cd",
+   "first_name": "Michele",
+   "job_title": "Leasing Director",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "jcmliving.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Unit H12623 at Sorrel Hill Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cdfa1584-7094-4fdd-9091-6b3881a707cd",
+     "domain": "jcmliving.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The apartments search says 443 apartments and shows Unit H12623 at Sorrel Hill Apartments as available now, plus other units such as F06615 available Oct 27, 2026."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cdfa1584-7094-4fdd-9091-6b3881a707cd",
+     "domain": "jcmliving.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "Unit H12623 at Sorrel Hill Apartments",
+     "source_url": "https://jcmliving.com/apartments/",
+     "evidence": "jcmliving.com/apartments is JCMLiving's own search and lists Unit H12623 at Sorrel Hill Apartments, 1633A Judie Lane, Lancaster, PA 17603, 1 bed, 1 bath, $1,239, available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "27",
+    "239",
+    "443",
+    "1633",
+    "2026",
+    "06615",
+    "12623",
+    "17603"
+   ],
+   "body": ""
+  },
+  "c827d962-0952-4dbd-82a8-2e8382a08b1b": {
+   "record_id": "c827d962-0952-4dbd-82a8-2e8382a08b1b",
+   "account_id": "da491315-63e9-48c9-b507-6ade55c471c5",
+   "first_name": "Seth",
+   "job_title": "Principal / Licensed Real Estate Broker",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rosenblumcompanies.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the B1 1-bed at Industrie Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "da491315-63e9-48c9-b507-6ade55c471c5",
+     "domain": "rosenblumcompanies.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The Industrie floor-plan page shows Apartment Type B1 with 1 available, starting at $1,915. The Rosenblum property page is the firm's own write-up of that building."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "da491315-63e9-48c9-b507-6ade55c471c5",
+     "domain": "rosenblumcompanies.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "the B1 1-bed at Industrie Apartments",
+     "source_url": "https://www.industrieapartments.com/floorplans.aspx",
+     "evidence": "rosenblumcompanies.com/property/industrie-apartments/ describes Industrie Apartments at 745 Broadway, Albany, and links to industrieapartments.com/floorplans.aspx. That page shows Apartment Type B1, 1 bed, 1 bath, 803 sq ft, 1 available, starting at $1,915. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "745",
+    "803",
+    "915"
+   ],
+   "body": ""
+  },
+  "5d7615d3-d3b3-4ca8-81bf-ba33b39783b7": {
+   "record_id": "5d7615d3-d3b3-4ca8-81bf-ba33b39783b7",
+   "account_id": "e1abfc49-7b6e-4fa0-bb65-d7cda8e64ae5",
+   "first_name": "Olivia",
+   "job_title": "Director of Residential Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "reedypropertygroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "213 Caulder Circle",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e1abfc49-7b6e-4fa0-bb65-d7cda8e64ae5",
+     "domain": "reedypropertygroup.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 213 Caulder Cir shows Listed for rent on 2026-08-20 at $1,100 and a price change on 2026-09-11 to $1,095. 2026-10-14 minus 2026-08-20 is 55 days. 206 Woodward St was listed the same day; 23 Gatling Ave was listed 2026-08-27 (48 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e1abfc49-7b6e-4fa0-bb65-d7cda8e64ae5",
+     "domain": "reedypropertygroup.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_name",
+     "value": "213 Caulder Circle",
+     "source_url": "https://www.zillow.com/homes/213-Caulder-Circle-Spartanburg,-SC-29306_rb/",
+     "evidence": "reedypropertygroup.appfolio.com/listings, the feed for reedypropertygroup.com, lists 213 Caulder Circle, Spartanburg, SC 29306 at $1,095 as an affordable 2/1. Zillow's rental description repeats 'Affordable home 2/1' at $1,095. Other feed homes, including 2 Duke St and 35 Allendale Ln, name Reedy Property Group on Zillow. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "e1abfc49-7b6e-4fa0-bb65-d7cda8e64ae5",
+     "domain": "reedypropertygroup.com",
+     "found_at": "2026-10-13",
+     "expires_at": "2026-10-15",
+     "name": "listing_days",
+     "value": "54",
+     "source_url": "https://www.zillow.com/homes/213-Caulder-Circle-Spartanburg,-SC-29306_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-13 minus listed 2026-08-20"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "08",
+    "09",
+    "10",
+    "11",
+    "13",
+    "14",
+    "20",
+    "23",
+    "27",
+    "35",
+    "48",
+    "54",
+    "55",
+    "095",
+    "100",
+    "206",
+    "213",
+    "2026",
+    "29306"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "58102349-88c1-4133-ba38-a6bdc4ecf8e5",
+    "15a743d6-5935-4977-9fad-593f7c59c0e5",
+    "f2cf97f3-4851-4646-9e6b-e964455052ed",
+    "163a436c-c0f8-4e8c-a571-4010ce242554",
+    "3c802b46-0300-478a-97c2-3f3f860457d8",
+    "60925fd6-601e-456a-a352-c297f4f36bc5",
+    "3af79458-120b-47cf-9743-5462de167d63",
+    "38e44201-f30a-41e1-9c74-73d4e62ed85d",
+    "308cd75f-6bb3-4d30-8f8e-8f8eb1ceb27d",
+    "7576ebd2-1e07-4309-92ca-4a252f980c9e"
+   ],
+   [
+    "f3fada64-a439-4792-94c3-1352b6c5ae4a",
+    "36c4b297-0a7b-43f3-97e0-07489d2eee2f",
+    "1207186c-564b-439f-a01c-891eee01e276",
+    "c2c712e4-3f0c-47c7-b286-6f87bc381d28",
+    "1a528a93-14f3-4381-a3d8-d4a2ab424c5c",
+    "c827d962-0952-4dbd-82a8-2e8382a08b1b",
+    "5d7615d3-d3b3-4ca8-81bf-ba33b39783b7"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "7f40d737-e7cd-49c2-8bc4-b227e4ce8577",
+   "reason": "openers:held",
+   "detail": "row 2 (cflpropmanagement.com): pick is held"
+  },
+  {
+   "id": "e6b02b7a-f8ed-4509-904a-f6adb130d6ca",
+   "reason": "openers:held",
+   "detail": "row 3 (fosheeresidential.com): pick is held"
+  },
+  {
+   "id": "ebda2d5a-21e3-47fa-a129-1341d92397ea",
+   "reason": "openers:not_sales",
+   "detail": "row 4 (rpmgroup.com): lane content"
+  },
+  {
+   "id": "2a2b94fb-94b3-451f-9c7d-d515627c80eb",
+   "reason": "openers:held",
+   "detail": "row 5 (rpmgroup.com): pick is held"
+  },
+  {
+   "id": "e51c17a4-7edb-4c44-b8a2-21dbbd3f3a18",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (gbtrealty.com): lane content"
+  },
+  {
+   "id": "f441226a-41da-47a3-a569-233f0c3dc398",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (specializedreg.com): lane content"
+  },
+  {
+   "id": "25244f79-c97d-41af-91ae-1288b46f893b",
+   "reason": "openers:not_sales",
+   "detail": "row 11 (ardentcommunities.com): lane content"
+  },
+  {
+   "id": "51b1ed25-4c23-409e-b1e7-ba372ab3c829",
+   "reason": "openers:not_sales",
+   "detail": "row 13 (americanassets.com): lane content"
+  },
+  {
+   "id": "7af73cad-2cf8-4cfa-b4e7-5c4ed1ae2b7d",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (jcmliving.com): lane content"
+  },
+  {
+   "id": "cda799d6-07c2-410a-b5ba-5b32114b27b1",
+   "reason": "openers:not_sales",
+   "detail": "row 16 (schochet.com): lane content"
+  },
+  {
+   "id": "75fb26f9-02d4-4d06-a289-b1e7f0b51d3a",
+   "reason": "openers:not_sales",
+   "detail": "row 17 (gbtrealty.com): lane content"
+  },
+  {
+   "id": "c4c38d5c-f05a-4c08-a5bd-2bd0b28a1e90",
+   "reason": "openers:not_sales",
+   "detail": "row 18 (canvaspg.com): lane content"
+  },
+  {
+   "id": "5b0a7ff6-d5a7-4bf4-a09f-1523e926a49b",
+   "reason": "openers:not_sales",
+   "detail": "row 20 (rpmgroup.com): lane content"
+  },
+  {
+   "id": "94f763c5-0f28-4845-a79e-7e3afdd72b05",
+   "reason": "openers:not_sales",
+   "detail": "row 21 (specializedreg.com): lane content"
+  },
+  {
+   "id": "8ecf2e31-7ea7-4463-a41b-b87aa316d515",
+   "reason": "openers:held",
+   "detail": "row 23 (specializedreg.com): pick is held"
+  },
+  {
+   "id": "4cb1d098-5f56-4021-b974-053bb0edf082",
+   "reason": "openers:not_sales",
+   "detail": "row 25 (reedypropertygroup.com): lane content"
+  },
+  {
+   "id": "0bdaf237-8964-4527-90a7-fa19b752fa16",
+   "reason": "openers:held",
+   "detail": "row 26 (schochet.com): pick is held"
+  },
+  {
+   "id": "46df6c7b-8bfb-4e55-a698-48f07e9cd30f",
+   "reason": "openers:not_sales",
+   "detail": "row 27 (americanassets.com): lane content"
+  },
+  {
+   "id": "e0e87813-71c2-4042-bbbe-44884ba78f71",
+   "reason": "openers:held",
+   "detail": "row 29 (reedypropertygroup.com): pick is held"
+  },
+  {
+   "id": "0f7a148a-807c-481d-a687-cf691d6229fd",
+   "reason": "openers:held",
+   "detail": "row 30 (sunstatesmgmt.com): pick is held"
+  },
+  {
+   "id": "2662a9ae-7243-4f64-8ae2-0700b53a4a3d",
+   "reason": "openers:not_sales",
+   "detail": "row 31 (quadrangledevelopment.com): lane content"
+  },
+  {
+   "id": "0a069f2d-aec9-4890-9b0a-8d738209d37a",
+   "reason": "openers:held",
+   "detail": "row 33 (americanassets.com): pick is held"
+  },
+  {
+   "id": "2bfaafae-3ed8-4fe1-a9c5-d98f1d24cede",
+   "reason": "openers:held",
+   "detail": "row 35 (quadrangledevelopment.com): pick is held"
+  },
+  {
+   "id": "d698c6c7-f7ac-45d1-94a0-9dde93edd2ef",
+   "reason": "openers:not_sales",
+   "detail": "row 36 (quadrangledevelopment.com): lane content"
+  },
+  {
+   "id": "0189dfe5-2a28-4019-af6b-bd09398a0cf2",
+   "reason": "openers:not_sales",
+   "detail": "row 37 (eyde.com): lane content"
+  },
+  {
+   "id": "8a8f0d8c-fb2e-43f5-8329-72d8925729b9",
+   "reason": "openers:held",
+   "detail": "row 43 (schochet.com): pick is held"
+  },
+  {
+   "id": "a9b11e03-3963-4552-8663-dc803732f29f",
+   "reason": "openers:held",
+   "detail": "row 44 (dreyfuss.net): pick is held"
+  },
+  {
+   "id": "518e4deb-03bc-4731-93b6-04381d0dab19",
+   "reason": "openers:held",
+   "detail": "row 45 (ardentcommunities.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-14T01:24:26Z"
+}

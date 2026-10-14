@@ -1,0 +1,303 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b4-find-bergmanagement-com",
+ "label": "cursor-oct14a-b4-find-bergmanagement-com",
+ "started": "2026-10-13T23:24:52Z",
+ "ended": "2026-10-13T23:25:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.333
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:bergmanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:bergmanagement.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:bergmanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.469
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 22.627
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "xr:bergmanagement.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Alan / General Manager"
+    },
+    {
+     "id": "xr:bergmanagement.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Catherine / General Manager"
+    },
+    {
+     "id": "xr:bergmanagement.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Rosie / Commercial Property Manager"
+    },
+    {
+     "id": "xr:bergmanagement.com:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Cindy / Residential Property Manager"
+    },
+    {
+     "id": "xr:bergmanagement.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Mark / Project/Maintenance Manager"
+    },
+    {
+     "id": "xr:bergmanagement.com:5",
+     "reason": "extract:incomplete_name",
+     "detail": "Craig / Bookkeeper"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:bergmanagement.com:ACwAAAs3Yf0BpoX5sFn8zAtIO-cPpMVDIXfLhM8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bergmanagement.com:ACwAAAaMWX4B58FrKbP5fv4eHo_MQ3TGWWZYISw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bergmanagement.com:mary-jo",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bergmanagement.com:ACwAAAZwxPMBfVwEQ3LQvWau_aYu_Qssz6BKbEY",
+     "reason": "label:company_mismatch",
+     "detail": "Berg Management/ADH Construction"
+    },
+    {
+     "id": "li:bergmanagement.com:ACwAAAZwxPMBfVwEQ3LQvWau_aYu_Qssz6BKbEY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.818
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.062,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000546,
+  "total_usd": 0.0625,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0625,
+  "usd_per_person": 0.0625
+ },
+ "timings": {
+  "total_seconds": 50.249,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.333,
+   "linkedin": 10.469,
+   "website": 22.627,
+   "extract": 0.002,
+   "label": 16.818,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b4-find-bergmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b4-find-bergmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0625,
+   "by_kind": {
+    "persona_profile": 0.062,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.00027,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bergmanagement.com",
+    "record_id": "e6348110-c8f6-4b99-aa89-1e78fd76e4d3",
+    "identity": {
+     "attio_name": "Berg Management Company, Waukesha, Wi",
+     "site_name": "Berg Management Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/berg-management",
+     "linkedin": "https://www.linkedin.com/company/berg-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.bergmanagement.com/staff.html"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

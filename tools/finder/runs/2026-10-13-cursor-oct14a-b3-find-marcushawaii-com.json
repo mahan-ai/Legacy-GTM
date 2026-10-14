@@ -1,0 +1,523 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b3-find-marcushawaii-com",
+ "label": "cursor-oct14a-b3-find-marcushawaii-com",
+ "started": "2026-10-13T23:20:21Z",
+ "ended": "2026-10-13T23:22:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.299
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:marcushawaii.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:marcushawaii.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:marcushawaii.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.527
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 89.751
+  },
+  {
+   "name": "extract",
+   "arrived": 40,
+   "passed": 40,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.081
+  },
+  {
+   "name": "label",
+   "arrived": 52,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:marcushawaii.com:ACwAAAKDhPkBr_n6-wsObP_3NWNTkvAQn-mmDIQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAAAnuoKMBEX70GtBYG26DcQFccUsNxyHjwWU",
+     "reason": "label:not_target",
+     "detail": "Vice President, Residential Property Manager"
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAABcnCe0Bm2t4znav0DM5x8jbjusOD_HPtlM",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAAAHFV5oByKVEgBY_5UC3mDPC6hX_zyCCpxY",
+     "reason": "label:not_target",
+     "detail": "Vice President/Realtor"
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAAAIAZukBC6dq_KULp4qnSRbVn2F1v1TxXMY",
+     "reason": "label:not_target",
+     "detail": "Realtor, Vice President"
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAAC7pq1kBNJTFfILz6u4NDe5XxDTRdCD4MzI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAAAFvdQ8BbzVHLJcHgnnfB8QQu3dkE1PfVx4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:ann-noguchi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:charlene-ikeda",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:grant-kaponokanoho",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:jamie-apuna",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:jordon-wywong",
+     "reason": "label:not_target",
+     "detail": "Director of Technology, RB-18673, CRS, e-PRO, C2EX, CFSP"
+    },
+    {
+     "id": "web:marcushawaii.com:joycelyn-banas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:lorraine-fukumae",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:nick-kawakami",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:pam-maeda",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:roy-matsui",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:sarah-seals",
+     "reason": "label:not_target",
+     "detail": "Front Office Coordinator"
+    },
+    {
+     "id": "web:marcushawaii.com:alexander-yen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:leslie-mccabe",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:peter-lee",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:sawa-hashizume",
+     "reason": "label:not_target",
+     "detail": "Exec Assistant"
+    },
+    {
+     "id": "web:marcushawaii.com:celina-kodate",
+     "reason": "label:not_target",
+     "detail": "Manager Coordinator"
+    },
+    {
+     "id": "web:marcushawaii.com:christine-ajirogi",
+     "reason": "label:not_target",
+     "detail": "Property Manager, RS-72714"
+    },
+    {
+     "id": "web:marcushawaii.com:daryl-bonilla",
+     "reason": "label:not_target",
+     "detail": "Sr. Maintenance Coordinator"
+    },
+    {
+     "id": "web:marcushawaii.com:gloria-cardenas",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:marcushawaii.com:hiroko-iri",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:marcushawaii.com:hitomi-tanaka",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:marcushawaii.com:janel-dulaney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:jean-keanini",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:kathrine-katnakano",
+     "reason": "label:not_target",
+     "detail": "Sr. Maintenance Coordinator"
+    },
+    {
+     "id": "web:marcushawaii.com:lester-tabucbuc",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:marcushawaii.com:rand-oshiro",
+     "reason": "label:not_target",
+     "detail": "Manager Coordinator"
+    },
+    {
+     "id": "web:marcushawaii.com:robi-solmssen",
+     "reason": "label:not_target",
+     "detail": "Comm. Property Manager, RS-58908"
+    },
+    {
+     "id": "web:marcushawaii.com:rose-lungay",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:marcushawaii.com:rowenamae-wong",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:tara-sumida",
+     "reason": "label:not_target",
+     "detail": "Property Manager, RS-87721"
+    },
+    {
+     "id": "web:marcushawaii.com:terrence-sumida",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:marcushawaii.com:brent-nishikawa",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:tracy-nishikawa",
+     "reason": "label:not_target",
+     "detail": "Admin Assistant"
+    },
+    {
+     "id": "web:marcushawaii.com:cheryl-takeuchi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:dale-nishikawa",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:marcushawaii.com:kim-villarmia",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:marcushawaii.com:norman-noguchi",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:marcushawaii.com:ACwAAAAHsI0BXDe2QDWLlt0teYmgwpUI63BLgqs",
+     "reason": "label:company_mismatch",
+     "detail": "marcus and associates, inc."
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAAAAHsI0BXDe2QDWLlt0teYmgwpUI63BLgqs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAAATf1eIBwAlU2AWSvqIfOF96yxh-6g_kV38",
+     "reason": "label:company_mismatch",
+     "detail": "Marcus Realty Group"
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAAATf1eIBwAlU2AWSvqIfOF96yxh-6g_kV38",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAAAIiQ8YBvqP8eOIF3p7ThkymaQuiKE2YAAg",
+     "reason": "label:company_mismatch",
+     "detail": "Stephen Marcus & Associates"
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAAAIiQ8YBvqP8eOIF3p7ThkymaQuiKE2YAAg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAAAPZV34BzjVZ172jey8S_IrvC_iCK-MfSy4",
+     "reason": "label:company_mismatch",
+     "detail": "Marcus & Associates, Inc."
+    },
+    {
+     "id": "li:marcushawaii.com:ACwAAAPZV34BzjVZ172jey8S_IrvC_iCK-MfSy4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:marcushawaii.com:kevin-nishikawa",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:marcushawaii.com:kelly-mizoguchicerelejia",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:marcushawaii.com:maraline-nakamoto",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 38.252
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.098,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001966,
+  "total_usd": 0.1,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.1,
+  "usd_per_person": 0.0125
+ },
+ "timings": {
+  "total_seconds": 139.91,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.299,
+   "linkedin": 10.527,
+   "website": 89.751,
+   "extract": 0.081,
+   "label": 38.252,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-marcushawaii-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-marcushawaii-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1,
+   "by_kind": {
+    "persona_profile": 0.098,
+    "llm_extract": 0.0013,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 29,
+    "distinct_rows": 29,
+    "batches": 1,
+    "answered": 29,
+    "retried": 0,
+    "usd": 0.000663,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "marcushawaii.com",
+    "record_id": "c9b92ee7-c15e-4049-bb68-7909b8eeeb14",
+    "identity": {
+     "attio_name": "Marcus Realty",
+     "site_name": "Marcus Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/marcus-&-associates-inc.",
+     "linkedin": "https://www.linkedin.com/company/marcus-&-associates-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.marcushawaii.com/our-people/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 8
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

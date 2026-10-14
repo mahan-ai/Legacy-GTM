@@ -1,0 +1,95 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "e2fd2e9c-1fff-4299-8142-eb74f0718d61",
+      "domain": "shannonpropertymanagement.com",
+      "name": "Shannon Property Management",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://shannonpropertymanagement.com/for-rent",
+      "category": "none",
+      "listing": null,
+      "evidence": "Zillow still shows 224 Everton St, Houston, TX 77003 for rent with Shannon's listing text, but the latest Listed for rent row is 2026-06-10, which is 126 days before 2026-10-14. That listing is not used. The for-rent page did not render any other homes.",
+      "unknowns": "The for-rent page is script-rendered, so other current Shannon rentals may exist that were not visible. 5006 Gibson St appeared on a Coldwell Banker page dated around September 2026, and Zillow did not show it as an active rental."
+    },
+    {
+      "account_id": "e30aa254-778d-40aa-9494-30bb9aea125d",
+      "domain": "wattsgroupiowa.com",
+      "name": "Watts Group",
+      "listing_model": "mixed",
+      "live_listings": 3,
+      "feed_url": "https://www.wattsgroupiowa.com/rental-properties/cedar-rapids",
+      "category": "no_days",
+      "listing": {
+        "name": "the Layout 1A 1-bed at Oak Hill Apartments",
+        "address_full": "906 10th Avenue, Cedar Rapids, IA 52401",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.wattsgroupiowa.com/communities/cedar-rapids/oak-hill-apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Oak Hill Apartments is on Watts Group's Cedar Rapids rental-properties page, and the community page lists Layout 1A as available."
+      },
+      "evidence": "The Oak Hill page says now leasing, with Layout 1A (1 bed, 700 sq ft) available October 1, 2026, and the Cedar Rapids rentals page says only three units remaining. New-home sale listings were not used.",
+      "unknowns": "October 1, 2026 is an available date, not a list date. Rentals outside Cedar Rapids were not counted. NewBo Lofts unit 216 was lease pending."
+    },
+    {
+      "account_id": "e6348110-c8f6-4b99-aa89-1e78fd76e4d3",
+      "domain": "bergmanagement.com",
+      "name": "Berg Management Company",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://www.bergmanagement.com/available-residential.html",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 303 at Martin Street Apartments",
+        "address_full": "847 Martin St, Unit 303, Waukesha, WI 53186",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.showmojo.com/l/73055eb0bd",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Berg's available-residential page sends showings to ShowMojo, and the ShowMojo listing is titled Berg Management Company for 847 Martin St unit 303."
+      },
+      "evidence": "ShowMojo lists unit 303 as a 1-bedroom loft at $1,225 a month, available now, with Berg's phone and rent@bergmanagement.com. The same page shows other Berg units. Zillow's URL for 847 Martin St resolved to the wrong city.",
+      "unknowns": "No list date. The five count is the Berg cards visible on that ShowMojo page, not a full inventory of Prairieville or Martin Street."
+    },
+    {
+      "account_id": "e71c39bb-e046-457c-8493-149988c503d6",
+      "domain": "meccapm.com",
+      "name": "Mecca Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.meccapm.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Mecca Property Management's site describes commercial and multifamily asset management in Utah and Idaho and does not publish a residential vacancy list.",
+      "unknowns": "No AppFolio, Buildium, or community leasing page turned up for this domain."
+    },
+    {
+      "account_id": "e7aba1d2-e54f-433d-94c1-822a724971ef",
+      "domain": "rentalsamerica.com",
+      "name": "Rentals America",
+      "listing_model": "per-address",
+      "live_listings": 21,
+      "feed_url": "https://www.rentalsamerica.com/homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "842 E Water St",
+        "address_full": "842 E Water St, Tucson, AZ 85719",
+        "days": 58,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-17",
+        "source_url": "https://www.zillow.com/homes/842-E-Water-St-Tucson,-AZ-85719_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The home is on rentalsamerica.com/homes-for-rent at $1,595, and the Zillow description uses Rentals America's fee language ($300 admin fee, 2% service fee, $39 resident benefits package)."
+      },
+      "evidence": "Zillow's latest Listed for rent row is 2026-08-17, then a price change to $1,595 on 2026-09-17. That is 58 days before 2026-10-14. Older feed homes such as 2361 W Myrtle Dr (listed 2026-05-11), 7513 W Illini St (2026-05-19), 5747 N 105th Ln (2026-06-29), and 3768 N 99th Dr (2026-08-04) are 70 days or more and were not used.",
+      "unknowns": "613 W San Carlos Way's Listed for rent row was behind Zillow's show-more control. 2401 E Rio Salado Pkwy did not resolve to a rental page."
+    }
+  ]
+}

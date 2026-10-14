@@ -1,0 +1,965 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-cursor-oct14a-b4-c3-contact",
+ "label": "cursor-oct14a-b4-c3-contact",
+ "started": "2026-10-14T00:30:33Z",
+ "ended": "2026-10-14T00:35:58Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 10,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "ef66f3b7-7c5e-43fc-aa8f-367c70f326e4",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "874ad48e-f7b4-467b-ac86-b48b2bfec128",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "ee050f2d-70f3-4dd0-b9ec-afbe4cc481ff",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "04144647-3808-4a4e-b18b-62e6aca70ae6",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "48490408-9a28-4622-a796-d982f1ba39cb",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "fa5fa128-b5a5-4840-ba4e-11ccb152aef7",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "6bf75108-553b-47f8-a03b-6537dd8ee3b4",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "ee050f2d-70f3-4dd0-b9ec-afbe4cc481ff",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    },
+    {
+     "id": "04144647-3808-4a4e-b18b-62e6aca70ae6",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    },
+    {
+     "id": "5a4b7efa-8ff1-4d2b-b24e-fa869174f181",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    },
+    {
+     "id": "88d809ca-862f-4105-b16b-5ecb3820ca95",
+     "reason": "convention:pattern_learned",
+     "detail": "first.last"
+    }
+   ],
+   "seconds": 5.421
+  },
+  {
+   "name": "finders",
+   "arrived": 7,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "ef66f3b7-7c5e-43fc-aa8f-367c70f326e4",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "874ad48e-f7b4-467b-ac86-b48b2bfec128",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "ee050f2d-70f3-4dd0-b9ec-afbe4cc481ff",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "04144647-3808-4a4e-b18b-62e6aca70ae6",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "48490408-9a28-4622-a796-d982f1ba39cb",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "fa5fa128-b5a5-4840-ba4e-11ccb152aef7",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "6bf75108-553b-47f8-a03b-6537dd8ee3b4",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "ef66f3b7-7c5e-43fc-aa8f-367c70f326e4",
+     "reason": "finder:vendor_error",
+     "detail": "prospeo http_400: INTERNAL_ERROR"
+    },
+    {
+     "id": "874ad48e-f7b4-467b-ac86-b48b2bfec128",
+     "reason": "finder:vendor_error",
+     "detail": "prospeo http_400: INTERNAL_ERROR"
+    },
+    {
+     "id": "ee050f2d-70f3-4dd0-b9ec-afbe4cc481ff",
+     "reason": "finder:vendor_error",
+     "detail": "prospeo http_400: INTERNAL_ERROR"
+    },
+    {
+     "id": "04144647-3808-4a4e-b18b-62e6aca70ae6",
+     "reason": "finder:vendor_error",
+     "detail": "prospeo http_400: INTERNAL_ERROR"
+    },
+    {
+     "id": "48490408-9a28-4622-a796-d982f1ba39cb",
+     "reason": "finder:vendor_error",
+     "detail": "prospeo http_400: INTERNAL_ERROR"
+    },
+    {
+     "id": "fa5fa128-b5a5-4840-ba4e-11ccb152aef7",
+     "reason": "finder:vendor_error",
+     "detail": "prospeo http_400: INTERNAL_ERROR"
+    },
+    {
+     "id": "6bf75108-553b-47f8-a03b-6537dd8ee3b4",
+     "reason": "finder:vendor_error",
+     "detail": "prospeo http_400: INTERNAL_ERROR"
+    },
+    {
+     "id": "04144647-3808-4a4e-b18b-62e6aca70ae6",
+     "reason": "finder:vendor_error",
+     "detail": "icypeas http_200: still IN_PROGRESS after 60s of polling, search jvjTN6EBS7ggWnv5eh2H"
+    }
+   ],
+   "seconds": 263.897
+  },
+  {
+   "name": "verify",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.5
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 10,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "ee050f2d-70f3-4dd0-b9ec-afbe4cc481ff",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "ef66f3b7-7c5e-43fc-aa8f-367c70f326e4",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "04144647-3808-4a4e-b18b-62e6aca70ae6",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "48490408-9a28-4622-a796-d982f1ba39cb",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "fa5fa128-b5a5-4840-ba4e-11ccb152aef7",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "6bf75108-553b-47f8-a03b-6537dd8ee3b4",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "874ad48e-f7b4-467b-ac86-b48b2bfec128",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.924
+  },
+  {
+   "name": "write",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.871
+  },
+  {
+   "name": "queue",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.691
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0481,
+  "by_kind": {
+   "catch_all_probe": 0.0481,
+   "verify": 0.0,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0,
+   "icypeas_find": 0.0,
+   "enrow_find": 0.0
+  },
+  "found": 3,
+  "usd_per_found": 0.016
+ },
+ "timings": {
+  "total_seconds": 291.304,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 5.421,
+   "finders": 263.897,
+   "verify": 5.5,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 1.924,
+   "write": 3.871,
+   "queue": 10.691
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct14a-b4-c3-input.json",
+  "today": "2026-10-14",
+  "rows": [
+   {
+    "record_id": "ee050f2d-70f3-4dd0-b9ec-afbe4cc481ff",
+    "account_id": "e0c45337-3ca5-4304-a443-0b21521d61cd",
+    "domain": "landmarknational.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "error",
+      "detail": "http_400: INTERNAL_ERROR"
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "ef66f3b7-7c5e-43fc-aa8f-367c70f326e4",
+    "account_id": "e599d627-9bdd-485d-9ca9-6df780499d0c",
+    "domain": "realestateop.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "error",
+      "detail": "http_400: INTERNAL_ERROR"
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "04144647-3808-4a4e-b18b-62e6aca70ae6",
+    "account_id": "ebe369e5-b0b6-4a9f-b5bc-a52aa8e1f388",
+    "domain": "unitedresidentialproperties.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "error",
+      "detail": "http_400: INTERNAL_ERROR"
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "error",
+      "detail": "http_200: still IN_PROGRESS after 60s of polling, search jvjTN6EBS7ggWnv5eh2H"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "48490408-9a28-4622-a796-d982f1ba39cb",
+    "account_id": "e0c45337-3ca5-4304-a443-0b21521d61cd",
+    "domain": "landmarknational.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "error",
+      "detail": "http_400: INTERNAL_ERROR"
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "5a4b7efa-8ff1-4d2b-b24e-fa869174f181",
+    "account_id": "dfad8b3b-bb17-4c49-a8f0-8ef4f1fa1cc2",
+    "domain": "pghnexus.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "hgould@pghnexus.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "hgould@pghnexus.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "88d809ca-862f-4105-b16b-5ecb3820ca95",
+    "account_id": "d66ea7b5-c30c-424e-94ec-e75b792dfb0c",
+    "domain": "induscommunities.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "johana.cruz@indusmgmt.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "johana.cruz@indusmgmt.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "fa5fa128-b5a5-4840-ba4e-11ccb152aef7",
+    "account_id": "e71c39bb-e046-457c-8493-149988c503d6",
+    "domain": "meccapm.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "error",
+      "detail": "http_400: INTERNAL_ERROR"
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "6bf75108-553b-47f8-a03b-6537dd8ee3b4",
+    "account_id": "dfad8b3b-bb17-4c49-a8f0-8ef4f1fa1cc2",
+    "domain": "pghnexus.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "error",
+      "detail": "http_400: INTERNAL_ERROR"
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "06e6d88a-517b-4b27-bed8-8996b1ab5757",
+    "account_id": "e1d58642-e274-495c-8b73-fd703d9f16d8",
+    "domain": "rivercrestrealty.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "swerb@rivercrestrealty.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "swerb@rivercrestrealty.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "874ad48e-f7b4-467b-ac86-b48b2bfec128",
+    "account_id": "d69a42cf-2b26-432b-8341-8b2ec5f9af25",
+    "domain": "stonehengeadvisors.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "error",
+      "detail": "http_400: INTERNAL_ERROR"
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 3,
+   "found_catch_all": 0,
+   "not_found": 7,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "ee050f2d-70f3-4dd0-b9ec-afbe4cc481ff",
+   "ef66f3b7-7c5e-43fc-aa8f-367c70f326e4",
+   "04144647-3808-4a4e-b18b-62e6aca70ae6",
+   "48490408-9a28-4622-a796-d982f1ba39cb",
+   "fa5fa128-b5a5-4840-ba4e-11ccb152aef7",
+   "6bf75108-553b-47f8-a03b-6537dd8ee3b4",
+   "874ad48e-f7b4-467b-ac86-b48b2bfec128"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 1.0,
+   "spent_usd": 0.0481,
+   "by_kind": {
+    "catch_all_probe": 0.0481,
+    "verify": 0.0,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "icypeas_find": 0.0,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "landmarknational.com": "No",
+   "realestateop.com": "No",
+   "unitedresidentialproperties.com": "No",
+   "pghnexus.com": "No",
+   "induscommunities.com": "No",
+   "meccapm.com": "No",
+   "rivercrestrealty.com": "No",
+   "stonehengeadvisors.com": "No"
+  },
+  "catch_all_control": {
+   "landmarknational.com": {
+    "addresses": [
+     "drmqvxrtukll@landmarknational.com",
+     "jyqjvoduvjlk@landmarknational.com",
+     "goglfqodbjca@landmarknational.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "realestateop.com": {
+    "addresses": [
+     "wwwmjqfgoglh@realestateop.com",
+     "pymjgzaxultd@realestateop.com",
+     "lzmbcodsefys@realestateop.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "unitedresidentialproperties.com": {
+    "addresses": [
+     "wsvmpzyowixp@unitedresidentialproperties.com",
+     "rvvvsvlwxsth@unitedresidentialproperties.com",
+     "wonxtadcdhll@unitedresidentialproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "pghnexus.com": {
+    "addresses": [
+     "tysfspsblqpc@pghnexus.com",
+     "unmpnyhdngwh@pghnexus.com",
+     "ccrmlnxohrex@pghnexus.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "induscommunities.com": {
+    "addresses": [
+     "tkauugswyguw@induscommunities.com",
+     "vybrsqbidssr@induscommunities.com",
+     "blgwnbpdcwam@induscommunities.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "meccapm.com": {
+    "addresses": [
+     "agwbpgrhroyi@meccapm.com",
+     "ehofnmtrzeqw@meccapm.com",
+     "afjaxjqvmhgr@meccapm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "rivercrestrealty.com": {
+    "addresses": [
+     "daszmqpbijqo@rivercrestrealty.com",
+     "crrqsfqjbrdt@rivercrestrealty.com",
+     "ggqkacyqaxbi@rivercrestrealty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "stonehengeadvisors.com": {
+    "addresses": [
+     "mxohgwqufnnk@stonehengeadvisors.com",
+     "aoofigtefupu@stonehengeadvisors.com",
+     "jbpkdzsljisg@stonehengeadvisors.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "pghnexus.com",
+    "record_id": "dfad8b3b-bb17-4c49-a8f0-8ef4f1fa1cc2",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "meccapm.com": "first",
+   "rivercrestrealty.com": "flast",
+   "pghnexus.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 7
+   },
+   "prospeo": {
+    "400 error": 7
+   },
+   "anymailfinder": {
+    "200 not_found": 7
+   },
+   "icypeas": {
+    "200 error": 1,
+    "200 not_found": 6
+   },
+   "enrow": {
+    "200 not_found": 7
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b4-find-stonehengeadvisors-com",
+ "label": "cursor-oct14a-b4-find-stonehengeadvisors-com",
+ "started": "2026-10-13T23:23:16Z",
+ "ended": "2026-10-13T23:24:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.188
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:stonehengeadvisors.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.436
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:stonehengeadvisors.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:stonehengeadvisors.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 26.153
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:stonehengeadvisors.com:ACwAAAEYi5ABYtx_6272TtdqF7vk1OFIVYimCX4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonehengeadvisors.com:ACwAADQhYIsB_tLBibkf5T4IlLM8b31rTBCjZhM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonehengeadvisors.com:ACwAACSgWcwBrCGMipq1sS3YFUxdwwkk_2C-KQ0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonehengeadvisors.com:rachel-mandelbaum",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:stonehengeadvisors.com:kris-delfino",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:stonehengeadvisors.com:jennifer-mcdonnell",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stonehengeadvisors.com:ACwAAAJcVl0BT-eV21ft-wTKD9pKPCkrBncmy5g",
+     "reason": "label:company_mismatch",
+     "detail": "Stonehenge Avisors Inc."
+    },
+    {
+     "id": "li:stonehengeadvisors.com:ACwAAAJcVl0BT-eV21ft-wTKD9pKPCkrBncmy5g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonehengeadvisors.com:ACwAAAEYi5ABYtx_6272TtdqF7vk1OFIVYimCX4",
+     "reason": "label:company_mismatch",
+     "detail": "Parkway US Land Carry Fund, LP"
+    }
+   ],
+   "seconds": 11.653
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:stonehengeadvisors.com:daniel-sablosky",
+     "reason": "merge:duplicate",
+     "detail": "li:stonehengeadvisors.com:ACwAAAJcVl0BT-eV21ft-wTKD9pKPCkrBncmy5g"
+    },
+    {
+     "id": "web:stonehengeadvisors.com:stephen-boyle",
+     "reason": "merge:duplicate",
+     "detail": "li:stonehengeadvisors.com:ACwAAAmvwBIBC_1kA8NPPv7IJ3YlTozQdUDLNwE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.086,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000457,
+  "total_usd": 0.0935,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0935,
+  "usd_per_person": 0.0156
+ },
+ "timings": {
+  "total_seconds": 48.435,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.188,
+   "linkedin": 10.436,
+   "website": 26.153,
+   "extract": 0.005,
+   "label": 11.653,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b4-find-stonehengeadvisors-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b4-find-stonehengeadvisors-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0935,
+   "by_kind": {
+    "persona_profile": 0.086,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.00019,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "stonehengeadvisors.com",
+    "record_id": "d69a42cf-2b26-432b-8341-8b2ec5f9af25",
+    "identity": {
+     "attio_name": "Stonehenge Advisors",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/stonehenge-advisors-inc-",
+     "linkedin": "https://www.linkedin.com/company/stonehenge-advisors-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "A": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.stonehengeadvisors.com/managementteam"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

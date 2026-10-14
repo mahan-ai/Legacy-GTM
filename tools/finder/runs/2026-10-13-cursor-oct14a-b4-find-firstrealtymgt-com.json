@@ -1,0 +1,286 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b4-find-firstrealtymgt-com",
+ "label": "cursor-oct14a-b4-find-firstrealtymgt-com",
+ "started": "2026-10-13T23:24:07Z",
+ "ended": "2026-10-13T23:24:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.316
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:firstrealtymgt.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:firstrealtymgt.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    }
+   ],
+   "seconds": 10.429
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:firstrealtymgt.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 24.738
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:firstrealtymgt.com:ACwAABsJ7lsBm-kwy03i-zua2WVH-5BMeU4FeWk",
+     "reason": "label:not_target",
+     "detail": "Leasing & Assistant Property Manager"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAAAQmp1EBoPL-rYUZbgM2tfwE4iVqJC9Om10",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAAAZrx_UBXiqkExSSLzxuTi7j5viKgoqfebs",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the Senior Vice President/PropertyManagements"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:firstrealtymgt.com:ACwAAAinySgB2WMo72S5CoMKN-RAU12P6pfWKxU",
+     "reason": "label:company_mismatch",
+     "detail": "First Realty Management Group, Inc."
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAAAinySgB2WMo72S5CoMKN-RAU12P6pfWKxU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAABRlqpkBv0xX36RKWU9SQHWDaGEK4UdAc6w",
+     "reason": "label:company_mismatch",
+     "detail": "First Realty Managment"
+    },
+    {
+     "id": "li:firstrealtymgt.com:ACwAABRlqpkBv0xX36RKWU9SQHWDaGEK4UdAc6w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.558
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.102,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000426,
+  "total_usd": 0.1024,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.1024,
+  "usd_per_person": 0.0102
+ },
+ "timings": {
+  "total_seconds": 43.041,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.316,
+   "linkedin": 10.429,
+   "website": 24.738,
+   "extract": 0.0,
+   "label": 7.558,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b4-find-firstrealtymgt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b4-find-firstrealtymgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1024,
+   "by_kind": {
+    "persona_profile": 0.102,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000124,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "firstrealtymgt.com",
+    "record_id": "e12e3099-f8cf-44d2-9898-9b5778035b21",
+    "identity": {
+     "attio_name": "First Realty Management",
+     "site_name": "First Realty Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/first-realty-management",
+     "linkedin": "https://www.linkedin.com/company/first-realty-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 2,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 2,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

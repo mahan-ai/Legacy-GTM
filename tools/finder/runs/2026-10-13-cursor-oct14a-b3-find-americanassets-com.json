@@ -1,0 +1,396 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b3-find-americanassets-com",
+ "label": "cursor-oct14a-b3-find-americanassets-com",
+ "started": "2026-10-13T23:21:02Z",
+ "ended": "2026-10-13T23:22:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.544
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:americanassets.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:americanassets.com:A",
+     "reason": "linkedin:capped",
+     "detail": "5 items"
+    },
+    {
+     "id": "pull:americanassets.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "5 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 10.533
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:americanassets.com",
+     "reason": "website:redirected",
+     "detail": "americanassetstrust.com"
+    }
+   ],
+   "seconds": 33.262
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 30,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:americanassets.com:ACwAAEEopqQBhXHzNCDuRaQTZ8Hr_A1NP5p5Qa4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:americanassets.com:ACwAAATalFQBR2Fdl1iqCMd_1LX_cmOa6w8nap8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:americanassets.com:ACwAAAFoiMQBZ4XBiVu0bGYqVux5sc6NK8TlaTA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:americanassets.com:ACwAACYjyYwB-46-LSCHPY0UI2b8JzcV7Zv3GF0",
+     "reason": "label:board_or_advisor",
+     "detail": "Board Member"
+    },
+    {
+     "id": "li:americanassets.com:ACwAACJmLRsBB75_q7Q1cHxGPJKUAfV0H1gIBQM",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:americanassets.com:ACwAABuIHmkBf6ZvTIfUJAYHov5pwWss4RHtuzQ",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:americanassets.com:ACwAAB75hRsBke4Ve8G0SaN7G2lmrYXuHp2rGuA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:americanassets.com:ACwAAACn7LkBjapo3m9UiHBQptX3kQIwckcrdIw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:americanassets.com:ACwAABHjJj4BKgbcGTmNdtlr-sKMen50U1L-Nys",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:americanassets.com:ACwAAAJ2AZEBzOxqSLbZtaYfHciTCDF4ZfU2Lm0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:americanassets.com:ACwAAAvIeBIBNzvyKpqiunzyYQ_onqwWIcDFYAE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:americanassets.com:ACwAAAXM0M4B9bk833s4yKIifQ0pSOiUxKccxoQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:americanassets.com:ACwAAAL9n8UBXmI0uUwKNko2rTr4AsJlqz_TU3E",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Construction/Development"
+    },
+    {
+     "id": "web:americanassets.com:ernest-rady",
+     "reason": "label:board_or_advisor",
+     "detail": "Executive Chairman"
+    },
+    {
+     "id": "web:americanassets.com:jerry-gammieri",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Construction and Development"
+    },
+    {
+     "id": "web:americanassets.com:steve-center",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:americanassets.com:chris-sullivan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:americanassets.com:abigail-rex",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:americanassets.com:emily-mandic",
+     "reason": "label:not_target",
+     "detail": "Vice President, Regional Manager, Portland and Bellevue"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:americanassets.com:ACwAAALL6XMBY6-kicJTwobQqOxZD8YBDVqkUkw",
+     "reason": "label:company_mismatch",
+     "detail": "American Assets, Inc."
+    },
+    {
+     "id": "li:americanassets.com:ACwAAALL6XMBY6-kicJTwobQqOxZD8YBDVqkUkw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:americanassets.com:ACwAAAJYFisBOmx5nIUr82xE91bMsikeshzhpTA",
+     "reason": "label:company_mismatch",
+     "detail": "American Assets, Inc."
+    },
+    {
+     "id": "li:americanassets.com:ACwAAAJYFisBOmx5nIUr82xE91bMsikeshzhpTA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.716
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:americanassets.com:robert-barton",
+     "reason": "merge:duplicate",
+     "detail": "li:americanassets.com:ACwAAAL8hkcBwJVM5yFTFhzTK0k6QNbmTpPtd3w"
+    },
+    {
+     "id": "web:americanassets.com:adam-wyll",
+     "reason": "merge:duplicate",
+     "detail": "li:americanassets.com:ACwAAAC0DKgBG9ksbbRP6YxuOF-wW_pR3T6EYV0"
+    },
+    {
+     "id": "li:americanassets.com:ACwAAAJYFisBOmx5nIUr82xE91bMsikeshzhpTA",
+     "reason": "merge:duplicate",
+     "detail": "li:americanassets.com:ACwAAALL6XMBY6-kicJTwobQqOxZD8YBDVqkUkw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:americanassets.com:ACwAAAJYFisBOmx5nIUr82xE91bMsikeshzhpTA",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:americanassets.com:ACwAAALL6XMBY6-kicJTwobQqOxZD8YBDVqkUkw"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.158,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000874,
+  "total_usd": 0.1589,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.1589,
+  "usd_per_person": 0.0199
+ },
+ "timings": {
+  "total_seconds": 64.061,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.544,
+   "linkedin": 10.533,
+   "website": 33.262,
+   "extract": 0.006,
+   "label": 19.716,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-americanassets-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-americanassets-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1589,
+   "by_kind": {
+    "persona_profile": 0.158,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000385,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "americanassets.com",
+    "record_id": "d23c6334-bd18-475b-810a-160fdec11c7f",
+    "identity": {
+     "attio_name": "American Assets Trust",
+     "site_name": "American Assets Trust",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/american-assets-inc-",
+     "linkedin": "https://www.linkedin.com/company/american-assets-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 4
+     },
+     "A": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.americanassetstrust.com/company"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

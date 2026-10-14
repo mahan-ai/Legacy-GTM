@@ -1,0 +1,795 @@
+{
+ "label": "cursor-oct14a",
+ "batches": [
+  "b1",
+  "b2",
+  "b3",
+  "b4"
+ ],
+ "linkedin_batch": "b1",
+ "plan_date": "2026-10-06",
+ "today": "2026-10-14",
+ "plan_today": "2026-10-14",
+ "max_rounds": 6,
+ "budget": 2.0,
+ "max_jobs": 6,
+ "sheet_snapshot": null,
+ "no_push": false,
+ "created": "2026-10-13T23:00:27Z",
+ "updated": "2026-10-14T07:08:28Z",
+ "state_paths": {
+  "b1": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-cursor-state.json",
+  "b2": "tools/planner/runs/2026-10-06-cursor-oct14a-b2-cursor-state.json",
+  "b3": "tools/planner/runs/2026-10-06-cursor-oct14a-b3-cursor-state.json",
+  "b4": "tools/planner/runs/2026-10-06-cursor-oct14a-b4-cursor-state.json"
+ },
+ "prepare_path": "tools/planner/runs/2026-10-06-cursor-oct14a-round-prepare.json",
+ "prepare_run": {
+  "pid": 4431,
+  "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+  "started": "2026-10-13T23:00:35Z",
+  "attempts": 1
+ },
+ "runs": {
+  "b1": {
+   "stage": "finish",
+   "pid": 57949,
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "started": "2026-10-14T01:24:25Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1,
+    "finish": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b2": {
+   "stage": "finish",
+   "pid": 52991,
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "started": "2026-10-14T01:13:14Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1,
+    "finish": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b3": {
+   "stage": "finish",
+   "pid": 57950,
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "started": "2026-10-14T01:24:25Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1,
+    "finish": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b4": {
+   "stage": "finish",
+   "pid": 61131,
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "started": "2026-10-14T01:34:14Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1,
+    "finish": 1
+   },
+   "failed": false,
+   "error": null
+  }
+ },
+ "prompt_attempts": {
+  "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-02.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-03.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-04.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b2-listings/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b2-listings/prompts/listings-02.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b2-listings/prompts/listings-03.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b2-listings/prompts/listings-04.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-02.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-03.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-04.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b4-listings/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b4-listings/prompts/listings-02.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b4-listings/prompts/listings-03.md": 1,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b4-listings/prompts/listings-04.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/identify-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/identify-03.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-openers/prompts/openers-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-openers/prompts/openers-03.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-03.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/identify-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/identify-03.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-openers/prompts/openers-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-openers/prompts/openers-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/write-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/identify-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/identify-03.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-openers/prompts/openers-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/write-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/write-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-02.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/judge-02.md": 1
+ },
+ "prompt_issued": {
+  "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-01.md": 1791934974.8731055,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-02.md": 1791934974.8731055,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-03.md": 1791934974.8731163,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-04.md": 1791934974.8731163,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b2-listings/prompts/listings-01.md": 1791934974.8731275,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b2-listings/prompts/listings-02.md": 1791934974.8731275,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b2-listings/prompts/listings-03.md": 1791934974.8731325,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b2-listings/prompts/listings-04.md": 1791934974.8731325,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-01.md": 1791934974.8731396,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-02.md": 1791934974.8731396,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-03.md": 1791934974.8731396,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-04.md": 1791934974.8731396,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b4-listings/prompts/listings-01.md": 1791934974.873148,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b4-listings/prompts/listings-02.md": 1791934974.873148,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b4-listings/prompts/listings-03.md": 1791934974.873148,
+  "tools/research/runs/2026-10-13-cursor-oct14a-b4-listings/prompts/listings-04.md": 1791934974.873148,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-listings2/prompts/listings-01.md": 1791937591.9668741,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-listings2/prompts/listings-01.md": 1791938066.9931228,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-listings2/prompts/listings-01.md": 1791938066.993132,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/identify-01.md": 1791938066.9931378,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/identify-02.md": 1791938066.9931412,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/identify-03.md": 1791938066.9931445,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-openers/prompts/openers-01.md": 1791938066.9931493,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-openers/prompts/openers-02.md": 1791938066.9931493,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-openers/prompts/openers-03.md": 1791938066.9931493,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-listings2/prompts/listings-01.md": 1791939154.5654533,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-01.md": 1791939154.5654607,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-02.md": 1791939154.5654607,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-03.md": 1791939154.5654607,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/identify-01.md": 1791939154.565467,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/identify-02.md": 1791939154.565467,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/identify-03.md": 1791939154.565467,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-openers/prompts/openers-01.md": 1791939154.5654705,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-openers/prompts/openers-02.md": 1791939154.5654705,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-openers/prompts/openers-01.md": 1791939154.5654733,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-openers/prompts/openers-02.md": 1791939154.5654733,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/write-01.md": 1791939154.5654771,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/identify-01.md": 1791939824.3493156,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/identify-02.md": 1791939824.3493156,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/identify-03.md": 1791939824.349324,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-openers/prompts/openers-01.md": 1791939824.3493283,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-openers/prompts/openers-02.md": 1791939824.3493283,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-01.md": 1791939824.3493333,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-02.md": 1791939824.3493333,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-01.md": 1791939824.3493388,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-02.md": 1791939824.3493388,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/judge-01.md": 1791939824.349343,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/write-01.md": 1791940444.2642403,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/write-02.md": 1791940444.2642403,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-01.md": 1791940444.26425,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-02.md": 1791940444.26425,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-01.md": 1791940444.264256,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-02.md": 1791940444.264256,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/judge-01.md": 1791941115.7269511,
+  "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/judge-02.md": 1791941115.7269511
+ },
+ "gave_up": [],
+ "waves": [
+  {
+   "at": "2026-10-13T23:42:54Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct14a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-01.md",
+      "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-02.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct14a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-03.md",
+      "tools/research/runs/2026-10-13-cursor-oct14a-b1-listings/prompts/listings-04.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct14a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-13-cursor-oct14a-b2-listings/prompts/listings-01.md",
+      "tools/research/runs/2026-10-13-cursor-oct14a-b2-listings/prompts/listings-02.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct14a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-13-cursor-oct14a-b2-listings/prompts/listings-03.md",
+      "tools/research/runs/2026-10-13-cursor-oct14a-b2-listings/prompts/listings-04.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct14a-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-01.md",
+      "tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-02.md",
+      "tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-03.md",
+      "tools/research/runs/2026-10-13-cursor-oct14a-b3-listings/prompts/listings-04.md"
+     ]
+    },
+    {
+     "n": 6,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct14a-b4",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-13-cursor-oct14a-b4-listings/prompts/listings-01.md",
+      "tools/research/runs/2026-10-13-cursor-oct14a-b4-listings/prompts/listings-02.md",
+      "tools/research/runs/2026-10-13-cursor-oct14a-b4-listings/prompts/listings-03.md",
+      "tools/research/runs/2026-10-13-cursor-oct14a-b4-listings/prompts/listings-04.md"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-10-14T00:26:31Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct14a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b2-listings2/prompts/listings-01.md"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-10-14T00:34:26Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct14a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b1-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct14a-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b3-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct14a-b2",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct14a-b2",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/identify-02.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct14a-b2",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/identify-03.md"
+     ]
+    },
+    {
+     "n": 6,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct14a-b2",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b2-openers/prompts/openers-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b2-openers/prompts/openers-02.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b2-openers/prompts/openers-03.md"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-10-14T00:52:34Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct14a-b4",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b4-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct14a-b1",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-02.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/identify-03.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct14a-b3",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/identify-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/identify-02.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/identify-03.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct14a-b1",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b1-openers/prompts/openers-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b1-openers/prompts/openers-02.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct14a-b3",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b3-openers/prompts/openers-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b3-openers/prompts/openers-02.md"
+     ]
+    },
+    {
+     "n": 6,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct14a-b2",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/write-01.md"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-10-14T01:03:44Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct14a-b4",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/identify-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/identify-02.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct14a-b4",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/identify-03.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct14a-b4",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b4-openers/prompts/openers-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b4-openers/prompts/openers-02.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct14a-b1",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/write-02.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct14a-b3",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/write-02.md"
+     ]
+    },
+    {
+     "n": 6,
+     "subagent": "batch-hook-judge",
+     "batch": "cursor-oct14a-b2",
+     "kind": "judge",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/prompts/judge-01.md"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-10-14T01:14:04Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct14a-b4",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/write-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/write-02.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-hook-judge",
+     "batch": "cursor-oct14a-b1",
+     "kind": "judge",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-02.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-hook-judge",
+     "batch": "cursor-oct14a-b3",
+     "kind": "judge",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/prompts/judge-02.md"
+     ]
+    }
+   ]
+  },
+  {
+   "at": "2026-10-14T01:25:15Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-hook-judge",
+     "batch": "cursor-oct14a-b4",
+     "kind": "judge",
+     "prompts": [
+      "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/judge-01.md",
+      "tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/judge-02.md"
+     ]
+    }
+   ]
+  }
+ ],
+ "report": {
+  "status": "written",
+  "path": "tools/planner/runs/2026-10-06-cursor-oct14a-round-report.md",
+  "drafted": "2026-10-14T01:34:55Z",
+  "written": "2026-10-14T01:41:49Z"
+ },
+ "approval": {
+  "text": "Luka approved round cursor-oct14a, batches b1,b2,b3,b4: \"All approved\"",
+  "at": "2026-10-14T06:55:05Z",
+  "texts": [
+   "Luka approved round cursor-oct14a, batches b1,b2,b3,b4: \"All approved\""
+  ],
+  "batches": [
+   "b1",
+   "b2",
+   "b3",
+   "b4"
+  ]
+ },
+ "dispatch": {
+  "b1": {
+   "status": "dry",
+   "gate": {
+    "ok": false,
+    "checks": [
+     {
+      "check": "balanced",
+      "ok": true,
+      "detail": "balanced True"
+     },
+     {
+      "check": "provider smartlead",
+      "ok": true,
+      "detail": "provider 'smartlead'"
+     },
+     {
+      "check": "every routed campaign active",
+      "ok": false,
+      "detail": "li-mentorship-l4-luka-no-note li/mentorship/L4/luka/no-note: Draft; li-mentorship-l4-luka-note li/mentorship/L4/luka/note: Draft; li-podcast-l4-mahan-no-note li/podcast/L4/mahan/no-note: Draft; needs activation: [{'campaign_id': 'li-podcast-l4-mahan-no-note', 'name': 'li/podcast/L4/mahan/no-note', 'pushed': 1, 'channel': 'LinkedIn'}, {'campaign_id': 'li-mentorship-l4-luka-note', 'name': 'li/mentorship/L4/luka/note', 'pushed': 1, 'channel': 'LinkedIn'}]"
+     },
+     {
+      "check": "routing bounded to this batch",
+      "ok": true,
+      "detail": "40 people on the allowlist"
+     },
+     {
+      "check": "one campaign per person",
+      "ok": true,
+      "detail": "40 people, each pinned to one campaign"
+     },
+     {
+      "check": "at most 4 people per company",
+      "ok": true,
+      "detail": "max 3 at one company"
+     },
+     {
+      "check": "no unexpected holds",
+      "ok": true,
+      "detail": "none unexpected (5 held as the review already stopped them, 0 rejected by Luka, 19 drafts awaiting approval)"
+     },
+     {
+      "check": "push count = approved + content picks",
+      "ok": true,
+      "detail": "would push 16: email 8 vs approved 0 + content 8, LinkedIn 8"
+     }
+    ],
+    "would_push": 16,
+    "manual": [
+     "8 of 10 LinkedIn picks go to the engine: confirm they are the ones linkedin_approve_queue.py queued (the judge passed them)",
+     "8 content picks go out with this push: if Luka said to hold the content lane, stop"
+    ],
+    "holds": {
+     "gate:hook_not_approved": 19,
+     "preflight:hook": 3,
+     "dispatch:not_in_queue": 2
+    }
+   },
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b1-dispatch-dry-check.json",
+   "at": "2026-10-14T06:58:01Z"
+  },
+  "b2": {
+   "status": "dry",
+   "gate": {
+    "ok": true,
+    "checks": [
+     {
+      "check": "balanced",
+      "ok": true,
+      "detail": "balanced True"
+     },
+     {
+      "check": "provider smartlead",
+      "ok": true,
+      "detail": "provider 'smartlead'"
+     },
+     {
+      "check": "every routed campaign active",
+      "ok": true,
+      "detail": "10 campaigns, all active"
+     },
+     {
+      "check": "routing bounded to this batch",
+      "ok": true,
+      "detail": "45 people on the allowlist"
+     },
+     {
+      "check": "one campaign per person",
+      "ok": true,
+      "detail": "45 people, each pinned to one campaign"
+     },
+     {
+      "check": "at most 4 people per company",
+      "ok": true,
+      "detail": "max 4 at one company"
+     },
+     {
+      "check": "no unexpected holds",
+      "ok": true,
+      "detail": "none unexpected (4 held as the review already stopped them, 0 rejected by Luka, 29 drafts awaiting approval)"
+     },
+     {
+      "check": "push count = approved + content picks",
+      "ok": true,
+      "detail": "would push 12: email 12 vs approved 0 + content 12"
+     }
+    ],
+    "would_push": 12,
+    "manual": [
+     "12 content picks go out with this push: if Luka said to hold the content lane, stop"
+    ],
+    "holds": {
+     "gate:hook_not_approved": 29,
+     "preflight:hook": 4
+    }
+   },
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b2-dispatch-dry-check.json",
+   "at": "2026-10-14T07:01:05Z"
+  },
+  "b3": {
+   "status": "dry",
+   "gate": {
+    "ok": true,
+    "checks": [
+     {
+      "check": "balanced",
+      "ok": true,
+      "detail": "balanced True"
+     },
+     {
+      "check": "provider smartlead",
+      "ok": true,
+      "detail": "provider 'smartlead'"
+     },
+     {
+      "check": "every routed campaign active",
+      "ok": true,
+      "detail": "10 campaigns, all active"
+     },
+     {
+      "check": "routing bounded to this batch",
+      "ok": true,
+      "detail": "45 people on the allowlist"
+     },
+     {
+      "check": "one campaign per person",
+      "ok": true,
+      "detail": "45 people, each pinned to one campaign"
+     },
+     {
+      "check": "at most 4 people per company",
+      "ok": true,
+      "detail": "max 3 at one company"
+     },
+     {
+      "check": "no unexpected holds",
+      "ok": true,
+      "detail": "none unexpected (1 held as the review already stopped them, 0 rejected by Luka, 28 drafts awaiting approval)"
+     },
+     {
+      "check": "push count = approved + content picks",
+      "ok": true,
+      "detail": "would push 16: email 16 vs approved 0 + content 16"
+     }
+    ],
+    "would_push": 16,
+    "manual": [
+     "16 content picks go out with this push: if Luka said to hold the content lane, stop"
+    ],
+    "holds": {
+     "gate:hook_not_approved": 28,
+     "preflight:hook": 1
+    }
+   },
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b3-dispatch-dry-check.json",
+   "at": "2026-10-14T07:04:23Z"
+  },
+  "b4": {
+   "status": "dry",
+   "gate": {
+    "ok": true,
+    "checks": [
+     {
+      "check": "balanced",
+      "ok": true,
+      "detail": "balanced True"
+     },
+     {
+      "check": "provider smartlead",
+      "ok": true,
+      "detail": "provider 'smartlead'"
+     },
+     {
+      "check": "every routed campaign active",
+      "ok": true,
+      "detail": "9 campaigns, all active"
+     },
+     {
+      "check": "routing bounded to this batch",
+      "ok": true,
+      "detail": "42 people on the allowlist"
+     },
+     {
+      "check": "one campaign per person",
+      "ok": true,
+      "detail": "42 people, each pinned to one campaign"
+     },
+     {
+      "check": "at most 4 people per company",
+      "ok": true,
+      "detail": "max 3 at one company"
+     },
+     {
+      "check": "no unexpected holds",
+      "ok": true,
+      "detail": "none unexpected (4 held as the review already stopped them, 0 rejected by Luka, 26 drafts awaiting approval)"
+     },
+     {
+      "check": "push count = approved + content picks",
+      "ok": true,
+      "detail": "would push 12: email 12 vs approved 0 + content 12"
+     }
+    ],
+    "would_push": 12,
+    "manual": [
+     "12 content picks go out with this push: if Luka said to hold the content lane, stop"
+    ],
+    "holds": {
+     "gate:hook_not_approved": 26,
+     "dispatch:not_in_queue": 4
+    }
+   },
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b4-dispatch-dry-check.json",
+   "at": "2026-10-14T07:08:28Z"
+  }
+ },
+ "writeback": null,
+ "updated_by": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f"
+}

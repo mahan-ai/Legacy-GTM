@@ -1,0 +1,269 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b3-find-sympaticorealestate-com",
+ "label": "cursor-oct14a-b3-find-sympaticorealestate-com",
+ "started": "2026-10-13T23:22:08Z",
+ "ended": "2026-10-13T23:22:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.181
+  },
+  {
+   "name": "linkedin",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:sympaticorealestate.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:sympaticorealestate.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:sympaticorealestate.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.454
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 21.25
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:sympaticorealestate.com:tessa-thomas",
+     "reason": "merge:duplicate",
+     "detail": "li:sympaticorealestate.com:ACwAACKOqRsBDsu3DWxaEPCYHYp7BM3Vak-ZStA"
+    },
+    {
+     "id": "web:sympaticorealestate.com:francisco-gil",
+     "reason": "merge:duplicate",
+     "detail": "li:sympaticorealestate.com:ACwAAADT5SYBaRj1uRe40fXRqCN94aRdizUeYOY"
+    },
+    {
+     "id": "web:sympaticorealestate.com:tommy-morrison",
+     "reason": "merge:duplicate",
+     "detail": "li:sympaticorealestate.com:ACwAAEWTRwgBjL5VXT2azsmM1jMQgDWxy6sD6HU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sympaticorealestate.com:ACwAAEWTRwgBjL5VXT2azsmM1jMQgDWxy6sD6HU",
+     "reason": "merge:name_variant",
+     "detail": "Tommy Morrison (web:sympaticorealestate.com:tommy-morrison)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.066,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00025,
+  "total_usd": 0.0663,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0663,
+  "usd_per_person": 0.0166
+ },
+ "timings": {
+  "total_seconds": 31.891,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.181,
+   "linkedin": 10.454,
+   "website": 21.25,
+   "extract": 0.003,
+   "label": 0.003,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-sympaticorealestate-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b3-find-sympaticorealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0663,
+   "by_kind": {
+    "persona_profile": 0.066,
+    "llm_extract": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sympaticorealestate.com",
+    "record_id": "dd3c0107-5634-4842-90b0-2975b36547fd",
+    "identity": {
+     "attio_name": "Sympatico Real Estate",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sympatico-real-estate-inc",
+     "linkedin": "https://www.linkedin.com/company/sympatico-real-estate-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://sympaticorealestate.com/about/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

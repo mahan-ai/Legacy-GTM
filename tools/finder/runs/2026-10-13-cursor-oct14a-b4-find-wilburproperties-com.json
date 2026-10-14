@@ -1,0 +1,337 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-13-cursor-oct14a-b4-find-wilburproperties-com",
+ "label": "cursor-oct14a-b4-find-wilburproperties-com",
+ "started": "2026-10-13T23:24:23Z",
+ "ended": "2026-10-13T23:26:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.05
+  },
+  {
+   "name": "linkedin",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "pull:wilburproperties.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wilburproperties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wilburproperties.com:A",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wilburproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wilburproperties.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:wilburproperties.com:L:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:wilburproperties.com:E",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/coldwell-banker-commercial-wilbur-properties -> https://www.linkedin.com/company/wilbur-properties"
+    }
+   ],
+   "seconds": 20.969
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 71.46
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:wilburproperties.com:ACwAAABenDsBXkMneR3FH-_hpurSkG9Y_-abDMQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:wilburproperties.com:ACwAAEAuKloB8qJC0KgyImEd-IUkwgfuvnknYlI",
+     "reason": "label:not_target",
+     "detail": "Director of Operations | Commercial Development Lead"
+    },
+    {
+     "id": "li:wilburproperties.com:ACwAAANwl-IB9c0tBy_AETAp69Vd4w9DpaUN1XE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:wilburproperties.com:ACwAAAPeWTEBYDkhXuNI9yVkdukNwN4GufRNbRA",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "li:wilburproperties.com:ACwAAAh1LycBUoXFjp2SLdJ7VCeOjfsYs0Bqtpg",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wilburproperties.com:ACwAAABa5OMBNX3vIxbcdRYIdTzpA2mFZ3O1CL8",
+     "reason": "label:company_mismatch",
+     "detail": "Coldwell Banker Commercial Wilbur Properties"
+    },
+    {
+     "id": "li:wilburproperties.com:ACwAAABa5OMBNX3vIxbcdRYIdTzpA2mFZ3O1CL8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:wilburproperties.com:anne-wilbur",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 24.514
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:wilburproperties.com:ACwAAABa5OMBNX3vIxbcdRYIdTzpA2mFZ3O1CL8",
+     "reason": "merge:duplicate",
+     "detail": "li:wilburproperties.com:ACwAAAAATd4B_2GnEqD3JRopn8NaOYQTo0x6cXg"
+    },
+    {
+     "id": "web:wilburproperties.com:anne-wilbur",
+     "reason": "merge:duplicate",
+     "detail": "li:wilburproperties.com:ACwAAAAATd4B_2GnEqD3JRopn8NaOYQTo0x6cXg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wilburproperties.com:ACwAAABa5OMBNX3vIxbcdRYIdTzpA2mFZ3O1CL8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:wilburproperties.com:ACwAAAAATd4B_2GnEqD3JRopn8NaOYQTo0x6cXg"
+    },
+    {
+     "id": "li:wilburproperties.com:ACwAAAAATd4B_2GnEqD3JRopn8NaOYQTo0x6cXg",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Leasing agent"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.128,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000824,
+  "total_usd": 0.1288,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.1288,
+  "usd_per_person": 0.1288
+ },
+ "timings": {
+  "total_seconds": 119.999,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.05,
+   "linkedin": 20.969,
+   "website": 71.46,
+   "extract": 0.006,
+   "label": 24.514,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b4-find-wilburproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-13-cursor-oct14a-b4-find-wilburproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-13",
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.1288,
+   "by_kind": {
+    "persona_profile": 0.128,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000304,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "wilburproperties.com",
+    "record_id": "e31f23a1-7cfa-4b17-9513-768fb872a4b1",
+    "identity": {
+     "attio_name": "Wilbur Properties",
+     "site_name": "Wilbur Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/coldwell-banker-commercial-wilbur-properties",
+     "linkedin": "https://www.linkedin.com/company/wilbur-properties",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/wilbur-properties; repair: homepage https://www.linkedin.com/company/coldwell-banker-commercial-wilbur-properties -> https://www.linkedin.com/company/wilbur-properties",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "A": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.wilburproperties.com/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "wilburproperties.com",
+     "old": "https://www.linkedin.com/company/coldwell-banker-commercial-wilbur-properties",
+     "new": "https://www.linkedin.com/company/wilbur-properties",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.5,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null
+ }
+}

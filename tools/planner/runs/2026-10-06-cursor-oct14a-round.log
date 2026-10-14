@@ -1,0 +1,397 @@
+[2026-10-13T23:00:27Z] round initialised: b1,b2,b3,b4, linkedin b1
+[2026-10-13T23:00:27Z] b1: batch state initialised
+[2026-10-13T23:00:27Z] b2: batch state initialised
+[2026-10-13T23:00:27Z] b3: batch state initialised
+[2026-10-13T23:00:28Z] b4: batch state initialised
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/round.py _prepare --state tools/planner/runs/2026-10-06-cursor-oct14a-round-state.json   [2026-10-13T23:00:35Z]
+[2026-10-13T23:00:35Z] launched the round prepare (pid 4431, attempt 1)
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py check --linkedin   [2026-10-13T23:00:35Z]
+secrets: all 12 set
+python: 3.12.3
+sheet: oauth helper (read probe ok)
+linkedin engine: ENGINE_URL and ENGINE_FACADE_KEY set
+apify: concurrent runs limit none
+exa: credits ok
+git push to main: ok
+check: OK
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-13T23:00:40Z]
+sweep  arrived 11144  passed 0  stopped 11144
+close  arrived 0  passed 0  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-13-sweep-completed.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct14a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-13T23:01:46Z]
+fresh ranked: 51-250 163, 11-50 147; pre-checking 129
+account  arrived 129  passed 129  stopped 0  BALANCED
+identity  arrived 129  passed 128  stopped 1  BALANCED
+icp  arrived 128  passed 97  stopped 31  BALANCED
+-- identity stopped, by reason --
+  identity:homepage_unread  (1)  acct:tandhinvestments.com
+-- icp stopped, by reason --
+  icp:out_not_pm  (3)  acct:amacon.com, acct:paredim.com, acct:r2.me
+  icp:out_commercial  (28)  acct:sealynet.com, acct:kinproperties.com, acct:rfr.com, acct:hillmgt.com, acct:amtrustre.com
+[identity] names: {'keep': 126, 'write': 2, 'retry': 1}; linkedin: {'keep': 127, 'none': 2}
+[identity] name  axisresidential.com: None -> 'Axis-Residential' (og_site_name)
+[identity] name  summitpmg.com: None -> 'Summit Properties' (og_site_name)
+[identity] retry  tandhinvestments.com: homepage not read (202); attio name shares no word with 'tandhinvestments'; searched again later, not binned (try 1 of 3)
+[identity] icp: {'in_icp': 79, 'out_not_pm': 3, 'out_commercial': 28, 'unclear': 5} asked 115, not asked {'icp_status set': 7, 'no text': 6}; $0.0246 of $0.50
+[identity] icp  amacon.com: out_not_pm "Amacon | Real Estate Development & Construction"
+[identity] icp  sealynet.com: out_commercial "industrial/flex, regional distribution warehouse, and other industrial properties"
+[identity] icp  kinproperties.com: out_commercial "A Privately-Held Commercial Real Estate Investment Company Focused on Retail and Industrial Holdings."
+[identity] icp  rfr.com: out_commercial "RFR is a privately held international real estate investment, development and management firm based in New York City with a core focus on select urban markets in the United States and Europe."
+[identity] icp  hillmgt.com: out_commercial "With over four-million square feet of office, industrial, and retail space"
+[identity] icp  amtrustre.com: out_commercial "serve the needs of the world's most innovative companies."
+[identity] icp  lauth.net: out_commercial "Lauth is a commercial real estate development, construction, property management and facility maintenance firm"
+[identity] icp  majesticrealty.com: out_commercial "portfolio that includes industrial, office, and retail space"
+[identity] icp  mcclellanpark.com: out_commercial "McClellan Park includes a wide array of facilities, with ample office space, warehousing, retail space, and manufacturing areas."
+[identity] icp  mountaindevelopment.com: out_commercial "developing, acquiring, building, repositioning, managing, leasing and financing commercial property."
+[identity] icp  farleywhite.com: out_commercial "owner of commercial real estate"
+[identity] icp  emerson-us.com: out_commercial "Emerson International is an Orlando commercial real estate company that specializes in offering top Orlando commercial real estate properties."
+[identity] icp  warehamdevelopment.com: out_commercial "owner-operator of R&D campuses"
+[identity] icp  hamiltonpartners.com: out_commercial "Commercial real estate developer and owner since 1987 — over 17 million SF of office, industrial, and retail space across greater Chicago and the Mountain West."
+[identity] icp  dilweg.com: out_commercial "Our balance of office, hospitality, and short-term rentals combine the flexibility you need"
+[identity] icp  hullpg.com: out_commercial "Hull Property Group is a retail real estate management and redevelopment firm specializing in enclosed malls and shopping centers across the United States."
+[identity] icp  wentworthproperty.com: out_commercial "Our expertise lies in the acquisition, development, and management of commercial real estate assets across major growth markets."
+[identity] icp  midtown-capital.com: out_commercial "operates a diverse portfolio of commercial assets"
+[identity] icp  paredim.com: out_not_pm "Offering superior multifamily real estate investment opportunities in New York, Connecticut and the surrounding areas."
+[identity] icp  nassimirealty.com: out_commercial "Nassimi Realty is a privately held commercial real estate investment and management firm"
+[identity] icp  harrodproperties.com: out_commercial "Commercial real estate development company that designs, builds, leases and manages office and industrial buildings."
+[identity] icp  gartcompanies.com: out_commercial "grocery-anchored, open-air retail center"
+[identity] icp  hillcrestdevelopment.com: out_commercial "OFFICE | CREATIVE OFFICE | RETAIL | STORAGE | WAREHOUSE | PRODUCTION/ASSEMBLY"
+[identity] icp  r2.me: out_not_pm "R2 is a private equity real estate firm"
+[identity] icp  terramarcenters.com: out_commercial "TRC is a privately held retail real estate operating company that owns, develops and operates shopping centers, located across the western united states."
+[identity] icp  redhillventures.com: out_commercial "commercial real estate investment, development and management firm"
+[identity] icp  bendetti.com: out_commercial "We are focused on creating value through the acquisition and strategic repositioning of industrial assets throughout the Western United States."
+[identity] icp  griffinpartners.com: out_commercial "Griffin Partners is a commercial real estate investment, development, and property management firm."
+[identity] icp  spigelproperties.com: out_commercial "manages 2.5M sq ft of commercial retail across six states."
+[identity] icp  legacypro.com: out_commercial "nation’s leader in convenience retail"
+[identity] icp  secondstory.properties: out_commercial "Commercial / multi-family properties, admin and relations"
+[identity] /workspace/tools/finder/runs/2026-10-13-cursor-oct14a-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   129 accounts, 110 written: 2 company names, 0 company LinkedIn pages, 0 binned (icp_status Unreachable), 110 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                 19  identity:nothing_to_write
+             icp_set         b7f382c9-084d-4a3f-913d-70b0334a6db0 icp_status - -> In ICP (in_icp)
+             icp_set         b82f00e3-1884-476a-ae5b-7f9f47c630d9 icp_status - -> In ICP (in_icp)
+             icp_set         bb462c36-060d-42b9-be20-70bd3a7d50a4 icp_status - -> In ICP (in_icp)
+             icp_set         bb5cf05d-ff49-408e-a54b-4317d37e53b0 icp_status - -> Out - Not PM (out_not_pm)
+             icp_set         bc5b7161-9345-444e-a186-d2bdf7b26fa3 icp_status - -> In ICP (in_icp)
+             icp_set         bd48cdc8-fd3f-4579-b0dc-c3543ba2dd73 icp_status - -> In ICP (in_icp)
+             icp_set         bde46df5-9510-4ddd-8a03-5ee71bd7d72a icp_status - -> In ICP (in_icp)
+             icp_set         bdfc14b9-cbf5-4e8c-adf3-a4e4088c7fc3 icp_status - -> Out - Commercial (out_commercial)
+             icp_set         bf26b769-6584-4824-a5e7-87305661ff43 icp_status - -> Out - Commercial (out_commercial)
+             icp_set         bfee17a1-6dc2-4215-937d-ecd7035cc5c3 icp_status - -> Out - Commercial (out_commercial)
+             name            c11fee64-8d64-44b6-8a30-d269a0660cd6 axisresidential.com -> Axis-Residential
+             icp_set         c11fee64-8d64-44b6-8a30-d269a0660cd6 icp_status - -> In ICP (in_icp)
+             icp_set         c2bcb169-1921-4d86-97d4-7800b683fe76 icp_status - -> In ICP (in_icp)
+             icp_set         c3315b88-5e4a-4b56-ac7e-e895d67efdfd icp_status - -> In ICP (in_icp)
+             icp_set         c3938728-771a-42db-9bc6-047d12d1296a icp_status - -> Out - Commercial (out_commercial)
+             icp_set         c3bdc306-4eab-419a-b178-7b85c0f53840 icp_status - -> In ICP (in_icp)
+             icp_set         c4659497-0a9e-40d4-9091-e0b930089294 icp_status - -> In ICP (in_icp)
+             icp_set         c482bf40-fa3d-41dc-af88-feb7d3044b1c icp_status - -> In ICP (in_icp)
+             icp_set         c4db86f2-b615-4e1a-8b2e-dc0f4a746236 icp_status - -> Out - Commercial (out_commercial)
+             icp_set         c56056ab-184b-4386-8689-d54f39dd7c84 icp_status - -> In ICP (in_icp)
+             ... 92 more in the run report
+
+run report: /workspace/tools/ingest/runs/2026-10-13-cursor-oct14a-precheck.json
+ledger: balanced — 129 accounts in, 19 stopped with a reason
+passing pre-check: 51-250 46, 11-50 52
+b1: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct14a-b1-cohort.txt
+b2: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct14a-b2-cohort.txt
+b3: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct14a-b3-cohort.txt
+b4: 23 accounts (10 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct14a-b4-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct14a-find.txt
+[exit 0]
+
+$ bash context/process/workflows/batch/find.sh /workspace/tools/planner/runs/2026-10-06-cursor-oct14a-find-todo.txt   [2026-10-13T23:13:31Z]
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 resideliving.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 palladiumres.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 fdimgt.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 johnflatleyco.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 madisonapartmentgroup.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 fmgnj.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 ozzyproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 blvdresidential.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 capanomanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 spgroup.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 clk-properties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 redpeak.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 baldwinrealestatecorp.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 bartlein.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 collegetownproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 ahpm.biz exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 excelsiorcomm.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 bridgehomes.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 accreditedpm.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 hakimian.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 trlawing.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 axisresidential.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 collegetowncommunities.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 sacdelt.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 birgorealty.com exit 1
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 mynicheapartments.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 primecompanies.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b1 countrysidepm.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 thebernsteincompanies.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 mckinneyproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 mandelgroup.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 comstock.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 lovettrealty.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 lemlewolff.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 zarembamanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 rainieratx.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 bronsteinproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 naiemoryhill.com exit 1
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 lakeviewassociates.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 prescottgroup.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 beanstalkres.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 tandeminc.net exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 summitpmg.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 investekmanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 wilmingtonforrent.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 kendev.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 tessiergroup.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 hhredstone.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 rlpmg.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b2 sheehancompanies.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 jcmliving.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 gbtrealty.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 fciresidential.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 ardentcommunities.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 triplecrowncorp.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 schochet.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 fosheeresidential.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 dreyfuss.net exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 whitneymgmt.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 tandhinvestments.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 cflpropmanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 americanassets.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 calibratemanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 quadrangledevelopment.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 sympaticorealestate.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 marcushawaii.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 rpmgroup.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 eyde.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 rosenblumcompanies.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 sunstatesmgmt.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 reedypropertygroup.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 michaeldevelopment.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 ogdencapproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 wtprops.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 specializedreg.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 stonehengeadvisors.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 davidsonrealtyinc.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b3 canvaspg.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 induscommunities.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 pghnexus.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 crawfordhoying.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 firstrealtymgt.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 wattsgroupiowa.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 landmarknational.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 cullinanproperties.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 shannonpropertymanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 rivercrestrealty.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 realestateop.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 bergmanagement.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 rentalsamerica.com exit 0
+environment: line 1: ./.env: No such file or directory
+cursor-oct14a-b4 meccapm.com exit 0
+cursor-oct14a-b4 jmsred.com exit 0
+cursor-oct14a-b4 wilburproperties.com exit 0
+cursor-oct14a-b4 mvhp-llc.com exit 0
+cursor-oct14a-b4 appletoncorporation.com exit 0
+cursor-oct14a-b4 unitedresidentialproperties.com exit 0
+cursor-oct14a-b4 cororealty.com exit 0
+cursor-oct14a-b4 hovdeproperties.com exit 0
+finder: 96 ok / 2 failed
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct14a-find.txt --apply   [2026-10-13T23:27:12Z]
+98 accounts, missing [], people 656, accounts rows 95, team-page facts 6, finder spend $9.59
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    656 rows -> 653 kept, 3 dropped
+           team-page emails: 6 matched of 6 facts (2026-10-13-cursor-oct14a-site-email-facts.json)
+                  2  not_a_person
+                  1  in_batch_duplicate
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  [preload] indexing companies
+  [preload] indexing people
+  [preload] indexed 30515 domains, 41907 emails, 35919 linkedin urls
+  ...resolved 250/653
+  ...resolved 500/653
+
+2 MATCH    653 people -> 651 matched, 0 new, 2 review
+                  3  matched_linkedin
+
+3 ENRICH   653/653 person rows classified
+                543  lookup table — no model call
+                110  model tail (qwen/qwen3.7-flash), 110 sent
+
+4 SCREEN   652 eligible, 1 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+                  1  no reachable channel
+
+5 WRITE    companies  0 created, 15 updated, 638 unchanged
+           people     648 created, 3 updated, 0 unchanged, 2 skipped (review)
+           blank fields that would be filled:
+                 15  source_list
+                  3  persona
+                  3  bench
+           team-page emails banked Unknown: 5, skipped {'owned_by_other': 1}
+
+6 QUEUE    0 queued, 3 already there, 1 suppressed
+
+7 STAMP    95 accounts, 95 stamped people_found_at = 2026-10-13
+           in the same PUT: 0 company names, 5 company LinkedIn pages (C10), 0 binned (icp_status Unreachable); 0 not written, Attio changed after the finder read it
+             linkedin        c98336df-02a6-43de-808c-266178cb1e07 - -> https://www.linkedin.com/company/bronstein-properties-llc
+             linkedin        cd1bef8b-cc26-4d01-a2d3-71e75582a8d8 - -> https://www.linkedin.com/company/tessiergroup
+             linkedin        d26e3eee-a0a8-47c9-8e90-ed049cc972ab https://www.linkedin.com/company/rpm-group -> https://www.linkedin.com/company/rpmgroup-arkansas
+             linkedin        e0c45337-3ca5-4304-a443-0b21521d61cd https://www.linkedin.com/company/landmark-realty-llc -> https://www.linkedin.com/company/83172963
+             linkedin        e31f23a1-7cfa-4b17-9513-768fb872a4b1 https://www.linkedin.com/company/coldwell-banker-commercial-wilbur-properties -> https://www.linkedin.com/company/wilbur-properties
+
+run report: /workspace/tools/ingest/runs/2026-10-13-cursor-oct14a-bank.json
+ledger: balanced — 656 rows in, 0 queued, 658 stopped with a reason
+[exit 0]
+round prepare done: {"check": {"status": "done", "started": "2026-10-13T23:00:35Z", "at": "2026-10-13T23:00:40Z", "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f"}, "sweep": {"status": "done", "started": "2026-10-13T23:00:40Z", "at": "2026-10-13T23:01:46Z", "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f"}, "pick": {"accounts": 98, "pull": "pulled", "commit": "committed and pushed to main", "status": "done", "started": "2026-10-13T23:01:46Z", "at": "2026-10-13T23:13:31Z", "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f"}, "find": {"accounts": 98, "searched": 98, "retried": [], "failed": [], "status
+[2026-10-13T23:42:04Z] b1: launched prepare (pid 12152, attempt 1)
+[2026-10-13T23:42:04Z] b2: launched prepare (pid 12153, attempt 1)
+[2026-10-13T23:42:04Z] b3: launched prepare (pid 12154, attempt 1)
+[2026-10-13T23:42:04Z] b4: launched prepare (pid 12155, attempt 1)
+[2026-10-13T23:42:54Z] wave 1: 6 jobs, 16 prompts
+[2026-10-14T00:02:36Z] b1: launched contact (pid 27341, attempt 1)
+[2026-10-14T00:02:36Z] b2: launched contact (pid 27342, attempt 1)
+[2026-10-14T00:02:36Z] b3: launched contact (pid 27343, attempt 1)
+[2026-10-14T00:02:36Z] b4: launched contact (pid 27344, attempt 1)
+[2026-10-14T00:26:31Z] wave 2: 1 jobs, 1 prompts
+[2026-10-14T00:32:26Z] b2: launched contact2 (pid 33773, attempt 1)
+[2026-10-14T00:34:26Z] wave 3: 6 jobs, 8 prompts
+[2026-10-14T00:50:44Z] b1: launched contact2 (pid 42866, attempt 1)
+[2026-10-14T00:50:44Z] b2: launched hooks-write (pid 42867, attempt 1)
+[2026-10-14T00:50:44Z] b3: launched contact2 (pid 42868, attempt 1)
+[2026-10-14T00:52:34Z] wave 4: 6 jobs, 12 prompts
+[2026-10-14T01:01:54Z] b1: launched hooks-write (pid 48300, attempt 1)
+[2026-10-14T01:01:54Z] b2: launched hooks-judge (pid 48301, attempt 1)
+[2026-10-14T01:01:54Z] b3: launched hooks-write (pid 48302, attempt 1)
+[2026-10-14T01:01:54Z] b4: launched contact2 (pid 48303, attempt 1)
+[2026-10-14T01:03:44Z] wave 5: 6 jobs, 10 prompts
+[2026-10-14T01:13:14Z] b1: launched hooks-judge (pid 52990, attempt 1)
+[2026-10-14T01:13:14Z] b2: launched finish (pid 52991, attempt 1)
+[2026-10-14T01:13:14Z] b3: launched hooks-judge (pid 52992, attempt 1)
+[2026-10-14T01:13:14Z] b4: launched hooks-write (pid 52993, attempt 1)
+[2026-10-14T01:14:04Z] wave 6: 3 jobs, 6 prompts
+[2026-10-14T01:24:25Z] b1: launched finish (pid 57949, attempt 1)
+[2026-10-14T01:24:25Z] b3: launched finish (pid 57950, attempt 1)
+[2026-10-14T01:24:25Z] b4: launched hooks-judge (pid 57951, attempt 1)
+[2026-10-14T01:25:15Z] wave 7: 1 jobs, 2 prompts
+[2026-10-14T01:34:14Z] b4: launched finish (pid 61131, attempt 1)
+[2026-10-14T01:34:55Z] every batch is in review or failed; report draft tools/planner/runs/2026-10-06-cursor-oct14a-round-report.md
+[2026-10-14T01:41:49Z] report written: tools/planner/runs/2026-10-06-cursor-oct14a-round-report.md

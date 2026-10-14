@@ -1,0 +1,105 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "dd3c0107-5634-4842-90b0-2975b36547fd",
+      "domain": "sympaticorealestate.com",
+      "name": "Sympatico Real Estate",
+      "listing_model": "mixed",
+      "live_listings": 2,
+      "feed_url": "https://sympaticorealestate.com/properties/aviara-green-apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Jasmin 1-bed at Aviara Green Apartments",
+        "address_full": "2157 S Haverhill Road, West Palm Beach, FL 33415",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartmentfinder.com/Florida/West-Palm-Beach-Apartments/Aviara-Green-Apartments-c2wzeeg",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "sympaticorealestate.com/properties/aviara-green-apartments/ is Sympatico's page for Aviara Green at 2157 S Haverhill Road, West Palm Beach. Apartment Finder, last updated 1 day ago, shows the Jasmin floor plan, 1 bed, 873 sq ft, $1,833, with 2 units available."
+      },
+      "evidence": "Apartment Finder lists the Jasmin 1-bed at Aviara Green with 2 units available and rent from $1,833 to $2,384. The property page is on Sympatico's site, which also has a Now Leasing contact.",
+      "unknowns": "Sympatico's own property page does not list the Jasmin unit. The rest of the Sympatico portfolio pages reviewed are commercial square-footage listings, not homes."
+    },
+    {
+      "account_id": "e1abfc49-7b6e-4fa0-bb65-d7cda8e64ae5",
+      "domain": "reedypropertygroup.com",
+      "name": "Reedy Property Group",
+      "listing_model": "per-address",
+      "live_listings": 18,
+      "feed_url": "https://reedypropertygroup.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "213 Caulder Circle",
+        "address_full": "213 Caulder Circle, Spartanburg, SC 29306",
+        "days": 55,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-20",
+        "source_url": "https://www.zillow.com/homes/213-Caulder-Circle-Spartanburg,-SC-29306_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "reedypropertygroup.appfolio.com/listings, the feed for reedypropertygroup.com, lists 213 Caulder Circle, Spartanburg, SC 29306 at $1,095 as an affordable 2/1. Zillow's rental description repeats 'Affordable home 2/1' at $1,095. Other feed homes, including 2 Duke St and 35 Allendale Ln, name Reedy Property Group on Zillow."
+      },
+      "evidence": "Zillow price history for 213 Caulder Cir shows Listed for rent on 2026-08-20 at $1,100 and a price change on 2026-09-11 to $1,095. 2026-10-14 minus 2026-08-20 is 55 days. 206 Woodward St was listed the same day; 23 Gatling Ave was listed 2026-08-27 (48 days).",
+      "unknowns": "Morningside Drive and 806 Green Ave did not resolve to the feed units on Zillow. 133 Clint Ct resolved to a value page in ZIP 29307, not a rental."
+    },
+    {
+      "account_id": "e1cc2cb2-f96b-4ca9-bf0a-f4d5349851ef",
+      "domain": "specializedreg.com",
+      "name": "Specialized Real Estate Group, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.specializedreg.com/listings/",
+      "category": "none",
+      "listing": null,
+      "evidence": "specializedreg.com/listings/ is titled Current Listings and shows no units. Community pages such as ECO Modern Flats describe rents and floor plans but do not list an open unit.",
+      "unknowns": "Whether a floor-plan price on ECO Modern Flats is a current vacancy or a general range was not shown on the current-listings page."
+    },
+    {
+      "account_id": "e2054be1-d66c-476f-9d24-5771551e12f8",
+      "domain": "canvaspg.com",
+      "name": "Canvas",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://canvaspg.com/luxury-rentals-listing-page/",
+      "category": "no_days",
+      "listing": {
+        "name": "Apartment 2V at 10 Downing",
+        "address_full": "10 Downing Street, New York, NY 10014",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://canvaspg.com/luxury-rentals-listing-page/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "canvaspg.com/luxury-rentals-listing-page/ is Canvas's luxury-rentals page and currently shows Apartment 2V at 10 Downing Street, New York, NY 10014, studio, 1 bath, rent $4,850."
+      },
+      "evidence": "The Canvas listing page shows one apartment, 2V at 10 Downing, at $4,850. A Zillow lookup for 10 Downing Street returned apartment 4H, advertised by Stonehenge for SP 10 Downing LLC, not unit 2V and not Canvas.",
+      "unknowns": "No listed date for unit 2V. Only this one listing rendered on the Canvas page."
+    },
+    {
+      "account_id": "e212f356-5914-48c3-aaef-ec09c6be0206",
+      "domain": "wtprops.com",
+      "name": "Watchtower Property Co",
+      "listing_model": "per-address",
+      "live_listings": 29,
+      "feed_url": "https://watchtowerpropertyco.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "736 North Terrace",
+        "address_full": "736 North Terrace, Unit F, Philadelphia, PA 19123",
+        "days": 20,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-24",
+        "source_url": "https://www.zillow.com/homes/736-North-Terrace-Philadelphia,-PA-19123_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "wtprops.com/listings points at ShowMojo, and applications go to watchtowerpropertyco.appfolio.com. AppFolio lists 736 North Terrace Unit F, Philadelphia, PA 19123, a studio at $1,099 available now. Zillow shows 736 North Terrace as a studio for rent at $1,099."
+      },
+      "evidence": "Zillow's latest Listed for rent for 736 North Terrace is 2026-09-24 at $1,099, which is 20 days before 2026-10-14, under the 30-day line. 630 N 7th St unit B was listed 2026-07-09 and 713 Wallace St unit A was listed 2026-07-22, both past 70 days.",
+      "unknowns": "The Zillow description also says '736 North Terrace | C' while the $1,099 available-now AppFolio row is Unit F. 3300 Henry Avenue and 1201 S 23rd St did not resolve to the feed units. One AppFolio row, The Okami Collective at 3300 Henry Ave, is commercial office space and was excluded; six $250 listings at 55 N 40th Street were left in the 29 count."
+    }
+  ]
+}
