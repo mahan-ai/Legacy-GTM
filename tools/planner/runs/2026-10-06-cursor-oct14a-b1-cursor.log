@@ -556,3 +556,26 @@ linkedin presence: ok
 TASK judge: 2 prompt file(s)
   tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-01.md
   tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/prompts/judge-02.md
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run finish   [2026-10-14T01:24:25Z]
+
+$ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/responses/judge-01.json /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/responses/judge-02.json --run 2026-10-14-cursor-oct14a-b1-hooks   [2026-10-14T01:24:25Z]
+judge  arrived 13  passed 11  stopped 2  BALANCED
+-- judge stopped, by reason --
+  judge:hold  (2)  1a2701ee-728c-4975-9c98-21ff88e55ea7, 58919b55-176b-4311-85e4-9111153bee9b
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-openers/responses/openers-01.json /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-openers/responses/openers-02.json --run 2026-10-14-cursor-oct14a-b1-openers   [2026-10-14T01:24:26Z]
+run 2026-10-14-cursor-oct14a-b1-openers
+openers /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-openers-openers.json  (16 passed)
+openers  arrived 40  passed 16  stopped 24  BALANCED
+-- openers stopped, by reason --
+  openers:not_sales  (8)  306d3f80-5fb5-4a1f-a052-08f1c43809a9, 57336498-1362-44a9-829a-0cd488137898, 10247b73-0dd0-4b03-bfc9-25ece13b6d95, 767d89ee-9857-4a7f-bebb-c92055d611ee, c0357b25-7a14-4b5a-bcb9-dfbf04db0a88
+  openers:not_email  (5)  1a2701ee-728c-4975-9c98-21ff88e55ea7, 74f50701-72a2-4d96-b1ab-8bd20a4e8d4b, 6072b54a-96ca-454c-8a4e-c7de02f4d34d, 1d827092-73e4-49ef-8aae-6bb362c2f601, ee4f6481-a3cb-439c-8108-298b424dfbd1
+  openers:held  (9)  f4bc6e6e-86d2-41f7-9603-da753dae8308, 58919b55-176b-4311-85e4-9111153bee9b, 2f70e59d-a96a-4832-8e44-c5dc5a5fda15, 4559c72f-b435-4cb9-8fac-74f7228c94d8, c077107c-8d5b-4fb9-9230-6a737e36b49f
+  openers:level_detail  (1)  4fd77571-d378-4fc8-8438-f7a89b7431fa
+  openers:held_by_writer  (1)  e3d597fe-0c63-47e6-8fd4-fda30ffa4005
+report /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b1-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-14-cursor-oct14a-b1-openers --apply   [2026-10-14T01:24:26Z]
