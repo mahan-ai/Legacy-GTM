@@ -133,6 +133,27 @@ Batching everywhere changes the 5-agent cap into a shared cap per run.
 | — | Lookup rounds 4–6: 2–5× more per email, but 60–66% of that is the re-probing in cut 3 | $0.16 | about $0.10 after cut 3 | — | keep 6 rounds (Luka) |
 | — | Changing the waterfall order: misses are free, and Findymail is already first and cheapest | | at most $0.06 | — | not worth it |
 
+**People search, vendor by vendor (re-checked 10-14 after Luka asked).** Per 100 accounts,
+for about 1,000 LinkedIn-quality profiles across our 5 searches:
+
+| Route | Price | About $ per 100 accounts | Verdict |
+|---|---|---|---|
+| HarvestAPI data via Apify, today (one run per account per search) | $0.02 a run + $0.0025 a profile | $12.38 (VERIFIED) | the waste is the start fees |
+| **Same, batched (section 2)** | same | **about $6.40** (floor about $3.30 with perfect batching) | **cheapest LinkedIn-quality route** |
+| HarvestAPI lead search via Treg (`harvestapi.linkedin.leads.search`), or bought direct from HarvestAPI | $0.10 per page of 25 rows (Treg passes the provider's rate). Direct buys are prepaid top-ups that expire after a year | about $6–8 batched, plus about $10 more if agents stay one company per call | dearer: $0.004 a row against Apify's $0.0025, with no saving on the agent singles. It's the same search the Apify actor uses (HarvestAPI docs) |
+| HarvestAPI basic profile search (`harvestapi.linkedin.profile.search`) | $0.004 per call | — | **unusable:** title searches come back as anonymous "LinkedIn Member" rows (HarvestAPI's own guide) |
+| Non-LinkedIn people search via Treg (Icypeas $0.00038, LeadMagic $0.00125, Hunter $0.00245 a row) | per row | $0.5–2 raw, plus a LinkedIn current-job check at $0.004 a person | cheapest raw, but noisy: 39 of 42 wrong extras in the bake-off came from these. Fit: an L4 add-on gated by a current-job check, about $0.06 an account. Not a replacement |
+| Public-index Apify actors (generous_fog, apt_marble, $2 per 1,000) | per profile | about $2 | built from Google's index, not LinkedIn's search; precision untested. Not recommended |
+
+**About our Apify price:** we pay $0.0025 a profile. The actor's base label says "$4 per 1k", so our
+Scale plan (Silver tier) probably buys a discount. **Leaving the $199 plan would likely raise the
+profile price** (exact tier prices are unpublished).
+
+**Correction to the pricing research:** it named "route people search through HarvestAPI direct or
+Treg" as the biggest lever. That's wrong once the costs are worked out per profile, for two reasons:
+- The $0.004 endpoint it cited is the basic search, which can't see titled profiles.
+- Lead search costs more per row than the batched Apify path.
+
 **Outside options (pricing research), none better than the above:**
 - **An Apify plan upgrade** doesn't remove the start fee.
 - **HarvestAPI's direct API** has no start fee, but its prepaid credits expire after a year, which
