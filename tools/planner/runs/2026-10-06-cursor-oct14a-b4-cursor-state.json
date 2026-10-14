@@ -56,6 +56,13 @@
    "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
    "pid": 57951,
    "ended": "2026-10-14T01:24:26Z"
+  },
+  "finish": {
+   "status": "done",
+   "started": "2026-10-14T01:34:15Z",
+   "host": "cursor:5ed2851e-5cb2-482c-accd-8a46b8892d6f",
+   "pid": 61131,
+   "ended": "2026-10-14T01:34:48Z"
   }
  },
  "facts": [
@@ -83,15 +90,12 @@
  ],
  "tasks": [
   {
-   "kind": "judge",
-   "prompts": [
-    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/judge-01.md",
-    "/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/judge-02.md"
-   ]
+   "kind": "report",
+   "prompts": []
   }
  ],
- "next": "finish",
- "current": "hooks-judge",
+ "next": null,
+ "current": "finish",
  "contact": {
   "rounds": 6,
   "rounds_attempted": 6,
@@ -191,9 +195,15 @@
   "final_picks": 42,
   "with_email": 38
  },
- "summary": {},
+ "summary": {
+  "final_picks": 42,
+  "with_email": 38,
+  "contact_spend_usd": 0.6984,
+  "contact_rounds": 6,
+  "review_render_tail": "REVIEW   42 picks, 26 personalized rendered, 26 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n             12  review:not_personalized\n              4  review:no_email\n\nrun report: /workspace/tools/ingest/runs/2026-10-14-cursor-oct14a-b4-review.json"
+ },
  "created": "2026-10-13T23:00:28Z",
- "updated": "2026-10-14T01:24:26Z",
+ "updated": "2026-10-14T01:34:48Z",
  "p2_picks": 60,
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct14a-b4-uncovered-facts-needed.json",
  "uncovered": 0,
