@@ -1,0 +1,95 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "b7f382c9-084d-4a3f-913d-70b0334a6db0",
+      "domain": "resideliving.com",
+      "name": "Reside Living",
+      "listing_model": "apartment-community",
+      "live_listings": 17,
+      "feed_url": "https://www.resideat2727.com/apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 0505 at Reside at 2727",
+        "address_full": "2727 North Pine Grove Avenue, Chicago, IL 60614",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.resideat2727.com/apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Reside at 2727 links to resideliving.com/neighborhood-details/lincoln-park-apartments. Its Repli availability list (site_id 807, loaded by the apartments page) shows unit 0505, floor plan S3, studio, base rent from $1,828, available 10/17/2026."
+      },
+      "evidence": "On 2026-10-14 the Reside at 2727 apartments page's unit list showed unit 0505 (S3, available 10/17/2026) and unit 0405 (S3, available 12/05/2026). The same Repli list view showed 10 units at Reside at 707 (site_id 787), 1 at Reside on Irving Park (site_id 808), and 4 at Reside on Roscoe (site_id 799). Those community sites link back to resideliving.com.",
+      "unknowns": "17 is the open-unit count on those four community feeds only. Other Reside communities named on the marketing site, including Gild, State & Chestnut, and Reside on Surf, were not inventoried. Apartment-community units have no per-unit days figure."
+    },
+    {
+      "account_id": "bc5b7161-9345-444e-a186-d2bdf7b26fa3",
+      "domain": "redpeak.com",
+      "name": "RedPeak Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://redpeak.com/property/the-brit/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 77.311 at The Brit",
+        "address_full": "77 S Ogden St, Denver, CO 80209",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://redpeak.com/property/the-brit/apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Brit is a RedPeak community at 77 S Ogden St, Denver, CO 80209. The apartments page embeds SightMap asset The Brit (https://sightmap.com/app/api/v1/rx1p80krwd6/sightmaps/1857), which lists unit 77.311 as a studio at $1,105, available 2026-10-14."
+      },
+      "evidence": "SightMap for The Brit returned 7 residential units on 2026-10-14, including studio 77.311 available now at $1,105. The RedPeak property page gives the address 77 S Ogden St, Denver, CO 80209.",
+      "unknowns": "Only The Brit was fully counted. RedPeak's site says 50+ Denver communities, so 7 is not the portfolio total. No per-unit days on this apartment-community feed."
+    },
+    {
+      "account_id": "c22b8ad6-bec4-4b5b-b88f-0b25cd4a0d39",
+      "domain": "hakimian.com",
+      "name": "The Hakimian Organization",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://hakimian.com/?page=listings&btype=residential",
+      "category": "none",
+      "listing": null,
+      "evidence": "On 2026-10-14 the residential listings page and building filters (184 Lexington, 30 West 18th / Flatiron 18, 220 East 24th, 460 West 20th, 227 Mulberry, and 40 East 12th) showed the building dropdown and an empty listings table: no unit, rent, or bed count.",
+      "unknowns": "A web search did not turn up a separate RentCafe or StreetEasy availability page for the firm. Their FAQ says to call (212) 683-9292 for leasing, so vacancies may exist that are not posted."
+    },
+    {
+      "account_id": "c6e2301f-f913-4dee-8e26-fecb16e7e664",
+      "domain": "accreditedpm.com",
+      "name": "Accredited Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://accreditedpm.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "accreditedpm.com (Woodbury, NY, 631-270-3000) publishes Nassau and Suffolk community pages such as The Majestic and Gracewood, and those pages are password-protected rather than rental listings. https://accreditedpm.appfolio.com/listings says no vacancies and does not name the company.",
+      "unknowns": "The AppFolio subdomain matches the domain but is not linked from the website, so it may belong to a same-named firm. No public residential rental of Accredited Property Management was found."
+    },
+    {
+      "account_id": "c7373b3b-9a40-4f6d-ad00-d8b6d2e3f4c8",
+      "domain": "sacdelt.com",
+      "name": "Sacramento Delta Property Management, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 21,
+      "feed_url": "https://sacdelta.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "7724 Woodchuck Way",
+        "address_full": "7724 Woodchuck Way, Citrus Heights, CA 95610",
+        "days": 55,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-20",
+        "source_url": "https://www.zillow.com/homes/7724-Woodchuck-Way-Citrus-Heights,-CA-95610_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On sacdelta.appfolio.com/listings today at $2,295, 2 bed/2 bath, 1,025 sqft. The Zillow rental page matches that address, rent (price change to $2,295 on 9/11/2026), beds, baths, and sqft, and says applications are completed on the Sacramento Delta Property Management website, DRE #01044388."
+      },
+      "evidence": "Zillow price history for 7724 Woodchuck Way, Citrus Heights, CA 95610 shows the latest Listed for rent on 8/20/2026; 2026-10-14 minus that date is 55 days. The next-oldest dated listings still under 70 days were 8160 Clarion Cir and 3024 Red Canard Way, both listed 9/10/2026 (34 days). Listings at 70+ days were not used: 10528 Dolecetto Dr listed 7/16/2026 (90 days), 3301 N Park Dr #1312 listed 7/14/2026 (92 days), 3122 Mowbray Way listed 6/26/2026 (110 days), and 5727 Woodleigh Dr listed 6/18/2026 (118 days).",
+      "unknowns": "6844 Gloria Drive and 4539 V St #D are on the AppFolio feed but had no Zillow rental price history. 1014 Gamay Dr showed price changes back through 8/4/2026 with the Listed-for-rent row behind Show more, so it is older than 70 days and was excluded without an exact list date."
+    }
+  ]
+}
