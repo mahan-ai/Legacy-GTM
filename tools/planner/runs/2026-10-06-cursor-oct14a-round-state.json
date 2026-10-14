@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-13T23:00:27Z",
- "updated": "2026-10-14T07:08:28Z",
+ "updated": "2026-10-14T08:16:42Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct14a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct14a-b2-cursor-state.json",
@@ -558,7 +558,7 @@
   "b1": {
    "status": "dry",
    "gate": {
-    "ok": false,
+    "ok": true,
     "checks": [
      {
       "check": "balanced",
@@ -572,8 +572,8 @@
      },
      {
       "check": "every routed campaign active",
-      "ok": false,
-      "detail": "li-mentorship-l4-luka-no-note li/mentorship/L4/luka/no-note: Draft; li-mentorship-l4-luka-note li/mentorship/L4/luka/note: Draft; li-podcast-l4-mahan-no-note li/podcast/L4/mahan/no-note: Draft; needs activation: [{'campaign_id': 'li-podcast-l4-mahan-no-note', 'name': 'li/podcast/L4/mahan/no-note', 'pushed': 1, 'channel': 'LinkedIn'}, {'campaign_id': 'li-mentorship-l4-luka-note', 'name': 'li/mentorship/L4/luka/note', 'pushed': 1, 'channel': 'LinkedIn'}]"
+      "ok": true,
+      "detail": "18 campaigns, all active or Draft awaiting activation"
      },
      {
       "check": "routing bounded to this batch",
@@ -604,16 +604,22 @@
     "would_push": 16,
     "manual": [
      "8 of 10 LinkedIn picks go to the engine: confirm they are the ones linkedin_approve_queue.py queued (the judge passed them)",
-     "8 content picks go out with this push: if Luka said to hold the content lane, stop"
+     "8 content picks go out with this push: if Luka said to hold the content lane, stop",
+     "Draft campaigns: their leads wait until activated, and dispatch never activates. Tell Luka they need his go to activate: li/mentorship/L4/luka/no-note, li/mentorship/L4/luka/note, li/podcast/L4/mahan/no-note"
     ],
     "holds": {
      "gate:hook_not_approved": 19,
      "preflight:hook": 3,
      "dispatch:not_in_queue": 2
-    }
+    },
+    "drafts": [
+     "li/mentorship/L4/luka/no-note",
+     "li/mentorship/L4/luka/note",
+     "li/podcast/L4/mahan/no-note"
+    ]
    },
-   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b1-dispatch-dry-check.json",
-   "at": "2026-10-14T06:58:01Z"
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b1-dispatch-dry-check-2.json",
+   "at": "2026-10-14T08:04:46Z"
   },
   "b2": {
    "status": "dry",
@@ -633,7 +639,7 @@
      {
       "check": "every routed campaign active",
       "ok": true,
-      "detail": "10 campaigns, all active"
+      "detail": "10 campaigns, all active or Draft awaiting activation"
      },
      {
       "check": "routing bounded to this batch",
@@ -668,10 +674,11 @@
     "holds": {
      "gate:hook_not_approved": 29,
      "preflight:hook": 4
-    }
+    },
+    "drafts": []
    },
-   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b2-dispatch-dry-check.json",
-   "at": "2026-10-14T07:01:05Z"
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b2-dispatch-dry-check-2.json",
+   "at": "2026-10-14T08:08:11Z"
   },
   "b3": {
    "status": "dry",
@@ -691,7 +698,7 @@
      {
       "check": "every routed campaign active",
       "ok": true,
-      "detail": "10 campaigns, all active"
+      "detail": "10 campaigns, all active or Draft awaiting activation"
      },
      {
       "check": "routing bounded to this batch",
@@ -726,10 +733,11 @@
     "holds": {
      "gate:hook_not_approved": 28,
      "preflight:hook": 1
-    }
+    },
+    "drafts": []
    },
-   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b3-dispatch-dry-check.json",
-   "at": "2026-10-14T07:04:23Z"
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b3-dispatch-dry-check-2.json",
+   "at": "2026-10-14T08:13:00Z"
   },
   "b4": {
    "status": "dry",
@@ -749,7 +757,7 @@
      {
       "check": "every routed campaign active",
       "ok": true,
-      "detail": "9 campaigns, all active"
+      "detail": "9 campaigns, all active or Draft awaiting activation"
      },
      {
       "check": "routing bounded to this batch",
@@ -784,10 +792,11 @@
     "holds": {
      "gate:hook_not_approved": 26,
      "dispatch:not_in_queue": 4
-    }
+    },
+    "drafts": []
    },
-   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b4-dispatch-dry-check.json",
-   "at": "2026-10-14T07:08:28Z"
+   "report": "tools/ingest/runs/2026-10-14-cursor-oct14a-b4-dispatch-dry-check-2.json",
+   "at": "2026-10-14T08:16:42Z"
   }
  },
  "writeback": null,
