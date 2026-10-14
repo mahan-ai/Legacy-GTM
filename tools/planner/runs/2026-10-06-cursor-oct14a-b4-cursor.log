@@ -425,3 +425,53 @@ report /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-listings2-list
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct14a-b4-cohort.txt --date 2026-10-06 --today 2026-10-14 --label cursor-oct14a-b4-final2 --facts /workspace/tools/research/runs/2026-10-13-cursor-oct14a-b4-listings-facts.json --facts /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-listings2-facts.json   [2026-10-14T01:01:54Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 23  passed 23  stopped 0  BALANCED
+fill  arrived 188  passed 42  stopped 146  BALANCED
+route  arrived 42  passed 42  stopped 0  BALANCED
+research  arrived 14  passed 0  stopped 14  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:no_persona  (23)  09c7a360-634c-498c-8863-49778dcad5d9, 6448705a-77f2-468d-ba1d-a2ea1a5ff79e, fc0574fd-deae-4d23-b26f-05a767aee7d9, ddc55649-7d4a-428f-8a98-1c817a7c6188, e39a1680-56b1-4750-8993-46a8892631e2
+  fill:lookup_failed  (54)  38641383-c4b5-4d7b-864d-4bbfd7995cba, 8c9d92ab-457a-4dbb-ba7f-c78f07fec83c, 1efa39dc-b3ad-4695-b5b8-55e583f1b349, 6f37bc73-d2e5-409b-ac56-6c3dec343bcf, f7134458-a9d8-48cc-a9cf-2e1e16f10b57
+  fill:level_taken  (69)  25af380f-d15d-4c4e-acdc-2db7ecc8b4d6, 13cc394c-3bb7-4ea1-ac1d-2ea3b8012a12, f773b81a-99b1-40ac-8566-4aee457dc308, 9d23b1d7-f10f-434a-9951-ad46f7967273, d77ca5e8-8974-4390-9726-930c0b7d3cf0
+-- research stopped, by reason --
+  research:hook_pending  (14)  7be6dc94-81d4-4f53-8768-f45c923037d0, 5bd60d21-56e2-4259-8e87-5ad797f1c8cb, b4f9daea-ba27-4411-ab90-b432291a1970, 97687bef-35a2-48d8-b79f-d391dbdbee08, cdcd606c-3563-40a6-8473-e3fe6c0e5a87
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b4-final2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b4-final2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct14a-b4-final2-presence-needed.json (36 to read)
+picks by channel: Email 42, LinkedIn 0
+accounts by size: 11-50 13, 51-250 10
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-14-cursor-oct14a-b4-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct14a-b4-final-plan.json --label cursor-oct14a-b4-openers   [2026-10-14T01:02:13Z]
+run 2026-10-14-cursor-oct14a-b4-openers
+/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-openers/prompts/openers-02.md
+openers  arrived 42  passed 14  stopped 28  BALANCED
+-- openers stopped, by reason --
+  openers:not_sales  (12)  3cfd798c-5081-478d-b186-fffcf9e2a04b, 1092f38d-0465-4529-a1d7-e7c4e432d08c, 62fa9118-7c07-49c2-ab8f-b5515bf99f17, f952ea03-5a5e-40dd-baa6-bb3f12b3418a, 5a4b7efa-8ff1-4d2b-b24e-fa869174f181
+  openers:held  (14)  7be6dc94-81d4-4f53-8768-f45c923037d0, 5bd60d21-56e2-4259-8e87-5ad797f1c8cb, b4f9daea-ba27-4411-ab90-b432291a1970, 97687bef-35a2-48d8-b79f-d391dbdbee08, cdcd606c-3563-40a6-8473-e3fe6c0e5a87
+  openers:no_email  (2)  0556f053-e412-41bc-b655-b36bb7edf9a8, c1222561-754c-4c81-a807-f558cab1953f
+report /workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct14a-b4-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct14a-b4-final-research-emailable.json   [2026-10-14T01:02:13Z]
+hookable: 12 of 14 -> tools/planner/runs/2026-10-06-cursor-oct14a-b4-final-research-emailable.json Email 12
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct14a-b4-final-research-emailable.json --label cursor-oct14a-b4-hooks --max-searches 600 --batch-size 5   [2026-10-14T01:02:14Z]
+/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/identify-01.md
+/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/identify-02.md
+/workspace/tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/prompts/identify-03.md
+intake  arrived 12  passed 12  stopped 0  BALANCED
+discover  arrived 12  passed 12  stopped 0  BALANCED
+exa: $0.17 total, $0.015/person (target $0.20), not adapted
+[exit 0]
