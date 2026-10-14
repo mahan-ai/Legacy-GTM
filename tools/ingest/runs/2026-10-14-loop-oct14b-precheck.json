@@ -1,0 +1,539 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-14-loop-oct14b-precheck",
+ "label": "loop-oct14b-precheck",
+ "started": "2026-10-14T15:42:39Z",
+ "ended": "2026-10-14T15:43:28Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "identity",
+   "input": "identity",
+   "arrived": 65,
+   "passed": 52,
+   "stopped": [
+    {
+     "id": "acct:1",
+     "reason": "identity:nothing_to_write",
+     "detail": "f7fc3106-3bcf-4bd2-91c8-cf9865c2500b name keep, linkedin keep"
+    },
+    {
+     "id": "acct:16",
+     "reason": "identity:nothing_to_write",
+     "detail": "44290812-273b-4dcb-ade6-f8de299d54a2 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:20",
+     "reason": "identity:nothing_to_write",
+     "detail": "46fc8a1c-c4df-4cab-8bd0-6ee5168d42a2 name retry, linkedin keep"
+    },
+    {
+     "id": "acct:29",
+     "reason": "identity:nothing_to_write",
+     "detail": "9dcd6df6-e4b8-49d7-89c1-762ff0a07a70 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:31",
+     "reason": "identity:nothing_to_write",
+     "detail": "fbdda566-a237-46c5-adda-f0d0b2464e26 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:32",
+     "reason": "identity:nothing_to_write",
+     "detail": "fc4e8e9c-bfd4-409f-b701-86503a0b203b name keep, linkedin keep"
+    },
+    {
+     "id": "acct:33",
+     "reason": "identity:nothing_to_write",
+     "detail": "fe4d15f9-6100-44d2-8775-15be46dc7d25 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:34",
+     "reason": "identity:nothing_to_write",
+     "detail": "feb82020-da30-4d8a-8a7c-315653081880 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:35",
+     "reason": "identity:nothing_to_write",
+     "detail": "fed5ba8a-6810-4c09-825b-711377f9bca8 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:37",
+     "reason": "identity:nothing_to_write",
+     "detail": "ffde13e0-b706-400a-8d2a-f14138bb252f name keep, linkedin keep"
+    },
+    {
+     "id": "acct:38",
+     "reason": "identity:nothing_to_write",
+     "detail": "fffd7c80-5fbe-447d-98b6-32e7114fc7f7 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:43",
+     "reason": "identity:nothing_to_write",
+     "detail": "84995359-5e3c-4ee0-a47f-4f28aff0489c name keep, linkedin keep"
+    },
+    {
+     "id": "acct:58",
+     "reason": "identity:nothing_to_write",
+     "detail": "64426936-4d93-4c28-b1eb-e076b164c7a9 name keep, linkedin keep"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:0",
+     "reason": "identity:icp_set",
+     "detail": "f7db1469-25b8-4a13-83c7-1feccd356826 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:2",
+     "reason": "identity:icp_set",
+     "detail": "f84afa48-78e1-4bfd-bb80-4f0908b85d95 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:3",
+     "reason": "identity:icp_set",
+     "detail": "f93718e3-0b7d-4e70-b51b-63deb14dab44 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:4",
+     "reason": "identity:icp_set",
+     "detail": "f9f1114c-4f11-4816-9b67-4c44022b167a icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:5",
+     "reason": "identity:icp_set",
+     "detail": "fad1f065-b7d6-4918-9edb-6b8f9aac68f0 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:6",
+     "reason": "identity:icp_set",
+     "detail": "fb1e8772-acdb-4b31-8062-0fa1a3d496cb icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:7",
+     "reason": "identity:icp_set",
+     "detail": "fbd935da-5eae-452d-be83-783cddf9bf53 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:8",
+     "reason": "identity:icp_set",
+     "detail": "fdfdff43-6665-4ba4-9df0-cced96509aa5 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:9",
+     "reason": "identity:icp_set",
+     "detail": "fe5d724c-539e-4dbd-930c-374c6b9fc117 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:10",
+     "reason": "identity:icp_set",
+     "detail": "fe7f8e97-afcd-4cf9-950a-30c0d22d5317 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:11",
+     "reason": "identity:icp_set",
+     "detail": "fff3606c-5c90-4bc3-a77a-8829e7ee7fb2 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:12",
+     "reason": "identity:name_fixed",
+     "detail": "93fbbd62-177e-461e-afee-86ab76415a83 lrmanagement.com -> LR Management Services Corporation"
+    },
+    {
+     "id": "acct:12",
+     "reason": "identity:icp_set",
+     "detail": "93fbbd62-177e-461e-afee-86ab76415a83 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:13",
+     "reason": "identity:name_fixed",
+     "detail": "2e1625e9-41bd-4b8e-a689-d3d7cc955007 atcdevelopment.com -> ATC Development"
+    },
+    {
+     "id": "acct:13",
+     "reason": "identity:icp_set",
+     "detail": "2e1625e9-41bd-4b8e-a689-d3d7cc955007 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:14",
+     "reason": "identity:name_fixed",
+     "detail": "2f1d61e7-ad35-4944-b875-a40df295fabb simplyrent.com -> SimplyHome"
+    },
+    {
+     "id": "acct:14",
+     "reason": "identity:icp_set",
+     "detail": "2f1d61e7-ad35-4944-b875-a40df295fabb icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:15",
+     "reason": "identity:icp_set",
+     "detail": "2f5559c0-4400-430d-ba3f-04bd2f06e65e icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:17",
+     "reason": "identity:name_fixed",
+     "detail": "5e26c3e3-2038-493c-b788-c893db2fe3fc costelloco.com -> Costello Companies"
+    },
+    {
+     "id": "acct:17",
+     "reason": "identity:icp_set",
+     "detail": "5e26c3e3-2038-493c-b788-c893db2fe3fc icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:18",
+     "reason": "identity:name_fixed",
+     "detail": "d2402601-e162-4397-b320-ff6ca94ba182 fortispm.com -> Fortis Property Management"
+    },
+    {
+     "id": "acct:18",
+     "reason": "identity:icp_set",
+     "detail": "d2402601-e162-4397-b320-ff6ca94ba182 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:19",
+     "reason": "identity:name_fixed",
+     "detail": "0cb8acf0-993f-40c6-93a5-f490fe9b6ca2 kleinmanrealty.com -> Kleinman Property Management"
+    },
+    {
+     "id": "acct:19",
+     "reason": "identity:icp_set",
+     "detail": "0cb8acf0-993f-40c6-93a5-f490fe9b6ca2 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:21",
+     "reason": "identity:name_fixed",
+     "detail": "4eb23a4a-b925-4f67-ae3d-53b90ab72007 allegiant-carter.com -> Allegiant-Carter Management"
+    },
+    {
+     "id": "acct:21",
+     "reason": "identity:icp_set",
+     "detail": "4eb23a4a-b925-4f67-ae3d-53b90ab72007 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:22",
+     "reason": "identity:name_fixed",
+     "detail": "591217aa-bcce-4a9e-858a-47ac45abc7d3 tcsmgt.com -> TCS Property Management"
+    },
+    {
+     "id": "acct:22",
+     "reason": "identity:icp_set",
+     "detail": "591217aa-bcce-4a9e-858a-47ac45abc7d3 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:23",
+     "reason": "identity:icp_set",
+     "detail": "5b7c9546-2ebb-433a-b3bb-a4e2bb2e13b9 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:24",
+     "reason": "identity:name_fixed",
+     "detail": "61ca9776-d7b7-4d41-9d16-f37da78d1ade hmrproperties.com -> HMR Properties"
+    },
+    {
+     "id": "acct:24",
+     "reason": "identity:icp_set",
+     "detail": "61ca9776-d7b7-4d41-9d16-f37da78d1ade icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:25",
+     "reason": "identity:name_fixed",
+     "detail": "61e4c0bf-5848-4170-84fc-88f31f82d71c pbbell.com -> P.B. Bell"
+    },
+    {
+     "id": "acct:25",
+     "reason": "identity:icp_set",
+     "detail": "61e4c0bf-5848-4170-84fc-88f31f82d71c icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:26",
+     "reason": "identity:name_fixed",
+     "detail": "698771ff-0f90-4a32-bb32-b1d5c69c7e76 columbiares.com -> Columbia Residential"
+    },
+    {
+     "id": "acct:26",
+     "reason": "identity:icp_set",
+     "detail": "698771ff-0f90-4a32-bb32-b1d5c69c7e76 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:27",
+     "reason": "identity:name_fixed",
+     "detail": "72adab02-dac3-4e63-afe7-31f4e2e73e18 henwebb.com -> Hendersen-Webb, Inc."
+    },
+    {
+     "id": "acct:27",
+     "reason": "identity:icp_set",
+     "detail": "72adab02-dac3-4e63-afe7-31f4e2e73e18 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:28",
+     "reason": "identity:name_fixed",
+     "detail": "9322d0c1-6fb3-462c-85a6-70433306e2b7 smsiliving.com -> Summit Management Services, Inc"
+    },
+    {
+     "id": "acct:28",
+     "reason": "identity:icp_set",
+     "detail": "9322d0c1-6fb3-462c-85a6-70433306e2b7 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:30",
+     "reason": "identity:name_fixed",
+     "detail": "a115f1e5-0a0b-4f95-acfc-27a4d7badcca dunlap-magee.com -> Dunlap & Magee Property Management Inc."
+    },
+    {
+     "id": "acct:30",
+     "reason": "identity:icp_set",
+     "detail": "a115f1e5-0a0b-4f95-acfc-27a4d7badcca icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:36",
+     "reason": "identity:icp_set",
+     "detail": "ffd8cda4-e0d7-4a74-b955-b6a6b9655b1a icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:39",
+     "reason": "identity:icp_set",
+     "detail": "3ff64e4a-02e4-4d54-a41a-37fc9103766f icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:40",
+     "reason": "identity:name_fixed",
+     "detail": "4906a42f-8eb1-43da-97cc-af15d0e74d28 stonelinkpm.com -> Stonelink Property Management"
+    },
+    {
+     "id": "acct:40",
+     "reason": "identity:icp_set",
+     "detail": "4906a42f-8eb1-43da-97cc-af15d0e74d28 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:41",
+     "reason": "identity:name_fixed",
+     "detail": "b2d13bff-1051-43f5-8f70-f7cb99864d4d rentylapartments.com -> Rentyl Apartments & Homes"
+    },
+    {
+     "id": "acct:41",
+     "reason": "identity:icp_set",
+     "detail": "b2d13bff-1051-43f5-8f70-f7cb99864d4d icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:42",
+     "reason": "identity:icp_set",
+     "detail": "57ccca21-b19d-482b-ab45-32528bc904ae icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:44",
+     "reason": "identity:name_fixed",
+     "detail": "97ab0ebc-aa39-4543-a521-3ad80eb556d7 lsamgmt.com -> LSA"
+    },
+    {
+     "id": "acct:44",
+     "reason": "identity:icp_set",
+     "detail": "97ab0ebc-aa39-4543-a521-3ad80eb556d7 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:45",
+     "reason": "identity:name_fixed",
+     "detail": "ef0b5923-14e0-4283-909f-73c9b3f3eafc sweyerrentals.com -> SPM Residential Services"
+    },
+    {
+     "id": "acct:45",
+     "reason": "identity:icp_set",
+     "detail": "ef0b5923-14e0-4283-909f-73c9b3f3eafc icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:46",
+     "reason": "identity:name_fixed",
+     "detail": "5ed28f72-8bda-4980-a4bf-e595757b9b2b irondoormanagement.com -> IronDoor Management"
+    },
+    {
+     "id": "acct:46",
+     "reason": "identity:icp_set",
+     "detail": "5ed28f72-8bda-4980-a4bf-e595757b9b2b icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:47",
+     "reason": "identity:name_fixed",
+     "detail": "8814ecab-077d-4b98-bd5b-dacea7d0347e peregrinepm.com -> Peregrine Property Management Services RI MA"
+    },
+    {
+     "id": "acct:47",
+     "reason": "identity:icp_set",
+     "detail": "8814ecab-077d-4b98-bd5b-dacea7d0347e icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:48",
+     "reason": "identity:name_fixed",
+     "detail": "c0851902-3be1-4d17-97fb-3ce892bb53a3 peak-management.com -> Peak Management"
+    },
+    {
+     "id": "acct:48",
+     "reason": "identity:icp_set",
+     "detail": "c0851902-3be1-4d17-97fb-3ce892bb53a3 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:49",
+     "reason": "identity:name_fixed",
+     "detail": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0 kmbmanagement.com -> KMB Property Management"
+    },
+    {
+     "id": "acct:49",
+     "reason": "identity:icp_set",
+     "detail": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:50",
+     "reason": "identity:name_fixed",
+     "detail": "ce9816ff-9bee-48d7-84e5-71b6da8eebdf starhousing.org.uk -> Shropshire Towns and Rural Housing."
+    },
+    {
+     "id": "acct:50",
+     "reason": "identity:icp_set",
+     "detail": "ce9816ff-9bee-48d7-84e5-71b6da8eebdf icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:51",
+     "reason": "identity:name_fixed",
+     "detail": "d47ebbbb-489a-44b7-8cf9-676ac0101abb nestpm.com -> Nest Property Management"
+    },
+    {
+     "id": "acct:51",
+     "reason": "identity:icp_set",
+     "detail": "d47ebbbb-489a-44b7-8cf9-676ac0101abb icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:52",
+     "reason": "identity:name_fixed",
+     "detail": "4f1f2ad7-49bc-46d4-b4d4-bded719ea5df rentbottomline.com -> Bottom Line Property Management"
+    },
+    {
+     "id": "acct:52",
+     "reason": "identity:icp_set",
+     "detail": "4f1f2ad7-49bc-46d4-b4d4-bded719ea5df icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:53",
+     "reason": "identity:icp_set",
+     "detail": "5d901c0a-df53-491e-9169-fd50a2f3d760 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:54",
+     "reason": "identity:name_fixed",
+     "detail": "3637f93f-a67d-4713-a504-ce00bc9718a5 farnsworthaz.com -> Farnsworth Realty and Management"
+    },
+    {
+     "id": "acct:54",
+     "reason": "identity:icp_set",
+     "detail": "3637f93f-a67d-4713-a504-ce00bc9718a5 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:55",
+     "reason": "identity:name_fixed",
+     "detail": "3f377497-8ff0-47ef-8ff9-707590105a44 reedyandcompany.net -> Reedy & Company Realtors"
+    },
+    {
+     "id": "acct:55",
+     "reason": "identity:linkedin_fixed",
+     "detail": "3f377497-8ff0-47ef-8ff9-707590105a44 - -> https://www.linkedin.com/company/reedy-and-company"
+    },
+    {
+     "id": "acct:55",
+     "reason": "identity:icp_set",
+     "detail": "3f377497-8ff0-47ef-8ff9-707590105a44 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:56",
+     "reason": "identity:binned",
+     "detail": "42491aa8-f968-4574-8b11-cdbb6d90367f icp_status - -> Unreachable"
+    },
+    {
+     "id": "acct:57",
+     "reason": "identity:name_fixed",
+     "detail": "4f6ce70c-e4f7-4eee-8af4-2f9108c4cdab solorealty.com -> Solo Real Estate"
+    },
+    {
+     "id": "acct:57",
+     "reason": "identity:icp_set",
+     "detail": "4f6ce70c-e4f7-4eee-8af4-2f9108c4cdab icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:59",
+     "reason": "identity:icp_set",
+     "detail": "684e3c42-12a4-4369-83db-958fc09cce7b icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:60",
+     "reason": "identity:name_fixed",
+     "detail": "787df0bc-a976-4913-9a8e-79d5eb596edd platinumrentalproperty.com -> Platinum Property Management"
+    },
+    {
+     "id": "acct:60",
+     "reason": "identity:icp_set",
+     "detail": "787df0bc-a976-4913-9a8e-79d5eb596edd icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:61",
+     "reason": "identity:name_fixed",
+     "detail": "7b5f32d6-2953-4ef6-93b2-22ea3cfd9cb4 renturhome.com -> Pioneer Enterprises"
+    },
+    {
+     "id": "acct:61",
+     "reason": "identity:icp_set",
+     "detail": "7b5f32d6-2953-4ef6-93b2-22ea3cfd9cb4 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:62",
+     "reason": "identity:name_fixed",
+     "detail": "8ec8f558-cfaf-4041-9247-ebfe21b17386 keyrenterdenver.com -> Keyrenter Denver"
+    },
+    {
+     "id": "acct:62",
+     "reason": "identity:icp_set",
+     "detail": "8ec8f558-cfaf-4041-9247-ebfe21b17386 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:63",
+     "reason": "identity:name_fixed",
+     "detail": "b1b76258-f6e7-4fd3-9947-669b1f9fe52c phillyskylinepm.com -> Skyline Property Management"
+    },
+    {
+     "id": "acct:63",
+     "reason": "identity:icp_set",
+     "detail": "b1b76258-f6e7-4fd3-9947-669b1f9fe52c icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:64",
+     "reason": "identity:name_fixed",
+     "detail": "c4b4dd39-e30d-4d4c-b3e4-406e396c70c9 marcompanies.com -> MAR Companies Real Estate Investment and Property Management"
+    },
+    {
+     "id": "acct:64",
+     "reason": "identity:icp_set",
+     "detail": "c4b4dd39-e30d-4d4c-b3e4-406e396c70c9 icp_status - -> In ICP (in_icp)"
+    }
+   ],
+   "seconds": 49.109
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 49.109,
+  "by_stage": {
+   "identity": 49.109
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity": {
+   "accounts": 65,
+   "written": 52,
+   "names_fixed": 33,
+   "linkedins_fixed": 1,
+   "binned": 1,
+   "icp_set": 51,
+   "stale": 0,
+   "by_reason": {
+    "identity:nothing_to_write": 13
+   }
+  }
+ }
+}

@@ -1,0 +1,829 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-precheck",
+ "label": "loop-oct14b-precheck",
+ "started": "2026-10-14T15:37:39Z",
+ "ended": "2026-10-14T15:42:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 66,
+   "passed": 65,
+   "stopped": [
+    {
+     "id": "acct:215-management-inc.ueniweb.com",
+     "reason": "account:no_domain",
+     "detail": "215-management-inc.ueniweb.com"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 65,
+   "passed": 63,
+   "stopped": [
+    {
+     "id": "acct:lantower.com",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (403); attio name shares no word with 'lantower'; searched again later, not binned (try 1 of 3)"
+    },
+    {
+     "id": "acct:remaxfirst.com",
+     "reason": "identity:unverified",
+     "detail": "neither the attio name nor a site name shares a word with 'remaxfirst'"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:lrmanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> LR Management Services Corporation"
+    },
+    {
+     "id": "acct:atcdevelopment.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> ATC Development"
+    },
+    {
+     "id": "acct:simplyrent.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> SimplyHome"
+    },
+    {
+     "id": "acct:costelloco.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Costello Companies"
+    },
+    {
+     "id": "acct:fortispm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Fortis Property Management"
+    },
+    {
+     "id": "acct:kleinmanrealty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Kleinman Property Management"
+    },
+    {
+     "id": "acct:allegiant-carter.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Allegiant-Carter Management"
+    },
+    {
+     "id": "acct:tcsmgt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> TCS Property Management"
+    },
+    {
+     "id": "acct:hmrproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> HMR Properties"
+    },
+    {
+     "id": "acct:pbbell.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> P.B. Bell"
+    },
+    {
+     "id": "acct:columbiares.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Columbia Residential"
+    },
+    {
+     "id": "acct:henwebb.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Hendersen-Webb, Inc."
+    },
+    {
+     "id": "acct:smsiliving.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Summit Management Services, Inc"
+    },
+    {
+     "id": "acct:dunlap-magee.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Dunlap & Magee Property Management Inc."
+    },
+    {
+     "id": "acct:stonelinkpm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Stonelink Property Management"
+    },
+    {
+     "id": "acct:rentylapartments.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Rentyl Apartments & Homes"
+    },
+    {
+     "id": "acct:lsamgmt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> LSA"
+    },
+    {
+     "id": "acct:sweyerrentals.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> SPM Residential Services"
+    },
+    {
+     "id": "acct:irondoormanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> IronDoor Management"
+    },
+    {
+     "id": "acct:peregrinepm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Peregrine Property Management Services RI MA"
+    },
+    {
+     "id": "acct:peak-management.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Peak Management"
+    },
+    {
+     "id": "acct:kmbmanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> KMB Property Management"
+    },
+    {
+     "id": "acct:starhousing.org.uk",
+     "reason": "identity:name_fix",
+     "detail": "None -> Shropshire Towns and Rural Housing."
+    },
+    {
+     "id": "acct:nestpm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Nest Property Management"
+    },
+    {
+     "id": "acct:rentbottomline.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Bottom Line Property Management"
+    },
+    {
+     "id": "acct:farnsworthaz.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Farnsworth Realty and Management"
+    },
+    {
+     "id": "acct:reedyandcompany.net",
+     "reason": "identity:name_fix",
+     "detail": "None -> Reedy & Company Realtors"
+    },
+    {
+     "id": "acct:reedyandcompany.net",
+     "reason": "identity:linkedin_from_homepage",
+     "detail": "https://www.linkedin.com/company/reedy-and-company"
+    },
+    {
+     "id": "acct:solorealty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Solo Real Estate"
+    },
+    {
+     "id": "acct:platinumrentalproperty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Platinum Property Management"
+    },
+    {
+     "id": "acct:renturhome.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Pioneer Enterprises"
+    },
+    {
+     "id": "acct:keyrenterdenver.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Keyrenter Denver"
+    },
+    {
+     "id": "acct:phillyskylinepm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Skyline Property Management"
+    },
+    {
+     "id": "acct:marcompanies.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> MAR Companies Real Estate Investment and Property Management"
+    }
+   ],
+   "seconds": 89.852
+  },
+  {
+   "name": "icp",
+   "arrived": 63,
+   "passed": 61,
+   "stopped": [
+    {
+     "id": "acct:bacelinegroup.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"focused exclusively on neighborhood shopping centers as our sole investment strategy.\""
+    },
+    {
+     "id": "acct:sjpi.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"one of the largest commercial real estate firm in the mid-atlantic region since 1971.\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:parmco.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:htgf.com",
+     "reason": "icp:in_icp",
+     "detail": "\"HTG properties are thoughtfully designed, professionally managed, and responsive to the needs of the communities they serve.\""
+    },
+    {
+     "id": "acct:groupfox.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Chicago Apartments for Rent in Top Neighborhoods\""
+    },
+    {
+     "id": "acct:denizenmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage multifamily residential assets to their highest possible performance\""
+    },
+    {
+     "id": "acct:bridgetowergp.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Find rental homes with Bridge Tower Properties.\""
+    },
+    {
+     "id": "acct:bfpminc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"expert property management for multifamily, commercial, new construction lease-up, and affordable housing properties\""
+    },
+    {
+     "id": "acct:arcancapital.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Arcan Capital invests in and manages apartment communities across the Southeastern U.S.\""
+    },
+    {
+     "id": "acct:pedcorhomes.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartments\""
+    },
+    {
+     "id": "acct:hendersonproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"rental property management in Charlotte NC\""
+    },
+    {
+     "id": "acct:therealestatecollection.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:lrmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"LR Management is an award-winning third-party property management company, operating properties throughout Michigan\""
+    },
+    {
+     "id": "acct:atcdevelopment.com",
+     "reason": "icp:in_icp",
+     "detail": "\"offering thoughtfully designed apartment homes and townhomes\""
+    },
+    {
+     "id": "acct:simplyrent.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We offer high-quality, newly constructed single-family homes for rent across Texas\""
+    },
+    {
+     "id": "acct:samapartments.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Sandhurst Apartment Management\""
+    },
+    {
+     "id": "acct:stonemarkmanagementllc.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:costelloco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Costello Property Management is committed to making a difference in the affordable housing industry\""
+    },
+    {
+     "id": "acct:fortispm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"focused on multifamily communities\""
+    },
+    {
+     "id": "acct:kleinmanrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"professional apartment management services across Minnesota\""
+    },
+    {
+     "id": "acct:allegiant-carter.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Strategic Operating Partner For Owners\""
+    },
+    {
+     "id": "acct:tcsmgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Full-service residential property management\""
+    },
+    {
+     "id": "acct:tandemprop.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Tandem Property Management, Inc. provides thoughtfully-designed, luxury apartments for rent in Portland, Hillsboro, Beaverton, Cedar Mill, and Tigard.\""
+    },
+    {
+     "id": "acct:hmrproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Full-Service Property Management\""
+    },
+    {
+     "id": "acct:pbbell.com",
+     "reason": "icp:in_icp",
+     "detail": "\"third-party property management services for multifamily housing communities\""
+    },
+    {
+     "id": "acct:columbiares.com",
+     "reason": "icp:in_icp",
+     "detail": "\"affordable property managment and development\""
+    },
+    {
+     "id": "acct:henwebb.com",
+     "reason": "icp:in_icp",
+     "detail": "\"we offer 24/7 onsite maintenance, a dedicated resident services team and an online resident portal.\""
+    },
+    {
+     "id": "acct:smsiliving.com",
+     "reason": "icp:in_icp",
+     "detail": "\"extraordinary apartment and condominium developments across the United States\""
+    },
+    {
+     "id": "acct:haleyres.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:dunlap-magee.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in the management of multi-family and commercial assets.\""
+    },
+    {
+     "id": "acct:richfieldcorp.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:impactpropertymgmt.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:powerpropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:property-mgmt.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:mmhoaservices.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:summitapm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"third party management\""
+    },
+    {
+     "id": "acct:firstchoiceri.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:verandahproperties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:occupancyheroes.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializes in all types of property leasing including: slow leasing, new construction, high rises, rehab, tax credit, distressed, soft markets, student housing and more.\""
+    },
+    {
+     "id": "acct:stonelinkpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Rhode Island Full-Service Property Management For Real Estate Investors\""
+    },
+    {
+     "id": "acct:rentylapartments.com",
+     "reason": "icp:in_icp",
+     "detail": "\"creating rental communities that feel like home\""
+    },
+    {
+     "id": "acct:hensslerpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"partner for investors seeking to optimize their return on residential real estate portfolios\""
+    },
+    {
+     "id": "acct:evergreenapartments.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:lsamgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multifamily property management firm specializing in multifamily properties for individuals, families and seniors of all incomes.\""
+    },
+    {
+     "id": "acct:sweyerrentals.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Wilmington property management at its best.\""
+    },
+    {
+     "id": "acct:irondoormanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"leading class B and C residential property management firm with thousands of multi-family and single-family units under management\""
+    },
+    {
+     "id": "acct:peregrinepm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We have clients in the commercial, retail, residential, homeowner associations, industrial and institutional areas.\""
+    },
+    {
+     "id": "acct:peak-management.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Multifamily Property Management\""
+    },
+    {
+     "id": "acct:kmbmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage a wide range of apartment complexes, duplexes, and single-family homes.\""
+    },
+    {
+     "id": "acct:starhousing.org.uk",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage thousands of safe, affordable homes across Shropshire\u2019s towns and rural areas\""
+    },
+    {
+     "id": "acct:nestpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We offer full service Iowa City property management to owners & investors.\""
+    },
+    {
+     "id": "acct:rentbottomline.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage beautiful homes in Charlotte and surrounding areas.\""
+    },
+    {
+     "id": "acct:randpropertymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"we proudly own and operate 42 communities\""
+    },
+    {
+     "id": "acct:farnsworthaz.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:reedyandcompany.net",
+     "reason": "icp:in_icp",
+     "detail": "\"Single-Family Property Management\""
+    },
+    {
+     "id": "acct:solorealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management\""
+    },
+    {
+     "id": "acct:blueridgerentals.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:mrerent.com",
+     "reason": "icp:in_icp",
+     "detail": "\"full-service property management company\""
+    },
+    {
+     "id": "acct:platinumrentalproperty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"full-service leasing, tenant screening, maintenance, and more.\""
+    },
+    {
+     "id": "acct:renturhome.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Rental Property Management\""
+    },
+    {
+     "id": "acct:keyrenterdenver.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Reliable tenant placement, maintenance, and full-service support to manage your rental property.\""
+    },
+    {
+     "id": "acct:phillyskylinepm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We provide full service property management solutions for local property owners.\""
+    },
+    {
+     "id": "acct:marcompanies.com",
+     "reason": "icp:in_icp",
+     "detail": "\"fully integrated manufactured housing community purchasing, investment & management experts\""
+    }
+   ],
+   "seconds": 158.348
+  }
+ ],
+ "cost": {
+  "total_usd": 0.011325,
+  "llm_usd": 0.011325,
+  "accounts": 65
+ },
+ "timings": {
+  "total_seconds": 248.2,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 89.852,
+   "icp": 158.348
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 30,
+    "write": 33,
+    "retry": 1,
+    "unverified": 1
+   },
+   "linkedin_actions": {
+    "keep": 64,
+    "write": 1
+   },
+   "name_changes": [
+    {
+     "domain": "lrmanagement.com",
+     "old": null,
+     "new": "LR Management Services Corporation",
+     "source": "title"
+    },
+    {
+     "domain": "atcdevelopment.com",
+     "old": null,
+     "new": "ATC Development",
+     "source": "title"
+    },
+    {
+     "domain": "simplyrent.com",
+     "old": null,
+     "new": "SimplyHome",
+     "source": "title"
+    },
+    {
+     "domain": "costelloco.com",
+     "old": null,
+     "new": "Costello Companies",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "fortispm.com",
+     "old": null,
+     "new": "Fortis Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "kleinmanrealty.com",
+     "old": null,
+     "new": "Kleinman Property Management",
+     "source": "json_ld"
+    },
+    {
+     "domain": "allegiant-carter.com",
+     "old": null,
+     "new": "Allegiant-Carter Management",
+     "source": "title"
+    },
+    {
+     "domain": "tcsmgt.com",
+     "old": null,
+     "new": "TCS Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "hmrproperties.com",
+     "old": null,
+     "new": "HMR Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "pbbell.com",
+     "old": null,
+     "new": "P.B. Bell",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "columbiares.com",
+     "old": null,
+     "new": "Columbia Residential",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "henwebb.com",
+     "old": null,
+     "new": "Hendersen-Webb, Inc.",
+     "source": "title"
+    },
+    {
+     "domain": "smsiliving.com",
+     "old": null,
+     "new": "Summit Management Services, Inc",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "dunlap-magee.com",
+     "old": null,
+     "new": "Dunlap & Magee Property Management Inc.",
+     "source": "title"
+    },
+    {
+     "domain": "stonelinkpm.com",
+     "old": null,
+     "new": "Stonelink Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "rentylapartments.com",
+     "old": null,
+     "new": "Rentyl Apartments & Homes",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "lsamgmt.com",
+     "old": null,
+     "new": "LSA",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "sweyerrentals.com",
+     "old": null,
+     "new": "SPM Residential Services",
+     "source": "title"
+    },
+    {
+     "domain": "irondoormanagement.com",
+     "old": null,
+     "new": "IronDoor Management",
+     "source": "title"
+    },
+    {
+     "domain": "peregrinepm.com",
+     "old": null,
+     "new": "Peregrine Property Management Services RI MA",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "peak-management.com",
+     "old": null,
+     "new": "Peak Management",
+     "source": "title"
+    },
+    {
+     "domain": "kmbmanagement.com",
+     "old": null,
+     "new": "KMB Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "starhousing.org.uk",
+     "old": null,
+     "new": "Shropshire Towns and Rural Housing.",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "nestpm.com",
+     "old": null,
+     "new": "Nest Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "rentbottomline.com",
+     "old": null,
+     "new": "Bottom Line Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "farnsworthaz.com",
+     "old": null,
+     "new": "Farnsworth Realty and Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "reedyandcompany.net",
+     "old": null,
+     "new": "Reedy & Company Realtors",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "solorealty.com",
+     "old": null,
+     "new": "Solo Real Estate",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "platinumrentalproperty.com",
+     "old": null,
+     "new": "Platinum Property Management",
+     "source": "json_ld"
+    },
+    {
+     "domain": "renturhome.com",
+     "old": null,
+     "new": "Pioneer Enterprises",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "keyrenterdenver.com",
+     "old": null,
+     "new": "Keyrenter Denver",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "phillyskylinepm.com",
+     "old": null,
+     "new": "Skyline Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "marcompanies.com",
+     "old": null,
+     "new": "MAR Companies Real Estate Investment and Property Management",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [
+    {
+     "domain": "remaxfirst.com",
+     "attio_name": null,
+     "site_name": null,
+     "detail": "neither the attio name nor a site name shares a word with 'remaxfirst'"
+    }
+   ],
+   "retry": [
+    {
+     "domain": "lantower.com",
+     "attio_name": null,
+     "detail": "homepage not read (403); attio name shares no word with 'lantower'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "confirmed_by": {
+    "attio_name": 16,
+    "site": 3,
+    "site_name": 28,
+    "site_name+linkedin": 5,
+    "linkedin": 10,
+    "none": 2,
+    "site_text": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "reedyandcompany.net",
+     "old": null,
+     "new": "https://www.linkedin.com/company/reedy-and-company",
+     "source": "homepage"
+    }
+   ]
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 53,
+   "verdicts": {
+    "out_commercial": 2,
+    "unclear": 2,
+    "in_icp": 49
+   },
+   "not_asked": {
+    "no text": 4,
+    "icp_status set": 6
+   },
+   "out": [
+    {
+     "domain": "bacelinegroup.com",
+     "verdict": "out_commercial",
+     "evidence": "focused exclusively on neighborhood shopping centers as our sole investment strategy."
+    },
+    {
+     "domain": "sjpi.com",
+     "verdict": "out_commercial",
+     "evidence": "one of the largest commercial real estate firm in the mid-atlantic region since 1971."
+    }
+   ],
+   "usd": 0.011325,
+   "cap_usd": 0.5
+  }
+ }
+}
