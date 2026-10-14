@@ -1,0 +1,326 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-fairfieldhomesohio-com",
+ "label": "loop-oct14-b28-find-fairfieldhomesohio-com",
+ "started": "2026-10-14T15:01:27Z",
+ "ended": "2026-10-14T15:02:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.184
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 14.597
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 61.652
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.031
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:fairfieldhomesohio.com:ACwAAAPeRPAB5RT2p2yuP17qrplEMtbKZJwjnQk",
+     "reason": "label:title_noise",
+     "detail": "Learning and Development (L&D) Business Partner"
+    },
+    {
+     "id": "li:fairfieldhomesohio.com:ACwAAANDJx0Bp0SnhCxKQEFC5aT5A3mNzxLsHvk",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:fairfieldhomesohio.com:ACwAACkr1W8Bt7QD_yRDPjL2SrPGovyW9bpSJpk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fairfieldhomesohio.com:ACwAABcFdMgB2Ux9AMKEbE-XnQ18beWIEzcAfnc",
+     "reason": "label:not_target",
+     "detail": "Assistant Project Manager"
+    },
+    {
+     "id": "li:fairfieldhomesohio.com:ACwAAA4QoOEBqvtIQgLrwqBivuxWgrUcixl5WHw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:fairfieldhomesohio.com:ACwAAAEwMQABMpHgjhCvjWPD-v_CBTX4KJiypvU",
+     "reason": "label:title_noise",
+     "detail": "Senior HR Business Partner"
+    },
+    {
+     "id": "li:fairfieldhomesohio.com:ACwAAACl8kcBFFUFM604pFPCeCAtxcG-91_R9s4",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President  of Asset Management and Development"
+    },
+    {
+     "id": "web:fairfieldhomesohio.com:leonard-gorsuch",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:fairfieldhomesohio.com:merydith-greene",
+     "reason": "label:not_target",
+     "detail": "SVP, Asset Mgmt & Development"
+    },
+    {
+     "id": "web:fairfieldhomesohio.com:michael-caseyswemba",
+     "reason": "label:not_target",
+     "detail": "Vice President, Finance"
+    },
+    {
+     "id": "web:fairfieldhomesohio.com:joseph-wickham",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "web:fairfieldhomesohio.com:sean-barker",
+     "reason": "label:not_target",
+     "detail": "Director of Property Maintenance"
+    },
+    {
+     "id": "web:fairfieldhomesohio.com:michael-evrard",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:fairfieldhomesohio.com:athena-lunsford",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:fairfieldhomesohio.com:katie-iles",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:fairfieldhomesohio.com:mercedes-crouthamel",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fairfieldhomesohio.com:ACwAAACtsaQBHSu0P3FE--E4J1Q7CrWWVR1MsdE",
+     "reason": "label:company_mismatch",
+     "detail": "Fairfield Homes, Inc. & Gorsuch Construction, Inc."
+    },
+    {
+     "id": "li:fairfieldhomesohio.com:ACwAAACtsaQBHSu0P3FE--E4J1Q7CrWWVR1MsdE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.795
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:fairfieldhomesohio.com:pam-harris",
+     "reason": "merge:duplicate",
+     "detail": "li:fairfieldhomesohio.com:ACwAAAA2WMsBNjB9Dkew_yHl_UqtKlrpq8JtZUk"
+    },
+    {
+     "id": "web:fairfieldhomesohio.com:jennifer-gorsuchwalters",
+     "reason": "merge:duplicate",
+     "detail": "li:fairfieldhomesohio.com:ACwAAGr0GMgBraT2UIEXqVP2Zv0ogYjmNekV7DI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000891,
+  "total_usd": 0.0509,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0509,
+  "usd_per_person": 0.0102
+ },
+ "timings": {
+  "total_seconds": 90.26,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.184,
+   "linkedin": 14.597,
+   "website": 61.652,
+   "extract": 0.031,
+   "label": 13.795,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-fairfieldhomesohio-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-fairfieldhomesohio-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0509,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000204,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fairfieldhomesohio.com",
+    "record_id": "f3095675-fe42-4ea9-a2c8-8ec0c82c763b",
+    "identity": {
+     "attio_name": "Fairfield Homes",
+     "site_name": "Fairfield Homes, Inc.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/fairfield-homes-inc.",
+     "linkedin": "https://www.linkedin.com/company/fairfield-homes-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/fairfield-homes-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.fairfieldhomesohio.com/who-we-are/our-team/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-fairfieldhomesohio-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

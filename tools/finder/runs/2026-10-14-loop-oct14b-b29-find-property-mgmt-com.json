@@ -1,0 +1,241 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-property-mgmt-com",
+ "label": "loop-oct14b-b29-find-property-mgmt-com",
+ "started": "2026-10-14T15:45:42Z",
+ "ended": "2026-10-14T15:46:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.531
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.914
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:property-mgmt.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 20.506
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:property-mgmt.com:ACwAAADQYvsBJyvyaJYcatuVYkPcKLo-cgXCmJU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:property-mgmt.com:ACwAAA0f6isB5hTDJ6rRIXZiTdqNGAN95y76cFc",
+     "reason": "label:not_target",
+     "detail": "IT Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:property-mgmt.com:ACwAAADQYvsBJyvyaJYcatuVYkPcKLo-cgXCmJU",
+     "reason": "label:company_mismatch",
+     "detail": "ATLAS GROUP | GOAT TACTICAL VEHICLES"
+    }
+   ],
+   "seconds": 12.411
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000411,
+  "total_usd": 0.0304,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0304,
+  "usd_per_person": 0.0152
+ },
+ "timings": {
+  "total_seconds": 45.362,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.531,
+   "linkedin": 11.914,
+   "website": 20.506,
+   "extract": 0.0,
+   "label": 12.411,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-property-mgmt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-property-mgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0304,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000152,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "property-mgmt.com",
+    "record_id": "feb82020-da30-4d8a-8a7c-315653081880",
+    "identity": {
+     "attio_name": "Atlas Group LC",
+     "site_name": "Las Vegas Property Management, Leasing, Repairs, Evictions of Rental Property",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/atlas-group-lc",
+     "linkedin": "https://www.linkedin.com/company/atlas-group-lc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'propertymgmt'; the homepage text carries its words ['atlas']",
+     "confirmed_by": "site_text"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site_text": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-property-mgmt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

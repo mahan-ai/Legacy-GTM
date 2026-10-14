@@ -1,0 +1,365 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-summitapm-com",
+ "label": "loop-oct14b-b29-find-summitapm-com",
+ "started": "2026-10-14T15:45:54Z",
+ "ended": "2026-10-14T15:47:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.247
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.354
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:summitapm.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 25.423
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 39,
+   "passed": 25,
+   "stopped": [
+    {
+     "id": "li:summitapm.com:ACwAAAc-qRkBXLWob9-beK4Xa2KeGxmS8SCIIT8",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "li:summitapm.com:ACwAABDiF5EB0BUP25Vs8jttrzTWn_d2wRMdiFo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:summitapm.com:ACwAAAE6Ba0BHnxhW93WfqYAOZ3iGyOqEouOM5k",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:summitapm.com:ACwAAANPXJkBYkQ783WTqsP4OpgbP6ynHwBioR8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:summitapm.com:ACwAAAJx1EoBjoQvSrgxDjDEqbLWKcr-hcdy4P0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:summitapm.com:ACwAADIjRPIBftQ0Woh9DmJjeqxvOmc7bg6KDvA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:summitapm.com:ACwAAAVJoncB5L3cesWCIA2jQGjhUGlWJXUna3Q",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:summitapm.com:ACwAADOUOa4BqVHo659dyYpuOMB-OkcOxuZs_ak",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:summitapm.com:ACwAAECHwZwBF0v5ULlJHHg34cYv7XWcUkdbdBo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:summitapm.com:ACwAAB-8DKQBmNNVGXSioTKXsstuINVhp1YGFu8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:summitapm.com:ACwAABOfJKoBQ3KjwimgA-SMy2kZ5kH8ORLpUrs",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:summitapm.com:ACwAADI7TjMBtk5GE7ZgZnyEQdvCi-H19UgpENs",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:summitapm.com:ACwAABIxFQgB-NTTHjEjTq0g24EY5l5bnk1mBd8",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:summitapm.com:ACwAAABbF9oB-woiGf3vUAEWEQofbobqZ9sHUsQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:summitapm.com:ACwAADqIC8sBXVkxHC0LY1iG7RHvLYEvrKJ1G9E",
+     "reason": "label:company_mismatch",
+     "detail": "Summit Property Management Services"
+    },
+    {
+     "id": "li:summitapm.com:ACwAADqIC8sBXVkxHC0LY1iG7RHvLYEvrKJ1G9E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:summitapm.com:ACwAABDiF5EB0BUP25Vs8jttrzTWn_d2wRMdiFo",
+     "reason": "label:company_mismatch",
+     "detail": "Summit Realty and Property Management"
+    },
+    {
+     "id": "li:summitapm.com:ACwAAAE6Ba0BHnxhW93WfqYAOZ3iGyOqEouOM5k",
+     "reason": "label:company_mismatch",
+     "detail": "Sand Harbor Real Estate LLC"
+    },
+    {
+     "id": "li:summitapm.com:ACwAADIjRPIBftQ0Woh9DmJjeqxvOmc7bg6KDvA",
+     "reason": "label:company_mismatch",
+     "detail": "Summit Property Care"
+    },
+    {
+     "id": "li:summitapm.com:ACwAAAVJoncB5L3cesWCIA2jQGjhUGlWJXUna3Q",
+     "reason": "label:company_mismatch",
+     "detail": "Summit Property Partners"
+    },
+    {
+     "id": "li:summitapm.com:ACwAACeU0sMB_VhSrVOazhVZLOOFqM_TVOyn9fA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:summitapm.com:ACwAAB8TBK8B7YUwqN5iJqXzU4k2fzd0E668GFs",
+     "reason": "label:company_mismatch",
+     "detail": "Summit Property Mgmt"
+    },
+    {
+     "id": "li:summitapm.com:ACwAAB8TBK8B7YUwqN5iJqXzU4k2fzd0E668GFs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:summitapm.com:ACwAABOfJKoBQ3KjwimgA-SMy2kZ5kH8ORLpUrs",
+     "reason": "label:company_mismatch",
+     "detail": "Summit Property Management, Inc.  And owner of pricelessconstruction"
+    },
+    {
+     "id": "li:summitapm.com:ACwAABIxFQgB-NTTHjEjTq0g24EY5l5bnk1mBd8",
+     "reason": "label:company_mismatch",
+     "detail": "Summit Property Management of Sheboygan"
+    }
+   ],
+   "seconds": 44.941
+  },
+  {
+   "name": "merge",
+   "arrived": 25,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "li:summitapm.com:ACwAAAKqOlIB4gueH7KsqaWs4hP-U7uGMZljSio",
+     "reason": "merge:duplicate",
+     "detail": "li:summitapm.com:ACwAAAF_WNkBtDDl-_VS4WO578dOVSEQyE7acyA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:summitapm.com:ACwAAAKqOlIB4gueH7KsqaWs4hP-U7uGMZljSio",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:summitapm.com:ACwAAAF_WNkBtDDl-_VS4WO578dOVSEQyE7acyA"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 24,
+   "passed": 24,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1175,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000805,
+  "total_usd": 0.1183,
+  "accounts_searched": 1,
+  "people": 24,
+  "usd_per_account": 0.1183,
+  "usd_per_person": 0.0049
+ },
+ "timings": {
+  "total_seconds": 108.965,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.247,
+   "linkedin": 37.354,
+   "website": 25.423,
+   "extract": 0.0,
+   "label": 44.941,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-summitapm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-summitapm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1183,
+   "by_kind": {
+    "persona_profile": 0.1175,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000617,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "summitapm.com",
+    "record_id": "ffd8cda4-e0d7-4a74-b955-b6a6b9655b1a",
+    "identity": {
+     "attio_name": "Summit Property Management",
+     "site_name": "Summit Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/summitpropertymgmt",
+     "linkedin": "https://www.linkedin.com/company/summitpropertymgmt",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 39
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 24,
+    "people_banked": 24,
+    "by_persona": {
+     "C-suite": 8,
+     "Leasing agent": 16
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 24,
+   "banked": 24,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Leasing agent": 16
+  },
+  "found_via_counts": {
+   "linkedin": 24
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-summitapm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

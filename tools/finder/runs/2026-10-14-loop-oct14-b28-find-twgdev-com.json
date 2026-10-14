@@ -1,0 +1,548 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-twgdev-com",
+ "label": "loop-oct14-b28-find-twgdev-com",
+ "started": "2026-10-14T15:01:04Z",
+ "ended": "2026-10-14T15:02:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.754
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.073
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:twgdev.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 49.187
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:twgdev.com:2",
+     "reason": "extract:site_email",
+     "detail": "ddetzler@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:3",
+     "reason": "extract:site_email",
+     "detail": "jhenney@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:4",
+     "reason": "extract:site_email",
+     "detail": "rkelly@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:5",
+     "reason": "extract:site_email",
+     "detail": "csmith@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:6",
+     "reason": "extract:site_email",
+     "detail": "bhilts@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:7",
+     "reason": "extract:site_email",
+     "detail": "mkompara@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:8",
+     "reason": "extract:site_email",
+     "detail": "kkuruzar@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:9",
+     "reason": "extract:site_email",
+     "detail": "arodman@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:10",
+     "reason": "extract:site_email",
+     "detail": "nvannatter@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:11",
+     "reason": "extract:site_email",
+     "detail": "hmacdougall@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:12",
+     "reason": "extract:site_email",
+     "detail": "myron.thomas@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:13",
+     "reason": "extract:site_email",
+     "detail": "madams@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:14",
+     "reason": "extract:site_email",
+     "detail": "mconatser@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:15",
+     "reason": "extract:site_email",
+     "detail": "adauterman@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:16",
+     "reason": "extract:site_email",
+     "detail": "afrazier@twgdev.com"
+    },
+    {
+     "id": "xr:twgdev.com:17",
+     "reason": "extract:site_email",
+     "detail": "jackson.taylor@twgdev.com"
+    }
+   ],
+   "seconds": 0.087
+  },
+  {
+   "name": "label",
+   "arrived": 38,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:twgdev.com:ACwAAB6nNLAB64BkUmFDrTzhLtFtcmNbnFJ1XPw",
+     "reason": "label:not_target",
+     "detail": "Asset Operations Manager"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAA39jusBDRkncjTZU4VbI6RtUD_rllP6tKU",
+     "reason": "label:not_target",
+     "detail": "Director of Development Operations"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAAiOtG8BSceSoFw324gnfeQY2zxg1cK7EMM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAC8TDQcBu4IR2T0-Nf7FrwNBmdFKq1AyfYg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAAGWiG8BcwZxvET_qHc7JObniqWKubUlxdA",
+     "reason": "label:not_target",
+     "detail": "Vice President of Tax Credit Development"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAAIvJOoBJ_EAGCt5xzbKYdv6VUjNQhrtGAk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:twgdev.com:ACwAADsXAgEBj472TLuHTCx0ITdyy7od_eXNg0s",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAC-1tkABilqGcJAGkA5DrXvVeTOqhLRV68s",
+     "reason": "label:not_target",
+     "detail": "Full Stack Engineer"
+    },
+    {
+     "id": "li:twgdev.com:ACwAABZFnlEBUazxcaKD1vTiC0wYPBfL3EIZ5_A",
+     "reason": "label:not_target",
+     "detail": "Preconstruction Engineer"
+    },
+    {
+     "id": "li:twgdev.com:ACwAABNBCxIBY3ph2b0nRfXixryIBHVBxAWH2KQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:twgdev.com:dustin-detzler",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:twgdev.com:joel-henney",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Finance"
+    },
+    {
+     "id": "web:twgdev.com:ryan-kelly",
+     "reason": "label:not_target",
+     "detail": "Vice President of Tax Credit Development"
+    },
+    {
+     "id": "web:twgdev.com:chase-smith",
+     "reason": "label:not_target",
+     "detail": "Vice President of Market Rate Development"
+    },
+    {
+     "id": "web:twgdev.com:matt-kompara",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction Management"
+    },
+    {
+     "id": "web:twgdev.com:kevin-kuruzar",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "web:twgdev.com:audrey-rodman",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:twgdev.com:nathan-vannatter",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:twgdev.com:holly-macdougall",
+     "reason": "label:not_target",
+     "detail": "Director Of Human Resources"
+    },
+    {
+     "id": "web:twgdev.com:myron-thomas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:twgdev.com:megan-adams",
+     "reason": "label:not_target",
+     "detail": "Regional Development Director, West"
+    },
+    {
+     "id": "web:twgdev.com:marisa-conatser",
+     "reason": "label:not_target",
+     "detail": "Senior Development Director"
+    },
+    {
+     "id": "web:twgdev.com:allen-dauterman",
+     "reason": "label:not_target",
+     "detail": "Senior Development Director"
+    },
+    {
+     "id": "web:twgdev.com:alex-frazier",
+     "reason": "label:not_target",
+     "detail": "Senior Development Director"
+    },
+    {
+     "id": "web:twgdev.com:jackson-taylor",
+     "reason": "label:not_target",
+     "detail": "Senior Development Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:twgdev.com:ACwAAEpjDEAB-290uiwNPRIK_TtqScNhbSL3uTM",
+     "reason": "label:company_mismatch",
+     "detail": "TWG | Together, We Grow"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAEpjDEAB-290uiwNPRIK_TtqScNhbSL3uTM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAAVaaJwB4gzxhPArPa7lIfObMK_zl8Y_5UY",
+     "reason": "label:company_mismatch",
+     "detail": "TWG Development, LLC"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAAVaaJwB4gzxhPArPa7lIfObMK_zl8Y_5UY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:twgdev.com:ACwAADJT6poBbBqk2Kc1M81do4eNxm-bJlIN7-g",
+     "reason": "label:company_mismatch",
+     "detail": "TWG | Together, We Grow"
+    },
+    {
+     "id": "li:twgdev.com:ACwAADJT6poBbBqk2Kc1M81do4eNxm-bJlIN7-g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAA2eUXgBrxqrnZ2U0Re3XjwWGATSKmLuxUo",
+     "reason": "label:company_mismatch",
+     "detail": "TWG | Together, We Grow"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAA2eUXgBrxqrnZ2U0Re3XjwWGATSKmLuxUo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAEwJV7UB9DXAKV_Ag9b0shCY5DnbPJdvrQE",
+     "reason": "label:company_mismatch",
+     "detail": "TWG | Together, We Grow"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAEwJV7UB9DXAKV_Ag9b0shCY5DnbPJdvrQE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAADkxwwBrKgxydO0IHLE-UcuYoCPgUVgTW8",
+     "reason": "label:company_mismatch",
+     "detail": "TWG Development, LLC"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAADkxwwBrKgxydO0IHLE-UcuYoCPgUVgTW8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAEnKKZ0BJM2mQNciU-KaNnaagQC3PYTWcTM",
+     "reason": "label:company_mismatch",
+     "detail": "TWG | Together, We Grow"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAEnKKZ0BJM2mQNciU-KaNnaagQC3PYTWcTM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAD5LJ7wBwasbyjXKpQ9JX81CCesjUZLk7Xk",
+     "reason": "label:company_mismatch",
+     "detail": "TWG Development"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAD5LJ7wBwasbyjXKpQ9JX81CCesjUZLk7Xk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAAMmWVoBQEzMlGqQ8xt_W372g1dKWLigciI",
+     "reason": "label:company_mismatch",
+     "detail": "TWG | Together, We Grow"
+    },
+    {
+     "id": "li:twgdev.com:ACwAAAMmWVoBQEzMlGqQ8xt_W372g1dKWLigciI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:twgdev.com:ACwAABNBCxIBY3ph2b0nRfXixryIBHVBxAWH2KQ",
+     "reason": "label:company_mismatch",
+     "detail": "James Ford Builders"
+    }
+   ],
+   "seconds": 21.478
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:twgdev.com:justin-collins",
+     "reason": "merge:duplicate",
+     "detail": "li:twgdev.com:ACwAAAVaaJwB4gzxhPArPa7lIfObMK_zl8Y_5UY"
+    },
+    {
+     "id": "web:twgdev.com:tony-knoble",
+     "reason": "merge:duplicate",
+     "detail": "li:twgdev.com:ACwAAADkxwwBrKgxydO0IHLE-UcuYoCPgUVgTW8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00115,
+  "total_usd": 0.0336,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0336,
+  "usd_per_person": 0.0031
+ },
+ "timings": {
+  "total_seconds": 97.58,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.754,
+   "linkedin": 25.073,
+   "website": 49.187,
+   "extract": 0.087,
+   "label": 21.478,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-twgdev-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-twgdev-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-twgdev-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0336,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000407,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "twgdev.com",
+    "record_id": "f1179a65-0e42-4883-8dbc-44ab64778723",
+    "identity": {
+     "attio_name": "Twg",
+     "site_name": "TWG",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/twg-development-llc",
+     "linkedin": "https://www.linkedin.com/company/twg-development-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 20
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.twgdev.com/team"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 8,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-twgdev-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

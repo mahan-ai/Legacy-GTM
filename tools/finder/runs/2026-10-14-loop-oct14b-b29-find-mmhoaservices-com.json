@@ -1,0 +1,341 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-mmhoaservices-com",
+ "label": "loop-oct14b-b29-find-mmhoaservices-com",
+ "started": "2026-10-14T15:45:47Z",
+ "ended": "2026-10-14T15:47:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.298
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 14.909
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:mmhoaservices.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 17.308
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:mmhoaservices.com:ACwAAAOaWqUBvq0AIB1ylJsetQ-dw7Gw9vDQhyA",
+     "reason": "label:not_target",
+     "detail": "Sales Associate"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAABk4Cm8BQo-YT54TJURBzSC4jHyIhV9dePk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAFrJfDsBeR7ydgFNehDDMrlPobFYbHNyzSQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAABViWEEBbAEJUFLA0fxGpH4yGlYIrVm_4SI",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAKQhQ0Bac0bXcrFazD0TriIMwyidaR44nM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAQuGJIBQ0XJ7ss3N1UnT6UXNW064GoIo9M",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAgCGM4BNUoICaSahIs40IuNy0un9IrvMkA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAABOgu7UBRyScoz18PmupIi3-EKhRLSDTBDY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAHdbGEBC4_-24vtttpnaxmrfuHSOtpR-nM",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mmhoaservices.com:ACwAABk4Cm8BQo-YT54TJURBzSC4jHyIhV9dePk",
+     "reason": "label:company_mismatch",
+     "detail": "CJM Realty"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAQiiyYBG-1RBupRVO3dbTWtTJsSQuq_GqM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAMUAdwBjOtzdUaiNIXlMYHikkLbr6aLGGg",
+     "reason": "label:company_mismatch",
+     "detail": "M&M Management Property LLC"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAMUAdwBjOtzdUaiNIXlMYHikkLbr6aLGGg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAw73Y4BAAldxFXO3IbGyVaE3MKMAHYgB9Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAA9DCqQBg6iPDnoq4u6hXl4jnbB2l5yIafA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAOav-MB2WfuChzfEP3eB7KD15wts-2DYmU",
+     "reason": "label:company_mismatch",
+     "detail": "M&M Property Management Group, LLC"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAOav-MB2WfuChzfEP3eB7KD15wts-2DYmU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAgCGM4BNUoICaSahIs40IuNy0un9IrvMkA",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Homes inc"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAABOgu7UBRyScoz18PmupIi3-EKhRLSDTBDY",
+     "reason": "label:company_mismatch",
+     "detail": "Wesley Hodges General Contractor"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAACrkIPkBxwBd-u5wO2r8tzNLqpg2a4yKGu8",
+     "reason": "label:company_mismatch",
+     "detail": "M&M Property Group"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAACrkIPkBxwBd-u5wO2r8tzNLqpg2a4yKGu8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAqDAxsBytvDa0qGOfbmeXxmSHpBp8Q4nyI",
+     "reason": "label:company_mismatch",
+     "detail": "M&m  Property Mgmt."
+    },
+    {
+     "id": "li:mmhoaservices.com:ACwAAAqDAxsBytvDa0qGOfbmeXxmSHpBp8Q4nyI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 43.01
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0625,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000892,
+  "total_usd": 0.0634,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0634,
+  "usd_per_person": 0.0079
+ },
+ "timings": {
+  "total_seconds": 79.526,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 4.298,
+   "linkedin": 14.909,
+   "website": 17.308,
+   "extract": 0.0,
+   "label": 43.01,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-mmhoaservices-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-mmhoaservices-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0634,
+   "by_kind": {
+    "persona_profile": 0.0625,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000715,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mmhoaservices.com",
+    "record_id": "fed5ba8a-6810-4c09-825b-711377f9bca8",
+    "identity": {
+     "attio_name": "M&M Property Management",
+     "site_name": "M&M Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/m&m-property-management",
+     "linkedin": "https://www.linkedin.com/company/m&m-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'mmhoaservices'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 8
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-mmhoaservices-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "f1179a65-0e42-4883-8dbc-44ab64778723",
+      "domain": "twgdev.com",
+      "name": "TWG",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.twgdev.com/search",
+      "category": "no_days",
+      "listing": {
+        "name": "The Fort at The Rail Yard",
+        "address_full": "419 Donald Driver Way, Green Bay, WI 54303",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.twgdev.com/properties/the-fort",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Property page on twgdev.com explicitly states 'TWG Development, LLC is the owner, developer and property management' for The Fort at The Rail Yard."
+      },
+      "evidence": "TWG's own site (twgdev.com/search, 'Find Your Home') lists Featured Communities including The Fort at The Rail Yard, Nobility Court, and 800 Capitol Apartments; the property page for The Fort confirms TWG Development, LLC as owner/developer/property management.",
+      "unknowns": "No per-unit days-on-market signal found; TWG's community/property pages are JS-rendered and show no individual unit listing dates or vacancy counts visible to Exa fetch."
+    },
+    {
+      "account_id": "f1fe07a6-150c-477c-a14d-3a265dad5a58",
+      "domain": "homecorpinc.com",
+      "name": "HomeCorp",
+      "listing_model": "apartment-community",
+      "live_listings": 10,
+      "feed_url": "https://www.homecorpinc.com/our-properties",
+      "category": "no_days",
+      "listing": {
+        "name": "Pier Park Crossings",
+        "address_full": "101 Crossings Dr, Panama City Beach, FL 32413",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/homecorp/r1yht61/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Apartments.com's HomeCorp property-management-company page (10 Communities / 2,474 Units) lists Pier Park Crossings as part of HomeCorp's managed portfolio, matching the community list on homecorpinc.com/our-properties."
+      },
+      "evidence": "homecorpinc.com/our-properties lists HomeCorp's communities across the Southeast US; Apartments.com's HomeCorp PMC page confirms the portfolio and shows live pricing for Pier Park Crossings ($1,571-$2,406, 1-3 beds).",
+      "unknowns": "No per-unit days-on-market data; HomeCorp is an apartment-community manager showing floor-plan pricing/availability, not individual listing dates."
+    },
+    {
+      "account_id": "f3095675-fe42-4ea9-a2c8-8ec0c82c763b",
+      "domain": "fairfieldhomesohio.com",
+      "name": "Fairfield Homes, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 8,
+      "feed_url": "https://www.fairfieldhomesohio.com/find-your-home/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Hunters Hill",
+        "address_full": "857 Elizabeth Drive, Lancaster, OH 43130",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.fairfieldhomesohio.com/hunters-hill/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Hunters Hill's own page on fairfieldhomesohio.com advertises 'Available NOW, Fall 2026' with '1 bedroom - ONE left', with applications routed to huntershill@fairfieldhomesohio.com."
+      },
+      "evidence": "fairfieldhomesohio.com/find-your-home/ lists Fairfield Homes' communities including Hunters Hill and Arrowsmith Townhomes; the Hunters Hill page itself shows currently available 1BR ($1,025, ONE left) and 3BR ($1,395, ONE left) units.",
+      "unknowns": "No explicit listed-date or days-on-market figure; Fairfield Homes is an income-restricted affordable-housing operator, so availability is shown as unit counts ('ONE left') rather than a dated listing."
+    },
+    {
+      "account_id": "f5c7e3d3-2f02-4a97-9ec5-41f5ff09e26c",
+      "domain": "nathcompanies.com",
+      "name": "Nath Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 3,
+      "feed_url": "https://www.nathcompanies.com/real-estate",
+      "category": "no_days",
+      "listing": {
+        "name": "Parallel Apartments",
+        "address_full": "Roseville, MN",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.nathcompanies.com/real-estate",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Parallel Apartments is listed under Nath Companies' Real Estate / Residential Assets page as a property under management (86 Units, Roseville, MN)."
+      },
+      "evidence": "nathcompanies.com/real-estate lists Residential Assets under management: Parallel Apartments (Roseville, MN, 86 Units), Irvine Park Towers (St. Paul, MN, 95 Units), and Glen Lake Landing Apartments (Minnetonka, MN, 97 Units, Section 8 senior community).",
+      "unknowns": "No street address or per-unit availability/days data found for Parallel Apartments; no individual vacancy listing page was located within the Exa-call budget."
+    },
+    {
+      "account_id": "f5e198f0-689f-4eed-b699-3af74af9daef",
+      "domain": "waypointresidential.com",
+      "name": "Waypoint Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://www.waypointresidential.com/portfolio/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Bradley St Augustine",
+        "address_full": "350 Bay Laurel Dr, Saint Augustine, FL 32084",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/waypoint-residential/he6m0z0/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Apartments.com's 'Waypoint Residential Property Management Company' page explicitly lists The Bradley St Augustine as one of the 11 communities (2,882 units) Waypoint manages."
+      },
+      "evidence": "Apartments.com's Waypoint Residential PMC page lists 11 communities it manages, including The Bradley St Augustine with live pricing ($1,399-$2,432, 1-3 beds); waypointresidential.com/portfolio separately lists Waypoint's wider owned/developed multifamily portfolio (107 projects).",
+      "unknowns": "No per-unit days-on-market data. Could not independently confirm 'The Bradley St Augustine' by name on waypointresidential.com's own portfolio page (which lists far more assets than fit in this session's fetch) within the Exa-call budget; attribution relies on Apartments.com's PMC attribution page rather than Waypoint's own site directly."
+    }
+  ]
+}

@@ -1,0 +1,1960 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-14-loop-oct14-b28-openers",
+ "label": "loop-oct14-b28-openers",
+ "started": "2026-10-14T16:35:09Z",
+ "today": "2026-10-14",
+ "source": "tools/planner/runs/2026-10-06-loop-oct14-b28-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-14-loop-oct14-b28-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "46a96388-8be6-4d7b-b664-c62b846ef66f": {
+   "record_id": "46a96388-8be6-4d7b-b664-c62b846ef66f",
+   "account_id": "f9ee18fc-1b60-478e-ad07-b6027ff3c4dc",
+   "first_name": "Biff",
+   "job_title": "Property Manager/Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "focus-brokers.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "2814 Syracuse Ct",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f9ee18fc-1b60-478e-ad07-b6027ff3c4dc",
+     "domain": "focus-brokers.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Focus Real Estate (Aurora, CO) lists single-family/townhome rentals, all in Denver's Central Park neighborhood, via focus-brokers.com/property-portfolio/real_estate01 through at least real_estate20. Checked 2814 Syracuse Ct, 2824 Clinton Way, 3400 Central Park Blvd, 11110 E 26th Ave, and 8913 E 29th Pl on Zillow: none currently show as an active Zillow rental listing (all resolve to off-market/Zestimate pages), so no explicit days-on-market signal exists for any of them from Zillow, MLS mirrors, Zumper or HotPads."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f9ee18fc-1b60-478e-ad07-b6027ff3c4dc",
+     "domain": "focus-brokers.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "2814 Syracuse Ct",
+     "source_url": "https://www.focus-brokers.com/property-portfolio/real_estate01",
+     "evidence": "Listed today on focus-brokers.com's own property-portfolio page (real_estate01), part of Focus Real Estate's rentals section. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "01",
+    "20",
+    "26",
+    "29",
+    "2814",
+    "2824",
+    "3400",
+    "8913",
+    "11110"
+   ],
+   "body": ""
+  },
+  "0eb877e1-7445-46b2-8ec7-7fb88c33cba4": {
+   "record_id": "0eb877e1-7445-46b2-8ec7-7fb88c33cba4",
+   "account_id": "f09c7dc2-0075-41f6-b2c7-bfb03a596303",
+   "first_name": "Luisa",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "chr-apartments.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Brookline & Boston Communities",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f09c7dc2-0075-41f6-b2c7-bfb03a596303",
+     "domain": "chr-apartments.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; chr-apartments.com lists 11 of its own apartment communities (Brookline & Boston Communities, Cambridge/Harvard Square, Green Street, Hancock Village, Kent Street, Norwest Woods, Norwood Gardens, Regency Plaza, Ridgecrest Village, Telephone Building, Village Green) via /find-your-apartment, each with its own floor-plans page. Page source for Brookline & Boston Communities embeds an active 'Limited Time Move-In Special Available!' offer banner config, indicating live availability today. This is an apartment-community operator with no per-unit days-on-market data."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f09c7dc2-0075-41f6-b2c7-bfb03a596303",
+     "domain": "chr-apartments.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Brookline & Boston Communities",
+     "source_url": "https://www.chr-apartments.com/brookline-boston-communities-apartments",
+     "evidence": "Listed on chr-apartments.com's own find-your-apartment navigation as one of CHR's communities, with the community page carrying CHR's branding and a live 'Limited Time Move-In Special Available!' configuration. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "11"
+   ],
+   "body": ""
+  },
+  "8325ddce-b589-4b02-9cc7-dd6e0fec8ef4": {
+   "record_id": "8325ddce-b589-4b02-9cc7-dd6e0fec8ef4",
+   "account_id": "fa0e7dff-70f5-47a3-a336-1614baac4a93",
+   "first_name": "Betty",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "covepm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Tuscany Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "fa0e7dff-70f5-47a3-a336-1614baac4a93",
+     "domain": "covepm.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Cove Property Management (Annapolis, MD) manages ~18 apartment communities across MD, VA, NC and SC, listed on covepm.com/residential-communities/ (Townes at Thomas Woods, Forge Overlook, Puller Place Apartments, The Tuscany Apartments, etc), separate from its commercial-properties page. Apartment-community format, no per-unit days-on-market data exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "fa0e7dff-70f5-47a3-a336-1614baac4a93",
+     "domain": "covepm.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "The Tuscany Apartments",
+     "source_url": "https://www.covepm.com/residential-communities/",
+     "evidence": "Listed on covepm.com's own residential-communities page as one of Cove Property Management's managed apartment communities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "18"
+   ],
+   "body": ""
+  },
+  "c7f974e6-b237-49e8-9371-107d3eef810e": {
+   "record_id": "c7f974e6-b237-49e8-9371-107d3eef810e",
+   "account_id": "efa89eeb-5c70-44cf-b18a-d56a6fec4d7e",
+   "first_name": "Melissa",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "resihome.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1303 E Dunbar Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "efa89eeb-5c70-44cf-b18a-d56a6fec4d7e",
+     "domain": "resihome.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; ResiHome runs resihome.com/rentals/<city> market pages listing individual single-family/townhome addresses with ZIP codes. 1303 E Dunbar Dr, Tempe AZ 85282 is on today's Phoenix market page; its Zillow rental page's price-history table shows the latest 'Listed for rent' event on 8/12/2026 ($2,900), giving 63 days as of 2026-10-14."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "efa89eeb-5c70-44cf-b18a-d56a6fec4d7e",
+     "domain": "resihome.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "1303 E Dunbar Dr",
+     "source_url": "https://www.zillow.com/homes/1303-E-Dunbar-Dr-Tempe,-AZ-85282_rb/",
+     "evidence": "Listing description matches ResiHome's standard template word-for-word ('Rent easily and live comfortably with ResiHome...'), and the address is live today on resihome.com/rentals/phoenix. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "efa89eeb-5c70-44cf-b18a-d56a6fec4d7e",
+     "domain": "resihome.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_days",
+     "value": "63",
+     "source_url": "https://www.zillow.com/homes/1303-E-Dunbar-Dr-Tempe,-AZ-85282_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-14 minus listed 2026-08-12"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "8",
+    "08",
+    "10",
+    "12",
+    "14",
+    "63",
+    "900",
+    "1303",
+    "2026",
+    "85282"
+   ],
+   "body": ""
+  },
+  "26d44353-1159-43a1-97a5-a0a0b2ee78cb": {
+   "record_id": "26d44353-1159-43a1-97a5-a0a0b2ee78cb",
+   "account_id": "f08ceaa8-c284-43d7-9d2b-accb7db585f8",
+   "first_name": "Frederick",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "paradigmcos.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Residences at Government Center",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f08ceaa8-c284-43d7-9d2b-accb7db585f8",
+     "domain": "paradigmcos.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Paradigm Companies (G5 CMS platform, Arlington VA) lists its own apartment communities at paradigmcos.com/find-your-community: Meridian at Ballston Commons, Meridian at Courthouse Commons, Meridian on First Phase 1, Parc Meridian at Eisenhower Station, Residences at Government Center, Riverfront Phase 1 & 2. This is an apartment-community operator; no per-unit days-on-market signal exists for this format."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f08ceaa8-c284-43d7-9d2b-accb7db585f8",
+     "domain": "paradigmcos.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Residences at Government Center",
+     "source_url": "https://paradigmcos.com/residences-at-government-center",
+     "evidence": "Listed on paradigmcos.com's own find-your-community page as one of Paradigm's managed apartment communities, each with its own leasing page on the same domain. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5"
+   ],
+   "body": ""
+  },
+  "3f579e63-a951-48b8-abd7-c1caa35366a3": {
+   "record_id": "3f579e63-a951-48b8-abd7-c1caa35366a3",
+   "account_id": "fa0e7dff-70f5-47a3-a336-1614baac4a93",
+   "first_name": "Deivy",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "covepm.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Tuscany Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "fa0e7dff-70f5-47a3-a336-1614baac4a93",
+     "domain": "covepm.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Cove Property Management (Annapolis, MD) manages ~18 apartment communities across MD, VA, NC and SC, listed on covepm.com/residential-communities/ (Townes at Thomas Woods, Forge Overlook, Puller Place Apartments, The Tuscany Apartments, etc), separate from its commercial-properties page. Apartment-community format, no per-unit days-on-market data exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "fa0e7dff-70f5-47a3-a336-1614baac4a93",
+     "domain": "covepm.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "The Tuscany Apartments",
+     "source_url": "https://www.covepm.com/residential-communities/",
+     "evidence": "Listed on covepm.com's own residential-communities page as one of Cove Property Management's managed apartment communities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "18"
+   ],
+   "body": ""
+  },
+  "a7ba016c-a02b-4de5-8ea5-d1fc2af1c5f7": {
+   "record_id": "a7ba016c-a02b-4de5-8ea5-d1fc2af1c5f7",
+   "account_id": "f653136d-f46b-4a14-a8e6-7863cef494e6",
+   "first_name": "Bella",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "farosproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "a unit at Belmont Crossing Apartment Homes",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f653136d-f46b-4a14-a8e6-7863cef494e6",
+     "domain": "farosproperties.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Faros Properties is a vertically integrated owner/developer/operator; its residential portfolio page lists several owned apartment communities (Belmont Crossing, Carson Street Commons, City View Apartments, The Foundry Duluth, Park View Apartments, Park 35) with no per-unit 'days on market' data available anywhere on the community pages."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f653136d-f46b-4a14-a8e6-7863cef494e6",
+     "domain": "farosproperties.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "a unit at Belmont Crossing Apartment Homes",
+     "source_url": "https://www.farosproperties.com/portfolio/residential",
+     "evidence": "Belmont Crossing Apartment Homes is listed on Faros Properties' own residential portfolio page (farosproperties.com/portfolio/residential) as one of its owned/operated apartment communities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "35"
+   ],
+   "body": ""
+  },
+  "ade99232-9a67-4cb6-bbea-8db504a9d3e6": {
+   "record_id": "ade99232-9a67-4cb6-bbea-8db504a9d3e6",
+   "account_id": "efa89eeb-5c70-44cf-b18a-d56a6fec4d7e",
+   "first_name": "Tom",
+   "job_title": "Sales And Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "resihome.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1303 E Dunbar Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "efa89eeb-5c70-44cf-b18a-d56a6fec4d7e",
+     "domain": "resihome.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; ResiHome runs resihome.com/rentals/<city> market pages listing individual single-family/townhome addresses with ZIP codes. 1303 E Dunbar Dr, Tempe AZ 85282 is on today's Phoenix market page; its Zillow rental page's price-history table shows the latest 'Listed for rent' event on 8/12/2026 ($2,900), giving 63 days as of 2026-10-14."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "efa89eeb-5c70-44cf-b18a-d56a6fec4d7e",
+     "domain": "resihome.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "1303 E Dunbar Dr",
+     "source_url": "https://www.zillow.com/homes/1303-E-Dunbar-Dr-Tempe,-AZ-85282_rb/",
+     "evidence": "Listing description matches ResiHome's standard template word-for-word ('Rent easily and live comfortably with ResiHome...'), and the address is live today on resihome.com/rentals/phoenix. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "efa89eeb-5c70-44cf-b18a-d56a6fec4d7e",
+     "domain": "resihome.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_days",
+     "value": "63",
+     "source_url": "https://www.zillow.com/homes/1303-E-Dunbar-Dr-Tempe,-AZ-85282_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-14 minus listed 2026-08-12"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "8",
+    "08",
+    "10",
+    "12",
+    "14",
+    "63",
+    "900",
+    "1303",
+    "2026",
+    "85282"
+   ],
+   "body": ""
+  },
+  "010f22be-43d4-4756-a9a7-02cfe49678a4": {
+   "record_id": "010f22be-43d4-4756-a9a7-02cfe49678a4",
+   "account_id": "f5e198f0-689f-4eed-b699-3af74af9daef",
+   "first_name": "Scott",
+   "job_title": "Founder, Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "waypointresidential.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Bradley St Augustine",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f5e198f0-689f-4eed-b699-3af74af9daef",
+     "domain": "waypointresidential.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Apartments.com's Waypoint Residential PMC page lists 11 communities it manages, including The Bradley St Augustine with live pricing ($1,399-$2,432, 1-3 beds); waypointresidential.com/portfolio separately lists Waypoint's wider owned/developed multifamily portfolio (107 projects)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f5e198f0-689f-4eed-b699-3af74af9daef",
+     "domain": "waypointresidential.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "The Bradley St Augustine",
+     "source_url": "https://www.apartments.com/pmc/waypoint-residential/he6m0z0/",
+     "evidence": "Apartments.com's 'Waypoint Residential Property Management Company' page explicitly lists The Bradley St Augustine as one of the 11 communities (2,882 units) Waypoint manages. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "11",
+    "107",
+    "399",
+    "432",
+    "882"
+   ],
+   "body": ""
+  },
+  "1a4042b1-872c-4ede-b519-d5efb37c076c": {
+   "record_id": "1a4042b1-872c-4ede-b519-d5efb37c076c",
+   "account_id": "f09c7dc2-0075-41f6-b2c7-bfb03a596303",
+   "first_name": "Edward",
+   "job_title": "Founder and Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "chr-apartments.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Brookline & Boston Communities",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f09c7dc2-0075-41f6-b2c7-bfb03a596303",
+     "domain": "chr-apartments.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; chr-apartments.com lists 11 of its own apartment communities (Brookline & Boston Communities, Cambridge/Harvard Square, Green Street, Hancock Village, Kent Street, Norwest Woods, Norwood Gardens, Regency Plaza, Ridgecrest Village, Telephone Building, Village Green) via /find-your-apartment, each with its own floor-plans page. Page source for Brookline & Boston Communities embeds an active 'Limited Time Move-In Special Available!' offer banner config, indicating live availability today. This is an apartment-community operator with no per-unit days-on-market data."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f09c7dc2-0075-41f6-b2c7-bfb03a596303",
+     "domain": "chr-apartments.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Brookline & Boston Communities",
+     "source_url": "https://www.chr-apartments.com/brookline-boston-communities-apartments",
+     "evidence": "Listed on chr-apartments.com's own find-your-apartment navigation as one of CHR's communities, with the community page carrying CHR's branding and a live 'Limited Time Move-In Special Available!' configuration. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "11"
+   ],
+   "body": ""
+  },
+  "a8218660-2b1e-4550-a7c9-8f0174a2bd9c": {
+   "record_id": "a8218660-2b1e-4550-a7c9-8f0174a2bd9c",
+   "account_id": "fa87e60d-100e-4a63-8293-008f9f59541d",
+   "first_name": "Mark",
+   "job_title": "Founder",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "metrorealtycorp.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "22 Alton Ct",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "fa87e60d-100e-4a63-8293-008f9f59541d",
+     "domain": "metrorealtycorp.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; metrorealtycorp.com/rentals/ (fetched 2026-10-14) shows '22 Alton' Brookline MA 02446, 2 Beds/1 Bath, tagged 'No Fee Metro Exclusive', among the firm's own exclusive inventory. Zillow's page for 22 Alton Ct #1A, Brookline, MA 02446 shows Price history: 9/1/2026 'Listed for rent' $4,250 -- only one price-history row, so days = Oct 14 minus Sep 1 = 43 days, which is under the 70-day cap and not the 'days on Zillow' counter."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "fa87e60d-100e-4a63-8293-008f9f59541d",
+     "domain": "metrorealtycorp.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "22 Alton Ct",
+     "source_url": "https://www.zillow.com/homes/22-Alton-Brookline,-MA-02446_rb/",
+     "evidence": "Tagged 'No Fee Metro Exclusive' on metrorealtycorp.com/rentals (Metro Realty Corp.'s own listing search tool), listed as '22 Alton, Brookline MA 02446, 2 Beds, 1 Bath' -- matches the Zillow unit 22 Alton Ct #1A, Brookline, MA 02446 on address, city, bed/bath count. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "fa87e60d-100e-4a63-8293-008f9f59541d",
+     "domain": "metrorealtycorp.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_days",
+     "value": "43",
+     "source_url": "https://www.zillow.com/homes/22-Alton-Brookline,-MA-02446_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-14 minus listed 2026-09-01"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "9",
+    "01",
+    "09",
+    "10",
+    "14",
+    "22",
+    "43",
+    "70",
+    "250",
+    "2026",
+    "02446"
+   ],
+   "body": ""
+  },
+  "595ceafd-aac8-4023-a0a7-711f360fce8a": {
+   "record_id": "595ceafd-aac8-4023-a0a7-711f360fce8a",
+   "account_id": "f891b7ec-4526-4bd2-85a8-0bb56d9818f1",
+   "first_name": "Jay",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "kjaxproperty.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "University River Village",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f891b7ec-4526-4bd2-85a8-0bb56d9818f1",
+     "domain": "kjaxproperty.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; KJAX Property manages dozens of large apartment communities across the greater Sacramento/Roseville area, listed on kjaxproperty.com/properties (University River Village - 550 units, Carmel Pointe - 332, Sutter Station - 252, etc). The firm's own /vacancies page returned no current vacancy listings today, so no explicit open unit is confirmed, but these are KJAX's own managed communities and this is an apartment-community format with no per-unit days-on-market data."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f891b7ec-4526-4bd2-85a8-0bb56d9818f1",
+     "domain": "kjaxproperty.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "University River Village",
+     "source_url": "https://www.kjaxproperty.com/properties",
+     "evidence": "Listed on kjaxproperty.com's own properties page as one of the apartment communities KJAX manages. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "252",
+    "332",
+    "550"
+   ],
+   "body": ""
+  },
+  "61b622c3-bf1f-48dd-b7c7-2e4a6734ee68": {
+   "record_id": "61b622c3-bf1f-48dd-b7c7-2e4a6734ee68",
+   "account_id": "eef3eadf-ba79-443e-9637-aaf55340e5d6",
+   "first_name": "Mary",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "livekorman.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Korman Residential at Casa Del Sol",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "eef3eadf-ba79-443e-9637-aaf55340e5d6",
+     "domain": "livekorman.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; livekorman.com (Korman Communities/Korman Residential) operates named apartment communities (Casa Del Sol in Haverford PA, 3737 Chestnut and others in Philadelphia, Cherrywood in Clementon NJ) rented through each community's own site; this is a whole-building apartment-community operator, not per-address, so no per-unit days-on-market exist. Casa Del Sol's site (kormancasadelsol.com) actively advertises apartment and furnished-suite availability as of today."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "eef3eadf-ba79-443e-9637-aaf55340e5d6",
+     "domain": "livekorman.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Korman Residential at Casa Del Sol",
+     "source_url": "https://kormancasadelsol.com/property-amenities/",
+     "evidence": "Listed on livekorman.com's own furnished-apartments page as a Korman Residential community, and the community's own site (kormancasadelsol.com) advertises current apartment availability. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3737"
+   ],
+   "body": ""
+  },
+  "f2f5d60e-af3d-43e3-a3b5-5d8856449428": {
+   "record_id": "f2f5d60e-af3d-43e3-a3b5-5d8856449428",
+   "account_id": "f979bc68-e62f-40f3-a83a-f24d2e315511",
+   "first_name": "Alumni",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "coreredevelopment.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Unit 206 at 1401 E 10th St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f979bc68-e62f-40f3-a83a-f24d2e315511",
+     "domain": "coreredevelopment.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Core Redevelopment's AppFolio feed carries ~1,770 listing-item blocks today across multi-unit apartment buildings (Stadium Lofts, Windsor Flats, Harding St Lofts, etc. in Indianapolis, Lafayette, Terre Haute IN and Cincinnati OH) plus a handful of standalone addresses and some commercial units. Checked individual residential addresses (e.g. 338 S Arlington Ave, 2218 Alabama St, 960 Francisco St) against Zillow rental pages; none resolved to an active Zillow rental listing (Zillow does not carry these multi-unit building units individually), so no explicit days signal exists. 1401 E 10th St #206 is residential and live on the feed today."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f979bc68-e62f-40f3-a83a-f24d2e315511",
+     "domain": "coreredevelopment.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Unit 206 at 1401 E 10th St",
+     "source_url": "https://coreredevelopment.appfolio.com/listings",
+     "evidence": "Live on Core Redevelopment's own AppFolio listings feed (coreredevelopment.appfolio.com/listings) today, listed under Core's account. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "206",
+    "338",
+    "770",
+    "960",
+    "1401",
+    "2218"
+   ],
+   "body": ""
+  },
+  "23d2cd82-093c-46e7-80ee-204c8711f1d4": {
+   "record_id": "23d2cd82-093c-46e7-80ee-204c8711f1d4",
+   "account_id": "f5c7e3d3-2f02-4a97-9ec5-41f5ff09e26c",
+   "first_name": "Mahendra",
+   "job_title": "ceo",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "nathcompanies.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Parallel Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f5c7e3d3-2f02-4a97-9ec5-41f5ff09e26c",
+     "domain": "nathcompanies.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; nathcompanies.com/real-estate lists Residential Assets under management: Parallel Apartments (Roseville, MN, 86 Units), Irvine Park Towers (St. Paul, MN, 95 Units), and Glen Lake Landing Apartments (Minnetonka, MN, 97 Units, Section 8 senior community)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f5c7e3d3-2f02-4a97-9ec5-41f5ff09e26c",
+     "domain": "nathcompanies.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Parallel Apartments",
+     "source_url": "https://www.nathcompanies.com/real-estate",
+     "evidence": "Parallel Apartments is listed under Nath Companies' Real Estate / Residential Assets page as a property under management (86 Units, Roseville, MN). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "8",
+    "86",
+    "95",
+    "97"
+   ],
+   "body": ""
+  },
+  "368531b4-03d5-4c8e-bc2f-6e836e088b8c": {
+   "record_id": "368531b4-03d5-4c8e-bc2f-6e836e088b8c",
+   "account_id": "f3095675-fe42-4ea9-a2c8-8ec0c82c763b",
+   "first_name": "Jennifer",
+   "job_title": "President & CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "fairfieldhomesohio.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Hunters Hill",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f3095675-fe42-4ea9-a2c8-8ec0c82c763b",
+     "domain": "fairfieldhomesohio.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; fairfieldhomesohio.com/find-your-home/ lists Fairfield Homes' communities including Hunters Hill and Arrowsmith Townhomes; the Hunters Hill page itself shows currently available 1BR ($1,025, ONE left) and 3BR ($1,395, ONE left) units."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f3095675-fe42-4ea9-a2c8-8ec0c82c763b",
+     "domain": "fairfieldhomesohio.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "the 1-bed at Hunters Hill",
+     "source_url": "https://www.fairfieldhomesohio.com/hunters-hill/",
+     "evidence": "Hunters Hill's own page on fairfieldhomesohio.com advertises 'Available NOW, Fall 2026' with '1 bedroom - ONE left', with applications routed to huntershill@fairfieldhomesohio.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "025",
+    "395",
+    "2026"
+   ],
+   "body": ""
+  },
+  "cf59dcac-f2ba-4825-8c53-bfc93df0b873": {
+   "record_id": "cf59dcac-f2ba-4825-8c53-bfc93df0b873",
+   "account_id": "f026099c-6533-499a-b329-54c0598dcce3",
+   "first_name": "Roger",
+   "job_title": "President and CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "hinmancompany.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "400 Rose Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f026099c-6533-499a-b329-54c0598dcce3",
+     "domain": "hinmancompany.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Hinman Company's portfolio (hinmancompany.com/portfolio/) mixes commercial (office/retail/land) with residential apartment communities in the Kalamazoo/Battle Creek/Grand Rapids/Muskegon area (400 Rose, Greenspire, Skyrise Luxury Apartments, Western Pines, etc). 400 Rose's own page is live today and points to an 'available property website' for rental options; no per-unit days-on-market data exists for this apartment-community format."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f026099c-6533-499a-b329-54c0598dcce3",
+     "domain": "hinmancompany.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "400 Rose Apartments",
+     "source_url": "https://hinmancompany.com/portfolio/400-rose-apartments/",
+     "evidence": "Listed on hinmancompany.com's own portfolio page as a residential community they developed and manage, directing to the community's leasing site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "400"
+   ],
+   "body": ""
+  },
+  "00bba44e-c82f-420b-8621-d9fd9b28e4a7": {
+   "record_id": "00bba44e-c82f-420b-8621-d9fd9b28e4a7",
+   "account_id": "f1179a65-0e42-4883-8dbc-44ab64778723",
+   "first_name": "Morgan",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "twgdev.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Fort at The Rail Yard",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f1179a65-0e42-4883-8dbc-44ab64778723",
+     "domain": "twgdev.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; TWG's own site (twgdev.com/search, 'Find Your Home') lists Featured Communities including The Fort at The Rail Yard, Nobility Court, and 800 Capitol Apartments; the property page for The Fort confirms TWG Development, LLC as owner/developer/property management."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f1179a65-0e42-4883-8dbc-44ab64778723",
+     "domain": "twgdev.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "The Fort at The Rail Yard",
+     "source_url": "https://www.twgdev.com/properties/the-fort",
+     "evidence": "Property page on twgdev.com explicitly states 'TWG Development, LLC is the owner, developer and property management' for The Fort at The Rail Yard. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "800"
+   ],
+   "body": ""
+  },
+  "9a6fcf8a-96c0-4dc6-b947-bf67778d464d": {
+   "record_id": "9a6fcf8a-96c0-4dc6-b947-bf67778d464d",
+   "account_id": "eef3eadf-ba79-443e-9637-aaf55340e5d6",
+   "first_name": "John",
+   "job_title": "Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "livekorman.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Korman Residential at Casa Del Sol",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "eef3eadf-ba79-443e-9637-aaf55340e5d6",
+     "domain": "livekorman.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; livekorman.com (Korman Communities/Korman Residential) operates named apartment communities (Casa Del Sol in Haverford PA, 3737 Chestnut and others in Philadelphia, Cherrywood in Clementon NJ) rented through each community's own site; this is a whole-building apartment-community operator, not per-address, so no per-unit days-on-market exist. Casa Del Sol's site (kormancasadelsol.com) actively advertises apartment and furnished-suite availability as of today."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "eef3eadf-ba79-443e-9637-aaf55340e5d6",
+     "domain": "livekorman.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Korman Residential at Casa Del Sol",
+     "source_url": "https://kormancasadelsol.com/property-amenities/",
+     "evidence": "Listed on livekorman.com's own furnished-apartments page as a Korman Residential community, and the community's own site (kormancasadelsol.com) advertises current apartment availability. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3737"
+   ],
+   "body": ""
+  },
+  "4d310bf2-4a07-4889-8444-774988c94ae4": {
+   "record_id": "4d310bf2-4a07-4889-8444-774988c94ae4",
+   "account_id": "f8618d1c-9d9e-49cf-9b3e-f0e59b0d6cfa",
+   "first_name": "Caroline",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "vikingresidential.net",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1 Bedroom/1 Bath unit (1-106) at Stonybrook Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f8618d1c-9d9e-49cf-9b3e-f0e59b0d6cfa",
+     "domain": "vikingresidential.net",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Viking Residential is a multifamily apartment-community operator (2,500 units, Philadelphia Metro area) with communities listed on vikingresidential.net (Sterling Glen, Stonybrook, Northgate Village, Amity Garden, Eastgate, Governor Sproul, The Commons at Fallsington, The Wexford, Wellington Woods). Stonybrook's third-party listing page shows unit 1-106 (1BR/1BA) 'Available Now', but no days-on-market figure exists anywhere since Viking has no per-unit days data on its own site."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f8618d1c-9d9e-49cf-9b3e-f0e59b0d6cfa",
+     "domain": "vikingresidential.net",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "the 1 Bedroom/1 Bath unit (1-106) at Stonybrook Apartments",
+     "source_url": "https://www.apartmenthomeliving.com/apartment-finder/Stonybrook-Apartments-Deptford-NJ-08096-1110135",
+     "evidence": "Stonybrook Apartments is named on Viking Residential's own site (vikingresidential.net) as one of its New Jersey communities, and the apartmenthomeliving.com listing page states the community is 'professionally managed by Viking Residential' and shows unit 1-106 as Available Now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "106",
+    "500"
+   ],
+   "body": ""
+  },
+  "009691b5-2c9b-4e1a-b80c-acee1ea3b3a2": {
+   "record_id": "009691b5-2c9b-4e1a-b80c-acee1ea3b3a2",
+   "account_id": "f760f9bc-108f-4586-a594-3b914913d567",
+   "first_name": "Zach",
+   "job_title": "Vice President Commercial Property Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "gcremn.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Falconshire 2 Bedroom at Falconshire Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f760f9bc-108f-4586-a594-3b914913d567",
+     "domain": "gcremn.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; GC Real Estate Partners manages a portfolio of named apartment communities (Falconshire Apartments, Bethel Gardens, Fox Run, The Preserve at Pintail Ponds, Bright River, Mayhew, etc.) across MN/ND, all surfaced through their AppFolio feed with 'Available <date>' fields but no explicit days-on-market or days-listed figure anywhere."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f760f9bc-108f-4586-a594-3b914913d567",
+     "domain": "gcremn.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Falconshire 2 Bedroom at Falconshire Apartments",
+     "source_url": "https://gcremn.appfolio.com/listings/listings",
+     "evidence": "Listed on GC Real Estate Partners' own AppFolio listings feed (gcremn.appfolio.com/listings/listings), which carries the GC Real Estate Partners branding and links from gcremn.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2"
+   ],
+   "body": ""
+  },
+  "0564c17e-7db0-4a29-9396-b82a9f65486c": {
+   "record_id": "0564c17e-7db0-4a29-9396-b82a9f65486c",
+   "account_id": "f5e198f0-689f-4eed-b699-3af74af9daef",
+   "first_name": "Kristi",
+   "job_title": "Vice President, Property Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "waypointresidential.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Bradley St Augustine",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f5e198f0-689f-4eed-b699-3af74af9daef",
+     "domain": "waypointresidential.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Apartments.com's Waypoint Residential PMC page lists 11 communities it manages, including The Bradley St Augustine with live pricing ($1,399-$2,432, 1-3 beds); waypointresidential.com/portfolio separately lists Waypoint's wider owned/developed multifamily portfolio (107 projects)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f5e198f0-689f-4eed-b699-3af74af9daef",
+     "domain": "waypointresidential.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "The Bradley St Augustine",
+     "source_url": "https://www.apartments.com/pmc/waypoint-residential/he6m0z0/",
+     "evidence": "Apartments.com's 'Waypoint Residential Property Management Company' page explicitly lists The Bradley St Augustine as one of the 11 communities (2,882 units) Waypoint manages. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "11",
+    "107",
+    "399",
+    "432",
+    "882"
+   ],
+   "body": ""
+  },
+  "37886ac8-808f-4505-9435-453d092a41c5": {
+   "record_id": "37886ac8-808f-4505-9435-453d092a41c5",
+   "account_id": "f777f54b-3454-4266-b4eb-3ca0dcdba466",
+   "first_name": "Lynnel",
+   "job_title": "Vice President Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "tenantplanet.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1076 14th St Unit 02",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f777f54b-3454-4266-b4eb-3ca0dcdba466",
+     "domain": "tenantplanet.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Tenant Planet (California landlord-management company) runs its own AppFolio feed showing ~15 live per-address rentals across the Bay Area and San Diego County (e.g. 1440 Noe St #3 San Francisco, 1076 14th St #02 Oakland, 50 Paulding St #01 San Francisco, 3277 Olive St #02 Lemon Grove), each marked 'Available Now' or a future move-in date, but no listing shows an explicit days-on-market number or a listed date to compute days from."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f777f54b-3454-4266-b4eb-3ca0dcdba466",
+     "domain": "tenantplanet.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "1076 14th St Unit 02",
+     "source_url": "https://tenantplanet.appfolio.com/listings/",
+     "evidence": "Listed on Tenant Planet's own AppFolio rental-listings feed (tenantplanet.appfolio.com/listings/), linked from tenantplanet.com/vacancies. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "01",
+    "02",
+    "14",
+    "15",
+    "50",
+    "1076",
+    "1440",
+    "3277"
+   ],
+   "body": ""
+  },
+  "b6af6500-706b-414d-b15d-8845d416004a": {
+   "record_id": "b6af6500-706b-414d-b15d-8845d416004a",
+   "account_id": "f1179a65-0e42-4883-8dbc-44ab64778723",
+   "first_name": "Bridget",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "twgdev.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Fort at The Rail Yard",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f1179a65-0e42-4883-8dbc-44ab64778723",
+     "domain": "twgdev.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; TWG's own site (twgdev.com/search, 'Find Your Home') lists Featured Communities including The Fort at The Rail Yard, Nobility Court, and 800 Capitol Apartments; the property page for The Fort confirms TWG Development, LLC as owner/developer/property management."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f1179a65-0e42-4883-8dbc-44ab64778723",
+     "domain": "twgdev.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "The Fort at The Rail Yard",
+     "source_url": "https://www.twgdev.com/properties/the-fort",
+     "evidence": "Property page on twgdev.com explicitly states 'TWG Development, LLC is the owner, developer and property management' for The Fort at The Rail Yard. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "800"
+   ],
+   "body": ""
+  },
+  "bd871bcc-6859-4ecd-833c-3991ea157f43": {
+   "record_id": "bd871bcc-6859-4ecd-833c-3991ea157f43",
+   "account_id": "f3095675-fe42-4ea9-a2c8-8ec0c82c763b",
+   "first_name": "Pam",
+   "job_title": "Vice President, Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "fairfieldhomesohio.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Hunters Hill",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f3095675-fe42-4ea9-a2c8-8ec0c82c763b",
+     "domain": "fairfieldhomesohio.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; fairfieldhomesohio.com/find-your-home/ lists Fairfield Homes' communities including Hunters Hill and Arrowsmith Townhomes; the Hunters Hill page itself shows currently available 1BR ($1,025, ONE left) and 3BR ($1,395, ONE left) units."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f3095675-fe42-4ea9-a2c8-8ec0c82c763b",
+     "domain": "fairfieldhomesohio.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "the 1-bed at Hunters Hill",
+     "source_url": "https://www.fairfieldhomesohio.com/hunters-hill/",
+     "evidence": "Hunters Hill's own page on fairfieldhomesohio.com advertises 'Available NOW, Fall 2026' with '1 bedroom - ONE left', with applications routed to huntershill@fairfieldhomesohio.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "025",
+    "395",
+    "2026"
+   ],
+   "body": ""
+  },
+  "795cb300-4bb2-44ea-bff2-e347816e35e5": {
+   "record_id": "795cb300-4bb2-44ea-bff2-e347816e35e5",
+   "account_id": "f026099c-6533-499a-b329-54c0598dcce3",
+   "first_name": "Aubrey",
+   "job_title": "Leasing Associate",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "hinmancompany.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "400 Rose Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f026099c-6533-499a-b329-54c0598dcce3",
+     "domain": "hinmancompany.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Hinman Company's portfolio (hinmancompany.com/portfolio/) mixes commercial (office/retail/land) with residential apartment communities in the Kalamazoo/Battle Creek/Grand Rapids/Muskegon area (400 Rose, Greenspire, Skyrise Luxury Apartments, Western Pines, etc). 400 Rose's own page is live today and points to an 'available property website' for rental options; no per-unit days-on-market data exists for this apartment-community format."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f026099c-6533-499a-b329-54c0598dcce3",
+     "domain": "hinmancompany.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "400 Rose Apartments",
+     "source_url": "https://hinmancompany.com/portfolio/400-rose-apartments/",
+     "evidence": "Listed on hinmancompany.com's own portfolio page as a residential community they developed and manage, directing to the community's leasing site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "400"
+   ],
+   "body": ""
+  },
+  "c5737b02-c76f-4660-81b1-927ed843f9df": {
+   "record_id": "c5737b02-c76f-4660-81b1-927ed843f9df",
+   "account_id": "fb4726ad-edae-4895-8120-61b0d21c2643",
+   "first_name": "Eleni",
+   "job_title": "Licensed Real Estate Salesperson",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "camelot.nyc",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "530 West 30th Street, #8B",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "fb4726ad-edae-4895-8120-61b0d21c2643",
+     "domain": "camelot.nyc",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Camelot's live RealtyMX rentals portal (1,084 listings for rent) is reached from camelot.nyc/sales-rentals/ ('Open Listings Portal'). The first entries -- 530 West 30th Street #8B ($6,600/mo), 43-29 39th Place #26, 43-33 48th Street #1C, and 409 Hands Creek Road -- carry no broker-attribution tag, while every other listing checked on the same page is explicitly marked 'RLS' with 'Listing Courtesy Of' another named brokerage."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "fb4726ad-edae-4895-8120-61b0d21c2643",
+     "domain": "camelot.nyc",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "530 West 30th Street, #8B",
+     "source_url": "https://idx.realtymx.com/?cat=0&client_id=703&isCompany=1&isList=1&isMLS=1&minBaths=0&minBeds=-1&minPrice=0&page=properties&status=2",
+     "evidence": "On Camelot's own RealtyMX rentals portal (client_id=703, linked from camelot.nyc/sales-rentals/), this listing carries no 'Listing Courtesy Of' tag, unlike the surrounding co-broke RLS listings on the same page which are explicitly attributed to other brokerages (Douglas Elliman, Compass, Coldwell Banker Warburg, etc.) -- indicating Camelot itself is the listing broker. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "6",
+    "8",
+    "26",
+    "29",
+    "30",
+    "33",
+    "39",
+    "43",
+    "48",
+    "084",
+    "409",
+    "530",
+    "600",
+    "703"
+   ],
+   "body": ""
+  },
+  "50443313-c229-4f5e-98c2-01062e6da336": {
+   "record_id": "50443313-c229-4f5e-98c2-01062e6da336",
+   "account_id": "f026099c-6533-499a-b329-54c0598dcce3",
+   "first_name": "Anmar",
+   "job_title": "VP of Marketing & Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "hinmancompany.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "400 Rose Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f026099c-6533-499a-b329-54c0598dcce3",
+     "domain": "hinmancompany.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Hinman Company's portfolio (hinmancompany.com/portfolio/) mixes commercial (office/retail/land) with residential apartment communities in the Kalamazoo/Battle Creek/Grand Rapids/Muskegon area (400 Rose, Greenspire, Skyrise Luxury Apartments, Western Pines, etc). 400 Rose's own page is live today and points to an 'available property website' for rental options; no per-unit days-on-market data exists for this apartment-community format."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f026099c-6533-499a-b329-54c0598dcce3",
+     "domain": "hinmancompany.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "400 Rose Apartments",
+     "source_url": "https://hinmancompany.com/portfolio/400-rose-apartments/",
+     "evidence": "Listed on hinmancompany.com's own portfolio page as a residential community they developed and manage, directing to the community's leasing site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "400"
+   ],
+   "body": ""
+  },
+  "b87ece93-0f66-47bd-9412-05cf75c3d9e3": {
+   "record_id": "b87ece93-0f66-47bd-9412-05cf75c3d9e3",
+   "account_id": "f653136d-f46b-4a14-a8e6-7863cef494e6",
+   "first_name": "Thomas",
+   "job_title": "Chief Operating Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "farosproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "a unit at Belmont Crossing Apartment Homes",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f653136d-f46b-4a14-a8e6-7863cef494e6",
+     "domain": "farosproperties.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Faros Properties is a vertically integrated owner/developer/operator; its residential portfolio page lists several owned apartment communities (Belmont Crossing, Carson Street Commons, City View Apartments, The Foundry Duluth, Park View Apartments, Park 35) with no per-unit 'days on market' data available anywhere on the community pages."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f653136d-f46b-4a14-a8e6-7863cef494e6",
+     "domain": "farosproperties.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "a unit at Belmont Crossing Apartment Homes",
+     "source_url": "https://www.farosproperties.com/portfolio/residential",
+     "evidence": "Belmont Crossing Apartment Homes is listed on Faros Properties' own residential portfolio page (farosproperties.com/portfolio/residential) as one of its owned/operated apartment communities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "35"
+   ],
+   "body": ""
+  },
+  "43dd5a38-b4c1-4f69-9135-f428b794076a": {
+   "record_id": "43dd5a38-b4c1-4f69-9135-f428b794076a",
+   "account_id": "f1fe07a6-150c-477c-a14d-3a265dad5a58",
+   "first_name": "Julie",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "homecorpinc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Pier Park Crossings",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f1fe07a6-150c-477c-a14d-3a265dad5a58",
+     "domain": "homecorpinc.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; homecorpinc.com/our-properties lists HomeCorp's communities across the Southeast US; Apartments.com's HomeCorp PMC page confirms the portfolio and shows live pricing for Pier Park Crossings ($1,571-$2,406, 1-3 beds)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f1fe07a6-150c-477c-a14d-3a265dad5a58",
+     "domain": "homecorpinc.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Pier Park Crossings",
+     "source_url": "https://www.apartments.com/pmc/homecorp/r1yht61/",
+     "evidence": "Apartments.com's HomeCorp property-management-company page (10 Communities / 2,474 Units) lists Pier Park Crossings as part of HomeCorp's managed portfolio, matching the community list on homecorpinc.com/our-properties. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "406",
+    "474",
+    "571"
+   ],
+   "body": ""
+  },
+  "2b7d61a1-6689-4d7a-a986-ff201189f07b": {
+   "record_id": "2b7d61a1-6689-4d7a-a986-ff201189f07b",
+   "account_id": "f1fe07a6-150c-477c-a14d-3a265dad5a58",
+   "first_name": "Jim",
+   "job_title": "Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "homecorpinc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Pier Park Crossings",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f1fe07a6-150c-477c-a14d-3a265dad5a58",
+     "domain": "homecorpinc.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; homecorpinc.com/our-properties lists HomeCorp's communities across the Southeast US; Apartments.com's HomeCorp PMC page confirms the portfolio and shows live pricing for Pier Park Crossings ($1,571-$2,406, 1-3 beds)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f1fe07a6-150c-477c-a14d-3a265dad5a58",
+     "domain": "homecorpinc.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Pier Park Crossings",
+     "source_url": "https://www.apartments.com/pmc/homecorp/r1yht61/",
+     "evidence": "Apartments.com's HomeCorp property-management-company page (10 Communities / 2,474 Units) lists Pier Park Crossings as part of HomeCorp's managed portfolio, matching the community list on homecorpinc.com/our-properties. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "406",
+    "474",
+    "571"
+   ],
+   "body": ""
+  },
+  "867c952e-6fb4-45e7-b343-f8d6bd5cd911": {
+   "record_id": "867c952e-6fb4-45e7-b343-f8d6bd5cd911",
+   "account_id": "f09c7dc2-0075-41f6-b2c7-bfb03a596303",
+   "first_name": "Jaimie",
+   "job_title": "Director of Strategic Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "chr-apartments.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Brookline & Boston Communities",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f09c7dc2-0075-41f6-b2c7-bfb03a596303",
+     "domain": "chr-apartments.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; chr-apartments.com lists 11 of its own apartment communities (Brookline & Boston Communities, Cambridge/Harvard Square, Green Street, Hancock Village, Kent Street, Norwest Woods, Norwood Gardens, Regency Plaza, Ridgecrest Village, Telephone Building, Village Green) via /find-your-apartment, each with its own floor-plans page. Page source for Brookline & Boston Communities embeds an active 'Limited Time Move-In Special Available!' offer banner config, indicating live availability today. This is an apartment-community operator with no per-unit days-on-market data."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f09c7dc2-0075-41f6-b2c7-bfb03a596303",
+     "domain": "chr-apartments.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Brookline & Boston Communities",
+     "source_url": "https://www.chr-apartments.com/brookline-boston-communities-apartments",
+     "evidence": "Listed on chr-apartments.com's own find-your-apartment navigation as one of CHR's communities, with the community page carrying CHR's branding and a live 'Limited Time Move-In Special Available!' configuration. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "11"
+   ],
+   "body": ""
+  },
+  "b6db238a-7652-4609-8c47-7b190732d3c4": {
+   "record_id": "b6db238a-7652-4609-8c47-7b190732d3c4",
+   "account_id": "fb4726ad-edae-4895-8120-61b0d21c2643",
+   "first_name": "Timothy",
+   "job_title": "Director of Field Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "camelot.nyc",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "530 West 30th Street, #8B",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "fb4726ad-edae-4895-8120-61b0d21c2643",
+     "domain": "camelot.nyc",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Camelot's live RealtyMX rentals portal (1,084 listings for rent) is reached from camelot.nyc/sales-rentals/ ('Open Listings Portal'). The first entries -- 530 West 30th Street #8B ($6,600/mo), 43-29 39th Place #26, 43-33 48th Street #1C, and 409 Hands Creek Road -- carry no broker-attribution tag, while every other listing checked on the same page is explicitly marked 'RLS' with 'Listing Courtesy Of' another named brokerage."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "fb4726ad-edae-4895-8120-61b0d21c2643",
+     "domain": "camelot.nyc",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "530 West 30th Street, #8B",
+     "source_url": "https://idx.realtymx.com/?cat=0&client_id=703&isCompany=1&isList=1&isMLS=1&minBaths=0&minBeds=-1&minPrice=0&page=properties&status=2",
+     "evidence": "On Camelot's own RealtyMX rentals portal (client_id=703, linked from camelot.nyc/sales-rentals/), this listing carries no 'Listing Courtesy Of' tag, unlike the surrounding co-broke RLS listings on the same page which are explicitly attributed to other brokerages (Douglas Elliman, Compass, Coldwell Banker Warburg, etc.) -- indicating Camelot itself is the listing broker. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "6",
+    "8",
+    "26",
+    "29",
+    "30",
+    "33",
+    "39",
+    "43",
+    "48",
+    "084",
+    "409",
+    "530",
+    "600",
+    "703"
+   ],
+   "body": ""
+  },
+  "32b79dfa-b638-48e4-be30-d2ad8f96cdf5": {
+   "record_id": "32b79dfa-b638-48e4-be30-d2ad8f96cdf5",
+   "account_id": "fb4726ad-edae-4895-8120-61b0d21c2643",
+   "first_name": "Anthony",
+   "job_title": "Chief Financial Officer, Senior Managing Tax Director, CPA",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "camelot.nyc",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "530 West 30th Street, #8B",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "fb4726ad-edae-4895-8120-61b0d21c2643",
+     "domain": "camelot.nyc",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Camelot's live RealtyMX rentals portal (1,084 listings for rent) is reached from camelot.nyc/sales-rentals/ ('Open Listings Portal'). The first entries -- 530 West 30th Street #8B ($6,600/mo), 43-29 39th Place #26, 43-33 48th Street #1C, and 409 Hands Creek Road -- carry no broker-attribution tag, while every other listing checked on the same page is explicitly marked 'RLS' with 'Listing Courtesy Of' another named brokerage."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "fb4726ad-edae-4895-8120-61b0d21c2643",
+     "domain": "camelot.nyc",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "530 West 30th Street, #8B",
+     "source_url": "https://idx.realtymx.com/?cat=0&client_id=703&isCompany=1&isList=1&isMLS=1&minBaths=0&minBeds=-1&minPrice=0&page=properties&status=2",
+     "evidence": "On Camelot's own RealtyMX rentals portal (client_id=703, linked from camelot.nyc/sales-rentals/), this listing carries no 'Listing Courtesy Of' tag, unlike the surrounding co-broke RLS listings on the same page which are explicitly attributed to other brokerages (Douglas Elliman, Compass, Coldwell Banker Warburg, etc.) -- indicating Camelot itself is the listing broker. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "6",
+    "8",
+    "26",
+    "29",
+    "30",
+    "33",
+    "39",
+    "43",
+    "48",
+    "084",
+    "409",
+    "530",
+    "600",
+    "703"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "46a96388-8be6-4d7b-b664-c62b846ef66f",
+    "0eb877e1-7445-46b2-8ec7-7fb88c33cba4",
+    "8325ddce-b589-4b02-9cc7-dd6e0fec8ef4",
+    "c7f974e6-b237-49e8-9371-107d3eef810e",
+    "26d44353-1159-43a1-97a5-a0a0b2ee78cb",
+    "3f579e63-a951-48b8-abd7-c1caa35366a3",
+    "a7ba016c-a02b-4de5-8ea5-d1fc2af1c5f7",
+    "ade99232-9a67-4cb6-bbea-8db504a9d3e6",
+    "010f22be-43d4-4756-a9a7-02cfe49678a4",
+    "1a4042b1-872c-4ede-b519-d5efb37c076c"
+   ],
+   [
+    "a8218660-2b1e-4550-a7c9-8f0174a2bd9c",
+    "595ceafd-aac8-4023-a0a7-711f360fce8a",
+    "61b622c3-bf1f-48dd-b7c7-2e4a6734ee68",
+    "f2f5d60e-af3d-43e3-a3b5-5d8856449428",
+    "23d2cd82-093c-46e7-80ee-204c8711f1d4",
+    "368531b4-03d5-4c8e-bc2f-6e836e088b8c",
+    "cf59dcac-f2ba-4825-8c53-bfc93df0b873",
+    "00bba44e-c82f-420b-8621-d9fd9b28e4a7",
+    "9a6fcf8a-96c0-4dc6-b947-bf67778d464d",
+    "4d310bf2-4a07-4889-8444-774988c94ae4"
+   ],
+   [
+    "009691b5-2c9b-4e1a-b80c-acee1ea3b3a2",
+    "0564c17e-7db0-4a29-9396-b82a9f65486c",
+    "37886ac8-808f-4505-9435-453d092a41c5",
+    "b6af6500-706b-414d-b15d-8845d416004a",
+    "bd871bcc-6859-4ecd-833c-3991ea157f43",
+    "795cb300-4bb2-44ea-bff2-e347816e35e5",
+    "c5737b02-c76f-4660-81b1-927ed843f9df",
+    "50443313-c229-4f5e-98c2-01062e6da336",
+    "b87ece93-0f66-47bd-9412-05cf75c3d9e3",
+    "43dd5a38-b4c1-4f69-9135-f428b794076a"
+   ],
+   [
+    "2b7d61a1-6689-4d7a-a986-ff201189f07b",
+    "867c952e-6fb4-45e7-b343-f8d6bd5cd911",
+    "b6db238a-7652-4609-8c47-7b190732d3c4",
+    "32b79dfa-b638-48e4-be30-d2ad8f96cdf5"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "564c644e-d247-44b3-80ed-6df2895b66aa",
+   "reason": "openers:held",
+   "detail": "row 2 (desertrealtylv.com): pick is held"
+  },
+  {
+   "id": "9b6b71d5-6525-4835-8329-d9519b12dcef",
+   "reason": "openers:held",
+   "detail": "row 3 (brooks-re.com): pick is held"
+  },
+  {
+   "id": "6e7fb5f5-0c48-4fe7-9e12-ad7f9d43383c",
+   "reason": "openers:not_sales",
+   "detail": "row 5 (hinmancompany.com): lane content"
+  },
+  {
+   "id": "3bcd1086-ec7f-4eef-9ec8-09bda5440993",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (vikingresidential.net): lane content"
+  },
+  {
+   "id": "3d61172e-e113-4942-a5f2-44369697f474",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (covepm.com): lane content"
+  },
+  {
+   "id": "f7712f81-3e69-429f-9d7d-eaeb383306f7",
+   "reason": "openers:held",
+   "detail": "row 17 (twgdev.com): pick is held"
+  },
+  {
+   "id": "3565b2ce-d1f2-485d-aab5-cdfd1355fed5",
+   "reason": "openers:not_sales",
+   "detail": "row 18 (tenantplanet.com): lane content"
+  },
+  {
+   "id": "dad15a2b-7222-4344-9f80-fa8783fd7391",
+   "reason": "openers:not_sales",
+   "detail": "row 21 (chr-apartments.com): lane content"
+  },
+  {
+   "id": "1147e63a-b521-4661-890d-2ea6d0fced68",
+   "reason": "openers:held",
+   "detail": "row 23 (tenantplanet.com): pick is held"
+  },
+  {
+   "id": "41cbc74a-32ed-4adc-ba24-178933008f9a",
+   "reason": "openers:held",
+   "detail": "row 26 (gcremn.com): pick is held"
+  },
+  {
+   "id": "65392014-3e73-4f8e-9674-5cea1a896d1f",
+   "reason": "openers:held",
+   "detail": "row 27 (coreredevelopment.com): pick is held"
+  },
+  {
+   "id": "3c0e0bdd-afbd-4fa0-901c-deb6e28fb510",
+   "reason": "openers:not_sales",
+   "detail": "row 31 (paradigmcos.com): lane content"
+  },
+  {
+   "id": "62e698cf-670b-4bf0-a5ca-55e7f9e4c50b",
+   "reason": "openers:held",
+   "detail": "row 33 (resihome.com): pick is held"
+  },
+  {
+   "id": "7b116cc1-a3d2-4be9-8c8c-33de60fa4cdb",
+   "reason": "openers:held",
+   "detail": "row 34 (kjaxproperty.com): pick is held"
+  },
+  {
+   "id": "4a0b24f1-93af-44ea-b6f7-07153f922a94",
+   "reason": "openers:not_sales",
+   "detail": "row 40 (gcremn.com): lane content"
+  },
+  {
+   "id": "2ab829df-3575-4e10-93f1-6aefca66819c",
+   "reason": "openers:held",
+   "detail": "row 45 (livekorman.com): pick is held"
+  },
+  {
+   "id": "4fc3ffd9-96f9-47b7-aad5-e17f360c0493",
+   "reason": "openers:held",
+   "detail": "row 48 (peopleselshaddaivillage.monroegroup.com): pick is held"
+  },
+  {
+   "id": "5e1b8fe3-a85d-4532-aefe-d5bf54b399ab",
+   "reason": "openers:held",
+   "detail": "row 52 (blissco.net): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-14T16:53:56Z"
+}

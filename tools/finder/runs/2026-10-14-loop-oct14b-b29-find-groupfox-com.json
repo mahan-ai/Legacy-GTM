@@ -1,0 +1,317 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-groupfox-com",
+ "label": "loop-oct14b-b29-find-groupfox-com",
+ "started": "2026-10-14T15:43:50Z",
+ "ended": "2026-10-14T15:45:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.799
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 14.581
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:groupfox.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:groupfox.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 33.833
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:groupfox.com:ACwAAAPuNZoBJFSPFkq3ckxkwdsE2uMEXEq-XKE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:groupfox.com:ACwAAB9PpC8BpnjjaCb6cU8VaBsryMgbnTI4tD4",
+     "reason": "label:not_target",
+     "detail": "Director Of Workforce Development and Project Management"
+    },
+    {
+     "id": "li:groupfox.com:ACwAACXdLTsByVsIOkyo9dHiGIFSAOW6ZnnWq6Q",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:groupfox.com:ACwAAA5sQOIBiQtqAW4hbwNguCMNX90QW4jJ_xA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:groupfox.com:ACwAADLWgWEBvpQy1Y9vNk4GZWMbWyG-XsIWzwU",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:groupfox.com:ACwAACVaoKUB4c3eSg1dmrgSRaH507mvTAMOedA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:groupfox.com:ACwAAAzu7u0B44yyvR8h6s56LkMXkaQ4JhZxWBc",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:groupfox.com:ACwAAAC12EwBq8fXokkis_71HMeygbu-8D0c19Y",
+     "reason": "label:company_mismatch",
+     "detail": "Group Fox Property Management"
+    },
+    {
+     "id": "li:groupfox.com:ACwAAAC12EwBq8fXokkis_71HMeygbu-8D0c19Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:groupfox.com:ACwAAAOEVA4B8VWTE2ba98motZp67piil19lb40",
+     "reason": "label:company_mismatch",
+     "detail": "Fox Management Group"
+    },
+    {
+     "id": "li:groupfox.com:ACwAAAOEVA4B8VWTE2ba98motZp67piil19lb40",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:groupfox.com:ACwAAAHf50QB4OXucg87D7y1cxL_c_DHenJKAnU",
+     "reason": "label:company_mismatch",
+     "detail": "Fox Management Group, Inc."
+    },
+    {
+     "id": "li:groupfox.com:ACwAAAHf50QB4OXucg87D7y1cxL_c_DHenJKAnU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.698
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:groupfox.com:ACwAABxZxmkB0LG6q25zO9_UPz6DhVFCkxXVDWI",
+     "reason": "merge:duplicate",
+     "detail": "li:groupfox.com:ACwAAACc4P8BIWaAZ1KKrrdxx5ywSptGAXTGvFQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:groupfox.com:ACwAABxZxmkB0LG6q25zO9_UPz6DhVFCkxXVDWI",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:groupfox.com:ACwAAACc4P8BIWaAZ1KKrrdxx5ywSptGAXTGvFQ"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0725,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000746,
+  "total_usd": 0.0732,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.0732,
+  "usd_per_person": 0.0049
+ },
+ "timings": {
+  "total_seconds": 70.912,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.799,
+   "linkedin": 14.581,
+   "website": 33.833,
+   "extract": 0.0,
+   "label": 20.698,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-groupfox-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-groupfox-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0732,
+   "by_kind": {
+    "persona_profile": 0.0725,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000325,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "groupfox.com",
+    "record_id": "f93718e3-0b7d-4e70-b51b-63deb14dab44",
+    "identity": {
+     "attio_name": "Group Fox Management",
+     "site_name": "Chicago Apartments",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/group-fox",
+     "linkedin": "https://www.linkedin.com/company/group-fox",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 21
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 15,
+    "people_banked": 15,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 15,
+   "banked": 15,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 15
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-groupfox-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

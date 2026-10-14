@@ -1,0 +1,251 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-kjaxproperty-com",
+ "label": "loop-oct14-b28-find-kjaxproperty-com",
+ "started": "2026-10-14T15:03:33Z",
+ "ended": "2026-10-14T15:04:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.004
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:kjaxproperty.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:kjaxproperty.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/kjax -> https://www.linkedin.com/company/kjax-property"
+    }
+   ],
+   "seconds": 40.536
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:kjaxproperty.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 21.297
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:kjaxproperty.com:ACwAADE8a6IBzRsyQBxRrvz-XHk0ZMom1YqdwXM",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000193,
+  "total_usd": 0.0372,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0372,
+  "usd_per_person": 0.0186
+ },
+ "timings": {
+  "total_seconds": 62.839,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.004,
+   "linkedin": 40.536,
+   "website": 21.297,
+   "extract": 0.0,
+   "label": 0.002,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-kjaxproperty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-kjaxproperty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0372,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "exa_company": 0.007,
+    "llm_extract": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "kjaxproperty.com",
+    "record_id": "f891b7ec-4526-4bd2-85a8-0bb56d9818f1",
+    "identity": {
+     "attio_name": "Kjax Property",
+     "site_name": "KJAX Property, Property Management & Rentals",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/kjax",
+     "linkedin": "https://www.linkedin.com/company/kjax-property",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/kjax -> https://www.linkedin.com/company/kjax-property",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "kjaxproperty.com",
+     "old": "https://www.linkedin.com/company/kjax",
+     "new": "https://www.linkedin.com/company/kjax-property",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-kjaxproperty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

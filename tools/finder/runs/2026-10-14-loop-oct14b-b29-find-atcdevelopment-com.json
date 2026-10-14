@@ -1,0 +1,278 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-atcdevelopment-com",
+ "label": "loop-oct14b-b29-find-atcdevelopment-com",
+ "started": "2026-10-14T15:45:03Z",
+ "ended": "2026-10-14T15:46:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.527
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.36
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:atcdevelopment.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:atcdevelopment.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 19.569
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:atcdevelopment.com:ACwAACVAOjgB9NtuP8HO_vjEsYITwqUrmMRassk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:atcdevelopment.com:ACwAAEp7ug0Bj5sUQ2AkNtI-2tT1y5E3DAJviYY",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to President and CFO at ATC Development"
+    },
+    {
+     "id": "li:atcdevelopment.com:ACwAAAGG5-kBZD2hVqlOyTryBMHVjyr04yKxJbQ",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "li:atcdevelopment.com:ACwAAEe1IdEBJc3IZi8yggeFJg5ZUztmRj0nQGE",
+     "reason": "label:not_target",
+     "detail": "Human Resources Specialist"
+    },
+    {
+     "id": "li:atcdevelopment.com:ACwAABFpRAsB5JkmQdMT8lXzfBLtYVY3P-5WaCs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:atcdevelopment.com:ACwAABiUorIBa1EgZG5AZdvtbRnF6ledpTfpy88",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:atcdevelopment.com:ACwAABFpRAsB5JkmQdMT8lXzfBLtYVY3P-5WaCs",
+     "reason": "label:company_mismatch",
+     "detail": "HTB Development, LLC"
+    }
+   ],
+   "seconds": 17.123
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:atcdevelopment.com:ACwAAAJQgA0ByWdvyNXF0HjeDbxCGnVAzxEGtks",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAJQgA0ByWdvyNXF0HjeDbxCGnVAzxEGtks -> https://www.linkedin.com/in/barryslaymaker"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000393,
+  "total_usd": 0.0674,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0674,
+  "usd_per_person": 0.0067
+ },
+ "timings": {
+  "total_seconds": 57.581,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.527,
+   "linkedin": 18.36,
+   "website": 19.569,
+   "extract": 0.0,
+   "label": 17.123,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-atcdevelopment-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-atcdevelopment-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0674,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000207,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "atcdevelopment.com",
+    "record_id": "2e1625e9-41bd-4b8e-a689-d3d7cc955007",
+    "identity": {
+     "attio_name": "ATC Development",
+     "site_name": "ATC Development",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/atc-development-corporation",
+     "linkedin": "https://www.linkedin.com/company/atc-development-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-atcdevelopment-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

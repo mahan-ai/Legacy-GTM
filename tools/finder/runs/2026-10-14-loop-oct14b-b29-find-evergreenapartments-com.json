@@ -1,0 +1,327 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-evergreenapartments-com",
+ "label": "loop-oct14b-b29-find-evergreenapartments-com",
+ "started": "2026-10-14T15:47:02Z",
+ "ended": "2026-10-14T15:48:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.643
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:evergreenapartments.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 23.529
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:evergreenapartments.com",
+     "reason": "website:fetch_errors",
+     "detail": "5"
+    },
+    {
+     "id": "site:evergreenapartments.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 35.772
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:evergreenapartments.com:ACwAAAYsIZkB50Toi2H996DipJtX6e7mnYwUXDs",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:evergreenapartments.com:ACwAABkR9kEBEIi6Ggnbwjf08DZiuAK2SXRA1Rw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:evergreenapartments.com:lauren-wolfgang",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:evergreenapartments.com:ACwAAAGofK0BM0LBK2FuSiIbrYam6I-9dyIIz7E",
+     "reason": "label:company_mismatch",
+     "detail": "Evergreen Apartment Group"
+    },
+    {
+     "id": "li:evergreenapartments.com:ACwAAAGofK0BM0LBK2FuSiIbrYam6I-9dyIIz7E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:evergreenapartments.com:ACwAAAmQIEMBxcsUz5fWSuefXdFLAYT1oZlmJC8",
+     "reason": "label:company_mismatch",
+     "detail": "Evergreen Apartment Group"
+    },
+    {
+     "id": "li:evergreenapartments.com:ACwAAAmQIEMBxcsUz5fWSuefXdFLAYT1oZlmJC8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:evergreenapartments.com:ACwAAAVGk1cBxXhdaxSvXMoKVtxl4FDNWJJtqjc",
+     "reason": "label:company_mismatch",
+     "detail": "Evergreen Apartment Group"
+    },
+    {
+     "id": "li:evergreenapartments.com:ACwAAAVGk1cBxXhdaxSvXMoKVtxl4FDNWJJtqjc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:evergreenapartments.com:ACwAACJ_N-EBCwUZWmGIGWMGtcBaOhxOZQxFtxI",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:evergreenapartments.com:britt-hernandez",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.869
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:evergreenapartments.com:kevin-wolfgang",
+     "reason": "merge:duplicate",
+     "detail": "li:evergreenapartments.com:ACwAAAGofK0BM0LBK2FuSiIbrYam6I-9dyIIz7E"
+    },
+    {
+     "id": "web:evergreenapartments.com:gregory-wolfgang",
+     "reason": "merge:duplicate",
+     "detail": "li:evergreenapartments.com:ACwAAAmQIEMBxcsUz5fWSuefXdFLAYT1oZlmJC8"
+    },
+    {
+     "id": "web:evergreenapartments.com:britt-hernandez",
+     "reason": "merge:duplicate",
+     "detail": "li:evergreenapartments.com:ACwAAAVGk1cBxXhdaxSvXMoKVtxl4FDNWJJtqjc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:evergreenapartments.com:ACwAAAmQIEMBxcsUz5fWSuefXdFLAYT1oZlmJC8",
+     "reason": "merge:name_variant",
+     "detail": "Gregory Wolfgang (web:evergreenapartments.com:gregory-wolfgang)"
+    },
+    {
+     "id": "li:evergreenapartments.com:ACwAAAGofK0BM0LBK2FuSiIbrYam6I-9dyIIz7E",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAGofK0BM0LBK2FuSiIbrYam6I-9dyIIz7E -> https://www.linkedin.com/in/kevinwolfgang"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000659,
+  "total_usd": 0.0497,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0497,
+  "usd_per_person": 0.0099
+ },
+ "timings": {
+  "total_seconds": 81.825,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.643,
+   "linkedin": 23.529,
+   "website": 35.772,
+   "extract": 0.011,
+   "label": 21.869,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-evergreenapartments-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-evergreenapartments-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0497,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000277,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "evergreenapartments.com",
+    "record_id": "84995359-5e3c-4ee0-a47f-4f28aff0489c",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/evergreen-apartment-group",
+     "linkedin": "https://www.linkedin.com/company/evergreen-apartment-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'evergreenapartments'; the company page evergreen-apartment-group does (homepage not read: 403); repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.evergreenapartments.com/executive-team/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-evergreenapartments-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

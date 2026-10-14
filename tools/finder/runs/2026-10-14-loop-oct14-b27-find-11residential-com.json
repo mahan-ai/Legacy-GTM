@@ -1,0 +1,370 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b27-find-11residential-com",
+ "label": "loop-oct14-b27-find-11residential-com",
+ "started": "2026-10-14T14:56:51Z",
+ "ended": "2026-10-14T14:58:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.832
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.618
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.768
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:11residential.com:ACwAACv9xlkBEPDhy8k_X456wozCPj9CzkfzLm0",
+     "reason": "label:not_target",
+     "detail": "Property Operations Manager"
+    },
+    {
+     "id": "li:11residential.com:ACwAACn8QaQB6bHuQbcMJSOutS65jK-lFvhmcWE",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:11residential.com:ACwAACKoNHoBUnB9NavJgw8m-5xgc2d5iC85DiY",
+     "reason": "label:not_target",
+     "detail": "VP Compliance"
+    },
+    {
+     "id": "li:11residential.com:ACwAADr2pEsBtfnoHOB8CYzJ8Ip-qi4EZIMos-0",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "li:11residential.com:ACwAAAFH9lQBqeNIVCUmew14LOVGZPGsm4QsEPM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:11residential.com:ACwAAAwrGdQB_n66GHGCq_R_xqHobNOoZiFf0OE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:11residential.com:ACwAAC4hd_sBqIrytoSjOoQZTfzk0b9jdClSXow",
+     "reason": "label:not_target",
+     "detail": "Facilities Maintenance Supervisor"
+    },
+    {
+     "id": "li:11residential.com:ACwAAAU1lAoBydJ_RIR6fUgEAShnz9BIoDc25Ss",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:11residential.com:ACwAADDfSZ4BNnwNB1vdl0ksKtzfgeuwbw7R_q8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:11residential.com:ACwAAAxdar0BINPZrAY7LgVw8nvCTYdjGvfM9TM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:11residential.com:ACwAADvc-uABdtGB9wthJc_btVZUgNjmGUO8zSI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:11residential.com:ACwAAAdDznkBijMNTuV6XU8B_Wt48GDPma3rPzk",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:11residential.com:ACwAABVnxPcBovzI5PadqvbnlwAhLOuj_vi6ckY",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction & Safety"
+    },
+    {
+     "id": "li:11residential.com:ACwAACX5CcwBoJSh1nCOpzg3B4TYev6T02PjnLM",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:11residential.com:ACwAADvc86UBB3QwmTIBLoBOmnBzP5e-WRhl6gA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:11residential.com:shannon-reed",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Accounting"
+    },
+    {
+     "id": "web:11residential.com:sharon-jones",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:11residential.com:nicole-daniels",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:11residential.com:jordan-bentley",
+     "reason": "label:not_target",
+     "detail": "Director of Business Intelligence & IT"
+    },
+    {
+     "id": "web:11residential.com:kimberly-olander",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:11residential.com:amy-hesman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:11residential.com:jamie-hannity",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:11residential.com:ACwAAAFH9lQBqeNIVCUmew14LOVGZPGsm4QsEPM",
+     "reason": "label:company_mismatch",
+     "detail": "Pacific Living Properties"
+    },
+    {
+     "id": "li:11residential.com:ACwAAAwrGdQB_n66GHGCq_R_xqHobNOoZiFf0OE",
+     "reason": "label:company_mismatch",
+     "detail": "Pacific Living Properties"
+    },
+    {
+     "id": "li:11residential.com:ACwAAAU1lAoBydJ_RIR6fUgEAShnz9BIoDc25Ss",
+     "reason": "label:company_mismatch",
+     "detail": "Equity Residential"
+    },
+    {
+     "id": "li:11residential.com:ACwAADDfSZ4BNnwNB1vdl0ksKtzfgeuwbw7R_q8",
+     "reason": "label:company_mismatch",
+     "detail": "Pacific Living Properties"
+    },
+    {
+     "id": "li:11residential.com:ACwAAAxdar0BINPZrAY7LgVw8nvCTYdjGvfM9TM",
+     "reason": "label:company_mismatch",
+     "detail": "pacific living properties INC."
+    },
+    {
+     "id": "li:11residential.com:ACwAADvc-uABdtGB9wthJc_btVZUgNjmGUO8zSI",
+     "reason": "label:company_mismatch",
+     "detail": "Pacific Living Properties"
+    },
+    {
+     "id": "li:11residential.com:ACwAADvc86UBB3QwmTIBLoBOmnBzP5e-WRhl6gA",
+     "reason": "label:company_mismatch",
+     "detail": "Pacific Living Properties"
+    }
+   ],
+   "seconds": 13.864
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000547,
+  "total_usd": 0.0605,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0605,
+  "usd_per_person": 0.0302
+ },
+ "timings": {
+  "total_seconds": 78.086,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.832,
+   "linkedin": 30.618,
+   "website": 32.768,
+   "extract": 0.004,
+   "label": 13.864,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-11residential-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-11residential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0605,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000203,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "11residential.com",
+    "record_id": "e8e21f98-af3b-4581-bbfd-7c96aa39c116",
+    "identity": {
+     "attio_name": "11residential",
+     "site_name": "11 Residential",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/11residential",
+     "linkedin": "https://www.linkedin.com/company/11residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.11residential.com/team-11/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-11residential-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

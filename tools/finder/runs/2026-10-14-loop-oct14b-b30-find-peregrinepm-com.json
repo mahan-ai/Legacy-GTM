@@ -1,0 +1,281 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-peregrinepm-com",
+ "label": "loop-oct14b-b30-find-peregrinepm-com",
+ "started": "2026-10-14T15:50:08Z",
+ "ended": "2026-10-14T15:51:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.53
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:peregrinepm.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/peregrinepropertymanagement)"
+    }
+   ],
+   "seconds": 35.704
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.113
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:peregrinepm.com:ACwAABvwT-oBiyCEY1pwuKrocz8oQHlnerIwfeM",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:peregrinepm.com:ACwAAAtJ-TIBD5WnqPK_J8N8pvOapMGMAXs86i8",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:peregrinepm.com:ACwAABo_UhcBcGJN9m-dJXjw26bqo8fLK_r5qbM",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:peregrinepm.com:ACwAAAFh2IgBO-LWwmzVLeEGPgn4dprZv58rPOw",
+     "reason": "label:company_mismatch",
+     "detail": "Peregrine Property Management, LLC"
+    },
+    {
+     "id": "li:peregrinepm.com:ACwAAAFh2IgBO-LWwmzVLeEGPgn4dprZv58rPOw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:peregrinepm.com:ACwAAACdksYBDuHGzVw7D_GioVr3ngbD_dUt6YA",
+     "reason": "label:company_mismatch",
+     "detail": "Peregrine Property Management"
+    },
+    {
+     "id": "li:peregrinepm.com:ACwAAACdksYBDuHGzVw7D_GioVr3ngbD_dUt6YA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 3.769
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:peregrinepm.com:jeffrey-spratt",
+     "reason": "merge:duplicate",
+     "detail": "li:peregrinepm.com:ACwAAAFh2IgBO-LWwmzVLeEGPgn4dprZv58rPOw"
+    },
+    {
+     "id": "web:peregrinepm.com:brendan-kane",
+     "reason": "merge:duplicate",
+     "detail": "li:peregrinepm.com:ACwAAACdksYBDuHGzVw7D_GioVr3ngbD_dUt6YA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:peregrinepm.com:ACwAAAFh2IgBO-LWwmzVLeEGPgn4dprZv58rPOw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAFh2IgBO-LWwmzVLeEGPgn4dprZv58rPOw -> https://www.linkedin.com/in/jeffreysprattppm"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000286,
+  "total_usd": 0.0398,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0398,
+  "usd_per_person": 0.0199
+ },
+ "timings": {
+  "total_seconds": 66.118,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.53,
+   "linkedin": 35.704,
+   "website": 26.113,
+   "extract": 0.002,
+   "label": 3.769,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-peregrinepm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-peregrinepm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0398,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "exa_company": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 6.9e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "peregrinepm.com",
+    "record_id": "8814ecab-077d-4b98-bd5b-dacea7d0347e",
+    "identity": {
+     "attio_name": "Peregrine Property Management Services RI MA",
+     "site_name": "Peregrine Property Management Services RI MA",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/peregrinepropertymanagement",
+     "linkedin": "https://www.linkedin.com/company/peregrinepropertymanagement",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/peregrinepropertymanagement)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://peregrinepm.com/property-management-team/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-peregrinepm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

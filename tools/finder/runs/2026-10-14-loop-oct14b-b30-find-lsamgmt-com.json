@@ -1,0 +1,328 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-lsamgmt-com",
+ "label": "loop-oct14b-b30-find-lsamgmt-com",
+ "started": "2026-10-14T15:49:31Z",
+ "ended": "2026-10-14T15:51:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.065
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:lsamgmt.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/lsa-management)"
+    }
+   ],
+   "seconds": 31.593
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 51.729
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.014
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:lsamgmt.com:ACwAAAM45ssBD2lS0LRZX2Np81sv0yYFuuo1Kt8",
+     "reason": "label:not_target",
+     "detail": "Vice President, Brokerage & Compliance - Corporate Officer"
+    },
+    {
+     "id": "li:lsamgmt.com:ACwAABjdHCABF16pNr3FRQDCnw55It4kJAImgnU",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:lsamgmt.com:ACwAAACcB5MB7L2nWUySLQbWOgfoeteha6IRXns",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources and Administration - LSA Management"
+    },
+    {
+     "id": "web:lsamgmt.com:sylvia-sullivan",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President - Finance, Accounting & Asset Management"
+    },
+    {
+     "id": "web:lsamgmt.com:colleen-forness",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President \u2013\nHR and Administration"
+    },
+    {
+     "id": "web:lsamgmt.com:sue-ellenholmes",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF COMPLIANCE"
+    },
+    {
+     "id": "web:lsamgmt.com:rick-nichols",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lsamgmt.com:ACwAAE_D6PUBt6W6e0NC1PGRkbHDcrjipSPMjmw",
+     "reason": "label:company_mismatch",
+     "detail": "LSA Management"
+    },
+    {
+     "id": "li:lsamgmt.com:ACwAAE_D6PUBt6W6e0NC1PGRkbHDcrjipSPMjmw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lsamgmt.com:ACwAAEQUoioBbek6i09fO80PqKxCuQ9T8IYCrSY",
+     "reason": "label:company_mismatch",
+     "detail": "LSA Management"
+    },
+    {
+     "id": "li:lsamgmt.com:ACwAAEQUoioBbek6i09fO80PqKxCuQ9T8IYCrSY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lsamgmt.com:ACwAAGYjZ80BhSRwntTqWZARREnDY4816PlSi2M",
+     "reason": "label:company_mismatch",
+     "detail": "LSA Management"
+    },
+    {
+     "id": "li:lsamgmt.com:ACwAAGYjZ80BhSRwntTqWZARREnDY4816PlSi2M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lsamgmt.com:ACwAABi3QCwBSW7I79azFIBSuqlQGwv0qIaiA_0",
+     "reason": "label:company_mismatch",
+     "detail": "LSA Management"
+    },
+    {
+     "id": "li:lsamgmt.com:ACwAABi3QCwBSW7I79azFIBSuqlQGwv0qIaiA_0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lsamgmt.com:ACwAAFVcwxgB6NtP4dU7FiqOfc-Md_v35I4d0zw",
+     "reason": "label:company_mismatch",
+     "detail": "LSA Management"
+    },
+    {
+     "id": "li:lsamgmt.com:ACwAAFVcwxgB6NtP4dU7FiqOfc-Md_v35I4d0zw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 5.332
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:lsamgmt.com:beverly-mccluney",
+     "reason": "merge:duplicate",
+     "detail": "li:lsamgmt.com:ACwAAFVcwxgB6NtP4dU7FiqOfc-Md_v35I4d0zw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000672,
+  "total_usd": 0.0477,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0477,
+  "usd_per_person": 0.008
+ },
+ "timings": {
+  "total_seconds": 90.733,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.065,
+   "linkedin": 31.593,
+   "website": 51.729,
+   "extract": 0.014,
+   "label": 5.332,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-lsamgmt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-lsamgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0477,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 8e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lsamgmt.com",
+    "record_id": "97ab0ebc-aa39-4543-a521-3ad80eb556d7",
+    "identity": {
+     "attio_name": "LSA",
+     "site_name": "LSA",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lsa-management",
+     "linkedin": "https://www.linkedin.com/company/lsa-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/lsa-management)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://lsamgmt.com/about/leadership-team/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 1,
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-lsamgmt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

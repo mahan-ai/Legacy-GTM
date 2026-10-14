@@ -1,0 +1,392 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-tandemprop-com",
+ "label": "loop-oct14b-b30-find-tandemprop-com",
+ "started": "2026-10-14T15:48:27Z",
+ "ended": "2026-10-14T15:49:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.45
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:tandemprop.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 20.558
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:tandemprop.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:tandemprop.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:tandemprop.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 8.601
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:tandemprop.com:ACwAABhTDtEBfCgVIBx8PTdJ-Gkv3nTvDA-tCM0",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tandemprop.com:ACwAABCeuxYBid_9JAhIXHa8oia1XETF0_ZdWAI",
+     "reason": "label:company_mismatch",
+     "detail": "Tandem Property Management, Inc."
+    },
+    {
+     "id": "li:tandemprop.com:ACwAABCeuxYBid_9JAhIXHa8oia1XETF0_ZdWAI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAACWi6jIBJcHm6elKJSa9yu6_T3WGC6_mAko",
+     "reason": "label:company_mismatch",
+     "detail": "Tandem Property Management, Inc."
+    },
+    {
+     "id": "li:tandemprop.com:ACwAACWi6jIBJcHm6elKJSa9yu6_T3WGC6_mAko",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAAAoZJswB4AN_SN3O18dJ2kPu9pzkvktp-UI",
+     "reason": "label:company_mismatch",
+     "detail": "Tandem Property Management, Inc."
+    },
+    {
+     "id": "li:tandemprop.com:ACwAAAoZJswB4AN_SN3O18dJ2kPu9pzkvktp-UI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAAA6w9ygBoQYdYWHo031ryy53NmrVv7f-lZw",
+     "reason": "label:model",
+     "detail": "Head of leasing"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAAAgIwuwBj503iXBMslZnPkI7Z2vHUeDUM-g",
+     "reason": "label:company_mismatch",
+     "detail": "Tandem Property Management, Inc."
+    },
+    {
+     "id": "li:tandemprop.com:ACwAAAgIwuwBj503iXBMslZnPkI7Z2vHUeDUM-g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAADtHu5IBneIeA36xG6SsPVe0_g-MIXadoaw",
+     "reason": "label:company_mismatch",
+     "detail": "Tandem Property Management, Inc."
+    },
+    {
+     "id": "li:tandemprop.com:ACwAADtHu5IBneIeA36xG6SsPVe0_g-MIXadoaw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAADlrW60BN1xWM8bhIZNX80SO1JBs1GzfmjM",
+     "reason": "label:company_mismatch",
+     "detail": "Tandem Property Management, Inc."
+    },
+    {
+     "id": "li:tandemprop.com:ACwAADlrW60BN1xWM8bhIZNX80SO1JBs1GzfmjM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAAAtSy94B2HlfemeXKk2RFruRHY8m7ItU2b0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAABmRTEABSgJIXk_cEw5MZ7Y44zjcRI4jg2Q",
+     "reason": "label:company_mismatch",
+     "detail": "Tandem Property Management, Inc."
+    },
+    {
+     "id": "li:tandemprop.com:ACwAABmRTEABSgJIXk_cEw5MZ7Y44zjcRI4jg2Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAACaTyHIBskp4yYUG5JOuQmCvACxdYnYSCXs",
+     "reason": "label:company_mismatch",
+     "detail": "Tandem Property Management, Inc."
+    },
+    {
+     "id": "li:tandemprop.com:ACwAACaTyHIBskp4yYUG5JOuQmCvACxdYnYSCXs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAAFLb1ngBIhxhqVsA9R_DCcQcRlrfk7tbXmQ",
+     "reason": "label:company_mismatch",
+     "detail": "Tandem Property Management, Inc."
+    },
+    {
+     "id": "li:tandemprop.com:ACwAAFLb1ngBIhxhqVsA9R_DCcQcRlrfk7tbXmQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAACRqyQUB-eb0QyhMNMpyzIlOosq0lPBeYqQ",
+     "reason": "label:company_mismatch",
+     "detail": "Tandem Property Management, Inc."
+    },
+    {
+     "id": "li:tandemprop.com:ACwAACRqyQUB-eb0QyhMNMpyzIlOosq0lPBeYqQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAAAnp0PcBVrtZLyOEq5y1RdiAy4Rutqqo55c",
+     "reason": "label:company_mismatch",
+     "detail": "Tandem Property"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAAAnp0PcBVrtZLyOEq5y1RdiAy4Rutqqo55c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tandemprop.com:ACwAAGAThtAB8qcin2XEskqGI16LGYVpdeYDn4E",
+     "reason": "label:company_mismatch",
+     "detail": "Tandem Property Management, Inc."
+    },
+    {
+     "id": "li:tandemprop.com:ACwAAGAThtAB8qcin2XEskqGI16LGYVpdeYDn4E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 30.391
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:tandemprop.com:ACwAABCeuxYBid_9JAhIXHa8oia1XETF0_ZdWAI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABCeuxYBid_9JAhIXHa8oia1XETF0_ZdWAI -> https://www.linkedin.com/in/tonya-tiedemann-73247079"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0575,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000434,
+  "total_usd": 0.0719,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0719,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 60.001,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.45,
+   "linkedin": 20.558,
+   "website": 8.601,
+   "extract": 0.0,
+   "label": 30.391,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-tandemprop-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-tandemprop-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0719,
+   "by_kind": {
+    "persona_profile": 0.0575,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000388,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tandemprop.com",
+    "record_id": "5b7c9546-2ebb-433a-b3bb-a4e2bb2e13b9",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/tandem-property-management-inc-",
+     "linkedin": "https://www.linkedin.com/company/tandem-property-management-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'tandemprop'; the company page tandem-property-management-inc does (homepage not read: 403); repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 15
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Leasing manager": 3,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1,
+   "Leasing manager": 3,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 14
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-tandemprop-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

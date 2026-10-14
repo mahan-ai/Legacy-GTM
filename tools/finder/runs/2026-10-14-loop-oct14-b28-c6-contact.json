@@ -1,0 +1,370 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-c6-contact",
+ "label": "loop-oct14-b28-c6-contact",
+ "started": "2026-10-14T16:27:19Z",
+ "ended": "2026-10-14T16:29:45Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "f1a222c6-49d2-4234-8997-6b3149178259",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "58c6af3c-1e48-4a5e-909e-4895ed4ae07e",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "f1a222c6-49d2-4234-8997-6b3149178259",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    }
+   ],
+   "seconds": 14.393
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "f1a222c6-49d2-4234-8997-6b3149178259",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "58c6af3c-1e48-4a5e-909e-4895ed4ae07e",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 110.174
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "f1a222c6-49d2-4234-8997-6b3149178259",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "58c6af3c-1e48-4a5e-909e-4895ed4ae07e",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.139
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0021,
+  "by_kind": {
+   "catch_all_probe": 0.0001,
+   "verify": 0.0021,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0,
+   "icypeas_find": 0.0,
+   "enrow_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 125.706,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 14.393,
+   "finders": 110.174,
+   "verify": 0.0,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.0,
+   "write": 1.139,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct14-b28-c6-input.json",
+  "today": "2026-10-14",
+  "rows": [
+   {
+    "record_id": "f1a222c6-49d2-4234-8997-6b3149178259",
+    "account_id": "f861a8d9-210b-4384-8dae-900816fc758b",
+    "domain": "blissco.net",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "58c6af3c-1e48-4a5e-909e-4895ed4ae07e",
+    "account_id": "f5e198f0-689f-4eed-b699-3af74af9daef",
+    "domain": "waypointresidential.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "f1a222c6-49d2-4234-8997-6b3149178259",
+   "58c6af3c-1e48-4a5e-909e-4895ed4ae07e"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0021,
+   "by_kind": {
+    "catch_all_probe": 0.0001,
+    "verify": 0.0021,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "icypeas_find": 0.0,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "blissco.net": "No",
+   "waypointresidential.com": "No"
+  },
+  "catch_all_control": {
+   "blissco.net": {
+    "addresses": [
+     "obiuutcspbez@blissco.net",
+     "avlsfqajjqit@blissco.net",
+     "zmthsubupyvo@blissco.net"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "waypointresidential.com": {
+    "addresses": [
+     "vybyyixkfvnn@waypointresidential.com",
+     "vuoamsqnbsbx@waypointresidential.com",
+     "vmwzoqmduqvi@waypointresidential.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "waypointresidential.com": "first.last"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 2
+   },
+   "prospeo": {
+    "400 not_found": 2
+   },
+   "anymailfinder": {
+    "200 not_found": 2
+   },
+   "icypeas": {
+    "200 not_found": 2
+   },
+   "enrow": {
+    "200 not_found": 2
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

@@ -1,0 +1,337 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-bridgetowergp-com",
+ "label": "loop-oct14b-b29-find-bridgetowergp-com",
+ "started": "2026-10-14T15:43:50Z",
+ "ended": "2026-10-14T15:44:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.515
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 14.614
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 29.851
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.02
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:bridgetowergp.com:ACwAAABmvjsB0r3jxo3c70ICGy0iramwelws_C4",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Corporate Development"
+    },
+    {
+     "id": "li:bridgetowergp.com:ACwAAACpHaYBuwc2mjcrRjMJG4wIzkXf31KlheE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bridgetowergp.com:ACwAABL7IUcBQFQXNNupOaLdiK9E3LMkUU88ZBg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bridgetowergp.com:ACwAAAX3U1oB_zCvkhxBDal-3-KHdKp2Fz16epI",
+     "reason": "label:not_target",
+     "detail": "Vice President Development"
+    },
+    {
+     "id": "li:bridgetowergp.com:ACwAABTwxTQBNDmSzybQSXWBs4Ta89MOF068jH0",
+     "reason": "label:board_or_advisor",
+     "detail": "Member Board of Directors"
+    },
+    {
+     "id": "web:bridgetowergp.com:jody-blanchard",
+     "reason": "label:not_target",
+     "detail": "SVP of Construction Finance"
+    },
+    {
+     "id": "web:bridgetowergp.com:brad-bogovich",
+     "reason": "label:not_target",
+     "detail": "VP of Construction Operations"
+    },
+    {
+     "id": "web:bridgetowergp.com:bob-ditthardt",
+     "reason": "label:not_target",
+     "detail": "VP of Development"
+    },
+    {
+     "id": "web:bridgetowergp.com:shaivali-desai",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bridgetowergp.com:zech-hampton",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bridgetowergp.com:ACwAABd7vxQB0by16c3gEYqpS_yyI81mqgy1KCg",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:bridgetowergp.com:ACwAAACpHaYBuwc2mjcrRjMJG4wIzkXf31KlheE",
+     "reason": "label:company_mismatch",
+     "detail": "HAL24K"
+    },
+    {
+     "id": "li:bridgetowergp.com:ACwAAADJV9MBCfB9iyGja5zF9BnMXXJEmELBJV8",
+     "reason": "label:company_mismatch",
+     "detail": "Bridge Tower Group"
+    },
+    {
+     "id": "li:bridgetowergp.com:ACwAAADJV9MBCfB9iyGja5zF9BnMXXJEmELBJV8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bridgetowergp.com:ACwAABL7IUcBQFQXNNupOaLdiK9E3LMkUU88ZBg",
+     "reason": "label:company_mismatch",
+     "detail": "Amar Smart Electronics"
+    },
+    {
+     "id": "li:bridgetowergp.com:ACwAADCkJ60BDivnLr6G4bWoB-Nl2NakWDO3ST8",
+     "reason": "label:company_mismatch",
+     "detail": "Bridge Tower Management"
+    },
+    {
+     "id": "li:bridgetowergp.com:ACwAADCkJ60BDivnLr6G4bWoB-Nl2NakWDO3ST8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bridgetowergp.com:ACwAABfwvTYBRMbaDqxrGzCu7f3bUdGwWT0XIf8",
+     "reason": "label:company_mismatch",
+     "detail": "Bridge Tower Homes"
+    },
+    {
+     "id": "li:bridgetowergp.com:ACwAABfwvTYBRMbaDqxrGzCu7f3bUdGwWT0XIf8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.301
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:bridgetowergp.com:jackson-su",
+     "reason": "merge:duplicate",
+     "detail": "li:bridgetowergp.com:ACwAAADJV9MBCfB9iyGja5zF9BnMXXJEmELBJV8"
+    },
+    {
+     "id": "web:bridgetowergp.com:george-huang",
+     "reason": "merge:duplicate",
+     "detail": "li:bridgetowergp.com:ACwAADCkJ60BDivnLr6G4bWoB-Nl2NakWDO3ST8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0525,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000736,
+  "total_usd": 0.0532,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0532,
+  "usd_per_person": 0.0066
+ },
+ "timings": {
+  "total_seconds": 65.302,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.515,
+   "linkedin": 14.614,
+   "website": 29.851,
+   "extract": 0.02,
+   "label": 20.301,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-bridgetowergp-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-bridgetowergp-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0532,
+   "by_kind": {
+    "persona_profile": 0.0525,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000318,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bridgetowergp.com",
+    "record_id": "fb1e8772-acdb-4b31-8062-0fa1a3d496cb",
+    "identity": {
+     "attio_name": "Bridge Tower",
+     "site_name": "Bridge Tower Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bridge-tower-management",
+     "linkedin": "https://www.linkedin.com/company/bridge-tower-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://bridgetowergp.com/about-us/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-bridgetowergp-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

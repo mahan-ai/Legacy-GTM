@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "e37ad8c8-e21e-41f4-9534-fc4e013bca57",
+      "domain": "russodevelopment.com",
+      "name": "Russo Development",
+      "listing_model": "apartment-community",
+      "live_listings": 14,
+      "feed_url": "https://russodevelopment.com/property-category/residential/",
+      "category": "no_days",
+      "listing": {
+        "name": "Vermella Union",
+        "address_full": "Union, NJ",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://russodevelopment.com/property/vermella-union/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on russodevelopment.com's own residential property-category page under its Vermella multifamily brand."
+      },
+      "evidence": "russodevelopment.com/property-category/residential/ lists 14 live Vermella-branded apartment community pages (e.g. Vermella Union, Vermella East, Vermella Harrison); this is an apartment-community operator, so no per-unit days-on-market figure exists.",
+      "unknowns": "No per-unit availability dates or floor-plan open-dates were checked on the individual community pages; could not verify unit-level vacancy beyond the community page existing live."
+    },
+    {
+      "account_id": "e39e52a7-5ed4-40fe-9e7a-981a676e68b6",
+      "domain": "fusco.com",
+      "name": "Fusco Corporation",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://fusco.com/property-management/",
+      "category": "none",
+      "listing": null,
+      "evidence": "fusco.com/property-management/ (Fusco Corporation, New Haven CT, founded 1975) describes its managed portfolio as Class A office, retail, medical, laboratory/research, education/institutional and municipal space only -- no residential rentals. Note: fuscomanagement.com (Delaware) and fuscorealtygroup.com (NY/VT, residential) are different, unrelated companies that share the Fusco name; they are not this account's domain (fusco.com).",
+      "unknowns": "Could not find any residential listing attributable to fusco.com itself; the live fusco.com homepage also had unrelated spam/SEO links injected into it (likely a site compromise), which were excluded as not property listings."
+    },
+    {
+      "account_id": "e476725d-ef54-40ea-973a-f2ce4c359f05",
+      "domain": "pancomanagement.com",
+      "name": "Pantzer Property Management (formerly Panco Management)",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://pantzerpropertymanagement.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "a community at Pantzer Property Management",
+        "address_full": "White Plains, NY (portfolio along the East Coast)",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://pantzerpropertymanagement.com/properties/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "pancomanagement.com 301-redirects to pantzerpropertymanagement.com; LinkedIn and press confirm Panco Management officially rebranded to Pantzer Property Management in January 2026 (same company, same White Plains HQ). Site describes itself as 'Luxury Apartment Homes'."
+      },
+      "evidence": "pancomanagement.com redirects to pantzerpropertymanagement.com, confirmed via Exa search as the same company post-rebrand (LinkedIn: 'our company name has officially changed from Panco to Pantzer', Jan 2026). The /properties/ page is a map-based apartment-community search (JS-rendered), consistent with an apartment-community operator; no individually dated per-unit listing was reachable in the static page.",
+      "unknowns": "Could not extract individual community names or unit-level availability from the JS-rendered /properties/ search-by-map page; no specific community or days figure verified."
+    },
+    {
+      "account_id": "e5574b35-3e43-440c-ac00-70e6b40d63dd",
+      "domain": "forestproperties.net",
+      "name": "Forest Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 25,
+      "feed_url": "https://www.forestproperties.net/",
+      "category": "no_days",
+      "listing": {
+        "name": "Parkside",
+        "address_full": "Parkside apartment community (Forest Properties portfolio)",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.forestproperties.net/property/parkside/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on forestproperties.net's own /property/ pages, with floor plans and pricing/fee schedules specific to the community."
+      },
+      "evidence": "www.forestproperties.net lists 25 live /property/ pages (Parkside, Ironwood, Waterford Place, Wyndham Park, etc.). The Parkside page shows a live 'Floor Plans' section with pricing detail, confirming it is an open apartment-community listing; no per-unit days-on-market figure exists for this model.",
+      "unknowns": "Did not check every one of the 25 community pages for specific open floor plans; days-on-market is not applicable to this apartment-community model."
+    },
+    {
+      "account_id": "e572e6a6-38a9-45bc-a450-e6be32e6a728",
+      "domain": "npmainc.com",
+      "name": "National Property Management Associates, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://npmainc.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "Dalton Place",
+        "address_full": "Dalton Place apartment community (NPMA portfolio)",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://npmainc.com/property/dalton-place/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on npmainc.com's own /property/ pages."
+      },
+      "evidence": "npmainc.com/properties/ lists 11 live /property/ community pages (Dalton Place, Country Club Park, Encore at Capri, Napa Valley, White Oak, etc.), consistent with an apartment-community operator; no per-unit days-on-market figure exists.",
+      "unknowns": "Did not verify a specific open unit or floor plan within Dalton Place; days-on-market is not applicable to this apartment-community model."
+    }
+  ]
+}

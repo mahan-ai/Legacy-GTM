@@ -1,0 +1,369 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b27-find-ccmanagers-com",
+ "label": "loop-oct14-b27-find-ccmanagers-com",
+ "started": "2026-10-14T14:55:41Z",
+ "ended": "2026-10-14T14:57:00Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.728
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:ccmanagers.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/c-)"
+    }
+   ],
+   "seconds": 33.586
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:ccmanagers.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 16.525
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:ccmanagers.com:ACwAAAFgU2kBWIigmcJX3_L32BGDoFUkcKesOdU",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Property Management"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAAAHF7EQB9zck05G7mids8wbnpmZNo0F_fTw",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAAAeRboIBC5Q4sdgpvorppkFgRqUyU6JVkq4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAACcdb4AB4GDDyjK_EkoJIMgprCF3IgbWJWY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAACxzKRYB6Yq4VHuiOksy4HrVJwr5j8G80wg",
+     "reason": "label:not_target",
+     "detail": "Administrative Operations Coordinator (Executive Support)"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAABRCuBgBqSzSq9l96alDEyQuyxE5E19hnUA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAACDuwaABBNV8MB_S_P8Pl1jxYzwOYseywbI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAAA-B2GEBc1KgDKhIMWOSsYS8JjIZ4QdBh_g",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAABV81BoBN6uJPsOs5Ych5G6hguFwUCE_Xgo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAABfszUMBxl1h9FegmaZe_cc3qN0K-uquh8g",
+     "reason": "label:not_target",
+     "detail": "Corporate Management Consultant, Permit Expeditor, Customer Service Specialist, Accounting, Leasing"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAADzNBQkB3GpsDlGH-NcSugEXjb7i32cOkKI",
+     "reason": "label:not_target",
+     "detail": "Property Operations Data Analyst"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAAEBlcaYBK2gTHwnj4IsIK9KZR-tysuG9Zss",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAADShUXwB3jRdNw-JSG48A7S8IC9YwwvoEWA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAAChezi8B6WWcK43vq1LUIMbScBrvv97WyzU",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ccmanagers.com:ACwAABlg2EwBlkTMA-ocd7Oy7Q1P1HM86ysVfYs",
+     "reason": "label:company_mismatch",
+     "detail": "C+C Apartment Management, LLC"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAABlg2EwBlkTMA-ocd7Oy7Q1P1HM86ysVfYs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAACGsxSEBNPqwbsAUqzFiA57OzOzbV5ZqR7I",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAAAeRboIBC5Q4sdgpvorppkFgRqUyU6JVkq4",
+     "reason": "label:company_mismatch",
+     "detail": "C+C Apartment Management, LLC"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAACaM0-oBOs9x952L6GUMVrydtyuTEkQXlf4",
+     "reason": "label:company_mismatch",
+     "detail": "C+C Apartment Management, LLC"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAACaM0-oBOs9x952L6GUMVrydtyuTEkQXlf4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAAAJ_UkgBtK3dDer84mLxgWKbr5zIyHYY7v4",
+     "reason": "label:company_mismatch",
+     "detail": "C+C Apartment Management, LLC"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAAAJ_UkgBtK3dDer84mLxgWKbr5zIyHYY7v4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAADTI-KwBzhk0BrETxTN5jSfGPysveCTmDEE",
+     "reason": "label:company_mismatch",
+     "detail": "C+C Apartment Management, LLC"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAADTI-KwBzhk0BrETxTN5jSfGPysveCTmDEE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAAC9pWMIBKsgp347VneeUF_IwMOyigMxn2gQ",
+     "reason": "label:company_mismatch",
+     "detail": "C+C Apartment Management, LLC"
+    },
+    {
+     "id": "li:ccmanagers.com:ACwAAC9pWMIBKsgp347VneeUF_IwMOyigMxn2gQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.325
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000506,
+  "total_usd": 0.0775,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0775,
+  "usd_per_person": 0.0129
+ },
+ "timings": {
+  "total_seconds": 78.164,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.728,
+   "linkedin": 33.586,
+   "website": 16.525,
+   "extract": 0.0,
+   "label": 27.325,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-ccmanagers-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-ccmanagers-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0775,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "exa_company": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000397,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ccmanagers.com",
+    "record_id": "e5b9e360-65f1-4fde-917c-9bbba7fc2827",
+    "identity": {
+     "attio_name": "CCManagers",
+     "site_name": "CCManagers",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/c-&-c-apartment-management-llc",
+     "linkedin": "https://www.linkedin.com/company/c-&-c-apartment-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/c-)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 20
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-ccmanagers-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

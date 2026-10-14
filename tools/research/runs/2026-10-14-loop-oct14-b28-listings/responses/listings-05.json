@@ -1,0 +1,39 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "fafa9568-c997-4a80-b9ee-675cee0f3d4f",
+      "domain": "brooks-re.com",
+      "name": "Brooks Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://brooks-re.com/residential-property-services/available-properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Brooks Real Estate's own Available Properties page (brooks-re.com/residential-property-services/available-properties/) shows exactly one listing: 101 Griffin Avenue, Williamsburg, VA 23185, a 4-bed/2-bath duplex, contact Marivi Garrison (listed as a Residential Property Manager on brooks-re.com's own team page). Zillow (zillow.com/homes/101-Griffin-Avenue-Williamsburg,-VA-23185_rb/) price history's latest 'Listed for rent' row is 5/6/2026, which is 161 days before today (2026-10-14) -- well over the 70-day cutoff -- so it is excluded per the rule, and no other live listing of Brooks' own was found to use instead.",
+      "unknowns": "No second listing exists on Brooks' own Available Properties page to fall back to; could not confirm whether any other Brooks-managed address exists off that page within the Exa-call budget."
+    },
+    {
+      "account_id": "fb4726ad-edae-4895-8120-61b0d21c2643",
+      "domain": "camelot.nyc",
+      "name": "Camelot Realty Group",
+      "listing_model": "per-address",
+      "live_listings": 4,
+      "feed_url": "https://idx.realtymx.com/?cat=0&client_id=703&isCompany=1&isList=1&isMLS=1&minBaths=0&minBeds=-1&minPrice=0&page=properties&status=2",
+      "category": "no_days",
+      "listing": {
+        "name": "530 West 30th Street, #8B",
+        "address_full": "530 West 30th Street, #8B, New York, NY 10001",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://idx.realtymx.com/?cat=0&client_id=703&isCompany=1&isList=1&isMLS=1&minBaths=0&minBeds=-1&minPrice=0&page=properties&status=2",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Camelot's own RealtyMX rentals portal (client_id=703, linked from camelot.nyc/sales-rentals/), this listing carries no 'Listing Courtesy Of' tag, unlike the surrounding co-broke RLS listings on the same page which are explicitly attributed to other brokerages (Douglas Elliman, Compass, Coldwell Banker Warburg, etc.) -- indicating Camelot itself is the listing broker."
+      },
+      "evidence": "Camelot's live RealtyMX rentals portal (1,084 listings for rent) is reached from camelot.nyc/sales-rentals/ ('Open Listings Portal'). The first entries -- 530 West 30th Street #8B ($6,600/mo), 43-29 39th Place #26, 43-33 48th Street #1C, and 409 Hands Creek Road -- carry no broker-attribution tag, while every other listing checked on the same page is explicitly marked 'RLS' with 'Listing Courtesy Of' another named brokerage.",
+      "unknowns": "No days-on-market or listed-date signal found for 530 West 30th St #8B: a direct zillow.com/homes/ URL for the address timed out, and a guessed Zillow detail-page URL for the unit resolved to an unrelated property in Nashville, TN. Could not independently verify 530 West 30th St #8B as Camelot-exclusive beyond the absence of a 'Listing Courtesy Of' tag; also could not check the separate 'Managed Buildings' RealtyMX portal (camelot.nyc/managed-buildings/) within the Exa-call budget, which may hold more clearly Camelot-exclusive availabilities."
+    }
+  ]
+}

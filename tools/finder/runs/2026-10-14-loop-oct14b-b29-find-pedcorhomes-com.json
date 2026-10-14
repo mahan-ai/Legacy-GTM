@@ -1,0 +1,495 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-pedcorhomes-com",
+ "label": "loop-oct14b-b29-find-pedcorhomes-com",
+ "started": "2026-10-14T15:43:50Z",
+ "ended": "2026-10-14T15:45:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.397
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:pedcorhomes.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 48.422
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:pedcorhomes.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 16.534
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "li:pedcorhomes.com:ACwAAAC8RAsBO1EabQZzUS2qyHwr1dLN9mGt88o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAEpIhPQBFkq5loFC27nYVbR_eyOBoYQw7zg",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAABOvjjgBhpUsNocRlktIDolucZXUzS-Xf0w",
+     "reason": "label:not_target",
+     "detail": "Vice President & Director of Human Resources"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAAPJz9UBkKalO_ak7o48Z-gBxiS-ApSelE4",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAADvM8VUBWHfqFnKvLixymmHlR5sH22hROek",
+     "reason": "label:not_target",
+     "detail": "Digital Marketing Strategist"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAADg9YYoBJcTXm8_9WFyPsExshLeJ3quPZ0w",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pedcorhomes.com:ACwAADG_mbQBoQq5DlMM0gtJx5kHUc54f7vdUrM",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAADG_mbQBoQq5DlMM0gtJx5kHUc54f7vdUrM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAGbYSggBEXCTPA0PwIrciObtPb9yuwzfI-k",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAGbYSggBEXCTPA0PwIrciObtPb9yuwzfI-k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAACg_dOgBfIRNT7uPdj8bHWzgGOJ8UabO8Sg",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAACg_dOgBfIRNT7uPdj8bHWzgGOJ8UabO8Sg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAABqs7cIBBVc831JX5ak9KBsBqyE6ELzrWaU",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAABqs7cIBBVc831JX5ak9KBsBqyE6ELzrWaU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAADUGiiwBxKm7wxAjvXpJxKC_LNZRcqf-dDw",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAADUGiiwBxKm7wxAjvXpJxKC_LNZRcqf-dDw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAB6-_o4Bno2nk5-l27H57PipUH70gyWhtK4",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAB6-_o4Bno2nk5-l27H57PipUH70gyWhtK4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAGANqZgBQXHfc5Lcc2pecQ9KE5a1M9TlQ-I",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAGANqZgBQXHfc5Lcc2pecQ9KE5a1M9TlQ-I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAC7Y5HMB3PIUdvsWH1M7twupoJhEzwXUkUs",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAC7Y5HMB3PIUdvsWH1M7twupoJhEzwXUkUs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAADy5hPIBwpXcvR2fjqyM040TEEGxYC5dpXE",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAADy5hPIBwpXcvR2fjqyM040TEEGxYC5dpXE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAB8ZCqIBm8mg9G7hBjH0R93AvuRVEQTTIk8",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAB8ZCqIBm8mg9G7hBjH0R93AvuRVEQTTIk8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAB8qZRoB_Q5hG6wghAesuk2X9z-lzsxjGBo",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAB8qZRoB_Q5hG6wghAesuk2X9z-lzsxjGBo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAACpJbVQBvyeT4zrQx-3YUeJI-kuzjijIVLY",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAACpJbVQBvyeT4zrQx-3YUeJI-kuzjijIVLY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAADlZbgYBAYE4jIvVaSogx1s051UxUDgdEz0",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAADlZbgYBAYE4jIvVaSogx1s051UxUDgdEz0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAFy-oCABgYKABwGXqx3kdsiME6SigdtknSg",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAFy-oCABgYKABwGXqx3kdsiME6SigdtknSg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAACPczYkBTVZS29il1InSMUvxRynxre1GgJQ",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAACPczYkBTVZS29il1InSMUvxRynxre1GgJQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAA0X_gQBLpAyhdJlLpI-uGx59XcIdXG_S6s",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAA0X_gQBLpAyhdJlLpI-uGx59XcIdXG_S6s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAACvJiGABZxojjDNhOBB4yXHtvwknnyJ9YtE",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAACvJiGABZxojjDNhOBB4yXHtvwknnyJ9YtE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAEnKTP8BhY9qvSiwrLDyLL7V7JnTEUBqNok",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAEnKTP8BhY9qvSiwrLDyLL7V7JnTEUBqNok",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAACx2DQMBd0vpFqeAvpzgnY6Ye_ypTr8sq1Y",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAACx2DQMBd0vpFqeAvpzgnY6Ye_ypTr8sq1Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAGy_T0wBEwBic__sbpePlnw7CDlYe0XjhMU",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAGy_T0wBEwBic__sbpePlnw7CDlYe0XjhMU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAFRiYAoBeRD-afrICY-1_TdKFVpEyOrHkyw",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAFRiYAoBeRD-afrICY-1_TdKFVpEyOrHkyw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAEUiN14B6uV1PEj2l4ZYcwz_4cmQ1vhsiVo",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAEUiN14B6uV1PEj2l4ZYcwz_4cmQ1vhsiVo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAGt9jxEBk0zJ-DkSQHKLS17o7dXSZPOdKpI",
+     "reason": "label:company_mismatch",
+     "detail": "Pedcor Homes Corporation"
+    },
+    {
+     "id": "li:pedcorhomes.com:ACwAAGt9jxEBk0zJ-DkSQHKLS17o7dXSZPOdKpI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.577
+  },
+  {
+   "name": "merge",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0925,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000419,
+  "total_usd": 0.0999,
+  "accounts_searched": 1,
+  "people": 23,
+  "usd_per_account": 0.0999,
+  "usd_per_person": 0.0043
+ },
+ "timings": {
+  "total_seconds": 82.931,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.397,
+   "linkedin": 48.422,
+   "website": 16.534,
+   "extract": 0.0,
+   "label": 17.577,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-pedcorhomes-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-pedcorhomes-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0999,
+   "by_kind": {
+    "persona_profile": 0.0925,
+    "exa_company": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000264,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pedcorhomes.com",
+    "record_id": "fe5d724c-539e-4dbd-930c-374c6b9fc117",
+    "identity": {
+     "attio_name": "Pedcor Homes",
+     "site_name": "Pedcor Homes",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pedcor-homes-corporation",
+     "linkedin": "https://www.linkedin.com/company/pedcor-homes-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 29
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 23,
+    "people_banked": 23,
+    "by_persona": {
+     "Leasing manager": 1,
+     "Leasing agent": 22
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 23,
+   "banked": 23,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Leasing manager": 1,
+   "Leasing agent": 22
+  },
+  "found_via_counts": {
+   "linkedin": 23
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-pedcorhomes-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

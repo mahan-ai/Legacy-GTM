@@ -1,0 +1,115 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "eef3eadf-ba79-443e-9637-aaf55340e5d6",
+      "domain": "livekorman.com",
+      "name": "Korman Communities / Korman Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://livekorman.com/furnished-apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "Korman Residential at Casa Del Sol",
+        "address_full": "410 Lancaster Avenue, Haverford, PA 19041",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://kormancasadelsol.com/property-amenities/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on livekorman.com's own furnished-apartments page as a Korman Residential community, and the community's own site (kormancasadelsol.com) advertises current apartment availability."
+      },
+      "evidence": "livekorman.com (Korman Communities/Korman Residential) operates named apartment communities (Casa Del Sol in Haverford PA, 3737 Chestnut and others in Philadelphia, Cherrywood in Clementon NJ) rented through each community's own site; this is a whole-building apartment-community operator, not per-address, so no per-unit days-on-market exist. Casa Del Sol's site (kormancasadelsol.com) actively advertises apartment and furnished-suite availability as of today.",
+      "unknowns": "Could not confirm a specific open unit/floor plan number at any Korman community (only community-level 'availability limited' language); exact unit-level vacancy not checked (JS-rendered leasing widgets, not reachable via curl). No Zillow/MLS days signal exists for this model."
+    },
+    {
+      "account_id": "efa89eeb-5c70-44cf-b18a-d56a6fec4d7e",
+      "domain": "resihome.com",
+      "name": "ResiHome",
+      "listing_model": "per-address",
+      "live_listings": 12,
+      "feed_url": "https://resihome.com/rentals/phoenix",
+      "category": "with_days",
+      "listing": {
+        "name": "1303 E Dunbar Dr",
+        "address_full": "1303 E Dunbar Dr, Tempe, AZ 85282",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-12",
+        "source_url": "https://www.zillow.com/homes/1303-E-Dunbar-Dr-Tempe,-AZ-85282_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listing description matches ResiHome's standard template word-for-word ('Rent easily and live comfortably with ResiHome...'), and the address is live today on resihome.com/rentals/phoenix."
+      },
+      "evidence": "ResiHome runs resihome.com/rentals/<city> market pages listing individual single-family/townhome addresses with ZIP codes. 1303 E Dunbar Dr, Tempe AZ 85282 is on today's Phoenix market page; its Zillow rental page's price-history table shows the latest 'Listed for rent' event on 8/12/2026 ($2,900), giving 63 days as of 2026-10-14.",
+      "unknowns": "Checked ~20 of ResiHome's addresses across 12 markets (Atlanta, Charlotte, Houston, Nashville, Orlando, Phoenix, Tampa, Dallas, Jacksonville, Birmingham, Huntsville, Greenville, Savannah); did not check all addresses in all markets (budget), so an older-but-still-under-70-days listing may exist elsewhere in the full feed. Addresses checked elsewhere were either 100-250+ days (excluded) or brand-new pre-leasing homes with no days signal."
+    },
+    {
+      "account_id": "f026099c-6533-499a-b329-54c0598dcce3",
+      "domain": "hinmancompany.com",
+      "name": "The Hinman Company",
+      "listing_model": "mixed",
+      "live_listings": 1,
+      "feed_url": "https://hinmancompany.com/portfolio/",
+      "category": "no_days",
+      "listing": {
+        "name": "400 Rose Apartments",
+        "address_full": "400 Rose St, Kalamazoo, MI",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://hinmancompany.com/portfolio/400-rose-apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on hinmancompany.com's own portfolio page as a residential community they developed and manage, directing to the community's leasing site."
+      },
+      "evidence": "Hinman Company's portfolio (hinmancompany.com/portfolio/) mixes commercial (office/retail/land) with residential apartment communities in the Kalamazoo/Battle Creek/Grand Rapids/Muskegon area (400 Rose, Greenspire, Skyrise Luxury Apartments, Western Pines, etc). 400 Rose's own page is live today and points to an 'available property website' for rental options; no per-unit days-on-market data exists for this apartment-community format.",
+      "unknowns": "Did not individually verify open-unit availability at each of Hinman's ~15 residential communities (budget); picked 400 Rose as the most clearly-advertised live community. Could not determine if any Hinman residential property is actually at 0% vacancy today."
+    },
+    {
+      "account_id": "f08ceaa8-c284-43d7-9d2b-accb7db585f8",
+      "domain": "paradigmcos.com",
+      "name": "Paradigm Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://paradigmcos.com/find-your-community",
+      "category": "no_days",
+      "listing": {
+        "name": "Residences at Government Center",
+        "address_full": "Arlington, VA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://paradigmcos.com/residences-at-government-center",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on paradigmcos.com's own find-your-community page as one of Paradigm's managed apartment communities, each with its own leasing page on the same domain."
+      },
+      "evidence": "Paradigm Companies (G5 CMS platform, Arlington VA) lists its own apartment communities at paradigmcos.com/find-your-community: Meridian at Ballston Commons, Meridian at Courthouse Commons, Meridian on First Phase 1, Parc Meridian at Eisenhower Station, Residences at Government Center, Riverfront Phase 1 & 2. This is an apartment-community operator; no per-unit days-on-market signal exists for this format.",
+      "unknowns": "Community leasing pages are JS-rendered (G5 platform) so could not confirm via curl which specific floor plan/unit is open today at Residences at Government Center versus the other six communities; picked it as representative since the firm's own directory lists it as an active community."
+    },
+    {
+      "account_id": "f09c7dc2-0075-41f6-b2c7-bfb03a596303",
+      "domain": "chr-apartments.com",
+      "name": "CHR Properties (CHR Apartments)",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.chr-apartments.com/find-your-apartment",
+      "category": "no_days",
+      "listing": {
+        "name": "Brookline & Boston Communities",
+        "address_full": "1443 Beacon Street, Brookline, MA 02446",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.chr-apartments.com/brookline-boston-communities-apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on chr-apartments.com's own find-your-apartment navigation as one of CHR's communities, with the community page carrying CHR's branding and a live 'Limited Time Move-In Special Available!' configuration."
+      },
+      "evidence": "chr-apartments.com lists 11 of its own apartment communities (Brookline & Boston Communities, Cambridge/Harvard Square, Green Street, Hancock Village, Kent Street, Norwest Woods, Norwood Gardens, Regency Plaza, Ridgecrest Village, Telephone Building, Village Green) via /find-your-apartment, each with its own floor-plans page. Page source for Brookline & Boston Communities embeds an active 'Limited Time Move-In Special Available!' offer banner config, indicating live availability today. This is an apartment-community operator with no per-unit days-on-market data.",
+      "unknowns": "Could not confirm which specific unit/floor plan is open at Brookline & Boston Communities vs. the other 10 communities (JS-rendered floor-plan widget, not reachable via curl); picked this one since its page explicitly carries a live move-in-special configuration."
+    }
+  ]
+}

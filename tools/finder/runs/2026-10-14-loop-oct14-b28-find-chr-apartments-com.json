@@ -1,0 +1,480 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-chr-apartments-com",
+ "label": "loop-oct14-b28-find-chr-apartments-com",
+ "started": "2026-10-14T15:00:38Z",
+ "ended": "2026-10-14T15:02:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.166
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.103
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:chr-apartments.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 59.453
+  },
+  {
+   "name": "extract",
+   "arrived": 31,
+   "passed": 31,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.09
+  },
+  {
+   "name": "label",
+   "arrived": 58,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:chr-apartments.com:ACwAAAOaGpAB_PuI9ubJkQQ_0GKbySfeg0_VMx8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAABOUM7oBKqQF7JRKlYBCgMiFlkAmFvFc7LA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAAgrKa8BYlpjp3TZAI3aevOQqiEryc3mfW8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAA-G5dQBeBMgi1YhO5s6b-fv5rPH5vF6FQ0",
+     "reason": "label:not_target",
+     "detail": "Construction Operations Manager"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAAFn0d8BeW7r8Pgr9a8iy-63TQwyay5KzLA",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAATG09kBiZdia2mpuM03HIiG_XwUbiEYbRI",
+     "reason": "label:not_target",
+     "detail": "Vice President of Technology & Innovation"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAEvu1JwB5hquKyyqJkqQwPzMgATiKPRYwig",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAADZ6ebIBMDv3tuLYDg-6WSRwhvtSS1zOtcQ",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAAnXTkEBE3MsLOAM86S0Xhc0izm1-dpLKOo",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management Operations and Education"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAAasR4ABjuy2NOkfDgE2ePMLYhBrT8hNwNU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAA_T4cMBSImtLMO9S770uSMnhcmWyEN0oyI",
+     "reason": "label:not_target",
+     "detail": "Independent IT Contractor"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAGEC9WYBBByMrJ8xxgxfCzUNkVTP_-C9JR8",
+     "reason": "label:title_noise",
+     "detail": "Leasing Administrative Assistant"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAACgB7roBbo_-xUg5fGHQ2Kr-gJhewKsgTyk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAADXm9PABTIKGif5nv_kzy3BsGa-FOI_8B10",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAAHNPngBSvz4rhqvq0R6E2Z3UgWCy-KAfyE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAEdzR7wBOo1UQDY6V0wdoxPLJQqTNDXGH8A",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Development & Construction"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAATb9fEB969rUzywhP1qY4N6jq0_C26LfHY",
+     "reason": "label:not_target",
+     "detail": "Director Information Technology"
+    },
+    {
+     "id": "web:chr-apartments.com:marc-levin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chr-apartments.com:george-mchugh",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chr-apartments.com:peter-poras",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chr-apartments.com:melissa-hartman",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "web:chr-apartments.com:catherine-morat",
+     "reason": "label:title_noise",
+     "detail": "Special Assistant to the CEO"
+    },
+    {
+     "id": "web:chr-apartments.com:david-risko",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chr-apartments.com:chris-rodgers",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Development and Construction"
+    },
+    {
+     "id": "web:chr-apartments.com:lauren-zukersiff",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chr-apartments.com:nicole-brenn",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management Operations and Education"
+    },
+    {
+     "id": "web:chr-apartments.com:alexandra-clymer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chr-apartments.com:donna-coccia",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:chr-apartments.com:tasha-davis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chr-apartments.com:timothy-dolan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chr-apartments.com:tom-dooley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chr-apartments.com:kelly-annefichtner",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:chr-apartments.com:dina-leshiner",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:chr-apartments.com:steve-gladstone",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF ACQUISITIONS AND DISPOSITIONS"
+    },
+    {
+     "id": "web:chr-apartments.com:kaitlyn-carlohesse",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:chr-apartments.com:paul-lavoie",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:chr-apartments.com:mark-lawrence",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance Services"
+    },
+    {
+     "id": "web:chr-apartments.com:gina-madaio",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:chr-apartments.com:saige-munroe",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF HUMAN RESOURCES"
+    },
+    {
+     "id": "web:chr-apartments.com:heather-perry",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:chr-apartments.com:sam-smart",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:chr-apartments.com:phil-washko",
+     "reason": "label:not_target",
+     "detail": "Director of Information Technology"
+    },
+    {
+     "id": "web:chr-apartments.com:kelly-blanfort",
+     "reason": "label:not_target",
+     "detail": "Construction Operations Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:chr-apartments.com:ACwAAAgrKa8BYlpjp3TZAI3aevOQqiEryc3mfW8",
+     "reason": "label:company_mismatch",
+     "detail": "Chestnut Hill Partners Real Estate Development"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAAX4JekB-F9VmKblMYeRiloubgkD8FW7OJc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:chr-apartments.com:ACwAAAjxSycBUzh4uCDjBdDQUwC2-m2QRDmw19A",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 32.029
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:chr-apartments.com:maggie-cerce",
+     "reason": "merge:duplicate",
+     "detail": "li:chr-apartments.com:ACwAABP4uKIBS-ZdFbVM-5Ili0N-hxBTDkUSc3c"
+    },
+    {
+     "id": "web:chr-apartments.com:jennifer-murphy",
+     "reason": "merge:duplicate",
+     "detail": "li:chr-apartments.com:ACwAAAFJmwsB1_2o_dH4uspM0WxRj14MCWQGUiA"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0875,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001299,
+  "total_usd": 0.0888,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0888,
+  "usd_per_person": 0.0068
+ },
+ "timings": {
+  "total_seconds": 131.841,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.166,
+   "linkedin": 39.103,
+   "website": 59.453,
+   "extract": 0.09,
+   "label": 32.029,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-chr-apartments-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-chr-apartments-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0888,
+   "by_kind": {
+    "persona_profile": 0.0875,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 19,
+    "distinct_rows": 19,
+    "batches": 1,
+    "answered": 19,
+    "retried": 0,
+    "usd": 0.000489,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "chr-apartments.com",
+    "record_id": "f09c7dc2-0075-41f6-b2c7-bfb03a596303",
+    "identity": {
+     "attio_name": "Chestnut Hill Realty",
+     "site_name": "Chestnut Hill Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/chestnut-hill-realty",
+     "linkedin": "https://www.linkedin.com/company/chestnut-hill-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 27
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.chr-apartments.com/",
+     "https://www.chr-apartments.com/about"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 8,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-chr-apartments-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

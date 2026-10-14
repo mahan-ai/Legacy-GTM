@@ -1,0 +1,714 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-tcsmgt-com",
+ "label": "loop-oct14b-b30-find-tcsmgt-com",
+ "started": "2026-10-14T15:48:23Z",
+ "ended": "2026-10-14T15:50:50Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.339
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:tcsmgt.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/tcs-management-services)"
+    }
+   ],
+   "seconds": 20.64
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:tcsmgt.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 83.572
+  },
+  {
+   "name": "extract",
+   "arrived": 56,
+   "passed": 56,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:tcsmgt.com:1",
+     "reason": "extract:site_email",
+     "detail": "gaurav@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:2",
+     "reason": "extract:site_email",
+     "detail": "rebecca@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:3",
+     "reason": "extract:site_email",
+     "detail": "joseph@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:4",
+     "reason": "extract:site_email",
+     "detail": "jill@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:6",
+     "reason": "extract:site_email",
+     "detail": "jake.davis@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:7",
+     "reason": "extract:site_email",
+     "detail": "davidhuffaker@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:24",
+     "reason": "extract:site_email",
+     "detail": "brian.sutherlin@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:28",
+     "reason": "extract:site_email",
+     "detail": "jamie@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:31",
+     "reason": "extract:site_email",
+     "detail": "alex@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:32",
+     "reason": "extract:site_email",
+     "detail": "moshe@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:33",
+     "reason": "extract:site_email",
+     "detail": "trena@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:34",
+     "reason": "extract:site_email",
+     "detail": "deedee@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:35",
+     "reason": "extract:site_email",
+     "detail": "stephen@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:36",
+     "reason": "extract:site_email",
+     "detail": "dean@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:38",
+     "reason": "extract:site_email",
+     "detail": "trent@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:42",
+     "reason": "extract:site_email",
+     "detail": "rebecca.gustafson@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:45",
+     "reason": "extract:site_email",
+     "detail": "jenna.cutrara@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:46",
+     "reason": "extract:site_email",
+     "detail": "meg@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:47",
+     "reason": "extract:site_email",
+     "detail": "dabion@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:48",
+     "reason": "extract:site_email",
+     "detail": "linsie@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:49",
+     "reason": "extract:site_email",
+     "detail": "millie@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:50",
+     "reason": "extract:site_email",
+     "detail": "may@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:51",
+     "reason": "extract:site_email",
+     "detail": "mark@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:52",
+     "reason": "extract:site_email",
+     "detail": "reb@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:53",
+     "reason": "extract:site_email",
+     "detail": "angela.mccoy@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:54",
+     "reason": "extract:site_email",
+     "detail": "seanburns@tcsmgt.com"
+    },
+    {
+     "id": "xr:tcsmgt.com:55",
+     "reason": "extract:site_email",
+     "detail": "ryan@tcsmgt.com"
+    }
+   ],
+   "seconds": 0.232
+  },
+  {
+   "name": "label",
+   "arrived": 63,
+   "passed": 31,
+   "stopped": [
+    {
+     "id": "li:tcsmgt.com:ACwAAC8Nf-MBrQvIyQn251n0AnWv76jAeogSUnY",
+     "reason": "label:not_target",
+     "detail": "Investment Sales & Leasing"
+    },
+    {
+     "id": "web:tcsmgt.com:joseph-puggi",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "web:tcsmgt.com:jill-castellini",
+     "reason": "label:not_target",
+     "detail": "Human Resources and Office Manager"
+    },
+    {
+     "id": "web:tcsmgt.com:mary-abbate",
+     "reason": "label:not_target",
+     "detail": "Social Media Marketing Director & Outside Sales Manager"
+    },
+    {
+     "id": "web:tcsmgt.com:jake-davis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tcsmgt.com:bethany-vooys",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tcsmgt.com:kim-minnis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tcsmgt.com:brian-sutherlin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tcsmgt.com:jamie-granero",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:tcsmgt.com:basel-albarouki",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tcsmgt.com:alliah-cortez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Support"
+    },
+    {
+     "id": "web:tcsmgt.com:moshe-adika",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tcsmgt.com:trena-clarke",
+     "reason": "label:not_target",
+     "detail": "Leasing and Sales Professional"
+    },
+    {
+     "id": "web:tcsmgt.com:dee-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Leasing and Sales Professional"
+    },
+    {
+     "id": "web:tcsmgt.com:stephen-chapko",
+     "reason": "label:not_target",
+     "detail": "Leasing and Sales Professional"
+    },
+    {
+     "id": "web:tcsmgt.com:dean-pileggi",
+     "reason": "label:not_target",
+     "detail": "Leasing and Sales Professional"
+    },
+    {
+     "id": "web:tcsmgt.com:ron-banta",
+     "reason": "label:not_target",
+     "detail": "Leasing and Sales Tennessee"
+    },
+    {
+     "id": "web:tcsmgt.com:trent-kathrein",
+     "reason": "label:not_target",
+     "detail": "Property Manager Tennessee"
+    },
+    {
+     "id": "web:tcsmgt.com:blake-ginther",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tcsmgt.com:lisa-toarminabarker",
+     "reason": "label:not_target",
+     "detail": "Property Manager North Carolina"
+    },
+    {
+     "id": "web:tcsmgt.com:rebecca-gustafson",
+     "reason": "label:not_target",
+     "detail": "Leasing and Sales Tampa, FL"
+    },
+    {
+     "id": "web:tcsmgt.com:ladonna-terrell",
+     "reason": "label:not_target",
+     "detail": "Property Manager Detroit, MI"
+    },
+    {
+     "id": "web:tcsmgt.com:mary-varlas",
+     "reason": "label:not_target",
+     "detail": "Investment Sales & Leasing"
+    },
+    {
+     "id": "web:tcsmgt.com:meg-mcdonnell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tcsmgt.com:dabion-parkesmith",
+     "reason": "label:not_target",
+     "detail": "Property Compliance Coordinator"
+    },
+    {
+     "id": "web:tcsmgt.com:millie-pangniban",
+     "reason": "label:not_target",
+     "detail": "Customer Service Assistant"
+    },
+    {
+     "id": "web:tcsmgt.com:may-barrett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tcsmgt.com:mark-tan",
+     "reason": "label:not_target",
+     "detail": "Resident Support Coordinator"
+    },
+    {
+     "id": "web:tcsmgt.com:reb-taylor",
+     "reason": "label:not_target",
+     "detail": "Client Care Coordinator"
+    },
+    {
+     "id": "web:tcsmgt.com:angela-mccoy",
+     "reason": "label:not_target",
+     "detail": "Client Care Coordinator"
+    },
+    {
+     "id": "web:tcsmgt.com:sean-burns",
+     "reason": "label:not_target",
+     "detail": "Accounting Director"
+    },
+    {
+     "id": "web:tcsmgt.com:ryan-mclaughlin",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tcsmgt.com:ACwAAAQbNaABUsITNa_Pco1jUC6106y3DghHEPo",
+     "reason": "label:company_mismatch",
+     "detail": "TCS Management Services"
+    },
+    {
+     "id": "li:tcsmgt.com:ACwAAAQbNaABUsITNa_Pco1jUC6106y3DghHEPo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tcsmgt.com:ACwAACH1XbEBcQpk5_J9WfQKawWf1AtNNh2R_t8",
+     "reason": "label:company_mismatch",
+     "detail": "TCS Management Services"
+    },
+    {
+     "id": "li:tcsmgt.com:ACwAACH1XbEBcQpk5_J9WfQKawWf1AtNNh2R_t8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tcsmgt.com:ACwAAADXdQkBPW9uFpQdvyUfWQ7LzsRpQJyu2lw",
+     "reason": "label:company_mismatch",
+     "detail": "TCS Management Services"
+    },
+    {
+     "id": "li:tcsmgt.com:ACwAAADXdQkBPW9uFpQdvyUfWQ7LzsRpQJyu2lw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tcsmgt.com:ACwAAEp3MqsBnfC0PI6sPGPZTpa_IskhKwkNrfw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:tcsmgt.com:ACwAACCjkjMBqXcpDjFgag68y0YqAAnHS73w28w",
+     "reason": "label:company_mismatch",
+     "detail": "TCS Management Services"
+    },
+    {
+     "id": "li:tcsmgt.com:ACwAACCjkjMBqXcpDjFgag68y0YqAAnHS73w28w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tcsmgt.com:ACwAABHzl3ABtI6oSEGSRtkdfuQLy05PKLIMJkI",
+     "reason": "label:company_mismatch",
+     "detail": "TCS Management Services"
+    },
+    {
+     "id": "li:tcsmgt.com:ACwAABHzl3ABtI6oSEGSRtkdfuQLy05PKLIMJkI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:david-huffaker",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:andy-peters",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:aubrey-bailey",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:loredana-ghete",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:tradd-bastian",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:harrison-beacher",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:ryan-butler",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:keith-james",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:samuel-openshaw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:heather-openshaw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:jessica-cortez",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:mike-duley",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:jay-patel",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:gira-patel",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:camila-rivera",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:charlie-stalle",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:santiago-speranza",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:holly-speranza",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tcsmgt.com:linsie-manalansan",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 39.47
+  },
+  {
+   "name": "merge",
+   "arrived": 31,
+   "passed": 27,
+   "stopped": [
+    {
+     "id": "web:tcsmgt.com:benjamin-oller",
+     "reason": "merge:duplicate",
+     "detail": "li:tcsmgt.com:ACwAAAQbNaABUsITNa_Pco1jUC6106y3DghHEPo"
+    },
+    {
+     "id": "web:tcsmgt.com:rebecca-oller",
+     "reason": "merge:duplicate",
+     "detail": "li:tcsmgt.com:ACwAACH1XbEBcQpk5_J9WfQKawWf1AtNNh2R_t8"
+    },
+    {
+     "id": "web:tcsmgt.com:gaurav-gambhir",
+     "reason": "merge:duplicate",
+     "detail": "li:tcsmgt.com:ACwAAADXdQkBPW9uFpQdvyUfWQ7LzsRpQJyu2lw"
+    },
+    {
+     "id": "web:tcsmgt.com:alex-prince",
+     "reason": "merge:duplicate",
+     "detail": "li:tcsmgt.com:ACwAACCjkjMBqXcpDjFgag68y0YqAAnHS73w28w"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tcsmgt.com:ACwAACH1XbEBcQpk5_J9WfQKawWf1AtNNh2R_t8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACH1XbEBcQpk5_J9WfQKawWf1AtNNh2R_t8 -> https://www.linkedin.com/in/rebecca-oller-b5597313a"
+    }
+   ],
+   "seconds": 0.003
+  },
+  {
+   "name": "cap",
+   "arrived": 27,
+   "passed": 27,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001516,
+  "total_usd": 0.046,
+  "accounts_searched": 1,
+  "people": 27,
+  "usd_per_account": 0.046,
+  "usd_per_person": 0.0017
+ },
+ "timings": {
+  "total_seconds": 145.256,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.339,
+   "linkedin": 20.64,
+   "website": 83.572,
+   "extract": 0.232,
+   "label": 39.47,
+   "merge": 0.003,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-tcsmgt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-tcsmgt-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-tcsmgt-com-site-email-facts.json",
+  "site_emails": 6,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.046,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "exa_company": 0.007,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 27,
+    "distinct_rows": 27,
+    "batches": 1,
+    "answered": 27,
+    "retried": 0,
+    "usd": 0.000529,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tcsmgt.com",
+    "record_id": "591217aa-bcce-4a9e-858a-47ac45abc7d3",
+    "identity": {
+     "attio_name": "TCS Property Management",
+     "site_name": "TCS Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/tcs-management-services",
+     "linkedin": "https://www.linkedin.com/company/tcs-management-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/tcs-management-services)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.tcsmgt.com/our-team/"
+    ],
+    "people_found": 27,
+    "people_banked": 27,
+    "by_persona": {
+     "C-suite": 22,
+     "Head of leasing": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 27,
+   "banked": 27,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 22,
+   "Head of leasing": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 4,
+   "website": 21
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-tcsmgt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

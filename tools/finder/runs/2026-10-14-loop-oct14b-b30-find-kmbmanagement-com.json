@@ -1,0 +1,312 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-kmbmanagement-com",
+ "label": "loop-oct14b-b30-find-kmbmanagement-com",
+ "started": "2026-10-14T15:51:05Z",
+ "ended": "2026-10-14T15:52:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.796
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.003
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.206
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.023
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:kmbmanagement.com:ACwAAAhEyuEBUai-kgjxMLNT7G2tu4I_7y-glOM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:kmbmanagement.com:ACwAABVgM7sBx6m5iDMAISGwjrwtMWYvOLMKFWE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:kmbmanagement.com:ACwAAAHZAQsB1Jwe1D2NgCJfbVp6WWdKEYnvCuA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:kmbmanagement.com:ACwAAEvqvYIBilKYm7JR7bAe7WvSOPPp202nYJA",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:kmbmanagement.com:ACwAAFKpGuQBpvKTs7ZbLFhzdZvsxiwG7F7Qbq4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:kmbmanagement.com:ACwAAEFT5vwBwIaIAUg8xnUWEjeZ8WLDhSMn8sc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:kmbmanagement.com:ACwAAE6FPbQBRePQUF0s3F2p7ybPDl7KAJ_-jTo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kmbmanagement.com:hanna-burgess",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:kmbmanagement.com:kelsey-cousins",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:kmbmanagement.com:tresha-johnson",
+     "reason": "label:not_target",
+     "detail": "Accounting Specialist"
+    },
+    {
+     "id": "web:kmbmanagement.com:griffin-karr",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:kmbmanagement.com:eric-massey",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:kmbmanagement.com:vera-parker",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kmbmanagement.com:ACwAAAe0xsoBm_ndBuFWjx8tdma_TMPtprf_cBg",
+     "reason": "label:company_mismatch",
+     "detail": "KMB MANAGEMENT GROUP"
+    },
+    {
+     "id": "li:kmbmanagement.com:ACwAAAe0xsoBm_ndBuFWjx8tdma_TMPtprf_cBg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 30.616
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:kmbmanagement.com:mitch-king",
+     "reason": "merge:duplicate",
+     "detail": "li:kmbmanagement.com:ACwAABNYa24BiFXKsoS7UQnBsgvljqbbQowSi68"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kmbmanagement.com:ACwAAAXtxqwBwiwIih3QJfhrcuxNuvnoFc-sySs",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAXtxqwBwiwIih3QJfhrcuxNuvnoFc-sySs -> https://www.linkedin.com/in/griffin-karr-09038b29"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0475,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000736,
+  "total_usd": 0.0482,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0482,
+  "usd_per_person": 0.012
+ },
+ "timings": {
+  "total_seconds": 83.645,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.796,
+   "linkedin": 20.003,
+   "website": 32.206,
+   "extract": 0.023,
+   "label": 30.616,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-kmbmanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-kmbmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0482,
+   "by_kind": {
+    "persona_profile": 0.0475,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000365,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "kmbmanagement.com",
+    "record_id": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0",
+    "identity": {
+     "attio_name": "KMB Property Management",
+     "site_name": "KMB Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/kmb-property-management",
+     "linkedin": "https://www.linkedin.com/company/kmb-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://kmbmanagement.com/about/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-kmbmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

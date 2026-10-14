@@ -1,0 +1,238 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-coreredevelopment-com",
+ "label": "loop-oct14-b28-find-coreredevelopment-com",
+ "started": "2026-10-14T15:03:33Z",
+ "ended": "2026-10-14T15:04:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.923
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 14.676
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:coreredevelopment.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.811
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:coreredevelopment.com:ACwAADG8xjEBVYC9a087JHWRKfrLPzrtJLfmZeY",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:coreredevelopment.com:ACwAAALNVUcB_cqT7ibgPNJ-YZ4-K7Q_VWAQBwo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.533
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000357,
+  "total_usd": 0.0379,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0379,
+  "usd_per_person": 0.0063
+ },
+ "timings": {
+  "total_seconds": 48.943,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.923,
+   "linkedin": 14.676,
+   "website": 22.811,
+   "extract": 0.0,
+   "label": 10.533,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-coreredevelopment-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-coreredevelopment-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0379,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.00016,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "coreredevelopment.com",
+    "record_id": "f979bc68-e62f-40f3-a83a-f24d2e315511",
+    "identity": {
+     "attio_name": "Core Redevelopment",
+     "site_name": "Core Redevelopment",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/core-redevelopment-llc",
+     "linkedin": "https://www.linkedin.com/company/core-redevelopment-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-coreredevelopment-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

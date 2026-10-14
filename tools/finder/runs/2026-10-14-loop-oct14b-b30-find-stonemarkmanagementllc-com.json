@@ -1,0 +1,1030 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-stonemarkmanagementllc-com",
+ "label": "loop-oct14b-b30-find-stonemarkmanagementllc-com",
+ "started": "2026-10-14T15:47:45Z",
+ "ended": "2026-10-14T15:52:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.096
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:stonemarkmanagementllc.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/stonemark)"
+    }
+   ],
+   "seconds": 103.867
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:stonemarkmanagementllc.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:stonemarkmanagementllc.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 36.685
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.037
+  },
+  {
+   "name": "label",
+   "arrived": 91,
+   "passed": 49,
+   "stopped": [
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACytc04Bo7YeIlInTGKW2c3b5V73Kinch60",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABh5mvAB_vDTlLPGVodjHAKXj7SN0fTcykM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADoNQnkBsmNwQD71JrLlpUD1Y6kf_ImQuyU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAIZiXoB48IFXgiGFQ5ORMaS07nduEFOpmE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABHfkEoB0g1rJdeVTXqfe1d52EhhdL_hjWU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFrKdzMBXLd7SXL5TnsZByP6PL8iMfZxm9Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAGGLQ4BX3AN21To8xFw7JnrkU8CaNUK1GY",
+     "reason": "label:not_target",
+     "detail": "Senior Construction Project Manager"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFXFadEBsoptD-1lP2RqhrBw8LaIWy4qtI8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAdIt8cB7gzAMaSkUd52yEym5OyZy5-RveU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAE7xSkoB-spLCHYAKtaGIXiIjKLJNTB8dNY",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAZvX2QBuvUZjbE7W4r9nvYxMK-FYO3pIps",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAEflnV4Bzl4VTHWlRExYeu00-Fi49yFg5gA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAE38O0BRhi5UNoLyKnvlPD48dTPhlQ0LHg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAm38pABMDbgtSULRAYz_ef_4Ngpwq5V9N8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAMO4V8B-Zov5n7wvam8SHTMpFvrFSiIjhY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACdI_NcB-PwfDvVVjGM1Q4WWY_ZpQxm0gWg",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAEI9N8BxVLMYKjhaVboubmmh5uHEojj1CA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABjmeCIBLRUP6-evaMZTKr84ewid9Q8BS2w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAtEX20BEhGYrkHSkV_t8IoghOp1QAZnscQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAADD8kIB4fCzDt3pQGQAizTsSrsJaxmymhM",
+     "reason": "label:not_target",
+     "detail": "Vice President, Employee Development"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADDo798BT-TA1xsw6Z0CRnQjhZKnlO-Czjs",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAKcqkQBSBxoremzYzzzNl9kTfBSy1AZBSc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAA0mKc4B3vF9LkURUBnsG31bF0G-41NkxhQ",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAedcSwBLG1mLhR-U5_iTg2FQAknNquZeEw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAADVM1QBaAOjgpYcHyF2PASSWBB4k7gGZ4Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAF0ulEBXhVVytDSwh5UAjowy6Ww1H6KWuQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACTCV4YB8pIpwnAJp0bOdA2M1wOv9xBeTVw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACPU1R0BZFYXugyGnFSap9z422wMYITdOck",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAboxf8BPJcXrMMwRq6pohwhBZc-QaTAEWw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACo5498B4sCNDBJU7zdzPOGQhHkpJ7g5K6w",
+     "reason": "label:not_target",
+     "detail": "Sales and Marketing Executive"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACJE3nkBAOshmD86rP4ElU8qx761910lipQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAg4i8kBF2tNmEgVWdT8JGJgrb_tHc2G4JY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACojpQQBE4zuGCGMj1Z8P-WMJvADy6IwDDc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABVesEsBBMDI-M01g4NZIs1BM6iu-rWhvCg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAKrj1ABQV4PAU2UToR0OHNCNm-WFvDToo0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABdym40Br9_7nIsiyUYLi79qO73qzbAvX7Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonemarkmanagementllc.com:tiffany-crutchley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonemarkmanagementllc.com:katie-schieffer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonemarkmanagementllc.com:lisa-davis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonemarkmanagementllc.com:melissa-doss",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonemarkmanagementllc.com:marygrace-navarro",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonemarkmanagementllc.com:kim-guillet",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAC-Uc0Be5S0P874jeZZG90C69Dl90QwG1Q",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAC-Uc0Be5S0P874jeZZG90C69Dl90QwG1Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAjnskIBp0vR42TiPEKQEf7qOCxmkIqZpSg",
+     "reason": "label:company_mismatch",
+     "detail": "The StoneMark Company"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAjnskIBp0vR42TiPEKQEf7qOCxmkIqZpSg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADDwWekB3dwHSNYeRIB9Mn1EaoErTgWAyN8",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADDwWekB3dwHSNYeRIB9Mn1EaoErTgWAyN8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACQPeLsBPMKD70CcAMUx3J7s3v--SSPmM8M",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Property Management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACQPeLsBPMKD70CcAMUx3J7s3v--SSPmM8M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAVdHTkBoiSUBoGAbt2OsF_JTe8GBoI6OWg",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAVdHTkBoiSUBoGAbt2OsF_JTe8GBoI6OWg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABWuZrAB6Lz4O3_p8hcE7WhEn7wsWVRjfTQ",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAB8f8UB04lsP5AtIt-gUHFtKSNmaQGjDZA",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Management, LLC"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAB8f8UB04lsP5AtIt-gUHFtKSNmaQGjDZA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFXFadEBsoptD-1lP2RqhrBw8LaIWy4qtI8",
+     "reason": "label:company_mismatch",
+     "detail": "StoneMark Publishing"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAGXSPkYBm2Y5-mg3XOxkq22J3E-ovh09meI",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAGXSPkYBm2Y5-mg3XOxkq22J3E-ovh09meI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAEflnV4Bzl4VTHWlRExYeu00-Fi49yFg5gA",
+     "reason": "label:company_mismatch",
+     "detail": "StoneMark Capital Partners, LP"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAC6dCBkBu3Qf3WJT54Ras4xW8eqxzRL1824",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAC6dCBkBu3Qf3WJT54Ras4xW8eqxzRL1824",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAE38O0BRhi5UNoLyKnvlPD48dTPhlQ0LHg",
+     "reason": "label:company_mismatch",
+     "detail": "Loudoun Land Partners, LLC"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFt5kvcB5g5l0ypyuqN0fs5rldoswBD7VKM",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFt5kvcB5g5l0ypyuqN0fs5rldoswBD7VKM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACdI_NcB-PwfDvVVjGM1Q4WWY_ZpQxm0gWg",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Accounting Professional Corporation"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFpHFHkBj7s4A-Dfcc_CmaRqHrgV2Q3h3Y0",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFpHFHkBj7s4A-Dfcc_CmaRqHrgV2Q3h3Y0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAEs-FlQBB_9w2wIN3SVVOBIlZVmeEU_rLQU",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAEs-FlQBB_9w2wIN3SVVOBIlZVmeEU_rLQU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACCE1ZwBMjcKsHCyrCBNd1a1Dc_PBEKz03Q",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACCE1ZwBMjcKsHCyrCBNd1a1Dc_PBEKz03Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADDecyEBSYjBabd2AjVbLaYiwt41ATecvxI",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADDecyEBSYjBabd2AjVbLaYiwt41ATecvxI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABGazxAB7ZOQ-YBBVKlzhReZuDczpQzIDPg",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABGazxAB7ZOQ-YBBVKlzhReZuDczpQzIDPg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAKaCwcBAPhjDfn_hUy_CGKjujy3Fg-A-7o",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAKaCwcBAPhjDfn_hUy_CGKjujy3Fg-A-7o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAEEu1J0Bu-9f4Oi4HwXLeQozYcSIYKiUK1A",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAEEu1J0Bu-9f4Oi4HwXLeQozYcSIYKiUK1A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAEnu-OcBLykNea6aw03THG5v0b7CvbQghHA",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAEnu-OcBLykNea6aw03THG5v0b7CvbQghHA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADqMpOYBYGoD3FcZ4RRnO6vOQ21Ks38Pq-Q",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADqMpOYBYGoD3FcZ4RRnO6vOQ21Ks38Pq-Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAKcqkQBSBxoremzYzzzNl9kTfBSy1AZBSc",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Corporation"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAA0mKc4B3vF9LkURUBnsG31bF0G-41NkxhQ",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Accounting - Self employed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAedcSwBLG1mLhR-U5_iTg2FQAknNquZeEw",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Investment Limited"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAADVM1QBaAOjgpYcHyF2PASSWBB4k7gGZ4Y",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Realty"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAF0ulEBXhVVytDSwh5UAjowy6Ww1H6KWuQ",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Builders"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACTCV4YB8pIpwnAJp0bOdA2M1wOv9xBeTVw",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Land & Property"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACvRmb0BSlPCbmOQR8318SIKn7FwFdB0kyo",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACvRmb0BSlPCbmOQR8318SIKn7FwFdB0kyo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAArFxHgBGRJ2oNW_uIgP-bVmxt1zdeoK4jg",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAArFxHgBGRJ2oNW_uIgP-bVmxt1zdeoK4jg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABHrqwsB-EghmHrr1r6UosHzP-6sSDXRb18",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABHrqwsB-EghmHrr1r6UosHzP-6sSDXRb18",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABMNECUB-zxOo3EPbHdXcTU93gbv2mxdU3Q",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABMNECUB-zxOo3EPbHdXcTU93gbv2mxdU3Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAv6eMgBntFVE_e5kkJ684ds6F3oaTlB77Y",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAv6eMgBntFVE_e5kkJ684ds6F3oaTlB77Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACkmQXoBhykHFOWmzLuX9NLUoGVGok7i2DA",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACkmQXoBhykHFOWmzLuX9NLUoGVGok7i2DA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAENrVBEBmDW7yOEb11ndO1fuXexhFd0LiTo",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAENrVBEBmDW7yOEb11ndO1fuXexhFd0LiTo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADwPAOwBR4ARE137EYyyEiDwYNMHSfQYx7Q",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADwPAOwBR4ARE137EYyyEiDwYNMHSfQYx7Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAE0KMBEB1BqwseCVxlZJdhnKXBHTpmeKfgQ",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAE0KMBEB1BqwseCVxlZJdhnKXBHTpmeKfgQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAB8vcq4Bh3jodgrYPIIs3w0vYeXIuw9HZ_I",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAB8vcq4Bh3jodgrYPIIs3w0vYeXIuw9HZ_I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABXT4p4BiYmpSAis4-5D4Gd70GAaOR0THuY",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABXT4p4BiYmpSAis4-5D4Gd70GAaOR0THuY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACPU1R0BZFYXugyGnFSap9z422wMYITdOck",
+     "reason": "label:company_mismatch",
+     "detail": "StoneMark Construction"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAboxf8BPJcXrMMwRq6pohwhBZc-QaTAEWw",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Flooring, LLC"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAYviAABbLjUXnhpPdiLXG9Y3QtGImJAqxY",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAYviAABbLjUXnhpPdiLXG9Y3QtGImJAqxY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABXWCUIBB5Xn5kWa0rJe7rBwNai9L4EUgmg",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABXWCUIBB5Xn5kWa0rJe7rBwNai9L4EUgmg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACJE3nkBAOshmD86rP4ElU8qx761910lipQ",
+     "reason": "label:company_mismatch",
+     "detail": "StoneMark Hardscapes"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAg4i8kBF2tNmEgVWdT8JGJgrb_tHc2G4JY",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Land Surveying, Inc."
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAACojpQQBE4zuGCGMj1Z8P-WMJvADy6IwDDc",
+     "reason": "label:company_mismatch",
+     "detail": "StoneMark Hardscapes"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADxFMv8BkUZud3GeNrf0du2r0QwKJciJR7A",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADxFMv8BkUZud3GeNrf0du2r0QwKJciJR7A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFqzDQEBmciv8zseYVUG9Sn0-6htkgJP3AU",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFqzDQEBmciv8zseYVUG9Sn0-6htkgJP3AU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAF9iQukB40ybSzNd_7HnsnyCxawMG9-FOH0",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAF9iQukB40ybSzNd_7HnsnyCxawMG9-FOH0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFghNKsB7yRfke9m6RbIJY5ni__TiSJ3TDU",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFghNKsB7yRfke9m6RbIJY5ni__TiSJ3TDU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABfqJQQBWZ9y4_v3m6QGFyO6C9igxND5CsA",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABfqJQQBWZ9y4_v3m6QGFyO6C9igxND5CsA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAABVesEsBBMDI-M01g4NZIs1BM6iu-rWhvCg",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Construction Management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAEsPCEkBV7l3KITjtnnZ37co9Xkx2SXMtzQ",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAEsPCEkBV7l3KITjtnnZ37co9Xkx2SXMtzQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADkeeLoBASzTmFw6RbY_DpZ9FV9jbIfilUg",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAADkeeLoBASzTmFw6RbY_DpZ9FV9jbIfilUg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAF_qZtEBH7YRZYM3fjo7jgK6kTYTUbHDTm4",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAF_qZtEBH7YRZYM3fjo7jgK6kTYTUbHDTm4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAEjmOiYB57jrzNm7V79GQrrnqbPRIfPFWuU",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAEjmOiYB57jrzNm7V79GQrrnqbPRIfPFWuU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAF8vRNABTxv4izjP5oUGL5rqunKII-3XnAU",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark Management"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAF8vRNABTxv4izjP5oUGL5rqunKII-3XnAU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFI2E0sBKTUXK4n-OUCtHXk9owd3h8Sjsos",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFI2E0sBKTUXK4n-OUCtHXk9owd3h8Sjsos",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFSeZ6gBhEyGjjphT12cpP-kq3DA8_byI8Q",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFSeZ6gBhEyGjjphT12cpP-kq3DA8_byI8Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAD7UqFoB3grbFBtx0i85qG48Yh3pByw_4g4",
+     "reason": "label:company_mismatch",
+     "detail": "Stonemark"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAD7UqFoB3grbFBtx0i85qG48Yh3pByw_4g4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 119.136
+  },
+  {
+   "name": "merge",
+   "arrived": 49,
+   "passed": 43,
+   "stopped": [
+    {
+     "id": "web:stonemarkmanagementllc.com:walt-lamperski",
+     "reason": "merge:duplicate",
+     "detail": "li:stonemarkmanagementllc.com:ACwAAAC-Uc0Be5S0P874jeZZG90C69Dl90QwG1Q"
+    },
+    {
+     "id": "web:stonemarkmanagementllc.com:carolina-jabara",
+     "reason": "merge:duplicate",
+     "detail": "li:stonemarkmanagementllc.com:ACwAADDwWekB3dwHSNYeRIB9Mn1EaoErTgWAyN8"
+    },
+    {
+     "id": "web:stonemarkmanagementllc.com:melissa-gill",
+     "reason": "merge:duplicate",
+     "detail": "li:stonemarkmanagementllc.com:ACwAAAVdHTkBoiSUBoGAbt2OsF_JTe8GBoI6OWg"
+    },
+    {
+     "id": "web:stonemarkmanagementllc.com:michael-taylor",
+     "reason": "merge:duplicate",
+     "detail": "li:stonemarkmanagementllc.com:ACwAAAB8f8UB04lsP5AtIt-gUHFtKSNmaQGjDZA"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFghNKsB7yRfke9m6RbIJY5ni__TiSJ3TDU",
+     "reason": "merge:duplicate",
+     "detail": "li:stonemarkmanagementllc.com:ACwAAGXSPkYBm2Y5-mg3XOxkq22J3E-ovh09meI"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAv6eMgBntFVE_e5kkJ684ds6F3oaTlB77Y",
+     "reason": "merge:duplicate",
+     "detail": "li:stonemarkmanagementllc.com:ACwAABMNECUB-zxOo3EPbHdXcTU93gbv2mxdU3Q"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAFghNKsB7yRfke9m6RbIJY5ni__TiSJ3TDU",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:stonemarkmanagementllc.com:ACwAAGXSPkYBm2Y5-mg3XOxkq22J3E-ovh09meI"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAAv6eMgBntFVE_e5kkJ684ds6F3oaTlB77Y",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:stonemarkmanagementllc.com:ACwAABMNECUB-zxOo3EPbHdXcTU93gbv2mxdU3Q"
+    },
+    {
+     "id": "li:stonemarkmanagementllc.com:ACwAAGXSPkYBm2Y5-mg3XOxkq22J3E-ovh09meI",
+     "reason": "merge:persona_conflict",
+     "detail": "Leasing manager vs Leasing agent"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 43,
+   "passed": 43,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.2225,
+  "exa_usd": 0.014,
+  "llm_usd": 0.002387,
+  "total_usd": 0.2389,
+  "accounts_searched": 1,
+  "people": 43,
+  "usd_per_account": 0.2389,
+  "usd_per_person": 0.0056
+ },
+ "timings": {
+  "total_seconds": 259.822,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.096,
+   "linkedin": 103.867,
+   "website": 36.685,
+   "extract": 0.037,
+   "label": 119.136,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-stonemarkmanagementllc-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-stonemarkmanagementllc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.2389,
+   "by_kind": {
+    "persona_profile": 0.2225,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0018
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 49,
+    "distinct_rows": 49,
+    "batches": 2,
+    "answered": 49,
+    "retried": 0,
+    "usd": 0.001804,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "stonemarkmanagementllc.com",
+    "record_id": "44290812-273b-4dcb-ade6-f8de299d54a2",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/stonemark",
+     "linkedin": "https://www.linkedin.com/company/stonemark",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'stonemarkmanagementllc'; the company page stonemark does (homepage not read: 403); repair: exa names the page already tried (https://www.linkedin.com/company/stonemark)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 81
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.stonemarkmanagementllc.com/leadership"
+    ],
+    "people_found": 43,
+    "people_banked": 43,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 1,
+     "Leasing manager": 4,
+     "Leasing agent": 32
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 43,
+   "banked": 43,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of operations": 1,
+   "Leasing manager": 4,
+   "Leasing agent": 32
+  },
+  "found_via_counts": {
+   "linkedin": 39,
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-stonemarkmanagementllc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "f1330628-c859-4e5b-8757-0c5f48a8ca13",
+      "domain": "weinsdevelopment.com",
+      "name": "Weins Development Group",
+      "listing_model": "apartment-community",
+      "live_listings": 13,
+      "feed_url": "https://www.ensozenapartments.com/floor-plans",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Enso Zen Apartments",
+        "address_full": "5256 N Federal Blvd, Denver, CO 80221",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.ensozenapartments.com/floor-plans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Enso Zen Apartments (111-unit multifamily, Denver) is listed as an active project on weinsdevelopment.com/portfolio and weinsdevelopment.com/property-management, which states WDG manages leasing in-house. Leasing for the building runs through Urban Modern Realty (leasing@urbanmodernrealty.com), which urbanmodernrealty.com/about confirms is 'founded and led by Eric Weins' -- the same CEO as Weins Development Group -- so this is the firm's own asset and leasing operation, not an unrelated third-party manager."
+      },
+      "evidence": "weinsdevelopment.com/portfolio and /the-firm list Enso Zen Apartments as an active 111-unit Weins project; ensozenapartments.com/floor-plans and third-party aggregators (apartments.com, rentable.co) show 13 currently-available units today with only move-in dates (e.g. Unit 310 Available Now, Unit 311 Available Oct 10 2026), no 'listed date' field at all -- apartment communities carry no per-unit days-on-market figure.",
+      "unknowns": "No per-unit listed date or days-on-market number exists for an apartment community, so a with_days figure cannot be sourced. Weins Development's other active projects (Warehouse Lofts, Steam on the Platte) are still under construction and not yet leasing, so Enso Zen is the only live listing found of the firm's own units."
+    },
+    {
+      "account_id": "f271a406-d159-414a-bd0c-8ea1eb0b5460",
+      "domain": "capital-rev.com",
+      "name": "Capital Real Estate Ventures, Inc.",
+      "listing_model": "mixed",
+      "live_listings": 3,
+      "feed_url": "https://capitalre.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at 4186 Oregon Street",
+        "address_full": "4186 Oregon Street, San Diego, CA 92104",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://capitalre.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Capital Real Estate Ventures' own AppFolio feed (capitalre.appfolio.com/listings, linked from capital-rev.com/residential-current-vacancies) at $1,975/mo with a 'Move in Special' tag; confirmed live on that feed today."
+      },
+      "evidence": "capitalre.appfolio.com/listings shows only 3 live units today: 734 Broadway #6 (Chula Vista, CA 91910), 1558-1564 Ebers St #1558 (San Diego, CA 92107), and 4186 Oregon Street (San Diego, CA 92104). None of the three resolves to a dated Zillow rental listing (Zillow returns static property-detail pages with no price history or 'for rent' status for all three); Zumper/PadMapper describe 730-734 Broadway as a 9-unit building with 1 available unit, also undated. 4186 Oregon St carries a 'Move in Special' tag, suggesting it has sat longer than the other two, so it is the pick.",
+      "unknowns": "No sourced days-on-market figure exists for any of Capital's 3 live units; could not confirm, absent a dated signal, that Oregon Street is definitively older than the Broadway or Ebers St units -- the 'Move in Special' language is the only age cue found."
+    },
+    {
+      "account_id": "f2b25a46-94a9-4521-a0b7-7ab51dec6429",
+      "domain": "tctproperties.com",
+      "name": "TCT Property Management Services",
+      "listing_model": "per-address",
+      "live_listings": 21,
+      "feed_url": "https://tct.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "3662 E Ficus Way",
+        "address_full": "3662 E Ficus Way, Gilbert, AZ 85298",
+        "days": 58,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-17",
+        "source_url": "https://www.zillow.com/homes/3662-E-Ficus-Way-Gilbert,-AZ-85298_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address, rent band ($2,300-$2,400), and description ('12th Month Base Rent FREE, with 12 month lease', split floorplan, den/office, granite counters) match exactly between TCT's own AppFolio feed (tct.appfolio.com/listings) and the Zillow rental listing; prior price-history rows for this address are sourced to 'TCT Property Management Services' / 'TCT Properties'."
+      },
+      "evidence": "Zillow price history for 3662 E Ficus Way, Gilbert, AZ 85298 shows the latest 'Listed for rent' row on 8/17/2026 at $2,400 (after a prior listing was removed 7/1/2026 and relisted 6/22/2026). Today is 2026-10-14, giving 58 days (30-69 range). The property is still live on tct.appfolio.com/listings today at $2,300, matching the Zillow description word-for-word.",
+      "unknowns": "Checked 16 of TCT's 21 live addresses on Zillow for dates (Exa-call budget limited); the 5 unchecked (10130 E Isleta Ave Mesa, 10995 W Rio Vista Ln Avondale, 1209 E Hermosa Dr Tempe, 14833 W Ashland Ave Goodyear, 3830 E Lakewood Pkwy Phoenix) were not fetched, and 9736 E Theia Dr Mesa timed out on Zillow fetch, so an older-than-58-day listing could exist among those. Ficus Way is the oldest confirmed with a sourced days figure among the 16 checked, all of which were under 70 days."
+    }
+  ]
+}

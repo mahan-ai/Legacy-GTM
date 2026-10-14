@@ -1,0 +1,27 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "f4c27bfd-9797-4008-b6d9-6908eb96535f",
+      "domain": "oaktrustproperties.com",
+      "name": "Oak Trust Properties",
+      "listing_model": "per-address",
+      "live_listings": 10,
+      "feed_url": "https://www.oaktrustproperties.com/charleston-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "8675 Spring Chapel Lane",
+        "address_full": "8675 Spring Chapel Lane, North Charleston, SC 29420",
+        "days": 40,
+        "days_signal": "mls_list_date",
+        "listed_date": "2026-09-04",
+        "source_url": "https://www.coldwellbankerhomes.com/sc/north-charleston/8675-spring-chapel-ln/pid_73489743/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "The Coldwell Banker MLS mirror page lists this as 'Listed by Oak Trust Properties' with the Charleston_Trident_MLS source, MLS# 26025095, List date 9/04/2026, Status Active."
+      },
+      "evidence": "A Coldwell Banker (Charleston_Trident_MLS mirror) search of Oak Trust Properties' current rental listings turned up several single-family rentals they list. The oldest one that is still under 70 days old as of 2026-10-14 is 8675 Spring Chapel Lane, North Charleston, SC 29420: 'Listed $2,600 — MLS' on 9/04/2026, Status Active. Today minus 2026-09-04 = 40 days, inside the 30-69 window. Older Oak Trust listings found (e.g. 130 Decatur Dr listed 7/23/2026, 513 Green Fern Dr listed 7/22/2026, 572 Truman Dr listed 7/21/2026, 1010 Crescent Cove Ln listed 7/20/2026, 9650 Islesworth Way listed 5/01/2026) are all 80+ days old today and were excluded per the 70-day cutoff rule. Oak Trust's own site (oaktrustproperties.com/charleston-homes-for-rent) did not render a static list of current addresses (likely a JS-loaded widget), so the firm's own feed page could not be used to verify this specific address is still live today.",
+      "unknowns": "Could not confirm on Oak Trust's own website (its listing widget did not render as static text) whether 8675 Spring Chapel Lane is still showing as available today; this is based on the MLS mirror's 'Status: Active' as of its last update (9/4/2026). Could not verify whether there is an even-older Oak Trust listing between the 9/04/2026 one and the 70-day cutoff (~2026-08-06), since only a sample of their current rentals was checked via search rather than a full feed."
+    }
+  ]
+}

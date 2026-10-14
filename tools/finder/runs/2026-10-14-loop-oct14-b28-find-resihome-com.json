@@ -1,0 +1,260 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-resihome-com",
+ "label": "loop-oct14-b28-find-resihome-com",
+ "started": "2026-10-14T15:00:31Z",
+ "ended": "2026-10-14T15:01:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.344
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.439
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:resihome.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.029
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:resihome.com:ACwAAAL2zCEBFRG2Qp8udUCqHrUS7Nnrxamq89U",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:resihome.com:ACwAAC3J-UsBiOf92eDE-uwLGl9pyQG99S-uRmw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:resihome.com:ACwAABOpF5kBFQrK-mmOWJvQ9TgH2cSoIBOaVHk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:resihome.com:ACwAACcPHfEBQS8pgTtapB1O79HNXilee7j84JI",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:resihome.com:ACwAAAL2zCEBFRG2Qp8udUCqHrUS7Nnrxamq89U",
+     "reason": "label:company_mismatch",
+     "detail": "American Homes 4 Rent"
+    },
+    {
+     "id": "li:resihome.com:ACwAAEZbN9UBWB3949zets_3RCnUQgslUaprDKA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 20.831
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000496,
+  "total_usd": 0.0455,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0455,
+  "usd_per_person": 0.0076
+ },
+ "timings": {
+  "total_seconds": 60.643,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.344,
+   "linkedin": 17.439,
+   "website": 22.029,
+   "extract": 0.0,
+   "label": 20.831,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-resihome-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-resihome-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0455,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000288,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "resihome.com",
+    "record_id": "efa89eeb-5c70-44cf-b18a-d56a6fec4d7e",
+    "identity": {
+     "attio_name": "Resihome",
+     "site_name": "ResiHome",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/resihome",
+     "linkedin": "https://www.linkedin.com/company/resihome",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-resihome-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

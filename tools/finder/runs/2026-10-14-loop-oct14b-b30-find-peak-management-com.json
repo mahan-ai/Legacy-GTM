@@ -1,0 +1,299 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-peak-management-com",
+ "label": "loop-oct14b-b30-find-peak-management-com",
+ "started": "2026-10-14T15:50:51Z",
+ "ended": "2026-10-14T15:51:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.541
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 19.957
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 24.428
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:peak-management.com:ACwAAAYUsIQBdjJHNdok-NlrJRe7_wOyaPRq0aA",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Management"
+    },
+    {
+     "id": "li:peak-management.com:ACwAAANC-YYBZLH4UfU0wl-xFfun1FRX7zi3z5M",
+     "reason": "label:not_target",
+     "detail": "Vice President, People & Culture"
+    },
+    {
+     "id": "li:peak-management.com:ACwAABC2ZtYBiZkaMDi8Pe93d0lb-I_PqN2RDAc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "li:peak-management.com:ACwAAEXDHMABXqVXZ6yFy8Umo8cZVFI-wRw3oTc",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:peak-management.com:ACwAAARAvosBr3R6pORkFpf6zO8ubEHr87NuslY",
+     "reason": "label:not_target",
+     "detail": "Vice President of Technology"
+    },
+    {
+     "id": "li:peak-management.com:ACwAAAkcezwBekMV0HVrmmE4eQyjCBnk2xIYZZI",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management Operations"
+    },
+    {
+     "id": "li:peak-management.com:ACwAAAKRcIMBAOauZHSwH7p32vOpBmyPD1VmhxU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:peak-management.com:ACwAAA-H_MEBq8cuwS6D3oPdSoTNKS_8Q27QMVQ",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "li:peak-management.com:ACwAAEaDZ3wByu3kAmWN3Lj3vhH8rHK0jynb0p0",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "li:peak-management.com:ACwAAE2Ip34Bkz7UTtF-vWuSrv8dXYLxZyCl7sc",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:peak-management.com:jason-bartley",
+     "reason": "label:not_target",
+     "detail": "Vice President of Technology"
+    },
+    {
+     "id": "web:peak-management.com:carrie-rinehart",
+     "reason": "label:not_target",
+     "detail": "Vice President of People & Culture"
+    }
+   ],
+   "flags": [],
+   "seconds": 9.575
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:peak-management.com:bob-lenz",
+     "reason": "merge:duplicate",
+     "detail": "li:peak-management.com:ACwAAAFBAZEBIkixgbxibx0XqeoZbMr1W_QtHSE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:peak-management.com:tiffany-vaxelaire",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/tiffany-vaxelaire-62423943"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0725,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00043,
+  "total_usd": 0.0729,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0729,
+  "usd_per_person": 0.0061
+ },
+ "timings": {
+  "total_seconds": 54.505,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.541,
+   "linkedin": 19.957,
+   "website": 24.428,
+   "extract": 0.003,
+   "label": 9.575,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-peak-management-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-peak-management-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0729,
+   "by_kind": {
+    "persona_profile": 0.0725,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000122,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "peak-management.com",
+    "record_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+    "identity": {
+     "attio_name": "Peak Management",
+     "site_name": "Peak Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/peakmanagement",
+     "linkedin": "https://www.linkedin.com/company/peakmanagement",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 21
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://peak-management.com/about-us/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 2,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 2,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 10,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-peak-management-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

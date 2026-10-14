@@ -1,0 +1,27 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "fa87e60d-100e-4a63-8293-008f9f59541d",
+      "domain": "metrorealtycorp.com",
+      "name": "Metro Realty Corp.",
+      "listing_model": "mixed",
+      "live_listings": 8,
+      "feed_url": "https://metrorealtycorp.com/rentals/",
+      "category": "with_days",
+      "listing": {
+        "name": "22 Alton Ct",
+        "address_full": "22 Alton Ct, Brookline, MA 02446",
+        "days": 43,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-01",
+        "source_url": "https://www.zillow.com/homes/22-Alton-Brookline,-MA-02446_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Tagged 'No Fee Metro Exclusive' on metrorealtycorp.com/rentals (Metro Realty Corp.'s own listing search tool), listed as '22 Alton, Brookline MA 02446, 2 Beds, 1 Bath' -- matches the Zillow unit 22 Alton Ct #1A, Brookline, MA 02446 on address, city, bed/bath count."
+      },
+      "evidence": "metrorealtycorp.com/rentals/ (fetched 2026-10-14) shows '22 Alton' Brookline MA 02446, 2 Beds/1 Bath, tagged 'No Fee Metro Exclusive', among the firm's own exclusive inventory. Zillow's page for 22 Alton Ct #1A, Brookline, MA 02446 shows Price history: 9/1/2026 'Listed for rent' $4,250 -- only one price-history row, so days = Oct 14 minus Sep 1 = 43 days, which is under the 70-day cap and not the 'days on Zillow' counter.",
+      "unknowns": "metrorealtycorp.com/rentals aggregates 8,558 total results (most un-tagged, likely MLS/IDX feed, not Metro's own); only the 'No Fee Metro Exclusive'-tagged rows (about 8 seen on page 1, e.g. 60 Kilmarnock St / Idyl, 1443 Beacon St x2, 12 South, 9 Greenway Ct, 66 Nottinghill Rd) are attributable as theirs, and I could not confirm whether any of those is older than 22 Alton Ct and still under 70 days -- Zillow fetch attempts for 20 Chapel St and 9 Greenway Ct both timed out, and 60 Kilmarnock St resolved to 'Idyl', a 31-unit community building (apartment-community type, no per-unit day usable there since 'Idyl' shows ongoing price-change events, not a single listed-for-rent anchor under the cap as cleanly). Metro Management's own Buildium/managebuilding.com property-management feed (metrorealtycorp.managebuilding.com/Resident/public/rentals) showed 'There are no available rentals at this time' as of 2026-10-14, so the PM division itself has nothing live; the listing used above comes from the brokerage side's Metro Exclusive inventory, which is the closest verifiable 'own feed' attribution available."
+    }
+  ]
+}

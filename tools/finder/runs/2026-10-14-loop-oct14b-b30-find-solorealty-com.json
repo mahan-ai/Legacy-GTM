@@ -1,0 +1,313 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-solorealty-com",
+ "label": "loop-oct14b-b30-find-solorealty-com",
+ "started": "2026-10-14T15:52:16Z",
+ "ended": "2026-10-14T15:53:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.113
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 19.758
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:solorealty.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    }
+   ],
+   "seconds": 34.48
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:solorealty.com:ACwAAA5FO5UBvKGu9BzKihv-0RHoX8H7Exk5bI8",
+     "reason": "label:not_target",
+     "detail": "Community Relationships and Operations Manager"
+    },
+    {
+     "id": "web:solorealty.com:becca-nicholsfranqui",
+     "reason": "label:not_target",
+     "detail": "Partnerships Manager, Realtor"
+    },
+    {
+     "id": "web:solorealty.com:sean-rapp",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Realtor"
+    },
+    {
+     "id": "web:solorealty.com:leon-aksman",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:solorealty.com:nick-stuccio",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:solorealty.com:simran-safer",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:solorealty.com:ari-charmont",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:solorealty.com:denise-piechoski",
+     "reason": "label:not_target",
+     "detail": "Accountant, Bookkeeping"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:solorealty.com:ACwAAAJ67d4BBJvgCC0WXkx3dZAKfd436autoJA",
+     "reason": "label:company_mismatch",
+     "detail": "Solo Realty Company"
+    },
+    {
+     "id": "li:solorealty.com:ACwAAAJ67d4BBJvgCC0WXkx3dZAKfd436autoJA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:solorealty.com:ACwAAATs5_0BjPNX3RmdKPU9BjFeC1S_zqkQL68",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:solorealty.com:ACwAAAsmUEsBcieJni6usIc-gr-5aQIBFmlDGpE",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:solorealty.com:alejandro-alexfranqui",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:solorealty.com:jeff-carpineta",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 19.744
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:solorealty.com:deborah-solo",
+     "reason": "merge:duplicate",
+     "detail": "li:solorealty.com:ACwAAADeDDUBePiJetlOUn4BPY1zTjx_UCBlPPY"
+    },
+    {
+     "id": "web:solorealty.com:jeff-carpineta",
+     "reason": "merge:duplicate",
+     "detail": "li:solorealty.com:ACwAAATs5_0BjPNX3RmdKPU9BjFeC1S_zqkQL68"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000619,
+  "total_usd": 0.0331,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0331,
+  "usd_per_person": 0.0066
+ },
+ "timings": {
+  "total_seconds": 76.098,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.113,
+   "linkedin": 19.758,
+   "website": 34.48,
+   "extract": 0.003,
+   "label": 19.744,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-solorealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-solorealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0331,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000308,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "solorealty.com",
+    "record_id": "4f6ce70c-e4f7-4eee-8af4-2f9108c4cdab",
+    "identity": {
+     "attio_name": "Solo Real Estate",
+     "site_name": "Solo Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/solo-realty-co.",
+     "linkedin": "https://www.linkedin.com/company/solo-realty-co.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/solo-realty-co",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.solorealty.com/about/our-team/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 2,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-solorealty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,367 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b27-find-palladiumusa-com",
+ "label": "loop-oct14-b27-find-palladiumusa-com",
+ "started": "2026-10-14T14:58:24Z",
+ "ended": "2026-10-14T15:00:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.339
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:palladiumusa.com:M:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:palladiumusa.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/palladium-usa-international-inc. -> https://www.linkedin.com/company/palladium-usa-international-inc"
+    }
+   ],
+   "seconds": 44.819
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.5
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.042
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:palladiumusa.com:ACwAAAlIV-ABzb2hknj1ppeUcfFhavn8X8cbYHw",
+     "reason": "label:not_target",
+     "detail": "Executive Director, Development"
+    },
+    {
+     "id": "li:palladiumusa.com:ACwAAA5_fr4BH3Jg7VEwjuJCIasMjuuG_kb5TTo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:palladiumusa.com:ACwAABgnB_4B62DZwMSq6mnImJR6bhxD2hFHB-0",
+     "reason": "label:not_target",
+     "detail": "Regional Operations Manager"
+    },
+    {
+     "id": "li:palladiumusa.com:ACwAAAPU6QsBYNOgBAjZwpq-X210_3H5mTmf2bQ",
+     "reason": "label:not_target",
+     "detail": "Corporate Operations Manager"
+    },
+    {
+     "id": "li:palladiumusa.com:ACwAAAGgZ38BpwzlMgi4T_uk7sGksM_VgFMZY_g",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:palladiumusa.com:ACwAAANZWGsBmlZCRPsvDpuUBrEjvj7VKCnKKJo",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "li:palladiumusa.com:ACwAAElj7NIBD-ADQU6XcwcOo0nZ8wcny1tECBM",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:palladiumusa.com:scott-johnson",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:palladiumusa.com:kim-parker",
+     "reason": "label:not_target",
+     "detail": "Executive Director of Development"
+    },
+    {
+     "id": "web:palladiumusa.com:amber-milligan",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:palladiumusa.com:levi-leddy",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:palladiumusa.com:jon-cochran",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:palladiumusa.com:rachael-ayala",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:palladiumusa.com:smitha-krishnan",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:palladiumusa.com:heidi-potts",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:palladiumusa.com:agustin-garcia",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:palladiumusa.com:ACwAAAIYpEoBnCWWz6LX6QMniwKGYnCKKPra0cI",
+     "reason": "label:company_mismatch",
+     "detail": "Palladium USA International"
+    },
+    {
+     "id": "li:palladiumusa.com:ACwAAAIYpEoBnCWWz6LX6QMniwKGYnCKKPra0cI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:palladiumusa.com:ACwAAA5_fr4BH3Jg7VEwjuJCIasMjuuG_kb5TTo",
+     "reason": "label:company_mismatch",
+     "detail": "Palladium USA International, Inc."
+    },
+    {
+     "id": "li:palladiumusa.com:ACwAAFtGs7ABRNwfhG0xyLKoqYBI30Xn5vgjJdA",
+     "reason": "label:company_mismatch",
+     "detail": "Palladium USA International, Inc."
+    },
+    {
+     "id": "li:palladiumusa.com:ACwAAFtGs7ABRNwfhG0xyLKoqYBI30Xn5vgjJdA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:palladiumusa.com:joan-maxwell",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 26.267
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:palladiumusa.com:thomas-huth",
+     "reason": "merge:duplicate",
+     "detail": "li:palladiumusa.com:ACwAAAIYpEoBnCWWz6LX6QMniwKGYnCKKPra0cI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:palladiumusa.com:ACwAAAIYpEoBnCWWz6LX6QMniwKGYnCKKPra0cI",
+     "reason": "merge:name_variant",
+     "detail": "Thomas Huth (web:palladiumusa.com:thomas-huth)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000915,
+  "total_usd": 0.0459,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0459,
+  "usd_per_person": 0.0092
+ },
+ "timings": {
+  "total_seconds": 97.968,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.339,
+   "linkedin": 44.819,
+   "website": 26.5,
+   "extract": 0.042,
+   "label": 26.267,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-palladiumusa-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-palladiumusa-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0459,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.00043,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "palladiumusa.com",
+    "record_id": "efb77fb7-6624-4888-89d1-59a35c9b01b1",
+    "identity": {
+     "attio_name": "Palladium USA",
+     "site_name": "Palladium USA",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/palladium-usa-international-inc.",
+     "linkedin": "https://www.linkedin.com/company/palladium-usa-international-inc",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/palladium-usa-international-inc; repair: homepage https://www.linkedin.com/company/palladium-usa-international-inc. -> https://www.linkedin.com/company/palladium-usa-international-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://palladiumusa.com/our-leadership"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "palladiumusa.com",
+     "old": "https://www.linkedin.com/company/palladium-usa-international-inc.",
+     "new": "https://www.linkedin.com/company/palladium-usa-international-inc",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 3,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-palladiumusa-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

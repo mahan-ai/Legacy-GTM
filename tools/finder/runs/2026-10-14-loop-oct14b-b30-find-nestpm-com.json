@@ -1,0 +1,283 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-nestpm-com",
+ "label": "loop-oct14b-b30-find-nestpm-com",
+ "started": "2026-10-14T15:51:13Z",
+ "ended": "2026-10-14T15:52:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.277
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.612
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:nestpm.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 31.862
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:nestpm.com:ACwAAC893dgB7I6FaBY7g9CPO_EcOeT36issLyE",
+     "reason": "label:not_current",
+     "detail": "model"
+    },
+    {
+     "id": "li:nestpm.com:ACwAABGzxB0Bh4zl3HclYdQlKR31_S9X1mo0EeI",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "li:nestpm.com:ACwAABBKDWcBYcrtcOjewTRVMhKdH-sHTbhYFNY",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:nestpm.com:ACwAADk4qkQBP-MqrlTQu1wb-l2SSOvkFSfUeU0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:nestpm.com:ACwAAAQEjrkB9OSup333swdE4_UxN7GUVcHGqGo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:nestpm.com:ACwAAA6iUd0Bm-ocp8PKJAIWO3ZNgRDVZsjI3sU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:nestpm.com:ACwAAAOLnCEBaMex0GiA7_B_9nPM-kTxmKksa3g",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nestpm.com:ACwAAC893dgB7I6FaBY7g9CPO_EcOeT36issLyE",
+     "reason": "label:company_mismatch",
+     "detail": "Nest Property Management and Real Estate Services Ltd"
+    },
+    {
+     "id": "li:nestpm.com:ACwAADk4qkQBP-MqrlTQu1wb-l2SSOvkFSfUeU0",
+     "reason": "label:company_mismatch",
+     "detail": "FitScout"
+    },
+    {
+     "id": "li:nestpm.com:ACwAAA6iUd0Bm-ocp8PKJAIWO3ZNgRDVZsjI3sU",
+     "reason": "label:company_mismatch",
+     "detail": "Morguard"
+    },
+    {
+     "id": "li:nestpm.com:ACwAAAOLnCEBaMex0GiA7_B_9nPM-kTxmKksa3g",
+     "reason": "label:company_mismatch",
+     "detail": "Howard Jacobson Real Estate"
+    }
+   ],
+   "seconds": 15.533
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000496,
+  "total_usd": 0.043,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.043,
+  "usd_per_person": 0.0215
+ },
+ "timings": {
+  "total_seconds": 79.284,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.277,
+   "linkedin": 30.612,
+   "website": 31.862,
+   "extract": 0.0,
+   "label": 15.533,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-nestpm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-nestpm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.043,
+   "by_kind": {
+    "persona_profile": 0.0425,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000244,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nestpm.com",
+    "record_id": "d47ebbbb-489a-44b7-8cf9-676ac0101abb",
+    "identity": {
+     "attio_name": "Nest Property Management",
+     "site_name": "Nest Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nest-property-management",
+     "linkedin": "https://www.linkedin.com/company/nest-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-nestpm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,374 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b27-find-fusco-com",
+ "label": "loop-oct14-b27-find-fusco-com",
+ "started": "2026-10-14T14:55:41Z",
+ "ended": "2026-10-14T14:57:43Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.451
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.512
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:fusco.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 45.033
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "xr:fusco.com:9",
+     "reason": "extract:duplicate",
+     "detail": "Laura Carpenter / Vice President"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:fusco.com:6",
+     "reason": "extract:site_email",
+     "detail": "laura@fusco.com"
+    },
+    {
+     "id": "xr:fusco.com:10",
+     "reason": "extract:site_email",
+     "detail": "wlorenz@fusco.com"
+    }
+   ],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:fusco.com:ACwAAFXgMG8BK_lbjsMnYsLylN95lvjGhwpQJzQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fusco.com:ACwAABAJYdgB6XECSUKHl0lSf9B7UNGhugaKCQg",
+     "reason": "label:not_target",
+     "detail": "Lead Superintendent"
+    },
+    {
+     "id": "li:fusco.com:ACwAAArQwGMB9i_jcxgTIvjSjWbYqczs67EGbcs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fusco.com:ACwAAAED8d8BPg2Gbza4CmzG05ZTKH--zDPV294",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management"
+    },
+    {
+     "id": "web:fusco.com:derek-werner",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fusco.com:brian-calvert",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fusco.com:greg-plasil",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fusco.com:chris-kaufmann",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fusco.com:edmund-fusco",
+     "reason": "label:not_target",
+     "detail": "Vice President Development"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fusco.com:ACwAAA3-K8MBFr8GQxDRGTZJ65HkVNAuEtl46X0",
+     "reason": "label:company_mismatch",
+     "detail": "The Fusco Group"
+    },
+    {
+     "id": "li:fusco.com:ACwAAA3-K8MBFr8GQxDRGTZJ65HkVNAuEtl46X0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fusco.com:ACwAAAMuN08BmuwFbN0KVEF3xImVlsHA1h6rcog",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:fusco.com:ACwAAALWaC4BDMwUPKCPt2nRZ3OGuZQg_yz4F-0",
+     "reason": "label:company_mismatch",
+     "detail": "The Fusco Group"
+    },
+    {
+     "id": "li:fusco.com:ACwAAALWaC4BDMwUPKCPt2nRZ3OGuZQg_yz4F-0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fusco.com:ACwAAAJ37kcBbOLdZHBTCtzNypwch2faJUoXlw8",
+     "reason": "label:company_mismatch",
+     "detail": "The Fusco Corporation"
+    },
+    {
+     "id": "li:fusco.com:ACwAAAJ37kcBbOLdZHBTCtzNypwch2faJUoXlw8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fusco.com:ACwAAAKoY-cBXhTkW8GODEELodbSKe9IO2EA028",
+     "reason": "label:company_mismatch",
+     "detail": "The Fusco Group"
+    },
+    {
+     "id": "li:fusco.com:ACwAAAKoY-cBXhTkW8GODEELodbSKe9IO2EA028",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fusco.com:ACwAAAIBXEwBPxb0Z2MuTCplKGn53TTv63xhB-k",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:fusco.com:laura-carpenter",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:fusco.com:will-lorenz",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 45.333
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:fusco.com:bruce-legen",
+     "reason": "merge:duplicate",
+     "detail": "li:fusco.com:ACwAAA3-K8MBFr8GQxDRGTZJ65HkVNAuEtl46X0"
+    },
+    {
+     "id": "web:fusco.com:lynn-fusco",
+     "reason": "merge:duplicate",
+     "detail": "li:fusco.com:ACwAAAKoY-cBXhTkW8GODEELodbSKe9IO2EA028"
+    },
+    {
+     "id": "web:fusco.com:laura-carpenter",
+     "reason": "merge:duplicate",
+     "detail": "li:fusco.com:ACwAAAIBXEwBPxb0Z2MuTCplKGn53TTv63xhB-k"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0475,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001144,
+  "total_usd": 0.0556,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0556,
+  "usd_per_person": 0.0062
+ },
+ "timings": {
+  "total_seconds": 121.338,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.451,
+   "linkedin": 30.512,
+   "website": 45.033,
+   "extract": 0.007,
+   "label": 45.333,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-fusco-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-fusco-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-fusco-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0556,
+   "by_kind": {
+    "persona_profile": 0.0475,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000632,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fusco.com",
+    "record_id": "e39e52a7-5ed4-40fe-9e7a-981a676e68b6",
+    "identity": {
+     "attio_name": "Fusco Construction & Property Management",
+     "site_name": "Fusco",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-fusco-group",
+     "linkedin": "https://www.linkedin.com/company/the-fusco-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.fusco.com/property-management/",
+     "https://www.fusco.com/team/"
+    ],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 4,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-fusco-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

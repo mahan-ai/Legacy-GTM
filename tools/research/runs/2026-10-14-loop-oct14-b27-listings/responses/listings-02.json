@@ -1,0 +1,115 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "e5b9e360-65f1-4fde-917c-9bbba7fc2827",
+      "domain": "ccmanagers.com",
+      "name": "C+C Apartment Management, LLC (CCmanagers)",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://ccmanagers.com/availability/",
+      "category": "no_days",
+      "listing": {
+        "name": "55 South Essex Avenue",
+        "address_full": "55 South Essex Avenue, Unit 507, Orange, NJ 07050",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://ccmanagers.com/availability/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on CCmanagers' own availability page (ccmanagers.com/availability/) as Building '55 South Essex Avenue', Unit 507, $2,100, Date Available Immediately, with an Apply link into their application flow."
+      },
+      "evidence": "ccmanagers.com/availability/ shows exactly one open unit today: 55 South Essex Avenue #507, 3bd/2ba, $2,100/mo, Date Available 'Immediately'. Zillow's page for this address (55 S Essex Ave #F320a52c6, Orange NJ 07050) shows status 'Off market' with no price-history rows, so no dated 'Listed for rent' entry exists to compute days from. The $2,100 rent matches the market-rate 3BR tier described for this mixed-income building (per a 2014 Multi-Housing News piece on the project), so this unit is a market-rate unit, not a subsidized/waitlist unit.",
+      "unknowns": "Could not find a Zillow, MLS, Zumper or HotPads page with a dated 'Listed for rent' entry for this specific unit, so no days figure could be sourced. Could not independently confirm 'Date Available: Immediately' reflects a recent listing date versus an older stale one."
+    },
+    {
+      "account_id": "e6632e86-2d7d-4b55-b2a7-bd52a7ed4783",
+      "domain": "homeisjchart.com",
+      "name": "J.C. Hart Company",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://www.homeisjchart.com/properties",
+      "category": "no_days",
+      "listing": {
+        "name": "Monon Square Apartments",
+        "address_full": "620 Veterans Way, Carmel, IN 46032",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.homeisjchart.com/properties/monon-square-apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on J.C. Hart's own properties page (homeisjchart.com/properties) and has its own J.C. Hart-branded community page describing it as 'This J.C. Hart-owned and operated property.'"
+      },
+      "evidence": "homeisjchart.com/properties lists 7 J.C. Hart-managed apartment communities in the Indianapolis/Carmel area (East Bank, Wheelhouse, The Edge, Crossing 5, Hyde Park, The Preserve at Gray Eagle, Monon Square), each offering a range of studio-3BR units. No per-unit vacancy dates are published; J.C. Hart is a pure apartment-community operator, so there are no per-unit days to source.",
+      "unknowns": "No per-unit or per-floor-plan availability dates are published on the site, so it is unknown exactly how many units are open right now at any one community."
+    },
+    {
+      "account_id": "e7724e00-8a35-46f0-b48c-eb1dfa4d789f",
+      "domain": "mgmpmi.com",
+      "name": "MGM Property Management, L.L.C.",
+      "listing_model": "apartment-community",
+      "live_listings": 26,
+      "feed_url": "https://mgmpmi.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "Danford Creek Apartments",
+        "address_full": "2930 Danford Creek Dr., Kalamazoo, MI 49009",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://mgmpmi.com/listings/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on MGM Property Management's own listings/properties pages (mgmpmi.com/listings/, mgmpmi.com/properties/) with a 'Check Availability / Apply Now' link into their own resident portal."
+      },
+      "evidence": "mgmpmi.com/properties/ and mgmpmi.com/listings/ list roughly 26 apartment communities MGM manages across Indiana, Michigan, Illinois, Arkansas and Louisiana (Colonial Court, Monroe Park, Bon Aire, Colonnades, Cedar Wood, Glenwood Manor, Greenbrier, Eastpoint Terrace, Oak View, Woodland East, Tall Timbers, Deer Run, Danford Creek, Marywood, Wild Waters, The Retreat, Village Heights, COGIC Village, Arbor Crossing, Big Bend, Chateau, White Oak, Orchard, Kingsway, Arbor Trails, Crownridge). MGM is an apartment-community operator; availability is 'Check Availability / Apply Now' or 'Call for availability' with no published vacancy dates, so no per-unit days exist.",
+      "unknowns": "No specific unit or floor-plan vacancy counts/dates are published, so it is unknown which community currently has the most open units."
+    },
+    {
+      "account_id": "e8e21f98-af3b-4581-bbfd-7c96aa39c116",
+      "domain": "11residential.com",
+      "name": "11 Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 20,
+      "feed_url": "https://www.11residential.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "Sky Vue",
+        "address_full": "600 Lincoln St, Bellingham, WA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.11residential.com/communities/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Sky Vue is listed under 11 Residential's own 'Communities' page (11residential.com/communities) and in 11 Residential's portfolio on Apartments.com's '11Residential Property Management Company' page."
+      },
+      "evidence": "11residential.com/communities/ lists roughly 20 apartment communities across WA, ID, MT and CA (confirmed by Apartments.com's '11Residential' PMC page: '20 Communities, 2,276 Units, 19 Cities'). 11 Residential is a pure apartment-community operator with no per-unit vacancy dates published on its own site, so no per-unit days figure exists.",
+      "unknowns": "No specific unit-level or floor-plan-level vacancy dates are published on 11residential.com, so no particular community could be confirmed as having the oldest open unit."
+    },
+    {
+      "account_id": "ecac9e28-c0fc-4e5f-8708-33b331d49ac6",
+      "domain": "friedlam.com",
+      "name": "Friedlam Partners LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://www.signalhillapartmentsnc.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Signal Hill Apartments",
+        "address_full": "138 Signal Hill Dr, Statesville, NC 28625",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentable.co/statesville-nc/signal-hill-apartments-and-townhomes",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Signal Hill Apartments and Townhomes is explicitly listed as 'Managed by Friedlam Partners, LLC' on Zumper and Realtor.com, and its own site (signalhillapartmentsnc.com) lists office@friedlam.com as its contact. Statesville, NC also appears in Friedlam's own portfolio/projects city list on friedlam.com."
+      },
+      "evidence": "Friedlam Partners owns/manages multifamily communities across NC/SC/GA (friedlam.com lists 'Statesville, NC' among its portfolio cities). Signal Hill Apartments and Townhomes at 138 Signal Hill Dr, Statesville NC is confirmed third-party as managed by Friedlam Partners (Zumper, Realtor.com, Homefinder.com). Rentable.co shows 7 currently available units there, including a 2-bed/1-bath floor plan at $1,200/mo marked 'Available: Ask' with no specific move-in or list date given.",
+      "unknowns": "No dated 'listed' figure was available for Signal Hill (availability shown only as 'Available: Ask'), so no days-on-market number could be sourced for this or any other Friedlam community checked."
+    }
+  ]
+}

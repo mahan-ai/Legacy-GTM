@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-14-loop-oct14-b28-listings2",
+ "generated_at": "2026-10-14T16:33:30Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "fa87e60d-100e-4a63-8293-008f9f59541d",
+   "domain": "metrorealtycorp.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model mixed; metrorealtycorp.com/rentals/ (fetched 2026-10-14) shows '22 Alton' Brookline MA 02446, 2 Beds/1 Bath, tagged 'No Fee Metro Exclusive', among the firm's own exclusive inventory. Zillow's page for 22 Alton Ct #1A, Brookline, MA 02446 shows Price history: 9/1/2026 'Listed for rent' $4,250 -- only one price-history row, so days = Oct 14 minus Sep 1 = 43 days, which is under the 70-day cap and not the 'days on Zillow' counter."
+  },
+  {
+   "scope": "account",
+   "account_id": "fa87e60d-100e-4a63-8293-008f9f59541d",
+   "domain": "metrorealtycorp.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_name",
+   "value": "22 Alton Ct",
+   "source_url": "https://www.zillow.com/homes/22-Alton-Brookline,-MA-02446_rb/",
+   "evidence": "Tagged 'No Fee Metro Exclusive' on metrorealtycorp.com/rentals (Metro Realty Corp.'s own listing search tool), listed as '22 Alton, Brookline MA 02446, 2 Beds, 1 Bath' -- matches the Zillow unit 22 Alton Ct #1A, Brookline, MA 02446 on address, city, bed/bath count. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "fa87e60d-100e-4a63-8293-008f9f59541d",
+   "domain": "metrorealtycorp.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_days",
+   "value": "43",
+   "source_url": "https://www.zillow.com/homes/22-Alton-Brookline,-MA-02446_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-14 minus listed 2026-09-01"
+  }
+ ]
+}

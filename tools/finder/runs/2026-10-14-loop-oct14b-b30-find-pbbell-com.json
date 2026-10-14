@@ -1,0 +1,383 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-pbbell-com",
+ "label": "loop-oct14b-b30-find-pbbell-com",
+ "started": "2026-10-14T15:49:27Z",
+ "ended": "2026-10-14T15:51:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.115
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.459
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:pbbell.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 43.292
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.06
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:pbbell.com:ACwAAAYHJwIBFav51pATIpmu2D-1ETHVKzSiWak",
+     "reason": "label:not_target",
+     "detail": "EVP Investments "
+    },
+    {
+     "id": "li:pbbell.com:ACwAAA5781cB0mhceTWsxdfKIolAiBI_A__1zzc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "li:pbbell.com:ACwAAAYkCN8BD7brSYcFvT7BRberkrREMw44c_8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pbbell.com:ACwAABuHwvkB_F4Kuy1l3DpllDtAA9ZLT9qNppM",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "li:pbbell.com:ACwAABCKYnwBXI1u4lBp23CCcB_vFk5uSdGQcPA",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development & Construction"
+    },
+    {
+     "id": "li:pbbell.com:ACwAAAiUSE8B47fFZEnpbMFMjrziSlHLjU3AcdU",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:pbbell.com:chapinbell",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:pbbell.com:keagan-huerta",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Investments"
+    },
+    {
+     "id": "web:pbbell.com:angela-hood",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development & Construction"
+    },
+    {
+     "id": "web:pbbell.com:jen-santiago",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pbbell.com:jennifer-grant",
+     "reason": "label:not_target",
+     "detail": "Vice President, Accounting"
+    },
+    {
+     "id": "web:pbbell.com:angela-marotta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pbbell.com:jodi-silva",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pbbell.com:georgia-eatherton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pbbell.com:mayra-martinez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pbbell.com:laura-menees",
+     "reason": "label:not_target",
+     "detail": "Technology Director"
+    },
+    {
+     "id": "web:pbbell.com:casey-hale",
+     "reason": "label:not_target",
+     "detail": "Maintenance Director"
+    },
+    {
+     "id": "web:pbbell.com:kristina-rauscher",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:pbbell.com:matt-dixon",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and Development"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pbbell.com:ACwAABlha4YBebf4UAqF0_DCOlwipQrJGb4H-AA",
+     "reason": "label:company_mismatch",
+     "detail": "The P.B. Bell Companies"
+    },
+    {
+     "id": "li:pbbell.com:ACwAABlha4YBebf4UAqF0_DCOlwipQrJGb4H-AA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pbbell.com:ACwAAA3SIccBQQf3qO-tx20MPaSGS4mQjb5OxTY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pbbell.com:ACwAABJ2_kYBPLiA14SkL4qWO1wsdO1HUorc9MI",
+     "reason": "label:company_mismatch",
+     "detail": "The P.B. Bell Companies"
+    },
+    {
+     "id": "li:pbbell.com:ACwAABJ2_kYBPLiA14SkL4qWO1wsdO1HUorc9MI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pbbell.com:ACwAAATonl8BibHd1vZ2cvc97KIQphn8XZl669M",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:pbbell.com:ACwAAAgbaz4By0W4KIrv2MCQhjL6a2JdmZzubzo",
+     "reason": "label:company_mismatch",
+     "detail": "P.B. Bell Companies"
+    },
+    {
+     "id": "li:pbbell.com:ACwAAAgbaz4By0W4KIrv2MCQhjL6a2JdmZzubzo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:pbbell.com:michelle-jenson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 39.309
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:pbbell.com:michelle-jenson",
+     "reason": "merge:duplicate",
+     "detail": "li:pbbell.com:ACwAAA3SIccBQQf3qO-tx20MPaSGS4mQjb5OxTY"
+    },
+    {
+     "id": "web:pbbell.com:justin-steltenpohl",
+     "reason": "merge:duplicate",
+     "detail": "li:pbbell.com:ACwAAAGoL0ABruPWDYn9pGKbi8i44atPjxjMUDY"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0625,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001374,
+  "total_usd": 0.0639,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0639,
+  "usd_per_person": 0.0053
+ },
+ "timings": {
+  "total_seconds": 100.236,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.115,
+   "linkedin": 17.459,
+   "website": 43.292,
+   "extract": 0.06,
+   "label": 39.309,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-pbbell-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-pbbell-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0639,
+   "by_kind": {
+    "persona_profile": 0.0625,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000633,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pbbell.com",
+    "record_id": "61e4c0bf-5848-4170-84fc-88f31f82d71c",
+    "identity": {
+     "attio_name": "P.B. Bell",
+     "site_name": "P.B. Bell",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-p-b--bell-companies",
+     "linkedin": "https://www.linkedin.com/company/the-p-b--bell-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://pbbell.com/our-team/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 9,
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-pbbell-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

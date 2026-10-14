@@ -1,0 +1,341 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-livekorman-com",
+ "label": "loop-oct14-b28-find-livekorman-com",
+ "started": "2026-10-14T15:00:20Z",
+ "ended": "2026-10-14T15:01:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.079
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 21.414
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.288
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 30,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:livekorman.com:ACwAACf4qTYBI7DL2EcskseGQH_aFbogq5Qmbpw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:livekorman.com:ACwAABr3ONoBMxFUN57QMdBpBIP3tJWnKfhC4Y4",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:livekorman.com:ACwAAAeF_XkBkYEaNe9dIqhxwp8Mqfv4Gr_Y3Wk",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "li:livekorman.com:ACwAAAI1F9oBQcV_1RSUHrW-MmE9koyABQrTtdE",
+     "reason": "label:not_target",
+     "detail": "Operations Controller"
+    },
+    {
+     "id": "li:livekorman.com:ACwAAAFyvsIB2kNI-xCWfm3Mslw6iNeKNptVIYA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:livekorman.com:dylan-korman",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "web:livekorman.com:tyler-korman",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:livekorman.com:aggie-shields",
+     "reason": "label:not_target",
+     "detail": "Assistant Treasurer"
+    },
+    {
+     "id": "web:livekorman.com:sandra-czerpak",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:livekorman.com:noreen-cassidy",
+     "reason": "label:not_target",
+     "detail": "Operations Controller"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:livekorman.com:ACwAAABlKiMBetm5uQueeLkJRyhYCGIxaBj3IBo",
+     "reason": "label:company_mismatch",
+     "detail": "Korman Residential"
+    },
+    {
+     "id": "li:livekorman.com:ACwAAABlKiMBetm5uQueeLkJRyhYCGIxaBj3IBo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:livekorman.com:ACwAAAOWcpkBF_ITpbkbYJLmmcNwwdXpdzpCwmw",
+     "reason": "label:company_mismatch",
+     "detail": "Korman Residential"
+    },
+    {
+     "id": "li:livekorman.com:ACwAAAOWcpkBF_ITpbkbYJLmmcNwwdXpdzpCwmw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:livekorman.com:ACwAAAxJ76UBtrLPfBxhL6e-k0QY6a9PocPm_qk",
+     "reason": "label:company_mismatch",
+     "detail": "Korman Residential at River Chase"
+    },
+    {
+     "id": "li:livekorman.com:ACwAAAxJ76UBtrLPfBxhL6e-k0QY6a9PocPm_qk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:livekorman.com:ACwAAAmL0acB38nA3JacvuQCIQGa-mIhGzbAUls",
+     "reason": "label:company_mismatch",
+     "detail": "Korman Residential"
+    },
+    {
+     "id": "li:livekorman.com:ACwAAAmL0acB38nA3JacvuQCIQGa-mIhGzbAUls",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:livekorman.com:ACwAAAi_ylQBgVaZYbZK16t-j1xh7fLoo0H9IVA",
+     "reason": "label:company_mismatch",
+     "detail": "Korman Residential"
+    },
+    {
+     "id": "li:livekorman.com:ACwAAAi_ylQBgVaZYbZK16t-j1xh7fLoo0H9IVA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.59
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "web:livekorman.com:james-korman",
+     "reason": "merge:duplicate",
+     "detail": "li:livekorman.com:ACwAAABlKiMBetm5uQueeLkJRyhYCGIxaBj3IBo"
+    },
+    {
+     "id": "web:livekorman.com:john-korman",
+     "reason": "merge:duplicate",
+     "detail": "li:livekorman.com:ACwAAAJR8bsBJJ9XTxr9YHna1K1chx0JRMUSAG4"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0725,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000553,
+  "total_usd": 0.0731,
+  "accounts_searched": 1,
+  "people": 18,
+  "usd_per_account": 0.0731,
+  "usd_per_person": 0.0041
+ },
+ "timings": {
+  "total_seconds": 74.386,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.079,
+   "linkedin": 21.414,
+   "website": 34.288,
+   "extract": 0.013,
+   "label": 18.59,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-livekorman-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-livekorman-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0731,
+   "by_kind": {
+    "persona_profile": 0.0725,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000267,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "livekorman.com",
+    "record_id": "eef3eadf-ba79-443e-9637-aaf55340e5d6",
+    "identity": {
+     "attio_name": "Korman Residential Properties",
+     "site_name": "Live Korman",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/korman-residential",
+     "linkedin": "https://www.linkedin.com/company/korman-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 21
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://livekorman.com/executive-team/"
+    ],
+    "people_found": 18,
+    "people_banked": 18,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 10
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 18,
+   "banked": 18,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 10
+  },
+  "found_via_counts": {
+   "linkedin": 14,
+   "linkedin, website": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-livekorman-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

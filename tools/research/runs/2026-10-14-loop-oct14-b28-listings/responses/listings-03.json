@@ -1,0 +1,115 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "f653136d-f46b-4a14-a8e6-7863cef494e6",
+      "domain": "farosproperties.com",
+      "name": "Faros Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.farosproperties.com/portfolio/residential",
+      "category": "no_days",
+      "listing": {
+        "name": "a unit at Belmont Crossing Apartment Homes",
+        "address_full": "269 Highway 138, Riverdale, GA 30274",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.farosproperties.com/portfolio/residential",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Belmont Crossing Apartment Homes is listed on Faros Properties' own residential portfolio page (farosproperties.com/portfolio/residential) as one of its owned/operated apartment communities."
+      },
+      "evidence": "Faros Properties is a vertically integrated owner/developer/operator; its residential portfolio page lists several owned apartment communities (Belmont Crossing, Carson Street Commons, City View Apartments, The Foundry Duluth, Park View Apartments, Park 35) with no per-unit 'days on market' data available anywhere on the community pages.",
+      "unknowns": "Could not confirm a specific currently-vacant unit number or price at any community; Faros' site shows the communities as a portfolio, not a live per-unit availability feed with dates."
+    },
+    {
+      "account_id": "f589fd16-bc3d-4b22-b4ca-417e0f63a140",
+      "domain": "desertrealtylv.com",
+      "name": "Desert Realty",
+      "listing_model": "per-address",
+      "live_listings": 24,
+      "feed_url": "https://desertrealtylv.com/property-search",
+      "category": "no_days",
+      "listing": {
+        "name": "4945 Kell Lane #2",
+        "address_full": "4945 Kell Ln #2, Las Vegas, NV 89115",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homes/4945-Kell-Lane-2-Las-Vegas,-NV-89115_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Desert Realty's own property-search page (desertrealtylv.com/property-search) today, which the site presents as their current rental portfolio for Las Vegas/Henderson/North Las Vegas."
+      },
+      "evidence": "Desert Realty's property-search page listed 24 addresses today (e.g. 4945 Kell Lane #2 89115, 229 Circle Drive 89101, 8027 Sapphire Cove Ave 89117). Zillow's listing page for 4945 Kell Ln #2 had no price history / rental listing data (price shown as 'Unknown'), and the other two checked (229 Circle Dr, 8027 Sapphire Cove Ave) resolved to general Zestimate pages with no 'Listed for rent' row, so no explicit days-on-market figure could be sourced for any of the three checked.",
+      "unknowns": "Could not get an explicit days/listed-date for any of the 3 addresses checked against Zillow (no rental price-history data surfaced); did not check the remaining ~21 addresses given the per-account call budget."
+    },
+    {
+      "account_id": "f760f9bc-108f-4586-a594-3b914913d567",
+      "domain": "gcremn.com",
+      "name": "GC Real Estate Partners",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://gcremn.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Falconshire 2 Bedroom at Falconshire Apartments",
+        "address_full": "150 Main Street #303, Foley, MN 56329",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://gcremn.appfolio.com/listings/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on GC Real Estate Partners' own AppFolio listings feed (gcremn.appfolio.com/listings/listings), which carries the GC Real Estate Partners branding and links from gcremn.com."
+      },
+      "evidence": "GC Real Estate Partners manages a portfolio of named apartment communities (Falconshire Apartments, Bethel Gardens, Fox Run, The Preserve at Pintail Ponds, Bright River, Mayhew, etc.) across MN/ND, all surfaced through their AppFolio feed with 'Available <date>' fields but no explicit days-on-market or days-listed figure anywhere.",
+      "unknowns": "No per-unit days-on-market data exists on the AppFolio feed or gcremn.com/availability; could not source a dated days figure for any unit."
+    },
+    {
+      "account_id": "f777f54b-3454-4266-b4eb-3ca0dcdba466",
+      "domain": "tenantplanet.com",
+      "name": "Tenant Planet",
+      "listing_model": "per-address",
+      "live_listings": 15,
+      "feed_url": "https://tenantplanet.appfolio.com/listings/",
+      "category": "no_days",
+      "listing": {
+        "name": "1076 14th St Unit 02",
+        "address_full": "1076 14th St Unit 02, Oakland, CA 94607",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://tenantplanet.appfolio.com/listings/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Tenant Planet's own AppFolio rental-listings feed (tenantplanet.appfolio.com/listings/), linked from tenantplanet.com/vacancies."
+      },
+      "evidence": "Tenant Planet (California landlord-management company) runs its own AppFolio feed showing ~15 live per-address rentals across the Bay Area and San Diego County (e.g. 1440 Noe St #3 San Francisco, 1076 14th St #02 Oakland, 50 Paulding St #01 San Francisco, 3277 Olive St #02 Lemon Grove), each marked 'Available Now' or a future move-in date, but no listing shows an explicit days-on-market number or a listed date to compute days from.",
+      "unknowns": "Could not determine which of the ~15 listed units is oldest, or get a days/listed-date figure for any of them, within the per-account call budget; did not cross-check Zillow/Zumper/HotPads for these addresses."
+    },
+    {
+      "account_id": "f8618d1c-9d9e-49cf-9b3e-f0e59b0d6cfa",
+      "domain": "vikingresidential.net",
+      "name": "Viking Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://vikingresidential.net/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1 Bedroom/1 Bath unit (1-106) at Stonybrook Apartments",
+        "address_full": "Stonybrook Apartments, Deptford, NJ 08096",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartmenthomeliving.com/apartment-finder/Stonybrook-Apartments-Deptford-NJ-08096-1110135",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Stonybrook Apartments is named on Viking Residential's own site (vikingresidential.net) as one of its New Jersey communities, and the apartmenthomeliving.com listing page states the community is 'professionally managed by Viking Residential' and shows unit 1-106 as Available Now."
+      },
+      "evidence": "Viking Residential is a multifamily apartment-community operator (2,500 units, Philadelphia Metro area) with communities listed on vikingresidential.net (Sterling Glen, Stonybrook, Northgate Village, Amity Garden, Eastgate, Governor Sproul, The Commons at Fallsington, The Wexford, Wellington Woods). Stonybrook's third-party listing page shows unit 1-106 (1BR/1BA) 'Available Now', but no days-on-market figure exists anywhere since Viking has no per-unit days data on its own site.",
+      "unknowns": "Viking Residential's own site has no live per-unit availability feed with dates; days figure sourced nowhere for any community."
+    }
+  ]
+}

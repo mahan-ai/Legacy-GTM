@@ -1,0 +1,327 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b27-find-mgmpmi-com",
+ "label": "loop-oct14-b27-find-mgmpmi-com",
+ "started": "2026-10-14T14:55:41Z",
+ "ended": "2026-10-14T14:56:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.927
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 19.698
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.198
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "xr:mgmpmi.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "COGIC / Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.023
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:mgmpmi.com:ACwAADX-Fk0BbtM5ekw4siWXa8X8vWc1x75lDjc",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:mgmpmi.com:tiffany-leatherwood",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:jermel-garland",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:sue-clauson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:roslyn-dunn",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:erica-watkins",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:niki-pratt",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:lakenya-dow",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:shanda-elzie",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:jody-russell",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:casandra-blackwell",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:tammy-hamman",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:audrey-negron",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:kourtnei-hamer",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mgmpmi.com:tieon-obannon",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mgmpmi.com:ACwAAA_F__4Bnp7YIoY8KD5gnipDjQCJP3dnb1U",
+     "reason": "label:company_mismatch",
+     "detail": "MGM Property MGMT"
+    },
+    {
+     "id": "li:mgmpmi.com:ACwAAA_F__4Bnp7YIoY8KD5gnipDjQCJP3dnb1U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.045
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:mgmpmi.com:ACwAAGtf6owBYgs4K4hXHlSK8pV4Hd9LDt6sxfU",
+     "reason": "merge:duplicate",
+     "detail": "li:mgmpmi.com:ACwAAGo54yYBsKTn1vM26XtOaGbXVvr-JXIwgk8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mgmpmi.com:ACwAAGtf6owBYgs4K4hXHlSK8pV4Hd9LDt6sxfU",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:mgmpmi.com:ACwAAGo54yYBsKTn1vM26XtOaGbXVvr-JXIwgk8"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000647,
+  "total_usd": 0.0331,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0331,
+  "usd_per_person": 0.011
+ },
+ "timings": {
+  "total_seconds": 68.891,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.927,
+   "linkedin": 19.698,
+   "website": 41.198,
+   "extract": 0.023,
+   "label": 7.045,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-mgmpmi-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-mgmpmi-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0331,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 9.8e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mgmpmi.com",
+    "record_id": "e7724e00-8a35-46f0-b48c-eb1dfa4d789f",
+    "identity": {
+     "attio_name": "Mgm Property Management, L.l.c",
+     "site_name": "MGM Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mgm-property-management-l.l.c.",
+     "linkedin": "https://www.linkedin.com/company/mgm-property-management-l.l.c.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/mgm-property-management-l.l.c",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://mgmpmi.com/team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-mgmpmi-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

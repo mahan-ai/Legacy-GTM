@@ -1,0 +1,446 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-hmrproperties-com",
+ "label": "loop-oct14b-b30-find-hmrproperties-com",
+ "started": "2026-10-14T15:49:23Z",
+ "ended": "2026-10-14T15:51:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.904
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:hmrproperties.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 22.79
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 57.435
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:hmrproperties.com:0",
+     "reason": "extract:site_email",
+     "detail": "evega@hmrproperties.com"
+    },
+    {
+     "id": "xr:hmrproperties.com:1",
+     "reason": "extract:site_email",
+     "detail": "gbragg@hmrproperties.com"
+    },
+    {
+     "id": "xr:hmrproperties.com:2",
+     "reason": "extract:site_email",
+     "detail": "gbeher@hmrproperties.com"
+    },
+    {
+     "id": "xr:hmrproperties.com:3",
+     "reason": "extract:site_email",
+     "detail": "lweaver@hmrproperties.com"
+    },
+    {
+     "id": "xr:hmrproperties.com:4",
+     "reason": "extract:site_email",
+     "detail": "jpodloski@hmrproperties.com"
+    },
+    {
+     "id": "xr:hmrproperties.com:5",
+     "reason": "extract:site_email",
+     "detail": "tleonard@hmrproperties.com"
+    }
+   ],
+   "seconds": 0.035
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:hmrproperties.com:ACwAAAMBtn4BXwJt8fMIN8PdXwFwvaAy_AI9Fl4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAANMVi4Ba_e533FC_z-qgmi2Kr9xmknBw6A",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAAJnD_gBMXBxdVxzyPY8yFVEszBbV6lKJ-A",
+     "reason": "label:not_target",
+     "detail": "Corporate Operations Coordinator"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAA3HlwYBOAzwy3uJOxpQM2EPzGsuOoIy2vI",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAABs3bQgBmiAtLXdD6WHtDoqaRoZ5E6Sj6NE",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAEOHBeMBujY7rElfuWUQo1eiAN9QOIiz7ek",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAAgSI_8Bfei3JDypJpEQbsZKEEF1so74DB8",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAAh41XEBgd2Z66ei_OXXj9VGbKxV0KZOdek",
+     "reason": "label:not_target",
+     "detail": "VP Training & Marketing"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAACsXiLYB2vR0rilkBN6oag_Qupl_nfQbzwY",
+     "reason": "label:franchise_owner",
+     "detail": "Independent Business Owner"
+    },
+    {
+     "id": "web:hmrproperties.com:elaine-vega",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance"
+    },
+    {
+     "id": "web:hmrproperties.com:gordon-beher",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:hmrproperties.com:latoya-weaver",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hmrproperties.com:jackie-podloski",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:hmrproperties.com:richard-pierce",
+     "reason": "label:not_current",
+     "detail": "Founder and President Emeritus"
+    },
+    {
+     "id": "web:hmrproperties.com:nancy-reno",
+     "reason": "label:not_target",
+     "detail": "Vice President, Marketing & Training"
+    },
+    {
+     "id": "web:hmrproperties.com:enid-berrios",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hmrproperties.com:wanda-rubin",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hmrproperties.com:ACwAAAJQhgoBTROplT5IzUcnqE9k8loq4NhtDHA",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Management Resources, Inc."
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAAJQhgoBTROplT5IzUcnqE9k8loq4NhtDHA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAAiuCDYB_NE6Svo9LVevb8r48lUeGK9NuHM",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Management Resources, Inc"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAAiuCDYB_NE6Svo9LVevb8r48lUeGK9NuHM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAAyIKjEBkdrp9KZIcwJyEAKip7lJBweYaPk",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Resources Corporation"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAAyIKjEBkdrp9KZIcwJyEAKip7lJBweYaPk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAAPuUAUBqbx4yH945ErDOeb80M7to8OfEeE",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Management Resources"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAAPuUAUBqbx4yH945ErDOeb80M7to8OfEeE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAA9HjDQBMLLcMs2UgPGyqYTtQ9ShwhGN970",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Management Resources, Inc."
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAA9HjDQBMLLcMs2UgPGyqYTtQ9ShwhGN970",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAABJ4TlEBmUpSeAYZVgjZRvjLjxQZAGqL9I0",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Management Resources, Inc."
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAABJ4TlEBmUpSeAYZVgjZRvjLjxQZAGqL9I0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAAHL3rsBF7jUKV6_N52BW7Q0onBXSNPZ3Aw",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Management Resources, Inc."
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAAHL3rsBF7jUKV6_N52BW7Q0onBXSNPZ3Aw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAA1R0DgBOAyGCclSkpyTMTEFcVEIn3W7jSY",
+     "reason": "label:company_mismatch",
+     "detail": "Silver Street Development Corporation"
+    },
+    {
+     "id": "li:hmrproperties.com:ACwAAA1R0DgBOAyGCclSkpyTMTEFcVEIn3W7jSY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 26.686
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:hmrproperties.com:george-bragg",
+     "reason": "merge:duplicate",
+     "detail": "li:hmrproperties.com:ACwAAAJQhgoBTROplT5IzUcnqE9k8loq4NhtDHA"
+    },
+    {
+     "id": "web:hmrproperties.com:trish-leonard",
+     "reason": "merge:duplicate",
+     "detail": "li:hmrproperties.com:ACwAAAHL3rsBF7jUKV6_N52BW7Q0onBXSNPZ3Aw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hmrproperties.com:ACwAAAHL3rsBF7jUKV6_N52BW7Q0onBXSNPZ3Aw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHL3rsBF7jUKV6_N52BW7Q0onBXSNPZ3Aw -> https://www.linkedin.com/in/trish-leonard-38973711"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0625,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001112,
+  "total_usd": 0.0706,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0706,
+  "usd_per_person": 0.0088
+ },
+ "timings": {
+  "total_seconds": 108.85,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.904,
+   "linkedin": 22.79,
+   "website": 57.435,
+   "extract": 0.035,
+   "label": 26.686,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-hmrproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-hmrproperties-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-hmrproperties-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0706,
+   "by_kind": {
+    "persona_profile": 0.0625,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000438,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hmrproperties.com",
+    "record_id": "61ca9776-d7b7-4d41-9d16-f37da78d1ade",
+    "identity": {
+     "attio_name": "HMR Properties",
+     "site_name": "HMR Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/housing-management-resources-inc",
+     "linkedin": "https://www.linkedin.com/company/housing-management-resources-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.hmrproperties.com/",
+     "https://www.hmrproperties.com/executive-team/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 6,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-hmrproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

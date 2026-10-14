@@ -1,0 +1,70 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-14-loop-oct14-b27-listings2-listings-ingest",
+ "label": "loop-oct14-b27-listings2-listings-ingest",
+ "started": "2026-10-14T16:28:29Z",
+ "ended": "2026-10-14T16:28:29Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-14-loop-oct14-b27-listings2",
+  "today": "2026-10-14",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-14-loop-oct14-b27-listings2-facts.json",
+  "facts_written": 7,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 2,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "f1330628-c859-4e5b-8757-0c5f48a8ca13",
+    "domain": "weinsdevelopment.com",
+    "name": "Weins Development Group",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "f271a406-d159-414a-bd0c-8ea1eb0b5460",
+    "domain": "capital-rev.com",
+    "name": "Capital Real Estate Ventures, Inc.",
+    "listing_model": "mixed",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "f2b25a46-94a9-4521-a0b7-7ab51dec6429",
+    "domain": "tctproperties.com",
+    "name": "TCT Property Management Services",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

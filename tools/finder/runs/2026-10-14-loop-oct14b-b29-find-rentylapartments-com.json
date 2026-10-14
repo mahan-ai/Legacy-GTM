@@ -1,0 +1,309 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-rentylapartments-com",
+ "label": "loop-oct14b-b29-find-rentylapartments-com",
+ "started": "2026-10-14T15:46:46Z",
+ "ended": "2026-10-14T15:47:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.223
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.217
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.76
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.026
+  },
+  {
+   "name": "label",
+   "arrived": 28,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "li:rentylapartments.com:ACwAAABi1UwBr_KItm_xvrN_kEbhxyV0kkPs-ho",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "li:rentylapartments.com:ACwAACY0JsQBZOgX7q6el_pvi2RKyPxThDNKXJA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentylapartments.com:ACwAAEeVdBwBwti3fj4hzYNQ4lnqYidX7-98JTE",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:rentylapartments.com:steven-branch",
+     "reason": "label:not_target",
+     "detail": "Director of Strategic Marketing & Sales Development"
+    },
+    {
+     "id": "web:rentylapartments.com:ashley-cardona",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:rentylapartments.com:haley-carlin",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentylapartments.com:ACwAAAVzkjMBisdILthnFgtCqIUV9UEyd-Tw6uI",
+     "reason": "label:company_mismatch",
+     "detail": "Rentyl Apartments"
+    },
+    {
+     "id": "li:rentylapartments.com:ACwAAAVzkjMBisdILthnFgtCqIUV9UEyd-Tw6uI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentylapartments.com:ACwAAAufi54BlCiaelzIonk08gGroO7u2AhEx_g",
+     "reason": "label:company_mismatch",
+     "detail": "Rentyl Apartments"
+    },
+    {
+     "id": "li:rentylapartments.com:ACwAAAufi54BlCiaelzIonk08gGroO7u2AhEx_g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 5.811
+  },
+  {
+   "name": "merge",
+   "arrived": 22,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "web:rentylapartments.com:daimy-alvarez",
+     "reason": "merge:duplicate",
+     "detail": "li:rentylapartments.com:ACwAAAVzkjMBisdILthnFgtCqIUV9UEyd-Tw6uI"
+    },
+    {
+     "id": "web:rentylapartments.com:ellie-norton",
+     "reason": "merge:duplicate",
+     "detail": "li:rentylapartments.com:ACwAAAufi54BlCiaelzIonk08gGroO7u2AhEx_g"
+    },
+    {
+     "id": "li:rentylapartments.com:ACwAAGo7xnUBCrKtfogBZ9MsjMOPmgTTh4uoa4g",
+     "reason": "merge:duplicate",
+     "detail": "li:rentylapartments.com:ACwAADvsFA0BLCPVIF77O8y4GCkObb8EFUF7AYE"
+    },
+    {
+     "id": "web:rentylapartments.com:tamara-williamson",
+     "reason": "merge:duplicate",
+     "detail": "li:rentylapartments.com:ACwAACoSusMBc8y65rJScc5-NI-C3i-RKBX8I5M"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentylapartments.com:ACwAAGo7xnUBCrKtfogBZ9MsjMOPmgTTh4uoa4g",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rentylapartments.com:ACwAADvsFA0BLCPVIF77O8y4GCkObb8EFUF7AYE"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0675,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000474,
+  "total_usd": 0.068,
+  "accounts_searched": 1,
+  "people": 18,
+  "usd_per_account": 0.068,
+  "usd_per_person": 0.0038
+ },
+ "timings": {
+  "total_seconds": 69.037,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.223,
+   "linkedin": 34.217,
+   "website": 28.76,
+   "extract": 0.026,
+   "label": 5.811,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-rentylapartments-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-rentylapartments-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.068,
+   "by_kind": {
+    "persona_profile": 0.0675,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000102,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rentylapartments.com",
+    "record_id": "b2d13bff-1051-43f5-8f70-f7cb99864d4d",
+    "identity": {
+     "attio_name": "Rentyl Apartments & Homes",
+     "site_name": "Rentyl Apartments & Homes",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rentyl-apartments",
+     "linkedin": "https://www.linkedin.com/company/rentyl-apartments",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rentylapartments.com/about/"
+    ],
+    "people_found": 18,
+    "people_banked": 18,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 6,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 18,
+   "banked": 18,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 6,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 3,
+   "linkedin": 12
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-rentylapartments-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

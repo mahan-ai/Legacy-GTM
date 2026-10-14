@@ -1,0 +1,582 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-costelloco-com",
+ "label": "loop-oct14b-b30-find-costelloco-com",
+ "started": "2026-10-14T15:47:49Z",
+ "ended": "2026-10-14T15:49:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.352
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:costelloco.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/costello-property-management)"
+    }
+   ],
+   "seconds": 23.047
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 79.461
+  },
+  {
+   "name": "extract",
+   "arrived": 36,
+   "passed": 36,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:costelloco.com:0",
+     "reason": "extract:site_email",
+     "detail": "jfranken@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:1",
+     "reason": "extract:site_email",
+     "detail": "jbrooks@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:3",
+     "reason": "extract:site_email",
+     "detail": "bmogen@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:4",
+     "reason": "extract:site_email",
+     "detail": "jvilhauer@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:5",
+     "reason": "extract:site_email",
+     "detail": "jschaefer@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:6",
+     "reason": "extract:site_email",
+     "detail": "jchristopherson@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:8",
+     "reason": "extract:site_email",
+     "detail": "palexander@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:9",
+     "reason": "extract:site_email",
+     "detail": "plasnetski@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:10",
+     "reason": "extract:site_email",
+     "detail": "abruske@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:11",
+     "reason": "extract:site_email",
+     "detail": "deven@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:12",
+     "reason": "extract:site_email",
+     "detail": "jsmith@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:14",
+     "reason": "extract:site_email",
+     "detail": "lkranz@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:15",
+     "reason": "extract:site_email",
+     "detail": "lvraspir@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:16",
+     "reason": "extract:site_email",
+     "detail": "mrichter@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:17",
+     "reason": "extract:site_email",
+     "detail": "dnawrocki@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:18",
+     "reason": "extract:site_email",
+     "detail": "sgiegling@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:19",
+     "reason": "extract:site_email",
+     "detail": "ttaylor@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:20",
+     "reason": "extract:site_email",
+     "detail": "brosemore@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:21",
+     "reason": "extract:site_email",
+     "detail": "gschartz@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:22",
+     "reason": "extract:site_email",
+     "detail": "hdube@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:23",
+     "reason": "extract:site_email",
+     "detail": "hschreiber@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:24",
+     "reason": "extract:site_email",
+     "detail": "klilly@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:25",
+     "reason": "extract:site_email",
+     "detail": "kfrancis@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:26",
+     "reason": "extract:site_email",
+     "detail": "phoffard@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:27",
+     "reason": "extract:site_email",
+     "detail": "syorke@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:28",
+     "reason": "extract:site_email",
+     "detail": "tluden@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:29",
+     "reason": "extract:site_email",
+     "detail": "tmehrer@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:30",
+     "reason": "extract:site_email",
+     "detail": "tdahl@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:31",
+     "reason": "extract:site_email",
+     "detail": "jwesthoff@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:32",
+     "reason": "extract:site_email",
+     "detail": "clunstra@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:33",
+     "reason": "extract:site_email",
+     "detail": "cferrie@costelloco.com"
+    },
+    {
+     "id": "xr:costelloco.com:34",
+     "reason": "extract:site_email",
+     "detail": "ldunn@costelloco.com"
+    }
+   ],
+   "seconds": 0.068
+  },
+  {
+   "name": "label",
+   "arrived": 39,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:costelloco.com:ACwAAAFkYr4BkW5Nr5LwC8bEsZYAjAJrQbiFqD8",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development & Management"
+    },
+    {
+     "id": "li:costelloco.com:ACwAABUTHDEBdZfHNe5-qpNiQA0re9iVCqex4GI",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager "
+    },
+    {
+     "id": "web:costelloco.com:bonnie-mogen",
+     "reason": "label:not_target",
+     "detail": "Director of Costello Development & Investments, LLC"
+    },
+    {
+     "id": "web:costelloco.com:jim-schaefer",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:costelloco.com:joan-christopherson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:costelloco.com:jenny-hanssen",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller for Costello Companies"
+    },
+    {
+     "id": "web:costelloco.com:pam-alexander",
+     "reason": "label:not_target",
+     "detail": "Payroll Coordinator"
+    },
+    {
+     "id": "web:costelloco.com:penny-lasnetski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:costelloco.com:ashley-bruske",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:costelloco.com:deb-even",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:costelloco.com:jared-smith",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:costelloco.com:kristi-slackmiller",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:costelloco.com:linda-kranz",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:costelloco.com:lisa-vraspir",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:costelloco.com:michele-richter",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:costelloco.com:doug-nawrocki",
+     "reason": "label:not_target",
+     "detail": "Assistant Regional Manager"
+    },
+    {
+     "id": "web:costelloco.com:sandy-giegling",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:costelloco.com:trisha-taylor",
+     "reason": "label:not_target",
+     "detail": "Senior Manager for Community Accounting"
+    },
+    {
+     "id": "web:costelloco.com:brianna-rosemore",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:costelloco.com:gayle-schartz",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:costelloco.com:heather-dube",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:costelloco.com:heather-schreiber",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:costelloco.com:kara-lilly",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:costelloco.com:kyle-francis",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:costelloco.com:pam-hoffard",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:costelloco.com:susan-yorke",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:costelloco.com:theresa-luden",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:costelloco.com:tera-mehrer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:costelloco.com:tasha-dahl",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:costelloco.com:julie-westhoff",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:costelloco.com:colleen-lunstra",
+     "reason": "label:title_noise",
+     "detail": "Building Manager/Assistant to Accounting"
+    },
+    {
+     "id": "web:costelloco.com:connie-ferrie",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:costelloco.com:lori-dunn",
+     "reason": "label:not_target",
+     "detail": "Special Projects Coordinator"
+    },
+    {
+     "id": "web:costelloco.com:laura-sieverding",
+     "reason": "label:not_target",
+     "detail": "Director of Finance, Costello Companies"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:costelloco.com:ACwAABEVHTIBMT-AYATDQmjh93h240fz2V3u-vc",
+     "reason": "label:company_mismatch",
+     "detail": "Costello Property Services"
+    },
+    {
+     "id": "li:costelloco.com:ACwAABEVHTIBMT-AYATDQmjh93h240fz2V3u-vc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:costelloco.com:joan-franken",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:costelloco.com:scott-michaeldunn",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.59
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001296,
+  "total_usd": 0.0358,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0358,
+  "usd_per_person": 0.0072
+ },
+ "timings": {
+  "total_seconds": 127.518,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.352,
+   "linkedin": 23.047,
+   "website": 79.461,
+   "extract": 0.068,
+   "label": 21.59,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-costelloco-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-costelloco-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-costelloco-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0358,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "exa_company": 0.007,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.00038,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "costelloco.com",
+    "record_id": "5e26c3e3-2038-493c-b788-c893db2fe3fc",
+    "identity": {
+     "attio_name": "Costello Companies",
+     "site_name": "Costello Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/costello-property-management",
+     "linkedin": "https://www.linkedin.com/company/costello-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/costello-property-management)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.costelloco.com/about/",
+     "https://www.costelloco.com/contact/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5
+  },
+  "found_via_counts": {
+   "website": 4,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-costelloco-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-tenantplanet-com",
+ "label": "loop-oct14-b28-find-tenantplanet-com",
+ "started": "2026-10-14T15:02:56Z",
+ "ended": "2026-10-14T15:04:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.179
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.453
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:tenantplanet.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 60.273
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "xr:tenantplanet.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Maham / Operations Manager"
+    },
+    {
+     "id": "xr:tenantplanet.com:11",
+     "reason": "extract:incomplete_name",
+     "detail": "Lucas / Leasing Agent"
+    },
+    {
+     "id": "xr:tenantplanet.com:12",
+     "reason": "extract:incomplete_name",
+     "detail": "Jessica / Leasing Agent"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.063
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:tenantplanet.com:lynda-lopez",
+     "reason": "label:not_target",
+     "detail": "Client Services Coordinator"
+    },
+    {
+     "id": "web:tenantplanet.com:umer-farooq",
+     "reason": "label:not_target",
+     "detail": "Maintenance Specialist"
+    },
+    {
+     "id": "web:tenantplanet.com:menahil-javed",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "web:tenantplanet.com:anzar-farooq",
+     "reason": "label:not_target",
+     "detail": "Maintenance Specialist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tenantplanet.com:ACwAAA5ZP68BsDdmxTwUTuQHIjoH3vwxMOqDqpg",
+     "reason": "label:company_mismatch",
+     "detail": "Tenant Planet, Inc. - The Modern Landlords\u2122"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAAA5ZP68BsDdmxTwUTuQHIjoH3vwxMOqDqpg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAAA4FqHkBJF7rjdiCQIY7gFj2EM2vZsM5Re0",
+     "reason": "label:company_mismatch",
+     "detail": "Tenant Planet - The Modern Landlords\u2122"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAAA4FqHkBJF7rjdiCQIY7gFj2EM2vZsM5Re0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAACmCYvsBSJzHR-xliS9koeuBhuZDaJvyCKo",
+     "reason": "label:company_mismatch",
+     "detail": "Tenant Planet, Inc. - The Modern Landlords\u2122"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAACmCYvsBSJzHR-xliS9koeuBhuZDaJvyCKo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAABdS7OMB7fNlwdXQGFmy0btuDxgpuhJFOdc",
+     "reason": "label:company_mismatch",
+     "detail": "Tenant Planet, Inc. - The Modern Landlords\u2122"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAABdS7OMB7fNlwdXQGFmy0btuDxgpuhJFOdc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAAEiL1V8BiQbIQsHwZjuI3TJn3t6kGG22eTQ",
+     "reason": "label:company_mismatch",
+     "detail": "Tenant Planet, Inc. - The Modern Landlords\u2122"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAAEiL1V8BiQbIQsHwZjuI3TJn3t6kGG22eTQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAAD1akm4BkIETNQOm-_StriXs_Oyw5Mkv_z8",
+     "reason": "label:company_mismatch",
+     "detail": "Tenant Planet, Inc. - The Modern Landlords\u2122"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAAD1akm4BkIETNQOm-_StriXs_Oyw5Mkv_z8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAAFyfLG0BZMuE-iNBDb7vvhzujhgk2WvRWHE",
+     "reason": "label:company_mismatch",
+     "detail": "Tenant Planet - The Modern Landlords\u2122"
+    },
+    {
+     "id": "li:tenantplanet.com:ACwAAFyfLG0BZMuE-iNBDb7vvhzujhgk2WvRWHE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.726
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:tenantplanet.com:pedro-hernandez",
+     "reason": "merge:duplicate",
+     "detail": "li:tenantplanet.com:ACwAAA4FqHkBJF7rjdiCQIY7gFj2EM2vZsM5Re0"
+    },
+    {
+     "id": "web:tenantplanet.com:alaina-lindquist",
+     "reason": "merge:duplicate",
+     "detail": "li:tenantplanet.com:ACwAACmCYvsBSJzHR-xliS9koeuBhuZDaJvyCKo"
+    },
+    {
+     "id": "web:tenantplanet.com:anthony-aragon",
+     "reason": "merge:duplicate",
+     "detail": "li:tenantplanet.com:ACwAAFyfLG0BZMuE-iNBDb7vvhzujhgk2WvRWHE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001051,
+  "total_usd": 0.0411,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0411,
+  "usd_per_person": 0.0037
+ },
+ "timings": {
+  "total_seconds": 90.696,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.179,
+   "linkedin": 17.453,
+   "website": 60.273,
+   "extract": 0.063,
+   "label": 10.726,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-tenantplanet-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-tenantplanet-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0411,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000201,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tenantplanet.com",
+    "record_id": "f777f54b-3454-4266-b4eb-3ca0dcdba466",
+    "identity": {
+     "attio_name": "Tenant Planet, Inc.",
+     "site_name": "Tenant Planet",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/tenant-planet-inc.",
+     "linkedin": "https://www.linkedin.com/company/tenant-planet-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/tenant-planet",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.tenantplanet.com/about-us"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 2,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 2,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "linkedin, website": 3,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-tenantplanet-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

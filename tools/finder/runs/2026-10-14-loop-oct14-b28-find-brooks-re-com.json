@@ -1,0 +1,367 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-brooks-re-com",
+ "label": "loop-oct14-b28-find-brooks-re-com",
+ "started": "2026-10-14T15:04:21Z",
+ "ended": "2026-10-14T15:06:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.404
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.889
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 67.564
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:brooks-re.com:1",
+     "reason": "extract:site_email",
+     "detail": "marivi@brooks-re.com"
+    },
+    {
+     "id": "xr:brooks-re.com:2",
+     "reason": "extract:site_email",
+     "detail": "john@brooks-re.com"
+    },
+    {
+     "id": "xr:brooks-re.com:3",
+     "reason": "extract:site_email",
+     "detail": "gardiner@brooks-re.com"
+    },
+    {
+     "id": "xr:brooks-re.com:5",
+     "reason": "extract:site_email",
+     "detail": "nikki@brooks-re.com"
+    },
+    {
+     "id": "xr:brooks-re.com:6",
+     "reason": "extract:site_email",
+     "detail": "crisney@brooks-re.com"
+    },
+    {
+     "id": "xr:brooks-re.com:7",
+     "reason": "extract:site_email",
+     "detail": "elaine@brooks-re.com"
+    },
+    {
+     "id": "xr:brooks-re.com:9",
+     "reason": "extract:site_email",
+     "detail": "michellem@brooks-re.com"
+    },
+    {
+     "id": "xr:brooks-re.com:10",
+     "reason": "extract:site_email",
+     "detail": "melissa@brooks-re.com"
+    }
+   ],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:brooks-re.com:ACwAACqtrnIBHMT1dCnB0k4dZd2z9afCv4g6IGE",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "web:brooks-re.com:david-burks",
+     "reason": "label:not_target",
+     "detail": "Commercial Real Estate Agent"
+    },
+    {
+     "id": "web:brooks-re.com:marivi-garrison",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:brooks-re.com:gardiner-brooks",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:brooks-re.com:beth-hinson",
+     "reason": "label:not_target",
+     "detail": "Commercial Portfolio Manager"
+    },
+    {
+     "id": "web:brooks-re.com:nikki-timmons",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brooks-re.com:crisney-brooks",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:brooks-re.com:elaine-voncannon",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:brooks-re.com:douglas-kendall",
+     "reason": "label:not_target",
+     "detail": "Commercial Real Estate Agent"
+    },
+    {
+     "id": "web:brooks-re.com:michelle-maciel",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "web:brooks-re.com:melissa-sabb",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brooks-re.com:jim-kourmadas",
+     "reason": "label:not_target",
+     "detail": "Commercial Real Estate Agent"
+    },
+    {
+     "id": "web:brooks-re.com:hal-feder",
+     "reason": "label:not_target",
+     "detail": "Commercial Real Estate Agent"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:brooks-re.com:ACwAAAECvZ8BIqe2wyhBvySlxpXOwFaNcHG7lnI",
+     "reason": "label:company_mismatch",
+     "detail": "Coldwell Banker Commercial / Brooks Real Estate"
+    },
+    {
+     "id": "li:brooks-re.com:ACwAAAECvZ8BIqe2wyhBvySlxpXOwFaNcHG7lnI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:brooks-re.com:ACwAAANI5FoB1tcxznrbBsaAtcpD6yl8FjtTrmA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:brooks-re.com:ACwAAAL11ooBTCh164FUSRxZYMtfjf30qGfl5Vs",
+     "reason": "label:company_mismatch",
+     "detail": "Brooks Real Estate, Incorporated"
+    },
+    {
+     "id": "li:brooks-re.com:ACwAAAL11ooBTCh164FUSRxZYMtfjf30qGfl5Vs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:brooks-re.com:john-wilson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.128
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:brooks-re.com:john-wilson",
+     "reason": "merge:duplicate",
+     "detail": "li:brooks-re.com:ACwAAAECvZ8BIqe2wyhBvySlxpXOwFaNcHG7lnI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001171,
+  "total_usd": 0.0362,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0362,
+  "usd_per_person": 0.0072
+ },
+ "timings": {
+  "total_seconds": 111.012,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.404,
+   "linkedin": 15.889,
+   "website": 67.564,
+   "extract": 0.027,
+   "label": 25.128,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-brooks-re-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-brooks-re-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-brooks-re-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0362,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000349,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "brooks-re.com",
+    "record_id": "fafa9568-c997-4a80-b9ee-675cee0f3d4f",
+    "identity": {
+     "attio_name": "Brooks Real Estate",
+     "site_name": "Brooks Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/brooks-real-estate-llc",
+     "linkedin": "https://www.linkedin.com/company/brooks-real-estate-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/9459699",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://brooks-re.com/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-brooks-re-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

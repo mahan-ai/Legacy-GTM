@@ -1,0 +1,334 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b27-find-homeisjchart-com",
+ "label": "loop-oct14-b27-find-homeisjchart-com",
+ "started": "2026-10-14T14:55:41Z",
+ "ended": "2026-10-14T14:58:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.759
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 65.423
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 56.51
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "li:homeisjchart.com:ACwAAAIvj_QBcwaAO5pRFvscKNkv-Bxt2889K04",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Construction"
+    },
+    {
+     "id": "li:homeisjchart.com:ACwAABzsPS8BgfJoxiwBZZL0v7l_k4KAuoGzF2w",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "li:homeisjchart.com:ACwAAByxKroB8l8GC2s2ISBT0sf9hhBvi-HKTgQ",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Manager"
+    },
+    {
+     "id": "li:homeisjchart.com:ACwAABR3Vq8BsPMYRU4_Oz3px19WH0N29Y_DDh4",
+     "reason": "label:not_target",
+     "detail": "Marketing Operations Manager"
+    },
+    {
+     "id": "li:homeisjchart.com:ACwAAAG9Q68B-8io7qmZ5G0pjds4Q7kV1bVXMTQ",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "li:homeisjchart.com:ACwAAAOnJmkBsWmtxvG-HfqHvfUsfmN9N-alZuo",
+     "reason": "label:not_target",
+     "detail": "Sr Vice President - Human Resources"
+    },
+    {
+     "id": "li:homeisjchart.com:ACwAACytc8sBxlgO9fbLqUcJLU0MOqk65EblgVU",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:homeisjchart.com:ACwAAAFLaRABEs68fXO6Ty6ebPU_SNN-V0IwkG0",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Director of Property & Asset Management"
+    },
+    {
+     "id": "li:homeisjchart.com:ACwAAB6oPFsBmWq6N8l6ml8qgELAXRV0Q7DlDEQ",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:homeisjchart.com:ACwAAAnSoMkBJkVoysT6I9PjBVeQGsWWTP400Q4",
+     "reason": "label:not_target",
+     "detail": "Vice President Property and Asset Management"
+    },
+    {
+     "id": "li:homeisjchart.com:ACwAACZgjrABXxOTNzzSylxe3-U_j05iltTVy90",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager at JC Hart"
+    },
+    {
+     "id": "web:homeisjchart.com:john-hart",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman of the Board"
+    },
+    {
+     "id": "web:homeisjchart.com:todd-may",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:homeisjchart.com:rex-king",
+     "reason": "label:not_target",
+     "detail": "Sr. V.P. Construction"
+    },
+    {
+     "id": "web:homeisjchart.com:karli-kohler",
+     "reason": "label:not_target",
+     "detail": "Sr. V.P. Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:homeisjchart.com:ACwAAADiOp0BBL_IZwNfZzzB8Q32Q6iFFSRVQnE",
+     "reason": "label:company_mismatch",
+     "detail": "JC HART"
+    },
+    {
+     "id": "li:homeisjchart.com:ACwAAADiOp0BBL_IZwNfZzzB8Q32Q6iFFSRVQnE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:homeisjchart.com:ACwAAAuzgjABuRAzDkBXaBEs5jf-rZ_EJMnLxqY",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "web:homeisjchart.com:michael-hart",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.99
+  },
+  {
+   "name": "merge",
+   "arrived": 21,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "web:homeisjchart.com:mark-juleen",
+     "reason": "merge:duplicate",
+     "detail": "li:homeisjchart.com:ACwAAAD9lzUB7sHs4ebxhJuskwSsscyfbdwjG3s"
+    },
+    {
+     "id": "web:homeisjchart.com:charlie-kurtz",
+     "reason": "merge:duplicate",
+     "detail": "li:homeisjchart.com:ACwAAAGipzYBVxpEXqbn2R3AYA64doe1ID_HGt4"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0925,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00072,
+  "total_usd": 0.0932,
+  "accounts_searched": 1,
+  "people": 19,
+  "usd_per_account": 0.0932,
+  "usd_per_person": 0.0049
+ },
+ "timings": {
+  "total_seconds": 145.694,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.759,
+   "linkedin": 65.423,
+   "website": 56.51,
+   "extract": 0.011,
+   "label": 21.99,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-homeisjchart-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-homeisjchart-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0932,
+   "by_kind": {
+    "persona_profile": 0.0925,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.00029,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "homeisjchart.com",
+    "record_id": "e6632e86-2d7d-4b55-b2a7-bd52a7ed4783",
+    "identity": {
+     "attio_name": "J.c. Hart Company",
+     "site_name": "J.C. Hart",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/homeisjchart",
+     "linkedin": "https://www.linkedin.com/company/homeisjchart",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 29
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.homeisjchart.com/about-us/executive-team"
+    ],
+    "people_found": 19,
+    "people_banked": 19,
+    "by_persona": {
+     "C-suite": 6,
+     "Leasing manager": 1,
+     "Leasing agent": 12
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 19,
+   "banked": 19,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Leasing manager": 1,
+   "Leasing agent": 12
+  },
+  "found_via_counts": {
+   "linkedin": 16,
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-homeisjchart-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

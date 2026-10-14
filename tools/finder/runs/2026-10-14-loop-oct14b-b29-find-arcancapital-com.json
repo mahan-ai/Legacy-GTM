@@ -1,0 +1,265 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-arcancapital-com",
+ "label": "loop-oct14b-b29-find-arcancapital-com",
+ "started": "2026-10-14T15:43:50Z",
+ "ended": "2026-10-14T15:44:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.3
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.166
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:arcancapital.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.315
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:arcancapital.com:ACwAAABSOVwB41YDz3uffZes4XD5k1Tr1k2rGYg",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:arcancapital.com:ACwAAAD7QIYBMj6kRNslLztEUf_dkUpC8qaxGYs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:arcancapital.com:ACwAACr2qq0BKpu9XS3cGyOfI5X3_GKZVO6iTM4",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:arcancapital.com:ACwAAAp0AiAB7RkrD_oe0U4Y-wEImCmptjeUPVU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:arcancapital.com:ACwAACOgN8QBazNlnLQtf2x3pWCcbDatGPy0scY",
+     "reason": "label:not_target",
+     "detail": "Property Operations Analyst"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:arcancapital.com:ACwAAABaWIoB57apEDGihYISD8azh8AHYwn1w7w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:arcancapital.com:ACwAAAC0FnYB9xhUY-trcCdMN_qXKeMkbb2VMn0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.111
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.055,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000349,
+  "total_usd": 0.0553,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0553,
+  "usd_per_person": 0.0061
+ },
+ "timings": {
+  "total_seconds": 51.892,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.3,
+   "linkedin": 20.166,
+   "website": 12.315,
+   "extract": 0.0,
+   "label": 19.111,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-arcancapital-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-arcancapital-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0553,
+   "by_kind": {
+    "persona_profile": 0.055,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000274,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "arcancapital.com",
+    "record_id": "fdfdff43-6665-4ba4-9df0-cced96509aa5",
+    "identity": {
+     "attio_name": "Arcan Capital",
+     "site_name": "A UNIQUE APPROACH TO REAL ESTATE INVESTING AND MANAGEMENT",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/arcan-capital",
+     "linkedin": "https://www.linkedin.com/company/arcan-capital",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 3,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 3,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-arcancapital-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

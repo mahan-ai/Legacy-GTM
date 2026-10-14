@@ -1,0 +1,428 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-parmco-com",
+ "label": "loop-oct14b-b29-find-parmco-com",
+ "started": "2026-10-14T15:43:50Z",
+ "ended": "2026-10-14T15:45:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.635
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.494
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:parmco.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 54.976
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.735
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:parmco.com:ACwAADdEJ5kBzA4ikZEBvfxPaIsDLv4vM32Xiik",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAfMJE8B-C7wvyq7Uh9SZgaB1pTEUOmSFEk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAfzU0cB0Dnvji6VEezvQiFu2ad__EzmdKs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAfMOpgBgX95fGSN2QoPCfWG9efzOWO3oNA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAfSRl4BZyWEPAN4NgXx-WobOzUKpy1_nmQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAApIQDQBc5DQ_xIsvrYQgCky3JH8eqKcFzs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAf7jl8BoEQ70waCakgtlTwOU_yfnAeXIbU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAArgg-MB9cQ_lxo65MFSeAVXYR-tfUisoGI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAtGlRwBci24su6HUC4O3bIuDRuQDwJ7aTs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAA4MYJgBBxSXgvCQbZeSAoNcRNkqWzNPSec",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAfMKzEBbJ7j5Hpk37ZmEypkgkw4VPKV18k",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAe7-ZQB1XTNUYKx-KJov-2jbAkwzIozmYU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAsSwVEBbDpOTRrE1fxCaWwExwdqtriWwzc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAABD1zf8BGzjdAdMCT2XhbY8Ys2IvFJvX-xo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAcj9E4Bgz9W98xVRdcMQdpswa7MdyQrXDw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:parmco.com:darryl-parmenter",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:parmco.com:robert-motes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:parmco.com:nathan-reser",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:parmco.com:maureen-nez",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance & Portfolio Management"
+    },
+    {
+     "id": "web:parmco.com:ana-gastaminsa",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:parmco.com:areya-keshvari",
+     "reason": "label:not_target",
+     "detail": "Vice President of Acquisitions"
+    },
+    {
+     "id": "web:parmco.com:claudia-vegueria",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:parmco.com:diego-acosta",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:parmco.com:nikesh-kamani",
+     "reason": "label:not_target",
+     "detail": "Analyst"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:parmco.com:ACwAAAJ-S9gBsqvDwuN9K3DGUobqquQrvTQELmA",
+     "reason": "label:company_mismatch",
+     "detail": "Parmenter"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAJ-S9gBsqvDwuN9K3DGUobqquQrvTQELmA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAeDEogBEo81DICaY-347CwX9QukSfEibXQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:parmco.com:ACwAABx-kaoBYw8wmBI1ZF-_ZPFABsDf6tNO8kU",
+     "reason": "label:company_mismatch",
+     "detail": "Parmenter"
+    },
+    {
+     "id": "li:parmco.com:ACwAABx-kaoBYw8wmBI1ZF-_ZPFABsDf6tNO8kU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:parmco.com:ACwAAARLgfsB1qPfwhSv9Vr7BqZVKV5JkrilPeU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAlVUzEB0Bns20RT-Awb7lIAusRvuF_OTV4",
+     "reason": "label:company_mismatch",
+     "detail": "Parmenter Realty"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAlVUzEB0Bns20RT-Awb7lIAusRvuF_OTV4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 32.259
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:parmco.com:michael-holmes",
+     "reason": "merge:duplicate",
+     "detail": "li:parmco.com:ACwAAAJ-S9gBsqvDwuN9K3DGUobqquQrvTQELmA"
+    },
+    {
+     "id": "li:parmco.com:ACwAAARLgfsB1qPfwhSv9Vr7BqZVKV5JkrilPeU",
+     "reason": "merge:duplicate",
+     "detail": "li:parmco.com:ACwAAAMaeWYB5HwLTFiNnzE1sJjZ6m8G8mtKZBc"
+    },
+    {
+     "id": "web:parmco.com:john-davidson",
+     "reason": "merge:duplicate",
+     "detail": "li:parmco.com:ACwAAAMaeWYB5HwLTFiNnzE1sJjZ6m8G8mtKZBc"
+    },
+    {
+     "id": "web:parmco.com:jasmine-alvarez",
+     "reason": "merge:duplicate",
+     "detail": "li:parmco.com:ACwAAAVynF8Bpa4uCtBEBXQTiOpaHDVTAvk2PZg"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAXjOIkBXW0N9cNbaZl6Y0wdJ40Ew72TBXY",
+     "reason": "merge:duplicate",
+     "detail": "li:parmco.com:ACwAAAOnJu4BrQpPCMIKWeD6l2p6N6iuyDQmbhw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:parmco.com:ACwAAARLgfsB1qPfwhSv9Vr7BqZVKV5JkrilPeU",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:parmco.com:ACwAAAMaeWYB5HwLTFiNnzE1sJjZ6m8G8mtKZBc"
+    },
+    {
+     "id": "li:parmco.com:ACwAAAXjOIkBXW0N9cNbaZl6Y0wdJ40Ew72TBXY",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:parmco.com:ACwAAAOnJu4BrQpPCMIKWeD6l2p6N6iuyDQmbhw"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.08,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001451,
+  "total_usd": 0.0815,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0815,
+  "usd_per_person": 0.0116
+ },
+ "timings": {
+  "total_seconds": 109.1,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.635,
+   "linkedin": 17.494,
+   "website": 54.976,
+   "extract": 2.735,
+   "label": 32.259,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-parmco-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-parmco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0815,
+   "by_kind": {
+    "persona_profile": 0.08,
+    "llm_extract": 0.0011,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000397,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "parmco.com",
+    "record_id": "f7fc3106-3bcf-4bd2-91c8-cf9865c2500b",
+    "identity": {
+     "attio_name": "Parmenter Realty Partners",
+     "site_name": "PARMENTER REALTY PARTNERS",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/parmenter-realty-partners",
+     "linkedin": "https://www.linkedin.com/company/parmenter-realty-partners",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'parmco'; the site's title carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 24
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://parmco.com/"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-parmco-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

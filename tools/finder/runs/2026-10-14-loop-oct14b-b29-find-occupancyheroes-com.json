@@ -1,0 +1,302 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-occupancyheroes-com",
+ "label": "loop-oct14b-b29-find-occupancyheroes-com",
+ "started": "2026-10-14T15:46:30Z",
+ "ended": "2026-10-14T15:47:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.487
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:occupancyheroes.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 31.317
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:occupancyheroes.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 25.305
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.014
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:occupancyheroes.com:ACwAADAh3ucBerZir1BE_PbI5bsdzsvNLmkgP0c",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:occupancyheroes.com:ACwAAChpsT0BQul_Br98LstOvIfRwEBRKqtMJFI",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "li:occupancyheroes.com:ACwAAFlSe_0B-Zq8XLSMWOllXJZAyBSZJYgja5Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:occupancyheroes.com:ACwAAABWM5IB52bYsaHJhCcskmceBPyV_bJO5aM",
+     "reason": "label:company_mismatch",
+     "detail": "Occupancy Heroes Incorporated"
+    },
+    {
+     "id": "li:occupancyheroes.com:ACwAAABWM5IB52bYsaHJhCcskmceBPyV_bJO5aM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:occupancyheroes.com:ACwAACLfnFcBe482BV-NW0qLEO-mY5LinEnIof8",
+     "reason": "label:company_mismatch",
+     "detail": "Occupancy Heroes Incorporated"
+    },
+    {
+     "id": "li:occupancyheroes.com:ACwAACLfnFcBe482BV-NW0qLEO-mY5LinEnIof8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:occupancyheroes.com:ACwAAFa08GsBRrsqkU_VqicuwMYGMze837MuzLM",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:occupancyheroes.com:ACwAAA-NAyABnT4OEQmLyjkyPUB1fDUzvBvHsTA",
+     "reason": "label:company_mismatch",
+     "detail": "Occupancy Heroes Inc."
+    },
+    {
+     "id": "li:occupancyheroes.com:ACwAAA-NAyABnT4OEQmLyjkyPUB1fDUzvBvHsTA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.987
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:occupancyheroes.com:chiccorra-connor",
+     "reason": "merge:duplicate",
+     "detail": "li:occupancyheroes.com:ACwAAABWM5IB52bYsaHJhCcskmceBPyV_bJO5aM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:occupancyheroes.com:ACwAAABWM5IB52bYsaHJhCcskmceBPyV_bJO5aM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAABWM5IB52bYsaHJhCcskmceBPyV_bJO5aM -> https://www.linkedin.com/in/chiccorra-connor-32aa851"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000628,
+  "total_usd": 0.0451,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0451,
+  "usd_per_person": 0.0113
+ },
+ "timings": {
+  "total_seconds": 70.11,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.487,
+   "linkedin": 31.317,
+   "website": 25.305,
+   "extract": 0.014,
+   "label": 11.987,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-occupancyheroes-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-occupancyheroes-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0451,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000207,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "occupancyheroes.com",
+    "record_id": "3ff64e4a-02e4-4d54-a41a-37fc9103766f",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Occupancy Heroes Incorporated",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/occupancy-heroes-inc.",
+     "linkedin": "https://www.linkedin.com/company/occupancy-heroes-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'occupancyheroes'; the company page occupancy-heroes-inc does; repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.occupancyheroes.com/about-us/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-occupancyheroes-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

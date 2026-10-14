@@ -1,0 +1,293 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-covepm-com",
+ "label": "loop-oct14-b28-find-covepm-com",
+ "started": "2026-10-14T15:03:49Z",
+ "ended": "2026-10-14T15:04:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.889
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.06
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 45.301
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.038
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:covepm.com:ACwAABimvf0B3pMo4jvzcxVkXoPJdRgT-aNImc0",
+     "reason": "label:not_target",
+     "detail": "Manager of Operations & Marketing"
+    },
+    {
+     "id": "li:covepm.com:ACwAAEL6NwIBiWfh_c2TAm09kUHxsRsBcNHxkuI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:covepm.com:courtney-higgins",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:covepm.com:carrie-shoemaker",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:covepm.com:stephanie-krupnik",
+     "reason": "label:not_target",
+     "detail": "Regional Portfolio Manager"
+    },
+    {
+     "id": "web:covepm.com:nicole-britton",
+     "reason": "label:not_target",
+     "detail": "Business & Financial Systems Analyst"
+    },
+    {
+     "id": "web:covepm.com:caitlin-shrum",
+     "reason": "label:not_target",
+     "detail": "Manager of Operations & Marketing"
+    },
+    {
+     "id": "web:covepm.com:katie-horetsky",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:covepm.com:kirby-luigidublin",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:covepm.com:johnathan-burris",
+     "reason": "label:not_target",
+     "detail": "Human Resources Generalist"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.758
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:covepm.com:michelle-green",
+     "reason": "merge:duplicate",
+     "detail": "li:covepm.com:ACwAABKLGWsBUHB9eTdADUTWxRA0zoz44LyAO4g"
+    },
+    {
+     "id": "web:covepm.com:stephen-margerum",
+     "reason": "merge:duplicate",
+     "detail": "li:covepm.com:ACwAAAHqStoBaWMc4LzNTrKE4dHD1qelJ2bx41Q"
+    },
+    {
+     "id": "web:covepm.com:bob-lowther",
+     "reason": "merge:duplicate",
+     "detail": "li:covepm.com:ACwAAAH_4JQBX7zU7mTgC-2ZuYCfeG-ogJMJRBg"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000689,
+  "total_usd": 0.0457,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0457,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 65.047,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.889,
+   "linkedin": 12.06,
+   "website": 45.301,
+   "extract": 0.038,
+   "label": 6.758,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-covepm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-covepm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0457,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 9.7e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "covepm.com",
+    "record_id": "fa0e7dff-70f5-47a3-a336-1614baac4a93",
+    "identity": {
+     "attio_name": "Cove Property Management",
+     "site_name": "Cove Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-time-group",
+     "linkedin": "https://www.linkedin.com/company/the-time-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://covepm.com/about-us/leadership/"
+    ],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 3,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-covepm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

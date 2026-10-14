@@ -1,0 +1,75 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "ed031a82-3c52-4edb-b73b-f0ae2ba9d75f",
+      "domain": "newlandmke.com",
+      "name": "New Land Enterprises",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://newlandapartments.prospectportal.com/Apartments/module/properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "New Land's own apartment-search feed (newlandapartments.prospectportal.com) returns 'No properties found matching your filters' with no filters applied, checked via Exa fetch 2026-10-14.",
+      "unknowns": "Did not individually check vacancy on each named New Land building's own page (Ascent, Nova, Rhythm, City Green, Jefferson Block, KinetiK, etc.) since the central apartment-search feed covers the portfolio and returned zero."
+    },
+    {
+      "account_id": "ee8ba7d2-0cc6-4579-bc90-80c86c2feeda",
+      "domain": "regentproperties.com",
+      "name": "Regent Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://www.iluminate290.com",
+      "category": "no_days",
+      "listing": {
+        "name": "iLuminate Apartments",
+        "address_full": "290 E Roosevelt St, Phoenix, AZ 85004",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.iluminate290.com",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Regent Properties' own portfolio detail page (regentproperties.com/iluminate) links directly to iluminate290.com as the community's leasing site; Regent's LinkedIn confirms iLuminate as a 2025 acquisition."
+      },
+      "evidence": "Regent's portfolio page (regentproperties.com/portfolio) links out to live, active community sites for its two most recently acquired Phoenix multifamily assets: iluminate290.com (iLuminate Apartments) and linear295.com (Linear Apartment Homes). Both are live operating sites with office hours and contact info, but neither exposed per-unit floor-plan/availability data to a static fetch, so no specific unit or days figure could be captured.",
+      "unknowns": "Could not pull per-unit availability or a days-on-market figure for any specific floor plan at iLuminate or Linear (likely rendered client-side). Did not individually check Regent's other named communities (Terraces at La Cienega, TENTEN Glendale, The McKinley Apartments) for live leasing sites."
+    },
+    {
+      "account_id": "ec066e46-61d2-43ce-973f-1063d924fe25",
+      "domain": "mccarthycook.com",
+      "name": "McCarthy Cook & Co.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "McCarthy Cook is a privately-held commercial real estate investment and management firm (per its own careers PDF: 'commercial real estate investment and management firm... creative office campuses and mixed-use office and life-science investments'). Its full portfolio page (mccarthycook.com/properties) lists only office/mixed-use/life-science assets (The MET Costa Mesa, China Basin, LUMEN, Sandler Neuroscience Center, Enclave Sorrento, Castro Station, Camelback Commons, etc.) with no residential rental units.",
+      "unknowns": "None — firm has no residential leasing arm to check further."
+    },
+    {
+      "account_id": "ecc912b5-9aca-4416-81d2-86573b628348",
+      "domain": "pentaurusproperties.com",
+      "name": "Pentaurus Properties",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://pentaurus.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "Pentaurus's AppFolio tenant feed (pentaurus.appfolio.com/listings) shows 'No vacancies'. Its legacy site's per-state vacancy pages also returned zero: oldpentaurusproperties.com/florida-vacancies and /new-jersey-vacancies both show 'Showing 0 of 0 results.' (checked via Exa fetch 2026-10-14).",
+      "unknowns": "None — all known own-feed channels (AppFolio + FL/NJ vacancy pages) checked and empty."
+    },
+    {
+      "account_id": "ed3e3c3f-a578-4893-a309-61cb4b2412d7",
+      "domain": "mcintirekingstone.com",
+      "name": "McIntire Kingstone",
+      "listing_model": "mixed",
+      "live_listings": 0,
+      "feed_url": "https://mcintirekingstone.com/property-search",
+      "category": "none",
+      "listing": null,
+      "evidence": "McIntire Kingstone (legally McIntire Real Estate Inc. dba McIntire Management and McIntire Kingstone) manages retail, office, industrial, multi-family and residential property. Its own property-search page (mcintirekingstone.com/property-search), which covers all property types, returns 'No properties found... Showing 0 of 0 results' (checked via Exa fetch 2026-10-14).",
+      "unknowns": "None — the firm's single unified property-search feed covers all its property types and returned zero."
+    }
+  ]
+}

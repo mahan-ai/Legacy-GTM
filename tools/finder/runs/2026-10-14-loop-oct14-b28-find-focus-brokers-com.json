@@ -1,0 +1,394 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-focus-brokers-com",
+ "label": "loop-oct14-b28-find-focus-brokers-com",
+ "started": "2026-10-14T15:03:44Z",
+ "ended": "2026-10-14T15:05:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.561
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:focus-brokers.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:focus-brokers.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/focus-brokers"
+    }
+   ],
+   "seconds": 18.024
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:focus-brokers.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 54.361
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "xr:focus-brokers.com:7",
+     "reason": "extract:duplicate",
+     "detail": "Amanda Campbell / Realtor"
+    },
+    {
+     "id": "xr:focus-brokers.com:10",
+     "reason": "extract:duplicate",
+     "detail": "Joe Phillips / Realtor/Owner"
+    },
+    {
+     "id": "xr:focus-brokers.com:11",
+     "reason": "extract:duplicate",
+     "detail": "Kailee Ackerman / Realtor/Managing Broker"
+    },
+    {
+     "id": "xr:focus-brokers.com:12",
+     "reason": "extract:duplicate",
+     "detail": "Amanda Campbell / Realtor"
+    },
+    {
+     "id": "xr:focus-brokers.com:13",
+     "reason": "extract:duplicate",
+     "detail": "Amanda Campbell / Realtor/Operations Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:focus-brokers.com:0",
+     "reason": "extract:site_email",
+     "detail": "kailee@focus-brokers.com"
+    },
+    {
+     "id": "xr:focus-brokers.com:1",
+     "reason": "extract:site_email",
+     "detail": "biff@focus-brokers.com"
+    },
+    {
+     "id": "xr:focus-brokers.com:2",
+     "reason": "extract:site_email",
+     "detail": "amanda@focus-brokers.com"
+    },
+    {
+     "id": "xr:focus-brokers.com:3",
+     "reason": "extract:site_email",
+     "detail": "joe@focus-brokers.com"
+    }
+   ],
+   "seconds": 0.045
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:focus-brokers.com:ACwAAAxQWKcBpci4YP-72fvA0-Df2B-Fpmfwezg",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent + Operations Manager"
+    },
+    {
+     "id": "li:focus-brokers.com:ACwAAAC4hSIBX5Vql8QhZ3BtWKBByNDVjG_Likg",
+     "reason": "label:not_target",
+     "detail": "Lab Technician"
+    },
+    {
+     "id": "li:focus-brokers.com:ACwAAAj07qsBAfTAzzQ_GswDYCxMecZzCX62GI8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:focus-brokers.com:ACwAAAZUkXQBXe3U_nIvodBrGbvNEYr75YtTSGE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:focus-brokers.com:amanda-campbell",
+     "reason": "label:not_target",
+     "detail": "Realtor/Operations Manager"
+    },
+    {
+     "id": "web:focus-brokers.com:laura-willius",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:focus-brokers.com:lyndsey-soto",
+     "reason": "label:not_target",
+     "detail": "Client Services Coordinator"
+    },
+    {
+     "id": "web:focus-brokers.com:brice-mcpherson",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:focus-brokers.com:sarah-wallace",
+     "reason": "label:not_target",
+     "detail": "Client Services Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:focus-brokers.com:ACwAAAQpHV8BnvFugqoHmjm9LyfAZH7CcxTi-ro",
+     "reason": "label:company_mismatch",
+     "detail": "Focus Real Estate advisors"
+    },
+    {
+     "id": "li:focus-brokers.com:ACwAAAQpHV8BnvFugqoHmjm9LyfAZH7CcxTi-ro",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:focus-brokers.com:ACwAAADKV0kBn7LwMyAHv3FRUA9ob6abXLO893g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:focus-brokers.com:ACwAAAA5cFIBJsQ_vTcPiDqxCb8Cow8Lid0Uj6c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:focus-brokers.com:ACwAAAIC5ZkBCTgcGrbYDg2wQ5WWu4pTyvzEAnA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:focus-brokers.com:kailee-ackerman",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:focus-brokers.com:biff-brett",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:focus-brokers.com:lindsay-faussone",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 30.059
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:focus-brokers.com:kailee-ackerman",
+     "reason": "merge:duplicate",
+     "detail": "li:focus-brokers.com:ACwAAAIC5ZkBCTgcGrbYDg2wQ5WWu4pTyvzEAnA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:focus-brokers.com:joe-phillips",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/joephillipsrealestate"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001294,
+  "total_usd": 0.0508,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0508,
+  "usd_per_person": 0.0063
+ },
+ "timings": {
+  "total_seconds": 103.052,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.561,
+   "linkedin": 18.024,
+   "website": 54.361,
+   "extract": 0.045,
+   "label": 30.059,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-focus-brokers-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-focus-brokers-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-focus-brokers-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0508,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.0425,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000415,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "focus-brokers.com",
+    "record_id": "f9ee18fc-1b60-478e-ad07-b6027ff3c4dc",
+    "identity": {
+     "attio_name": "Focus Real Estate",
+     "site_name": "Focus Real Estate",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/focus-brokers",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/focus-brokers",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.focus-brokers.com/about"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 8
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "focus-brokers.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/focus-brokers",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 8
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "website": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-focus-brokers-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-vikingresidential-net",
+ "label": "loop-oct14-b28-find-vikingresidential-net",
+ "started": "2026-10-14T15:02:59Z",
+ "ended": "2026-10-14T15:03:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.868
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.117
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:vikingresidential.net",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:vikingresidential.net",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 9.747
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:vikingresidential.net:ACwAABLWKXYBifuh8ng6nHXPwd8vt67gAHnSMSM",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:vikingresidential.net:ACwAAAQv-poBU2j4GAfyGWC9tGej0ORcfpHsibM",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:vikingresidential.net:ACwAAAGvFpUB4mdwxIDkZcjHFgnRPW4AvwJjGE4",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:vikingresidential.net:ACwAABRRYOEBy9f_0gyYRfFNUQQ4BJBHYS_hE14",
+     "reason": "label:company_mismatch",
+     "detail": "Viking Residential, Cherry Hill, NJ"
+    },
+    {
+     "id": "li:vikingresidential.net:ACwAABRRYOEBy9f_0gyYRfFNUQQ4BJBHYS_hE14",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vikingresidential.net:ACwAABdp-rUBIvyQ8eZlfCk63OhwtnlgzK5CqZI",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 10.671
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:vikingresidential.net:ACwAADzAObsBBWR-zNx0BZX-j7euEeRpWY3UybU",
+     "reason": "merge:duplicate",
+     "detail": "li:vikingresidential.net:ACwAADv5WXYB9VHkpyvYJIKyyj4aPjR9ITjYCJ4"
+    },
+    {
+     "id": "li:vikingresidential.net:ACwAABdp-rUBIvyQ8eZlfCk63OhwtnlgzK5CqZI",
+     "reason": "merge:duplicate",
+     "detail": "li:vikingresidential.net:ACwAACTdxQgBIleJ8dYfS-SQE6RwrmCHCC0C6PI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:vikingresidential.net:ACwAADzAObsBBWR-zNx0BZX-j7euEeRpWY3UybU",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:vikingresidential.net:ACwAADv5WXYB9VHkpyvYJIKyyj4aPjR9ITjYCJ4"
+    },
+    {
+     "id": "li:vikingresidential.net:ACwAABdp-rUBIvyQ8eZlfCk63OhwtnlgzK5CqZI",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:vikingresidential.net:ACwAACTdxQgBIleJ8dYfS-SQE6RwrmCHCC0C6PI"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0525,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000137,
+  "total_usd": 0.0596,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0596,
+  "usd_per_person": 0.0075
+ },
+ "timings": {
+  "total_seconds": 43.404,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.868,
+   "linkedin": 20.117,
+   "website": 9.747,
+   "extract": 0.0,
+   "label": 10.671,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-vikingresidential-net-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-vikingresidential-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0596,
+   "by_kind": {
+    "persona_profile": 0.0525,
+    "exa_search": 0.007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000137,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "vikingresidential.net",
+    "record_id": "f8618d1c-9d9e-49cf-9b3e-f0e59b0d6cfa",
+    "identity": {
+     "attio_name": "Viking Residential",
+     "site_name": "Viking Residential",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/viking-residential",
+     "linkedin": "https://www.linkedin.com/company/viking-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-vikingresidential-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

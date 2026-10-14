@@ -1,0 +1,348 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-blissco-net",
+ "label": "loop-oct14-b28-find-blissco-net",
+ "started": "2026-10-14T15:03:24Z",
+ "ended": "2026-10-14T15:04:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.517
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.367
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 52.18
+  },
+  {
+   "name": "extract",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.057
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:blissco.net:ACwAAANtTvUBHq4moNH4ecE57pTUFVP8MAxrmMU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:blissco.net:ACwAADtuY5MBNyYZtIcb5yhJ0O0va-lfGPIGclg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:blissco.net:joe-ditto",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:blissco.net:rob-martin",
+     "reason": "label:not_target",
+     "detail": "Assistant Project Superintendent"
+    },
+    {
+     "id": "web:blissco.net:louka-kouimanis",
+     "reason": "label:not_target",
+     "detail": "Assistant Project Manager"
+    },
+    {
+     "id": "web:blissco.net:rachel-cisco",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:blissco.net:heather-buchheit",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:blissco.net:annette-palmerton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:blissco.net:chef-chrisandres",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:blissco.net:mike-seege",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:blissco.net:francesca-connelly",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:blissco.net:nick-morganti",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:blissco.net:bonnie-litz",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:blissco.net:chris-rignel",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:blissco.net:dan-baker",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:blissco.net:tom-proko",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:blissco.net:barry-wilkens",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:blissco.net:amar-zahoor",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:blissco.net:ACwAADyZw0oBjSmIN119xOMN3EJRQLcxRYsQfVc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:blissco.net:ACwAAFk3zr4BtvqKp_m3Hqf80bDvzGGkBtH48i0",
+     "reason": "label:company_mismatch",
+     "detail": "Bliss Construction pvt ltd."
+    },
+    {
+     "id": "li:blissco.net:ACwAAFk3zr4BtvqKp_m3Hqf80bDvzGGkBtH48i0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.241
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:blissco.net:paul-bliss",
+     "reason": "merge:duplicate",
+     "detail": "li:blissco.net:ACwAABxlqSEB-O-Qa8sS_KZRRcocGZo_DCoNiio"
+    },
+    {
+     "id": "web:blissco.net:rob-cavallari",
+     "reason": "merge:duplicate",
+     "detail": "li:blissco.net:ACwAAAd94-ABaWgQK9EJ0i2u1WLBn91PbhKOfos"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:blissco.net:ACwAABxlqSEB-O-Qa8sS_KZRRcocGZo_DCoNiio",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABxlqSEB-O-Qa8sS_KZRRcocGZo_DCoNiio -> https://www.linkedin.com/in/paul-michael-bliss-ii-36657b188"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001234,
+  "total_usd": 0.0512,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0512,
+  "usd_per_person": 0.0047
+ },
+ "timings": {
+  "total_seconds": 88.362,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.517,
+   "linkedin": 17.367,
+   "website": 52.18,
+   "extract": 0.057,
+   "label": 18.241,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-blissco-net-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-blissco-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0512,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000265,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "blissco.net",
+    "record_id": "f861a8d9-210b-4384-8dae-900816fc758b",
+    "identity": {
+     "attio_name": "Bliss Construction",
+     "site_name": "Bliss Construction",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bliss-construction-llc",
+     "linkedin": "https://www.linkedin.com/company/bliss-construction-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.blissco.net/our-team"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 10,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 10,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 8,
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-blissco-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

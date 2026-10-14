@@ -1,0 +1,566 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b27-find-pancomanagement-com",
+ "label": "loop-oct14-b27-find-pancomanagement-com",
+ "started": "2026-10-14T14:55:41Z",
+ "ended": "2026-10-14T14:58:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.549
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 60.315
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:pancomanagement.com",
+     "reason": "website:redirected",
+     "detail": "pantzerpropertymanagement.com"
+    }
+   ],
+   "seconds": 49.873
+  },
+  {
+   "name": "extract",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.049
+  },
+  {
+   "name": "label",
+   "arrived": 57,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "li:pancomanagement.com:ACwAAAKSzqABfjy1pF0L6Mp9PYAqfmyDNqdePC8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAADvt11oBbXkOQ_T1h9ufbikd8CMuovo5YUw",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAADu441UB3970kF_p5Eteo6TB4ckWQct7OAk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAAC2ezaYBCf249K4PzuKasLppbHZS81xmXHg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pancomanagement.com:megan-hall",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "web:pancomanagement.com:mark-evans",
+     "reason": "label:not_target",
+     "detail": "Director of Information Technology"
+    },
+    {
+     "id": "web:pancomanagement.com:mia-lee",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing"
+    },
+    {
+     "id": "web:pancomanagement.com:jennifer-mitchell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pancomanagement.com:colleen-mokma",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pancomanagement.com:brian-skitsko",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pancomanagement.com:minerva-punsalan",
+     "reason": "label:not_target",
+     "detail": "Operations Compliance Director"
+    },
+    {
+     "id": "web:pancomanagement.com:darryl-gustafson",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities Maintenance"
+    },
+    {
+     "id": "web:pancomanagement.com:michele-curtis",
+     "reason": "label:not_target",
+     "detail": "Mid-Atlantic Regional Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:krista-regan",
+     "reason": "label:not_target",
+     "detail": "Mid-Atlantic and Northeast Regional Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:peter-pollak",
+     "reason": "label:not_target",
+     "detail": "Mid-Atlantic Regional Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:paul-gomberg",
+     "reason": "label:not_target",
+     "detail": "Southeast Regional Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:nadine-welch",
+     "reason": "label:not_target",
+     "detail": "Southeast Regional Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:robert-phillips",
+     "reason": "label:not_target",
+     "detail": "Northeast Regional Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:jackie-decker",
+     "reason": "label:not_target",
+     "detail": "Northeast Regional Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:eric-romaniecki",
+     "reason": "label:not_target",
+     "detail": "Northeast Regional Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:matthew-abisch",
+     "reason": "label:not_target",
+     "detail": "Northeast Regional Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:megan-koffman",
+     "reason": "label:not_target",
+     "detail": "Assistant Regional Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:maureen-weir",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pancomanagement.com:tim-obrien",
+     "reason": "label:not_target",
+     "detail": "IT Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:jonathan-omeara",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pancomanagement.com:kimberly-williamson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pancomanagement.com:kelly-mummert",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pancomanagement.com:emily-flagg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pancomanagement.com:jennifer-fager",
+     "reason": "label:not_target",
+     "detail": "Marketing Project Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:kevin-haines",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pancomanagement.com:andrea-morgan",
+     "reason": "label:not_target",
+     "detail": "Talent Acquisition Coordinator"
+    },
+    {
+     "id": "web:pancomanagement.com:rose-winkler",
+     "reason": "label:not_target",
+     "detail": "Northeast Regional Manager"
+    },
+    {
+     "id": "web:pancomanagement.com:mallory-lord",
+     "reason": "label:not_target",
+     "detail": "Northeast Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pancomanagement.com:ACwAAAJUXaoBK9i986PmKbVSh-bJKgLjKhVzxMg",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management Corporation"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAAAJUXaoBK9i986PmKbVSh-bJKgLjKhVzxMg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAAB3aG0MB5f819xkvodWFT9XsG8dVfDpQkqU",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management Corporation"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAAB3aG0MB5f819xkvodWFT9XsG8dVfDpQkqU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAAD5RVBcB4-WA7hg8butuk8nRu8dMhB9c5Sc",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAAD5RVBcB4-WA7hg8butuk8nRu8dMhB9c5Sc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACh7DuUB4YKKm2BF9CfgPzq29U5VwCQFI2k",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACh7DuUB4YKKm2BF9CfgPzq29U5VwCQFI2k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACoSQ1MB7jJi7DSJLkYUNeS0AygyCfMVJYI",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management Corporation"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACoSQ1MB7jJi7DSJLkYUNeS0AygyCfMVJYI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACUbgZIB_1A9vY7R-kkRF6dyQ41JniQAQR8",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACUbgZIB_1A9vY7R-kkRF6dyQ41JniQAQR8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAAEcKX_QBOV1g5ENgVIwlcGriY8qoRXcWAgc",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAAEcKX_QBOV1g5ENgVIwlcGriY8qoRXcWAgc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACOHo88B9y-jSQc2iXDE35-zpcgzV74Zr-s",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACOHo88B9y-jSQc2iXDE35-zpcgzV74Zr-s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACSMc54B-7JPy9aGaKLHUJ3-JCaNENJhaH0",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management Corporation"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACSMc54B-7JPy9aGaKLHUJ3-JCaNENJhaH0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAADqj_J8BAs66Kazmb3XwD1E0cBqAcAh5SM0",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management Corporation"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAADqj_J8BAs66Kazmb3XwD1E0cBqAcAh5SM0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACORPtQBsHr9Bs99XSAenzGMLi4Z1yEgpz8",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management Corporation"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACORPtQBsHr9Bs99XSAenzGMLi4Z1yEgpz8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAADI2lh4BDYvyP9UlOK7HW7goSA9CxR_lTd0",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management Corporation"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAADI2lh4BDYvyP9UlOK7HW7goSA9CxR_lTd0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACKjEoMB69bQnuonoKna4Vr9CSvGbsmRifc",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management Corporation"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACKjEoMB69bQnuonoKna4Vr9CSvGbsmRifc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACS4kmIB3FoMDppHjSoI-etzO1nQjsTlWgY",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management Corporation"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAACS4kmIB3FoMDppHjSoI-etzO1nQjsTlWgY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAAC33JNcBW9NnEg7C9xG_KqwbPrnCJpE1zI8",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management Corporation"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAAC33JNcBW9NnEg7C9xG_KqwbPrnCJpE1zI8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAADMxGjoB6v1legYmlGqAWUiTViEgtKcYJ4Y",
+     "reason": "label:company_mismatch",
+     "detail": "Panco Management Corporation"
+    },
+    {
+     "id": "li:pancomanagement.com:ACwAADMxGjoB6v1legYmlGqAWUiTViEgtKcYJ4Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 28.689
+  },
+  {
+   "name": "merge",
+   "arrived": 24,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "web:pancomanagement.com:katherine-masterson",
+     "reason": "merge:duplicate",
+     "detail": "li:pancomanagement.com:ACwAAAJUXaoBK9i986PmKbVSh-bJKgLjKhVzxMg"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0875,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001393,
+  "total_usd": 0.0889,
+  "accounts_searched": 1,
+  "people": 23,
+  "usd_per_account": 0.0889,
+  "usd_per_person": 0.0039
+ },
+ "timings": {
+  "total_seconds": 139.476,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.549,
+   "linkedin": 60.315,
+   "website": 49.873,
+   "extract": 0.049,
+   "label": 28.689,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-pancomanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-pancomanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0889,
+   "by_kind": {
+    "persona_profile": 0.0875,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 18,
+    "distinct_rows": 18,
+    "batches": 1,
+    "answered": 18,
+    "retried": 0,
+    "usd": 0.000518,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pancomanagement.com",
+    "record_id": "e476725d-ef54-40ea-973a-f2ce4c359f05",
+    "identity": {
+     "attio_name": "Panco",
+     "site_name": "Pantzer",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/panco-management",
+     "linkedin": "https://www.linkedin.com/company/panco-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 27
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://pantzerpropertymanagement.com/team/"
+    ],
+    "people_found": 23,
+    "people_banked": 23,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 20
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 23,
+   "banked": 23,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 20
+  },
+  "found_via_counts": {
+   "linkedin": 22,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-pancomanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

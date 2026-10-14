@@ -1,0 +1,83 @@
+{
+ "run_id": "2026-10-14-loop-oct14-b27-listings2",
+ "generated_at": "2026-10-14T16:28:29Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "f1330628-c859-4e5b-8757-0c5f48a8ca13",
+   "domain": "weinsdevelopment.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; weinsdevelopment.com/portfolio and /the-firm list Enso Zen Apartments as an active 111-unit Weins project; ensozenapartments.com/floor-plans and third-party aggregators (apartments.com, rentable.co) show 13 currently-available units today with only move-in dates (e.g. Unit 310 Available Now, Unit 311 Available Oct 10 2026), no 'listed date' field at all -- apartment communities carry no per-unit days-on-market figure."
+  },
+  {
+   "scope": "account",
+   "account_id": "f1330628-c859-4e5b-8757-0c5f48a8ca13",
+   "domain": "weinsdevelopment.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_name",
+   "value": "the 1-bed at Enso Zen Apartments",
+   "source_url": "https://www.ensozenapartments.com/floor-plans",
+   "evidence": "Enso Zen Apartments (111-unit multifamily, Denver) is listed as an active project on weinsdevelopment.com/portfolio and weinsdevelopment.com/property-management, which states WDG manages leasing in-house. Leasing for the building runs through Urban Modern Realty (leasing@urbanmodernrealty.com), which urbanmodernrealty.com/about confirms is 'founded and led by Eric Weins' -- the same CEO as Weins Development Group -- so this is the firm's own asset and leasing operation, not an unrelated third-party manager. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "f271a406-d159-414a-bd0c-8ea1eb0b5460",
+   "domain": "capital-rev.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model mixed; capitalre.appfolio.com/listings shows only 3 live units today: 734 Broadway #6 (Chula Vista, CA 91910), 1558-1564 Ebers St #1558 (San Diego, CA 92107), and 4186 Oregon Street (San Diego, CA 92104). None of the three resolves to a dated Zillow rental listing (Zillow returns static property-detail pages with no price history or 'for rent' status for all three); Zumper/PadMapper describe 730-734 Broadway as a 9-unit building with 1 available unit, also undated. 4186 Oregon St carries a 'Move in Special' tag, suggesting it has sat longer than the other two, so it is the pick."
+  },
+  {
+   "scope": "account",
+   "account_id": "f271a406-d159-414a-bd0c-8ea1eb0b5460",
+   "domain": "capital-rev.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_name",
+   "value": "the 1-bed at 4186 Oregon Street",
+   "source_url": "https://capitalre.appfolio.com/listings",
+   "evidence": "Listed directly on Capital Real Estate Ventures' own AppFolio feed (capitalre.appfolio.com/listings, linked from capital-rev.com/residential-current-vacancies) at $1,975/mo with a 'Move in Special' tag; confirmed live on that feed today. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "f2b25a46-94a9-4521-a0b7-7ab51dec6429",
+   "domain": "tctproperties.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow price history for 3662 E Ficus Way, Gilbert, AZ 85298 shows the latest 'Listed for rent' row on 8/17/2026 at $2,400 (after a prior listing was removed 7/1/2026 and relisted 6/22/2026). Today is 2026-10-14, giving 58 days (30-69 range). The property is still live on tct.appfolio.com/listings today at $2,300, matching the Zillow description word-for-word."
+  },
+  {
+   "scope": "account",
+   "account_id": "f2b25a46-94a9-4521-a0b7-7ab51dec6429",
+   "domain": "tctproperties.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_name",
+   "value": "3662 E Ficus Way",
+   "source_url": "https://www.zillow.com/homes/3662-E-Ficus-Way-Gilbert,-AZ-85298_rb/",
+   "evidence": "Address, rent band ($2,300-$2,400), and description ('12th Month Base Rent FREE, with 12 month lease', split floorplan, den/office, granite counters) match exactly between TCT's own AppFolio feed (tct.appfolio.com/listings) and the Zillow rental listing; prior price-history rows for this address are sourced to 'TCT Property Management Services' / 'TCT Properties'. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "f2b25a46-94a9-4521-a0b7-7ab51dec6429",
+   "domain": "tctproperties.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_days",
+   "value": "58",
+   "source_url": "https://www.zillow.com/homes/3662-E-Ficus-Way-Gilbert,-AZ-85298_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-14 minus listed 2026-08-17"
+  }
+ ]
+}

@@ -1,0 +1,445 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-samapartments-com",
+ "label": "loop-oct14b-b30-find-samapartments-com",
+ "started": "2026-10-14T15:47:42Z",
+ "ended": "2026-10-14T15:49:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.537
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:samapartments.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/sandhurst-apartment-management)"
+    }
+   ],
+   "seconds": 21.353
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 62.398
+  },
+  {
+   "name": "extract",
+   "arrived": 19,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "xr:samapartments.com:0",
+     "reason": "extract:name_not_on_page",
+     "detail": "Phillip Welch / Partner"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.023
+  },
+  {
+   "name": "label",
+   "arrived": 32,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:samapartments.com:ACwAAAYNeukBXuLxFzGaO4uLYx1a6QDsDZukWkM",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAAwV76MBoQsJ-vRARySESNEX0bsAY_1ZLxc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAAEzOswB_zYYDxPeACRruMG5WSeYcv4CCWk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:samapartments.com:ACwAACxD0e4BBwqyE9BqgRq1RgPvaG5UZU5jGOI",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAEQFhYABQS63edMgYN5fAz0Dxwdx_uaRhb8",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "web:samapartments.com:chris-carr",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:samapartments.com:david-featherstone",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:samapartments.com:jocelyn-fernandez",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:samapartments.com:henry-jones",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:samapartments.com:bri-sampson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:samapartments.com:garrett-bartholomew",
+     "reason": "label:not_target",
+     "detail": "Acquisitions Analyst"
+    },
+    {
+     "id": "web:samapartments.com:kara-mccullough",
+     "reason": "label:not_target",
+     "detail": "Human Resources Manager"
+    },
+    {
+     "id": "web:samapartments.com:bailey-otey",
+     "reason": "label:not_target",
+     "detail": "Corporate Operations Manager"
+    },
+    {
+     "id": "web:samapartments.com:caitlyn-snyder",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "web:samapartments.com:andrea-bullard",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:samapartments.com:cassie-cook",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:samapartments.com:kathy-devaney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:samapartments.com:alex-grimanis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:samapartments.com:allen-kittrell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:samapartments.com:dugan-slappe",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:samapartments.com:jud-towner",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:samapartments.com:ACwAAG90NSEB3mQE6ypqslsRDoKD9tDBLjMNV5k",
+     "reason": "label:company_mismatch",
+     "detail": "Sandhurst Apartment Management"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAG90NSEB3mQE6ypqslsRDoKD9tDBLjMNV5k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAGJ5aeABNcnB6OZpCgcAQ2PqZBHAaFWxo64",
+     "reason": "label:company_mismatch",
+     "detail": "Sandhurst Apartment Management"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAGJ5aeABNcnB6OZpCgcAQ2PqZBHAaFWxo64",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAEOjRSMBIfcwHaxe-5myikLg3y9ChUr0nPs",
+     "reason": "label:company_mismatch",
+     "detail": "Sandhurst Apartment Management"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAEOjRSMBIfcwHaxe-5myikLg3y9ChUr0nPs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:samapartments.com:ACwAACncPxoBe0kW5xDJbYHaLmgjeEZ-oszbO5M",
+     "reason": "label:company_mismatch",
+     "detail": "Sandhurst Apartment Management"
+    },
+    {
+     "id": "li:samapartments.com:ACwAACncPxoBe0kW5xDJbYHaLmgjeEZ-oszbO5M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAFt7QB0Buo3v_zTi-AnppPvvPEhHVeJgQac",
+     "reason": "label:company_mismatch",
+     "detail": "Sandhurst Apartment Management"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAFt7QB0Buo3v_zTi-AnppPvvPEhHVeJgQac",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:samapartments.com:ACwAADhhYykBR76VJzU6yBFAFZBX6Js9zyDrtP0",
+     "reason": "label:company_mismatch",
+     "detail": "Sandhurst Apartment Management"
+    },
+    {
+     "id": "li:samapartments.com:ACwAADhhYykBR76VJzU6yBFAFZBX6Js9zyDrtP0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAEHDv0YB-D5hSJ40VZkt9ln0Iw3H0V-jyDM",
+     "reason": "label:company_mismatch",
+     "detail": "Sandhurst Apartment Management"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAEHDv0YB-D5hSJ40VZkt9ln0Iw3H0V-jyDM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:samapartments.com:ACwAABIGU68B2UbS3b-aRnuzZx2NObynzN-rWj8",
+     "reason": "label:company_mismatch",
+     "detail": "Sandhurst Apartment Management"
+    },
+    {
+     "id": "li:samapartments.com:ACwAABIGU68B2UbS3b-aRnuzZx2NObynzN-rWj8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAEmjnaMBG9AtpygGQWSi7KWF3zXrmFjs3PM",
+     "reason": "label:company_mismatch",
+     "detail": "Sandhurst Apartment Management"
+    },
+    {
+     "id": "li:samapartments.com:ACwAAEmjnaMBG9AtpygGQWSi7KWF3zXrmFjs3PM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:samapartments.com:drew-harney",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.795
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:samapartments.com:drew-harney",
+     "reason": "merge:duplicate",
+     "detail": "li:samapartments.com:ACwAABIGU68B2UbS3b-aRnuzZx2NObynzN-rWj8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.055,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001188,
+  "total_usd": 0.0632,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0632,
+  "usd_per_person": 0.0063
+ },
+ "timings": {
+  "total_seconds": 102.107,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.537,
+   "linkedin": 21.353,
+   "website": 62.398,
+   "extract": 0.023,
+   "label": 17.795,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-samapartments-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-samapartments-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0632,
+   "by_kind": {
+    "persona_profile": 0.055,
+    "exa_company": 0.007,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000285,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "samapartments.com",
+    "record_id": "2f5559c0-4400-430d-ba3f-04bd2f06e65e",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sandhurst-apartment-management",
+     "linkedin": "https://www.linkedin.com/company/sandhurst-apartment-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'samapartments'; the company page sandhurst-apartment-management does; repair: exa names the page already tried (https://www.linkedin.com/company/sandhurst-apartment-management)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.samapartments.com/our-team"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 1,
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-samapartments-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

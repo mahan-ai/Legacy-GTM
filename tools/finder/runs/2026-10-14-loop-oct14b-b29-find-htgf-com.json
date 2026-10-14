@@ -1,0 +1,436 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-htgf-com",
+ "label": "loop-oct14b-b29-find-htgf-com",
+ "started": "2026-10-14T15:43:50Z",
+ "ended": "2026-10-14T15:45:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.496
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:htgf.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/housing-trust-group-llc)"
+    }
+   ],
+   "seconds": 17.296
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.914
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.02
+  },
+  {
+   "name": "label",
+   "arrived": 34,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:htgf.com:ACwAAAOzez8BZTiCjKK6pdlzdRGokiKgS_cS2Ek",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development"
+    },
+    {
+     "id": "li:htgf.com:ACwAAAPQvGYBqN38LCDdAqONpUZSY5UpzEmc9vI",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:htgf.com:ACwAAAXMQr8B4uVXE9vZydjAeZ68eH1nRfPsX94",
+     "reason": "label:not_target",
+     "detail": "SVP of Development "
+    },
+    {
+     "id": "li:htgf.com:ACwAABiFeLABsMbOtDwUctR7-fIl7_6_tsyeC4A",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:htgf.com:ACwAABLanDEBigiizX0Khqd7zofW4cj1fKcwQo8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:htgf.com:ACwAAAeEB6YBBopR_KHmsSVcTW96N-MNf6-vJ8k",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Finance"
+    },
+    {
+     "id": "li:htgf.com:ACwAAAJkucgBrCtE7nGZTNOYSpH9PH5AOx0N5DM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:htgf.com:ACwAAANDx9wBH7WWIPSz5hVzm5myftDv59dBvNI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:htgf.com:ACwAABRgftwBUU8xDJeOou53ABOSuZYm3GwUTFo",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development"
+    },
+    {
+     "id": "li:htgf.com:ACwAADuOgPwByPAkDoQiumr74_hYKe79Ckg3E9Y",
+     "reason": "label:title_noise",
+     "detail": "Personal Assistant to Chief Executive Officer"
+    },
+    {
+     "id": "li:htgf.com:ACwAAADddJcBKg43nC5Db8h4y1lU75chV5IkIX4",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "li:htgf.com:ACwAABsGSp8BPZ0JuPbMV_VC_9GzsUlAHHcov2s",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance "
+    },
+    {
+     "id": "li:htgf.com:ACwAABcu5RkBoYjuNuYW_hH7pxi-SdxNikBPmCY",
+     "reason": "label:not_target",
+     "detail": "Accounting Operations Manager"
+    },
+    {
+     "id": "li:htgf.com:ACwAAAkUxZkBxkSNwObqKpM0UKC-Pmk2TubjnAA",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:htgf.com:ACwAAB-m3c4BSzIl0HO64iLVOr6fYI-yF7FsndM",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President Development"
+    },
+    {
+     "id": "li:htgf.com:ACwAAAJDjpQBnMXgqfYBI9KThfFE5sZzGDK4zsM",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development"
+    },
+    {
+     "id": "li:htgf.com:ACwAADwRSHkBdG12AZ-XBzmAAo4ajONtA3_j9wA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:htgf.com:humberto-bertdelvalle",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Construction"
+    },
+    {
+     "id": "web:htgf.com:rodrigo-paredes",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Development"
+    },
+    {
+     "id": "web:htgf.com:lorena-gomez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:htgf.com:jorge-livermore",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Asset Management"
+    },
+    {
+     "id": "web:htgf.com:greta-pardo",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:htgf.com:ACwAAAK2MRcBgvDdcdv5p74VtzK8J8_tq5N_0Cc",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Trust Group, LLC"
+    },
+    {
+     "id": "li:htgf.com:ACwAAAK2MRcBgvDdcdv5p74VtzK8J8_tq5N_0Cc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:htgf.com:ACwAABs0eo8BsAKyWgeh-l9gOBFMKY3VOBtvAGg",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Trust Group, LLC"
+    },
+    {
+     "id": "li:htgf.com:ACwAABs0eo8BsAKyWgeh-l9gOBFMKY3VOBtvAGg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:htgf.com:ACwAAAQN_hQBAkSiLWYQDPHhq4tHiOCH1x0rT5c",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Trust Group, LLC"
+    },
+    {
+     "id": "li:htgf.com:ACwAAAQN_hQBAkSiLWYQDPHhq4tHiOCH1x0rT5c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:htgf.com:ACwAABUsk5UBVGs3K5rzYIAS9wPdfc7TL-QGh0s",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Trust Group, LLC"
+    },
+    {
+     "id": "li:htgf.com:ACwAABUsk5UBVGs3K5rzYIAS9wPdfc7TL-QGh0s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:htgf.com:ACwAAEjMEsUBqoLgYzby61SqRrFuIPGSBOTuLMs",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Trust Group, LLC"
+    },
+    {
+     "id": "li:htgf.com:ACwAAEjMEsUBqoLgYzby61SqRrFuIPGSBOTuLMs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:htgf.com:ACwAACDuulEB_TZdveNhQJyPFNCpicYLZEadsRk",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Trust Group, LLC"
+    },
+    {
+     "id": "li:htgf.com:ACwAACDuulEB_TZdveNhQJyPFNCpicYLZEadsRk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:htgf.com:ACwAAAhjxZkBYfLfTEISt_3nUdhVTlnJHiVjr18",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Trust Group"
+    },
+    {
+     "id": "li:htgf.com:ACwAAAhjxZkBYfLfTEISt_3nUdhVTlnJHiVjr18",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:htgf.com:ACwAABSm9JIBb3TciGjtS36oOG6j1ME9QWMHdmA",
+     "reason": "label:company_mismatch",
+     "detail": "HTG Management Housing Trust Group"
+    },
+    {
+     "id": "li:htgf.com:ACwAABSm9JIBb3TciGjtS36oOG6j1ME9QWMHdmA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.802
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:htgf.com:matthew-rieger",
+     "reason": "merge:duplicate",
+     "detail": "li:htgf.com:ACwAABs0eo8BsAKyWgeh-l9gOBFMKY3VOBtvAGg"
+    },
+    {
+     "id": "web:htgf.com:jordan-tolman",
+     "reason": "merge:duplicate",
+     "detail": "li:htgf.com:ACwAAAQN_hQBAkSiLWYQDPHhq4tHiOCH1x0rT5c"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0825,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000808,
+  "total_usd": 0.0903,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0903,
+  "usd_per_person": 0.009
+ },
+ "timings": {
+  "total_seconds": 72.529,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.496,
+   "linkedin": 17.296,
+   "website": 34.914,
+   "extract": 0.02,
+   "label": 19.802,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-htgf-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-htgf-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0903,
+   "by_kind": {
+    "persona_profile": 0.0825,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000272,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "htgf.com",
+    "record_id": "f84afa48-78e1-4bfd-bb80-4f0908b85d95",
+    "identity": {
+     "attio_name": "Htg Management",
+     "site_name": "Housing Trust Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/housing-trust-group-llc",
+     "linkedin": "https://www.linkedin.com/company/housing-trust-group-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/housing-trust-group-llc)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 25
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.htgf.com/about"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 2,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of operations": 2,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin, website": 2,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-htgf-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

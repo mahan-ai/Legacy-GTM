@@ -1,0 +1,112 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b27-presence-presence",
+ "label": "loop-oct14-b27-presence-presence",
+ "started": "2026-10-14T15:26:53Z",
+ "ended": "2026-10-14T15:28:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "presence",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 69.135
+  }
+ ],
+ "cost": {
+  "cap_usd": 0.25,
+  "spent_usd": 0.053,
+  "by_kind": {
+   "presence_profile": 0.048,
+   "presence_post": 0.005,
+   "presence_comment": 0.0
+  },
+  "total_usd": 0.053
+ },
+ "timings": {
+  "total_seconds": 69.135,
+  "by_stage": {
+   "presence": 69.135
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "needed_file": "tools/planner/runs/2026-10-06-loop-oct14-b27-p2-presence-needed.json",
+  "today": "2026-10-14",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-presence-presence-facts.json",
+  "verdicts": {
+   "strong": 7,
+   "weak": 5,
+   "left": 0
+  },
+  "cached": 0,
+  "read": 12,
+  "activity_read": 5,
+  "rows": [
+   {
+    "record_id": "8c6427c8-dd1c-4e5a-8f8f-191ef6f4fe7c",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "be0cd420-95b2-46ce-b09d-a3d784ca837b",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "d2278c1f-888f-4bfb-b6cd-8edad46d72dc",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "5de5b619-c4a2-4b46-bb1c-a7cffac3cb9a",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "689a1edf-5efa-4d91-9cd0-cd219b9b8f89",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "7af40f53-c5cf-4572-9bac-e892877bc69b",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "327f4092-58a4-4df9-a8f1-90a6af0fb5a0",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "d7e68acd-2721-46a6-9ba0-622063de0c89",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "80fd0160-a582-4446-aecd-71403d621e8a",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "feab738e-fad8-498d-834f-58d4d24e7839",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "e17ab41b-1c8b-4e69-8f21-31e655743e19",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "16f70bcd-2639-4842-9586-463df35b5c04",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   }
+  ],
+  "failed_profile_run": false
+ }
+}

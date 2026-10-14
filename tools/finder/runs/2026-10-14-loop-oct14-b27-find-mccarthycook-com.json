@@ -1,0 +1,273 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b27-find-mccarthycook-com",
+ "label": "loop-oct14-b27-find-mccarthycook-com",
+ "started": "2026-10-14T14:58:02Z",
+ "ended": "2026-10-14T14:59:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.564
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 29.213
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:mccarthycook.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:mccarthycook.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 36.617
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:mccarthycook.com:ACwAAAPY_qYB66XthHDBqEMeiccIwhJWBaJlI2c",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management and Acquisitions"
+    },
+    {
+     "id": "li:mccarthycook.com:ACwAAAKiyeUBeE7nnnCuz8yZip56n28BgbhWRDo",
+     "reason": "label:not_target",
+     "detail": "Vice President - General and Regional Property Manager"
+    },
+    {
+     "id": "li:mccarthycook.com:ACwAABqF09QBFFcyfpO3QE6MqtPnsMmdTc1yOto",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:mccarthycook.com:ACwAAAJ-h_QBzhEuagTYS65ebqdiMNZHk2hk4Rk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccarthycook.com:ACwAAAwd56wBM6IKftLRmpl9jdH-_CJOFBfa75k",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:mccarthycook.com:ACwAAAWJ9rsBTm20jfT1O5OV0qfZDZuA-7GJOfI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mccarthycook.com:ACwAABJmnzABhT6TSOly8zT4S7yGJWYyO4-bx2s",
+     "reason": "label:not_target",
+     "detail": "Vice President - Development and Construction"
+    }
+   ],
+   "flags": [],
+   "seconds": 15.135
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000518,
+  "total_usd": 0.0575,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0575,
+  "usd_per_person": 0.0096
+ },
+ "timings": {
+  "total_seconds": 84.53,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.564,
+   "linkedin": 29.213,
+   "website": 36.617,
+   "extract": 0.001,
+   "label": 15.135,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-mccarthycook-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-mccarthycook-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0575,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000216,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mccarthycook.com",
+    "record_id": "ec066e46-61d2-43ce-973f-1063d924fe25",
+    "identity": {
+     "attio_name": "Mccarthy Cook &",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mccarthy-cook-&-co.",
+     "linkedin": "https://www.linkedin.com/company/mccarthy-cook-&-co.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.mccarthycook.com/portfolio-item/edwardwcook/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 2,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 2,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b27-find-mccarthycook-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

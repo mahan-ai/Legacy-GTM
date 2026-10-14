@@ -1,0 +1,326 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-richfieldcorp-com",
+ "label": "loop-oct14b-b29-find-richfieldcorp-com",
+ "started": "2026-10-14T15:45:05Z",
+ "ended": "2026-10-14T15:46:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 27.094
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:richfieldcorp.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/richfield-real-estate-corporation)"
+    }
+   ],
+   "seconds": 20.672
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:richfieldcorp.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:richfieldcorp.com",
+     "reason": "website:redirected",
+     "detail": "registrar-transfers.com"
+    },
+    {
+     "id": "site:richfieldcorp.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 8.794
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:richfieldcorp.com:ACwAABBunA4B2PqD0Af_3b7WEq_5asLcBBuFLMU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAABkZnT8BMMFhMu7z2iTDURT5zFMtlzJaT1E",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAAAZoCIMBLq0MtzDXEzGH-q3qfoLSYfH46-w",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:richfieldcorp.com:ACwAADgSMDsBSm6STvbVpzh06leQCMa4acbjEtE",
+     "reason": "label:company_mismatch",
+     "detail": "RICHFIELD REAL ESTATE CORPORATION"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAADgSMDsBSm6STvbVpzh06leQCMa4acbjEtE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAAE_NUgcBYMDJev7x_tXWLXb_5R6kPcJkHy0",
+     "reason": "label:company_mismatch",
+     "detail": "RICHFIELD REAL ESTATE CORPORATION"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAAE_NUgcBYMDJev7x_tXWLXb_5R6kPcJkHy0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAAEdEqh8Bod3rwwQ9RbvbBhuqLrqywh4f9SI",
+     "reason": "label:company_mismatch",
+     "detail": "RICHFIELD REAL ESTATE CORPORATION"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAAEdEqh8Bod3rwwQ9RbvbBhuqLrqywh4f9SI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAADX6CaUBKsx8nt_Os9ZWFK05o-kf_M85VMI",
+     "reason": "label:company_mismatch",
+     "detail": "RICHFIELD REAL ESTATE CORPORATION"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAADX6CaUBKsx8nt_Os9ZWFK05o-kf_M85VMI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAAF6flwUBMsSL_2SeKmnGobTq-sFtMJHSSFs",
+     "reason": "label:company_mismatch",
+     "detail": "RICHFIELD REAL ESTATE CORPORATION"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAAF6flwUBMsSL_2SeKmnGobTq-sFtMJHSSFs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAAAKHELYBMSLBg5Yna-aIeuEMnXnW2Cfal1I",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAADWQAqwB4LXG3JlNImB5gVbg71FXyXaGEms",
+     "reason": "label:company_mismatch",
+     "detail": "RICHFIELD REAL ESTATE CORPORATION"
+    },
+    {
+     "id": "li:richfieldcorp.com:ACwAADWQAqwB4LXG3JlNImB5gVbg71FXyXaGEms",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.062
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000446,
+  "total_usd": 0.0524,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0524,
+  "usd_per_person": 0.0075
+ },
+ "timings": {
+  "total_seconds": 81.622,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 27.094,
+   "linkedin": 20.672,
+   "website": 8.794,
+   "extract": 0.0,
+   "label": 25.062,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-richfieldcorp-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-richfieldcorp-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0524,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "exa_company": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000381,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "richfieldcorp.com",
+    "record_id": "fbdda566-a237-46c5-adda-f0d0b2464e26",
+    "identity": {
+     "attio_name": "Richfield Real Estate",
+     "site_name": "Authorization",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/richfield-real-estate-corporation",
+     "linkedin": "https://www.linkedin.com/company/richfield-real-estate-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/richfield-real-estate-corporation)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-richfieldcorp-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

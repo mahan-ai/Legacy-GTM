@@ -1,0 +1,284 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-denizenmanagement-com",
+ "label": "loop-oct14b-b29-find-denizenmanagement-com",
+ "started": "2026-10-14T15:43:50Z",
+ "ended": "2026-10-14T15:44:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.51
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 14.534
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.962
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:denizenmanagement.com:ACwAABBQ6rwB-AV3bKRo5lcKEYlqz-ojl0g7XLI",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:denizenmanagement.com:sri-nelant",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:denizenmanagement.com:crystal-rainwater",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:denizenmanagement.com:lourdes-rosario",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:denizenmanagement.com:jason-wiley",
+     "reason": "label:not_target",
+     "detail": "Sr Staff Accountant"
+    },
+    {
+     "id": "web:denizenmanagement.com:jody-beach",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:denizenmanagement.com:christina-hardy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:denizenmanagement.com:shayla-morris",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:denizenmanagement.com:ACwAAA0VjcQBm0sDkEyxc28f5WAv6bsJ1hDCymE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:denizenmanagement.com:oksana-luk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.982
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:denizenmanagement.com:oksana-luk",
+     "reason": "merge:duplicate",
+     "detail": "li:denizenmanagement.com:ACwAAA0VjcQBm0sDkEyxc28f5WAv6bsJ1hDCymE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000502,
+  "total_usd": 0.0205,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0205,
+  "usd_per_person": 0.0026
+ },
+ "timings": {
+  "total_seconds": 58.996,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.51,
+   "linkedin": 14.534,
+   "website": 28.962,
+   "extract": 0.007,
+   "label": 14.982,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-denizenmanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-denizenmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0205,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.00019,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "denizenmanagement.com",
+    "record_id": "f9f1114c-4f11-4816-9b67-4c44022b167a",
+    "identity": {
+     "attio_name": "Denizen Management",
+     "site_name": "Denizen Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/denizen-management",
+     "linkedin": "https://www.linkedin.com/company/denizen-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://denizenmanagement.com/team/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 1,
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-denizenmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,315 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14-b28-find-farosproperties-com",
+ "label": "loop-oct14-b28-find-farosproperties-com",
+ "started": "2026-10-14T15:02:09Z",
+ "ended": "2026-10-14T15:03:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.394
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.404
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 55.63
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:farosproperties.com:6",
+     "reason": "extract:site_email",
+     "detail": "rrovelli@farosproperties.com"
+    },
+    {
+     "id": "xr:farosproperties.com:8",
+     "reason": "extract:site_email",
+     "detail": "bott@farosproperties.com"
+    }
+   ],
+   "seconds": 0.016
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:farosproperties.com:ACwAAAB8RPUBH_l3d7TU_n5WuR7B805q3a0ZWQQ",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Management"
+    },
+    {
+     "id": "li:farosproperties.com:ACwAAABf19IBrEsMhz938cobMtzXertHPs3S6LY",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Acquisitions"
+    },
+    {
+     "id": "li:farosproperties.com:ACwAAARKN_UB8CaZMLH8ERPh8R4U5X2dOyp3CzI",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Development"
+    },
+    {
+     "id": "li:farosproperties.com:ACwAADS4W-gBlQA_zOm4P8iGehlSlqrKUSy8r2Q",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:farosproperties.com:ACwAAF9wwQIBxg5fjdzZZPtp04zet93jWLWfbyE",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:farosproperties.com:anna-cicio",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF HUMAN RESOURCES"
+    },
+    {
+     "id": "web:farosproperties.com:kimberley-philbin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:farosproperties.com:reid-rovelli",
+     "reason": "label:not_target",
+     "detail": "SENIOR VICE PRESIDENT OF ACQUISITIONS"
+    },
+    {
+     "id": "web:farosproperties.com:elizabeth-madzula",
+     "reason": "label:not_target",
+     "detail": "VICE PRESIDENT OF ASSET MANAGEMENT"
+    },
+    {
+     "id": "web:farosproperties.com:bradley-ott",
+     "reason": "label:not_target",
+     "detail": "VICE PRESIDENT OF DEVELOPMENT"
+    }
+   ],
+   "flags": [],
+   "seconds": 4.799
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:farosproperties.com:elliot-gould",
+     "reason": "merge:duplicate",
+     "detail": "li:farosproperties.com:ACwAAA-7x3ABQ_gmdCbJt2eA5EMS3J_-3ZKS4o4"
+    },
+    {
+     "id": "web:farosproperties.com:woody-morris",
+     "reason": "merge:duplicate",
+     "detail": "li:farosproperties.com:ACwAAAK-FEIBqkynYxx8rEP_lCnkxsMhGS6r5Lw"
+    },
+    {
+     "id": "web:farosproperties.com:catherine-truslow",
+     "reason": "merge:duplicate",
+     "detail": "li:farosproperties.com:ACwAABpI0T4BzWeFAdaarwExZc1pVA0-6ABewaw"
+    },
+    {
+     "id": "web:farosproperties.com:jeremy-leventhal",
+     "reason": "merge:duplicate",
+     "detail": "li:farosproperties.com:ACwAAAJ-dycB4j2tYMve9Cd4lq4I-vDsL_mRUc4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:farosproperties.com:ACwAAAK-FEIBqkynYxx8rEP_lCnkxsMhGS6r5Lw",
+     "reason": "merge:name_variant",
+     "detail": "Woody Morris (web:farosproperties.com:woody-morris)"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0525,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000731,
+  "total_usd": 0.0532,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0532,
+  "usd_per_person": 0.0059
+ },
+ "timings": {
+  "total_seconds": 79.245,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.394,
+   "linkedin": 17.404,
+   "website": 55.63,
+   "extract": 0.016,
+   "label": 4.799,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-farosproperties-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-farosproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0532,
+   "by_kind": {
+    "persona_profile": 0.0525,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 6.5e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "farosproperties.com",
+    "record_id": "f653136d-f46b-4a14-a8e6-7863cef494e6",
+    "identity": {
+     "attio_name": "Faros Properties",
+     "site_name": "Faros Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/faros-properties",
+     "linkedin": "https://www.linkedin.com/company/faros-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.farosproperties.com/about"
+    ],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "website": 1,
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14-b28-find-farosproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

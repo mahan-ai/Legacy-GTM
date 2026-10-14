@@ -1,0 +1,115 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "f861a8d9-210b-4384-8dae-900816fc758b",
+      "domain": "blissco.net",
+      "name": "Bliss Construction",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.blissco.net/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "6790 Main Street",
+        "address_full": "6790 Main Street, Williamsville, NY",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.blissco.net/rentals",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed as one of Bliss Construction's own managed rental buildings on blissco.net/rentals (its own 'Explore our selection of luxury apartments' page)."
+      },
+      "evidence": "blissco.net/rentals lists Bliss Construction's own luxury apartment buildings in Western NY: 6790 Main Street (Williamsville), 2635 North Forest ('The Frazier'), 5050 Transit Road (Depew), and 2400/2402 N Forest Road (Getzville), each a multi-unit building, not single-family addresses. This is an apartment-community format with no per-unit days-on-market data available.",
+      "unknowns": "Could not confirm which specific unit/floor plan is currently open at 6790 Main Street vs. the other three buildings in the feed (listing widget is client-rendered); picked it as the first building shown with the most card entries, implying active turnover."
+    },
+    {
+      "account_id": "f891b7ec-4526-4bd2-85a8-0bb56d9818f1",
+      "domain": "kjaxproperty.com",
+      "name": "KJAX Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.kjaxproperty.com/properties",
+      "category": "no_days",
+      "listing": {
+        "name": "University River Village",
+        "address_full": "7901 La Riviera Dr, Sacramento, CA 95826",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.kjaxproperty.com/properties",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on kjaxproperty.com's own properties page as one of the apartment communities KJAX manages."
+      },
+      "evidence": "KJAX Property manages dozens of large apartment communities across the greater Sacramento/Roseville area, listed on kjaxproperty.com/properties (University River Village - 550 units, Carmel Pointe - 332, Sutter Station - 252, etc). The firm's own /vacancies page returned no current vacancy listings today, so no explicit open unit is confirmed, but these are KJAX's own managed communities and this is an apartment-community format with no per-unit days-on-market data.",
+      "unknowns": "The dedicated /vacancies page showed zero live vacancy listings as of today, so no specific open unit at University River Village (or any other community) could be confirmed; picked it as KJAX's largest managed community since no vacancy-level detail was available."
+    },
+    {
+      "account_id": "f979bc68-e62f-40f3-a83a-f24d2e315511",
+      "domain": "coreredevelopment.com",
+      "name": "Core Redevelopment",
+      "listing_model": "mixed",
+      "live_listings": 1,
+      "feed_url": "https://coreredevelopment.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 206 at 1401 E 10th St",
+        "address_full": "1401 E 10th St - 206, Indianapolis, IN 46201",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://coreredevelopment.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Live on Core Redevelopment's own AppFolio listings feed (coreredevelopment.appfolio.com/listings) today, listed under Core's account."
+      },
+      "evidence": "Core Redevelopment's AppFolio feed carries ~1,770 listing-item blocks today across multi-unit apartment buildings (Stadium Lofts, Windsor Flats, Harding St Lofts, etc. in Indianapolis, Lafayette, Terre Haute IN and Cincinnati OH) plus a handful of standalone addresses and some commercial units. Checked individual residential addresses (e.g. 338 S Arlington Ave, 2218 Alabama St, 960 Francisco St) against Zillow rental pages; none resolved to an active Zillow rental listing (Zillow does not carry these multi-unit building units individually), so no explicit days signal exists. 1401 E 10th St #206 is residential and live on the feed today.",
+      "unknowns": "Could not get a days-on-market figure for any Core Redevelopment unit (Zillow has no rental page for these multi-unit buildings; AppFolio's own feed does not expose a 'days listed' field in the HTML). Did not verify every one of the ~100+ unique addresses in the feed given the 6-call Exa budget."
+    },
+    {
+      "account_id": "f9ee18fc-1b60-478e-ad07-b6027ff3c4dc",
+      "domain": "focus-brokers.com",
+      "name": "Focus Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://www.focus-brokers.com/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "2814 Syracuse Ct",
+        "address_full": "2814 Syracuse Ct, Denver, CO 80238",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.focus-brokers.com/property-portfolio/real_estate01",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed today on focus-brokers.com's own property-portfolio page (real_estate01), part of Focus Real Estate's rentals section."
+      },
+      "evidence": "Focus Real Estate (Aurora, CO) lists single-family/townhome rentals, all in Denver's Central Park neighborhood, via focus-brokers.com/property-portfolio/real_estate01 through at least real_estate20. Checked 2814 Syracuse Ct, 2824 Clinton Way, 3400 Central Park Blvd, 11110 E 26th Ave, and 8913 E 29th Pl on Zillow: none currently show as an active Zillow rental listing (all resolve to off-market/Zestimate pages), so no explicit days-on-market signal exists for any of them from Zillow, MLS mirrors, Zumper or HotPads.",
+      "unknowns": "No days-on-market source could be found for any of the ~5 Focus addresses checked (Zillow shows them off-market as rentals, meaning Focus is not syndicating to Zillow, or the listings are brand new); did not check all ~20 real_estate pages in the feed given budget. Could not determine which of the live portfolio addresses is oldest."
+    },
+    {
+      "account_id": "fa0e7dff-70f5-47a3-a336-1614baac4a93",
+      "domain": "covepm.com",
+      "name": "Cove Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.covepm.com/residential-communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Tuscany Apartments",
+        "address_full": "260 Yoakum Pkwy, Alexandria, VA 22304",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.covepm.com/residential-communities/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on covepm.com's own residential-communities page as one of Cove Property Management's managed apartment communities."
+      },
+      "evidence": "Cove Property Management (Annapolis, MD) manages ~18 apartment communities across MD, VA, NC and SC, listed on covepm.com/residential-communities/ (Townes at Thomas Woods, Forge Overlook, Puller Place Apartments, The Tuscany Apartments, etc), separate from its commercial-properties page. Apartment-community format, no per-unit days-on-market data exists.",
+      "unknowns": "Could not confirm which specific unit/floor plan is currently open at The Tuscany Apartments vs. the other 17 communities (each community's own leasing site/widget was not checked individually given budget); picked it as a large, clearly residential community in the list."
+    }
+  ]
+}

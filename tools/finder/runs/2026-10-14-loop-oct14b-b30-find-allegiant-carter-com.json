@@ -1,0 +1,616 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-allegiant-carter-com",
+ "label": "loop-oct14b-b30-find-allegiant-carter-com",
+ "started": "2026-10-14T15:48:23Z",
+ "ended": "2026-10-14T15:50:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.205
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:allegiant-carter.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/allegiant-carter)"
+    }
+   ],
+   "seconds": 65.473
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:allegiant-carter.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 15.787
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 41,
+   "passed": 31,
+   "stopped": [
+    {
+     "id": "li:allegiant-carter.com:ACwAACczZhYBsLoB_M1tnpuWTDQuaLulepTtc1Y",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAABTw0TQB3dewjnB9Gf373xqSTtzEjtnnrJA",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAABeKLikBFWaCRcJhcPNFQo7Veyzv85ivdbc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAABYwFuABc2Yz9WYG3YQ4Ghond5R-y1IZtA0",
+     "reason": "label:not_target",
+     "detail": "Regional Operations Manager"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAAofIJYB0-a7MEUnUincLdtfPaJwnjyXJ6Y",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAACNCMAoB7dKENl2lwsn_1fg_5P10_UKpl38",
+     "reason": "label:not_target",
+     "detail": "Service Operations Manager"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAABjfDZoBfPh8xJOvr1aXFIN-LcbvycIAjtk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAABej6pABsPP94yuuk0XNb_UQgHOVI8eKCIs",
+     "reason": "label:not_target",
+     "detail": "Leasing- Maintenance Coordinator  "
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAADyuaOcBBcuSqoMKOEuwASYPQk5RDOPya9s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAADmDd18B5aqN82WhB8ft65B3K3QZI3fO_XE",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:allegiant-carter.com:ACwAAAHITUkBadWNsuKHXY4FEeio2X4EJ3EQQxE",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAAHITUkBadWNsuKHXY4FEeio2X4EJ3EQQxE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAACfOwt8BCTFyupBLDhoIgZs-Q6nWxAFI4vQ",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAACfOwt8BCTFyupBLDhoIgZs-Q6nWxAFI4vQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAAOYswIB-AHv9KOZeTT3R_i-rb6d1Hu7OYU",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAAOYswIB-AHv9KOZeTT3R_i-rb6d1Hu7OYU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAFF55fMBQz1jHDAPUiGeZ0mE2-H1PULcM4M",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAFF55fMBQz1jHDAPUiGeZ0mE2-H1PULcM4M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAFUtPeABrjfo7H55wUm00Sl3r_lmtSOHoaA",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAFUtPeABrjfo7H55wUm00Sl3r_lmtSOHoaA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAABhInwgBkESarEW-q9Nd1GbFolOaNlC0gHQ",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAABhInwgBkESarEW-q9Nd1GbFolOaNlC0gHQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAAB-NtoBNOqwi2HvKE0_I4j80NDH7l4Q75Y",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAAB-NtoBNOqwi2HvKE0_I4j80NDH7l4Q75Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAF4t1dABN8-eZomCOiP9BziBhkgalhKo5-Q",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAF4t1dABN8-eZomCOiP9BziBhkgalhKo5-Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAErRBVcBJZ3O3bb0p0RTsjeIHLA6KBnhCfQ",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAErRBVcBJZ3O3bb0p0RTsjeIHLA6KBnhCfQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAGxi9zoBtnurlSsyrSTP_a_wopTIKU29-VM",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAGxi9zoBtnurlSsyrSTP_a_wopTIKU29-VM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAD5BaE8Bfx6ALdDeshk36Qq4BxesRT18n64",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAD5BaE8Bfx6ALdDeshk36Qq4BxesRT18n64",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAFhYkLoBSQpUhKI5JlySuaiXbnkOnzcUQS0",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAFhYkLoBSQpUhKI5JlySuaiXbnkOnzcUQS0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAACvVCK8BFeZ4OUHVNi71XE2OuKftqm_HjX4",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAACvVCK8BFeZ4OUHVNi71XE2OuKftqm_HjX4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAB-UrQUBPKsQDSAzEsKPZ8Y9RsFVbGFu7kU",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAB-UrQUBPKsQDSAzEsKPZ8Y9RsFVbGFu7kU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAABRk6skBV0c4LTe7RxasQvaX-NFq9lcibsA",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAABRk6skBV0c4LTe7RxasQvaX-NFq9lcibsA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAEEhc3YBhw1ilbN61QXecXzgt1-svWxkU7k",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAEEhc3YBhw1ilbN61QXecXzgt1-svWxkU7k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAB7CKYUBTBgiGRlzNm6q35sSwmE6UDLPXTo",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAB7CKYUBTBgiGRlzNm6q35sSwmE6UDLPXTo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAACibvR8BmcGqD3M8XguiYYgWKgYEIlqeGt8",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAACibvR8BmcGqD3M8XguiYYgWKgYEIlqeGt8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAFCzDRQB2gsumNH_ssuOm46q4JOMReLuH6c",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAFCzDRQB2gsumNH_ssuOm46q4JOMReLuH6c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAEzQP_sBlDu3haqBAHab4rAmQm8EEY5wFi0",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAEzQP_sBlDu3haqBAHab4rAmQm8EEY5wFi0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAFXZDSQBCLAwVWYTC9-IP0AfzTQnk69Luoc",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAFXZDSQBCLAwVWYTC9-IP0AfzTQnk69Luoc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAEuXskQByJSDmggla5P2_TSv5tV_LEb4Jy0",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAEuXskQByJSDmggla5P2_TSv5tV_LEb4Jy0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAADyuaOcBBcuSqoMKOEuwASYPQk5RDOPya9s",
+     "reason": "label:company_mismatch",
+     "detail": "CARTER ALLEGIANT FUND I, LLC"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAA2zT7cB-3qtgrmYXx5SH6CnI2xCkbIsd3M",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAA2zT7cB-3qtgrmYXx5SH6CnI2xCkbIsd3M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAGcMwwwBJ3OodNy065b-VOJButnJqADYjQ4",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAGcMwwwBJ3OodNy065b-VOJButnJqADYjQ4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAF_-oYcB6G5LO0GnAuBTPxGlAudVGOWlkZ4",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAF_-oYcB6G5LO0GnAuBTPxGlAudVGOWlkZ4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAGjPTN0Bno0cTmdnEAJ70yvbS8pup4-vV3k",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAGjPTN0Bno0cTmdnEAJ70yvbS8pup4-vV3k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAADG89rcBhRYEh3uOeVeLCio5P1fLwqRBQgw",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAADG89rcBhRYEh3uOeVeLCio5P1fLwqRBQgw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAGE-C5gBZfmywEZcyffXCILvG6OW3nC3HQ4",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAGE-C5gBZfmywEZcyffXCILvG6OW3nC3HQ4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAG-xSZ4B6G02ArnD4678j4rqGxQzO43k0FM",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAG-xSZ4B6G02ArnD4678j4rqGxQzO43k0FM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAGaB-EABOSGBQ5yJ_-msUamoL3Bkn76bnvA",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAGaB-EABOSGBQ5yJ_-msUamoL3Bkn76bnvA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAEkXCeEB5FJyulCA2BntBJiolBuzMYS_axA",
+     "reason": "label:company_mismatch",
+     "detail": "Allegiant-Carter"
+    },
+    {
+     "id": "li:allegiant-carter.com:ACwAAEkXCeEB5FJyulCA2BntBJiolBuzMYS_axA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.867
+  },
+  {
+   "name": "merge",
+   "arrived": 31,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "li:allegiant-carter.com:ACwAAGjPTN0Bno0cTmdnEAJ70yvbS8pup4-vV3k",
+     "reason": "merge:duplicate",
+     "detail": "li:allegiant-carter.com:ACwAAB-UrQUBPKsQDSAzEsKPZ8Y9RsFVbGFu7kU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:allegiant-carter.com:ACwAAGjPTN0Bno0cTmdnEAJ70yvbS8pup4-vV3k",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:allegiant-carter.com:ACwAAB-UrQUBPKsQDSAzEsKPZ8Y9RsFVbGFu7kU"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1225,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000485,
+  "total_usd": 0.13,
+  "accounts_searched": 1,
+  "people": 30,
+  "usd_per_account": 0.13,
+  "usd_per_person": 0.0043
+ },
+ "timings": {
+  "total_seconds": 101.333,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.205,
+   "linkedin": 65.473,
+   "website": 15.787,
+   "extract": 0.0,
+   "label": 19.867,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-allegiant-carter-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-allegiant-carter-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.13,
+   "by_kind": {
+    "persona_profile": 0.1225,
+    "exa_company": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000296,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "allegiant-carter.com",
+    "record_id": "4eb23a4a-b925-4f67-ae3d-53b90ab72007",
+    "identity": {
+     "attio_name": "Allegiant-Carter Management",
+     "site_name": "Allegiant-Carter Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/allegiant-carter",
+     "linkedin": "https://www.linkedin.com/company/allegiant-carter",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/allegiant-carter)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 41
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 30,
+    "people_banked": 30,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing manager": 5,
+     "Leasing agent": 23
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 30,
+   "banked": 30,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing manager": 5,
+   "Leasing agent": 23
+  },
+  "found_via_counts": {
+   "linkedin": 30
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-allegiant-carter-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

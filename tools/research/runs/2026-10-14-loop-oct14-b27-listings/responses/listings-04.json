@@ -1,0 +1,105 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "efb77fb7-6624-4888-89d1-59a35c9b01b1",
+      "domain": "palladiumusa.com",
+      "name": "Palladium USA",
+      "listing_model": "apartment-community",
+      "live_listings": 30,
+      "feed_url": "https://www.palladiumusa.com/find-a-home",
+      "category": "no_days",
+      "listing": {
+        "name": "Verona By Palladium",
+        "address_full": "Verona By Palladium, TX (market-rate community)",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.palladiumusa.com/find-a-home",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Named directly on palladiumusa.com's own site under its market-rate housing section, alongside other named Palladium USA communities (Palladium Oak Grove, Palladium Houston Ella, Palladium Garland Senior Living)."
+      },
+      "evidence": "palladiumusa.com/find-a-home lists ~30 apartment communities across 19 Texas cities (affordable, mixed-income, market-rate, 62+ senior living), consistent with an apartment-community operator; no per-unit days-on-market figure exists for this model.",
+      "unknowns": "Did not check a specific open unit or floor plan at Verona By Palladium; days-on-market is not applicable to this apartment-community model."
+    },
+    {
+      "account_id": "f143c7bb-7847-41e1-b5eb-2c3af40eff8c",
+      "domain": "libertypropertymanagement.com",
+      "name": "Liberty Property Management",
+      "listing_model": "per-address",
+      "live_listings": 96,
+      "feed_url": "https://www.libertypropertymanagement.com/rental-properties.asp",
+      "category": "no_days",
+      "listing": {
+        "name": "11574 N Alpine Road, Unit A",
+        "address_full": "11574 N Alpine Road, Unit A, Stockton, CA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.libertypropertymanagement.com/rental-properties.asp",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on libertypropertymanagement.com's own rental-properties.asp search results page (96 active rentals), marked 'Available Now' with an active price reduction ('Price Improvement! $250 off')."
+      },
+      "evidence": "libertypropertymanagement.com/rental-properties.asp shows 96 live per-address rentals across Modesto/Stockton/Fresno/Lodi/Tracy. 11574 N Alpine Road A, Stockton is marked 'Available Now' with a price-improvement incentive, suggesting it has sat longer than a fresh listing, but the page gives no explicit days-on-market figure. Zillow/MLS/Zumper/HotPads lookups were not attempted for this address because the firm's own feed carries no zip/date to confirm a Zillow match, and the no_days category already applies to an undated live listing on the firm's own feed.",
+      "unknowns": "No explicit listed_date or days-on-market number found for this address on Zillow, MLS mirrors, Zumper, or HotPads; could not confirm exact ZIP code for a reliable Zillow URL within the Exa call budget."
+    },
+    {
+      "account_id": "f15241ca-a83c-4cfd-8c56-e143ce00967a",
+      "domain": "southgateco.com",
+      "name": "SouthGate Companies",
+      "listing_model": "mixed",
+      "live_listings": 14,
+      "feed_url": "https://sgdevelopment.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "629 S. Riverside Dr., Unit 412",
+        "address_full": "629 S. Riverside Drive, Unit 412, Iowa City, IA 52246",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://sgdevelopment.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on SouthGate's own AppFolio feed (sgdevelopment.appfolio.com/listings), marked 'Available NOW' as a 3 bed / 2 bath unit, and mirrored on southgateco.com/listings/."
+      },
+      "evidence": "SouthGate (southgateco.com, Iowa City IA) runs its own AppFolio feed mixing per-address units (907 Scott Blvd, 933 Ryan Ct, 629 S. Riverside Dr Unit 412) with apartment-community floor plans (100 Hawk Ridge Drive, Willow Ridge, Cross Park Avenue). Zillow lookups for 933 Ryan Ct and 907 Scott Blvd both returned 'Off market' (not an active rental), so they were excluded; 629 S. Riverside Dr Unit 412 (Available NOW) is used instead with no explicit days figure.",
+      "unknowns": "Zillow fetch for 629 S. Riverside Dr timed out / mis-resolved to a different city (Colona, IL) within the call budget, so no dated days-on-market figure could be confirmed for this unit; 933 Ryan Ct and 907 Scott Blvd showed as 'Off market' on Zillow and were not usable."
+    },
+    {
+      "account_id": "f1a15355-4a2f-489f-bbe3-5bf532a6e9be",
+      "domain": "ranemgmt.com",
+      "name": "RANE Property Management LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://ranemgmt.com",
+      "category": "no_days",
+      "listing": {
+        "name": "Dockside Village Apartments",
+        "address_full": "Dockside Village Apartments (RANE Property Management portfolio, Western NY / Ohio)",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.docksidevillageapartments.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Linked directly from ranemgmt.com's own homepage as one of its managed communities (RANE manages multifamily properties across Western New York and Ohio)."
+      },
+      "evidence": "ranemgmt.com describes itself as managing multifamily apartment communities since 2012 and links out to its own community sites, including docksidevillageapartments.com, which is live; this is an apartment-community operator with no per-unit days-on-market figure.",
+      "unknowns": "Did not verify a specific open unit or floor plan at Dockside Village Apartments, or whether RANE manages other named communities beyond this one found link; days-on-market is not applicable to this model."
+    },
+    {
+      "account_id": "f2654bfd-bb5c-4273-8374-46ed77ffa0ae",
+      "domain": "arcrealty.com",
+      "name": "ARC Realty",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://arcrealty.com/properties-3/",
+      "category": "none",
+      "listing": null,
+      "evidence": "arcrealty.com/properties-3/ lists 22 managed properties (8150 Leesburg Pike, Plaza America buildings, Westwood Center, Security Blvd buildings, Fair Ridge Dr, etc.) across VA/MD. Every one is labeled Office or Retail; none is a residential rental.",
+      "unknowns": "Checked only the main /properties-3/ portfolio page; did not check every individual building sub-page, but all portfolio entries were tagged Office/Retail with no residential category present."
+    }
+  ]
+}

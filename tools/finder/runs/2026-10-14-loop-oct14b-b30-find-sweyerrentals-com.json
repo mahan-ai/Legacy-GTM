@@ -1,0 +1,379 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-find-sweyerrentals-com",
+ "label": "loop-oct14b-b30-find-sweyerrentals-com",
+ "started": "2026-10-14T15:49:48Z",
+ "ended": "2026-10-14T15:52:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 83.157
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 27.944
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:sweyerrentals.com",
+     "reason": "website:redirected",
+     "detail": "wilmingtonforrent.com"
+    },
+    {
+     "id": "site:sweyerrentals.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:sweyerrentals.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 39.974
+  },
+  {
+   "name": "extract",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.102
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:sweyerrentals.com:jill-hatfield",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sweyerrentals.com:hahle-kirkland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sweyerrentals.com:cassy-sholar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sweyerrentals.com:mary-fayelindsay",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sweyerrentals.com:lonnie-wilson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sweyerrentals.com:steve-keller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sweyerrentals.com:shane-scollins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sweyerrentals.com:alycia-faulk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sweyerrentals.com:allie-coonfare",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:sweyerrentals.com:jensen-espiritu",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:sweyerrentals.com:ken-manaloto",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:sweyerrentals.com:melissa-hegarty",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sweyerrentals.com:nancy-negri",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sweyerrentals.com:phoebe-reyataza",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:sweyerrentals.com:randall-sessoms",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sweyerrentals.com:rica-borromeo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sweyerrentals.com:shawna-baker",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:sweyerrentals.com:jay-carter",
+     "reason": "label:not_target",
+     "detail": "Property Review Technician"
+    },
+    {
+     "id": "web:sweyerrentals.com:gerelee-abastillas",
+     "reason": "label:not_target",
+     "detail": "Marketing Support Specialist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sweyerrentals.com:ACwAAAIxlDIB9GIApYLl6ACsTcHRVf9hsB-eJ6A",
+     "reason": "label:company_mismatch",
+     "detail": "Sweyer Property Management"
+    },
+    {
+     "id": "li:sweyerrentals.com:ACwAAAIxlDIB9GIApYLl6ACsTcHRVf9hsB-eJ6A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sweyerrentals.com:ACwAACBr9KYBbaO62qJ5ZaK_iFhqDakbySuuKo4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sweyerrentals.com:ACwAACFP73kB_94cK0RzuhzN3SxEt-gN0G_r5ro",
+     "reason": "label:company_mismatch",
+     "detail": "Sweyer Property Management"
+    },
+    {
+     "id": "li:sweyerrentals.com:ACwAACFP73kB_94cK0RzuhzN3SxEt-gN0G_r5ro",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:sweyerrentals.com:michelle-mcdermott",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 31.848
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:sweyerrentals.com:tavia-kelley",
+     "reason": "merge:duplicate",
+     "detail": "li:sweyerrentals.com:ACwAADBZbdoByutd12ciA1QaFKSGiPcNsWtF9H8"
+    },
+    {
+     "id": "web:sweyerrentals.com:michelle-mcdermott",
+     "reason": "merge:duplicate",
+     "detail": "li:sweyerrentals.com:ACwAACBr9KYBbaO62qJ5ZaK_iFhqDakbySuuKo4"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001082,
+  "total_usd": 0.0311,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0311,
+  "usd_per_person": 0.0078
+ },
+ "timings": {
+  "total_seconds": 183.026,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 83.157,
+   "linkedin": 27.944,
+   "website": 39.974,
+   "extract": 0.102,
+   "label": 31.848,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-sweyerrentals-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-sweyerrentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0311,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000547,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sweyerrentals.com",
+    "record_id": "ef0b5923-14e0-4283-909f-73c9b3f3eafc",
+    "identity": {
+     "attio_name": "SPM Residential Services",
+     "site_name": "SPM Residential Services",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sweyer-property-management",
+     "linkedin": "https://www.linkedin.com/company/sweyer-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'sweyerrentals'; the site's title carries it; homepage links https://www.linkedin.com/company/spmresidentialservices",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.wilmingtonforrent.com/about"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b30-find-sweyerrentals-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

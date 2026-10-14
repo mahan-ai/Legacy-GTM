@@ -1,0 +1,311 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b29-find-stonelinkpm-com",
+ "label": "loop-oct14b-b29-find-stonelinkpm-com",
+ "started": "2026-10-14T15:46:31Z",
+ "ended": "2026-10-14T15:48:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.116
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 21.84
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:stonelinkpm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 51.272
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.052
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:stonelinkpm.com:ACwAAClb1W4Bp556xWVpM7evM6y8ad_9mgsyZwg",
+     "reason": "label:not_target",
+     "detail": "Social Media Coordinator"
+    },
+    {
+     "id": "li:stonelinkpm.com:ACwAAA4-IpoBz8AnE67AhD6B8X2XRIJIdi-Jexk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonelinkpm.com:ACwAAAX37EgB1QCf4lR0mK7YRakD2vmvZuAzXSk",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "li:stonelinkpm.com:ACwAAAZ3FEQBgc-OdEfGg9h3d64f7fprT6o3G9E",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:stonelinkpm.com:ACwAAACvWMEB42ublk93qpc3Ze2ZgqZhFWxPo9Q",
+     "reason": "label:not_target",
+     "detail": "Administrator"
+    },
+    {
+     "id": "web:stonelinkpm.com:adeliz-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:stonelinkpm.com:steve-stasiuk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonelinkpm.com:anna-dyachenko",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonelinkpm.com:yanis-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:stonelinkpm.com:karla-oritz",
+     "reason": "label:not_target",
+     "detail": "Assistant Bookkeeper"
+    },
+    {
+     "id": "web:stonelinkpm.com:aura-perez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:stonelinkpm.com:yeissy-fuentes",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager & Legal Specialist"
+    },
+    {
+     "id": "web:stonelinkpm.com:nina-cuarezma",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stonelinkpm.com:ACwAAAZ3FEQBgc-OdEfGg9h3d64f7fprT6o3G9E",
+     "reason": "label:company_mismatch",
+     "detail": "Blackstone Group Leasing and Management"
+    }
+   ],
+   "seconds": 15.923
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:stonelinkpm.com:frank-rubino",
+     "reason": "merge:duplicate",
+     "detail": "li:stonelinkpm.com:ACwAABTHMYQBtD046SjPCSkecqIndA8wXxN7krY"
+    },
+    {
+     "id": "web:stonelinkpm.com:justin-mann",
+     "reason": "merge:duplicate",
+     "detail": "li:stonelinkpm.com:ACwAAAi6JRYBbwqVus5-eZj07zifGS8fI1lRqik"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000706,
+  "total_usd": 0.0382,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0382,
+  "usd_per_person": 0.0191
+ },
+ "timings": {
+  "total_seconds": 91.203,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.116,
+   "linkedin": 21.84,
+   "website": 51.272,
+   "extract": 0.052,
+   "label": 15.923,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-stonelinkpm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-stonelinkpm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-14",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0382,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000198,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "stonelinkpm.com",
+    "record_id": "4906a42f-8eb1-43da-97cc-af15d0e74d28",
+    "identity": {
+     "attio_name": "Stonelink Property Management",
+     "site_name": "Stonelink Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/stonelink-property-management",
+     "linkedin": "https://www.linkedin.com/company/stonelink-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.stonelinkpm.com/meet-the-team"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-14-loop-oct14b-b29-find-stonelinkpm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
