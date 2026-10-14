@@ -1,0 +1,2268 @@
+{
+ "tool": "planner",
+ "run_id": "2026-10-14-cursor-oct14a-b3-r1",
+ "label": "cursor-oct14a-b3-r1",
+ "started": "2026-10-14T00:19:59Z",
+ "ended": "2026-10-14T00:20:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "demand",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "lane:Content LinkedIn",
+     "reason": "demand:no_demand",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "lane:Podcast",
+     "reason": "demand:capped_by_supply",
+     "detail": ""
+    },
+    {
+     "id": "lane:Mentorship",
+     "reason": "demand:capped_by_supply",
+     "detail": ""
+    },
+    {
+     "id": "lane:Sales",
+     "reason": "demand:capped_by_supply",
+     "detail": ""
+    },
+    {
+     "id": "lane:Content",
+     "reason": "demand:capped_by_supply",
+     "detail": ""
+    },
+    {
+     "id": "lane:Podcast LinkedIn",
+     "reason": "demand:capped_by_supply",
+     "detail": ""
+    },
+    {
+     "id": "lane:Mentorship LinkedIn",
+     "reason": "demand:capped_by_supply",
+     "detail": ""
+    },
+    {
+     "id": "lane:Sales LinkedIn",
+     "reason": "demand:capped_by_supply",
+     "detail": ""
+    }
+   ],
+   "seconds": 5.26
+  },
+  {
+   "name": "accounts",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "da736991-3471-4b36-8ccf-7ebb080093af",
+     "reason": "accounts:refill_needed",
+     "detail": "never searched (people_found_at empty)"
+    }
+   ],
+   "seconds": 0.009
+  },
+  {
+   "name": "fill",
+   "input": "accounts",
+   "arrived": 173,
+   "passed": 47,
+   "stopped": [
+    {
+     "id": "57e7e68f-a526-400e-ade8-5012595fa68c",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "869dc407-1a7a-409a-bf81-fefd35815d8e",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "38e44201-f30a-41e1-9c74-73d4e62ed85d",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "4413e647-cfc8-4841-8f2e-f4024d1dfbf9",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "dc36b680-a23c-4c77-aa28-007c2f9dab93",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "be02e876-3d5c-4d0a-9f72-4bfb8a22fcea",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "6054056e-309f-4ae2-bf02-37838a1166a9",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "d3816aa5-15b0-440c-9d2d-e1ef0fa329ae",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "51beebbb-d7ae-4d6f-9c99-d2b3271e5f79",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "48d5277e-6d50-499c-a7d9-aa4f8d4ac865",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "7b4d6ec6-2c98-4cae-916c-d54a4d2dcc27",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "0c69447f-bee7-4f67-94b2-c357ae96ff89",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "04f60af0-f1d6-4dd3-a641-2d3dc08e07ac",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "9d59f11f-742f-44cc-9b25-70d7dcc3132b",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "efd56e8c-c177-4959-9cc9-c739641e0c39",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "c22867a3-dcd0-44e1-9310-479f94c8e238",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "fade35ec-4870-4785-bb9e-c3e6210d9cc2",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "e51144be-cdbb-4396-bea0-3177fd108add",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "e737d3ab-5266-4ed7-a700-e7c6f162a2d5",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "c2637990-578f-4b41-b1ef-90b2e3aa7798",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "ff84afd8-1c7c-4183-9752-673d3fd54dbc",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "0c4e7c9b-f1a7-4a7a-96e2-c35e0851afa2",
+     "reason": "fill:level_taken",
+     "detail": "L3: max 1 per account"
+    },
+    {
+     "id": "44734fe8-e728-45c9-8064-b9ffd48c9bf1",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "6dc021a5-4d20-4682-af6f-ba43bfc4a580",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "b773d682-43c8-4109-b411-091496e7b769",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "c9947257-c0cf-4bf0-8ab0-2f706cbe1e3a",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "17535600-5264-4b71-ae51-7326d9bcd5f9",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "cf354df5-e026-4718-a2e2-49daa5c794ca",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "71ff0380-1565-400f-9327-a163dbd830ac",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "fd4d0f52-a5d0-496b-8e94-cff0f575aa5f",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "8e72b0e4-60d4-4f98-b227-2129563ef92c",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "ca2e1688-8605-4017-acad-b68e2c62ffad",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "381156f0-3e33-47ff-abac-a8c6fdb3b0c1",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "a913d615-21b6-4fa3-bda8-a3aebacc5cb0",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "3519f865-2c2c-4caa-ba95-f57106cd278a",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "4ab0e38c-6677-4564-9238-05d29b98dbb2",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "2c8f2f5a-14c2-487d-a154-ecfcf4b51078",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "b936b630-40ca-472c-899b-a6c7e1ed5dd8",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "f363b773-dd72-4f0b-9170-6fb538338fd0",
+     "reason": "fill:level_taken",
+     "detail": "L3: max 1 per account"
+    },
+    {
+     "id": "08fdcc52-70ef-4022-91fd-8952073a16dd",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "0c989c13-79cc-4c03-84aa-04e5a24d34d3",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "c3cd54b1-23ea-498d-97a0-6f6822b0dca1",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "6f576c1c-9742-4a0e-96cf-62a4b863fb5e",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "22368722-8158-405f-9c6c-483f29863972",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "cb826b73-f0a9-4597-a9b4-e15bd6729bf8",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "5c4feb3f-e0e2-4457-9f3c-e91a86faaa4b",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "60e2c248-33ed-4829-a3df-93f618c22d1e",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "5ac131e7-a8a1-4020-9901-2b4d0fa459d8",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "137c9bd3-7181-4616-abb5-a142023a64af",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "1b15a336-2ab9-4660-9d73-f866d91728c7",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "76d9ce71-185c-4f08-872f-f2f0cf1416e4",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "c46906aa-68ec-442c-acb8-dd6f9667a4bd",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "07167663-1e42-43d4-855a-f7da9d4b75be",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "7adedce4-c323-4d49-9e87-499312b8b73b",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "59317a35-862a-4e1f-8105-1e9d9b6734e1",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "3def04a6-220d-45d1-91e9-c6e2a4bc6907",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "5123f7fe-4301-4fc9-b153-a8686633bc91",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "0a633ce9-8659-4bfd-839e-d394cfbfcf45",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "cf343d56-7227-418d-a899-f74a7b4464ce",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "50c2e1c5-e4ce-4230-9edc-cd42f46138c8",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "ce718e7d-9dbb-4a2c-9b70-dd46404aca99",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "8e7d49b0-fb27-450e-8e65-c0f8dd5828a7",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "eb8334f2-2f9c-41df-a5eb-d5b2b91858ae",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "ee346a61-5ecb-42f5-a7fc-afcdfc960b48",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "6f3e32d7-3421-4b04-95ae-5335834c4248",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "8668eedd-c760-4ee7-950b-961dfa9077e0",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "f5d55bbe-cc00-4284-9087-103c98b4035e",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "57fb7434-9ec1-42ad-87fd-b160df7cdb30",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "1cb1a09c-3697-433f-bd18-147337da6ba6",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "7a34029a-3f1a-41f3-9157-d9f74ae6bb9d",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "af04c47a-aa26-4588-a3bf-80716ddec0ab",
+     "reason": "fill:level_taken",
+     "detail": "L3: max 1 per account"
+    },
+    {
+     "id": "280c9989-6cee-4f8e-a2a2-b7886b66c94a",
+     "reason": "fill:level_taken",
+     "detail": "L3: max 1 per account"
+    },
+    {
+     "id": "31d9b343-717c-4a2f-955a-82177e7c0e1f",
+     "reason": "fill:level_taken",
+     "detail": "L3: max 1 per account"
+    },
+    {
+     "id": "a775d7c2-a79e-4700-966c-4de168c46500",
+     "reason": "fill:level_taken",
+     "detail": "L3: max 1 per account"
+    },
+    {
+     "id": "37f1c7dc-be4f-4fce-b187-702180193bde",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "9ee1a7d0-97ce-4b81-867a-f3d3c5c6124d",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "3fc36740-985f-432a-a748-457892ac9806",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "08d3a1e9-46a5-4748-b900-5ce20a88ef0e",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "6b858733-8185-4ab2-9bd0-dd4e4e0e3eec",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "8e1bce58-8358-4cde-a2d7-fcaad1886ca9",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "a686631c-3748-479c-a4ce-943b59a44159",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "f49e3ef3-04f4-47c5-b0e4-bfa2112d8dcc",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "d5c5425d-c1e9-4b52-bdd5-e3dddf2b705b",
+     "reason": "fill:level_taken",
+     "detail": "L3: max 1 per account"
+    },
+    {
+     "id": "84b78f9f-5868-4013-aeed-464a0ea373ca",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "af188374-cb72-4b6a-9fcf-d8d4ca9498cf",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "b84cdf20-e7d5-42df-b271-335be57a2c63",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "d97ca352-bbbb-403e-badf-350b3ec5db35",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "22c612fe-0f5b-48ff-9552-9fdd278d7551",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "bae1912e-6aff-4ecf-a860-50a5f1759933",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "df283654-dbb1-45bb-90ee-d4ed77a62097",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "ef02b8bb-23c7-4b53-806f-5ffaa8942e34",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "576ef7f5-bf78-47c5-aa64-c68ed5b8deaf",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "76cc375d-b91f-4e9b-865e-e81298085dc8",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "b7b134d4-b3cd-47cb-9f5f-0a7d9f10e5d9",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "b8e0a74c-b9ac-49ec-b525-377f8218f9af",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "fba166cb-f210-4099-a562-354bc38c7f49",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "e8a42582-eb05-45d0-9672-240807771dc2",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "070e567f-4cd0-4072-b15e-32385f50dd67",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "38b88543-5116-4823-a13f-a610599bdcb4",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "07104071-6807-46a7-9511-842964f66ae0",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "07675d98-335b-45d3-bdda-59cc79a1dee3",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "d567604c-855f-4714-a437-41e50947de63",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "4c9d1ae8-af47-455a-af97-fc370ba7c225",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "54838104-be5c-4859-9baf-2d7594ffd23d",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "73940d5d-68a9-4046-bace-e7c9dea8e3c4",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "0cb2f465-c553-49cb-9c9b-8e74627df0f1",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "ca9ce336-d50f-4a4f-b335-fc3ffc39ea6a",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "88480cc7-adfa-4ea5-8b18-316b3e120802",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "0f628e0f-f8c1-4297-a1f5-9852daa36aae",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "9f0e8148-9384-411b-9cb6-cdf46c4cd9ac",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "98185a85-e925-44ce-abbb-5216d1969c34",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "ec95edc0-392f-4636-875e-171d85c28e3b",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "fb32df21-54f8-4b04-a6e7-07dd127cd4e9",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "0aa0b274-8410-4b80-9aaa-2040f6830836",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "985be218-a0aa-46e8-b09d-286d837e4601",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    },
+    {
+     "id": "1e416dda-94c9-431c-80b8-f0114b985f69",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "ecf1e7e0-0a74-4fd9-a7cb-8612fc52ffe7",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "3d77f557-31af-48fe-9af8-3b6d8fcdfdda",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "938b9e99-e8f9-4ced-ae6a-abb9ee0fe72e",
+     "reason": "fill:level_taken",
+     "detail": "L4: max 1 per account"
+    },
+    {
+     "id": "1189df2b-d81d-425d-baa0-16bfde4401c9",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "64de352f-a9a7-4ddd-b171-df46eb76bf3b",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "7fa1ceb9-9bf5-49fa-9f76-ebe39a0ffe62",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "44ea92ef-dfab-43a7-b876-6fc5d41ff153",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "747f576e-4a9f-4a25-b8d6-0354db38361e",
+     "reason": "fill:level_taken",
+     "detail": "L1: max 1 per account"
+    },
+    {
+     "id": "3d16641b-1e06-4ed4-82a4-23e9f2994f77",
+     "reason": "fill:no_persona",
+     "detail": "title:not_target"
+    },
+    {
+     "id": "b8532eaa-9dca-4582-bfcd-0cdf8411ead9",
+     "reason": "fill:lookup_failed",
+     "detail": "2026-10-14"
+    }
+   ],
+   "flags": [
+    {
+     "id": "57e7e68f-a526-400e-ade8-5012595fa68c",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "f877bc99-8cde-4909-b549-86c8273d7944",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "4413e647-cfc8-4841-8f2e-f4024d1dfbf9",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "dc36b680-a23c-4c77-aa28-007c2f9dab93",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "be02e876-3d5c-4d0a-9f72-4bfb8a22fcea",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "d3816aa5-15b0-440c-9d2d-e1ef0fa329ae",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "75fb26f9-02d4-4d06-a289-b1e7f0b51d3a",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "c22867a3-dcd0-44e1-9310-479f94c8e238",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "fade35ec-4870-4785-bb9e-c3e6210d9cc2",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "e51144be-cdbb-4396-bea0-3177fd108add",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "e737d3ab-5266-4ed7-a700-e7c6f162a2d5",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "efd56e8c-c177-4959-9cc9-c739641e0c39",
+     "reason": "fill:presence_needed",
+     "detail": "L3 Head of leasing: no unexpired linkedin_presence"
+    },
+    {
+     "id": "0bdaf237-8964-4527-90a7-fa19b752fa16",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "ff84afd8-1c7c-4183-9752-673d3fd54dbc",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "8a8f0d8c-fb2e-43f5-8329-72d8925729b9",
+     "reason": "fill:presence_needed",
+     "detail": "L3 Head of operations: no unexpired linkedin_presence"
+    },
+    {
+     "id": "0c4e7c9b-f1a7-4a7a-96e2-c35e0851afa2",
+     "reason": "fill:presence_needed",
+     "detail": "L3 Head of leasing: no unexpired linkedin_presence"
+    },
+    {
+     "id": "58102349-88c1-4133-ba38-a6bdc4ecf8e5",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "6dc021a5-4d20-4682-af6f-ba43bfc4a580",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "b773d682-43c8-4109-b411-091496e7b769",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "cf354df5-e026-4718-a2e2-49daa5c794ca",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "71ff0380-1565-400f-9327-a163dbd830ac",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "1a528a93-14f3-4381-a3d8-d4a2ab424c5c",
+     "reason": "fill:presence_needed",
+     "detail": "L3 Head of leasing: no unexpired linkedin_presence"
+    },
+    {
+     "id": "f363b773-dd72-4f0b-9170-6fb538338fd0",
+     "reason": "fill:presence_needed",
+     "detail": "L3 Head of leasing: no unexpired linkedin_presence"
+    },
+    {
+     "id": "518e4deb-03bc-4731-93b6-04381d0dab19",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "36c4b297-0a7b-43f3-97e0-07489d2eee2f",
+     "reason": "fill:presence_needed",
+     "detail": "L3 Head of leasing: no unexpired linkedin_presence"
+    },
+    {
+     "id": "a9b11e03-3963-4552-8663-dc803732f29f",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "e6b02b7a-f8ed-4509-904a-f6adb130d6ca",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "46df6c7b-8bfb-4e55-a698-48f07e9cd30f",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "ce718e7d-9dbb-4a2c-9b70-dd46404aca99",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "0a069f2d-aec9-4890-9b0a-8d738209d37a",
+     "reason": "fill:presence_needed",
+     "detail": "L3 Head of leasing: no unexpired linkedin_presence"
+    },
+    {
+     "id": "ebda2d5a-21e3-47fa-a129-1341d92397ea",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "f5d55bbe-cc00-4284-9087-103c98b4035e",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "57fb7434-9ec1-42ad-87fd-b160df7cdb30",
+     "reason": "fill:presence_needed",
+     "detail": "L4 C-suite: no unexpired linkedin_presence"
+    },
+    {
+     "id": "2a2b94fb-94b3-451f-9c7d-d515627c80eb",
+     "reason": "fill:presence_needed",
+     "detail": "L3 Head of operations: no unexpired linkedin_presence"
+    },
+    {
+     "id": "af04c47a-aa26-4588-a3bf-80716ddec0ab",
+     "reason": "fill:presence_needed",
+     "detail": "L3 Head of operations: no unexpired linkedin_presence"
+    },
+    {
+     "id": "280c9989-6cee-4f8e-a2a2-b7886b66c94a",
+     "reason": "fill:presence_needed",
+     "detail": "L3 Head of operations: no unexpired linkedin_presence"
+    },
+    {
+     "id": "58102349-88c1-4133-ba38-a6bdc4ecf8e5",
+     "reason": "fill:facts_pending",
+     "detail": "row 2 sales/Leasing/L4/C-suite/11-250/slow-listing: no unexpired listing_category for c9b92ee7-c15e-4049-bb68-7909b8eeeb14, the chain was not walked"
+    },
+    {
+     "id": "ebda2d5a-21e3-47fa-a129-1341d92397ea",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L4/C-suite/11-250/slow-listing -> content/Leasing/L4/C-suite/11-250/advice"
+    },
+    {
+     "id": "2a2b94fb-94b3-451f-9c7d-d515627c80eb",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L3/Head/11-250/slow-listing -> podcast/Leasing/L3/Head/11-250/guest-invite"
+    },
+    {
+     "id": "f441226a-41da-47a3-a569-233f0c3dc398",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L2/Manager/11-250/slow-listing -> content/Leasing/L2/Manager/11-250/advice"
+    },
+    {
+     "id": "51b1ed25-4c23-409e-b1e7-ba372ab3c829",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L1/Agent/11-250/intro -> content/Leasing/L1/Agent/11-250/advice"
+    },
+    {
+     "id": "cda799d6-07c2-410a-b5ba-5b32114b27b1",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L1/Agent/11-250/intro -> content/Leasing/L1/Agent/11-250/advice"
+    },
+    {
+     "id": "39ee720c-2123-4261-9ecf-bd10b6a4e84c",
+     "reason": "fill:facts_pending",
+     "detail": "row 11 sales/Leasing/L1/Agent/11-250/intro: no unexpired listing_category for d17e82de-3823-42f9-8d06-5f6bac3b4365, the chain was not walked"
+    },
+    {
+     "id": "5b0a7ff6-d5a7-4bf4-a09f-1523e926a49b",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L1/Agent/11-250/intro -> content/Leasing/L1/Agent/11-250/advice"
+    },
+    {
+     "id": "94f763c5-0f28-4845-a79e-7e3afdd72b05",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L1/Agent/11-250/intro -> content/Leasing/L1/Agent/11-250/advice"
+    },
+    {
+     "id": "46df6c7b-8bfb-4e55-a698-48f07e9cd30f",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L4/C-suite/11-250/slow-listing -> content/Leasing/L4/C-suite/11-250/advice"
+    },
+    {
+     "id": "70ab81c4-26a1-4590-a95a-243f02189c23",
+     "reason": "fill:facts_pending",
+     "detail": "row 9 sales/Leasing/L2/Manager/11-250/slow-listing: no unexpired listing_category for d17e82de-3823-42f9-8d06-5f6bac3b4365, the chain was not walked"
+    },
+    {
+     "id": "2662a9ae-7243-4f64-8ae2-0700b53a4a3d",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L4/C-suite/11-250/slow-listing -> content/Leasing/L4/C-suite/11-250/advice"
+    },
+    {
+     "id": "0a069f2d-aec9-4890-9b0a-8d738209d37a",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L3/Head/11-250/slow-listing -> podcast/Leasing/L3/Head/11-250/guest-invite"
+    },
+    {
+     "id": "d698c6c7-f7ac-45d1-94a0-9dde93edd2ef",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L1/Agent/11-250/intro -> content/Leasing/L1/Agent/11-250/advice"
+    },
+    {
+     "id": "2bfaafae-3ed8-4fe1-a9c5-d98f1d24cede",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L3/Head/11-250/slow-listing -> podcast/Leasing/L3/Head/11-250/guest-invite"
+    },
+    {
+     "id": "8a8f0d8c-fb2e-43f5-8329-72d8925729b9",
+     "reason": "fill:fell_back",
+     "detail": "sales/Leasing/L3/Head/11-250/slow-listing -> podcast/Leasing/L3/Head/11-250/guest-invite"
+    },
+    {
+     "id": "58102349-88c1-4133-ba38-a6bdc4ecf8e5",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/sales"
+    },
+    {
+     "id": "7f40d737-e7cd-49c2-8bc4-b227e4ce8577",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/podcast"
+    },
+    {
+     "id": "e6b02b7a-f8ed-4509-904a-f6adb130d6ca",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/mentorship"
+    },
+    {
+     "id": "ebda2d5a-21e3-47fa-a129-1341d92397ea",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/content"
+    },
+    {
+     "id": "2a2b94fb-94b3-451f-9c7d-d515627c80eb",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L3/podcast"
+    },
+    {
+     "id": "15a743d6-5935-4977-9fad-593f7c59c0e5",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L2/sales"
+    },
+    {
+     "id": "e51c17a4-7edb-4c44-b8a2-21dbbd3f3a18",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L2/content"
+    },
+    {
+     "id": "f2cf97f3-4851-4646-9e6b-e964455052ed",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L2/sales"
+    },
+    {
+     "id": "f441226a-41da-47a3-a569-233f0c3dc398",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L2/content"
+    },
+    {
+     "id": "163a436c-c0f8-4e8c-a571-4010ce242554",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/sales"
+    },
+    {
+     "id": "3c802b46-0300-478a-97c2-3f3f860457d8",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/content"
+    },
+    {
+     "id": "51b1ed25-4c23-409e-b1e7-ba372ab3c829",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/content"
+    },
+    {
+     "id": "7af73cad-2cf8-4cfa-b4e7-5c4ed1ae2b7d",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/sales"
+    },
+    {
+     "id": "cda799d6-07c2-410a-b5ba-5b32114b27b1",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/content"
+    },
+    {
+     "id": "f877bc99-8cde-4909-b549-86c8273d7944",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/sales"
+    },
+    {
+     "id": "f877bc99-8cde-4909-b549-86c8273d7944",
+     "reason": "fill:needs_contact",
+     "detail": ""
+    },
+    {
+     "id": "25244f79-c97d-41af-91ae-1288b46f893b",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/content"
+    },
+    {
+     "id": "25244f79-c97d-41af-91ae-1288b46f893b",
+     "reason": "fill:needs_contact",
+     "detail": ""
+    },
+    {
+     "id": "39ee720c-2123-4261-9ecf-bd10b6a4e84c",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/sales"
+    },
+    {
+     "id": "39ee720c-2123-4261-9ecf-bd10b6a4e84c",
+     "reason": "fill:needs_contact",
+     "detail": ""
+    },
+    {
+     "id": "60925fd6-601e-456a-a352-c297f4f36bc5",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/sales"
+    },
+    {
+     "id": "60925fd6-601e-456a-a352-c297f4f36bc5",
+     "reason": "fill:needs_contact",
+     "detail": ""
+    },
+    {
+     "id": "75fb26f9-02d4-4d06-a289-b1e7f0b51d3a",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/content"
+    },
+    {
+     "id": "c4c38d5c-f05a-4c08-a5bd-2bd0b28a1e90",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/sales"
+    },
+    {
+     "id": "3af79458-120b-47cf-9743-5462de167d63",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/content"
+    },
+    {
+     "id": "5b0a7ff6-d5a7-4bf4-a09f-1523e926a49b",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/content"
+    },
+    {
+     "id": "94f763c5-0f28-4845-a79e-7e3afdd72b05",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/content"
+    },
+    {
+     "id": "308cd75f-6bb3-4d30-8f8e-8f8eb1ceb27d",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/content"
+    },
+    {
+     "id": "4cb1d098-5f56-4021-b974-053bb0edf082",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/sales"
+    },
+    {
+     "id": "8ecf2e31-7ea7-4463-a41b-b87aa316d515",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/podcast"
+    },
+    {
+     "id": "8ecf2e31-7ea7-4463-a41b-b87aa316d515",
+     "reason": "fill:needs_contact",
+     "detail": ""
+    },
+    {
+     "id": "0bdaf237-8964-4527-90a7-fa19b752fa16",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/mentorship"
+    },
+    {
+     "id": "46df6c7b-8bfb-4e55-a698-48f07e9cd30f",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/content"
+    },
+    {
+     "id": "7576ebd2-1e07-4309-92ca-4a252f980c9e",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/sales"
+    },
+    {
+     "id": "e0e87813-71c2-4042-bbbe-44884ba78f71",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/podcast"
+    },
+    {
+     "id": "70ab81c4-26a1-4590-a95a-243f02189c23",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L2/sales"
+    },
+    {
+     "id": "70ab81c4-26a1-4590-a95a-243f02189c23",
+     "reason": "fill:needs_contact",
+     "detail": ""
+    },
+    {
+     "id": "0f7a148a-807c-481d-a687-cf691d6229fd",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/mentorship"
+    },
+    {
+     "id": "2662a9ae-7243-4f64-8ae2-0700b53a4a3d",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/content"
+    },
+    {
+     "id": "f3fada64-a439-4792-94c3-1352b6c5ae4a",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/sales"
+    },
+    {
+     "id": "0a069f2d-aec9-4890-9b0a-8d738209d37a",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L3/podcast"
+    },
+    {
+     "id": "36c4b297-0a7b-43f3-97e0-07489d2eee2f",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L3/sales"
+    },
+    {
+     "id": "d698c6c7-f7ac-45d1-94a0-9dde93edd2ef",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L1/content"
+    },
+    {
+     "id": "2bfaafae-3ed8-4fe1-a9c5-d98f1d24cede",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L3/podcast"
+    },
+    {
+     "id": "2bfaafae-3ed8-4fe1-a9c5-d98f1d24cede",
+     "reason": "fill:needs_contact",
+     "detail": ""
+    },
+    {
+     "id": "0189dfe5-2a28-4019-af6b-bd09398a0cf2",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/content"
+    },
+    {
+     "id": "0189dfe5-2a28-4019-af6b-bd09398a0cf2",
+     "reason": "fill:needs_contact",
+     "detail": ""
+    },
+    {
+     "id": "1207186c-564b-439f-a01c-891eee01e276",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L3/sales"
+    },
+    {
+     "id": "c2c712e4-3f0c-47c7-b286-6f87bc381d28",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L3/sales"
+    },
+    {
+     "id": "1a528a93-14f3-4381-a3d8-d4a2ab424c5c",
+     "reason": "fill:slice_derived",
+     "detail": "Leasing/L3/sales"
+    },
+    {
+     "id": "5d7615d3-d3b3-4ca8-81bf-ba33b39783b7",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L3/sales"
+    },
+    {
+     "id": "8a8f0d8c-fb2e-43f5-8329-72d8925729b9",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L3/podcast"
+    },
+    {
+     "id": "c827d962-0952-4dbd-82a8-2e8382a08b1b",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/sales"
+    },
+    {
+     "id": "c827d962-0952-4dbd-82a8-2e8382a08b1b",
+     "reason": "fill:needs_contact",
+     "detail": ""
+    },
+    {
+     "id": "a9b11e03-3963-4552-8663-dc803732f29f",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/podcast"
+    },
+    {
+     "id": "518e4deb-03bc-4731-93b6-04381d0dab19",
+     "reason": "fill:slice_derived",
+     "detail": "Ops/L4/mentorship"
+    },
+    {
+     "id": "f877bc99-8cde-4909-b549-86c8273d7944",
+     "reason": "fill:not_in_queue",
+     "detail": ""
+    },
+    {
+     "id": "25244f79-c97d-41af-91ae-1288b46f893b",
+     "reason": "fill:not_in_queue",
+     "detail": ""
+    },
+    {
+     "id": "39ee720c-2123-4261-9ecf-bd10b6a4e84c",
+     "reason": "fill:not_in_queue",
+     "detail": ""
+    },
+    {
+     "id": "60925fd6-601e-456a-a352-c297f4f36bc5",
+     "reason": "fill:not_in_queue",
+     "detail": ""
+    },
+    {
+     "id": "8ecf2e31-7ea7-4463-a41b-b87aa316d515",
+     "reason": "fill:not_in_queue",
+     "detail": ""
+    },
+    {
+     "id": "70ab81c4-26a1-4590-a95a-243f02189c23",
+     "reason": "fill:not_in_queue",
+     "detail": ""
+    },
+    {
+     "id": "2bfaafae-3ed8-4fe1-a9c5-d98f1d24cede",
+     "reason": "fill:not_in_queue",
+     "detail": ""
+    },
+    {
+     "id": "0189dfe5-2a28-4019-af6b-bd09398a0cf2",
+     "reason": "fill:not_in_queue",
+     "detail": ""
+    },
+    {
+     "id": "c827d962-0952-4dbd-82a8-2e8382a08b1b",
+     "reason": "fill:not_in_queue",
+     "detail": ""
+    }
+   ],
+   "seconds": 7.394
+  },
+  {
+   "name": "route",
+   "input": "fill",
+   "arrived": 47,
+   "passed": 47,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "e51c17a4-7edb-4c44-b8a2-21dbbd3f3a18",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "f2cf97f3-4851-4646-9e6b-e964455052ed",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "3c802b46-0300-478a-97c2-3f3f860457d8",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "51b1ed25-4c23-409e-b1e7-ba372ab3c829",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "7af73cad-2cf8-4cfa-b4e7-5c4ed1ae2b7d",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "cda799d6-07c2-410a-b5ba-5b32114b27b1",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "f877bc99-8cde-4909-b549-86c8273d7944",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "25244f79-c97d-41af-91ae-1288b46f893b",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "75fb26f9-02d4-4d06-a289-b1e7f0b51d3a",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "5b0a7ff6-d5a7-4bf4-a09f-1523e926a49b",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "94f763c5-0f28-4845-a79e-7e3afdd72b05",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "308cd75f-6bb3-4d30-8f8e-8f8eb1ceb27d",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "4cb1d098-5f56-4021-b974-053bb0edf082",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "8ecf2e31-7ea7-4463-a41b-b87aa316d515",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "46df6c7b-8bfb-4e55-a698-48f07e9cd30f",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "7576ebd2-1e07-4309-92ca-4a252f980c9e",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "2662a9ae-7243-4f64-8ae2-0700b53a4a3d",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "f3fada64-a439-4792-94c3-1352b6c5ae4a",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "36c4b297-0a7b-43f3-97e0-07489d2eee2f",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "d698c6c7-f7ac-45d1-94a0-9dde93edd2ef",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "1a528a93-14f3-4381-a3d8-d4a2ab424c5c",
+     "reason": "route:segment_merged",
+     "detail": ""
+    },
+    {
+     "id": "8a8f0d8c-fb2e-43f5-8329-72d8925729b9",
+     "reason": "route:segment_merged",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "research",
+   "input": "route",
+   "arrived": 12,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "7f40d737-e7cd-49c2-8bc4-b227e4ce8577",
+     "reason": "research:hook_pending",
+     "detail": "hold: dispatch must wait for hook_status=approved"
+    },
+    {
+     "id": "e6b02b7a-f8ed-4509-904a-f6adb130d6ca",
+     "reason": "research:hook_pending",
+     "detail": "hold: dispatch must wait for hook_status=approved"
+    },
+    {
+     "id": "2a2b94fb-94b3-451f-9c7d-d515627c80eb",
+     "reason": "research:hook_pending",
+     "detail": "hold: dispatch must wait for hook_status=approved"
+    },
+    {
+     "id": "8ecf2e31-7ea7-4463-a41b-b87aa316d515",
+     "reason": "research:hook_pending",
+     "detail": "hold: dispatch must wait for hook_status=approved"
+    },
+    {
+     "id": "0bdaf237-8964-4527-90a7-fa19b752fa16",
+     "reason": "research:hook_pending",
+     "detail": "hold: dispatch must wait for hook_status=approved"
+    },
+    {
+     "id": "e0e87813-71c2-4042-bbbe-44884ba78f71",
+     "reason": "research:hook_pending",
+     "detail": "hold: dispatch must wait for hook_status=approved"
+    },
+    {
+     "id": "0f7a148a-807c-481d-a687-cf691d6229fd",
+     "reason": "research:hook_pending",
+     "detail": "hold: dispatch must wait for hook_status=approved"
+    },
+    {
+     "id": "0a069f2d-aec9-4890-9b0a-8d738209d37a",
+     "reason": "research:hook_pending",
+     "detail": "hold: dispatch must wait for hook_status=approved"
+    },
+    {
+     "id": "2bfaafae-3ed8-4fe1-a9c5-d98f1d24cede",
+     "reason": "research:hook_pending",
+     "detail": "hold: dispatch must wait for hook_status=approved"
+    },
+    {
+     "id": "8a8f0d8c-fb2e-43f5-8329-72d8925729b9",
+     "reason": "research:hook_pending",
+     "detail": "hold: dispatch must wait for hook_status=approved"
+    },
+    {
+     "id": "a9b11e03-3963-4552-8663-dc803732f29f",
+     "reason": "research:hook_pending",
+     "detail": "hold: dispatch must wait for hook_status=approved"
+    },
+    {
+     "id": "518e4deb-03bc-4731-93b6-04381d0dab19",
+     "reason": "research:hook_pending",
+     "detail": "hold: dispatch must wait for hook_status=approved"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 12.664,
+  "by_stage": {
+   "demand": 5.26,
+   "accounts": 0.009,
+   "fill": 7.394,
+   "route": 0.001,
+   "research": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "slice_writes": [
+   {
+    "record_id": "58102349-88c1-4133-ba38-a6bdc4ecf8e5",
+    "slice": "Ops/L4/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "7f40d737-e7cd-49c2-8bc4-b227e4ce8577",
+    "slice": "Ops/L4/podcast",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "e6b02b7a-f8ed-4509-904a-f6adb130d6ca",
+    "slice": "Ops/L4/mentorship",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "ebda2d5a-21e3-47fa-a129-1341d92397ea",
+    "slice": "Ops/L4/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "2a2b94fb-94b3-451f-9c7d-d515627c80eb",
+    "slice": "Ops/L3/podcast",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "15a743d6-5935-4977-9fad-593f7c59c0e5",
+    "slice": "Leasing/L2/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "e51c17a4-7edb-4c44-b8a2-21dbbd3f3a18",
+    "slice": "Leasing/L2/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "f2cf97f3-4851-4646-9e6b-e964455052ed",
+    "slice": "Leasing/L2/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "f441226a-41da-47a3-a569-233f0c3dc398",
+    "slice": "Leasing/L2/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "163a436c-c0f8-4e8c-a571-4010ce242554",
+    "slice": "Leasing/L1/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "3c802b46-0300-478a-97c2-3f3f860457d8",
+    "slice": "Leasing/L1/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "51b1ed25-4c23-409e-b1e7-ba372ab3c829",
+    "slice": "Leasing/L1/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "7af73cad-2cf8-4cfa-b4e7-5c4ed1ae2b7d",
+    "slice": "Leasing/L1/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "cda799d6-07c2-410a-b5ba-5b32114b27b1",
+    "slice": "Leasing/L1/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "f877bc99-8cde-4909-b549-86c8273d7944",
+    "slice": "Ops/L4/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "25244f79-c97d-41af-91ae-1288b46f893b",
+    "slice": "Leasing/L1/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "39ee720c-2123-4261-9ecf-bd10b6a4e84c",
+    "slice": "Leasing/L1/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "60925fd6-601e-456a-a352-c297f4f36bc5",
+    "slice": "Leasing/L1/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "75fb26f9-02d4-4d06-a289-b1e7f0b51d3a",
+    "slice": "Ops/L4/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "c4c38d5c-f05a-4c08-a5bd-2bd0b28a1e90",
+    "slice": "Ops/L4/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "3af79458-120b-47cf-9743-5462de167d63",
+    "slice": "Leasing/L1/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "5b0a7ff6-d5a7-4bf4-a09f-1523e926a49b",
+    "slice": "Leasing/L1/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "94f763c5-0f28-4845-a79e-7e3afdd72b05",
+    "slice": "Leasing/L1/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "308cd75f-6bb3-4d30-8f8e-8f8eb1ceb27d",
+    "slice": "Leasing/L1/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "4cb1d098-5f56-4021-b974-053bb0edf082",
+    "slice": "Leasing/L1/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "8ecf2e31-7ea7-4463-a41b-b87aa316d515",
+    "slice": "Ops/L4/podcast",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "0bdaf237-8964-4527-90a7-fa19b752fa16",
+    "slice": "Ops/L4/mentorship",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "46df6c7b-8bfb-4e55-a698-48f07e9cd30f",
+    "slice": "Ops/L4/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "7576ebd2-1e07-4309-92ca-4a252f980c9e",
+    "slice": "Ops/L4/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "e0e87813-71c2-4042-bbbe-44884ba78f71",
+    "slice": "Ops/L4/podcast",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "70ab81c4-26a1-4590-a95a-243f02189c23",
+    "slice": "Leasing/L2/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "0f7a148a-807c-481d-a687-cf691d6229fd",
+    "slice": "Ops/L4/mentorship",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "2662a9ae-7243-4f64-8ae2-0700b53a4a3d",
+    "slice": "Ops/L4/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "f3fada64-a439-4792-94c3-1352b6c5ae4a",
+    "slice": "Ops/L4/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "0a069f2d-aec9-4890-9b0a-8d738209d37a",
+    "slice": "Leasing/L3/podcast",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "36c4b297-0a7b-43f3-97e0-07489d2eee2f",
+    "slice": "Leasing/L3/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "d698c6c7-f7ac-45d1-94a0-9dde93edd2ef",
+    "slice": "Leasing/L1/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "2bfaafae-3ed8-4fe1-a9c5-d98f1d24cede",
+    "slice": "Ops/L3/podcast",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "0189dfe5-2a28-4019-af6b-bd09398a0cf2",
+    "slice": "Ops/L4/content",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "1207186c-564b-439f-a01c-891eee01e276",
+    "slice": "Leasing/L3/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "c2c712e4-3f0c-47c7-b286-6f87bc381d28",
+    "slice": "Ops/L3/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "1a528a93-14f3-4381-a3d8-d4a2ab424c5c",
+    "slice": "Leasing/L3/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "5d7615d3-d3b3-4ca8-81bf-ba33b39783b7",
+    "slice": "Ops/L3/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "8a8f0d8c-fb2e-43f5-8329-72d8925729b9",
+    "slice": "Ops/L3/podcast",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "c827d962-0952-4dbd-82a8-2e8382a08b1b",
+    "slice": "Ops/L4/sales",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "a9b11e03-3963-4552-8663-dc803732f29f",
+    "slice": "Ops/L4/podcast",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "518e4deb-03bc-4731-93b6-04381d0dab19",
+    "slice": "Ops/L4/mentorship",
+    "written": false,
+    "error": null
+   }
+  ],
+  "accounts_requested": 25,
+  "accounts_suggested": 178,
+  "cohort_path": "tools/planner/runs/2026-10-06-cursor-oct14a-b3-cohort.txt",
+  "cohort_ids": [
+   "c8bd1643-94aa-472b-bda8-7d50114f9921",
+   "c8f937a8-5acb-4b17-8047-23a6f7ed8743",
+   "c92fa570-1340-4eeb-bf2d-5d748db421a2",
+   "c9b92ee7-c15e-4049-bb68-7909b8eeeb14",
+   "cc226431-542c-4a55-b5a0-ce2a7297ce8e",
+   "cdfa1584-7094-4fdd-9091-6b3881a707cd",
+   "cf2ba454-2551-4823-afbe-4943c5556880",
+   "d17e82de-3823-42f9-8d06-5f6bac3b4365",
+   "d1e7eacb-d3e4-4ca2-acb4-e40f1f412635",
+   "d23c6334-bd18-475b-810a-160fdec11c7f",
+   "d26e3eee-a0a8-47c9-8e90-ed049cc972ab",
+   "d2a5ed69-eb46-45a7-9e18-90d4f0632f47",
+   "d6932a3b-f5ba-43a3-8a61-0d34031c68bf",
+   "d84fd497-6f9a-4776-b511-02416a1cc8e9",
+   "d92014ad-140d-4067-930a-2ccc69d8ff4a",
+   "da491315-63e9-48c9-b507-6ade55c471c5",
+   "da736991-3471-4b36-8ccf-7ebb080093af",
+   "dae906f1-d1c3-4aed-8759-9f32342e0176",
+   "dbb89dad-3917-4d23-a98d-1a55b7f7a5af",
+   "dd3c0107-5634-4842-90b0-2975b36547fd",
+   "e0362261-6f2b-4ee2-87e3-d90ae0998e65",
+   "e1abfc49-7b6e-4fa0-bb65-d7cda8e64ae5",
+   "e1cc2cb2-f96b-4ca9-bf0a-f4d5349851ef",
+   "e2054be1-d66c-476f-9d24-5771551e12f8",
+   "e212f356-5914-48c3-aaef-ec09c6be0206"
+  ],
+  "accounts_picked": 25,
+  "size_split": {
+   "targets": null,
+   "picked": {
+    "51-250": 12,
+    "11-50": 13
+   },
+   "short": []
+  },
+  "refill_candidates": 1,
+  "find_accounts": 1,
+  "reverify_candidates": 0,
+  "picks": 47,
+  "routed": 47,
+  "picks_by_channel": {
+   "Email": 47,
+   "LinkedIn": 0
+  },
+  "routed_by_channel": {
+   "Email": 47,
+   "LinkedIn": 0
+  },
+  "presence_needed": 36,
+  "contact_picks": 9,
+  "person_list": 12,
+  "stamps": [
+   {
+    "record_id": "7f40d737-e7cd-49c2-8bc4-b227e4ce8577",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "e6b02b7a-f8ed-4509-904a-f6adb130d6ca",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "2a2b94fb-94b3-451f-9c7d-d515627c80eb",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "8ecf2e31-7ea7-4463-a41b-b87aa316d515",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "0bdaf237-8964-4527-90a7-fa19b752fa16",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "e0e87813-71c2-4042-bbbe-44884ba78f71",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "0f7a148a-807c-481d-a687-cf691d6229fd",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "0a069f2d-aec9-4890-9b0a-8d738209d37a",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "2bfaafae-3ed8-4fe1-a9c5-d98f1d24cede",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "8a8f0d8c-fb2e-43f5-8329-72d8925729b9",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "a9b11e03-3963-4552-8663-dc803732f29f",
+    "written": false,
+    "error": null
+   },
+   {
+    "record_id": "518e4deb-03bc-4731-93b6-04381d0dab19",
+    "written": false,
+    "error": null
+   }
+  ],
+  "flag_unqueued_notes": [],
+  "what_if_live": false,
+  "what_if_rows": [],
+  "facts": {
+   "paths": [
+    "/workspace/tools/research/runs/2026-10-13-cursor-oct14a-b3-listings-facts.json"
+   ],
+   "as_of": "2026-10-14T00:19:59.996751+00:00",
+   "read": 34,
+   "kept": 34,
+   "superseded": 0,
+   "expired": 0,
+   "unreadable": 0,
+   "no_category": 0,
+   "accounts": 20,
+   "people": 0
+  },
+  "facts_needed": 17,
+  "max_per_level": 1,
+  "max_per_level_source": "rules_tab",
+  "rules_note": "",
+  "daily_totals": {
+   "Email": {
+    "channel": "Email",
+    "label": "Total",
+    "planned": 450,
+    "executed": 0,
+    "remaining": 450,
+    "row": 7,
+    "source": "total_row"
+   },
+   "LinkedIn": {
+    "channel": "LinkedIn",
+    "label": "LinkedIn total",
+    "planned": 12,
+    "executed": 0,
+    "remaining": 12,
+    "row": 14,
+    "source": "total_row"
+   }
+  },
+  "e_lanes": [
+   "Email:content",
+   "Email:mentorship",
+   "Email:podcast",
+   "Email:sales",
+   "LinkedIn:content",
+   "LinkedIn:mentorship",
+   "LinkedIn:podcast",
+   "LinkedIn:sales"
+  ],
+  "allocation": {
+   "groups": [
+    {
+     "persona": "C-suite",
+     "row_ids": [
+      2,
+      4,
+      5,
+      6
+     ],
+     "size": 19,
+     "rows": [
+      {
+       "row": 2,
+       "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+       "status": "Live",
+       "share": 50.0,
+       "quota": 9,
+       "assigned": 9
+      },
+      {
+       "row": 4,
+       "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+       "status": "Live",
+       "share": 20.0,
+       "quota": 4,
+       "assigned": 4
+      },
+      {
+       "row": 5,
+       "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+       "status": "Live",
+       "share": 20.0,
+       "quota": 4,
+       "assigned": 4
+      },
+      {
+       "row": 6,
+       "name": "content/Leasing/L4/C-suite/11-250/advice",
+       "status": "Live",
+       "share": 10.0,
+       "quota": 2,
+       "assigned": 2
+      }
+     ]
+    },
+    {
+     "persona": "Head of leasing",
+     "row_ids": [
+      7,
+      8
+     ],
+     "size": 4,
+     "rows": [
+      {
+       "row": 7,
+       "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+       "status": "Live",
+       "share": 90.0,
+       "quota": 4,
+       "assigned": 4
+      },
+      {
+       "row": 8,
+       "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+       "status": "Live",
+       "share": 10.0,
+       "quota": 0,
+       "assigned": 0
+      }
+     ]
+    },
+    {
+     "persona": "Head of operations",
+     "row_ids": [
+      7,
+      8
+     ],
+     "size": 5,
+     "rows": [
+      {
+       "row": 7,
+       "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+       "status": "Live",
+       "share": 90.0,
+       "quota": 5,
+       "assigned": 5
+      },
+      {
+       "row": 8,
+       "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+       "status": "Live",
+       "share": 10.0,
+       "quota": 0,
+       "assigned": 0
+      }
+     ]
+    },
+    {
+     "persona": "Leasing manager",
+     "row_ids": [
+      9,
+      10
+     ],
+     "size": 5,
+     "rows": [
+      {
+       "row": 9,
+       "name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+       "status": "Live",
+       "share": 70.0,
+       "quota": 4,
+       "assigned": 4
+      },
+      {
+       "row": 10,
+       "name": "content/Leasing/L2/Manager/11-250/advice",
+       "status": "Live",
+       "share": 30.0,
+       "quota": 1,
+       "assigned": 1
+      }
+     ]
+    },
+    {
+     "persona": "Leasing agent",
+     "row_ids": [
+      11,
+      12
+     ],
+     "size": 14,
+     "rows": [
+      {
+       "row": 11,
+       "name": "sales/Leasing/L1/Agent/11-250/intro",
+       "status": "Live",
+       "share": 70.0,
+       "quota": 10,
+       "assigned": 10
+      },
+      {
+       "row": 12,
+       "name": "content/Leasing/L1/Agent/11-250/advice",
+       "status": "Live",
+       "share": 30.0,
+       "quota": 4,
+       "assigned": 4
+      }
+     ]
+    }
+   ],
+   "channels": {
+    "Email": {
+     "remaining": 450,
+     "assigned_live": 47,
+     "kept": 47,
+     "trimmed": 0
+    },
+    "LinkedIn": {
+     "remaining": 12,
+     "assigned_live": 0,
+     "kept": 0,
+     "trimmed": 0
+    }
+   },
+   "walk": {
+    "facts": true,
+    "fell_back": 13,
+    "no_row_fits": 0,
+    "facts_pending": 3,
+    "landed": [
+     {
+      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "status": "Live",
+      "count": 6
+     },
+     {
+      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "row": "content/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "count": 3
+     },
+     {
+      "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+      "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+      "status": "Live",
+      "count": 4
+     },
+     {
+      "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+      "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "count": 4
+     },
+     {
+      "head": "content/Leasing/L4/C-suite/11-250/advice",
+      "row": "content/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "count": 2
+     },
+     {
+      "head": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "status": "Live",
+      "count": 5
+     },
+     {
+      "head": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "row": "podcast/Leasing/L3/Head/11-250/guest-invite",
+      "status": "Live",
+      "count": 4
+     },
+     {
+      "head": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "status": "Live",
+      "count": 3
+     },
+     {
+      "head": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "row": "content/Leasing/L2/Manager/11-250/advice",
+      "status": "Live",
+      "count": 1
+     },
+     {
+      "head": "content/Leasing/L2/Manager/11-250/advice",
+      "row": "content/Leasing/L2/Manager/11-250/advice",
+      "status": "Live",
+      "count": 1
+     },
+     {
+      "head": "sales/Leasing/L1/Agent/11-250/intro",
+      "row": "sales/Leasing/L1/Agent/11-250/intro",
+      "status": "Live",
+      "count": 5
+     },
+     {
+      "head": "sales/Leasing/L1/Agent/11-250/intro",
+      "row": "content/Leasing/L1/Agent/11-250/advice",
+      "status": "Live",
+      "count": 5
+     },
+     {
+      "head": "content/Leasing/L1/Agent/11-250/advice",
+      "row": "content/Leasing/L1/Agent/11-250/advice",
+      "status": "Live",
+      "count": 4
+     }
+    ]
+   },
+   "channel_split": {
+    "linkedin_remaining": 12,
+    "linkedin_rows_fit": 68,
+    "capable": 0,
+    "lookup_failed_capable": 0,
+    "presence": {
+     "strong": 0,
+     "weak": 0,
+     "left": 0,
+     "none": 68
+    },
+    "chosen": {
+     "Email": 47,
+     "LinkedIn": 0
+    },
+    "picks": {
+     "Email": 47,
+     "LinkedIn": 0
+    },
+    "presence_needed": 36
+   },
+   "l3_first_name": {
+    "c8bd1643-94aa-472b-bda8-7d50114f9921": "whoever runs leasing",
+    "c8f937a8-5acb-4b17-8047-23a6f7ed8743": "whoever runs leasing",
+    "c92fa570-1340-4eeb-bf2d-5d748db421a2": "Amy",
+    "c9b92ee7-c15e-4049-bb68-7909b8eeeb14": "whoever runs leasing",
+    "cc226431-542c-4a55-b5a0-ce2a7297ce8e": "whoever runs leasing",
+    "cdfa1584-7094-4fdd-9091-6b3881a707cd": "Michele",
+    "cf2ba454-2551-4823-afbe-4943c5556880": "Jeff",
+    "d17e82de-3823-42f9-8d06-5f6bac3b4365": "whoever runs leasing",
+    "d1e7eacb-d3e4-4ca2-acb4-e40f1f412635": "whoever runs leasing",
+    "d23c6334-bd18-475b-810a-160fdec11c7f": "Chris",
+    "d26e3eee-a0a8-47c9-8e90-ed049cc972ab": "Reed",
+    "d2a5ed69-eb46-45a7-9e18-90d4f0632f47": "Amy",
+    "d6932a3b-f5ba-43a3-8a61-0d34031c68bf": "whoever runs leasing",
+    "d84fd497-6f9a-4776-b511-02416a1cc8e9": "whoever runs leasing",
+    "d92014ad-140d-4067-930a-2ccc69d8ff4a": "whoever runs leasing",
+    "da491315-63e9-48c9-b507-6ade55c471c5": "Matthew",
+    "da736991-3471-4b36-8ccf-7ebb080093af": "whoever runs leasing",
+    "dae906f1-d1c3-4aed-8759-9f32342e0176": "whoever runs leasing",
+    "dbb89dad-3917-4d23-a98d-1a55b7f7a5af": "whoever runs leasing",
+    "dd3c0107-5634-4842-90b0-2975b36547fd": "whoever runs leasing",
+    "e0362261-6f2b-4ee2-87e3-d90ae0998e65": "whoever runs leasing",
+    "e1abfc49-7b6e-4fa0-bb65-d7cda8e64ae5": "Olivia",
+    "e1cc2cb2-f96b-4ca9-bf0a-f4d5349851ef": "whoever runs leasing",
+    "e2054be1-d66c-476f-9d24-5771551e12f8": "whoever runs leasing",
+    "e212f356-5914-48c3-aaef-ec09c6be0206": "Julie"
+   }
+  },
+  "persona_derivation": {
+   "record": 149,
+   "title": 0,
+   "level_role": 0,
+   "none": 24
+  },
+  "persona_module": "tools.finder.persona",
+  "rank_module": "tools.finder.persona.title_priority",
+  "campaign_rows_name_mismatch": [],
+  "campaign_rows_bad_fallback": [],
+  "campaign_rows_linkedin_level": []
+ }
+}
