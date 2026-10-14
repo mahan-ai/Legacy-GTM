@@ -366,7 +366,7 @@ For each batch, confirm every item from the files named and fill in its Answer l
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. No hits. No plan first name is one letter or an initial, and no rendered greeting is either. Checked `tools/planner/runs/2026-10-06-cursor-oct14a-b1-final-plan.json` and `tools/ingest/runs/2026-10-14-cursor-oct14a-b1-review.json`.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
@@ -379,13 +379,19 @@ Answer: _(agent: confirmed / hits listed)_
 | Alejandro White | sacdelta.net | sacdelt.com | Luka decides |
 | Alex Demars | maglp.com | madisonapartmentgroup.com | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides, all in `tools/planner/runs/2026-10-06-cursor-oct14a-b1-final-plan.json`:
+- Taylor Maddox, capanoinc.com vs capanomanagement.com
+- Zane Mead, dimarcogroup.com vs baldwinrealestatecorp.com
+- John DiMarco, dimarcogroup.com vs baldwinrealestatecorp.com
+- Celeste Cheeks, clkmm.com vs clk-properties.com
+- Alejandro White, sacdelta.net vs sacdelt.com
+- Alex Demars, maglp.com vs madisonapartmentgroup.com
 
 **3. Review rows without an email** (0 expected).
 
 0 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. No hits. 0 stopped `review:no_email`. None of the 19 rendered rows had an empty email on the frozen pick. `tools/ingest/runs/2026-10-14-cursor-oct14a-b1-review.json`.
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In.
 
@@ -395,7 +401,10 @@ Answer: _(agent: confirmed / hits listed)_
 | The Hakimian Organization | listing category none | no listing of their own | Luka decides |
 | Accredited Property Management (apm) | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides. Listing category none in `tools/research/runs/2026-10-13-cursor-oct14a-b1-listings-facts.json`:
+- Schottenstein Property Group
+- The Hakimian Organization
+- Accredited Property Management (apm)
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -403,7 +412,7 @@ Code found no dash or banned phrase in the rendered emails or the stamped lines.
 
 Read the 27 stamped openers and hooks for the last two rules: `tools/research/runs/2026-10-14-cursor-oct14a-b1-openers-openers-stamp.json`, `tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/state.json`.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. No hits. Read the 27 stamped lines in `tools/research/runs/2026-10-14-cursor-oct14a-b1-openers-openers-stamp.json` and `tools/research/runs/2026-10-14-cursor-oct14a-b1-hooks/state.json`. None explain their business to them. Every rendered email in `tools/ingest/runs/2026-10-14-cursor-oct14a-b1-review.json` ends on a question.
 
 ### cursor-oct14a-b2
 
@@ -411,7 +420,7 @@ Answer: _(agent: confirmed / hits listed)_
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. No hits. No plan first name is one letter or an initial, and no rendered greeting is either. Checked `tools/planner/runs/2026-10-06-cursor-oct14a-b2-final-plan.json` and `tools/ingest/runs/2026-10-14-cursor-oct14a-b2-review.json`.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
@@ -429,13 +438,24 @@ Answer: _(agent: confirmed / hits listed)_
 | Joshua Zaremba | zaremba.net | zarembamanagement.com | Luka decides |
 | Stephanie Halloran | zaremba.net | zarembamanagement.com | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides, all in `tools/planner/runs/2026-10-06-cursor-oct14a-b2-final-plan.json`:
+- Dave Sweyer, sweyerrentals.com vs wilmingtonforrent.com
+- Josh Feinberg, theprimecompanies.com vs primecompanies.com
+- Katie Handwerker, zaremba.net vs zarembamanagement.com
+- Mary Hull, theprimecompanies.com vs primecompanies.com
+- Eric Griffin, nmrk.com vs comstock.com
+- Ken Raymond, theprimecompanies.com vs primecompanies.com
+- Jori O'Neal, dyckoneal.com vs prescottgroup.com
+- Anne Wielgopolski, investek.net vs investekmanagement.com
+- Tavia Kelley, sweyerrentals.com vs wilmingtonforrent.com
+- Joshua Zaremba, zaremba.net vs zarembamanagement.com
+- Stephanie Halloran, zaremba.net vs zarembamanagement.com
 
 **3. Review rows without an email** (0 expected).
 
 0 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. No hits. 0 stopped `review:no_email`. None of the 29 rendered rows had an empty email on the frozen pick. `tools/ingest/runs/2026-10-14-cursor-oct14a-b2-review.json`.
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In.
 
@@ -450,7 +470,17 @@ Answer: _(agent: confirmed / hits listed)_
 | Tessier Group | listing category none | no listing of their own | Luka decides |
 | Hh Red Stone Properties | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides.
+Pre-check unclear in `tools/finder/runs/2026-10-13-cursor-oct14a-precheck-identity.csv`:
+- Comstock Companies, "investing in designing, developing, acquiring, owning, and operating virtually every type of real estate asset"
+- Prescott Group, "construction and property management"
+Listing category none in `tools/research/runs/2026-10-13-cursor-oct14a-b2-listings-facts.json` and `tools/research/runs/2026-10-14-cursor-oct14a-b2-listings2-facts.json`:
+- The Bernstein Companies
+- The Lovett Group
+- Lemle & Wolff Companies
+- Prescott Group
+- Tessier Group
+- Hh Red Stone Properties
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -458,7 +488,7 @@ Code found no dash or banned phrase in the rendered emails or the stamped lines.
 
 Read the 29 stamped openers and hooks for the last two rules: `tools/research/runs/2026-10-14-cursor-oct14a-b2-openers-openers-stamp.json`, `tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/state.json`.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. No hits. Read the 29 stamped lines in `tools/research/runs/2026-10-14-cursor-oct14a-b2-openers-openers-stamp.json` and `tools/research/runs/2026-10-14-cursor-oct14a-b2-hooks/state.json`. None explain their business to them. Every rendered email in `tools/ingest/runs/2026-10-14-cursor-oct14a-b2-review.json` ends on a question.
 
 ### cursor-oct14a-b3
 
@@ -466,7 +496,7 @@ Answer: _(agent: confirmed / hits listed)_
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. No hits. No plan first name is one letter or an initial, and no rendered greeting is either. Checked `tools/planner/runs/2026-10-06-cursor-oct14a-b3-final-plan.json` and `tools/ingest/runs/2026-10-14-cursor-oct14a-b3-review.json`.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
@@ -482,13 +512,22 @@ Answer: _(agent: confirmed / hits listed)_
 | Olivia Tucker | reedypg.com | reedypropertygroup.com | Luka decides |
 | Sidney Noblitt | ardentpm.com | ardentcommunities.com | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides, all in `tools/planner/runs/2026-10-06-cursor-oct14a-b3-final-plan.json`:
+- Amber Pierson, ardentpm.com vs ardentcommunities.com
+- Sarah Beth Holloway, reedypg.com vs reedypropertygroup.com
+- Thomas Morrison, costargroup.com vs sympaticorealestate.com
+- Christopher Gladstone, quad1.com vs quadrangledevelopment.com
+- Jeff French, ardentpm.com vs ardentcommunities.com
+- Amy LeFaivre-Dolan, quad1.com vs quadrangledevelopment.com
+- Alden Ducazau, quad1.com vs quadrangledevelopment.com
+- Olivia Tucker, reedypg.com vs reedypropertygroup.com
+- Sidney Noblitt, ardentpm.com vs ardentcommunities.com
 
 **3. Review rows without an email** (0 expected).
 
 0 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. No hits. 0 stopped `review:no_email`. None of the 28 rendered rows had an empty email on the frozen pick. `tools/ingest/runs/2026-10-14-cursor-oct14a-b3-review.json`.
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In.
 
@@ -504,7 +543,18 @@ Answer: _(agent: confirmed / hits listed)_
 | Michael Development | listing category none | no listing of their own | Luka decides |
 | Specialized Real Estate Group | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides.
+Pre-check unclear in `tools/finder/runs/2026-10-13-cursor-oct14a-precheck-identity.csv`:
+- Gbt Realty, "GBT Realty is a Nashville-based institutional real estate platform delivering disciplined development and investment management since 1987."
+Listing category none in `tools/research/runs/2026-10-13-cursor-oct14a-b3-listings-facts.json` and `tools/research/runs/2026-10-14-cursor-oct14a-b3-listings2-facts.json`:
+- Gbt Realty
+- The Schochet Companies
+- American Assets Trust
+- Rpm Group
+- Quadrangle Development
+- Whitney Management
+- Michael Development
+- Specialized Real Estate Group
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -512,7 +562,7 @@ Code found no dash or banned phrase in the rendered emails or the stamped lines.
 
 Read the 28 stamped openers and hooks for the last two rules: `tools/research/runs/2026-10-14-cursor-oct14a-b3-openers-openers-stamp.json`, `tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/state.json`.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. No hits. Read the 28 stamped lines in `tools/research/runs/2026-10-14-cursor-oct14a-b3-openers-openers-stamp.json` and `tools/research/runs/2026-10-14-cursor-oct14a-b3-hooks/state.json`. None explain their business to them. Every rendered email in `tools/ingest/runs/2026-10-14-cursor-oct14a-b3-review.json` ends on a question.
 
 ### cursor-oct14a-b4
 
@@ -520,7 +570,7 @@ Answer: _(agent: confirmed / hits listed)_
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. No hits. No plan first name is one letter or an initial, and no rendered greeting is either. Checked `tools/planner/runs/2026-10-06-cursor-oct14a-b4-final-plan.json` and `tools/ingest/runs/2026-10-14-cursor-oct14a-b4-review.json`.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
@@ -541,13 +591,27 @@ Answer: _(agent: confirmed / hits listed)_
 | Matthew LeBlanc | indusmgmt.com | induscommunities.com | Luka decides |
 | Pete Yuan | indusmgmt.com | induscommunities.com | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides, all in `tools/planner/runs/2026-10-06-cursor-oct14a-b4-final-plan.json`:
+- Gregory Shannon, shannonmgt.com vs shannonpropertymanagement.com
+- Mike Tchang, cullprop.com vs cullinanproperties.com
+- Leonardo Sanchez, shannonmgt.com vs shannonpropertymanagement.com
+- Abigail Black Elbaum, ogdencap.com vs ogdencapproperties.com
+- Galia Wild, ogdencap.com vs ogdencapproperties.com
+- Johana Cruz, indusmgmt.com vs induscommunities.com
+- Michael Publicover, reopohio.com vs realestateop.com
+- Michael Owens, cullprop.com vs cullinanproperties.com
+- Shannon Walton, unitedrp.com vs unitedresidentialproperties.com
+- Samantha Reyes, shannonmgt.com vs shannonpropertymanagement.com
+- Eric Okleshen, cullprop.com vs cullinanproperties.com
+- Patty Puma, ogdencap.com vs ogdencapproperties.com
+- Matthew LeBlanc, indusmgmt.com vs induscommunities.com
+- Pete Yuan, indusmgmt.com vs induscommunities.com
 
 **3. Review rows without an email** (0 expected).
 
 4 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits are the 4 unrendered stops, not rendered rows. `tools/ingest/runs/2026-10-14-cursor-oct14a-b4-review.json` stopped `review:no_email` for Dick Hovde, JaLynn Moreland, Candice Welsh, and William Kargman (empty email on the frozen pick in `tools/planner/runs/2026-10-06-cursor-oct14a-b4-final-plan.json`). None of the 26 rendered rows had an empty email.
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In.
 
@@ -564,7 +628,19 @@ Answer: _(agent: confirmed / hits listed)_
 | Multiversity Housing Partners | listing category none | no listing of their own | Luka decides |
 | United Residential Properties | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides.
+Pre-check unclear in `tools/finder/runs/2026-10-13-cursor-oct14a-precheck-identity.csv`:
+- Cullinan Properties, "currently developed, leased, and managed"
+- Watts Group, evidence cell is blank in that file
+Listing category none in `tools/research/runs/2026-10-13-cursor-oct14a-b4-listings-facts.json` and `tools/research/runs/2026-10-14-cursor-oct14a-b4-listings2-facts.json`:
+- Davidson Property Management
+- Cullinan Properties
+- Rivercrest Realty Investors
+- Shannon Property Management
+- Mecca
+- Appleton
+- Multiversity Housing Partners
+- United Residential Properties
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -572,4 +648,4 @@ Code found no dash or banned phrase in the rendered emails or the stamped lines.
 
 Read the 26 stamped openers and hooks for the last two rules: `tools/research/runs/2026-10-14-cursor-oct14a-b4-openers-openers-stamp.json`, `tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/state.json`.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. No hits. Read the 26 stamped lines in `tools/research/runs/2026-10-14-cursor-oct14a-b4-openers-openers-stamp.json` and `tools/research/runs/2026-10-14-cursor-oct14a-b4-hooks/state.json`. None explain their business to them. Every rendered email in `tools/ingest/runs/2026-10-14-cursor-oct14a-b4-review.json` ends on a question.
