@@ -1,0 +1,64 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-15-cursor-oct15a-b4-hooks-ingest",
+ "label": "cursor-oct15a-b4-hooks-ingest",
+ "started": "2026-10-15T20:57:48Z",
+ "ended": "2026-10-15T20:57:48Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "identify",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "326d8c04-a8b6-4309-87af-51955d0dbabe",
+     "reason": "identify:no_artifact",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "tier",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "exa_searches": 20,
+  "exa_usd": 0.14,
+  "exa_usd_by_person": {
+   "52070604-44ae-4e05-a029-56429b19cef2": 0.014,
+   "c2538fa9-6b68-4256-94b3-fda8b8be349d": 0.014,
+   "a01e4f25-1c5d-43f7-bbe5-f5537549d14b": 0.014,
+   "b44a0193-7492-4196-bea6-9c275c608910": 0.014,
+   "6b578905-bcc3-4c77-8321-96f5f2dcf741": 0.014,
+   "7b5bc1ab-2240-480d-a30b-6531b64b50d9": 0.021,
+   "326d8c04-a8b6-4309-87af-51955d0dbabe": 0.014,
+   "25b7bca9-62e2-48b2-a9ab-f7c4627530c8": 0.021,
+   "f1966b7a-40cb-445b-913f-347badb71f1b": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.0156
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "identify": 0.0,
+   "tier": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "tiered": 9
+  },
+  "dig_list": []
+ }
+}
