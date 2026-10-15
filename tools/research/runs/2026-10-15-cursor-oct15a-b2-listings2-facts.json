@@ -1,0 +1,50 @@
+{
+ "run_id": "2026-10-15-cursor-oct15a-b2-listings2",
+ "generated_at": "2026-10-15T20:33:50Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "2e202453-6d3f-416a-adac-4189af415198",
+   "domain": "newbymanagement.com",
+   "found_at": "2026-10-15",
+   "expires_at": "2026-10-17",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; newbymanagement.com is a manufactured-home and RV community manager with no rentals page (sitemap is services, about, and blog only) and newbymanagement.appfolio.com returns AppFolio's page-not-found. Its in-house brokerage, Newby Realty, publishes homes for sale; https://www.newbyrealty.com/rentals loaded today with 0 results."
+  },
+  {
+   "scope": "account",
+   "account_id": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9",
+   "domain": "landmarkrgc.com",
+   "found_at": "2026-10-15",
+   "expires_at": "2026-10-17",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow price history for 923 S State St #108, Lockport, IL 60441 shows the latest Listed for rent on 2026-08-07 ($1,850 row is a later price change). Today 2026-10-15 minus that date is 69 days. The unit is one of 29 live residential listings on the AppFolio feed."
+  },
+  {
+   "scope": "account",
+   "account_id": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9",
+   "domain": "landmarkrgc.com",
+   "found_at": "2026-10-15",
+   "expires_at": "2026-10-17",
+   "name": "listing_name",
+   "value": "923 S State St #108",
+   "source_url": "https://www.zillow.com/homes/923-S-State-St-108-Lockport,-IL-60441_rb/",
+   "evidence": "Same address, unit, and description (move-in 10/15, remaining lease billed at $1750) are on Landmark Realty Group of Chicago's AppFolio listings page today. landmarkrgc.com redirects to chicagospropertymanagement.com, branded Landmark Property Management. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9",
+   "domain": "landmarkrgc.com",
+   "found_at": "2026-10-15",
+   "expires_at": "2026-10-17",
+   "name": "listing_days",
+   "value": "69",
+   "source_url": "https://www.zillow.com/homes/923-S-State-St-108-Lockport,-IL-60441_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-07"
+  }
+ ]
+}

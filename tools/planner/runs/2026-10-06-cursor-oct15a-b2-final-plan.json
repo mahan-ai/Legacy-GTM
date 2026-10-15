@@ -229,21 +229,21 @@
   },
   "walk": {
    "facts": true,
-   "fell_back": 4,
+   "fell_back": 5,
    "no_row_fits": 0,
-   "facts_pending": 2,
+   "facts_pending": 0,
    "landed": [
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "status": "Live",
-     "count": 6
+     "count": 5
     },
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "row": "content/Leasing/L4/C-suite/11-250/advice",
      "status": "Live",
-     "count": 3
+     "count": 4
     },
     {
      "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
@@ -1397,7 +1397,7 @@
    "email": "martin@newbymanagement.com",
    "verification": "Verified",
    "verified_on": "2026-10-15",
-   "slice": "Ops/L4/sales",
+   "slice": "Ops/L4/content",
    "function": "Ops",
    "level": "L4",
    "persona": "C-suite",
@@ -1405,15 +1405,15 @@
    "sub_niches": [
     "Other"
    ],
-   "lane": "sales",
+   "lane": "content",
    "channel": "Email",
    "linkedin": "https://www.linkedin.com/in/martin-newby-84719814",
    "tried_use_cases": [],
-   "campaign_row": 2,
+   "campaign_row": 6,
    "campaign_ids": [
-    "4086413"
+    "4091649"
    ],
-   "use_case": "slow-listing",
+   "use_case": "advice",
    "needs_contact": false,
    "persona_source": "record",
    "company_domain": "newbymanagement.com",
@@ -1421,7 +1421,7 @@
    "head_row": 2,
    "vars": {},
    "use_cases": [
-    "slow-listing"
+    "advice"
    ],
    "segment_key": "Property Management / Other / 51-250 / Owner/Founder / Executive / Owner / no-track",
    "hold": false,
@@ -1540,7 +1540,10 @@
    "company_domain": "landmarkrgc.com",
    "job_title": "Leasing Agent",
    "head_row": 11,
-   "vars": {},
+   "vars": {
+    "listing_name": "923 S State St #108"
+   },
+   "vars_expire": "2026-10-17",
    "use_cases": [
     "intro"
    ],
@@ -2426,10 +2429,11 @@
  "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
  "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
  "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
- "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b2-final-contact.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b2-final2-contact.json",
  "facts_paths": [
-  "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b2-listings-facts.json"
+  "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b2-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b2-listings2-facts.json"
  ],
- "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b2-final-facts-needed.json",
- "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b2-final-presence-needed.json"
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b2-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b2-final2-presence-needed.json"
 }

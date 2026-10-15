@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-15-cursor-oct15a-b2-listings2-listings-ingest",
+ "label": "cursor-oct15a-b2-listings2-listings-ingest",
+ "started": "2026-10-15T20:33:50Z",
+ "ended": "2026-10-15T20:33:50Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-15-cursor-oct15a-b2-listings2",
+  "today": "2026-10-15",
+  "facts_path": "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b2-listings2-facts.json",
+  "facts_written": 4,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 0,
+   "none": 1
+  },
+  "accounts": [
+   {
+    "account_id": "2e202453-6d3f-416a-adac-4189af415198",
+    "domain": "newbymanagement.com",
+    "name": "Newby Management",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9",
+    "domain": "landmarkrgc.com",
+    "name": "Landmark Property Management",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}
