@@ -1,0 +1,39 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "2e202453-6d3f-416a-adac-4189af415198",
+      "domain": "newbymanagement.com",
+      "name": "Newby Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.newbyrealty.com/rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "newbymanagement.com is a manufactured-home and RV community manager with no rentals page (sitemap is services, about, and blog only) and newbymanagement.appfolio.com returns AppFolio's page-not-found. Its in-house brokerage, Newby Realty, publishes homes for sale; https://www.newbyrealty.com/rentals loaded today with 0 results.",
+      "unknowns": "An Exa snippet of the MHVillage dealer page said 1 home for rent, but the live MHVillage page showed 0 homes for sale or rent. Lot-rent ranges on third-party park directories were not treated as a live unit listing."
+    },
+    {
+      "account_id": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9",
+      "domain": "landmarkrgc.com",
+      "name": "Landmark Property Management",
+      "listing_model": "per-address",
+      "live_listings": 29,
+      "feed_url": "https://landmarkrealtygroupofchicago.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "923 S State St #108",
+        "address_full": "923 South State Street, 108, Lockport, IL 60441",
+        "days": 69,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-07",
+        "source_url": "https://www.zillow.com/homes/923-S-State-St-108-Lockport,-IL-60441_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Same address, unit, and description (move-in 10/15, remaining lease billed at $1750) are on Landmark Realty Group of Chicago's AppFolio listings page today. landmarkrgc.com redirects to chicagospropertymanagement.com, branded Landmark Property Management."
+      },
+      "evidence": "Zillow price history for 923 S State St #108, Lockport, IL 60441 shows the latest Listed for rent on 2026-08-07 ($1,850 row is a later price change). Today 2026-10-15 minus that date is 69 days. The unit is one of 29 live residential listings on the AppFolio feed.",
+      "unknowns": "Listed-for-rent was behind Show more on 4537 S King Dr #3 and 2947 N Avers Ave #2 (days-on-Zillow counters 92 and 77 were not used). 923 S State St units 104, 207, 208, 304, and 305 listed 2026-08-03 or 2026-08-04 (72-73 days) and 200 N Dearborn St Unit 3201 listed 2026-08-06 (70 days), so none of those were used. No rental price history came back for 1024 N Hermitage Ave Unit 1, 2353 W 18th Pl Unit 3S, or 210 S Desplaines St Unit 903, and unit 105's Listed-for-rent row was not in the extract."
+    }
+  ]
+}
