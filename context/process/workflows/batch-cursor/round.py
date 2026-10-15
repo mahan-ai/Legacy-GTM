@@ -25,11 +25,19 @@ Who writes what, so no two processes ever write one file: the round state
 only the foreground commands here; <D>-<L>-round-prepare.json only `_prepare`;
 each batch state only its own batch.py process.
 
-The planner sheet's Batches tab (batch_log.py) is synced by the round
-itself: after prepare's pick and bank, whenever `next` sees a batch stage
-complete (in the background, --min-interval-s 300, so a 9-minute loop does
-not hammer Attio and the sheet), and after each batch's dispatch. A failed
-sync is one line in the round log, never a failed step.
+The planner sheet's Batches tab (batch_log.py) shows each batch's stage and
+is synced by the round itself, always after a commit and push of the state it
+shows (so a laptop that pulls sees the same): after prepare's pick, find and
+bank; by each batch.py process at its stage starts and ends, email rounds and
+freeze; whenever `next` sees a batch stage change its own live batch.py
+process is not syncing (started too); when a batch is marked failed; at the
+round report (drafted and written); at the approval, every dispatch status
+change and the writeback (round_dispatch.py). Every call is --min-interval-s
+120: batch_log.py runs one trailing sync for a call it skips, so none is lost.
+The failure exits the agent stops on (prepare FAILED, a batch marked failed, a
+dispatch stopped or failed) are --min-interval-s 0: synced at once, since a
+paused VM may never run a trailing sync. A failed sync is one line in the round
+log, never a failed step.
 
 `next` exits 0 = run the printed jobs (or: wait for Luka, run dispatch again, done),
 1 = stop and report the error, 3 = call next again, 4 = write the round report.
@@ -346,7 +354,8 @@ def py(*args) -> list[str]:
     return [sys.executable, '-u', *args]
 
 
-LOG_SYNC_MIN_S = 300
+LOG_SYNC_MIN_S = 120          # batch_log.py schedules one trailing sync for a call it skips
+LOG_SYNC_TIMEOUT_S = 900      # a foreground sync (in _prepare) never hangs the round
 
 
 def log_sync_cmd(min_s: int = LOG_SYNC_MIN_S) -> list[str]:
@@ -355,14 +364,15 @@ def log_sync_cmd(min_s: int = LOG_SYNC_MIN_S) -> list[str]:
 
 def log_sync(rs: dict, background: bool = False, min_s: int = LOG_SYNC_MIN_S) -> None:
     """Refresh the Batches tab (batch_log.py). Never raises and never fails
-    the caller: the log must not stop a round. Output goes to the round log."""
+    the caller: the log must not stop a round. Output goes to the round log.
+    Callers commit what changed first (sync_point)."""
     try:
         if not exists(f'{W}/batch_log.py'):
             log_event(rs, 'batch_log: batch_log.py not found, Batches tab not synced')
         elif background:
             launch(log_sync_cmd(min_s), log_rel(rs), tool_env(rs))
         else:
-            prep_run(rs, log_sync_cmd(min_s))
+            prep_run(rs, log_sync_cmd(min_s), timeout=LOG_SYNC_TIMEOUT_S)
     except Exception as e:  # noqa: BLE001
         try:
             log_event(rs, f'batch_log: sync not run ({type(e).__name__}: {e})')
@@ -370,15 +380,61 @@ def log_sync(rs: dict, background: bool = False, min_s: int = LOG_SYNC_MIN_S) ->
             pass
 
 
-def log_progress(rs: dict, views: list[dict]) -> None:
-    """A batch stage completed since the last look: sync the Batches tab in
-    the background (next never waits for it)."""
-    n = sum(1 for v in views for st in (((v.get('state') or {}).get('stages')) or {}).values()
-            if isinstance(st, dict) and st.get('status') == 'done')
-    if n > (rs.get('batch_log') or {}).get('stages_done', 0):
-        rs['batch_log'] = {'stages_done': n, 'at': now()}
+def sync_point(rs: dict, msg: str, files: list[str] | None = None, background: bool = True,
+               min_s: int = LOG_SYNC_MIN_S) -> str:
+    """Commit and push the round's files (or `files`), THEN sync the Batches
+    tab: what the sheet shows is on GitHub first. min_s 0 for a failure exit."""
+    out = commit(rs, msg, files)
+    log_sync(rs, background=background, min_s=min_s)
+    return out
+
+
+def progress_sig(views: list[dict]) -> list:
+    """What the Batches tab reads from each batch state: the stage, every
+    stage's status and start (a relaunch is a change too) and the email round."""
+    sig = []
+    for v in views:
+        bs = v.get('state') or {}
+        st = bs.get('stages') if isinstance(bs.get('stages'), dict) else {}
+        c = bs.get('contact') if isinstance(bs.get('contact'), dict) else {}
+        sig.append([v['b'], bs.get('current'), bs.get('next'),
+                    sorted([k, x.get('status'), x.get('started')] for k, x in st.items() if isinstance(x, dict)),
+                    c.get('round_started'), len(c.get('by_round') or [])])
+    return sig
+
+
+def stage_live_here(bs: dict | None, me: str) -> bool:
+    """The batch's current stage process is alive on this host: that batch.py
+    process commits and syncs its own changes (batch.sync_point)."""
+    st = ((bs or {}).get('stages') or {}).get((bs or {}).get('current') or '')
+    return isinstance(st, dict) and st.get('host') == me and alive(st.get('pid'), os.path.basename(BATCH_PY))
+
+
+def log_progress(rs: dict, pv: dict, views: list[dict]) -> None:
+    """Any batch stage change since the last look (a start, an end, a
+    failure, an email round): sync the Batches tab in the background (next
+    never waits for it). The batch.py process that made the change commits it
+    and syncs itself (batch.sync_point); this one is the safety net for a
+    process that died before its sync, so it does not commit again, and it
+    skips a change made only by batches whose stage process is still alive on
+    this host (their own sync covers it: fewer syncs at once). Prepare syncs
+    itself."""
+    if pv['action'] != 'done':
+        return
+    sig = progress_sig(views)
+    bl = rs.get('batch_log') or {}
+    if sig != bl.get('sig'):
+        old = {e[0]: e for e in bl.get('sig') or [] if isinstance(e, list) and e}
+        changed = [v for v, e in zip(views, sig) if old.get(e[0]) != e]
+        me = host_id()
+        own = bool(changed) and all(stage_live_here(v.get('state'), me) for v in changed)
+        rs['batch_log'] = {'sig': sig, 'changes': bl.get('changes', 0) + 1, 'at': now(),
+                           'stages_done': sum(1 for v in views for st in ((v.get('state') or {}).get('stages')
+                                                                          or {}).values()
+                                              if isinstance(st, dict) and st.get('status') == 'done')}
         save_round(rs)
-        log_sync(rs, background=True)
+        if not own:
+            log_sync(rs, background=True)
 
 
 # ------------------------------------------------------------------ git
@@ -566,7 +622,7 @@ def survey(rs: dict) -> tuple[dict, list[dict]]:
 def act(rs: dict, pv: dict, views: list[dict]) -> None:
     """Launch what survey says can run, give up and mark failures; the views
     are updated in place so the caller sees the launches as running."""
-    me, changed = host_id(), False
+    me, changed, failed = host_id(), False, []
     if pv['action'] == 'launch':
         pr = rs.setdefault('prepare_run', {})
         pid = launch(py(os.path.abspath(__file__), '_prepare', '--state', rs_rel(rs['plan_date'], rs['label'])),
@@ -596,8 +652,11 @@ def act(rs: dict, pv: dict, views: list[dict]) -> None:
             run.update(failed=True, error=v.get('error'), stage=v.get('stage') or run.get('stage'))
             log_event(rs, f"{b}: FAILED at {run['stage']}: {tail(v.get('error') or '', 3)}")
             v['action'], changed = 'failed', True
+            failed.append(b)
     if changed:
         save_round(rs)
+    if failed:      # runs.<b>.failed is the round's final word: on GitHub, then on the sheet, at once
+        log_event(rs, f"commit: {sync_point(rs, ', '.join(failed) + ' FAILED', min_s=0)}")
 
 
 def counts_as_issue(rs: dict, p: str, t: float) -> bool:
@@ -827,6 +886,7 @@ def cmd_init(a) -> int:
 
 def finish_round(rs: dict, pv: dict, views: list[dict]) -> int:
     rep = rs.setdefault('report', {'status': 'pending', 'path': None})
+    drafted = False
     if rep.get('status') in (None, 'pending'):
         try:
             path = _lib('round_report').draft(rs, ROOT)
@@ -839,9 +899,11 @@ def finish_round(rs: dict, pv: dict, views: list[dict]) -> int:
         rep.update(status='drafted', path=path, drafted=now())
         save_round(rs)
         log_event(rs, f'every batch is in review or failed; report draft {path}')
-        log_sync(rs, background=True, min_s=0)      # the whole round shows In review now
+        drafted = True
     show(rs, pv, views)
     print(f'commit: {commit(rs, short_status(views, "report drafted"))}')
+    if drafted:
+        log_sync(rs, background=True)      # after the commit: the whole round shows Waiting for you
     print(f"report draft: {rep['path']}")
     print(f'Fill in the draft (it says what goes where; re-check every number from the files), '
           f'then run: python3 {X}/round.py report --written')
@@ -891,11 +953,11 @@ def _next(a, deadline: float) -> int:
     while True:
         pv, views = survey(rs)
         act(rs, pv, views)
-        log_progress(rs, views)
+        log_progress(rs, pv, views)
         if pv['action'] == 'failed':
             show(rs, pv, views)
             print(f"round prepare FAILED: {tail(pv.get('error') or '', 15)}")
-            print(f'commit: {commit(rs, "prepare FAILED")}')
+            print(f'commit: {sync_point(rs, "prepare FAILED", min_s=0)}')
             print(f'fix only an environment cause, then run: python3 {X}/round.py retry prepare')
             print('NEXT: stop and report this error')
             return 1
@@ -938,12 +1000,12 @@ def _next(a, deadline: float) -> int:
 
 # ------------------------------------------------------------------ _prepare (background)
 
-def prep_run(rs: dict, cmd: list[str], env_: dict | None = None) -> tuple[int, str]:
+def prep_run(rs: dict, cmd: list[str], env_: dict | None = None, timeout: float | None = None) -> tuple[int, str]:
     with open(full(log_rel(rs)), 'a') as log:
         log.write(f'\n$ {" ".join(cmd)}   [{now()}]\n')
         log.flush()
         p = subprocess.run(cmd, cwd=ROOT, env=env_ or tool_env(rs), stdout=subprocess.PIPE,
-                           stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True)
+                           stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True, timeout=timeout)
         log.write(p.stdout)
         log.write(f'[exit {p.returncode}]\n')
     return p.returncode, p.stdout
@@ -1101,8 +1163,9 @@ def cmd_prepare_bg(a) -> int:
             writej(pp, pf)
             steps[name] = dict(fn(rs), status='done', started=t0, at=now(), host=me)
             writej(pp, pf)
-            if name in ('pick', 'bank'):
-                log_sync(rs)
+            if name in ('pick', 'find', 'bank'):
+                # the step's files and this record on GitHub first, then the Batches tab
+                log_event(rs, f"{name} done; commit: {sync_point(rs, f'{name} done', background=False)}")
         name, t0 = 'commit', now()
         pf['step'] = name
         steps['commit'] = {'result': commit(rs, 'prepare done'), 'status': 'done', 'started': t0, 'at': now()}
@@ -1184,7 +1247,7 @@ def cmd_retry(a) -> int:
             rep['status'] = 'pending'          # the round changed: the report is drafted again at the end
         save_round(rs)
         log_event(rs, f'retry {tgt}: failure and attempt counters cleared')
-        print(f'cleared {tgt}; commit: {commit(rs, f"retry {tgt}")}')
+        print(f'cleared {tgt}; commit: {sync_point(rs, f"retry {tgt}")}')
         print(f'NEXT: run python3 {X}/round.py next')
         return 0
 
@@ -1205,7 +1268,7 @@ def cmd_report(a) -> int:
         rep.update(status='written', written=now())
         save_round(rs)
         log_event(rs, f"report written: {rep['path']}")
-        print(f'commit: {commit(rs, "round report")}')
+        print(f'commit: {sync_point(rs, "round report")}')
         print(f"report: {rep['path']}")
         print("NEXT: wait for Luka's approval")
         return 0
@@ -1249,7 +1312,7 @@ def cmd_writeback(a) -> int:
         rs = load_round()
         code = _lib('round_dispatch').writeback(rs, _saver(rs), a.apply, ROOT)
         save_round(rs)
-        print(f'commit: {commit(rs, "writeback" if a.apply else "writeback dry run")}')
+        print(f'commit: {sync_point(rs, "writeback" if a.apply else "writeback dry run")}')
         return code
 
 

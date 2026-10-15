@@ -14,10 +14,19 @@ context/process/workflows/batch/ are called exactly as the Claude Code system
 calls them.
 
 Per batch (apply): approve_drafts.py --apply, then the gate (DRY_ONLY=1
-dispatch.sh, report checked in code), then dispatch.sh, then a commit of the
-batch's run files, then a Batches tab sync (batch_log.py; dispatch.sh already
-synced, so --min-interval-s 60 skips it unless that sync failed). Without
-apply: approve_drafts.py and DRY_ONLY=1 dispatch.sh only, gate printed.
+dispatch.sh, report checked in code), then dispatch.sh. Without apply:
+approve_drafts.py and DRY_ONLY=1 dispatch.sh only, gate printed.
+
+The planner sheet's Batches tab shows where dispatch stands (batch_log.py
+reads the round state's approval and dispatch[b].status: dry -> gate ->
+dispatching -> done, or stopped / failed). So at the approval, after
+approve_drafts.py --apply (its <T>-<B>-approved.json marker) and at every
+status change, the round state and the batch's run files are saved, committed
+and pushed FIRST, then the tab is synced (sync_point; --min-interval-s 120,
+batch_log.py runs one trailing sync for a call it skips; a stop is
+--min-interval-s 0, synced at once). The sync runs detached in the background
+(output in the round log), so approved drafts never wait on the sheet or
+Attio. A failed sync or commit never changes the dispatch's result.
 
 The approval is one structured line Grok Bot relays and the agent passes
 verbatim, naming the round and exactly the batches Luka approved:
@@ -78,12 +87,13 @@ def now() -> str:
     return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
-def run(cmd: list[str], root: str, extra_env: dict | None = None) -> tuple[int, str]:
+def run(cmd: list[str], root: str, extra_env: dict | None = None, timeout: float | None = None) -> tuple[int, str]:
     """One shared script from the repo root, with batch.py's environment
     (Cursor secrets, PYTHONPATH). Tests replace this."""
     e = batch_mod(root).env()
     e.update(extra_env or {})
-    p = subprocess.run(cmd, cwd=root, env=e, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    p = subprocess.run(cmd, cwd=root, env=e, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                       timeout=timeout)
     return p.returncode, p.stdout
 
 
@@ -431,8 +441,11 @@ def dispatch(rs: dict, save, batches: list[str], apply: bool, approval: str | No
         rs['approval'] = {'text': ap.get('text') or approval, 'at': ap.get('at') or now(), 'texts': texts,
                           'batches': [b for b in rs.get('batches') or []
                                       if b in set(ap.get('batches') or []) | set(order)]}
-        save(rs)
         rs.setdefault('dispatch', {})
+        if rs['approval'] != ap:
+            sync_point(rs, save, root, order, f'{L} (cursor round): approval for {", ".join(order)}')
+        else:
+            save(rs)
         for b in order:
             if b not in todo:
                 d = rs['dispatch'][b]
@@ -463,7 +476,7 @@ def dry_run(rs: dict, save, root: str, todo: list[str]) -> int:
             print(f'  [note] {pending} drafts would be approved; the apply run re-checks the gate after approving')
         passed += g['ok']
         rs['dispatch'][b] = {'status': 'dry', 'gate': g, 'report': path, 'at': now()}
-        save(rs)
+        sync_point(rs, save, root, b, f'{L} (cursor round): {B} dispatch dry run')
     print(f"DRY RUN: gate passed for {passed} of {len(todo)} batches; nothing was approved or sent")
     return 0 if passed == len(todo) else 1
 
@@ -476,7 +489,8 @@ def dispatch_one(rs: dict, save, root: str, b: str) -> bool:
 
     def stop(status: str, reason: str) -> bool:
         d.update(status=status, error=reason[:2000], at=now())
-        save(rs)
+        # the agent stops here: synced at once (min 0), never left to a trailing sync
+        sync_point(rs, save, root, b, f'{L} (cursor round): {B} dispatch {status}', min_s=0)
         print(f'STOPPED at {B}: {reason}\nNothing more was dispatched; later batches were not touched.')
         return False
 
@@ -493,18 +507,20 @@ def dispatch_one(rs: dict, save, root: str, b: str) -> bool:
     if code != 0:
         return stop('failed', f'approve_drafts.py exited {code}: {tail(out, 8)}')
     approved, flipped = parse_approved(out, B)
-    d.update(approved=approved, flipped=flipped)
+    d.update(approved=approved, flipped=flipped, approved_at=now())
+    # approve_drafts.py --apply wrote <T>-<B>-approved.json: on GitHub before the sheet says Sending
+    sync_point(rs, save, root, b, f'{L} (cursor round): {B} drafts approved')
     g, path = gate_for(rs, root, b, approved=approved, before_approval=False, resumed=bool(d.get('resumed')))
     print_gate(B, g, path)
     d.update(status='gate', gate=g, dry_report=path, at=now())
-    save(rs)
+    sync_point(rs, save, root, b, f'{L} (cursor round): {B} dispatch gate')
     if not g['ok']:
         failed = '; '.join(f"{c['check']}: {c['detail']}" for c in g['checks'] if not c['ok'])
         return stop('stopped', f'gate failed: {failed}')
 
     t1 = time.time()
     d.update(status='dispatching', dispatch_started=t1, at=now())
-    save(rs)
+    sync_point(rs, save, root, b, f'{L} (cursor round): {B} dispatching')
     code, out = run(['bash', f'{W}/dispatch.sh', D, B], root)
     print(f'== {B} dispatch: exit {code}\n{tail(out, 12)}')
     path = newest_since(root, f'tools/ingest/runs/*-{B}-dispatch*.json', t1, dry=False)
@@ -527,32 +543,60 @@ def record_done(rs: dict, save, root: str, b: str, path: str, day: str | None = 
     # (date.today()), and writeback counts by that date.
     d.update(status='done', report=path, pushed=would_push(rep), held=len(holds(rep)), held_by_reason=hb,
              balanced=rep.get('balanced'), day=day or date.today().isoformat(), at=now(), error=None)
-    save(rs)
     print(f"{B}: pushed {d['pushed']}, held {d['held']}" + (f" {hb}" if hb else '') + f' ({path})')
-    d['commit'] = commit(rs, root, b, f'{L} (cursor round): {B} dispatched')
+    d['commit'] = sync_point(rs, save, root, b, f'{L} (cursor round): {B} dispatched')
     save(rs)
-    print(d['commit'])
-    log_sync(root)
     return True
 
 
-def log_sync(root: str) -> None:
-    """The planner sheet's Batches tab, after a batch's dispatch. One line out;
+LOG_SYNC_MIN_S = 120          # batch_log.py schedules one trailing sync for a call it skips
+
+
+def spawn(cmd: list[str], root: str, log: str) -> int:
+    """Detached (its own session, no stdin), from the repo root with batch.py's
+    environment, output appended to `log` (repo-relative). Tests replace this."""
+    path = os.path.join(root, log)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'a') as f:
+        f.write(f'\n$ {" ".join(cmd)}   [{now()}]\n')
+        f.flush()
+        p = subprocess.Popen(cmd, cwd=root, env=batch_mod(root).env(), stdin=subprocess.DEVNULL, stdout=f,
+                             stderr=subprocess.STDOUT, start_new_session=True)
+    return p.pid
+
+
+def log_sync(rs: dict, root: str, min_s: int = LOG_SYNC_MIN_S) -> None:
+    """The planner sheet's Batches tab, in the background like round.py's and
+    batch.py's: dispatch never waits on the sheet or Attio (a full sync under
+    Attio 429s can take minutes). Output goes to the round log. One line out;
     a failure never changes the dispatch's result."""
     try:
-        code, out = run([sys.executable, f'{W}/batch_log.py', 'sync', '--apply', '--quiet',
-                         '--min-interval-s', '60'], root)
-        print(tail(out, 1) or f'batch_log: sync exited {code}')
+        spawn([sys.executable, '-u', f'{W}/batch_log.py', 'sync', '--apply', '--quiet', '--min-interval-s',
+               str(min_s)], root, f"{RUNS}/{rs['plan_date']}-{rs['label']}-round.log")
+        print('batch_log: sync started')
     except Exception as e:  # noqa: BLE001
         print(f'batch_log: sync not run ({type(e).__name__}: {e})')
 
 
-def commit(rs: dict, root: str, b: str, title: str) -> str:
-    """This batch's run files (batch_files: never `git add -A`), under the git lock."""
+def sync_point(rs: dict, save, root: str, b: str | list[str], title: str, min_s: int = LOG_SYNC_MIN_S) -> str:
+    """Save the round state, commit and push it with these batches' run files
+    (the approved marker among them), THEN sync the Batches tab: what the sheet
+    shows is on GitHub first, so a laptop's sync agrees with it."""
+    save(rs)
+    out = commit(rs, root, b, title)
+    print(f'commit: {out}')
+    log_sync(rs, root, min_s)
+    return out
+
+
+def commit(rs: dict, root: str, b: str | list[str], title: str) -> str:
+    """These batches' run files (batch_files, which hold the round state too:
+    never `git add -A`), under the git lock."""
     bm = batch_mod(root)
-    s = batch_state(rs, root, b)
+    states = [x for x in (batch_state(rs, root, y) for y in ([b] if isinstance(b, str) else b)) if x]
+    s = states[0] if states else {}
     try:
-        files = bm.batch_files(s) if s else []
+        files = sorted({f for x in states for f in bm.batch_files(x)})
         if not files:
             return 'nothing to commit'
         target = 'main' if s.get('push_main', True) else \

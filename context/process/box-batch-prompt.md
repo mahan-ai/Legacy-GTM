@@ -90,6 +90,7 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
 - Run the completion sweep once, before the workflows: `python3 -m tools.ingest.sweep_completed --apply`.
 - As each workflow finishes, run LinkedIn approve + queue for that batch: `python3 $W/linkedin_approve_queue.py 2026-10-06 loop-oct12-bNN --apply`.
 - A workflow that dies: resume it with `resumeFromRunId`. A finder account that fails: re-run it under a new label (`loop-oct12-bNN-find2-<slug>`).
+- A contact agent cut off mid-round (about 55+ picks; "contact step incomplete twice"): run that batch's contact stage from your own session with `python3 $W/contact_driver.py ... --apply` (runbook step 4 has the command; without `--apply` it only prints what it would run), then relaunch the workflow with `resume_from: 'contact'`, `find` / `presence_ok` / `facts_path` from the stopped run's result, and the driver's result as `contact`.
 
 ## 3. Quality bars, per 25-account batch (from b13–b20 on 10-09)
 
@@ -129,6 +130,7 @@ If a batch misses a bar, say which one and why, with evidence from its run repor
   - listing groups
   - plan by campaign (people per campaign)
 - **While anything runs:** a short status every 30 minutes (batch · phase · minutes in · spend).
+- The planner sheet's Batches tab shows the same live: Status (each batch's stage) and Progress (how far inside it). Every step syncs it; never edit it by hand.
 
 ## 5. Approval and dispatch
 
@@ -162,7 +164,7 @@ If a batch misses a bar, say which one and why, with evidence from its run repor
   that batch's label only. On 10-12, b25/b26's files were still uncommitted after dispatch,
   so another machine could have picked their 50 accounts again.
 - At the end, commit and push this round's files only:
-  - `tools/*/runs/*loop-oct12*`
+  - `tools/*/runs/*loop-oct12*` (this includes the candidates file and the approved / LinkedIn-queued markers the Batches tab reads)
   - the cohort files
   - `context/history/batch-index.jsonl`
 - The next session must be able to see which accounts were used.

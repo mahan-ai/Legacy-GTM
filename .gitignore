@@ -14,3 +14,7 @@ tools/planner/runs/cursor-batch-current.json
 
 # batch-cursor v3: machine-local round/batch pointers (regenerated from round state on main)
 .cursor-round/
+# batch_log: machine-local last-sync stamp and trailing-sync lock (2026-10-15)
+tools/planner/runs/batch-log-last.json
+tools/planner/runs/batch-log-trailing.lock
+tools/planner/runs/batch-log-*.lock

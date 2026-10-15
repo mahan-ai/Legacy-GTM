@@ -8,9 +8,10 @@ combined run costs one. Concatenates each account's newest finder report
 (people CSV, accounts CSV, team-page email facts) into
 tools/finder/runs/<date>-<label>-people.csv (+ -accounts.csv,
 -site-email-facts.json beside it, which the bank reads by stem), then runs
-`tools.ingest.run run ... --source finder --accounts-file ...`. After an
---apply bank the planner sheet's Batches tab is synced (batch_log.py), so the
-batches' people-found numbers show there.
+`tools.ingest.run run ... --source finder --accounts-file ...`. An --apply
+bank syncs the planner sheet's Batches tab (batch_log.py) twice: when it
+starts (the combined CSVs are written: Saving to CRM) and when it ends (the
+bank report is written: the batches' people-found numbers show there).
 """
 from __future__ import annotations
 
@@ -26,8 +27,10 @@ from datetime import date
 
 def log_sync() -> None:
     """Refresh the planner sheet's Batches tab (batch_log.py) after this step
-    changed a batch. Fault tolerant: a failed sync prints one line and never
-    changes this step's exit code (the log must never stop a batch)."""
+    changed a batch. Throttled to one sync per 120 s (a skipped call leaves one
+    trailing sync behind, so the last change still shows). Fault tolerant: a
+    failed sync prints one line and never changes this step's exit code (the
+    log must never stop a batch)."""
     here = os.path.dirname(os.path.abspath(__file__))
     root = os.path.abspath(os.path.join(here, '..', '..', '..', '..'))
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(x for x in (root, os.environ.get('PYTHONPATH')) if x))
@@ -36,7 +39,8 @@ def log_sync() -> None:
         return
     sys.stdout.flush()           # this step's own lines first, then the sync's
     try:
-        subprocess.run([sys.executable, os.path.join(here, 'batch_log.py'), 'sync', '--apply', '--quiet'],
+        subprocess.run([sys.executable, os.path.join(here, 'batch_log.py'), 'sync', '--apply', '--quiet',
+                        '--min-interval-s', '120'],
                        cwd=root, env=env, timeout=900)
     except Exception as e:  # noqa: BLE001
         print(f'batch_log: sync not run ({type(e).__name__}: {e})')
@@ -92,6 +96,8 @@ def main() -> int:
           f'team-page facts {sum(len(f.get("facts", [])) for f in facts)}, finder spend ${spend:.2f}')
     cmd = [sys.executable, '-u', '-m', 'tools.ingest.run', 'run', f'{base}-people.csv', '--source', 'finder',
            '--accounts-file', f'{base}-accounts.csv', '--label', f'{label}-bank'] + (['--apply'] if apply else [])
+    if apply:
+        log_sync()       # bank start: the combined people CSV now exists
     rc = subprocess.run(cmd).returncode
     if apply:
         log_sync()

@@ -143,8 +143,11 @@ sends twice, and skips every batch already dispatched.
 4. Reply with each batch's pushed/held counts (from dispatch's output) and the writeback
    result. End your reply with exactly: `DISPATCHED`
 
-The round updates the planner sheet's Batches tab itself (after pick, bank, each stage and
-each dispatch); never run `batch_log.py` yourself, and a `batch_log:` line is not an error.
+The round updates the planner sheet's Batches tab itself (every stage start and end, each
+email round, the report, the approval, each dispatch step and the writeback, always after
+committing what it shows; a failure or a stopped dispatch reaches it at once). The sync runs
+in the background, so never wait for it; never run `batch_log.py` yourself, and a
+`batch_log:` line is not an error.
 
 If any step prints `REFUSED` (an approval that is not the line above, lists other
 batches, or contains a hold or a "not"), reply with it verbatim and end with `STOPPED`.

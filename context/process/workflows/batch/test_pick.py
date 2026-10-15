@@ -146,8 +146,86 @@ def test_pool_only_cli():
         pk.accounts_mod, pk.sheet_mod, pk.Attio = saved
 
 
+def test_pick_markers_and_syncs():
+    """A pick (pre-check stubbed): with --apply the candidates file names the
+    batches and its start time, and the Batches tab is synced twice, first
+    right after that file is written (no cohort yet: Picking accounts), then
+    after the cohorts are pinned. A dry run writes no marker and never syncs."""
+    fake = SimpleNamespace(load_universe=lambda attio: UNIVERSE, pick_accounts=accounts.pick_accounts)
+    saved = pk.accounts_mod, pk.sheet_mod, pk.Attio, pk.subprocess, pk.log_sync
+    calls: list = []
+    syncs: list = []
+
+    def run(cmd, check=False, **kw):
+        calls.append(cmd)
+        if cmd[2:4] == ['tools.finder', 'identity']:
+            cfile, label = cmd[cmd.index('--accounts-file') + 1], cmd[cmd.index('--label') + 1]
+            rows = json.load(open(cfile))['refill_accounts']
+            with open(f'tools/finder/runs/2026-10-15-{label}-identity.csv', 'w') as f:
+                f.write('record_id,icp_verdict,name_action,attio_icp_status\n')
+                f.writelines(f"{r['record_id']},in_third_party_pm,kept,\n" for r in rows)
+        return SimpleNamespace(returncode=0)
+
+    def sync():
+        cand = json.load(open('tools/planner/runs/2026-10-06-mk-candidates.json'))
+        syncs.append((cand.get('batches'), bool(cand.get('started')),
+                      sorted(f for f in os.listdir('tools/planner/runs') if f.endswith('-cohort.txt'))))
+
+    pk.accounts_mod = fake
+    pk.sheet_mod = SimpleNamespace(read_campaigns=lambda cli: [], GsheetsCLI=lambda dry_run: None)
+    pk.Attio = type('NoNetworkAttio', (saved[2],), {'__init__': lambda self, dry_run=True: None})
+    pk.subprocess, pk.log_sync = SimpleNamespace(run=run), sync
+    try:
+        with Root():
+            cfile = 'tools/planner/runs/2026-10-06-mk-candidates.json'
+            sys.argv = ['pick.py', '--label', 'mk', '--batches', 'b1,b2']
+            with redirect_stdout(io.StringIO()):
+                code = pk.main()
+            doc = json.load(open(cfile))
+            check('dry: exit 0', code, 0)
+            check('dry: candidates file has no start marker', sorted(doc), ['refill_accounts'])
+            check('dry: never syncs', syncs, [])
+            check('dry: the Attio identity write is not run', any('tools.ingest.run' in c for c in calls), False)
+            sys.argv = ['pick.py', '--label', 'mk', '--batches', 'b1,b2', '--apply']
+            with redirect_stdout(io.StringIO()):
+                code = pk.main()
+            doc = json.load(open(cfile))
+            check('apply: exit 0', code, 0)
+            check('apply: marker keys', sorted(doc), ['batches', 'refill_accounts', 'started'])
+            check('apply: batches are full batch labels', doc['batches'], ['mk-b1', 'mk-b2'])
+            check('apply: started is UTC ISO', doc['started'].endswith('Z') and doc['started'][10] == 'T', True)
+            check('apply: synced twice, at pick start (no cohort yet) and after the pin',
+                  syncs, [(['mk-b1', 'mk-b2'], True, []),
+                          (['mk-b1', 'mk-b2'], True, ['2026-10-06-mk-b1-cohort.txt', '2026-10-06-mk-b2-cohort.txt'])])
+            idx = [i for i, c in enumerate(calls) if 'tools.ingest.run' in c]
+            check('apply: the Attio identity write runs once', len(idx), 1)
+    finally:
+        pk.accounts_mod, pk.sheet_mod, pk.Attio, pk.subprocess, pk.log_sync = saved
+
+
+def test_log_sync_command():
+    """log_sync runs the one shared sync line (throttled) and never raises."""
+    saved = pk.subprocess
+    seen: list = []
+
+    def run(cmd, **kw):
+        seen.append((cmd[1:], kw.get('timeout')))
+        raise TimeoutError('slow sheet')
+    pk.subprocess = SimpleNamespace(run=run)
+    try:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            pk.log_sync()
+        check('the sync command', [os.path.basename(seen[0][0][0])] + seen[0][0][1:],
+              ['batch_log.py', 'sync', '--apply', '--quiet', '--min-interval-s', '120'])
+        check('a failing sync prints one line and does not raise', buf.getvalue().startswith('batch_log: sync not run'), True)
+    finally:
+        pk.subprocess = saved
+
+
 if __name__ == '__main__':
-    for t in (test_rank_uncapped, test_pool_counts, test_pool_only_cli):
+    for t in (test_rank_uncapped, test_pool_counts, test_pool_only_cli, test_pick_markers_and_syncs,
+              test_log_sync_command):
         print(t.__name__)
         t()
     print(f'{len(FAILURES)} FAILED' if FAILURES else 'all pick tests passed')

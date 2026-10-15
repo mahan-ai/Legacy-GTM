@@ -33,6 +33,7 @@ def load(name):
 
 rr = load('round_report')
 rd = load('round_dispatch')
+REAL_SPAWN = rd.spawn          # setup() swaps in FakeScripts.spawn
 
 FAILURES: list[str] = []
 
@@ -401,6 +402,7 @@ class FakeScripts:
         self.sync_fails = sync_fails      # batch_log.py sync raising must never change a dispatch
         self.enrolled = set(enrolled)     # batches a lost run already pushed p1 and p2 of
         self.calls: list[tuple[list[str], dict]] = []
+        self.seq: list[str] = []          # scripts and commits in one order (Env writes the commits)
         self.approved: set[str] = set()
         self.n = 0
 
@@ -427,9 +429,10 @@ class FakeScripts:
                                                    'c2': {'name': 'content', 'status': 'active'},
                                                    'li1': {'name': 'li/podcast', 'status': 'active'}}}}})
 
-    def __call__(self, cmd, root, extra_env=None):
+    def __call__(self, cmd, root, extra_env=None, timeout=None):
         self.calls.append((list(cmd), dict(extra_env or {})))
         joined = ' '.join(cmd)
+        self.seq.append('sync' if 'batch_log.py' in joined else joined)
         if 'approve_drafts.py' in joined:
             B = cmd[cmd.index(D) + 1]
             if '--apply' in cmd:
@@ -451,10 +454,16 @@ class FakeScripts:
         if 'writeback.py' in joined:
             return 0, f'{cmd[2]} enrollments 8\n'
         if 'batch_log.py' in joined:
-            if self.sync_fails:
-                raise OSError('sheet unreachable')
-            return 0, 'batch_log: synced 44 rows\n'
+            raise AssertionError('batch_log.py must never run in the foreground (spawn)')
         raise AssertionError(f'unexpected command {joined}')
+
+    def spawn(self, cmd, root, log):
+        """round_dispatch.spawn: the detached Batches tab sync."""
+        self.calls.append((list(cmd), {'log': log}))
+        self.seq.append('sync' if 'batch_log.py' in ' '.join(cmd) else ' '.join(cmd))
+        if self.sync_fails:
+            raise OSError('sheet unreachable')
+        return 4242
 
     def kinds(self):
         """(what ran, its batch or day) per call, in order."""
@@ -475,23 +484,34 @@ class FakeScripts:
 class Env:
     """A fake batch.py: env(), batch_files(), commit_and_push()."""
 
-    def __init__(self, gsheets=None):
+    def __init__(self, gsheets=None, seq=None):
         self.commits: list[tuple] = []
         self.gsheets = gsheets
+        self.seq = seq if seq is not None else []
+
+    def commit_and_push(self, files, title, body='', push=True, target='main'):
+        self.commits.append((tuple(files), title, push, target))
+        self.seq.append(f'commit {title}')
+        return 'committed and pushed to main'
 
     def module(self):
         m = types.SimpleNamespace()
         m.env = lambda: {'SENDING_PROVIDER': 'smartlead', 'GSHEETS_BIN': self.gsheets or '/nonexistent/gsheets'}
         m.batch_files = lambda s: [f"tools/planner/runs/{s['plan_date']}-{s['B']}-cursor-state.json"]
-        m.commit_and_push = lambda files, title, body='', push=True, target='main': (
-            self.commits.append((tuple(files), title, push, target)) or 'committed and pushed to main')
+        m.commit_and_push = self.commit_and_push
         return m
+
+
+def synced_after_commit(seq: list[str]) -> bool:
+    """Every Batches tab sync comes straight after a commit (stages spec 2026-10-15)."""
+    return all(i > 0 and seq[i - 1].startswith('commit ') for i, x in enumerate(seq) if x == 'sync')
 
 
 def setup(root, **kw):
     rs = make_round(root)
-    scripts, env = FakeScripts(root, **kw), Env()
-    rd.run, rd._BATCH = scripts, env.module()
+    scripts = FakeScripts(root, **kw)
+    env = Env(seq=scripts.seq)
+    rd.run, rd.spawn, rd._BATCH = scripts, scripts.spawn, env.module()
     saves = []
     return rs, scripts, env, (lambda r: saves.append(json.loads(json.dumps(r)))), saves
 
@@ -626,13 +646,21 @@ def test_gate_stop_holds_later_batches():
         check('gate failure returns 1', rc, 1)
         has('stop reason printed', out, 'STOPPED at tst-r1-b1: gate failed')
         has('the surprise is named', out, 'Ann Lee preflight:in_campaign')
-        check('b1 approved, gated, never dispatched; b2 untouched', scripts.kinds(),
+        check('b1 approved, gated, never dispatched; b2 untouched', [k for k in scripts.kinds() if k[0] != 'sync'],
               [('approve-apply', 'tst-r1-b1'), ('dispatch-dry', 'tst-r1-b1')])
         check('b1 recorded stopped', rs['dispatch']['b1']['status'], 'stopped')
         check('b2 has no dispatch record', 'b2' in rs['dispatch'], False)
         check('approval recorded with its batches', (rs['approval']['text'], rs['approval']['batches']),
               (ok_line('b1', 'b2'), ['b1', 'b2']))
-        check('nothing committed', env.commits, [])
+        check('the approval, the approved drafts, the gate and the stop: each committed, then synced',
+              [c[1] for c in env.commits],
+              ['tst-r1 (cursor round): approval for b1, b2', 'tst-r1 (cursor round): tst-r1-b1 drafts approved',
+               'tst-r1 (cursor round): tst-r1-b1 dispatch gate', 'tst-r1 (cursor round): tst-r1-b1 dispatch stopped'])
+        check('the approval commit carries both batches\' files (the round state among them)',
+              len(env.commits[0][0]), 2)
+        check('every sync after its commit', (synced_after_commit(scripts.seq), scripts.seq.count('sync')), (True, 4))
+        check('the stop syncs at once (min 0); the approval, approved drafts and gate throttled 120 s',
+              [x.split()[-1] for k, x in scripts.kinds() if k == 'sync'], ['120', '120', '120', '0'])
 
 
 def test_apply_then_resume_is_idempotent():
@@ -643,23 +671,37 @@ def test_apply_then_resume_is_idempotent():
         has('final line', out, 'DISPATCHED 2 batches (2 this run, 0 already done)')
         has('gate passed', out, 'tst-r1-b1 gate: PASS')
         has('pushed/held printed', out, 'tst-r1-b1: pushed 4, held 2')
-        check('one batch at a time, in order, a Batches tab sync after each dispatch', [k for k, _ in scripts.kinds()],
-              ['approve-apply', 'dispatch-dry', 'dispatch', 'sync'] * 2)
-        check('the sync skips when dispatch.sh just synced', [x for k, x in scripts.kinds() if k == 'sync'][0],
-              'sync --apply --quiet --min-interval-s 60')
-        has('the sync prints one line', out, 'batch_log: synced 44 rows')
+        check('one batch at a time, in order, a Batches tab sync at the approval and at every status change',
+              [k for k, _ in scripts.kinds()],
+              ['sync'] + ['approve-apply', 'sync', 'dispatch-dry', 'sync', 'sync', 'dispatch', 'sync'] * 2)
+        check('every sync is the throttled one', {x for k, x in scripts.kinds() if k == 'sync'},
+              {'sync --apply --quiet --min-interval-s 120'})
+        has('the sync prints one line', out, 'batch_log: sync started')
+        check('never in the foreground, output to the round log',
+              {e.get('log') for c, e in scripts.calls if 'batch_log.py' in ' '.join(c)},
+              {f'{RUNS}/{D}-{L}-round.log'})
         check('both done', [rs['dispatch'][b]['status'] for b in ('b1', 'b2')], ['done', 'done'])
         check('pushed recorded', rs['dispatch']['b2']['pushed'], 4)
         check('day recorded (local date, as dispatch stamps it)', rs['dispatch']['b1']['day'],
               time.strftime('%Y-%m-%d'))
-        check('a commit per batch', [c[1] for c in env.commits],
-              ['tst-r1 (cursor round): tst-r1-b1 dispatched', 'tst-r1 (cursor round): tst-r1-b2 dispatched'])
+        check('a commit at the approval and at every status change', [c[1] for c in env.commits],
+              ['tst-r1 (cursor round): approval for b1, b2']
+              + [f'tst-r1 (cursor round): tst-r1-{b} {x}' for b in ('b1', 'b2')
+                 for x in ('drafts approved', 'dispatch gate', 'dispatching', 'dispatched')])
+        check('every sync straight after its commit', synced_after_commit(scripts.seq), True)
+        check('the approved drafts are committed before the gate runs',
+              scripts.seq.index('commit tst-r1 (cursor round): tst-r1-b1 drafts approved')
+              < next(i for i, x in enumerate(scripts.seq) if 'dispatch.sh' in x), True)
+        seen = [x['dispatch']['b1'].get('status') for x in saves if 'b1' in (x.get('dispatch') or {})]
+        check('b1 saved at each step: approved (no status yet), gate, dispatching, done',
+              [x for i, x in enumerate(seen) if i == 0 or seen[i - 1] != x], [None, 'gate', 'dispatching', 'done'])
         first = rs['approval']
         n_calls = len(scripts.calls)
         again = ok_line('b1', 'b2', words='send them, go')
         rc, out = quiet(rd.dispatch, rs, save, ['b1', 'b2'], True, again, root)
         check('re-run ok', rc, 0)
-        check('re-run ran no script', len(scripts.calls), n_calls)
+        check('re-run ran no script; the new approval line is committed and synced',
+              [k for k, _ in scripts.kinds()[n_calls:]], ['sync'])
         has('re-run skips', out, 'already dispatched, skipped')
         has('re-run final line', out, 'DISPATCHED 2 batches (0 this run, 2 already done)')
         check('first approval kept, the second line recorded too',
@@ -674,6 +716,8 @@ def test_missing_dispatch_report_stops():
         check('no applied report returns 1', rc, 1)
         check('b1 failed', rs['dispatch']['b1']['status'], 'failed')
         check('b2 never started', 'b2' in rs['dispatch'], False)
+        check('the failed stop syncs at once (min 0)', [x for k, x in scripts.kinds() if k == 'sync'][-1],
+              'sync --apply --quiet --min-interval-s 0')
 
 
 def test_adopt_report_of_lost_run():
@@ -685,7 +729,8 @@ def test_adopt_report_of_lost_run():
         rc, out = quiet(rd.dispatch, rs, save, ['b1'], True, ok_line('b1'), root)
         check('adopted ok', rc, 0)
         has('adoption printed', out, 'adopting the dispatch report a lost run wrote')
-        check('nothing re-run, only the Batches tab synced', [k for k, _ in scripts.kinds()], ['sync'])
+        check('nothing re-run, only the Batches tab synced (approval, done)', [k for k, _ in scripts.kinds()],
+              ['sync', 'sync'])
         check('done', rs['dispatch']['b1']['status'], 'done')
 
 
@@ -713,10 +758,12 @@ def test_dry_mode_previews_only():
         check('dry gate passes before approval', rc, 0)
         has('drafts awaiting approval are expected', out, '3 drafts awaiting approval')
         has('dry final line', out, 'DRY RUN: gate passed for 1 of 1 batches')
-        check('dry: approve without --apply and DRY_ONLY dispatch only', [k for k, _ in scripts.kinds()],
-              ['approve-dry', 'dispatch-dry'])
+        check('dry: approve without --apply and DRY_ONLY dispatch only, plus the syncs',
+              [k for k, _ in scripts.kinds()], ['sync', 'approve-dry', 'dispatch-dry', 'sync'])
         check('dry recorded, not done', rs['dispatch']['b1']['status'], 'dry')
-        check('no commit', env.commits, [])
+        check('the approval and the dry status committed, each before its sync', [c[1] for c in env.commits],
+              ['tst-r1 (cursor round): approval for b1', 'tst-r1 (cursor round): tst-r1-b1 dispatch dry run'])
+        check('every sync straight after its commit', synced_after_commit(scripts.seq), True)
 
 
 def test_dispatch_lock_refuses_second():
@@ -757,6 +804,45 @@ def test_writeback():
         rc, out = quiet(rd.writeback, rs, save, True, root)
         check('apply with a helper', (rc, scripts.kinds()[-1]), (0, ('writeback-apply', '2026-10-13')))
         check('written', rs['writeback']['status'], 'written')
+
+
+def test_log_sync_is_detached():
+    """The real spawn: dispatch never waits on batch_log.py (a full sync under
+    Attio 429s takes minutes). It runs from the repo root with batch.py's
+    environment, no stdin, in its own session, output in the round log."""
+    with tempfile.TemporaryDirectory() as root:
+        rs = make_round(root)
+        out = os.path.join(root, 'synced.json')
+        fake = os.path.join(root, 'context/process/workflows/batch/batch_log.py')
+        os.makedirs(os.path.dirname(fake), exist_ok=True)
+        with open(fake, 'w') as f:
+            f.write('import json, os, sys, time\ntime.sleep(1)\n'
+                    f'json.dump({{"argv": sys.argv[1:], "cwd": os.getcwd(), "env": os.environ.get("FAKE_BATCH_ENV"), '
+                    f'"stdin": sys.stdin.read(), "sid": os.getsid(0) == os.getpid()}}, open({out!r}, "w"))\n'
+                    'print("batch_log: Batches 9 rows written")\n')
+        m = types.SimpleNamespace(env=lambda: dict(os.environ, FAKE_BATCH_ENV='batch'))
+        real = rd.spawn, rd._BATCH
+        rd.spawn, rd._BATCH = REAL_SPAWN, m
+        try:
+            t0 = time.time()
+            rc, said = quiet(rd.log_sync, rs, root, 0)
+            took = time.time() - t0
+        finally:
+            rd.spawn, rd._BATCH = real
+        check('returns at once', took < 0.8, True)
+        check('one line', said.strip(), 'batch_log: sync started')
+        for _ in range(100):
+            if os.path.exists(out) and os.path.getsize(out):
+                break
+            time.sleep(0.1)
+        time.sleep(0.2)
+        got = json.load(open(out))
+        check('the sync ran: args, repo root, batch env, no stdin, own session',
+              (got['argv'], os.path.realpath(got['cwd']), got['env'], got['stdin'], got['sid']),
+              (['sync', '--apply', '--quiet', '--min-interval-s', '0'], os.path.realpath(root), 'batch', '', True))
+        time.sleep(0.2)
+        log = open(os.path.join(root, f'{RUNS}/{D}-{L}-round.log')).read()
+        has('its output in the round log', log, 'batch_log: Batches 9 rows written')
 
 
 def test_sync_failure_never_fails_dispatch():
@@ -896,12 +982,12 @@ TESTS = [test_report_fake_round, test_subagent_exa_spend, test_exa_window_ends_w
          test_apply_then_resume_is_idempotent, test_missing_dispatch_report_stops, test_adopt_report_of_lost_run,
          test_resume_after_kill_inside_dispatch,
          test_dry_mode_previews_only, test_dispatch_lock_refuses_second, test_writeback,
-         test_sync_failure_never_fails_dispatch, test_writeback_never_writes_e, test_writeback_verify_mismatch_exits_1,
+         test_log_sync_is_detached, test_sync_failure_never_fails_dispatch, test_writeback_never_writes_e, test_writeback_verify_mismatch_exits_1,
          test_writeback_falls_back_before_setup]
 
 
 def main() -> int:
-    real_run, real_batch = rd.run, rd._BATCH
+    real_run, real_batch, real_spawn = rd.run, rd._BATCH, rd.spawn
     real_lock = os.environ.get('DISPATCH_LOCK_PATH')
     with tempfile.TemporaryDirectory() as tmp:
         os.environ['DISPATCH_LOCK_PATH'] = os.path.join(tmp, 'dispatch.flock')
@@ -909,7 +995,7 @@ def main() -> int:
             for t in TESTS:
                 t()
         finally:
-            rd.run, rd._BATCH = real_run, real_batch
+            rd.run, rd._BATCH, rd.spawn = real_run, real_batch, real_spawn
             if real_lock is None:
                 os.environ.pop('DISPATCH_LOCK_PATH', None)
             else:

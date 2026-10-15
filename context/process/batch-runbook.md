@@ -95,16 +95,55 @@ printed as a `batch_log.py adjust` command to re-run after setup.
 Seeding never keeps a difference after `--seed-through`: there it is a
 writeback that never ran (stale E), not a correction.
 
+**After the Status/Progress change (2026-10-15, once):** every machine pulls
+first; then ONE machine runs `batch_log.py setup` (dry), then
+`batch_log.py setup --apply`. It rewrites the month tabs' E formulas to find their column by header name (so a
+column move can never break E) and hides the `Updated at` column, which syncs
+on different machines use to keep the newest row. Then `batch_log.py verify`.
+
 - The planner sheet has a **Batches** tab: one row per batch per day sent,
-  oldest first. Status, accounts, people found, picks, drafts in review,
-  sent per lane, spend, and a one-line note (holds, failures).
+  oldest first. Status, Progress, accounts, people found, picks, drafts in
+  review, sent per lane, spend, and a one-line note (holds, failures).
+- **Status is the batch's stage now; Progress is how far it is inside that
+  stage** (Luka, 2026-10-15: he watches the sheet during a round). In order:
+  Picking accounts → Finding people ("12 of 25 accounts") → Saving to CRM →
+  Finding emails & research ("email round 2 of 6") → Writing emails ("18 of
+  44 written") → Waiting for you ("44 drafts": in Luka's Attio review) →
+  Sending ("20 of 44 sent") → Sent. Stalled = nothing new for 3 hours (never
+  while waiting for Luka); Failed = an explicit failure, with the reason.
 - Sent numbers come from Attio enrollments, never from dispatch reports
   (10-14 b30 sent with no report). Sends that are not a batch's (referrals,
   chase) land on an "Other (not a batch)" row for that day.
-- **It updates itself.** pick.py, bank.py, linkedin_approve_queue.py,
-  approve_drafts.py and dispatch.sh each sync it after an `--apply` step
-  (`context/process/workflows/batch/batch_log.py sync --apply`). A failed
-  sync prints one `batch_log:` line and never fails the step.
+- **It updates itself, at every stage boundary.** Every step runs the same
+  line, `context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120`:
+  - pick.py: when the pick starts and when the cohorts are pinned
+  - find.sh: after every account, and at the end
+  - bank.py: when the bank starts and when it ends
+  - each contact round (start and end) and the frozen final plan: v5's
+    contact agent, or contact_driver.py
+  - v5: listings done, openers done, hooks written and judged, review render
+  - linkedin_approve_queue.py, approve_drafts.py: after their marker
+  - dispatch.sh: per batch at the start, after the dry run, after the apply
+    (never with `DRY_ONLY=1`)
+
+  A call within 120 s of the last sync is skipped, and leaves one trailing
+  sync behind, so the last change always shows. A failed sync prints one
+  `batch_log:` line and never fails the step. Dry runs of pick.py, bank.py,
+  approve_drafts.py, linkedin_approve_queue.py and contact_driver.py do not
+  sync, nor does `DRY_ONLY=1 dispatch.sh`.
+- **Markers** (counts, labels and times; never a person's name or email)
+  tell the tab what Attio alone can't:
+  - `tools/planner/runs/$PD-$L-candidates.json` (pick.py `--apply`) lists the
+    round's batches and when the pick started (Picking accounts).
+  - `tools/ingest/runs/<today>-<batch>-approved.json` (approve_drafts.py
+    `--apply`): approved and rendered counts (Sending). Only a batch with at
+    least one approved email gets one.
+  - `tools/ingest/runs/<today>-<batch>-linkedin-queued.json`
+    (linkedin_approve_queue.py `--apply`): LinkedIn picks queued.
+
+  Commit them with the batch's run files (they match `tools/*/runs/*<label>*`),
+  so every machine's sync sees the same stage. A marker that can't be
+  written prints one `batch_log:` line and never fails the step.
 - **The month tabs' E cells are formulas** that add up the Batches tab per
   day and lane. Nobody writes an E value any more, writeback.py included
   (a value would overwrite the formula). P stays Luka's.
@@ -134,6 +173,14 @@ writeback that never ran (stale E), not a correction.
 - Writes the finder job list: `$PD-$L-find.txt`.
 - Writes the pool counts for the dashboard: `tools/planner/runs/<today>-$L-pool.json`
   (In-ICP and never-picked accounts). Commit it with the cohorts.
+- With `--apply`, the candidates file `$PD-$L-candidates.json` also names the
+  round's batches and when the pick started (the Batches tab shows them as
+  Picking accounts until their cohorts exist). Commit it with the cohorts too.
+- A `pick.py --apply` that died before the cohorts were pinned (for example
+  the pre-check failed) leaves its batches on Picking accounts, then
+  Stalled: re-run it with the same `--label` and `--batches` (it rewrites
+  the candidates file). A batch that will never run: remove it from that
+  file's `batches` list.
 - About 25% of fresh accounts fail the pre-check. The fresh pool is shrinking:
   on 10-10 it held 1,287 accounts, at about 200 used per day.
 
@@ -186,6 +233,32 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
   minutes in · spend). Read progress with `/workflows`.
 - If a workflow dies (network, stalled agent): relaunch with the same
   `scriptPath` + `resumeFromRunId`. Finished agent steps come back from cache.
+- **If a batch's contact agent gets cut off** (about 55+ picks: round 1
+  outlasts an agent; b27/b28 on 10-14 ended "contact step incomplete
+  twice"): run that batch's contact stage from the main session instead, as
+  one background job (`caffeinate -i -w <pid>` on the laptop):
+
+  ```bash
+  python3 context/process/workflows/batch/contact_driver.py --batch $L-b21 \
+      --facts tools/research/runs/<today>-$L-b21-listings-facts.json \
+      --plan-today <date with P> --out /tmp/gtm-hub-$L-b21-contact.json --apply
+  ```
+
+  - Without `--apply` it only prints what it would run (round-1 size, cap,
+    budget left) and exits; run that first.
+  - `--plan-today` is required: the same `plan_today` the workflow was given.
+
+  - Add `--facts tools/finder/runs/<today>-$L-b21-presence-presence-facts.json`
+    for the LinkedIn batch (presence read).
+  - Same steps as v5's contact prompt, same plan lock, same $2.00 budget.
+    A round with a report is never re-run; a killed round re-runs under its
+    own label and reuses the finds it already paid for.
+  - It syncs the Batches tab before and after every round and after the freeze.
+  - Then relaunch the workflow with the same args plus `resume_from:
+    'contact'`, and `find`, `presence_ok` and `facts_path` taken from the
+    stopped run's result (the "contact step incomplete twice" stop returns
+    them), and `contact` (the driver's `--out` json). It skips the contact
+    agent and goes on from listings2/prep.
 
 ### Step 5 — LinkedIn
 
@@ -238,7 +311,8 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
     `dispatch execute --planner-run`) no longer write E: once the Batches
     tab exists, `sheet.write_executed` refuses every lane
     (`writeback:e_is_formula`).
-- Commit the run artifacts (`tools/*/runs/` files of this round) and push.
+- Commit the run artifacts (`tools/*/runs/` files of this round, the
+  candidates file and the approved / linkedin-queued markers included) and push.
 
 ## What runs in parallel, and where the time goes
 
@@ -307,7 +381,8 @@ openers 17–24, find 2–15, bank 7–18. Listings and contact are the long pol
 | Scripts for steps 1–9 | `context/process/workflows/batch/` |
 | Cohorts, plans, routing (per batch) | `tools/planner/runs/$PD-<batch>-*` |
 | Finder reports + combined CSVs | `tools/finder/runs/` |
-| Bank, dispatch reports | `tools/ingest/runs/` |
+| Bank, dispatch reports; approved and LinkedIn-queued markers | `tools/ingest/runs/` |
+| Contact stage from the main session (fallback) | `context/process/workflows/batch/contact_driver.py` |
 | Research state (listings, openers, hooks) | `tools/research/runs/<today>-<batch>-*/` |
 | One row per batch (numbers, minutes, spend) | `context/history/batch-index.jsonl` |
 | The Batches tab (sync, setup, adjust, verify) | `context/process/workflows/batch/batch_log.py`; last sync `tools/planner/runs/batch-log-last.json` |

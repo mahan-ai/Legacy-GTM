@@ -19,7 +19,7 @@ import subprocess
 import sys
 import tempfile
 from contextlib import redirect_stdout
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('batch_log', os.path.join(HERE, 'batch_log.py'))
@@ -28,6 +28,7 @@ spec.loader.exec_module(bl)
 from tools.planner.sheet import SheetError  # noqa: E402  (batch_log put the repo on sys.path)
 
 FAILURES: list[str] = []
+H = {h: i for i, h in enumerate(bl.HEADER)}       # every column by its header name, never a letter
 NOW = datetime(2026, 10, 15, 12, 0)
 E_ROWS = (3, 4, 5, 6, 10, 11, 12, 13)   # the Oct 2026 lane rows (found by label, not assumed)
 REAL_TZ = bl.TZ
@@ -57,28 +58,62 @@ def _col(letters):
 
 
 A1_RE = re.compile(r"^'?([^'!]+)'?!([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$")
-SUMIFS_RE = re.compile(r'^=SUMIFS\((\w+)!([A-Z]+):\2,\1!\$A:\$A,DATE\((\d+),(\d+),(\d+)\)\)$')
+SUMIFS_RE = re.compile(r'^=SUMIFS\((\w+)!([A-Z]+):\2,\1!\$A:\$A,DATE\((\d+),(\d+),(\d+)\)\)$')   # letter form
+SUMIFS_HDR = re.compile(r'^=SUMIFS\(INDEX\((\w+)!\$A:\$(?P<end>[A-Z]+),0,MATCH\("([^"]+)",\1!\$1:\$1,0\)\),'
+                        r'\1!\$A:\$A,DATE\((\d+),(\d+),(\d+)\)\)$')                   # header form
+
+
+GOOGLE_COLS, GOOGLE_ROWS = 26, 1000    # a new Google tab's grid (the live Batches tab was this, 2026-10-15)
 
 
 class FakeSheet:
     """Tabs of {(row, col): value}. update() applies USER_ENTERED parsing
     (ISO date -> date, "'text" -> text, numbers -> numbers, '=' -> formula);
-    get() returns formatted, ragged rows with formulas evaluated."""
+    get() returns formatted, ragged rows with formulas evaluated.
 
-    def __init__(self, tabs=None, can_add=True):
+    Every tab has a grid like a real one (`grids` {title: columns}): 26
+    columns for the Batches and Daily fixtures and for a tab add_sheet makes
+    without `cols`, a wider fixture (the month tabs) its own width; 1000 rows.
+    As Sheets does, a get whose range STARTS outside the grid and an update
+    that reaches outside it raise 'exceeds grid limits' (a get that starts
+    inside is clipped: A1:Y5000 reads a 1000-row tab). `events` logs every
+    write and resize in order."""
+
+    def __init__(self, tabs=None, can_add=True, grids=None):
         self.tabs = {k: dict(v) for k, v in (tabs or {}).items()}
         self.updates: list[tuple[str, list]] = []
+        self.events: list[tuple] = []
         self.can_add = can_add
+        self.grids = {k: GOOGLE_COLS if k in ('Batches', 'Daily') else max(
+            [GOOGLE_COLS] + [c for (_r, c) in v]) for k, v in self.tabs.items()}
+        self.grids.update(grids or {})
 
-    def add_sheet(self, title, index=None):
+    def add_sheet(self, title, index=None, cols=GOOGLE_COLS):
         if not self.can_add:
             raise SheetError('unknown command: batch')
         items = list(self.tabs.items())
         items.insert(len(items) if index is None else index, (title, {}))
         self.tabs = dict(items)
+        self.grids[title] = cols
+        self.events.append(('add', title, cols))
+
+    def set_grid_columns(self, title, n):
+        if not self.can_add:
+            raise SheetError('unknown command: batch')
+        if n < self.grids[title]:
+            raise AssertionError(f'{title}: a resize from {self.grids[title]} to {n} columns would delete columns')
+        self.grids[title] = n
+        self.events.append(('grid', title, n))
+
+    def _grid_error(self, tab, a1):
+        return SheetError(f'Range ({a1}) exceeds grid limits. Max rows: {GOOGLE_ROWS}, '
+                          f'max columns: {self.grids[tab]}')
 
     def tab_titles(self):
         return list(self.tabs)
+
+    def hide_columns(self, title, start, end):
+        self.hidden = getattr(self, 'hidden', []) + [(title, start, end)]
 
     @staticmethod
     def _parse(v):
@@ -107,7 +142,11 @@ class FakeSheet:
         tab, c0, r0 = m.group(1), _col(m.group(2)), int(m.group(3))
         if tab not in self.tabs:
             raise SheetError(f'Unable to parse range: {a1}')
+        width = max([len(r) for r in values] + [1])
+        if c0 + width - 1 > self.grids[tab] or r0 + len(values) - 1 > GOOGLE_ROWS:
+            raise self._grid_error(tab, a1)
         self.updates.append((a1, values))
+        self.events.append(('update', a1))
         g = self.tabs[tab]
         for i, row in enumerate(values):
             for j, v in enumerate(row):
@@ -120,9 +159,18 @@ class FakeSheet:
     def _eval(self, v):
         if isinstance(v, str) and v.startswith('='):
             m = SUMIFS_RE.match(v)
-            assert m, v
-            src, col = self.tabs[m.group(1)], _col(m.group(2))
-            want = date(int(m.group(3)), int(m.group(4)), int(m.group(5)))
+            if m:
+                src, col = self.tabs[m.group(1)], _col(m.group(2))
+            else:
+                m = SUMIFS_HDR.match(v)
+                assert m, v
+                src = self.tabs[m.group(1)]
+                if _col(m.group('end')) > self.grids[m.group(1)]:
+                    return '#REF!'               # the INDEX range reaches past the source tab's grid
+                col = next((c for (r, c), x in sorted(src.items()) if r == 1 and x == m.group(3)), None)
+                if col is None:
+                    return '#N/A'
+            want = date(*(int(x) for x in m.groups()[-3:]))
             return sum(x for (r, c), x in src.items() if c == col and isinstance(x, (int, float))
                        and src.get((r, 1)) == want)
         return v
@@ -141,7 +189,10 @@ class FakeSheet:
         if tab not in self.tabs:
             raise SheetError(f'Unable to parse range: {a1}')
         r0, c0 = int(m.group(3)), _col(m.group(2))
-        r1, c1 = int(m.group(5)), _col(m.group(4))
+        r1, c1 = (int(m.group(5)), _col(m.group(4))) if m.group(4) else (r0, c0)
+        if c0 > self.grids[tab] or r0 > GOOGLE_ROWS:
+            raise self._grid_error(tab, a1)
+        r1, c1 = min(r1, GOOGLE_ROWS), min(c1, self.grids[tab])
         g = self.tabs[tab]
         rows = []
         for r in range(r0, r1 + 1):
@@ -207,29 +258,31 @@ def make_repo():
     root = tempfile.mkdtemp(prefix='batch-log-test-')
     P, F, I, R = 'tools/planner/runs', 'tools/finder/runs', 'tools/ingest/runs', 'tools/research/runs'
     acc = 'a1\td1.com\td1.com\na2\td2.com\td2.com\n'
-    # b1 Picked: cohort only, fresh
+    # b1 Finding people: cohort only, fresh
     w(root, f'{P}/2026-10-06-loop-t-b1-cohort.txt', text=acc, mtime=RECENT)
-    # b2 Searching: + finder report
+    # b2 Finding people 1 of 2: + a finder report (no report.accounts: its file slug d1-com counts)
     w(root, f'{P}/2026-10-06-loop-t-b2-cohort.txt', text=acc, mtime=RECENT)
     w(root, f'{F}/2026-10-15-loop-t-b2-find-d1-com.json', {'cost': {'people': 7, 'total_usd': 0.2}}, mtime=RECENT)
-    # b3 Researching: + listings run
+    # b3 Finding emails & research: + listings run, its own (old per-batch) bank report ended
     w(root, f'{P}/2026-10-06-loop-t-b3-cohort.txt', text=acc, mtime=RECENT)
     w(root, f'{F}/2026-10-15-loop-t-b3-find-d1-com.json', {'cost': {'people': 4, 'total_usd': 0.1}}, mtime=RECENT)
     w(root, f'{R}/2026-10-15-loop-t-b3-listings-facts.json', {}, mtime=RECENT)
-    # b4 In review: + plan + review with rendered rows
+    w(root, f'{I}/2026-10-15-loop-t-b3-bank.json', {'applied': True, 'started': z(datetime(2026, 10, 15, 10, 50)),
+      'ended': z(datetime(2026, 10, 15, 10, 55))}, mtime=RECENT)
+    # b4 Waiting for you: + plan + review with rendered rows
     w(root, f'{P}/2026-10-06-loop-t-b4-cohort.txt', text=acc, mtime=RECENT)
     w(root, f'{P}/2026-10-06-loop-t-b4-final-plan.json',
       {'picks': [{'email': 'a@x.com'}, {'email': ''}, {'email': 'b@x.com'}]}, mtime=RECENT)
     w(root, f'{I}/2026-10-15-loop-t-b4-review.json',
       {'applied': True, 'report': {'review': {'rendered': 2, 'by_reason': {'review:not_personalized': 1}}}},
       mtime=RECENT)
-    # b5 Sent, b30-style: routing + enrollments, no dispatch report at all
+    # b5 Sent, b30-style: routing + enrollments, no dispatch report, no approved marker
     w(root, f'{P}/2026-10-06-loop-t-b5-cohort.txt', text=acc, mtime=datetime(2026, 10, 14, 9))
-    w(root, f'{P}/2026-10-06-loop-t-b5-final-plan.json', {'picks': [{'email': 'a@x.com'}]},
+    w(root, f'{P}/2026-10-06-loop-t-b5-final-plan.json', {'picks': [{'email': 'a@x.com'}, {'email': 'b@x.com'}]},
       mtime=datetime(2026, 10, 14, 10))
     w(root, f'{P}/2026-10-06-loop-t-b5-final-routing.json', {'people': ['p5a', 'p5b']},
       mtime=datetime(2026, 10, 14, 10))
-    # b6 Stopped: Cursor, cohort two days old, its round log failed
+    # b6 Failed: Cursor, cohort two days old, its round log failed (no Cursor state)
     w(root, f'{P}/2026-10-06-cursor-t-b6-cohort.txt', text=acc, mtime=OLD)
     w(root, f'{P}/2026-10-06-cursor-t-b6-cursor.log', mtime=OLD,
       text='Traceback\ntools.ingest.attio.AttioError: POST /x failed after 5 attempts: 429: {"s":1}\n[exit 1]\n')
@@ -247,6 +300,11 @@ def make_repo():
         {'batch': 'loop-t-b5', 'run_date': '2026-10-14', 'spend_usd': {'total': 1.234},
          'finder': {'people_found': 99}}) + '\n')
     return root
+
+
+def z(dt):
+    """A naive local datetime as the UTC ISO the run reports carry."""
+    return dt.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
 def at(y, m, d, h, mi=0):
@@ -270,7 +328,8 @@ def kw(root, sheet, enr=None):
 
 
 def by_batch(values):
-    return {r[1]: r for r in values[1:]}
+    """{batch: row}, rows padded to the header (a sheet read comes back ragged)."""
+    return {r[1]: list(r) + [''] * (len(bl.HEADER) - len(r)) for r in values[1:] if len(r) > 1}
 
 
 # ------------------------------------------------------------------ tests
@@ -302,33 +361,42 @@ def test_statuses_and_numbers():
     try:
         res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}})))
         rows = by_batch(res['values'])
-        check('header is exactly A..U', res['values'][0], bl.HEADER)
-        check('every row is 23 cells', {len(r) for r in res['values']}, {23})
-        check('Picked', rows['loop-t-b1'][3], 'Picked')
-        check('Searching', rows['loop-t-b2'][3], 'Searching')
-        check('Researching', rows['loop-t-b3'][3], 'Researching')
-        check('In review', rows['loop-t-b4'][3], 'In review')
-        check('Sent', rows['loop-t-b5'][3], 'Sent')
-        check('Stopped (no file < 24 h, nothing sent)', rows['cursor-t-b6'][3], 'Stopped')
+        S, PR = H['Status'], H['Progress']
+        check('header is exactly A..Y', res['values'][0], bl.HEADER)
+        check('every row is 25 cells', {len(r) for r in res['values']}, {25})
+        check('Progress right after Status, Updated at last', (bl.HEADER[4], bl.HEADER[-1]), ('Progress', 'Updated at'))
+        check('cohort, nothing searched: Finding people 0 of 2', rows['loop-t-b1'][S:S + 2],
+              ['Finding people', "'0 of 2 accounts"])
+        check('one finder report (by its file slug): 1 of 2', rows['loop-t-b2'][S:S + 2],
+              ['Finding people', "'1 of 2 accounts"])
+        check('bank ended: Finding emails & research, no round yet', rows['loop-t-b3'][S:S + 2],
+              ['Finding emails & research', ''])
+        check('applied review: Waiting for you, N drafts', rows['loop-t-b4'][S:S + 2], ['Waiting for you', "'2 drafts"])
+        check('sends, no marker, no report (b30): Sent, of picks', rows['loop-t-b5'][S:S + 2], ['Sent', "'2 of 2 sent"])
+        check('Cursor log [exit 1]: Failed with the error', rows['cursor-t-b6'][S:S + 2],
+              ['Failed', "'failed: AttioError 429"])
         check('pre-START and non-batch cohorts are not discovered',
               [b for b in rows if 'old' in b or b == '2026-09-15'], [])
         check('System column', (rows['loop-t-b1'][2], rows['cursor-t-b6'][2]), ('Claude Code', 'Cursor'))
-        check('accounts = cohort lines', rows['loop-t-b1'][5], 2)
-        check('people found = finder reports cost.people', rows['loop-t-b2'][6], 7)
-        check('picks / with email from the final plan', rows['loop-t-b4'][7:9], [3, 2])
-        check('in review = rendered', rows['loop-t-b4'][9], 2)
-        check('spend from batch-index when present', rows['loop-t-b5'][21], 1.23)
-        check('spend from run reports otherwise', rows['loop-t-b2'][21], 0.2)
+        check('accounts = cohort lines', rows['loop-t-b1'][H['Accounts']], 2)
+        check('people found = finder reports cost.people', rows['loop-t-b2'][H['People found']], 7)
+        check('picks / with email from the final plan', rows['loop-t-b4'][H['Picks']:H['With email'] + 1], [3, 2])
+        check('drafts written = rendered', rows['loop-t-b4'][H['Drafts written']], 2)
+        check('spend from batch-index when present', rows['loop-t-b5'][H['Spend $']], 1.23)
+        check('spend from run reports otherwise', rows['loop-t-b2'][H['Spend $']], 0.2)
         check('unsent batch has no date and no Sent', (rows['loop-t-b1'][0], rows['loop-t-b1'][SENT]), ('', ''))
-        check('Updated today is HH:MM (forced text)', rows['loop-t-b1'][4], "'11:00")
-        check("Updated another day is 'Oct 13 10:00'", rows['cursor-t-b6'][4], "'Oct 13 10:00")
-        check('a template (not personalized) pick is not called held', rows['loop-t-b4'][22], '')
+        check('Updated today is HH:MM (forced text)', rows['loop-t-b1'][H['Updated']], "'11:00")
+        check("Updated another day is 'Oct 13 10:00'", rows['cursor-t-b6'][H['Updated']], "'Oct 13 10:00")
+        check('Updated at = UTC ISO of the newest evidence (forced text)', rows['loop-t-b1'][H['Updated at']],
+              "'" + bl._iso(ts(RECENT)))
+        check('a template (not personalized) pick is not called held', rows['loop-t-b4'][NOTE], '')
         check('not-sent note explains every pick', bl.not_sent_note(8, collections.Counter(no_email=2, missing_variable=1)),
               'not sent 8: no email 2, missing personal line 1, held at pre-send check 5')
         check('nothing held', bl.not_sent_note(0, {}), 'all sent')
-        check('Stopped note names the stage and the failure', rows['cursor-t-b6'][22],
-              'stopped at Picked; failed: AttioError 429')
-        check('dispatch holds are not repeated in the note (Not sent explains them)', rows['loop-t-b7'][22], '')
+        check('a Failed row says it in Progress, not in the Note', rows['cursor-t-b6'][NOTE], '')
+        check('dispatch holds are not repeated in the note (Not sent explains them)', rows['loop-t-b7'][NOTE], '')
+        check('Other / Adjustment rows: Status -, Progress blank',
+              {(r[S], r[PR]) for r in res['values'][1:] if r[1] in (bl.OTHER, bl.ADJUST)}, {('-', '')})
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
@@ -345,15 +413,18 @@ def test_attribution_rows():
         check('b30-style batch (no dispatch report) gets Sent from enrollments',
               (b5[0], b5[SENT], b5[L['Email:sales']], b5[L['LinkedIn:podcast']]), ('2026-10-14', 2, 1, 1))
         check('LinkedIn li/... lands in LI Podcast', b5[L['LinkedIn:podcast']], 1)
-        check('b30-style note says so', 'no dispatch report, sent counts from Attio' in b5[22], True)
+        check('b30-style note says so', 'no dispatch report, sent counts from Attio' in b5[NOTE], True)
         b7, b7c = rows['loop-t-b7'], rows['loop-t-b7 (cont.)']
         check('across midnight: first row', (b7[0], b7[SENT], b7[L['Email:podcast']]), ('2026-10-14', 1, 1))
         check('across midnight: (cont.) row', (b7c[0], b7c[SENT], b7c[L['Email:content']]), ('2026-10-15', 1, 1))
-        check('(cont.) row carries only the sends', b7c[5:10] + [b7c[21]], [''] * 6)
+        check('(cont.) row carries only the sends', [b7c[H[h]] for h in (
+            'Progress', 'Updated', 'Accounts', 'People found', 'Picks', 'With email', 'Drafts written', 'Not sent',
+            'Spend $')], [''] * 9)
+        check('(cont.) row keeps Status Sent', (b7[H['Status']], b7c[H['Status']]), ('Sent', 'Sent'))
         others = [r for r in v[1:] if r[1] == bl.OTHER]
         check('one Other row, the non-batch remainder only', [(r[0], r[SENT], r[L['Email:sales']]) for r in others],
               [('2026-10-14', 1, 1)])
-        check("Other row's System/Status/Note", others[0][2:4] + [others[0][22]], ['-', '-', bl.OTHER_NOTE])
+        check("Other row's System/Status/Note", others[0][2:4] + [others[0][NOTE]], ['-', '-', bl.OTHER_NOTE])
         days = [r[0] for r in v[1:] if r[0]]
         check('chronological, oldest first', days, sorted(days))
         # a re-picked person counts once: the batch frozen last before the enrollment
@@ -376,6 +447,9 @@ def test_setup_seed_formulas_and_rerun():
         before = dict(sheet.tabs['Oct 2026'])
         out, _ = quiet(bl.setup, apply=True, months=['Oct 2026'], seed=True, **kw(root, sheet, enr))
         check('tab created', out['created'] and 'Batches' in sheet.tabs, True)
+        check('...52 columns wide (A..AZ), not the default 26',
+              [e for e in sheet.events if e[:2] == ('add', 'Batches')], [('add', 'Batches', bl.GRID_COLS)])
+        check('...so the legend lands at AA', sheet.value('Batches', f'{bl.LEGEND_COL}1'), bl.LEGEND[0][0])
         check('one seed row for the past day that differed', [(s['day'], dict(s['lanes'])) for s in out['seeds']],
               [(date(2026, 10, 14), {'Email:sales': 3})])
         month_writes = [a for a, _ in sheet.updates if a.startswith("'Oct 2026'")]
@@ -397,7 +471,7 @@ def test_setup_seed_formulas_and_rerun():
         check('E 10-13 (all blank before) takes Attio, not seeded', sheet.value('Oct 2026', e_cell(13, 5)), 1)
         check('E for an empty day is 0', sheet.value('Oct 2026', e_cell(3, 4)), 0)
         adj_rows = [r for r in sheet.get(bl.TAB_RANGE)[1:] if r[1] == bl.ADJUST]
-        check('seeded Adjustment row note', [r[22] for r in adj_rows], ['kept from the sheet before 2026-10-15'])
+        check('seeded Adjustment row note', [r[NOTE] for r in adj_rows], ['kept from the sheet before 2026-10-15'])
 
         tab1 = dict(sheet.tabs['Batches'])
         n1 = len(sheet.updates)
@@ -468,7 +542,9 @@ def test_failures_and_interval():
                 raise RuntimeError('boom')
         res, _ = quiet(bl.sync, apply=True, **kw(root, Exploding({'Batches': {}})))
         check('a write failure is swallowed too', res['ok'], False)
-        check('no last-sync record after a failure', os.path.exists(os.path.join(root, bl.LAST_PATH)), False)
+        rec = json.load(open(os.path.join(root, bl.LAST_PATH)))
+        check('a failed sync keeps its attempt stamp, and records no success',
+              (rec.get('attempt_epoch'), 'at_epoch' in rec), (ts(NOW), False))
         res, _ = quiet(bl.sync, apply=False, **kw(root, Broken()))
         check('dry run with no tab still builds rows', res['ok'] and len(res['values']) > 1, True)
 
@@ -491,11 +567,63 @@ LI = {k: bl.COL_IDX[c] for k, c in bl.LANE_COL.items()}
 
 def test_dates_are_real_dates():
     print('the DATE() criterion only matches real dates')
-    sheet = FakeSheet({'Batches': {}, 'X': {}})
-    sheet.update('Batches!A1:B2', [['Date sent', 'n'], ['2026-10-14', 3]])
+    sheet = FakeSheet({'Batches': {}, 'X': {}}, grids={'Batches': bl.GRID_COLS})
+    sheet.update('Batches!A1:B2', [['Date sent', 'Podcast'], ['2026-10-14', 3]])
     sheet.update('Batches!A3:B3', [["'2026-10-14", 5]])   # a text date would be missed
-    sheet.update('X!A1', [[bl.e_formula(date(2026, 10, 14), 'Email:podcast').replace(f"!{bl.LANE_COL['Email:podcast']}:{bl.LANE_COL['Email:podcast']}", '!B:B')]])
+    sheet.update('X!A1', [[bl.e_formula(date(2026, 10, 14), 'Email:podcast')]])
     check('ISO written USER_ENTERED is a date, text is not', sheet.value('X', 'A1'), 3)
+    sheet.grids['Batches'] = 26
+    check("the E formula's $A:$AZ past a 26-column grid is an error (why setup widens first)",
+          sheet.value('X', 'A1'), '#REF!')
+
+
+def test_narrow_grid():
+    print('a Batches tab still 26 columns wide: the legend never fails a sync, the probe never errors')
+    root = make_repo()
+    try:
+        # setup not run yet on this tab, but it is already in the new layout (a fresh tab some
+        # helper made 26 wide): the table fits (A..Y), the legend at AA does not
+        sheet = FakeSheet({'Batches': {}, 'Oct 2026': month_tab()})
+        check('fixture: 26 columns', sheet.grids['Batches'], 26)
+        res, out = quiet(bl.sync, apply=True, **kw(root, sheet))
+        check('sync ok although the legend is outside the grid', res['ok'], True)
+        check('...one legend line, then it carries on', out.count('legend not written'), 1)
+        check('...the table is written', sheet.get(bl.TAB_RANGE)[0], bl.HEADER)
+        check('...the Daily tab is written', 'Daily' in sheet.tabs and bool(sheet.get('Daily!A1:A1')), True)
+        rec = json.load(open(os.path.join(root, bl.LAST_PATH)))
+        check('...and the last success is stamped (the throttle and trailing sync engage)',
+              rec.get('at_epoch'), ts(NOW))
+        try:
+            ok = bl.layout_ok(sheet, [[h for h in bl.HEADER if h not in ('Progress', 'Updated at')]])
+            check("layout_ok's legend probe outside a 26-column grid: 'no legend', not an error", ok, False)
+        except Exception as e:  # noqa: BLE001
+            check("layout_ok's legend probe outside a 26-column grid: 'no legend', not an error", repr(e), False)
+        check('grid_has_column: Z yes, AZ no', (bl.grid_has_column(sheet, 26), bl.grid_has_column(sheet, 52)),
+              (True, False))
+        check('grid_has_column: a tab that does not read is unknown', bl.grid_has_column(sheet, 52, 'Nope'), None)
+
+        # a helper that cannot resize (the Cursor VM's get/update only): setup stops, writes nothing
+        narrow = FakeSheet({'Batches': dict(sheet.tabs['Batches']), 'Oct 2026': month_tab()}, can_add=False)
+        out2, said = quiet(bl.setup, apply=True, months=['Oct 2026'], **kw(root, narrow))
+        check('setup that cannot widen the grid: ok False, nothing written',
+              (out2['ok'], narrow.updates, 'cannot widen' in said), (False, [], True))
+        # a resize that does not take: setup says so and writes nothing
+        class Stuck(FakeSheet):
+            def set_grid_columns(self, title, n):
+                self.events.append(('grid?', title, n))
+        stuck = Stuck({'Batches': dict(sheet.tabs['Batches']), 'Oct 2026': month_tab()})
+        out3, _ = quiet(bl.setup, apply=True, months=['Oct 2026'], **kw(root, stuck))
+        check('a resize that did not take: ok False, nothing written', (out3['ok'], stuck.updates), (False, []))
+        # once widened, the legend lands and a second setup resizes nothing
+        wide = FakeSheet({'Batches': dict(sheet.tabs['Batches']), 'Oct 2026': month_tab()})
+        quiet(bl.setup, apply=True, months=['Oct 2026'], **kw(root, wide))
+        n = len(wide.events)
+        out4, _ = quiet(bl.setup, apply=True, months=['Oct 2026'], **kw(root, wide))
+        check('after setup the legend is at AA; a rerun finds the grid ok and resizes nothing',
+              (wide.value('Batches', f'{bl.LEGEND_COL}1'), out4['grid'],
+               [e for e in wide.events[n:] if e[0] == 'grid']), (bl.LEGEND[0][0], 'ok', []))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
 
 
 def _git(root, *args, when=None):
@@ -527,6 +655,9 @@ def test_same_rows_on_a_fresh_clone():
           'ended': '2026-10-14T14:10:00Z', 'report': {}}, mtime=datetime(2026, 10, 14, 15))
         enr = enrollments() + [{'person': 'pp', 'day': date(2026, 10, 14), 'lane': 'Email:sales',
                                 'at': datetime.fromisoformat('2026-10-14T13:05:00+00:00').timestamp()}]
+        # a file INSIDE a run dir (hooks state.json): judged by its run-dir entry, not its own mtime
+        w(root, 'tools/research/runs/2026-10-14-loop-t-b4-hooks/state.json', {'people': {'a': {'status': 'stamped'}}},
+          mtime=datetime(2026, 10, 14, 8))
         _git(root, 'init', '-q')
         _git(root, 'add', '-A')
         _git(root, 'commit', '-qm', 'runs', when=datetime(2026, 10, 14, 23, 0))
@@ -541,14 +672,15 @@ def test_same_rows_on_a_fresh_clone():
         rows = by_batch(res1['values'])
         check('re-picked person credited to the batch whose dispatch was running (b8), not b9',
               (rows['loop-t-b8'][SENT], rows['loop-t-b9'][SENT]), (1, ''))
-        check('Updated is the commit time, not the checkout time', rows['loop-t-b1'][4], "'Oct 14 23:00")
+        check('Updated is the commit time, not the checkout time', rows['loop-t-b1'][H['Updated']], "'Oct 14 23:00")
         ended = datetime.fromisoformat('2026-10-14T13:10:00+00:00').timestamp()
         check("Updated is a report's own ended time when it has one (not the later commit)",
-              rows['loop-t-b8'][4], "'" + bl._updated(ended, NOW))
+              rows['loop-t-b8'][H['Updated']], "'" + bl._updated(ended, NOW))
         # a file changed locally (a batch running here) still uses its mtime
         w(clone, f'{P}/2026-10-06-loop-t-b1-cohort.txt', text='a1\td1\td1\na2\td2\td2\nx\n', mtime=RECENT)
         res3, _ = quiet(bl.sync, **kw(clone, FakeSheet({'Batches': {}}), enr))
-        check('an untracked/modified file uses its mtime', by_batch(res3['values'])['loop-t-b1'][4], "'11:00")
+        check('an untracked/modified file uses its mtime', by_batch(res3['values'])['loop-t-b1'][H['Updated']],
+              "'11:00")
     finally:
         shutil.rmtree(root, ignore_errors=True)
         shutil.rmtree(clone, ignore_errors=True)
@@ -571,7 +703,7 @@ def test_dry_dispatch_note():
           {'started': '2026-10-14T09:00:00Z', 'ended': '2026-10-14T09:01:00Z',
            'report': {'held_preflight': 6}}, mtime=datetime(2026, 10, 14, 10))
         res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}})))
-        check('note', by_batch(res['values'])['loop-t-b5'][22],
+        check('note', by_batch(res['values'])['loop-t-b5'][NOTE],
               'all sent; no dispatch report, sent counts from Attio')
     finally:
         shutil.rmtree(root, ignore_errors=True)
@@ -602,7 +734,7 @@ class RacingSheet(FakeSheet):
             self.reads += 1
             if self.reads == 1 and self.row:
                 n = max([r for (r, _c) in self.tabs['Batches']] + [1]) + 1
-                FakeSheet.update(self, f'Batches!A{n}:W{n}', [self.row])
+                FakeSheet.update(self, f'Batches!A{n}:{bl.LAST_COL}{n}', [self.row])
         return out
 
 
@@ -881,7 +1013,7 @@ def test_not_sent_and_spend_fixes():
         check('index total with finder null + find reports = 0.5 + 0.25', rows['loop-d-b1'][SP], 0.75)
         check('no index row: finds 0.6 + contacts c1 + c1b + c2-contact-2 0.13', rows['loop-d-b2'][SP], 0.73)
         check('legend: no "later sweeps" promise', any('later sweeps' in x[0] for x in bl.LEGEND), False)
-        check('legend: Bench line', bl.LEGEND[4][0],
+        check('legend: Bench line', next(x[0] for x in bl.LEGEND if x[0].startswith('Bench')),
               'Bench = target-role people found at these accounts but not picked this time (one per level per '
               'account per 21-day cycle). No second pass over used accounts exists yet.')
     finally:
@@ -1010,14 +1142,724 @@ def test_fixed_zone():
         bl.TZ = None
 
 
+# ------------------------------------------------ stages (build spec 2026-10-15)
+
+PD, TD = '2026-10-06', '2026-10-15'
+
+
+def stage_row(root, name, now=NOW, enr=(), sheet=None):
+    """(Status, Progress) of one batch from a dry sync; Progress without the text mark."""
+    res, _ = quiet(bl.sync, root=root, client=sheet or FakeSheet({'Batches': {}}), now=now, enrollments=list(enr))
+    row = by_batch(res['values'])[name]
+    return row[H['Status']], str(row[H['Progress']]).lstrip("'")
+
+
+def sends(people, when):
+    return [{'person': p, 'day': when.date(), 'lane': 'Email:sales', 'at': ts(when)} for p in people]
+
+
+def test_claude_code_lifecycle():
+    print('Claude Code batch: every stage 1 -> 8 from its files, Stalled after 3 h (never while in review)')
+    root = tempfile.mkdtemp(prefix='batch-log-cc-')
+    P, F, I, R = 'tools/planner/runs', 'tools/finder/runs', 'tools/ingest/runs', 'tools/research/runs'
+    L, B = 'loop-z', 'loop-z-b1'
+    t = [datetime(2026, 10, 15, 9, 0) + timedelta(minutes=5 * i) for i in range(20)]
+    try:
+        w(root, f'{P}/{PD}-{L}-candidates.json', {'refill_accounts': [], 'batches': [B], 'started': z(t[0])},
+          mtime=t[0])
+        check('1 pick started, no cohort: Picking accounts', stage_row(root, B), ('Picking accounts', ''))
+        w(root, f'{P}/{PD}-{B}-cohort.txt', text='A1\tda1.com\tda1.com\nA2\tda2.com\tda2.com\nA3\tda3.com\tda3.com\n',
+          mtime=t[1])
+        check('2 cohort, nothing searched yet', stage_row(root, B), ('Finding people', '0 of 3 accounts'))
+        w(root, f'{P}/{PD}-{L}-find-find.log', text=f'{B} da1.com exit 0\n', mtime=t[2])
+        check('2 one exit line in the round find log', stage_row(root, B), ('Finding people', '1 of 3 accounts'))
+        w(root, f'{F}/{TD}-{B}-find-da2-com.json', find_report([('A2', 'da2.com')], [3], z(t[2]), z(t[3])), mtime=t[3])
+        check('2 a finder report covers the next', stage_row(root, B), ('Finding people', '2 of 3 accounts'))
+        w(root, f'{P}/{PD}-{L}-find-find.log', text=f'{B} da1.com exit 0\n{B} da3.com exit 1\n', mtime=t[4])
+        check('3 every account done (a failed search counts): Saving to CRM', stage_row(root, B),
+              ('Saving to CRM', ''))
+        w(root, f'{F}/{TD}-{L}-people.csv', text='x\n', mtime=t[5])
+        w(root, f'{I}/{TD}-{L}-bank.json', {'applied': False, 'started': z(t[5]), 'ended': z(t[5])}, mtime=t[5])
+        check('3 a dry bank is not the bank', stage_row(root, B)[0], 'Saving to CRM')
+        w(root, f'{I}/{TD}-{L}-bank.json', {'applied': True, 'started': z(t[5]), 'ended': z(t[6])}, mtime=t[6])
+        check('4 the round bank ended, no email round yet', stage_row(root, B), ('Finding emails & research', ''))
+        w(root, f'{P}/{PD}-{B}-f1-contact.json', [], mtime=t[7])
+        check('4 contact started: round 1', stage_row(root, B), ('Finding emails & research', 'email round 1 of 6'))
+        w(root, f'{F}/{TD}-{B}-c1-contact.json', {'cost': {'total_usd': 0.1}}, mtime=t[8])
+        check('4 round 1 ended, round 2 not started', stage_row(root, B)[1], 'email round 1 of 6')
+        w(root, f'{P}/{PD}-{B}-c2-input.json', [], mtime=t[8])
+        check("4 round 2's input file: the round-start sync already says round 2", stage_row(root, B),
+              ('Finding emails & research', 'email round 2 of 6'))
+        w(root, f'{F}/{TD}-{B}-c2-contact-finds.jsonl', text='{}\n', mtime=t[8])
+        check('4 round 2 running (its finds log)', stage_row(root, B),
+              ('Finding emails & research', 'email round 2 of 6'))
+        later = t[8] + timedelta(hours=3, minutes=1)
+        check('Stalled: no new evidence for 3 h', stage_row(root, B, now=later),
+              ('Stalled', f'at Finding emails since {bl._stamp(ts(t[8]))}'))
+        check('...not yet at 2 h 59', stage_row(root, B, now=t[8] + timedelta(hours=2, minutes=59))[0],
+              'Finding emails & research')
+        w(root, f'{P}/{PD}-{B}-final-plan.json',
+          {'picks': [{'record_id': f'p{i}', 'email': 'x@y.z'} for i in range(4)]}, mtime=t[9])
+        w(root, f'{P}/{PD}-{B}-final-routing.json', {'people': ['p0', 'p1', 'p2', 'p3']}, mtime=t[9])
+        check('5 final plan frozen, no hooks yet', stage_row(root, B), ('Writing emails', ''))
+        w(root, f'{R}/{TD}-{B}-hooks/state.json', {'started': z(t[10]), 'people': {
+            'a': {'status': 'stamped'}, 'b': {'status': 'stopped'}, 'c': {'status': 'tiered'}}}, mtime=t[10])
+        os.utime(os.path.join(root, f'{R}/{TD}-{B}-hooks'), (ts(t[10]), ts(t[10])))   # the dir is evidence too
+        check('5 hooks: done people of the hooks state (template picks are not in it), not of picks',
+              stage_row(root, B), ('Writing emails', '2 of 3 written'))
+        w(root, f'{I}/{TD}-{B}-review.json', {'applied': True, 'started': z(t[11]), 'ended': z(t[11]),
+          'report': {'review': {'rendered': 3}}}, mtime=t[11])
+        check('6 rendered in Attio review', stage_row(root, B), ('Waiting for you', '3 drafts'))
+        w(root, f'{I}/{TD}-{B}-linkedin-queued.json', {'batch': B, 'at': z(t[12]), 'queued': 1}, mtime=t[12])
+        check('6 the LinkedIn queue marker is not an approval', stage_row(root, B)[0], 'Waiting for you')
+        check('6 never Stalled: waiting on Luka', stage_row(root, B, now=t[12] + timedelta(hours=9))[0],
+              'Waiting for you')
+        w(root, f'{I}/{TD}-{B}-dispatch-dry-check.json', {'applied': False, 'started': z(t[13]), 'ended': z(t[13])},
+          mtime=t[13])
+        check('6 a supervisor dry check is not a dispatch', stage_row(root, B)[0], 'Waiting for you')
+        w(root, f'{I}/{TD}-{B}-approved.json', {'batch': B, 'at': z(t[14]), 'approved': 0, 'of': 0}, mtime=t[14])
+        check('6 an approved marker that approved 0 is not Sending (and never stalls)',
+              stage_row(root, B, now=t[14] + timedelta(hours=5))[0], 'Waiting for you')
+        w(root, f'{I}/{TD}-{B}-approved.json', {'batch': B, 'at': z(t[14]), 'approved': 3, 'of': 3}, mtime=t[14])
+        check('7 approved marker: Sending, of the routing size', stage_row(root, B), ('Sending', '0 of 4 sent'))
+        w(root, f'{I}/{TD}-{B}-dispatch-dry.json', {'applied': False, 'started': z(t[15]), 'ended': z(t[15])},
+          mtime=t[15])
+        enr = sends(['p0'], t[16])
+        check('7 sends so far', stage_row(root, B, enr=enr), ('Sending', '1 of 4 sent'))
+        res, _ = quiet(bl.sync, root=root, client=FakeSheet({'Batches': {}}), now=NOW, enrollments=enr)
+        row = by_batch(res['values'])[B]
+        check('7 a Sending row has its date and lanes, no Not sent yet', (row[0], row[SENT], row[H['Not sent']]),
+              (TD, 1, ''))
+        check('7 Stalled when the dispatch never finishes', stage_row(root, B, now=t[16] + timedelta(hours=4), enr=enr),
+              ('Stalled', f'at Sending since {bl._stamp(ts(t[16]))}'))
+        w(root, f'{I}/{TD}-{B}-dispatch.json', {'applied': True, 'started': z(t[15]), 'ended': z(t[17]),
+          'balanced': True, 'report': {}}, mtime=t[17])
+        enr = sends(['p0', 'p1'], t[16])
+        check('8 the applied dispatch ended: Sent, of picks', stage_row(root, B, enr=enr), ('Sent', '2 of 4 sent'))
+        check('8 Sent never stalls', stage_row(root, B, now=t[17] + timedelta(days=2), enr=enr)[0], 'Sent')
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_cursor_lifecycle():
+    print('Cursor batch: the state files win over the files; Failed from a stage, a dispatch, a prepare')
+    root = tempfile.mkdtemp(prefix='batch-log-cu-')
+    P, F, I = 'tools/planner/runs', 'tools/finder/runs', 'tools/ingest/runs'
+    L, B = 'cursor-y', 'cursor-y-b1'
+    RS, ST, PP = f'{P}/{PD}-{L}-round-state.json', f'{P}/{PD}-{B}-cursor-state.json', f'{P}/{PD}-{L}-round-prepare.json'
+    t = [datetime(2026, 10, 15, 9, 0) + timedelta(minutes=5 * i) for i in range(20)]
+    rs = {'label': L, 'batches': ['b1'], 'max_rounds': 6, 'prepare_path': PP, 'dispatch': {}, 'approval': None}
+    st = {'B': B, 'max_rounds': 6, 'stages': {}, 'current': None, 'next': 'prepare',
+          'contact': {'by_round': [], 'rounds_attempted': 0}, 'created': z(t[0]), 'updated': z(t[0])}
+
+    def state(when, **kw):
+        st.update(kw)
+        st['updated'] = z(when)
+        w(root, ST, st, mtime=when)
+
+    def stage(name, status, when, **extra):
+        st['stages'][name] = {'status': status, ('started' if status == 'running' else 'ended'): z(when), **extra}
+        state(when, current=name)
+    try:
+        w(root, RS, rs, mtime=t[0])
+        w(root, PP, {'status': 'running', 'step': 'pick', 'started': z(t[0]), 'steps': {}}, mtime=t[0])
+        state(t[0])
+        w(root, f'{P}/{PD}-{L}-candidates.json', {'batches': [B], 'started': z(t[0])}, mtime=t[0])
+        check('1 Picking accounts', stage_row(root, B), ('Picking accounts', ''))
+        w(root, f'{P}/{PD}-{B}-cohort.txt', text='A1\tda1.com\tda1.com\nA2\tda2.com\tda2.com\n', mtime=t[1])
+        w(root, f'{P}/{PD}-{L}-find-todo-find.log', text=f'{B} da1.com exit 0\n', mtime=t[2])
+        check('2 the -find-todo-find.log counts', stage_row(root, B), ('Finding people', '1 of 2 accounts'))
+        w(root, f'{P}/{PD}-{L}-find-todo-find.log', text=f'{B} da1.com exit 0\n{B} da2.com exit 0\n', mtime=t[3])
+        check('3 Saving to CRM (prepare: the files decide)', stage_row(root, B), ('Saving to CRM', ''))
+        w(root, f'{I}/{TD}-{L}-bank.json', {'applied': True, 'started': z(t[3]), 'ended': z(t[4])}, mtime=t[4])
+        stage('prepare', 'done', t[5])
+        state(t[5], next='contact')
+        check('4 prepare done, next contact', stage_row(root, B), ('Finding emails & research', ''))
+        stage('contact', 'running', t[6])
+        st['contact'].update(by_round=[{'round': 1}], rounds_attempted=1)
+        state(t[6], next=None)
+        w(root, f'{F}/{TD}-{B}-c2-contact-finds.jsonl', text='{}\n', mtime=t[7])
+        check('4 contact running, round 2 finds', stage_row(root, B),
+              ('Finding emails & research', 'email round 2 of 6'))
+        st['contact']['round_started'] = 3            # batch.py, at round 3's start (before its finds exist)
+        state(t[7])
+        check("4 batch.py's contact.round_started: the round-start sync already says round 3", stage_row(root, B),
+              ('Finding emails & research', 'email round 3 of 6'))
+        st['contact']['round_started'] = 7            # the coverage round: max_rounds + 1
+        state(t[7])
+        check('4 the coverage round', stage_row(root, B)[1], 'email round 7 of 7')
+        st['contact'].pop('round_started')
+        w(root, f'{P}/{PD}-{B}-final-plan.json', {'picks': [{'record_id': 'q1'}, {'record_id': 'q2'},
+                                                         {'record_id': 'q3'}]}, mtime=t[8])
+        w(root, f'{P}/{PD}-{B}-final-routing.json', {'people': ['q1', 'q2', 'q3']}, mtime=t[8])
+        stage('contact', 'done', t[8])
+        stage('contact2', 'running', t[8])
+        check('4 contact2 running: the state wins over the frozen plan', stage_row(root, B)[0],
+              'Finding emails & research')
+        stage('contact2', 'done', t[9])
+        stage('hooks-write', 'running', t[9])
+        check('5 hooks-write', stage_row(root, B)[0], 'Writing emails')
+        w(root, f'{I}/{TD}-{B}-review.json', {'applied': True, 'report': {'review': {'rendered': 5}}}, mtime=t[10])
+        stage('finish', 'running', t[10])
+        check('5 finish running, though the review is rendered (the state wins)', stage_row(root, B)[0],
+              'Writing emails')
+        stage('finish', 'done', t[11])
+        state(t[11], next=None)
+        check('6 finish done', stage_row(root, B), ('Waiting for you', '5 drafts'))
+        rs['dispatch'] = {'b1': {'status': 'dry', 'at': z(t[12])}}
+        w(root, RS, rs, mtime=t[12])
+        check('6 a dry gate run is not a dispatch', stage_row(root, B)[0], 'Waiting for you')
+        rs['approval'] = {'batches': ['b1'], 'at': z(t[13]), 'text': 'x'}
+        w(root, RS, rs, mtime=t[13])
+        check('6 the round approval alone is not Sending (a dry run records it too)', stage_row(root, B),
+              ('Waiting for you', '5 drafts'))
+        rs['dispatch'] = {'b1': {'status': 'dry', 'at': z(t[13]), 'gate': {'ok': False, 'checks': [
+            {'check': 'mailboxes healthy', 'ok': True, 'detail': ''},
+            {'check': 'every draft decided', 'ok': False, 'detail': '2 undecided'},
+            {'check': 'later check', 'ok': False, 'detail': ''}]}}}
+        w(root, RS, rs, mtime=t[13])
+        check('Failed: a dry run whose gate failed names its first failed check', stage_row(root, B),
+              ('Failed', 'dispatch gate failed: every draft decided'))
+        rs['dispatch']['b1']['gate'] = {'ok': True, 'checks': [{'check': 'mailboxes healthy', 'ok': True}]}
+        w(root, RS, rs, mtime=t[13])
+        check('6 a dry run whose gate passed: still Waiting for you', stage_row(root, B)[0], 'Waiting for you')
+        marker = f'{I}/{TD}-{B}-approved.json'
+        w(root, marker, {'batch': B, 'at': z(t[13]), 'approved': 0, 'of': 5}, mtime=t[13])
+        check('6 an approved marker that approved 0 is not approved', stage_row(root, B)[0], 'Waiting for you')
+        w(root, marker, {'batch': B, 'at': z(t[13]), 'approved': 5, 'of': 5}, mtime=t[13])
+        check('7 an approved marker that approved some: Sending', stage_row(root, B), ('Sending', '0 of 3 sent'))
+        os.remove(os.path.join(root, marker))
+        rs['dispatch'] = {'b1': {'status': 'dry', 'at': z(t[12]), 'approved': 3, 'approved_at': z(t[13])}}
+        w(root, RS, rs, mtime=t[13])
+        check('7 drafts approved (approve_drafts --apply stamped approved_at)', stage_row(root, B),
+              ('Sending', '0 of 3 sent'))
+        rs['dispatch'] = {'b1': {'status': 'dispatching', 'at': z(t[14])}}
+        w(root, RS, rs, mtime=t[14])
+        check('7 dispatching', stage_row(root, B, enr=sends(['q1'], t[15])), ('Sending', '1 of 3 sent'))
+        rs['dispatch'] = {'b1': {'status': 'done', 'at': z(t[16])}}
+        w(root, RS, rs, mtime=t[16])
+        check('8 dispatch done', stage_row(root, B, enr=sends(['q1', 'q2'], t[15])), ('Sent', '2 of 3 sent'))
+
+        rs['dispatch'] = {'b1': {'status': 'failed', 'at': z(t[16]),
+                                 'error': 'approve_drafts.py exited 1: Traceback (most recent call last)\n  x'}}
+        w(root, RS, rs, mtime=t[16])
+        check('Failed: a dispatch that failed', stage_row(root, B),
+              ('Failed', 'dispatch failed: approve_drafts.py exited 1: Traceback (most recent call last)'[:60]))
+        rs['dispatch'] = {'b1': {'status': 'done', 'at': z(t[16])}}
+        w(root, RS, rs, mtime=t[16])
+        stage('hooks-judge', 'failed', t[17], error='judge exploded\nTraceback ...')
+        st['stages'].pop('finish')
+        state(t[17])
+        rs['dispatch'], rs['approval'] = {}, None
+        w(root, RS, rs, mtime=t[17])
+        check('Failed: the stage error', stage_row(root, B), ('Failed', 'hooks-judge failed: judge exploded'))
+        w(root, f'{P}/{PD}-{B}-cursor.log', text='... \ntools.x.ValueError: bad judge\n[exit 1]\n', mtime=t[17])
+        check('Failed: the log names the error best', stage_row(root, B),
+              ('Failed', 'hooks-judge failed: ValueError: bad judge'))
+        check('Failed never turns Stalled', stage_row(root, B, now=t[17] + timedelta(hours=8))[0], 'Failed')
+        stage('hooks-judge', 'running', t[18])
+        check('a re-run clears it (the log is not read over a running stage)', stage_row(root, B)[0], 'Writing emails')
+        check('a dispatch done beats an old failure', stage_row(root, B, enr=sends(['q1'], t[15]))[0], 'Sent')
+        # round.py's final word: the batch failed twice / its process was lost twice. The stage on
+        # disk still says running (nobody marked it), and a failed stage alone may be relaunched.
+        rs['runs'] = {'b1': {'stage': 'hooks-judge', 'failed': True, 'error': 'process lost twice (pid 123 gone)'}}
+        w(root, RS, rs, mtime=t[19])
+        check("Failed: the round's runs.<b>.failed over a stage still 'running' on disk", stage_row(root, B),
+              ('Failed', 'hooks-judge failed: process lost twice (pid 123 gone)'))
+        stage('hooks-judge', 'failed', t[19], error='judge exploded again')
+        check("...preferred over the stage's own failed status and error", stage_row(root, B)[1],
+              'hooks-judge failed: process lost twice (pid 123 gone)')
+        check('...never Stalled', stage_row(root, B, now=t[19] + timedelta(hours=6))[0], 'Failed')
+        rs['runs']['b1'].update(failed=False, error=None)       # round.py retry clears it
+        w(root, RS, rs, mtime=t[19])
+        check('...a retry clears it (the stage status speaks again)', stage_row(root, B)[1],
+              'hooks-judge failed: ValueError: bad judge')
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+    root = tempfile.mkdtemp(prefix='batch-log-cu2-')
+    try:
+        L2, B2 = 'cursor-w', 'cursor-w-b1'
+        w(root, f'{P}/{PD}-{L2}-round-state.json', {'label': L2, 'batches': ['b1'],
+          'prepare_path': f'{P}/{PD}-{L2}-round-prepare.json'}, mtime=t[0])
+        w(root, f'{P}/{PD}-{L2}-round-prepare.json', {'status': 'failed', 'step': None, 'started': z(t[0]),
+          'error': 'pick: tools.ingest.attio.AttioError: 429 too many\nmore'}, mtime=t[1])
+        w(root, f'{P}/{PD}-{L2}-candidates.json', {'batches': [B2], 'started': z(t[0])}, mtime=t[0])
+        check('Failed: the round prepare failed before any cohort', stage_row(root, B2),
+              ('Failed', 'prepare failed: pick: AttioError: 429 too many'))
+        w(root, f'{P}/{PD}-{L2}-round-prepare.json', {'status': 'done', 'started': z(t[0]), 'ended': z(t[1])},
+          mtime=t[1])
+        w(root, f'{P}/{PD}-{B2}-cohort.txt', text='A1\tda1.com\tda1.com\n', mtime=t[1])
+        w(root, f'{I}/{TD}-{L2}-bank.json', {'applied': True, 'started': z(t[1]), 'ended': z(t[2])}, mtime=t[2])
+        w(root, f'{P}/{PD}-{B2}-cursor-state.json', {'B': B2, 'stages': {'prepare': {'status': 'done',
+          'ended': z(t[2])}}, 'current': 'prepare', 'next': 'contact', 'updated': z(t[2])}, mtime=t[2])
+        check('Stalled from a Cursor state: abandoned before contact',
+              stage_row(root, B2, now=t[2] + timedelta(hours=5)),
+              ('Stalled', f'at Finding emails since {bl._stamp(ts(t[2]))}'))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_stage_of_pure():
+    print('stage_of: the pure rules')
+    now = ts(NOW)
+    check('no evidence at all: Picking accounts, never stalled', bl.stage_of({}, now), ('Picking accounts', '', None))
+    check('sends with no marker = a batch from before the markers: Sent',
+          bl.stage_of({'sent': 3, 'picks': 4, 'times': [now]}, now)[:2], ('Sent', '3 of 4 sent'))
+    check('sends while a Cursor dispatch is in flight: Sending',
+          bl.stage_of({'sent': 3, 'allow': 5, 'dispatch_active': True, 'times': [now]}, now)[:2],
+          ('Sending', '3 of 5 sent'))
+    check('round k above the cap shows k of k', bl.stage_of({'bank_ended': True, 'contact_round': 8, 'times': [now]},
+                                                            now)[1], 'email round 8 of 8')
+    check('rendered 0 (all template) still waits for Luka',
+          bl.stage_of({'rendered': 0, 'times': [now - 99999]}, now)[:2], ('Waiting for you', '0 drafts'))
+    check('Failed reason is cut at 60', len(bl.stage_of({'failure': 'x' * 99}, now)[1]), 60)
+    check('a send is evidence while Sending', bl.stage_of({'approved': True, 'sent': 1, 'last_send': now,
+                                                           'times': [now - 100]}, now)[2], now)
+    check("...never for a Sent batch (Attio's later records do not move Updated)",
+          bl.stage_of({'sent': 1, 'last_send': now, 'times': [now - 100]}, now)[2], now - 100)
+
+
+class StubSpawn:
+    def __init__(self, pid=None):
+        self.calls, self.pid = [], pid or os.getpid()     # a live pid: the lock counts as pending
+
+    def __call__(self, args, root):
+        self.calls.append(args)
+        return self.pid
+
+
+def test_trailing_sync():
+    print('a skipped --apply sync leaves exactly one trailing sync behind (lock respected, stale replaced)')
+    root = make_repo()
+    try:
+        last = os.path.join(root, bl.LAST_PATH)
+        lock = os.path.join(root, bl.TRAIL_LOCK)
+        w(root, bl.LAST_PATH, {'at_epoch': ts(NOW) - 30})
+        spawn = StubSpawn()
+        res, _ = quiet(bl.sync, apply=True, min_interval_s=120, root=root, client=FakeSheet({'Batches': {}}), now=NOW,
+                       spawn=spawn)
+        check('skipped, trailing scheduled', (res['skipped'], res['trailing']), (True, 'scheduled'))
+        due = ts(NOW) - 30 + 121
+        check('spawned once: trailing --apply --due <last + interval> --interval 120 --root',
+              spawn.calls, [['trailing', '--apply', '--due', f'{due:.0f}', '--interval', '120', '--root', root]])
+        doc = json.load(open(lock))
+        check('the lock holds pid + due', (doc['pid'], doc['due']), (spawn.pid, due))
+        res, _ = quiet(bl.sync, apply=True, min_interval_s=120, root=root, client=FakeSheet({'Batches': {}}), now=NOW,
+                       spawn=spawn)
+        check('a second skipped call while one is pending does nothing', (res['trailing'], len(spawn.calls)),
+              ('pending', 1))
+        res, _ = quiet(bl.sync, apply=False, min_interval_s=120, root=root, client=FakeSheet({'Batches': {}}), now=NOW,
+                       spawn=spawn)
+        check('a skipped dry run schedules nothing', (res['trailing'], len(spawn.calls)), (None, 1))
+        res, _ = quiet(bl.sync, apply=True, min_interval_s=120, root=root, client=FakeSheet({'Batches': {}}), now=NOW)
+        check('a fake sheet with no spawn stub never starts a real process', res['trailing'], None)
+        dead = subprocess.Popen([sys.executable, '-c', 'pass'])
+        dead.wait()
+        w(root, bl.TRAIL_LOCK, {'pid': dead.pid, 'due': ts(NOW)})
+        check('stale: its pid is gone -> replaced',
+              (bl.schedule_trailing(root, due, 120, now_ts=ts(NOW), spawn=spawn), len(spawn.calls)), ('scheduled', 2))
+        w(root, bl.TRAIL_LOCK, {'pid': os.getpid(), 'due': ts(NOW) - 16 * 60})
+        check('stale: due more than 15 min ago -> replaced',
+              (bl.schedule_trailing(root, due, 120, now_ts=ts(NOW), spawn=spawn), len(spawn.calls)), ('scheduled', 3))
+        w(root, bl.TRAIL_LOCK, {'pid': os.getpid(), 'due': ts(NOW) - 60, 'running': True})
+        check('one already syncing: flagged for one more pass, nothing spawned',
+              (bl.schedule_trailing(root, due, 120, now_ts=ts(NOW), spawn=spawn), len(spawn.calls),
+               json.load(open(lock)).get('again')), ('flagged', 3, True))
+
+        # the trailing process itself
+        clock = {'t': 1000.0}
+        slept, synced = [], []
+        w(root, bl.TRAIL_LOCK, {'pid': 4242, 'due': 1060})
+
+        def sleep(s):
+            slept.append(s)
+            clock['t'] += s
+        out = bl.run_trailing(root, 1060, 120, sync_fn=lambda: synced.append(clock['t']), sleep=sleep,
+                              clock=lambda: clock['t'], pid=4242)
+        check('sleeps until due, syncs once, clears the lock', (out, slept, synced, open(lock).read()),
+              ('done', [60.0], [1060.0], ''))
+
+        def sync_flagging():
+            synced.append(clock['t'])
+            if len(synced) == 1:     # a skipped call lands while this pass syncs
+                check('...a skipped call during the pass flags it',
+                      bl.schedule_trailing(root, 0, 120, now_ts=clock['t'], spawn=spawn), 'flagged')
+        synced.clear()
+        slept.clear()
+        clock['t'] = 1000.0
+        w(root, bl.TRAIL_LOCK, {'pid': os.getpid(), 'due': 1000})
+        n_spawn = len(spawn.calls)
+        out = bl.run_trailing(root, 1000, 120, sync_fn=sync_flagging, sleep=sleep, clock=lambda: clock['t'],
+                              pid=os.getpid())
+        check('a change during the sync: one more pass, an interval later, then the lock clears',
+              (out, synced, slept, len(spawn.calls) - n_spawn, open(lock).read()),
+              ('done', [1000.0, 1120.0], [120.0], 0, ''))
+        w(root, bl.TRAIL_LOCK, {'pid': 999999, 'due': 0})
+        synced.clear()
+        check('a lock naming another process: replaced, no sync',
+              (bl.run_trailing(root, 0, 120, sync_fn=lambda: synced.append(1), sleep=sleep, clock=lambda: 5.0,
+                               pid=4242), synced), ('replaced', []))
+        check('the real spawn is detached (own session, no pipes)',
+              all(k in open(bl.__file__).read() for k in ('start_new_session=True', 'stdout=subprocess.DEVNULL',
+                                                          'stderr=subprocess.DEVNULL')), True)
+        assert os.path.exists(last)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_throttle_on_attempt():
+    print('the throttle counts the last --apply ATTEMPT: callers landing together sync once, failures retry once')
+    root = make_repo()
+    try:
+        # the newer of the last success and the last attempt throttles
+        w(root, bl.LAST_PATH, {'at_epoch': ts(NOW) - 500, 'attempt_epoch': ts(NOW) - 30})
+        spawn = StubSpawn()
+        res, _ = quiet(bl.sync, apply=True, min_interval_s=120, spawn=spawn, **kw(root, FakeSheet({'Batches': {}})))
+        check('an attempt 30 s ago throttles although the last success is 500 s old',
+              (res.get('skipped'), res.get('trailing'), spawn.calls[0][3]), (True, 'scheduled', f'{ts(NOW) - 30 + 121:.0f}'))
+        os.remove(os.path.join(root, bl.LAST_PATH))
+        os.remove(os.path.join(root, bl.TRAIL_LOCK))
+
+        # a second caller lands while the first sync is reading (batch.py's sync point and round.py's
+        # safety net seconds apart): it sees the first one's attempt, skips, leaves ONE trailing sync
+        spawn = StubSpawn()
+        inner = []
+
+        class Busy(FakeSheet):
+            def get(self, a1):
+                if a1 == bl.TAB_RANGE and not inner:
+                    for _ in range(3):
+                        inner.append(quiet(bl.sync, apply=True, min_interval_s=120, spawn=spawn,
+                                           **kw(root, FakeSheet({'Batches': {}})))[0])
+                return super().get(a1)
+        sheet = Busy({'Batches': {}})
+        res, _ = quiet(bl.sync, apply=True, min_interval_s=120, spawn=spawn, **kw(root, sheet))
+        check('the first caller syncs', (res['ok'], res.get('skipped')), (True, None))
+        check('callers that land mid-sync skip: one trailing sync scheduled, the rest see it pending',
+              [(r.get('skipped'), r.get('trailing')) for r in inner],
+              [(True, 'scheduled'), (True, 'pending'), (True, 'pending')])
+        check('...exactly one process spawned, due an interval after the attempt',
+              [c[3] for c in spawn.calls], [f'{ts(NOW) + 121:.0f}'])
+        check('...and nothing they did wrote the sheet', sum(1 for a, _ in sheet.updates if a.startswith('Batches!A1')),
+              1)
+        rec = json.load(open(os.path.join(root, bl.LAST_PATH)))
+        check('the success is recorded with its attempt', (rec['at_epoch'], rec['attempt_epoch']), (ts(NOW), ts(NOW)))
+        os.remove(os.path.join(root, bl.LAST_PATH))
+        os.remove(os.path.join(root, bl.TRAIL_LOCK))
+
+        # a failing stretch (Attio 429, Sheets quota): the failed attempt still throttles the next call
+        class Down(FakeSheet):
+            def update(self, a1, values):
+                raise SheetError('429 quota')
+        spawn = StubSpawn()
+        res1, _ = quiet(bl.sync, apply=True, min_interval_s=120, spawn=spawn, **kw(root, Down({'Batches': {}})))
+        later = dict(kw(root, Down({'Batches': {}})), now=NOW + timedelta(seconds=20))
+        res2, _ = quiet(bl.sync, apply=True, min_interval_s=120, spawn=spawn, **later)
+        check('a failed sync, then a call 20 s later: skipped, retried by one trailing sync',
+              (res1['ok'], res2.get('skipped'), res2.get('trailing'), len(spawn.calls)), (False, True, 'scheduled', 1))
+        rec = json.load(open(os.path.join(root, bl.LAST_PATH)))
+        check('...the attempt stays stamped, no success recorded', (rec.get('attempt_epoch'), rec.get('at_epoch')),
+              (ts(NOW), None))
+        os.remove(os.path.join(root, bl.LAST_PATH))
+
+        # the check and the stamp are one step: of many processes claiming at once, one goes
+        import threading
+        go, got = threading.Barrier(8), []
+
+        def claim():
+            go.wait()
+            got.append(bl.claim_sync(root, ts(NOW), 120, True))
+        th = [threading.Thread(target=claim) for _ in range(8)]
+        for x in th:
+            x.start()
+        for x in th:
+            x.join()
+        check('8 callers at once: exactly one claims the sync', sum(1 for g in got if g is None), 1)
+        check('a dry run never stamps an attempt', (bl.claim_sync(root, ts(NOW) + 999, 120, False),
+                                                    json.load(open(os.path.join(root, bl.LAST_PATH)))['attempt_epoch']),
+              (None, ts(NOW)))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def tab_of(rows, header=None):
+    """A Batches tab (header row + rows) as FakeSheet cells."""
+    g = {}
+    for r, row in enumerate([header or bl.HEADER] + rows, start=1):
+        for c, v in enumerate(row, start=1):
+            if v not in ('', None):
+                g[(r, c)] = FakeSheet._parse(v)
+    return g
+
+
+def sheet_row(header=None, **cells):
+    header = header or bl.HEADER
+    row = [''] * len(header)
+    for k, v in cells.items():
+        row[header.index(k)] = v
+    return row
+
+
+def test_merge_across_machines():
+    print('cross-machine merge: unknown kept, newer kept, older replaced, Other = truth - kept')
+    root = make_repo()
+    try:
+        newer = "'" + bl._iso(ts(NOW) + 60)
+        older = "'" + bl._iso(ts(OLD))
+        rows = [
+            # a batch only another machine has (a Cursor VM, not pulled yet): 10-14 sales 1 = x1's send
+            sheet_row(**{'Date sent': '2026-10-14', 'Batch': 'cursor-x-b9', 'System': 'Cursor', 'Status': 'Sent',
+                         'Progress': "'1 of 2 sent", 'Accounts': 9, 'Sales': 1, 'Sent': 1, 'Note': 'from the VM',
+                         'Updated at': newer}),
+            # known here, but the tab is newer than anything here: kept
+            sheet_row(**{'Batch': 'loop-t-b1', 'System': 'Claude Code', 'Status': 'Writing emails',
+                         'Progress': "'3 of 9 written", 'Updated at': newer}),
+            # known here, the tab is older: rebuilt from this machine's files
+            sheet_row(**{'Batch': 'loop-t-b2', 'System': 'Claude Code', 'Status': 'Sent', 'Updated at': older}),
+            # Sent here: always rebuilt here, however new the tab's copy
+            sheet_row(**{'Date sent': '2026-10-14', 'Batch': 'loop-t-b7', 'System': 'Claude Code', 'Status': 'Sent',
+                         'Podcast': 1, 'Sent': 1, 'Updated at': newer}),
+            # an unknown batch that stopped moving 4 h ago: Stalled
+            sheet_row(**{'Batch': 'cursor-x-b8', 'System': 'Cursor', 'Status': 'Finding people',
+                         'Progress': "'1 of 5 accounts", 'Updated at': "'" + bl._iso(ts(NOW) - 4 * 3600)}),
+        ]
+        sheet = FakeSheet({'Batches': tab_of(rows), 'Oct 2026': month_tab()})
+        res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
+        check('sync ok', res['ok'], True)
+        v = by_batch(sheet.get(bl.TAB_RANGE))
+        S, PR = H['Status'], H['Progress']
+        b9 = v['cursor-x-b9']
+        check('unknown batch kept as it was', (b9[S], b9[PR], b9[NOTE], b9[H['Accounts']]),
+              ('Sent', '1 of 2 sent', 'from the VM', '9'))
+        check('a newer row is kept over this machine', v['loop-t-b1'][S:S + 2], ['Writing emails', '3 of 9 written'])
+        check('an older row is rebuilt here', v['loop-t-b2'][S:S + 2], ['Finding people', '1 of 2 accounts'])
+        check('a batch Sent here is rebuilt here: its (cont.) day is back', 'loop-t-b7 (cont.)' in v, True)
+        check('...and the kept list says which were kept', res['kept'], ['cursor-x-b8', 'cursor-x-b9', 'loop-t-b1'])
+        check('an unknown batch with no evidence for 3 h: Stalled',
+              v['cursor-x-b8'][S:S + 2], ['Stalled', f"at Finding people since {bl._stamp(ts(NOW) - 4 * 3600)}"])
+        others = {r[0]: r for r in sheet.get(bl.TAB_RANGE)[1:] if r[1] == bl.OTHER}
+        check('Other = truth - kept rows (x1 sales now claimed by the VM batch)', '2026-10-14' in others, False)
+        totals = bl.tab_totals(sheet.get(bl.TAB_RANGE), adjustments=False)
+        truth = bl.attio_truth(['2026-10-14', '2026-10-15'], enrollments())
+        check('the tab still sums to Attio exactly', {d: {k: v for k, v in totals[d].items() if v} for d in truth},
+              {d: dict(c) for d, c in truth.items()})
+        check("kept rows carry their Updated at; this machine's rows carry its own",
+              (v['cursor-x-b9'][H['Updated at']], bool(v['loop-t-b5'][H['Updated at']])), (newer[1:], True))
+        quiet(bl.setup, apply=True, months=['Oct 2026'], **kw(root, sheet))
+        mism, _ = quiet(bl.verify, ['2026-10-14', '2026-10-15'], **kw(root, sheet))
+        check('verify clean with kept rows', mism, [])
+
+        # a kept row above truth: Other clamps at 0, the row says so (once, every sync)
+        rows2 = rows[:1] + [sheet_row(**{'Date sent': '2026-10-14', 'Batch': 'cursor-x-b7', 'System': 'Cursor',
+                                         'Status': 'Sent', 'Podcast': 5, 'Sent': 5, 'Updated at': newer})]
+        sheet2 = FakeSheet({'Batches': tab_of(rows2)})
+        quiet(bl.sync, apply=True, **kw(root, sheet2))
+        quiet(bl.sync, apply=True, **kw(root, sheet2))
+        v2 = by_batch(sheet2.get(bl.TAB_RANGE))
+        check('above truth: the kept row keeps its counts', v2['cursor-x-b7'][H['Podcast']], '5')
+        check('...and its Note says so, once', v2['cursor-x-b7'][NOTE], bl.CLAMP_NOTE)
+        others = [r for r in sheet2.get(bl.TAB_RANGE)[1:] if r[1] == bl.OTHER and r[0] == '2026-10-14']
+        check('...Other is clamped at 0, never negative', others, [])
+
+        # rows written by the 23-column layout are read by header name
+        old_header = [h for h in bl.HEADER if h not in ('Progress', 'Updated at')]
+        old_rows = [sheet_row(old_header, **{'Date sent': '2026-10-14', 'Batch': 'cursor-x-b6', 'System': 'Cursor',
+                                             'Status': 'Sent', 'Sales': 1, 'Sent': 1, 'Updated': "'09:00"}),
+                    sheet_row(old_header, **{'Batch': 'loop-t-b4', 'Status': 'In review'})]
+        g = tab_of(old_rows, old_header)
+        g[(1, 25)] = 'How to read a row'          # the old legend sat in column Y
+        sheet3 = FakeSheet({'Batches': dict(g)})
+        res, out = quiet(bl.sync, apply=True, **kw(root, sheet3))
+        check('old layout, E maybe still by letter: the sync refuses and writes nothing',
+              (res['ok'], len(sheet3.updates), 'setup --apply' in out), (False, 0, True))
+        res, out = quiet(bl.sync, **kw(root, FakeSheet({'Batches': dict(g)})))
+        check('...a dry run says so', 'would refuse' in out, True)
+        g[(1, bl.HEADER.index('Updated at') + 3)] = bl.LEGEND[0][0]   # setup ran: the legend sits at AA
+        sheet3 = FakeSheet({'Batches': g}, grids={'Batches': bl.GRID_COLS})   # ...in the grid it widened
+        res, _ = quiet(bl.sync, apply=True, **kw(root, sheet3))
+        v3 = by_batch(sheet3.get(bl.TAB_RANGE))
+        check('after setup: written in the new layout', sheet3.get(bl.TAB_RANGE)[0], bl.HEADER)
+        check('an old-layout row of an unknown batch is kept, its lanes in the new columns',
+              (v3['cursor-x-b6'][H['Sales']], v3['cursor-x-b6'][H['Updated']], v3['cursor-x-b6'][H['Updated at']]),
+              ('1', '09:00', ''))
+        check('an old-layout row (no Updated at) of a known batch is rebuilt', v3['loop-t-b4'][H['Status']],
+              'Waiting for you')
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_merge_keeps_tab_status_over_fallback_sent():
+    print("merge: this machine's fallback Sent (a marker not pulled yet) never overwrites a newer Failed / Sending")
+    root = make_repo()
+    try:
+        newer = "'" + bl._iso(ts(NOW) + 60)
+        S, PR = H['Status'], H['Progress']
+        truth = bl.attio_truth(['2026-10-14', '2026-10-15'], enrollments())
+
+        def run(status, progress, note, upd_at=newer, now=NOW):
+            tab = tab_of([sheet_row(**{'Date sent': '2026-10-14', 'Batch': 'loop-t-b5', 'System': 'Claude Code',
+                                       'Status': status, 'Progress': progress, 'Updated': "'11:58",
+                                       'Sales': 1, 'Sent': 1, 'Note': note, 'Updated at': upd_at})])
+            sheet = FakeSheet({'Batches': tab}, grids={'Batches': bl.GRID_COLS})
+            res, _ = quiet(bl.sync, apply=True, **dict(kw(root, sheet), now=now))
+            return res, sheet, by_batch(sheet.get(bl.TAB_RANGE))['loop-t-b5']
+
+        check("fixture: here loop-t-b5 is Sent only by the fallback rule (sends, no marker, no report)",
+              stage_row(root, 'loop-t-b5', enr=enrollments()), ('Sent', '2 of 2 sent'))
+        for status, progress in (('Failed', "'dispatch failed: dispatch.sh exited 1"), ('Sending', "'1 of 2 sent")):
+            res, sheet, row = run(status, progress, 'from the VM')
+            check(f'tab {status} (newer) + local fallback Sent -> stays {status}, its Progress and Note',
+                  (row[S], row[PR], row[NOTE]), (status, progress[1:], 'from the VM'))
+            check(f'...{status}: the lanes are still built here (LinkedIn on 10-14 included)',
+                  (row[H['Sales']], row[H['LI Podcast']], row[SENT]), ('1', '1', '2'))
+            check(f'...{status}: not kept whole, overlaid', (res['kept'], res['overlaid']), ([], ['loop-t-b5']))
+            totals = bl.tab_totals(sheet.get(bl.TAB_RANGE), adjustments=False)
+            check(f'...{status}: the tab still sums to Attio', {d: {k: v for k, v in totals[d].items() if v}
+                                                               for d in truth}, {d: dict(c) for d, c in truth.items()})
+            snap = sheet.get(bl.TAB_RANGE)
+            quiet(bl.sync, apply=True, **kw(root, sheet))
+            check(f'...{status}: a second sync over its own output changes nothing', sheet.get(bl.TAB_RANGE), snap)
+        _, _, row = run('Sending', "'1 of 2 sent", '', upd_at="'" + bl._iso(ts(NOW) - 4 * 3600))
+        check('an overlaid Sending row with no news for 3 h is Stalled (its own Updated at)',
+              row[S:S + 2], ['Stalled', f"at Sending since {bl._stamp(ts(NOW) - 4 * 3600)}"])
+        _, _, row = run('Sent', "'1 of 2 sent", 'old note')
+        check('tab already Sent: rebuilt here (local Progress and Note)', (row[S], row[PR]), ('Sent', '2 of 2 sent'))
+        # explicit Sent here: the applied dispatch report ended -> this machine wins
+        w(root, 'tools/ingest/runs/2026-10-14-loop-t-b5-dispatch.json', {'applied': True, 'balanced': True,
+          'started': z(datetime(2026, 10, 14, 10, 55)), 'ended': z(datetime(2026, 10, 14, 11, 10)), 'report': {}},
+          mtime=datetime(2026, 10, 14, 11, 10))
+        res, _, row = run('Failed', "'dispatch failed: x", 'from the VM')
+        check('explicit Sent here (applied dispatch ended) overrides a newer Failed',
+              (row[S], row[PR], res['overlaid']), ('Sent', '2 of 2 sent', []))
+
+        # a kept row's Updated is printed again from its Updated at: '14:05' kept on a later day is not today
+        tab = tab_of([sheet_row(**{'Batch': 'cursor-x-b5', 'System': 'Cursor', 'Status': 'Sent',
+                                   'Updated': "'14:05", 'Updated at': "'" + bl._iso(at(2026, 10, 14, 14, 5))})])
+        sheet = FakeSheet({'Batches': tab}, grids={'Batches': bl.GRID_COLS})
+        quiet(bl.sync, apply=True, **kw(root, sheet))
+        check("a kept row's Updated from its Updated at (yesterday reads 'Oct 14 14:05')",
+              by_batch(sheet.get(bl.TAB_RANGE))['cursor-x-b5'][H['Updated']], 'Oct 14 14:05')
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_nits():
+    print('nits: no PII in a reason, trailing needs --apply, the first of a duplicated header wins')
+    check('_short scrubs emails and URLs',
+          bl._short('AttioError 400: jane.doe@acme.com not found at https://api.attio.com/v2/objects/people/x?y=1'),
+          'AttioError 400: <email> not found at <url>')
+    check('_short still keeps it to 60 and one line', len(bl._short('x' * 99 + '\nmore')), 60)
+    root = tempfile.mkdtemp(prefix='batch-log-nits-')
+    try:
+        w(root, 'tools/planner/runs/x-cursor.log', text='...\ntools.ingest.attio.AttioError: '
+          'no person bob@acme.com (see https://app.attio.com/p/1)\n[exit 1]\n')
+        got = bl._cursor_failure(root, ['tools/planner/runs/x-cursor.log'])
+        check('a Cursor log failure goes through _short: no email, no URL', ('@' in got, 'http' in got, got),
+              (False, False, 'AttioError: no person <email> (see <url>)'))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    synced = []
+    real = bl.run_trailing
+    bl.run_trailing = lambda *a, **k: synced.append((a, k))
+    try:
+        rc, out = quiet(bl.main, ['trailing', '--due', '0'])
+        check('trailing without --apply refuses and syncs nothing', (rc, synced, 'only with --apply' in out),
+              (2, [], True))
+        rc, _ = quiet(bl.main, ['trailing', '--apply', '--due', '0', '--root', '/nowhere'])
+        check('trailing --apply runs the trailing sync (apply=True)', (rc, synced[0][1]), (0, {'apply': True}))
+    finally:
+        bl.run_trailing = real
+    old = [h for h in bl.HEADER if h not in ('Progress', 'Updated at')]
+    stale = old + ['Note', 'Updated at']      # an old checkout wrote 23 columns over the 25: X, Y are stale
+    hi = bl.header_index(stale)
+    check('a duplicated header maps to its FIRST column', (hi['Note'], hi['Updated at']), (old.index('Note'), 24))
+    rows = [stale, sheet_row(stale[:23], **{'Batch': 'cursor-x-b1', 'Status': 'Sent', 'Note': 'live note'})
+            + ['stale note', "'2030-01-01T00:00:00Z"]]
+    got = bl.parse_batch_rows(rows)['cursor-x-b1'][0]
+    check("...so a row's Note is read from the live column, and the stale Updated at is ignored",
+          (got['note'], got['updated_at']), ('live note', ''))
+
+
+def test_e_formulas_by_header():
+    print('E formulas by header name: old letter form still read, setup rewrites them first, a column move is harmless')
+    check('parse the header form', bl.parse_e_formula(bl.e_formula(date(2026, 10, 14), 'LinkedIn:sales')),
+          ('LinkedIn:sales', date(2026, 10, 14)))
+    check('parse the old letter form (M..T of the 23-column layout)',
+          [bl.parse_e_formula(f'=SUMIFS(Batches!{c}:{c},Batches!$A:$A,DATE(2026,10,9))') for c in 'MPT'],
+          [('Email:podcast', date(2026, 10, 9)), ('Email:content', date(2026, 10, 9)),
+           ('LinkedIn:content', date(2026, 10, 9))])
+    check('a value or another formula is not an E formula', [bl.parse_e_formula(x) for x in ('5', '=SUM(A1:A3)', '')],
+          [None, None, None])
+    check('every lane round-trips', all(bl.parse_e_formula(bl.e_formula(date(2026, 10, 1), k)) == (k, date(2026, 10, 1))
+                                        for k in bl.LANES), True)
+    root = make_repo()
+    try:
+        # the live state before this build: a 23-column Batches tab + letter-form E formulas
+        old_header = [h for h in bl.HEADER if h not in ('Progress', 'Updated at')]
+        res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}})))
+        new_rows = res['values'][1:]
+        old_rows = [[r[H[h]] for h in old_header] for r in new_rows]
+        letter = {k: chr(65 + old_header.index(h)) for k, h in bl.LANE_HEADER.items()}
+        check('the old letters were M..T', letter, bl.OLD_LANE_COL)
+        e = {}
+        for d in range(1, 32):
+            for r, k in zip(E_ROWS, bl.LANES):
+                e[(d, r)] = f'=SUMIFS(Batches!{letter[k]}:{letter[k]},Batches!$A:$A,DATE(2026,10,{d}))'
+        sheet = FakeSheet({'Batches': tab_of(old_rows, old_header), 'Oct 2026': month_tab(e)})
+        before = {(d, r): sheet.value('Oct 2026', e_cell(d, r)) for d in (14, 15) for r in E_ROWS}
+        cells = bl.month_e_cells(sheet, 'Oct 2026')
+        check('month_e_cells reads the letter-form values', cells[(date(2026, 10, 14), 'Email:sales')][2],
+              before[(14, 5)])
+        check('the live tab before setup: 26 columns', sheet.grids['Batches'], 26)
+        dry, _ = quiet(bl.setup, months=['Oct 2026'], **kw(root, sheet))
+        check('a dry setup says the grid would grow and resizes nothing',
+              (dry['grid'], [e for e in sheet.events if e[0] == 'grid']), ('would grow', []))
+        n0 = len(sheet.events)
+        su, _ = quiet(bl.setup, apply=True, months=['Oct 2026'], **kw(root, sheet))
+        ev = sheet.events[n0:]
+        check('setup grows the Batches grid to 52 columns FIRST, before any formula or tab write',
+              (su['grid'], ev[0], sheet.grids['Batches']), ('grown', ('grid', 'Batches', bl.GRID_COLS), bl.GRID_COLS))
+        writes = [a for a, _ in sheet.updates]
+        first_tab = next(i for i, a in enumerate(writes) if a.startswith('Batches!A1'))
+        last_month = max(i for i, a in enumerate(writes) if a.startswith("'Oct 2026'"))
+        check('setup on an existing tab: every formula written before the tab moves columns', last_month < first_tab,
+              True)
+        after = {(d, r): sheet.value('Oct 2026', e_cell(d, r)) for d in (14, 15) for r in E_ROWS}
+        check('E unchanged by the switch', after, before)
+        check('every E cell is now the header form',
+              {bl.parse_e_formula(sheet.tabs['Oct 2026'][(r, 2 + 2 * 13 + 1)])[0] for r in E_ROWS}, set(bl.LANES))
+        check('the tab is in the new layout, legend at AA', (sheet.get(bl.TAB_RANGE)[0],
+                                                             sheet.value('Batches', f'{bl.LEGEND_COL}1')),
+              (bl.HEADER, 'How to read a row'))
+        check('Updated at hidden by setup', sheet.hidden, [('Batches', H['Updated at'], H['Updated at'] + 1)])
+        mism, _ = quiet(bl.verify, ['2026-10-14', '2026-10-15'], **kw(root, sheet))
+        check('verify clean', mism, [])
+        # someone moves the Sales column on the sheet: E still finds it by name
+        g = sheet.tabs['Batches']
+        sc, nc = H['Sales'] + 1, H['Note'] + 1
+        for r in {r for (r, _c) in g}:
+            a_, b_ = g.pop((r, sc), None), g.pop((r, nc), None)
+            if a_ is not None:
+                g[(r, nc)] = a_
+            if b_ is not None:
+                g[(r, sc)] = b_
+        check('a moved lane column changes no E', {(d, r): sheet.value('Oct 2026', e_cell(d, r)) for d in (14, 15)
+                                                   for r in E_ROWS}, before)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 if __name__ == '__main__':
     for t in [test_lane_counting, test_statuses_and_numbers, test_attribution_rows,
               test_setup_seed_formulas_and_rerun, test_adjust_persists, test_failures_and_interval,
-              test_dates_are_real_dates, test_same_rows_on_a_fresh_clone, test_attribution_by_dispatch_window,
+              test_dates_are_real_dates, test_narrow_grid, test_same_rows_on_a_fresh_clone, test_attribution_by_dispatch_window,
               test_dry_dispatch_note, test_future_day_kept, test_adjustments_never_lost,
               test_verify_never_silently_ok, test_lane_rows_by_label, test_seed_through,
               test_people_found_by_membership, test_not_sent_and_spend_fixes, test_daily_tab,
-              test_daily_never_breaks_batches, test_fixed_zone]:
+              test_daily_never_breaks_batches, test_fixed_zone, test_claude_code_lifecycle, test_cursor_lifecycle,
+              test_stage_of_pure, test_trailing_sync, test_throttle_on_attempt, test_merge_across_machines,
+              test_merge_keeps_tab_status_over_fallback_sent, test_nits, test_e_formulas_by_header]:
         t()
     print(f'\n{len(FAILURES)} failing check(s)' if FAILURES else '\nall batch_log checks passed')
     sys.exit(1 if FAILURES else 0)

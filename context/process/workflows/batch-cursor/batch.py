@@ -16,7 +16,7 @@ loses nothing that was pushed.
     batch.py wait  [--max-seconds 540]   # exit 0 done, 3 still running, 1 failed
     batch.py run   <stage>          # same stage in the foreground
     batch.py status                 # where the batch is and the next task
-    batch.py commit                 # checkpoint commit + push of this batch's files
+    batch.py commit                 # checkpoint commit + push of this batch's files, then a Batches tab sync
     batch.py check [--sheet-snapshot PATH] [--linkedin]   # secrets, python, sheet source, engine, git push
     batch.py snapshot-sheet --out PATH --month 'Oct 2026'   # on a machine with gsheets
 
@@ -38,6 +38,12 @@ Round mode (DESIGN-v3, `init --round`): round.py runs the shared steps once for
 parallel in ONE checkout. prepare then never picks, finds, banks or pulls; every
 plan holds the plan lock (the plan files are shared) and every commit the git
 lock (one index). `--linkedin` adds the presence read and the LinkedIn queue.
+
+The planner sheet's Batches tab shows each batch's stage (batch_log.py). This
+process changes the batch state, so it commits and pushes it first, then syncs
+the tab in the background (sync_point): at every stage start and end, every
+email-lookup round start, and the freeze. A laptop that pulls then sees what
+the sheet shows. A failed sync is one line in the batch log, never a failed stage.
 """
 from __future__ import annotations
 
@@ -75,6 +81,7 @@ PRESENCE_POLL_S = 10          # contact waits for the background presence read..
 PRESENCE_WAIT_S = 25 * 60     # ...at most this long (a read normally takes 1-3 min)
 PUSH_RETRY_S = 3
 CHECKPOINT_BODY = 'Run files only, written by context/process/workflows/batch-cursor/batch.py.'
+LOG_SYNC_MIN_S = 120          # batch_log.py schedules one trailing sync for a call it skips
 
 
 def now() -> str:
@@ -494,6 +501,10 @@ def contact_round(s: dict, k: int, input_path: str, n: int) -> dict:
         c['notes'].append(f'round {k}: skipped, the ${s["budget"]:.2f} batch budget is spent')
         return {}
     else:
+        # The Batches tab's "email round k of N" (the highest round started).
+        c['round_started'], c['round_started_at'] = k, now()
+        save(s)
+        log_line(s, f"[commit: {sync_point(s, f'email round {k} started')}]")
         sh(s, py('-m', 'tools.finder', 'contact', '--picks', input_path, '--label', f"{s['B']}-c{k}",
                  '--cap-usd', f'{cap:.2f}', '--apply'))
         rep = contact_report(s, str(k))
@@ -797,6 +808,7 @@ def stage_contact(s: dict) -> None:
     save(s)
     c.update(freeze(s, f'{B}-final', plan_facts(s)))
     save(s)
+    log_line(s, f"[commit: {sync_point(s, 'final plan frozen')}]")
     last_round_and_coverage(s, f'{B}-final')
     if s['uncovered']:
         lp2 = listings_prepare(s, s['uncovered_path'], f'{B}-listings2')
@@ -819,6 +831,7 @@ def stage_contact2(s: dict) -> None:
         save(s)
     s['contact'].update(freeze(s, f'{B}-final2', plan_facts(s)))
     save(s)
+    log_line(s, f"[commit: {sync_point(s, 'final plan frozen again')}]")
     last_round_and_coverage(s, f'{B}-final2')
     prep_writes(s)
 
@@ -1009,6 +1022,38 @@ def checkpoint(s: dict, msg: str) -> str:
                            push=push, target=target)
 
 
+def log_sync(s: dict, min_s: int = LOG_SYNC_MIN_S) -> None:
+    """The planner sheet's Batches tab (batch_log.py), in the background so a
+    stage never waits on the sheet or Attio. Its output goes to the batch log
+    with no '[exit N]' line: a failed sync must never read as a failed stage
+    there. min_s 0 = sync now, unthrottled (a failure the agent stops on).
+    Never raises."""
+    try:
+        if not os.path.exists(os.path.join(ROOT, W, 'batch_log.py')):
+            log_line(s, '[batch_log: batch_log.py not found, Batches tab not synced]')
+            return
+        cmd = py(f'{W}/batch_log.py', 'sync', '--apply', '--quiet', '--min-interval-s', str(min_s))
+        with open(log_path(s), 'a') as log:
+            log.write(f'\n$ {" ".join(cmd)}   [{now()}]\n')
+            log.flush()
+            subprocess.Popen(cmd, cwd=ROOT, env=env(), stdin=subprocess.DEVNULL, stdout=log,
+                             stderr=subprocess.STDOUT, start_new_session=True)
+    except Exception as e:  # noqa: BLE001 - the log must never stop a batch
+        with contextlib.suppress(Exception):
+            log_line(s, f'[batch_log: sync not run ({type(e).__name__}: {e})]')
+
+
+def sync_point(s: dict, msg: str, min_s: int = LOG_SYNC_MIN_S) -> str:
+    """Commit and push this batch's files, THEN sync the Batches tab: the state
+    the sheet shows is on GitHub first, so a laptop's sync agrees with it."""
+    try:
+        out = checkpoint(s, msg)
+    except Exception as e:  # noqa: BLE001 - a failed commit is retried by the next one
+        out = f'commit failed: {type(e).__name__}: {e}'[:300]
+    log_sync(s, min_s)
+    return out
+
+
 # ------------------------------------------------------------------ commands
 
 def cmd_init(a) -> int:
@@ -1061,19 +1106,21 @@ def run_stage(stage: str) -> int:
         print(f"stage already running: another process on this machine runs a stage of {s['B']}")
         return 2
     try:
+        s['tasks'] = []            # saved by mark: the committed state never shows the last stage's tasks as open
         mark(s, stage, 'running', pid=os.getpid())
         try:
-            s['tasks'] = []
+            print(sync_point(s, f'{stage} started'))
             RUNNERS[stage](s)
             mark(s, stage, 'done')
-            print(checkpoint(s, f'{stage} done'))
-            status_print(s)
-            return 0
         except Exception as e:  # noqa: BLE001 - every failure is recorded, then re-raised as exit 1
             mark(s, stage, 'failed', error=str(e)[:2000])
-            print(checkpoint(s, f'{stage} FAILED'))
+            print(sync_point(s, f'{stage} FAILED'))
             print(f'FAILED {stage}: {e}')
             return 1
+        # outside the except: a sync or status print that throws must never re-mark a finished stage failed
+        print(sync_point(s, f'{stage} done'))
+        status_print(s)
+        return 0
     finally:
         os.close(lock)
 
@@ -1109,6 +1156,9 @@ def cmd_wait(a) -> int:
             return 1
         if st.get('status') == 'running' and not alive(st.get('pid')):
             mark(s, s['current'], 'failed', error='the stage process is gone (VM restart or kill); run it again')
+            # Like every failure: on GitHub, then on the sheet (Failed, not Stalled 3 h later). Synced
+            # at once (min 0): the agent may stop here, and a throttled call's trailing sync may never run.
+            print(sync_point(s, f"{s['current']} FAILED (process gone)", min_s=0))
             status_print(load())
             return 1
         if time.time() >= deadline:
@@ -1143,7 +1193,8 @@ def cmd_status(a) -> int:
 
 
 def cmd_commit(a) -> int:
-    print(checkpoint(load(), a.message))
+    """The agent's own commits (report, approved, dispatched): files, then the Batches tab."""
+    print(sync_point(load(), a.message))
     return 0
 
 

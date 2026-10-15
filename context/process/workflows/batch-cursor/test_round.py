@@ -14,6 +14,7 @@ import json
 import os
 import shutil
 import signal
+import subprocess
 import sys
 import tempfile
 import time
@@ -68,6 +69,7 @@ def batch_files(s):
 def commit_and_push(files, title, body='', push=True, target='main'):
     with open(os.path.join(ROOT, 'commits.jsonl'), 'a') as f:
         f.write(json.dumps({'title': title, 'files': files, 'push': push, 'target': target}) + '\n')
+    call_log(f'commit {title}')          # in calls.log too: a commit's order against the syncs
     return 'committed (fake)'
 
 
@@ -707,7 +709,8 @@ def test_prepare_skips_what_exists():
         json.dump(pf, open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json'), 'w'))
         with contextlib.redirect_stdout(io.StringIO()):
             rp.cmd_prepare_bg(type('A', (), {'state': f'{RUNS}/{D}-{L}-round-state.json'}))
-        check('a rerun on the same host runs nothing', calls(root)[before:], [])
+        check('a rerun on the same host runs nothing', [x for x in calls(root)[before:] if not x.startswith('commit ')],
+              [])
         check('rerun done', json.load(open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json')))['status'], 'done')
         del rs
 
@@ -866,25 +869,34 @@ def test_takeover_guard():
 
 
 def test_batches_tab_synced():
-    """The round keeps the Batches tab current itself: a sync after prepare's
-    pick and bank, one per completed stage seen by next (background,
-    --min-interval-s 300), and one when the round reaches review. A sync that
+    """The round keeps the Batches tab current itself, always with
+    --min-interval-s 120 and always after a commit of what it shows: prepare
+    syncs after pick, find and bank; next syncs on any batch stage change
+    (starts too); the report draft is committed, then synced. A sync that
     fails changes nothing in the round."""
+    throttled = 'batch_log sync --apply --quiet --min-interval-s 120'
     with repo({'batch_log_exit': 1}) as (root, rp):
         init(rp, 'b1,b2')
         outs = drive(rp, root)
         check('round still reaches the report with a failing sync', outs[-1][0], 4)
         time.sleep(0.5)                      # the background syncs are detached
-        syncs = [x for x in calls(root) if x.startswith('batch_log ')]
-        throttled = 'batch_log sync --apply --quiet --min-interval-s 300'
-        check('every sync is the throttled one or the review one',
-              set(syncs) - {throttled, 'batch_log sync --apply --quiet --min-interval-s 0'}, set())
-        c = [x.split()[0] for x in calls(root) if x.split()[0] in ('pick', 'bank', 'batch_log')]
-        check('a sync right after pick and after bank', c[:4], ['pick', 'batch_log', 'bank', 'batch_log'])
-        check('stage completions synced too', len([x for x in syncs if x == throttled]) > 2, True)
-        check('one unthrottled sync when the round reaches review',
-              syncs.count('batch_log sync --apply --quiet --min-interval-s 0'), 1)
-        check('progress recorded in the round state', rstate(root)['batch_log']['stages_done'], 10)
+        c = calls(root)
+        syncs = [x for x in c if x.startswith('batch_log ')]
+        check('every sync is the throttled one', set(syncs), {throttled})
+        prep = tuple(f'commit {L} (cursor round): {x}' for x in ('accounts picked', 'pick done', 'find done',
+                                                                  'bank done'))
+        seq = [x if x.startswith('commit ') else x.split()[0] for x in c
+               if x in prep or x.split()[0] in ('pick', 'find.sh', 'bank', 'batch_log')]
+        check('prepare: pick, find and bank each committed, then synced', seq[:10],
+              ['pick', f'commit {L} (cursor round): accounts picked', f'commit {L} (cursor round): pick done',
+               'batch_log', 'find.sh', f'commit {L} (cursor round): find done', 'batch_log',
+               'bank', f'commit {L} (cursor round): bank done', 'batch_log'])
+        check('stage changes synced too (after the 3 prepare syncs)', len(syncs) > 5, True)
+        rs = rstate(root)
+        check('progress recorded in the round state', (rs['batch_log']['stages_done'], rs['batch_log']['changes'] > 2),
+              (10, True))
+        drafted = next(i for i, x in enumerate(c) if x.startswith(f'commit {L} (cursor round): report drafted'))
+        check('the report draft is committed, then synced', any(x == throttled for x in c[drafted + 1:]), True)
     with repo() as (root, rp):
         os.remove(os.path.join(root, 'context/process/workflows/batch/batch_log.py'))
         init(rp, 'b1')
@@ -892,6 +904,139 @@ def test_batches_tab_synced():
         check('no batch_log.py: the round runs anyway', outs[-1][0], 4)
         has_line = 'batch_log.py not found' in open(os.path.join(root, RUNS, f'{D}-{L}-round.log')).read()
         check('and says so in the round log', has_line, True)
+
+
+def test_progress_sig_counts_starts():
+    """next's safety-net sync fires on every batch stage change it sees, a
+    start included (it used to wait for a stage to finish), and on a new email
+    round; never while prepare runs, never twice for the same picture."""
+    with repo() as (root, rp):
+        init(rp, 'b1')
+        rs = rstate(root)
+        seen = []
+        rp.log_sync = lambda rs_, background=False, min_s=rp.LOG_SYNC_MIN_S: seen.append((background, min_s))
+        st = {'current': None, 'next': 'prepare', 'stages': {}, 'contact': {'by_round': []}}
+        view = lambda: [{'b': 'b1', 'state': json.loads(json.dumps(st)), 'action': 'running'}]
+        rp.log_progress(rs, {'action': 'running'}, view())
+        check('nothing while prepare runs', seen, [])
+        rp.log_progress(rs, {'action': 'done'}, view())
+        check('the first picture after prepare', len(seen), 1)
+        rp.log_progress(rs, {'action': 'done'}, view())
+        check('the same picture: no sync', len(seen), 1)
+        st.update(current='prepare', stages={'prepare': {'status': 'running', 'started': 't1'}})
+        rp.log_progress(rs, {'action': 'done'}, view())
+        check('a stage start syncs', len(seen), 2)
+        st['stages']['prepare'].update(status='done', ended='t2')
+        st.update(next='contact')
+        rp.log_progress(rs, {'action': 'done'}, view())
+        st.update(current='contact')
+        st['stages']['contact'] = {'status': 'running', 'started': 't3'}
+        rp.log_progress(rs, {'action': 'done'}, view())
+        st['contact']['round_started'] = 2
+        rp.log_progress(rs, {'action': 'done'}, view())
+        st['stages']['contact'].update(status='running', started='t4')      # relaunched after a lost process
+        rp.log_progress(rs, {'action': 'done'}, view())
+        check('a stage end, a start, an email round and a relaunch each sync', len(seen), 6)
+        check('in the background, throttled 120 s', set(seen), {(True, 120)})
+        check('saved in the round state', rstate(root)['batch_log']['changes'], 6)
+
+
+def test_progress_skips_batches_that_sync_themselves():
+    """A change made only by batches whose stage process is alive on this
+    host is left to that batch.py process (it commits and syncs itself): no
+    safety-net sync, the picture still recorded. Any other changed batch (a
+    dead process, another VM's) still syncs."""
+    with repo() as (root, rp):
+        init(rp, 'b1,b2')
+        rs = rstate(root)
+        seen = []
+        rp.log_sync = lambda rs_, background=False, min_s=rp.LOG_SYNC_MIN_S: seen.append((background, min_s))
+        me = rp.host_id()
+        proc = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)',
+                                 os.path.basename(rp.BATCH_PY)])
+        try:
+            st = {b: {'current': None, 'next': 'prepare', 'stages': {}, 'contact': {'by_round': []}}
+                  for b in ('b1', 'b2')}
+            view = lambda: [{'b': b, 'state': json.loads(json.dumps(st[b])), 'action': 'running'}
+                            for b in ('b1', 'b2')]
+            rp.log_progress(rs, {'action': 'done'}, view())
+            check('the first picture syncs', len(seen), 1)
+            st['b1'].update(current='contact')
+            st['b1']['stages']['contact'] = {'status': 'running', 'started': 't1', 'pid': proc.pid, 'host': me}
+            rp.log_progress(rs, {'action': 'done'}, view())
+            st['b1']['contact']['round_started'] = 2
+            rp.log_progress(rs, {'action': 'done'}, view())
+            check('live batch.py here: its start and email round left to it', len(seen), 1)
+            check('the pictures still recorded', rstate(root)['batch_log']['changes'], 3)
+            st['b2'].update(current='contact')
+            st['b2']['stages']['contact'] = {'status': 'running', 'started': 't2', 'pid': 1, 'host': me}
+            st['b1']['contact']['round_started'] = 3
+            rp.log_progress(rs, {'action': 'done'}, view())
+            check('with a dead batch changed too: synced', len(seen), 2)
+            st['b2']['stages']['contact'].update(pid=proc.pid, host='other-vm:boot', started='t3')
+            rp.log_progress(rs, {'action': 'done'}, view())
+            check('a live pid recorded by another host is not ours: synced', len(seen), 3)
+            proc.kill()
+            proc.wait()
+            rp.log_progress(rs, {'action': 'done'}, view())
+            check('the process gone, same picture: nothing', len(seen), 3)
+            st['b1']['stages']['contact'].update(status='done', ended='t4')
+            rp.log_progress(rs, {'action': 'done'}, view())
+            check('a change after the process is gone: the safety net syncs', len(seen), 4)
+            check('all in the background, throttled', set(seen), {(True, 120)})
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+
+
+def test_round_sync_points_commit_first():
+    """Every round-state change the Batches tab reads (a batch marked failed,
+    the report drafted and written, a retry, the writeback, a failed prepare)
+    is committed first, then synced."""
+    with repo({'b2': {'contact': {'fail': 3}}}) as (root, rp):
+        ev, where = [], {'lp': False}
+        real_commit, real_lp = rp.commit, rp.log_progress
+        rp.commit = lambda rs, msg, files=None: ev.append(('commit', msg)) or real_commit(rs, msg, files)
+
+        def lp(rs, pv, views):
+            where['lp'] = True
+            try:
+                real_lp(rs, pv, views)
+            finally:
+                where['lp'] = False
+        rp.log_progress = lp
+        rp.log_sync = lambda rs, background=False, min_s=rp.LOG_SYNC_MIN_S: ev.append(
+            ('sync', 'safety net' if where['lp'] else 'point', min_s))
+        init(rp, 'b1,b2')
+        drive(rp, root)
+        call(rp, 'report', '--written')
+        call(rp, 'retry', 'b2')
+        call(rp, 'writeback')
+        points = [i for i, e in enumerate(ev) if e[:2] == ('sync', 'point')]
+        check('every sync point straight after a commit', all(i > 0 and ev[i - 1][0] == 'commit' for i in points),
+              True)
+        msgs = [ev[i - 1][1] for i in points]
+        check('the failed batch, the report draft, the report, the retry and the writeback',
+              ([m for m in msgs if m == 'b2 FAILED'], any(m.startswith('report drafted') for m in msgs),
+               msgs[-3:]), (['b2 FAILED'], True, ['round report', 'retry b2', 'writeback dry run']))
+        check('the failed batch syncs at once (min 0), every other point throttled 120 s',
+              sorted({(ev[i - 1][1] == 'b2 FAILED', ev[i][2]) for i in points}), [(False, 120), (True, 0)])
+    with repo({'check_exit': 1}) as (root, rp):
+        ev = []
+        real_commit = rp.commit
+        rp.commit = lambda rs, msg, files=None: ev.append(('commit', msg)) or real_commit(rs, msg, files)
+        rp.log_sync = lambda rs, background=False, min_s=rp.LOG_SYNC_MIN_S: ev.append(('sync', background, min_s))
+        init(rp, 'b1')
+        code, out = call(rp, 'next', '--max-seconds', '5', '--settle', '0.2')
+        check('a failed prepare: committed, then synced at once (min 0)', (code, ev[-2:]),
+              (1, [('commit', 'prepare FAILED'), ('sync', True, 0)]))
+    with repo({'check_exit': 1}) as (root, rp):
+        init(rp, 'b1')
+        call(rp, 'next', '--max-seconds', '5', '--settle', '0.2')
+        time.sleep(0.5)                      # the background sync is detached
+        check('the real call: the unthrottled sync', [x for x in calls(root) if x.startswith('batch_log ')][-1:],
+              ['batch_log sync --apply --quiet --min-interval-s 0'])
 
 
 def test_contract_note():
@@ -909,7 +1054,9 @@ TESTS = (test_group_jobs, test_paths_and_responses, test_full_round, test_settle
          test_reissue_then_give_up, test_lost_process_relaunched, test_failed_stage_retry_once_then_failed,
          test_init_resume_regenerates_pointers, test_prepare_skips_what_exists, test_find_retry_and_prepare_failure,
          test_label_reuse_refused, test_second_next_waits_for_the_first, test_live_stage_never_launched_twice,
-         test_quick_recall_does_not_burn_issues, test_takeover_guard, test_batches_tab_synced, test_contract_note)
+         test_quick_recall_does_not_burn_issues, test_takeover_guard, test_batches_tab_synced,
+         test_progress_sig_counts_starts, test_progress_skips_batches_that_sync_themselves,
+         test_round_sync_points_commit_first, test_contract_note)
 
 
 def main() -> int:

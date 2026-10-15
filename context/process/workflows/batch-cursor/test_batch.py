@@ -23,6 +23,7 @@ spec = importlib.util.spec_from_file_location('batch', os.path.join(HERE, 'batch
 batch = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(batch)
 REAL_SH_CODE = batch.sh_code
+REAL_SYNC_POINT = batch.sync_point     # main() stubs it: a stage test never runs git or batch_log.py
 
 FAILURES: list[str] = []
 
@@ -292,6 +293,16 @@ def test_batch_files_never_touch_other_files():
         check('nested research run file included', 'tools/research/runs/2026-10-13-exp-b1-hooks/x/y.json' in files, True)
         check('shared plan file excluded', 'tools/planner/runs/2026-10-06-plan.json' in files, False)
         check('another batch excluded', 'tools/finder/runs/2026-10-13-other-b9-find-x.json' in files, False)
+        # what the Batches tab reads (stages spec 2026-10-15) rides every checkpoint
+        read = ('tools/ingest/runs/2026-10-15-exp-b1-approved.json', 'tools/ingest/runs/2026-10-15-exp-b1-linkedin-queued.json',
+                'tools/planner/runs/2026-10-06-exp-candidates.json', 'tools/planner/runs/2026-10-06-exp-round-state.json',
+                'tools/planner/runs/2026-10-06-exp-round-prepare.json', 'tools/planner/runs/2026-10-06-exp-b1-cursor-state.json',
+                'tools/finder/runs/2026-10-15-exp-b1-c2-contact-finds.jsonl')
+        for rel in read:
+            write(root, rel)
+        files = batch.batch_files(s)
+        check('markers, candidates, round + batch states and contact finds committed',
+              [r for r in read if r not in files], [])
 
 
 def test_prepare_exit_rules():
@@ -860,6 +871,121 @@ def test_linkedin_queue_runs_once():
         check('no queue without --linkedin', any('linkedin_approve_queue' in x for x in sim.calls), False)
 
 
+# ------------------------------------------------------------------ Batches tab sync points
+
+def recorder(ev):
+    """checkpoint + log_sync stand-ins: each commit notes what the state file
+    on disk says at that moment (what a laptop that pulls would see)."""
+    def cp(s, msg):
+        disk = batch.load()
+        st = disk['stages'].get(disk.get('current') or '', {})
+        ev.append(('commit', msg, disk.get('current'), st.get('status'), disk['contact'].get('round_started')))
+        return 'committed (stub)'
+    return dict(checkpoint=cp, log_sync=lambda s, min_s=batch.LOG_SYNC_MIN_S: ev.append(
+        ('sync',) if min_s == batch.LOG_SYNC_MIN_S else ('sync', min_s)))
+
+
+def test_sync_points_commit_then_sync():
+    """Every stage start and end, every email round start and the freeze:
+    the state is committed first, then the Batches tab is synced."""
+    with tempfile.TemporaryDirectory() as root:
+        fresh_state(root)
+        ev = []
+
+        def ok(s):
+            s['next'] = 'contact'
+
+        def boom(s):
+            raise batch.StageError('scripted')
+        with patched(sync_point=REAL_SYNC_POINT, **recorder(ev)):
+            for runner, rc_want in ((boom, 1), (ok, 0)):
+                old = batch.RUNNERS['prepare']
+                batch.RUNNERS['prepare'] = runner
+                try:
+                    with contextlib.redirect_stdout(__import__('io').StringIO()):
+                        rc = batch.run_stage('prepare')
+                finally:
+                    batch.RUNNERS['prepare'] = old
+                check(f'{runner.__name__}: exit', rc, rc_want)
+        check('start, failure, start again, done: each committed (state already saying so), then synced', ev,
+              [('commit', 'prepare started', 'prepare', 'running', None), ('sync',),
+               ('commit', 'prepare FAILED', 'prepare', 'failed', None), ('sync',),
+               ('commit', 'prepare started', 'prepare', 'running', None), ('sync',),
+               ('commit', 'prepare done', 'prepare', 'done', None), ('sync',)])
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        sim = Sim(root, s)
+        ev = []
+        with patched(sync_point=REAL_SYNC_POINT, **recorder(ev)):
+            s = run_contact(sim)
+        commits = [e for e in ev if e[0] == 'commit']
+        rounds = [e for e in commits if e[1].startswith('email round')]
+        check('one commit per email round, at its start', [e[1] for e in rounds],
+              [f'email round {k} started' for k in range(1, len(rounds) + 1)])
+        check('the committed state names the round that starts', [e[4] for e in rounds],
+              list(range(1, len(rounds) + 1)))
+        check('every round recorded', len(rounds), len(s['contact']['by_round']))
+        check('the freeze committed too', [e[1] for e in commits if 'frozen' in e[1]], ['final plan frozen'])
+        check('each commit followed by its sync', all(ev[i + 1] == ('sync',) for i, e in enumerate(ev)
+                                                       if e[0] == 'commit'), True)
+        before = [i for i, x in enumerate(sim.calls) if ' tools.finder contact ' in f' {x} ']
+        check('rounds ran after their sync points', len(before), len(rounds))
+        check('round_started_at stamped', bool(s['contact'].get('round_started_at')), True)
+
+
+def test_wait_dead_process_commits_then_syncs():
+    """batch.py wait finds the stage process gone: the stage is marked failed,
+    committed (the state already saying failed), then synced at once (min 0),
+    so the sheet shows Failed, never Stalled 3 h later."""
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        s['stages']['contact'] = {'status': 'running', 'pid': 2 ** 22 + 12345, 'started': batch.now()}
+        s['current'] = 'contact'
+        batch.save(s)
+        ev = []
+        args = type('A', (), {'max_seconds': 5})
+        with patched(sync_point=REAL_SYNC_POINT, alive=lambda pid: False, **recorder(ev)):
+            with contextlib.redirect_stdout(__import__('io').StringIO()) as out:
+                rc = batch.cmd_wait(args)
+        check('dead pid: wait exits 1', rc, 1)
+        check('dead pid: committed as failed, then synced unthrottled', ev,
+              [('commit', 'contact FAILED (process gone)', 'contact', 'failed', None), ('sync', 0)])
+        check('the error is on disk', 'process is gone' in (batch.load()['stages']['contact'].get('error') or ''),
+              True)
+        check('status printed after the sync point', 'stage contact: failed' in out.getvalue(), True)
+        ev.clear()
+        with patched(sync_point=REAL_SYNC_POINT, **recorder(ev)):
+            with contextlib.redirect_stdout(__import__('io').StringIO()):
+                rc = batch.cmd_wait(args)
+        check('already failed: exit 1, no second commit or sync', (rc, ev), (1, []))
+
+
+def test_log_sync_runs_in_the_background():
+    with tempfile.TemporaryDirectory() as root:
+        s = fresh_state(root)
+        batch.log_sync(s)
+        log = open(batch.log_path(s)).read()
+        check('no batch_log.py: one line, no failure', 'batch_log.py not found' in log, True)
+        out = os.path.join(root, 'synced.txt')
+        write(root, f'{batch.W}/batch_log.py',
+              f'import sys, time\ntime.sleep(0.3)\nopen({out!r}, "w").write(" ".join(sys.argv[1:]))\n'
+              'print("batch_log: Batches 9 rows written")\nsys.exit(1)\n')
+        t0 = time.time()
+        batch.log_sync(s)
+        check('never waits for the sync', time.time() - t0 < 0.3, True)
+        check('the sync started', wait_for(out, 15), True)
+        time.sleep(0.3)
+        check('one call, throttled 120 s', open(out).read(), 'sync --apply --quiet --min-interval-s 120')
+        lines = [x for x in open(batch.log_path(s)).read().splitlines() if x.strip()]
+        check('its output in the batch log', lines[-1], 'batch_log: Batches 9 rows written')
+        check('no [exit N] line: a failed sync never reads as a failed stage',
+              any(x.startswith('[exit') for x in lines), False)
+        os.remove(out)
+        batch.log_sync(s, 0)
+        check('min 0: the unthrottled call', (wait_for(out, 15), time.sleep(0.3), open(out).read())[2],
+              'sync --apply --quiet --min-interval-s 0')
+
+
 # ------------------------------------------------------------------ sheet source
 
 def test_sheet_source():
@@ -899,12 +1025,15 @@ TESTS = (test_pure, test_contact_rounds_freeze_last_round, test_budget_stops_rou
          test_commit_never_reverts_sibling_files,
          test_presence_background_read_feeds_f1_and_final_not_p2, test_presence_fallbacks,
          test_linkedin_queue_runs_once, test_sheet_source, test_presence_wait_ends_on_exit_line_and_zombies_are_dead,
-         test_stage_lock_refuses_a_second_run, test_given_up_tasks_run_with_what_exists)
+         test_stage_lock_refuses_a_second_run, test_given_up_tasks_run_with_what_exists,
+         test_sync_points_commit_then_sync, test_wait_dead_process_commits_then_syncs,
+         test_log_sync_runs_in_the_background)
 
 
 def main() -> int:
     real_root, real_ptr, real_sh = batch.ROOT, batch.POINTER, batch.sh_code
     locks = tempfile.mkdtemp()
+    batch.sync_point = lambda s, msg: 'sync_point stub'
     try:
         # Never the real /tmp locks: a live batch on this machine would block the tests.
         with environ(PLAN_LOCK_PATH=os.path.join(locks, 'plan.flock'), GIT_LOCK_PATH=os.path.join(locks, 'git.flock'),
@@ -912,7 +1041,7 @@ def main() -> int:
             for t in TESTS:
                 t()
     finally:
-        batch.ROOT, batch.POINTER, batch.sh_code = real_root, real_ptr, real_sh
+        batch.ROOT, batch.POINTER, batch.sh_code, batch.sync_point = real_root, real_ptr, real_sh, REAL_SYNC_POINT
     if FAILURES:
         print(f'{len(FAILURES)} FAILED')
         for f in FAILURES:

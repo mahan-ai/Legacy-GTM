@@ -21,6 +21,9 @@ through the subagents in `.cursor/agents/batch-*.md`, and you write the final re
    `tools.ingest.dispatch`, never edit a Smartlead campaign, never write the planner sheet,
    and never change a `--cap-usd` or budget. Approval only comes from Luka, relayed by Grok
    Bot in a follow-up message that says "approved" for this batch (see the last section).
+   `batch.py` refreshes the sheet's Batches tab itself after each commit it makes (stages,
+   email rounds, `batch.py commit`, and a stage `wait` finds gone, which shows as Failed);
+   never run `batch_log.py` yourself, and a `batch_log:` line is not an error.
 4. If a stage fails, read its error (`batch.py status`), fix only an environment cause
    (a missing secret, a network blip) and rerun the same stage. Never improvise around a
    failing step or skip one. If you can't fix it, stop and report the error verbatim.
@@ -107,7 +110,9 @@ batch is waiting for Luka.
 
 Only when the message says Luka approved this batch:
 
-1. `python3 context/process/workflows/batch/approve_drafts.py <PLAN_DATE> <LABEL>-<BATCH> --apply`
+1. `python3 context/process/workflows/batch/approve_drafts.py <PLAN_DATE> <LABEL>-<BATCH> --apply`,
+   then `python3 $X/batch.py commit --message "approved"` (its approved marker reaches GitHub
+   before anything is sent).
 2. Gate: `DRY_ONLY=1 bash context/process/workflows/batch/dispatch.sh <PLAN_DATE> <LABEL>-<BATCH>`. It must
    show: provider Smartlead, every routed campaign Active, one campaign per person, at most 4
    people per company, no held surprises, push count = approved + content picks. Any miss:

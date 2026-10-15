@@ -17,8 +17,12 @@ and pin one cohort file per batch.
 
 Writes tools/planner/runs/<plan-date>-<label>-<bN>-cohort.txt and
 tools/planner/runs/<plan-date>-<label>-find.txt ("<bN> <domain>" per line,
-the input of find.sh). With --apply the planner sheet's Batches tab is then
-synced (batch_log.py), so the new batches show as Picked.
+the input of find.sh). The pre-check reads its candidates from
+tools/planner/runs/<plan-date>-<label>-candidates.json; with --apply that file
+also names the batches ("batches": ["<label>-b21", ...]) and when the pick
+started ("started", UTC ISO). The planner sheet's Batches tab (batch_log.py)
+is synced right after it is written (the batches show as Picking accounts)
+and again once the cohorts are pinned (Finding people).
 
 The pool json (what batch_log's Daily tab reads for "accounts never
 picked"): every --apply pick writes
@@ -60,8 +64,10 @@ POOL_DEF = ('never_picked = accounts pick_accounts would return (its own gate), 
 
 def log_sync() -> None:
     """Refresh the planner sheet's Batches tab (batch_log.py) after this step
-    changed a batch. Fault tolerant: a failed sync prints one line and never
-    changes this step's exit code (the log must never stop a batch)."""
+    changed a batch. Throttled to one sync per 120 s (a skipped call leaves one
+    trailing sync behind, so the last change still shows). Fault tolerant: a
+    failed sync prints one line and never changes this step's exit code (the
+    log must never stop a batch)."""
     here = os.path.dirname(os.path.abspath(__file__))
     root = os.path.abspath(os.path.join(here, '..', '..', '..', '..'))
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(x for x in (root, os.environ.get('PYTHONPATH')) if x))
@@ -70,7 +76,8 @@ def log_sync() -> None:
         return
     sys.stdout.flush()           # this step's own lines first, then the sync's
     try:
-        subprocess.run([sys.executable, os.path.join(here, 'batch_log.py'), 'sync', '--apply', '--quiet'],
+        subprocess.run([sys.executable, os.path.join(here, 'batch_log.py'), 'sync', '--apply', '--quiet',
+                        '--min-interval-s', '120'],
                        cwd=root, env=env, timeout=900)
     except Exception as e:  # noqa: BLE001
         print(f'batch_log: sync not run ({type(e).__name__}: {e})')
@@ -171,7 +178,14 @@ def main() -> int:
     print(f"fresh ranked: 51-250 {len(bands['51-250'])}, 11-50 {len(bands['11-50'])}; pre-checking {len(cand)}")
     print(f"fresh pool before this pick (uncapped): {pool_line(pool(a.label, a.plan_date, universe[0], ranked_all))}")
     cfile = f'tools/planner/runs/{a.plan_date}-{a.label}-candidates.json'
-    json.dump({'refill_accounts': cand}, open(cfile, 'w'), indent=1)
+    cdoc = {'refill_accounts': cand}
+    if a.apply:      # the start marker: these batches show as Picking accounts until their cohorts exist
+        cdoc.update(batches=[f'{a.label}-{b}' for b in batches],
+                   started=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    with open(cfile, 'w') as f:      # closed before the sync and the pre-check read it
+        json.dump(cdoc, f, indent=1)
+    if a.apply:
+        log_sync()
 
     pre = f'{a.label}-precheck'
     subprocess.run([sys.executable, '-m', 'tools.finder', 'identity', '--accounts-file', cfile, '--label', pre], check=True)
