@@ -1,0 +1,500 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-cheltonbrown-co-uk",
+ "label": "cursor-oct15a-b4-find-cheltonbrown-co-uk",
+ "started": "2026-10-15T19:11:35Z",
+ "ended": "2026-10-15T19:13:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.61
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:cheltonbrown.co.uk:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa answered 400"
+    }
+   ],
+   "seconds": 13.194
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:cheltonbrown.co.uk",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:cheltonbrown.co.uk",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 66.413
+  },
+  {
+   "name": "extract",
+   "arrived": 32,
+   "passed": 32,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.06
+  },
+  {
+   "name": "label",
+   "arrived": 42,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAAAkUppEBKyZneEOSTReKH7PibOP1djPYpSs",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAAC3278kBWe4xT1UN0H0Ttzm7mtnKJH6Ii_k",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAAApe5DEByU5wX434TnguaLtZm6CdAJhPdlE",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAACYrZLsBe5-gx3T_sxtdvgEG0sKs-oCQZTM",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAADVVhGMBVuke11o0kiTdqyjafw3l7AivsIc",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAAGXtf-gBb9bKw8RwC_zMeFIvw4n5HyA7PI0",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAAAYaa7sBKq7uhU-ep_3ZnIJxk8gw80EuN8s",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAADNK51EBNmA66AW-RuZ5CZd5ZGrkFqUNDiE",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAABje5KABhx-lz9S4b8T0LxHJxVKT3C2WWxY",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:edward-cheltonbrown",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:tori-cheltonbrown",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:sue-marlow",
+     "reason": "label:not_target",
+     "detail": "PA To Managing Director"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:matthew-chambers",
+     "reason": "label:not_target",
+     "detail": "Head Of Property Management"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:joshua-facer",
+     "reason": "label:not_target",
+     "detail": "Assistant Head of Property Management"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:grace-heeley",
+     "reason": "label:not_target",
+     "detail": "Daventry Assistant Letting Manager"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:anna-hayman",
+     "reason": "label:not_target",
+     "detail": "Accounts Administrator"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:christian-halls",
+     "reason": "label:not_target",
+     "detail": "Senior Client Account Controller"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:david-hawes",
+     "reason": "label:not_target",
+     "detail": "NN7 & NN11 Premier Property Agent"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:drew-diamond",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:karen-winfield",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:laura-desai",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:mario-bartella",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:mel-morris",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:natalie-wickens",
+     "reason": "label:not_target",
+     "detail": "Administrator"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:niall-bateman",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:noor-guttadauro",
+     "reason": "label:not_target",
+     "detail": "Lettings Administrator"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:rachel-johnson",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:shah-ali",
+     "reason": "label:not_target",
+     "detail": "In House Sales"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:sarah-milton",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:sophia-dye",
+     "reason": "label:not_target",
+     "detail": "Daventry Lettings Administrator"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:stephen-bass",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:tracey-sample",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:theresa-johnlewis",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:toni-thompson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:victoria-copp",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:navjot-ruprah",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAAAkUppEBKyZneEOSTReKH7PibOP1djPYpSs",
+     "reason": "label:company_mismatch",
+     "detail": "Chelton Brown Ltd."
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAAApe5DEByU5wX434TnguaLtZm6CdAJhPdlE",
+     "reason": "label:company_mismatch",
+     "detail": "Chelton Brown Ltd."
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAAAOBrCwBNxXP-JqKpRb2Y0HB7uLmbVgVaNg",
+     "reason": "label:company_mismatch",
+     "detail": "Chelton Brown Ltd"
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAAAOBrCwBNxXP-JqKpRb2Y0HB7uLmbVgVaNg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAACYrZLsBe5-gx3T_sxtdvgEG0sKs-oCQZTM",
+     "reason": "label:company_mismatch",
+     "detail": "Chelton Brown Ltd."
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAADNK51EBNmA66AW-RuZ5CZd5ZGrkFqUNDiE",
+     "reason": "label:company_mismatch",
+     "detail": "Chelton Brown Ltd."
+    },
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAABje5KABhx-lz9S4b8T0LxHJxVKT3C2WWxY",
+     "reason": "label:company_mismatch",
+     "detail": "Chelton Brown - Premier Property Agents"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:sali-brown",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:stephanie-billson",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:donna-copp",
+     "reason": "label:model",
+     "detail": "Head of leasing"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:millie-wilkinson",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:cheltonbrown.co.uk:yasmin-donneky",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 43.175
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:cheltonbrown.co.uk:sali-brown",
+     "reason": "merge:duplicate",
+     "detail": "li:cheltonbrown.co.uk:ACwAAAOBrCwBNxXP-JqKpRb2Y0HB7uLmbVgVaNg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cheltonbrown.co.uk:ACwAAAOBrCwBNxXP-JqKpRb2Y0HB7uLmbVgVaNg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAOBrCwBNxXP-JqKpRb2Y0HB7uLmbVgVaNg -> https://www.linkedin.com/in/salibrown"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00145,
+  "total_usd": 0.0534,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0534,
+  "usd_per_person": 0.0107
+ },
+ "timings": {
+  "total_seconds": 124.452,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.61,
+   "linkedin": 13.194,
+   "website": 66.413,
+   "extract": 0.06,
+   "label": 43.175,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-cheltonbrown-co-uk-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-cheltonbrown-co-uk-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0534,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "exa_search": 0.007,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 18,
+    "distinct_rows": 18,
+    "batches": 1,
+    "answered": 18,
+    "retried": 0,
+    "usd": 0.000562,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cheltonbrown.co.uk",
+    "record_id": "27ae0e47-4fdb-4cc8-ac4e-e00529df5c83",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/chelton-br-own-ltd.",
+     "linkedin": "https://www.linkedin.com/company/chelton-br-own-ltd.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'cheltonbrownco'; the company page chelton-br-own-ltd does (homepage not read: 401); repair: exa answered 400",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://cheltonbrown.co.uk/block-management-done-properly/",
+     "https://cheltonbrown.co.uk/team/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-cheltonbrown-co-uk-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
