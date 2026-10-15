@@ -1,0 +1,95 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "da4d99dd-c175-4ea8-b17b-c69520a280d0",
+      "domain": "sterlingpropertiesmgmt.com",
+      "name": "Sterling Properties",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://www.sterlingproperties.com/vancouver-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "108 SW Olive Ct",
+        "address_full": "108 SW Olive Ct, Boardman, OR 97818",
+        "days": 31,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-14",
+        "source_url": "https://www.zillow.com/homes/108-SW-Olive-Ct-Boardman,-OR-97818_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "sterlingproperties.com/vancouver-homes-for-rent embeds Zillow profile info79454, which lists 108 SW Olive Ct, Boardman, OR for rent at $1,700. Zillow's latest Listed for rent row is 2026-09-14 at $1,700."
+      },
+      "evidence": "sterlingpropertiesmgmt.com resolves to Sterling Properties Real Estate Services. The Zillow profile embedded as their rental feed shows 14 homes for rent, including 108 SW Olive Ct. Latest Listed for rent is 2026-09-14, 31 days before 2026-10-15.",
+      "unknowns": "The Zillow description says the home is in maintenance and not accepting applications. 160 El Monte St, Umatilla was listed for rent on 2025-10-31 and is too old to use. 16001 NE Halsey St and 380 Dean Ave #C did not resolve to rental pages."
+    },
+    {
+      "account_id": "37234f0a-477e-4295-913a-8549ecc944c4",
+      "domain": "arrowcos.com",
+      "name": "Arrow Companies",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.arrowcos.com/property-management",
+      "category": "none",
+      "listing": null,
+      "evidence": "arrowcos.com is Arrow Companies in Maple Grove, MN. The property-management page describes commercial lease administration, and the residential pages are home buying and selling. No residential rental feed was found.",
+      "unknowns": "Commercial listing search at /commercial/search-commercial-listings was not treated as a residential rental inventory."
+    },
+    {
+      "account_id": "8c6f124f-7534-4790-b0e6-b9eb30fb2f54",
+      "domain": "foxpropertymgmt.com",
+      "name": "Fox Management",
+      "listing_model": "per-address",
+      "live_listings": 39,
+      "feed_url": "https://foxmgmtservices.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2261 Buttercup Lane",
+        "address_full": "2261 Buttercup Lane, Superior, CO 80027",
+        "days": 52,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-24",
+        "source_url": "https://www.zillow.com/homes/2261-Buttercup-Ln-Superior,-CO-80027_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "foxpropertymgmt.com's listings widget uses AppFolio database foxmgmtservices. That feed lists 2261 Buttercup Lane, Superior, CO 80027 at $3,300 available now. Zillow's latest Listed for rent is 2026-08-24, and the 2026-09-17 price is $3,300."
+      },
+      "evidence": "Fox Management's AppFolio feed has 40 rows (one is an RV space). Among dated homes, 2261 Buttercup Lane's latest Listed for rent is 2026-08-24, 52 days before 2026-10-15. 1505 Findlay Way was listed 2026-07-21 (86 days) and was not used.",
+      "unknowns": "Not every available-now address on the 40-row feed was opened on Zillow. Homes checked and younger than Buttercup include 1155 Trout Creek Cir (2026-08-28), 1965 Grape Ave (latest list 2026-09-01), and 1558 Greenbriar Blvd (latest list 2026-09-16)."
+    },
+    {
+      "account_id": "9a2b394f-79fa-4665-8617-9e4c59599914",
+      "domain": "zenithpro.com",
+      "name": "Zenith Properties NW",
+      "listing_model": "per-address",
+      "live_listings": 13,
+      "feed_url": "https://zenithproperties.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "186 N 44th Place",
+        "address_full": "186 N 44th Place, Ridgefield, WA 98642",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-13",
+        "source_url": "https://www.zillow.com/homes/186-N-44th-Pl-Ridgefield,-WA-98642_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "zenithpro.com points at zenithproperties.appfolio.com, which lists 186 N 44th Place, Ridgefield, WA 98642 at $2,420 available now, and the Zillow description names Zenith. Latest Listed for rent is 2026-08-13; the 2026-09-25 price is $2,420."
+      },
+      "evidence": "Zenith Properties NW's AppFolio feed has 13 homes. Zillow for 186 N 44th Pl, Ridgefield, WA 98642 shows the latest Listed for rent on 2026-08-13, 63 days before 2026-10-15. Younger dated homes include 984 W Y St (2026-09-03) and 3802 U St (2026-09-11).",
+      "unknowns": "1310 E 32nd St resolved to a for-sale multifamily record, not the duplex unit on the feed."
+    },
+    {
+      "account_id": "9cc5c089-c005-448f-8f1b-1faa5fcde097",
+      "domain": "bemny.com",
+      "name": "Building Equity Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.bemny.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "bemny.com is Building Equity Management, a Manhattan firm managing multifamily, mixed-use, condo, and co-op buildings. The site has Propertyware owner and tenant portals and an apply link, and no public residential vacancy list.",
+      "unknowns": "The site search page did not return rental listings. Vacancies may exist only inside the Propertyware portal."
+    }
+  ]
+}

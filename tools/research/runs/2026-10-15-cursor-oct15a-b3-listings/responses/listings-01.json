@@ -1,0 +1,75 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "9caa66f0-7c8b-4f30-8bc3-2e70fe54a5c2",
+      "domain": "highlandapts.com",
+      "name": "Highland Management Group",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://highlandapts.com/availability/",
+      "category": "none",
+      "listing": null,
+      "evidence": "highlandapts.com identifies Highland Management Group, which owns and manages Twin Cities apartment communities. The availability page at https://highlandapts.com/availability/ only returned the loader text and 'No further results to display'; no open unit or floor plan was visible.",
+      "unknowns": "The availability widget is JavaScript-loaded, so a live unit may exist that this fetch did not render. Individual community pages such as Richland Court did not list a vacant unit."
+    },
+    {
+      "account_id": "d48137ee-739d-4d01-84ca-4f773237369d",
+      "domain": "excelsiorllc.com",
+      "name": "The Excelsior Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.excelsiorllc.com/featured-projects",
+      "category": "none",
+      "listing": null,
+      "evidence": "excelsiorllc.com is The Excelsior Group, a Twin Cities multifamily developer. Featured projects (Flats at West End, Rafter, and others) are development pages with separate community websites; no unit-level vacancy feed was on excelsiorllc.com.",
+      "unknowns": "Whether Excelsior, rather than a third-party manager, currently leases any of those buildings was not verified, and no open unit was confirmed on a project site."
+    },
+    {
+      "account_id": "27d3ef2e-3f3b-4618-836e-b8c04801b563",
+      "domain": "athomeboston.com",
+      "name": "At Home Real Estate Group, Inc",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.athomeboston.com/rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "athomeboston.com is At Home Real Estate Group, Inc in Dorchester/Boston. Its rentals search is an iHouse IDX, and the linked YGL search at https://ygl.is/94314 shows 965 listings under one agent email (jmar@athomeboston.com), which is a market-wide feed rather than the firm's own inventory.",
+      "unknowns": "No filter was found that isolates listings where At Home is the listing broker."
+    },
+    {
+      "account_id": "706b3a3e-961a-4546-b252-dc156afefe53",
+      "domain": "hcollc.com",
+      "name": "Hawkins Companies",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.hawkinscompanies.com/listings/utah/i-15-21st-south/",
+      "category": "none",
+      "listing": null,
+      "evidence": "hcollc.com is Hawkins Companies LLC (855 W Broad St, Boise). IREM lists the property types they manage as office and retail, and the live listings checked (I-15 & 21st South, Sunnyside & Hitt, Hwy 25 & Tres Pinos) are retail suites and pads, not homes.",
+      "unknowns": "The full hawkinscompanies.com listings index was not paged past the retail examples tied to @hcollc.com contacts."
+    },
+    {
+      "account_id": "84832ce3-ffbf-4417-9a1a-9e05a6b08586",
+      "domain": "remmgroup.com",
+      "name": "The REMM Group",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.remmgroup.com/apartments.php",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Citron Apartment Homes",
+        "address_full": "3661 Merrill Ave, Riverside, CA 92506",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rent.com/apartment/citron-apartment-homes-riverside-ca-lc5925061",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "REMM's apartments directory links Citron Apartment Homes to citronriverside.com. Rent.com shows the A1 1-bed floor plan available now at that Riverside community."
+      },
+      "evidence": "The REMM Group (remmgroup.com) publishes a directory of apartment communities it manages. Citron Apartment Homes, 3661 Merrill Ave, Riverside, CA 92506, is on that directory, and Rent.com shows a 1-bedroom (A1) available now.",
+      "unknowns": "citronriverside.com returned a block page, so the unit number was not read on REMM's own site. Other REMM communities were not checked for an older vacancy. No per-unit listed date."
+    }
+  ]
+}

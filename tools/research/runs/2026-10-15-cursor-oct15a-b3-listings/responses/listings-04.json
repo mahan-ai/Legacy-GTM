@@ -1,0 +1,83 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "ecbdf74d-72cf-4e19-970a-2465847bfe7e",
+      "domain": "wardrealty.net",
+      "name": "Ray Ward Realty & Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://wardrealty.net/featured.html",
+      "category": "none",
+      "listing": null,
+      "evidence": "wardrealty.net is Ray Ward Realty & Property Management in The Woodlands, TX. featured.html says the compilation is listings of all HARMLS realtors, not Ward's own inventory. The homepage mentions 91 Westwood Circle as a rental but gives no rent, ZIP, or list date, and the page copyright runs 2010-2017.",
+      "unknowns": "No current third-party rental page was found for 91 Westwood Circle, so it was not treated as a live listing."
+    },
+    {
+      "account_id": "43702fe7-8e32-44bb-82bb-d0667f680705",
+      "domain": "gocentury.com",
+      "name": "Century Sales & Management, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.gocentury.com/apartments/Nebraska/Lincoln/barr-terrace-apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "631 South 11th Street #6",
+        "address_full": "631 South 11th Street #6, Lincoln, NE 68508",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.gocentury.com/apartments/Nebraska/Lincoln/barr-terrace-apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Century Sales & Management's Barr Terrace page lists 631 South 11th Street #6, a 2-bed, available on October 22, 2026, at $1,119."
+      },
+      "evidence": "gocentury.com is Century Sales & Management, LLC, a Lincoln and Omaha apartment operator. The Barr Terrace community page shows unit 631 South 11th Street #6 available October 22, 2026.",
+      "unknowns": "Other Century communities were not opened, so this may not be the only open unit. Availability date is a move-in date, not a listed date."
+    },
+    {
+      "account_id": "50dad8c8-d245-456a-82a8-55e61763d891",
+      "domain": "redtreeboston.com",
+      "name": "Red Tree Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://redtreeboston.com/rent/residential-rental-listings/",
+      "category": "no_days",
+      "listing": {
+        "name": "1616 Beacon St",
+        "address_full": "1616 Beacon St #1, Brookline, MA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://ygl.is/2lbu/210285052",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The YGL listing for 1616 Beacon St #1, Brookline names agent Isabelle Rosenblatt at isabelle@redtreeboston.com, rent $4,500, available 09/01/2026."
+      },
+      "evidence": "redtreeboston.com is Red Tree Real Estate in Brookline. The residential rental listings page did not render addresses. A live YGL listing at 1616 Beacon St #1 is branded to a Red Tree agent. The available date is not a list date.",
+      "unknowns": "Red Tree exclusive pages for 141 Fuller St and 200 Kelton St show a '55 Days on Market' figure attached to an unrelated Miami record (9851 Jamaica Drive), so that number was not used. ZIP for Beacon St was not on the YGL page."
+    },
+    {
+      "account_id": "55062db2-a145-46db-a8c9-dc8e7f2c57f6",
+      "domain": "richeypm.com",
+      "name": "Richey Property Management",
+      "listing_model": "per-address",
+      "live_listings": 30,
+      "feed_url": "https://www.richeypm.com/northern-virginia-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "21028 Coach House Square",
+        "address_full": "21028 Coach House Square, Ashburn, VA 20147",
+        "days": 48,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-28",
+        "source_url": "https://www.zillow.com/homes/21028-Coach-House-Sq-Ashburn,-VA-20147_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Richey Property Management's homes-for-rent page lists 21028 Coach House Square, Ashburn, 20147 at $2,975. Zillow's latest Listed for rent is 2026-08-28, and the 2026-09-30 price is $2,975."
+      },
+      "evidence": "richeypm.com shows 30 Northern Virginia rentals. Zillow for 21028 Coach House Sq, Ashburn, VA 20147 shows the latest Listed for rent on 2026-08-28, 48 days before 2026-10-15. 13868 Piedmont Vista Dr was listed 2026-08-02 (74 days) and was not used.",
+      "unknowns": "About 10 of the 30 feed addresses were dated. 3414 Doe Run Ct was listed 2026-08-29 (47 days), one day newer than Coach House."
+    }
+  ]
+}
