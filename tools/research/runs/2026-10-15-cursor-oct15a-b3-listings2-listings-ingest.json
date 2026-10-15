@@ -1,0 +1,70 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-15-cursor-oct15a-b3-listings2-listings-ingest",
+ "label": "cursor-oct15a-b3-listings2-listings-ingest",
+ "started": "2026-10-15T20:49:28Z",
+ "ended": "2026-10-15T20:49:28Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-15-cursor-oct15a-b3-listings2",
+  "today": "2026-10-15",
+  "facts_path": "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b3-listings2-facts.json",
+  "facts_written": 6,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 1,
+   "none": 1
+  },
+  "accounts": [
+   {
+    "account_id": "6cff869e-09d5-43c2-a879-7344e4b0c828",
+    "domain": "barkermgt.com",
+    "name": "Barker Management, Inc.",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "6b75a591-a630-4255-a4c3-e564c4da75d6",
+    "domain": "uhmproperties.com",
+    "name": "UHM Properties",
+    "listing_model": "apartment-community",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "31347044-ccf8-4008-ab93-70339bb49059",
+    "domain": "tsbrealestate.com",
+    "name": "Team Sandy Blanton Realty",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}
