@@ -1,0 +1,61 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "6cff869e-09d5-43c2-a879-7344e4b0c828",
+      "domain": "barkermgt.com",
+      "name": "Barker Management, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 21,
+      "feed_url": "https://www.barkermgt.com/es_status/units-available/",
+      "category": "no_days",
+      "listing": {
+        "name": "Alabama Court",
+        "address_full": "7440 Alabama Ave, Canoga Park, CA 91303",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.barkermgt.com/property/alabama-court/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Barker Management, Inc.'s own Units Available index and the Alabama Court property page, which lists alabama@barkermgt.com and status Units Available."
+      },
+      "evidence": "barkermgt.com's Units Available index lists 21 affordable communities (Alabama Court through Rosamel) with phones and emails, not rents or unit numbers. Alabama Court's page says Status: Units Available and was last post-updated 2026-01-26. No AppFolio listings host was found.",
+      "unknowns": "No unit, floor plan, rent, or listed date. St. John Manor on the same index is HUD Section 202/8, and Miramar Gold and Aloe Palm Canyon use interest forms. Rodeo Village's property page still says Units Available but was last updated 2020-05-18 and was not in the index."
+    },
+    {
+      "account_id": "6b75a591-a630-4255-a4c3-e564c4da75d6",
+      "domain": "uhmproperties.com",
+      "name": "UHM Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.uhmproperties.com/resident-services/rental-application/",
+      "category": "none",
+      "listing": null,
+      "evidence": "UHM Properties' pre-application instructions say an eligible household is placed on a waiting list, not offered an apartment. Community pages (Blue Mountain, Boston Bay, and others) take emailed pre-applications. HousingWorks shows waitlists for UHM communities including Erie Ellington and project-based Section 8 at Blue Mountain. No AppFolio listings host was found.",
+      "unknowns": "The homepage mentions market-rate communities, but no public market-rate unit with a rent and availability was found."
+    },
+    {
+      "account_id": "31347044-ccf8-4008-ab93-70339bb49059",
+      "domain": "tsbrealestate.com",
+      "name": "Team Sandy Blanton Realty",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://www.tsbrentals.com/pensacola-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "204 Brandywine Rd #A",
+        "address_full": "204 Brandywine Rd #A, Pensacola, FL 32507",
+        "days": 62,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/204-Brandywine-Rd-A-Pensacola,-FL-32507_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Zillow rental description and $1,250 rent match Team Sandy Blanton Property Management's live listing at tsbrentals.com for 204 Brandywine Road - A. The rentals site uses propertymanagement@tsbrealestate.com."
+      },
+      "evidence": "tsbrentals.com/pensacola-homes-for-rent showed 8 residential rentals on 2026-10-15. Zillow price history for 204 Brandywine Rd #A, Pensacola, FL 32507 lists the latest Listed for rent row on 2026-08-14 ($1,300, then $1,250 on 2026-09-25), which is 62 days before 2026-10-15. Unit B has the same listed date; the other six are newer (0 to 44 days).",
+      "unknowns": "Zillow does not print the firm name on the Brandywine page. Attribution is the matching description, rent, and address on the firm's feed."
+    }
+  ]
+}
