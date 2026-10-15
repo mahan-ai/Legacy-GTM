@@ -198,7 +198,7 @@ def test_identify() -> None:
         paths = identify.prepare(run, state, batch_size=10)
         check("IDE-1: prepare wrote one prompt file", len(paths), 1)
         text = _prompt_text(paths[0])
-        idx_skill = text.find('~/.claude/skills/outreach-hooks/SKILL.md')
+        idx_skill = text.find('.claude/skills/outreach-hooks/SKILL.md')
         idx_person = text.find('ide1@x.com')
         idx_schema = text.find('"stage":"identify"')
         idx_write_line = text.find('Write that JSON file and nothing else.')
@@ -206,6 +206,12 @@ def test_identify() -> None:
         check("IDE-1: skills instruction present", idx_skill >= 0, True)
         check("IDE-1: skills instruction references human-copy too",
               'human-copy/SKILL.md' in text, True)
+        # one copy of the skills for both batch systems: the repo's, never the
+        # laptop-only ~/.claude path a Cursor VM does not have (2026-10-15)
+        check("IDE-1: skills path is the repo copy, not ~/.claude",
+              '~/.claude' not in text and '.claude/skills/human-copy/SKILL.md (repo root)' in text, True)
+        check("IDE-1: identify, write and judge share one skills line",
+              identify.SKILLS_INSTRUCTION is write.SKILLS_INSTRUCTION is judge.SKILLS_INSTRUCTION, True)
         check("IDE-1: order is instruction < person block < schema < response path < closing line",
               idx_skill < idx_person < idx_schema < idx_resp_path < idx_write_line, True)
         check("IDE-1: prompt carries the person's real name (nested 'person' dict read correctly)",

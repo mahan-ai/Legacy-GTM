@@ -17,7 +17,8 @@ loses nothing that was pushed.
     batch.py run   <stage>          # same stage in the foreground
     batch.py status                 # where the batch is and the next task
     batch.py commit                 # checkpoint commit + push of this batch's files, then a Batches tab sync
-    batch.py check [--sheet-snapshot PATH] [--linkedin]   # secrets, python, sheet source, engine, git push
+    batch.py check [--sheet-snapshot PATH] [--linkedin] [--plan-today D] [--out PATH]
+                                    # secrets, python, sheet source, P for the plan day, engine, vendor health, git push
     batch.py snapshot-sheet --out PATH --month 'Oct 2026'   # on a machine with gsheets
 
 Stages, in order (status prints which comes next):
@@ -61,7 +62,7 @@ import socket
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
@@ -1198,7 +1199,10 @@ def cmd_commit(a) -> int:
     return 0
 
 
-NON_SECRET_DEFAULTS = {'SENDING_PROVIDER': 'smartlead', 'OPENROUTER_MODEL': 'qwen/qwen3.7-flash'}
+# TZ: a Cursor VM runs on UTC; the laptop, the Batches/Daily tabs and Attio's enrolled_date
+# all count London days, so every step here runs on London time (audit 2026-10-15).
+NON_SECRET_DEFAULTS = {'SENDING_PROVIDER': 'smartlead', 'OPENROUTER_MODEL': 'qwen/qwen3.7-flash',
+                       'TZ': 'Europe/London'}
 ATTIO_BATCH_RETRY = {'ATTIO_RETRIES': '8', 'ATTIO_MAX_WAIT_S': '150'}
 
 REQUIRED_ENV = ('ATTIO_API_KEY', 'APIFY_TOKEN', 'OPENROUTER_API_KEY', 'OPENROUTER_MODEL', 'FINDYMAIL_API_KEY',
@@ -1209,13 +1213,19 @@ REQUIRED_ENV = ('ATTIO_API_KEY', 'APIFY_TOKEN', 'OPENROUTER_API_KEY', 'OPENROUTE
 ENGINE_ENV = ('ENGINE_URL', 'ENGINE_FACADE_KEY')
 
 
-def sheet_ids() -> tuple[str, str]:
-    """The planner's sheet id and Campaigns range, from the code (not ROOT,
-    which the tests point at a temp dir)."""
+def code_import(name: str):
+    """A repo module (tools.*), imported from the code next to this file (not
+    ROOT, which the tests point at a temp dir)."""
+    import importlib
     code_root = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
     if code_root not in sys.path:
         sys.path.insert(0, code_root)
-    from tools.planner import sheet as sheet_mod
+    return importlib.import_module(name)
+
+
+def sheet_ids() -> tuple[str, str]:
+    """The planner's sheet id and Campaigns range."""
+    sheet_mod = code_import('tools.planner.sheet')
     return sheet_mod.DEFAULT_SHEET_ID, sheet_mod.CAMPAIGNS_RANGE
 
 
@@ -1245,10 +1255,187 @@ def sheet_status(e: dict, snapshot: str | None) -> tuple[str, bool]:
     return 'NONE (pass --sheet-snapshot, or set GSHEETS_REFRESH_TOKEN for the oauth helper)', False
 
 
+# find.sh runs 8 accounts at once, and each account's finder starts its own
+# Apify runs (one merged LinkedIn search per company since 37148445, plus the
+# email verifier; the finder allows up to 50 of its own at once). The floor
+# stays at 40: the account in the box .env allows 128. On 10-13 the Cursor
+# secret held another account's token (limit 5) and 14 of 25 accounts lost
+# their whole search.
+APIFY_MIN_CONCURRENT = 40
+
+
+def apify_concurrency(limits: dict | None):
+    """The account's concurrent-run limit from GET /v2/users/me/limits
+    (data.limits): Apify calls it maxConcurrentActorJobs; the older name
+    maxConcurrentActorRuns is read too. None when the answer has neither."""
+    lim = limits if isinstance(limits, dict) else {}
+    v = lim.get('maxConcurrentActorJobs', lim.get('maxConcurrentActorRuns'))
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def apify_check(limits: dict | None) -> tuple[str, bool]:
+    """(line, ok). No limit in the answer is NOT ready: before 10-15 the check
+    read a field Apify never sends and passed every token (cursor-oct14a)."""
+    conc = apify_concurrency(limits)
+    if conc is None:
+        return ('apify: the limits answer has no concurrent-runs limit (maxConcurrentActorJobs): '
+                'cannot tell this token can run the people search; use the account in the box .env'), False
+    if conc < APIFY_MIN_CONCURRENT:
+        return (f'apify: concurrent runs limit {conc:g}, under {APIFY_MIN_CONCURRENT}: '
+                f'use the account in the box .env'), False
+    return f'apify: concurrent runs limit {conc:g}', True
+
+
+class SheetReader:
+    """Read-only `get` over the gsheets helper the planner uses here (the
+    same choice sh_code makes: a real helper beats the snapshot)."""
+
+    def __init__(self, binary: str, env_: dict) -> None:
+        self.binary, self.env = binary, env_
+
+    def get(self, a1: str) -> list:
+        sid, _ = sheet_ids()
+        cmd = ([sys.executable] if self.binary.endswith('.py') else []) + [self.binary, 'get', sid, a1]
+        p = subprocess.run(cmd, cwd=ROOT, env=self.env, capture_output=True, text=True, timeout=120)
+        if p.returncode != 0:
+            raise RuntimeError(f'exit {p.returncode}: {redact(p.stderr)}')
+        return json.loads(p.stdout)
+
+
+def sheet_reader(e: dict, snapshot: str | None) -> SheetReader | None:
+    b = real_sheet_bin(e)
+    if b:
+        return SheetReader(b, e)
+    if snapshot and os.path.exists(os.path.join(ROOT, snapshot)):
+        return SheetReader(os.path.join(HERE, 'gsheets_replay.py'),
+                           dict(e, GSHEETS_SNAPSHOT=os.path.join(ROOT, snapshot)))
+    return None
+
+
+def demand_check(client, plan_today: str, linkedin: bool) -> tuple[list[str], list[str], dict]:
+    """(lines, channels with no P, record) for the plan day, from the
+    planner's own reader (sheet.read_demand: a lane whose P is blank or 0 is
+    demand:no_demand, so it counts as blank). The runbook's rule ('Before the
+    round' 3): the day needs P for email, and for LinkedIn when the round has
+    a LinkedIn batch; if not, ask Luka which date. Pick, find and bank run
+    before the first plan, so a day with no P would pay for zero picks."""
+    sheet_mod = code_import('tools.planner.sheet')
+    day = date.fromisoformat(plan_today)
+    tab = sheet_mod.month_tab(day)
+    demands, stops = sheet_mod.read_demand(client, day)
+    by: dict[str, list] = {'Email': [], 'LinkedIn': []}
+    for d in demands:
+        by.setdefault(d.channel, []).append(d)
+    need = ['Email'] + (['LinkedIn'] if linkedin else [])
+    missing = [ch for ch in need if not by.get(ch)]
+    no_day = any(r == 'demand:no_day_column' for _, r in stops)
+    lines = []
+    if no_day:
+        lines.append(f"plan day {plan_today}: the '{tab}' tab has no column for that day")
+    for ch in ('Email', 'LinkedIn'):
+        ds = by.get(ch) or []
+        what = (f"P {sum(d.planned for d in ds)} (" + ', '.join(f'{d.label} {d.planned}' for d in ds) + ')'
+                if ds else 'no P')
+        lines.append(f"plan day {plan_today}, {ch}: {what}" + ('' if ch in need else ' (no LinkedIn batch: not needed)'))
+    if missing:
+        lines.append(f"plan day {plan_today} has no planned (P) number for {' or '.join(missing)} on the '{tab}' tab "
+                     f"(an empty column is zero demand): ask Luka which date to plan from, never guess, then start a "
+                     f"new round with --plan-today <that date>. Nothing was paid.")
+    rec = {'plan_today': plan_today, 'tab': tab, 'no_day_column': no_day, 'missing': missing,
+           'planned': {ch: {d.label: d.planned for d in ds} for ch, ds in by.items()}}
+    return lines, missing, rec
+
+
+ENGINE_PAUSED = ('govern:kill_switch_global', 'govern:kill_switch_seat')
+
+
+def engine_verdict(body: dict | None) -> tuple[list[str], list[str], dict]:
+    """(lines, problems, record) from the engine facade's GET /campaigns
+    (key-guarded, the one status read a VM can make). The runbook's check
+    ('Before the round' 5) is dryRun=false, seats live, nothing paused: the
+    route gives each campaign's `live` flag and its seat's governor verdict
+    (seatCapacity: canPace, reason = a kill switch, halted, locked or not
+    live), so paused and seats are checked here. dryRun is on no facade
+    route (control:status is internal): reported, never guessed."""
+    camps = [c for c in ((body or {}).get('campaigns') or []) if isinstance(c, dict)]
+
+    def seat_of(c):
+        sc = c.get('seatCapacity') if isinstance(c.get('seatCapacity'), dict) else {}
+        return c.get('seatId') or sc.get('seatId') or '?', sc
+    seats: dict[str, dict] = {}
+    for c in camps:
+        sid, sc = seat_of(c)
+        seats.setdefault(sid, sc)
+    live = [c for c in camps if c.get('live') is True]
+    live_seats = sorted({seat_of(c)[0] for c in live})
+    problems = []
+    if any(sc.get('reason') == 'govern:kill_switch_global' for sc in seats.values()):
+        problems.append('the global kill switch is on: every seat is paused')
+    if not live:
+        problems.append('no LinkedIn campaign is live')
+    blocked = [(s, (seats.get(s) or {}).get('reason') or 'cannot send') for s in live_seats
+               if not (seats.get(s) or {}).get('canPace')]
+    problems += [f'seat {s} behind a live campaign cannot send ({why})' for s, why in blocked
+                 if why != 'govern:kill_switch_global']
+    pacing = [s for s in live_seats if (seats.get(s) or {}).get('canPace')]
+    lines = [f"linkedin engine: {len(live)} of {len(camps)} campaigns live; seats sending: {', '.join(pacing) or 'none'}"
+             + ('; blocked: ' + ', '.join(f'{s} ({w})' for s, w in blocked) if blocked else ''),
+             'linkedin engine: dryRun is not readable from here (control:status has no facade route): '
+             'the box or the laptop runs control:status for dryRun=false']
+    rec = {'campaigns': len(camps), 'live': len(live), 'seats_sending': pacing,
+           'blocked': [{'seat': s, 'reason': w} for s, w in blocked], 'dry_run': 'not readable from the facade',
+           'problems': problems}
+    return lines, problems, rec
+
+
+def engine_check(e: dict) -> tuple[list[str], list[str], dict]:
+    ec = code_import('tools.linkedin.engine_client')
+    client = ec.EngineClient(base_url=e.get('ENGINE_URL'), api_key=e.get('ENGINE_FACADE_KEY'), timeout=30)
+    return engine_verdict(client.list_campaigns())
+
+
+def vendor_health(e: dict, http=None, now_: datetime | None = None) -> dict:
+    """The daily review's vendor part only (runbook 'Before the round' 2;
+    Luka 10-08: a paid vendor with zero finds, refusals, errors or a low
+    balance leads the message): the balances plus the last 24 h / 7 days of
+    usage from the run reports and the Apify run list, and daily_review's
+    own red_flags over them. Read-only, a few free GETs; never the slow
+    Attio part of the review. A balance whose key is not a batch secret
+    (InboxKit) is left out, not flagged."""
+    dr = code_import('tools.planner.daily_review')
+    http = http or dr._http
+    clock = now_ or datetime.now(timezone.utc)
+    since7 = clock - timedelta(days=7)
+    watch = dr._read_json(os.path.join(ROOT, dr.WATCHLIST_PATH)) or {}
+    reports = dr.load_reports(ROOT, since7, clock)
+    balances = dr.read_balances(e, http)
+    skipped = [v for v, b in balances.items() if not b.get('ok') and dr.BALANCE_READS[v][0] not in REQUIRED_ENV
+               and not e.get(dr.BALANCE_READS[v][0])]
+    for v in skipped:
+        balances.pop(v)
+    runs, vulnv_id, err = dr.read_apify_runs(e, since7, http)
+    notes = [f'Apify run list unavailable ({err}): Apify and vulnv from the run reports only'] if err else []
+    notes += [f'{dr.LABEL.get(v, v)}: no key on this machine (not a batch vendor), not read' for v in skipped]
+    usage = {w: dr.vendor_usage(reports, since=clock - delta, apify_runs=runs, vulnv_actor_id=vulnv_id)
+             for w, delta in dr.WINDOWS}
+    for u in usage.values():
+        u.pop('_untracked_contact_reports', None)
+    return {'as_of': clock.strftime('%Y-%m-%d %H:%M UTC'), 'flags': dr.red_flags(usage, balances, watch, clock.date()),
+            'table': dr.render_vendor_table(usage, balances, None), 'notes': notes}
+
+
 def cmd_check(a) -> int:
     """Before anything is paid: secret names present (values never printed),
-    Python, a sheet source, the LinkedIn engine (--linkedin), and that git can push."""
+    Python, a sheet source, P on the plan day (--plan-today), the LinkedIn
+    engine (--linkedin), Apify and Exa, vendor health, and that git can
+    push. --out writes the findings as JSON (round.py puts the vendor health
+    at the top of the round report). Vendor red flags are reported, never a
+    reason to stop: the Claude Code side reads them first, then runs."""
+    import urllib.error
+    import urllib.request
     e, bad = env(), []
+    plan_today, linkedin = getattr(a, 'plan_today', None), bool(getattr(a, 'linkedin', False))
+    rec: dict = {'at': now(), 'plan_today': plan_today, 'linkedin': linkedin}
     missing = [k for k in REQUIRED_ENV if not e.get(k)]
     print(f'secrets: {"all " + str(len(REQUIRED_ENV)) + " set" if not missing else "MISSING " + ", ".join(missing)}')
     bad += missing
@@ -1256,29 +1443,57 @@ def cmd_check(a) -> int:
         print('SENDING_PROVIDER must be smartlead')
         bad.append('SENDING_PROVIDER')
     print(f'python: {sys.version.split()[0]}')
+    try:                                   # batch_log and the reply dates need the zone database
+        from zoneinfo import ZoneInfo
+        ZoneInfo('Europe/London'), ZoneInfo('America/New_York')
+        print(f"time zone: {e.get('TZ') or 'machine default'} (zone data present)")
+    except Exception as ex:  # noqa: BLE001
+        print(f'time zone: zone data missing ({type(ex).__name__}): pip install tzdata')
+        bad.append('tzdata')
     if sys.version_info < (3, 10):
         bad.append('python>=3.10')
     where, ok = sheet_status(e, a.sheet_snapshot)
     print(f'sheet: {where}')
     if not ok:
         bad.append('sheet')
-    if getattr(a, 'linkedin', False):
+    if plan_today:
+        reader = sheet_reader(e, a.sheet_snapshot) if ok else None
+        if reader is None:
+            print(f'plan day {plan_today}: not checked (no sheet source)')
+            lines, miss, d = [], ['sheet'], {'error': 'no sheet source'}
+        else:
+            try:
+                lines, miss, d = demand_check(reader, plan_today, linkedin)
+            except Exception as ex:  # noqa: BLE001 - an unreadable day is not a day with P
+                lines, miss = [f'plan day {plan_today}: the planner sheet read failed ({type(ex).__name__}: '
+                               f'{redact(str(ex))})'], ['unreadable']
+                d = {'error': lines[0]}
+        for line in lines:
+            print(line)
+        rec['demand'] = d
+        if miss:
+            bad.append('plan_today')
+    if linkedin:
         miss = [k for k in ENGINE_ENV if not e.get(k)]
         print(f'linkedin engine: {"ENGINE_URL and ENGINE_FACADE_KEY set" if not miss else "MISSING " + ", ".join(miss)}')
         bad += miss
-    # find.sh runs 8 accounts at once, 5 LinkedIn pulls each: the Apify account
-    # must allow 40 concurrent runs. On 10-13 the Cursor secret held another
-    # account's token (limit 5) and 14 of 25 accounts lost their whole search.
+        if not miss:
+            try:
+                lines, problems, d = engine_check(e)
+            except Exception as ex:  # noqa: BLE001 - the key or the route failed: not ready, never guessed
+                lines, problems, d = [], [f'GET /campaigns failed ({type(ex).__name__})'], {}
+            for line in lines + [f'linkedin engine: {p}' for p in problems]:
+                print(line)
+            rec['linkedin_engine'] = dict(d, problems=problems)
+            if problems:
+                bad.append('linkedin engine')
     try:
-        import urllib.error
-        import urllib.request
         req = urllib.request.Request('https://api.apify.com/v2/users/me/limits',
                                      headers={'Authorization': f"Bearer {e.get('APIFY_TOKEN', '')}"})
         lim = (json.load(urllib.request.urlopen(req, timeout=30)).get('data') or {}).get('limits') or {}
-        conc = lim.get('maxConcurrentActorRuns')
-        print(f'apify: concurrent runs limit {conc if conc is not None else "none"}')
-        if conc is not None and conc < 40:
-            print('apify: this token allows fewer than 40 concurrent runs; use the account in the box .env')
+        line, ok = apify_check(lim)
+        print(line)
+        if not ok:
             bad.append('APIFY_TOKEN')
     except Exception as ex:  # noqa: BLE001
         print(f'apify: limits not readable ({type(ex).__name__})')
@@ -1297,9 +1512,23 @@ def cmd_check(a) -> int:
     except Exception as ex:  # noqa: BLE001
         print(f'exa: not reachable ({type(ex).__name__})')
         bad.append('EXA_API_KEY')
+    try:
+        vh = vendor_health(e)
+    except Exception as ex:  # noqa: BLE001 - vendor health is a report, never a reason to stop
+        vh = {'error': f'{type(ex).__name__}: {redact(str(ex))}', 'flags': [], 'table': [], 'notes': []}
+    print(f"vendor health: {len(vh['flags'])} red flag(s)" if not vh.get('error')
+          else f"vendor health: not read ({vh['error']})")
+    for f in vh['flags']:
+        print(f'  RED FLAG {f}')
+    rec['vendor_health'] = vh
     push = subprocess.run(['git', 'push', '--dry-run', '-q', 'origin', 'HEAD:main'], cwd=ROOT, text=True,
                           capture_output=True)
     print(f'git push to main: {"ok" if push.returncode == 0 else "FAILS: " + push.stderr.strip()[:160]}')
+    rec.update(bad=bad, ready=not bad)
+    if getattr(a, 'out', None):
+        full = a.out if os.path.isabs(a.out) else os.path.join(ROOT, a.out)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        writej(full, rec)
     print('check: OK' if not bad else f'check: NOT READY ({", ".join(bad)})')
     return 0 if not bad else 1
 
@@ -1345,7 +1574,10 @@ def main(argv=None) -> int:
     cm.add_argument('--message', default='checkpoint')
     ck = sub.add_parser('check')
     ck.add_argument('--sheet-snapshot')
-    ck.add_argument('--linkedin', action='store_true', help='also require the LinkedIn engine settings')
+    ck.add_argument('--linkedin', action='store_true',
+                    help='also check the LinkedIn engine (and require LinkedIn P on --plan-today)')
+    ck.add_argument('--plan-today', help='refuse when this day has no P for email (and LinkedIn with --linkedin)')
+    ck.add_argument('--out', help='also write the findings as JSON here (round.py reads the vendor health)')
     sn = sub.add_parser('snapshot-sheet')
     sn.add_argument('--out', required=True)
     sn.add_argument('--month', required=True, help="the planner tab, e.g. 'Oct 2026'")

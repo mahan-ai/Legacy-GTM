@@ -1,5 +1,7 @@
 # Cursor round v2: four batches in parallel, as fast as Claude Code (design, 2026-10-13)
 
+> **SUPERSEDED (2026-10-15): never use this for a round.** This v2 design (one VM per batch) was never built; v3 replaced it. The live Cursor system is v3: Grok Bot follows `prompt-for-grok-round.md`, the cloud agent follows `AGENT-round.md`, and `DESIGN-v3.md` has the why. Kept for history only.
+
 Status: **design, not built.** It needs Luka's go on the three decisions at the end. v1
 (`batch.py`, one batch per agent) stays in place until v2 has passed one live round.
 

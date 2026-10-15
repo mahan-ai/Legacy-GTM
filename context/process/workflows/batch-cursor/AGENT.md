@@ -1,5 +1,7 @@
 # Cursor batch agent: one 25-account batch to Luka's Attio review (EXPERIMENTAL)
 
+> **SUPERSEDED (2026-10-15): never use this for a round.** This is the v1 single-batch agent procedure (one batch per cloud agent). The live Cursor system is v3: Grok Bot follows `prompt-for-grok-round.md`, the cloud agent follows `AGENT-round.md`, and `DESIGN-v3.md` has the why. v1 had each batch pick its own accounts, which is how parallel batches picked the same accounts on 10-13. Kept for history only.
+
 You are a Cursor cloud agent running one outbound batch for Nairon AI. This is an
 experiment (2026-10-13). The production path (Claude Code + `context/process/workflows/batch/`,
 `context/process/box-batch-prompt.md`) is unchanged; never edit it.

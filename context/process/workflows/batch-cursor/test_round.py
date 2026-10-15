@@ -21,7 +21,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROUND_PY = os.path.join(HERE, 'round.py')
-L, D, T = 'tr', '2026-10-06', '2026-10-13'
+L, D, T = 'cursor-tr', '2026-10-06', '2026-10-13'
 RUNS = 'tools/planner/runs'
 FAILURES: list[str] = []
 
@@ -204,6 +204,10 @@ def cmd_run(stage):
 def main(argv):
     if argv[0] == 'check':
         call_log('check ' + ' '.join(argv[1:]))
+        if '--out' in argv:          # the preflight findings round_report reads
+            with open(os.path.join(ROOT, argv[argv.index('--out') + 1]), 'w') as f:
+                json.dump({'vendor_health': {'flags': scenario().get('vendor_flags', [])},
+                           'ready': not scenario().get('check_exit')}, f)
         return int(scenario().get('check_exit', 0))
     if argv[0] == 'init':
         return cmd_init(argv[1:])
@@ -333,6 +337,12 @@ class FakeDispatch:
         rs['dispatch'] = {b: {'status': 'dry' if not apply else 'done'} for b in batches}
         save()
         return 0
+
+    @staticmethod
+    def reject_rule_breakers(rs, root, apply=True, as_of=None):
+        FakeDispatch.calls.append(('reject', apply))
+        rs['rule_rejects'] = {'status': 'done', 'hits': 0, 'drafts': 0, 'by_id': {}}
+        return rs['rule_rejects']
 
     @staticmethod
     def writeback(rs, save, apply, root):
@@ -523,7 +533,15 @@ def test_full_round():
         c = calls(root)
         check('shared steps once each', [x.split()[0] for x in c if x.split()[0] in ('check', 'sweep', 'pick', 'find.sh', 'bank')],
               ['check', 'sweep', 'pick', 'find.sh', 'bank'])
-        check('check asked for linkedin', [x for x in c if x.startswith('check')], ['check --linkedin'])
+        check('check asked for P on the plan day, linkedin, and a preflight file',
+              [x for x in c if x.startswith('check')], [f'check --plan-today {T} --out {RUNS}/{D}-{L}-preflight.json '
+                                                        f'--linkedin'])
+        pf = json.load(open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json')))
+        check('the check step records the preflight file', (pf['steps']['check'].get('preflight'),
+                                                              pf['steps']['check'].get('vendor_flags')),
+              (f'{RUNS}/{D}-{L}-preflight.json', 0))
+        check('the hard rule-breakers were rejected before the report draft',
+              rs.get('rule_rejects', {}).get('status'), 'done')
         check('bank got the find.txt', [x for x in c if x.startswith('bank')], [f'bank {D}-{L}-find.txt'])
         cm = commits(root)
         picked = [x for x in cm if x['title'] == f'{L} (cursor round): accounts picked']
@@ -561,11 +579,11 @@ def test_full_round():
         code, out = call(rp, 'next', '--max-seconds', '2')
         check('after the report: wait for approval', (code, out.strip().splitlines()[-1]), (0, "NEXT: wait for Luka's approval"))
         FakeDispatch.calls = []
-        line = 'Luka approved round tr, batches b1,b2,b4: "yes, hold b3"'
+        line = f'Luka approved round {L}, batches b1,b2,b4: "yes, hold b3"'
         code, out = call(rp, 'dispatch', '--approval', line)
         check('dispatch without --batches refused, nothing routed', (code, 'name the batches' in out, FakeDispatch.calls),
               (1, True, []))
-        code, out = call(rp, 'dispatch', '--approval', line, '--batches', 'tr-b1,b2,b4')
+        code, out = call(rp, 'dispatch', '--approval', line, '--batches', f'{L}-b1,b2,b4')
         check('dispatch dry run routed with exactly the named batches (both name forms)', (code, FakeDispatch.calls),
               (0, [('dispatch', ['b1', 'b2', 'b4'], False, line)]))
         check('dispatch result saved through save()', sorted(rstate(root)['dispatch']), ['b1', 'b2', 'b4'])
@@ -715,6 +733,21 @@ def test_prepare_skips_what_exists():
         del rs
 
 
+def test_source_failed_counts_as_a_failed_search():
+    with repo({}) as (root, rp):
+        d = os.path.join(root, 'tools/finder/runs')
+        os.makedirs(d, exist_ok=True)
+        stop = {'reason': 'result:source_failed', 'detail': 'apify: 402 limit reached'}
+        json.dump({'stages': [{'name': 'result', 'stopped': [stop]}]},
+                  open(os.path.join(d, f'2026-10-15-{L}-b1-find-acc1-com.json'), 'w'))
+        json.dump({'stages': [{'name': 'label', 'stopped': [{'reason': 'label:not_target'}]}]},
+                  open(os.path.join(d, f'2026-10-15-{L}-b1-find-acc2-com.json'), 'w'))
+        check('a source_failed report is named with its reason', rp.source_failed(f'{L}-b1', 'acc1.com'),
+              'apify: 402 limit reached')
+        check('a normal report is not', rp.source_failed(f'{L}-b1', 'acc2.com'), None)
+        check('no report: None (the no-report count covers it)', rp.source_failed(f'{L}-b1', 'acc9.com'), None)
+
+
 def test_find_retry_and_prepare_failure():
     sc = {'find_fail': ['b1-acc1.com'], 'find_partial': ['b2-acc0.com']}
     with repo(sc) as (root, rp):
@@ -734,7 +767,7 @@ def test_find_retry_and_prepare_failure():
         code, out = call(rp, 'next', '--max-seconds', '8', '--settle', '0.2')
         check('too many accounts without a report fails prepare', (code, out.strip().splitlines()[-1]),
               (1, 'NEXT: stop and report this error'))
-        check('the error is printed', 'no finder report after a retry' in out, True)
+        check('the error is printed', 'failed the people search after a retry' in out, True)
         check('bank never ran', [x for x in calls(root) if x.startswith('bank')], [])
         code, out = call(rp, 'next', '--max-seconds', '2', '--settle', '0.2')
         check('a failed prepare stays failed until retry', code, 1)
@@ -753,11 +786,11 @@ def test_find_retry_and_prepare_failure():
 
 
 def test_label_reuse_refused():
-    cases = (('tools/finder/runs/2026-10-13-tr-precheck.json', 'a pre-check of this label'),
-             (f'{RUNS}/{D}-tr-b9-cohort.txt', 'a non-round batch cohort'),
-             ('tools/ingest/runs/2026-10-13-tr-bank.json', 'a bank of this label'),
-             ('tools/finder/runs/2026-10-13-cursor-tr-b1-find-x-com.json', 'a label it is the tail of'),
-             (f'{RUNS}/2026-10-01-tr-round-state.json', 'another round of this label'))
+    cases = ((f'tools/finder/runs/2026-10-13-{L}-precheck.json', 'a pre-check of this label'),
+             (f'{RUNS}/{D}-{L}-b9-cohort.txt', 'a non-round batch cohort'),
+             (f'tools/ingest/runs/2026-10-13-{L}-bank.json', 'a bank of this label'),
+             (f'tools/finder/runs/2026-10-13-x-{L}-b1-find-x-com.json', 'a label it is the tail of'),
+             (f'{RUNS}/2026-10-01-{L}-round-state.json', 'another round of this label'))
     for rel, why in cases:
         with repo() as (root, rp):
             open(os.path.join(root, rel), 'w').write('{}')
@@ -767,10 +800,17 @@ def test_label_reuse_refused():
             code, out = init(rp, 'b1', '--force')
             check(f'--force overrides: {why}', code, 0)
     with repo() as (root, rp):
-        open(os.path.join(root, 'tools/finder/runs/2026-10-13-tr2-precheck.json'), 'w').write('{}')
+        open(os.path.join(root, f'tools/finder/runs/2026-10-13-{L}2-precheck.json'), 'w').write('{}')
         check('a longer label sharing the prefix is not a collision', init(rp, 'b1')[0], 0)
         check('bad --linkedin-batch refused', call(rp, 'init', '--label', 'zz', '--batches', 'b1', '--today', T,
                                                   '--linkedin-batch', 'b7')[0], 2)
+    with repo() as (root, rp):
+        # batch_log.py builds Batches tab rows for loop-* and cursor-* labels only
+        code, out = call(rp, 'init', '--label', 'oct15a', '--batches', 'b1', '--today', T, '--plan-date', D)
+        check('a label without cursor- is refused', (code, '--label must start with cursor-' in out), (2, True))
+        check('nothing written for it', os.path.exists(os.path.join(root, RUNS, f'{D}-oct15a-round-state.json')), False)
+        check('--force does not override the prefix',
+              call(rp, 'init', '--label', 'oct15a', '--batches', 'b1', '--today', T, '--force')[0], 2)
 
 
 def test_second_next_waits_for_the_first():
@@ -1052,7 +1092,8 @@ def test_contract_note():
 
 TESTS = (test_group_jobs, test_paths_and_responses, test_full_round, test_settle_merges_close_finishers,
          test_reissue_then_give_up, test_lost_process_relaunched, test_failed_stage_retry_once_then_failed,
-         test_init_resume_regenerates_pointers, test_prepare_skips_what_exists, test_find_retry_and_prepare_failure,
+         test_init_resume_regenerates_pointers, test_prepare_skips_what_exists, test_source_failed_counts_as_a_failed_search,
+         test_find_retry_and_prepare_failure,
          test_label_reuse_refused, test_second_next_waits_for_the_first, test_live_stage_never_launched_twice,
          test_quick_recall_does_not_burn_issues, test_takeover_guard, test_batches_tab_synced,
          test_progress_sig_counts_starts, test_progress_skips_batches_that_sync_themselves,

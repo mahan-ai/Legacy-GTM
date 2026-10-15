@@ -18,16 +18,12 @@ from typing import TYPE_CHECKING
 
 from ..ingest.ledger import LedgerError, Stage  # noqa: F401  (LedgerError: caller's contract)
 from .state import stop_row
+from .write import SKILLS_INSTRUCTION  # one line, shared by every stage
 
 if TYPE_CHECKING:
     from .state import RunDir
 
 STAGE = 'identify'
-
-SKILLS_INSTRUCTION = (
-    "Read ~/.claude/skills/outreach-hooks/SKILL.md and "
-    "~/.claude/skills/human-copy/SKILL.md in full before answering."
-)
 
 _TASK = (
     "For each person below, judge whether the hits describe the SAME person "

@@ -36,12 +36,12 @@ You are running one full round of Nairon's outbound batches: **4 batches of 25 a
    - `export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` before every `claude -p`.
    - The Exa MCP server must be named **`exa`**. The workflow calls `mcp__exa__web_search_exa` and `mcp__exa__web_fetch_exa`.
 5. **Vendor health:** run `python3 -m tools.planner.daily_review`. Any paid vendor with zero finds, or with errors, goes at the top of your first message to Luka. Prospeo's intermittent 400 is known; report its count.
-6. **You are the only batch runner today.** The laptop session will not run batches. Before step 1, `git pull` again so `pick.py` sees every account already used.
+6. **Two batch systems share these accounts: one round at a time across both.** Cursor cloud agents run `cursor-*` rounds on the same tools (`context/process/workflows/batch-cursor/`), and the laptop may run `loop-*` rounds. Before step 1, `git pull` again so `pick.py` sees every account already used, then read the planner sheet's Batches tab: a batch whose Status is not Sent or Failed and whose Updated time is in the last 12 hours means a round is open on one of the systems. Running (Picking accounts through Writing emails, or Sending): wait. Waiting for you: start only on Luka's explicit go. Stalled: tell Luka. The full rule, and the leftover rows to ignore, is runbook "Before the round" step 2.
 
 ## 1. Today's numbers
 
 - The sheet's Oct 12 column is set: email P = 450 (podcast 81, mentorship 72, sales 243, content 54), LinkedIn P = 12.
-- **This round targets about 150 new email leads and up to 12 LinkedIn.** That is roughly what one round produces. Do **not** start a second round without Luka's explicit go: real email sending capacity is about 430 a day, including follow-ups (audit §1).
+- **This round targets about 150 new email leads and up to 12 LinkedIn.** That is roughly what one round produces. Do **not** start a second round without Luka's explicit go: real email sending capacity, which follow-ups use too, is the ceiling (audit §1). Read it in the newest dispatch report, `tools/ingest/runs/*-dispatch*.json`, field `report.capacity.daily_send_capacity` (mailboxes on live campaigns only).
 - Use `plan_today = 2026-10-12` and `today = 2026-10-12`. Keep `plan_date = 2026-10-06` (file naming, as in the runbook).
 - **LinkedIn only in batch 1.** Launch batch 1 with `linkedin: true` and batches 2–4 with `linkedin: false`. Parallel batches each read the full LinkedIn total before any of them writes back. On 10-09 that gave 61 LinkedIn picks against a plan of 12.
 
@@ -71,7 +71,8 @@ Follow `context/process/batch-runbook.md` steps 1–9 exactly. Use these labels.
 set -a && . ./.env && set +a && export PYTHONPATH=.
 W=context/process/workflows/batch
 python3 $W/pick.py --label loop-oct12 --batches b21,b22,b23,b24            # dry: read the counts
-python3 $W/pick.py --label loop-oct12 --batches b21,b22,b23,b24 --apply    # pre-check + pin
+python3 $W/pick.py --label loop-oct12 --batches b21,b22,b23,b24 --apply    # pre-check + pin + push
+# go on only after "git: pick files committed and pushed to main"; on "!!! PICK FILES NOT ON GITHUB" push the files it lists first (runbook step 1)
 $W/find.sh tools/planner/runs/2026-10-06-loop-oct12-find.txt               # one job, 8-way, ~16 min
 python3 $W/bank.py tools/planner/runs/2026-10-06-loop-oct12-find.txt       # dry
 python3 $W/bank.py tools/planner/runs/2026-10-06-loop-oct12-find.txt --apply   # one bank, ~15-20 min
@@ -92,40 +93,17 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
 - A workflow that dies: resume it with `resumeFromRunId`. A finder account that fails: re-run it under a new label (`loop-oct12-bNN-find2-<slug>`).
 - A contact agent cut off mid-round (about 55+ picks; "contact step incomplete twice"): run that batch's contact stage from your own session with `python3 $W/contact_driver.py ... --apply` (runbook step 4 has the command; without `--apply` it only prints what it would run), then relaunch the workflow with `resume_from: 'contact'`, `find` / `presence_ok` / `facts_path` from the stopped run's result, and the driver's result as `contact`.
 
-## 3. Quality bars, per 25-account batch (from b13–b20 on 10-09)
+## 3. Quality bars and output checks
 
-| Measure | Bar | 10-09 range |
-|---|---|---|
-| Accounts | 25 = 12 at 51–250 + 13 at 11–50, all pre-checked, none used before | — |
-| Target-role people banked | ≥ 190 | 193–250 |
-| Picks in the final plan | ≥ 48 | 49–59 |
-| Email picks with a verified email | ≥ 38 | 41–44 (b17: 29, Prospeo errors) |
-| Personalised emails rendered for review (with an address) | ≥ 20 | 19–31 |
-| Vendor spend | ≤ $4.50 | $1.25–5.34 |
-| LinkedIn picks (batch 1 only) | 4–12 | 4–11 |
-| After approval: emails pushed | ≥ 35 | 32–47 |
+The bars table (per 25-account batch, from b13–b20 on 10-09) and the five output checks (greeting names, email domains, review rows without an email, out-of-ICP accounts, copy rules) live in `context/process/batch-runbook.md`, "Steps 6–7". They are the same ones the Cursor system computes in code, so the two systems compare like for like.
 
-If a batch misses a bar, say which one and why, with evidence from its run reports. Don't paper over it.
-
-**Output checks before you tell Luka the batch is ready. List every hit; fix it or hold the pick:**
-
-1. **First names.** No pick's greeting name may be a single letter or an initial. The code now greets "C David Barton" as David, and holds a person with no usable first name as `preflight:no_first_name`. List every such hold.
-2. **Email domains.** List every pick whose email domain differs from the account's domain, with both domains. Luka decides. A foreign country domain is already rejected.
-3. **No review row without an email address.** The code now stops them as `review:no_email`; report the count.
-4. **Out-of-ICP accounts.**
-   - List every account the research or judge held as "outside the ICP" or "commercial only", with its evidence.
-   - Mixed commercial and residential counts as **In**.
-   - Pure office, retail or industrial, HOA-only, short-term rentals, housing authorities, nonprofit housing and senior living are **Out**.
-   - Do not change `icp_status` yourself; Luka decides.
-5. **Copy rules.** Every opener and hook follows `.claude/skills/human-copy` and `.claude/skills/outreach-hooks`:
-   - no em dashes
-   - no "I came across / saw / noticed"
-   - no explaining their business to them
-   - ends on a clear ask where the template requires one
+- Run every check on every batch **before** you tell Luka it is ready. List every hit; fix it or hold the pick.
+- If a batch misses a bar, say which one and why, with evidence from its run reports. Don't paper over it.
 
 ## 4. Report to Luka (one message per batch as it lands, plus a round summary)
 
-- **Per batch:** accounts (51–250 / 11–50), people found and banked, picks by lane and level, picks with email, rendered for review, LinkedIn picks queued, spend (finder / contact / Exa), minutes per step, and every bar missed.
+- **First line of the round summary:** `System: Claude Code v5`, so it compares with the Cursor round reports (DESIGN-v3 coexistence rule 6). A red vendor line from §0.5 goes above it.
+- **Per batch:** accounts (51–250 / 11–50), people found and banked, picks by lane and level, picks with email, rendered for review, LinkedIn picks queued, spend (finder / contact / Exa), minutes per step, every bar missed, and every output-check hit (§3).
 - **End the message with the two tables Luka always gets:**
   - listing groups
   - plan by campaign (people per campaign)
@@ -134,16 +112,22 @@ If a batch misses a bar, say which one and why, with evidence from its run repor
 
 ## 5. Approval and dispatch
 
-1. Luka reviews in Attio. When he says "approved" (or "approved all"), run: `python3 $W/approve_drafts.py 2026-10-06 loop-oct12-b21 loop-oct12-b22 loop-oct12-b23 loop-oct12-b24 --apply`. It flips only drafts that are still drafts, then reads them back.
+1. Luka reviews in Attio. **Grok relays his approval to Claude Code as one exact line, the same format the Cursor system requires**, with his words quoted verbatim, never paraphrased:
+
+   `Luka approved round loop-oct12, batches b21,b22,b23,b24: "<his exact words>"`
+
+   - List exactly the batches he approved. If he holds or excludes any ("all but b23", "hold b22"), list only the others. If it is unclear which batches he means, ask him; never guess.
+   - Claude Code passes that whole line as `--approval` and exactly the batches it lists: `python3 $W/approve_drafts.py 2026-10-06 loop-oct12-b21 loop-oct12-b22 loop-oct12-b23 loop-oct12-b24 --approval '<the whole line>' --apply` (write any `'` inside it as `'\''`). It flips only drafts that are still drafts, then reads them back.
+   - It runs Cursor's own check (`batch-cursor/round_dispatch.py`) before it touches Attio, and prints `REFUSED` and exits 1, with nothing approved, for a line in any other shape, one naming another round, a batch list that differs from the batches passed, or any hold or negation word inside his quote ("no", "not", "hold", "except", "wait"; so "approved, no changes" is refused too). On `REFUSED`, ask Luka for a clean approval and relay that; never reword it to get past the check.
 2. **Content lane:** content-lane picks (template copy, no personal line) go out with the batch once Luka approves, as in batches 1–20. Follow Luka's instruction if he says to hold them.
 3. **Dry-run gate:** `DRY_ONLY=1 $W/dispatch.sh 2026-10-06 loop-oct12-b21 loop-oct12-b22 loop-oct12-b23 loop-oct12-b24`. Check every batch's dry run for all of these:
    - the provider is Smartlead
-   - every routed campaign is Active
+   - every routed campaign is Active, or Draft flagged `preflight:draft_needs_activation`: its leads wait in the Draft until it is activated, and dispatch never activates. Tell Luka by name which Draft campaigns need his go (Cursor's gate passes the same Drafts and asks the same). Any other non-Active campaign fails the gate.
    - one campaign per person
    - at most 4 people per company
    - no held surprises
    - the push count matches the approved and content counts
-4. **Apply:** only if the gate passes, run `$W/dispatch.sh 2026-10-06 loop-oct12-b21 loop-oct12-b22 loop-oct12-b23 loop-oct12-b24`. It goes one batch at a time, sequentially, as ONE background job. Never run two dispatches at once.
+4. **Apply:** only if the gate passes, run `$W/dispatch.sh 2026-10-06 loop-oct12-b21 loop-oct12-b22 loop-oct12-b23 loop-oct12-b24`. It goes one batch at a time, sequentially, as ONE background job. Never run two dispatches at once, on either system: right before the apply, check the Batches tab again, and no `cursor-*` batch may show Sending.
 5. **Executed numbers:** `python3 $W/writeback.py 2026-10-12 --apply`. It syncs the Batches tab and checks E against Attio for email and LinkedIn (E are SUMIFS formulas over that tab; it never writes an E value). On exit 1, report the printed mismatch lines verbatim and never write an E cell by hand.
 
 ## 6. Never
@@ -159,6 +143,7 @@ If a batch misses a bar, say which one and why, with evidence from its run repor
 
 ## 7. Commit as you go, and when the round is done
 
+- **The pick's files are pushed right after `pick.py --apply`, before `find.sh`** (coexistence rule 2; `pick.py` does it itself, §2), so neither system can pick those accounts again.
 - **Commit and push each batch's run files twice: when it reaches Luka's review, and right
   after its dispatch** (Luka, 2026-10-13: the run files are the log). Same file set as below,
   that batch's label only. On 10-12, b25/b26's files were still uncommitted after dispatch,

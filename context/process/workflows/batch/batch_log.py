@@ -107,6 +107,13 @@ except Exception:  # noqa: BLE001 - no tz database: local time
 LAST_PATH = 'tools/planner/runs/batch-log-last.json'
 RUN_DIRS = ('tools/planner/runs', 'tools/finder/runs', 'tools/research/runs', 'tools/ingest/runs')
 INDEX_PATH = 'context/history/batch-index.jsonl'
+# Batches retired by hand, {batch: why}, committed so every machine agrees.
+# One that never sent leaves the tab for good: the cross-machine merge keeps
+# rows a machine does not know, so deleting its files would never clear it
+# (2026-10-15: a dead loop-oct15-b31 pick sat on Picking accounts and would
+# have blocked the next round's open-round check). A batch with sends is
+# never dropped: its rows carry E.
+ARCHIVE_PATH = 'context/process/workflows/batch/archived-batches.json'
 OTHER, ADJUST = 'Other (not a batch)', 'Adjustment'
 OTHER_NOTE = 'referrals, chase, pre-batch sends'
 
@@ -1976,9 +1983,18 @@ def _collect(root, client, attio, now, enrollments=None):
         if e.get('at') is not None:
             last[b] = max(last.get(b, e['at']), e['at'])
     stage_now(numbers, sent, last, now)
+    dropped = {b for b in archived_batches(root) if not sent.get(b)}
+    batches = [b for b in batches if b['batch'] not in dropped]
+    numbers = {k: v for k, v in numbers.items() if k not in dropped}
     return {'batches': batches, 'numbers': numbers, 'enrollments': enrollments, 'truth': truth,
             'attributed': attributed, 'first_at': first_at, 'who': who,
-            'pools': read_pools(root, listing, times)}
+            'pools': read_pools(root, listing, times), 'archived': dropped}
+
+
+def archived_batches(root: str) -> dict:
+    """ARCHIVE_PATH as {batch: why}; a missing or unreadable file = none."""
+    doc = _read_json(os.path.join(root, ARCHIVE_PATH))
+    return {str(k): str(v) for k, v in doc.items()} if isinstance(doc, dict) else {}
 
 
 def stage_now(numbers: dict, sent, last: dict, now: datetime) -> None:
@@ -2275,6 +2291,10 @@ def sync(apply: bool = False, quiet: bool = False, min_interval_s: int = 0, stri
                          {k: n.get('status') for k, n in c['numbers'].items()},
                          {k: bool((n.get('ev') or {}).get('dispatch_done')) for k, n in c['numbers'].items()},
                          overlay)
+        for b in c.get('archived') or ():       # retired and never sent: off the tab, never kept
+            if not any(sum((r.get('lanes') or {}).values()) for r in kept.get(b, []) + overlay.get(b, [])):
+                kept.pop(b, None)
+                overlay.pop(b, None)
         rows = build_rows(batches, c['numbers'], c['attributed'], c['first_at'], truth, adjustments, now, kept,
                           overlay)
         values = render(rows)

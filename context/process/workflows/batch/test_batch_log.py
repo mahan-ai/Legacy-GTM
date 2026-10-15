@@ -1689,6 +1689,36 @@ def test_merge_across_machines():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def test_archived_batches():
+    print('archived batches: one that never sent leaves the tab for good; one with sends never does')
+    root = make_repo()
+    try:
+        newer = "'" + bl._iso(ts(NOW) + 60)
+        rows = [
+            sheet_row(**{'Date sent': '2026-10-14', 'Batch': 'cursor-x-b9', 'System': 'Cursor', 'Status': 'Sent',
+                         'Accounts': 9, 'Sales': 1, 'Sent': 1, 'Updated at': newer}),
+            sheet_row(**{'Batch': 'cursor-x-b8', 'System': 'Cursor', 'Status': 'Picking accounts',
+                         'Updated at': newer}),
+        ]
+        w(root, bl.ARCHIVE_PATH, {'cursor-x-b8': 'pick never ran', 'cursor-x-b9': 'retired',
+                                  'loop-t-b4': 'abandoned at review'})
+        sheet = FakeSheet({'Batches': tab_of(rows), 'Oct 2026': month_tab()})
+        res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
+        check('sync ok', res['ok'], True)
+        v = by_batch(sheet.get(bl.TAB_RANGE))
+        check('an archived batch only another machine knew, never sent: gone', 'cursor-x-b8' in v, False)
+        check('an archived batch known here, never sent: gone', 'loop-t-b4' in v, False)
+        check('an archived batch with sends stays (its rows carry E)', v['cursor-x-b9'][H['Sales']], '1')
+        quiet(bl.sync, apply=True, **kw(root, sheet))
+        check('...and stays gone on the next sync', 'cursor-x-b8' in by_batch(sheet.get(bl.TAB_RANGE)), False)
+        totals = bl.tab_totals(sheet.get(bl.TAB_RANGE), adjustments=False)
+        truth = bl.attio_truth(['2026-10-14', '2026-10-15'], enrollments())
+        check('the tab still sums to Attio exactly', {d: {k: v for k, v in totals[d].items() if v} for d in truth},
+              {d: dict(c) for d, c in truth.items()})
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def test_merge_keeps_tab_status_over_fallback_sent():
     print("merge: this machine's fallback Sent (a marker not pulled yet) never overwrites a newer Failed / Sending")
     root = make_repo()
@@ -1859,7 +1889,7 @@ if __name__ == '__main__':
               test_people_found_by_membership, test_not_sent_and_spend_fixes, test_daily_tab,
               test_daily_never_breaks_batches, test_fixed_zone, test_claude_code_lifecycle, test_cursor_lifecycle,
               test_stage_of_pure, test_trailing_sync, test_throttle_on_attempt, test_merge_across_machines,
-              test_merge_keeps_tab_status_over_fallback_sent, test_nits, test_e_formulas_by_header]:
+              test_archived_batches, test_merge_keeps_tab_status_over_fallback_sent, test_nits, test_e_formulas_by_header]:
         t()
     print(f'\n{len(FAILURES)} failing check(s)' if FAILURES else '\nall batch_log checks passed')
     sys.exit(1 if FAILURES else 0)

@@ -12,11 +12,24 @@ only, commit it with the batch's files), which the planner sheet's Batches tab
 reads as Sending, and the tab is synced (batch_log.py). A batch with none
 approved gets no marker (it would show Sending, then Stalled, with nothing to
 send). A marker that can't be written prints one line and never fails the step.
+
+    ... approve_drafts.py <plan_date> <L>-b21 <L>-b22 --apply \
+        --approval 'Luka approved round <L>, batches b21,b22: "<his exact words>"'
+
+--approval: the same check Cursor's dispatch runs (batch-cursor/round_dispatch.py
+refuse_approval), before anything is read from or written to Attio. The line
+must name round <L> (the batches' shared label) and exactly the batches given,
+and his words must hold no hold or negation word ("approved, but hold b22"
+never flips b22). Refused, it prints REFUSED and exits 1 with nothing touched;
+a check that can't load refuses too. Without --approval nothing changes.
 """
-import collections, json, os, subprocess, sys
+import collections, importlib.util, json, os, subprocess, sys
 from datetime import date, datetime, timezone
 from tools.ingest.attio import Attio
 from tools.ingest import dispatch
+
+ROUND_DISPATCH_PY = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'batch-cursor', 'round_dispatch.py')
+RELAY = 'Luka approved round <L>, batches b1,b2: "<his exact words>"'
 
 
 def log_sync() -> None:
@@ -56,10 +69,39 @@ def write_marker(batch: str, approved: int, rendered: int) -> 'str | None':
     return path
 
 
+def refuse_approval(text: str, batches: list) -> 'str | None':
+    """Why `text` is not Luka's approval of exactly these batches, or None:
+    Cursor's own check (round_dispatch.refuse_approval) with L = the round
+    label every batch shares (<L>-bN). Fails closed: batches of no single
+    round, or a check that can't load, refuse."""
+    rounds = {b.rsplit('-', 1)[0] for b in batches}
+    if not batches or len(rounds) != 1 or any('-' not in b for b in batches):
+        return f"the batches ({' '.join(batches) or 'none'}) are not one round's <L>-bN batches; run one round at a time"
+    L = rounds.pop()
+    try:
+        spec = importlib.util.spec_from_file_location('batch_cursor_round_dispatch', os.path.abspath(ROUND_DISPATCH_PY))
+        rd = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rd)
+        return rd.refuse_approval(text, L, [b[len(L) + 1:] for b in batches])
+    except Exception as e:  # noqa: BLE001 - no check, no approval
+        return f'the approval check could not run ({type(e).__name__}: {e})'[:300]
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
+    approval = None
+    for i, a in enumerate(argv):
+        if a == '--approval' or a.startswith('--approval='):
+            approval = a.split('=', 1)[1] if '=' in a else (argv[i + 1] if i + 1 < len(argv) else '')
+            argv = argv[:i] + argv[i + (1 if '=' in a else 2):]
+            break
     plan_date, batches = argv[0], [a for a in argv[1:] if not a.startswith('--')]
     apply = '--apply' in argv
+    if approval is not None:
+        why = refuse_approval(approval, batches)
+        if why:
+            print(f'REFUSED: {why}. Nothing approved' + ('' if 'relay line' in why else f'; the relay line is {RELAY}'))
+            return 1
     w, r = Attio(dry_run=not apply), Attio(dry_run=True)
     tot = collections.Counter()
     for b in batches:

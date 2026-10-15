@@ -63,8 +63,29 @@ its own. Read its last line, which always starts with `NEXT:`, and act on it:
   ```bash
   python3 X/round.py report --written
   ```
-  Reply to Luka with: the headline, the bars table, and the report path. End your reply
-  with exactly this line, nothing after it: `WAITING FOR APPROVAL`
+  Reply to Luka with these, in this order, taken from the report and the run files it
+  names (never from memory):
+  1. any vendor-health red lines the report opens with (a paid vendor with zero finds,
+     refusals or errors) at the very top
+  2. the report's **Hold these before approving** block. The four hard rule-breakers (a
+     listing gone or not theirs, a listing over 70 days, senior or nonprofit housing, a
+     person who left the firm) are already rejected in Attio by the round's code
+     (`round_dispatch.reject_rule_breakers`, the same rule the Claude Code side applies
+     before approval); the block lists them as rejected, and any it could not reject. You
+     never edit Attio yourself. Luka holds the rest himself before he says approved, so list
+     each with batch, person and reason:
+     - every output-check hit from checks 1-6: a one-letter or initial greeting, a
+       different email domain, a review row without an email, an out-of-ICP account,
+       a copy-rule break, a full company name
+     - every hold the report lists per batch, and every hold or flag a subagent returned
+       to you this round (a wrong-person or left-the-firm note, say), with its file
+     With nothing to list, write `Hold these before approving: none`.
+  3. the headline and the bars table
+  4. the **Listing groups (round)** and **Plan by campaign (round)** tables, as the report
+     has them: every batch report ends with these two, on both systems
+  5. the report path
+
+  End your reply with exactly this line, nothing after it: `WAITING FOR APPROVAL`
 - **`NEXT: stop and report this error`** — reply with the error verbatim (whatever
   `round.py` printed above that line). End your reply with exactly: `STOPPED`
 - **`NEXT: wait for Luka's approval`** — the report is written and nothing else can run.
@@ -126,7 +147,11 @@ sends twice, and skips every batch already dispatched.
    python3 X/round.py dispatch --approval '<the whole approval line>' --batches b1,b2,b4
    ```
    Read the printed gate for each batch. If anything fails the gate, stop and report it
-   verbatim — do not go to step 2.
+   verbatim — do not go to step 2. A Draft campaign flagged
+   `preflight:draft_needs_activation` passes the gate (its leads wait in the Draft until
+   Luka activates it; dispatch never activates it): that is not a failure, and step 4
+   relays it. Any other campaign that is not Active fails the gate. The Claude Code side
+   applies the same rule.
 2. Apply:
    ```bash
    python3 X/round.py dispatch --approval '<the whole approval line>' --batches b1,b2,b4 --apply
@@ -140,8 +165,10 @@ sends twice, and skips every batch already dispatched.
    are formulas). It prints `REFUSED` only when no helper exists here: then say so in your
    reply (the box or the laptop runs it). On exit 1, put the printed mismatch lines in your
    reply verbatim and never write an E cell by hand.
-4. Reply with each batch's pushed/held counts (from dispatch's output) and the writeback
-   result. End your reply with exactly: `DISPATCHED`
+4. Reply with each batch's pushed/held counts (from dispatch's output), the writeback
+   result, and every `[agent]` line the gate printed (steps 1 and 2), word for word,
+   including any `Draft campaigns: ... Tell Luka they need his go to activate: ...` line. End your reply
+   with exactly: `DISPATCHED`
 
 The round updates the planner sheet's Batches tab itself (every stage start and end, each
 email round, the report, the approval, each dispatch step and the writeback, always after

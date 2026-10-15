@@ -1,6 +1,7 @@
 """Offline tests for pick.py's pool json (Contract 1): a fake universe run
 through the planner's real pick_accounts, run files in a temp repo root.
-Nothing real is read or written.
+Plus the pick-files commit (coexistence rule 2) in a throwaway git repo with
+a local bare origin and a stubbed push. Nothing real is read or written.
 
     PYTHONPATH=. python3 context/process/workflows/batch/test_pick.py
 """
@@ -11,6 +12,7 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 from contextlib import redirect_stdout
@@ -171,10 +173,17 @@ def test_pick_markers_and_syncs():
         syncs.append((cand.get('batches'), bool(cand.get('started')),
                       sorted(f for f in os.listdir('tools/planner/runs') if f.endswith('-cohort.txt'))))
 
+    commits: list = []
+
+    def commit(label, paths, push=True):
+        commits.append((label, list(paths), push, len(syncs), all(os.path.isfile(p) for p in paths)))
+        return 'committed and pushed to main'
+
     pk.accounts_mod = fake
     pk.sheet_mod = SimpleNamespace(read_campaigns=lambda cli: [], GsheetsCLI=lambda dry_run: None)
     pk.Attio = type('NoNetworkAttio', (saved[2],), {'__init__': lambda self, dry_run=True: None})
     pk.subprocess, pk.log_sync = SimpleNamespace(run=run), sync
+    saved_commit, pk.commit_pick = pk.commit_pick, commit
     try:
         with Root():
             cfile = 'tools/planner/runs/2026-10-06-mk-candidates.json'
@@ -185,6 +194,7 @@ def test_pick_markers_and_syncs():
             check('dry: exit 0', code, 0)
             check('dry: candidates file has no start marker', sorted(doc), ['refill_accounts'])
             check('dry: never syncs', syncs, [])
+            check('dry: never commits', commits, [])
             check('dry: the Attio identity write is not run', any('tools.ingest.run' in c for c in calls), False)
             sys.argv = ['pick.py', '--label', 'mk', '--batches', 'b1,b2', '--apply']
             with redirect_stdout(io.StringIO()):
@@ -199,8 +209,164 @@ def test_pick_markers_and_syncs():
                           (['mk-b1', 'mk-b2'], True, ['2026-10-06-mk-b1-cohort.txt', '2026-10-06-mk-b2-cohort.txt'])])
             idx = [i for i, c in enumerate(calls) if 'tools.ingest.run' in c]
             check('apply: the Attio identity write runs once', len(idx), 1)
+            pool = f'tools/planner/runs/{date.today().isoformat()}-mk-pool.json'
+            check('apply: the pick files are committed once, pushed (coexistence rule 2)',
+                  [(c[0], c[2]) for c in commits], [('mk', True)])
+            check('apply: the commit holds exactly the cohorts, find list, candidates, pool json and pre-check files',
+                  commits[0][1] if commits else None,
+                  sorted(['tools/planner/runs/2026-10-06-mk-b1-cohort.txt', 'tools/planner/runs/2026-10-06-mk-b2-cohort.txt',
+                          'tools/planner/runs/2026-10-06-mk-find.txt', cfile, pool,
+                          'tools/finder/runs/2026-10-15-mk-precheck-identity.csv']))
+            check('apply: committed after every file exists, before the second sync',
+                  commits[0][3:] if commits else None, (1, True))
+            sys.argv = ['pick.py', '--label', 'mk2', '--batches', 'b1', '--apply', '--no-push']
+            with redirect_stdout(io.StringIO()):
+                pk.main()
+            check('apply --no-push: committed, not pushed', [(c[0], c[2]) for c in commits[1:]], [('mk2', False)])
     finally:
         pk.accounts_mod, pk.sheet_mod, pk.Attio, pk.subprocess, pk.log_sync = saved
+        pk.commit_pick = saved_commit
+
+
+class GitRepo:
+    """A throwaway work repo on main with a bare origin, as cwd and as the
+    root Cursor's batch.py commits in. No global git config, no GitHub."""
+
+    ENV = dict(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1', GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@x',
+               GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@x')
+
+    def __enter__(self):
+        self.old_cwd, self.old_env = os.getcwd(), {k: os.environ.get(k) for k in list(self.ENV) + ['GIT_LOCK_PATH']}
+        self.tmp = os.path.realpath(tempfile.mkdtemp(prefix='pick-git-'))
+        os.environ.update(self.ENV, GIT_LOCK_PATH=os.path.join(self.tmp, 'git.flock'))
+        self.bare, self.work, self.other = (os.path.join(self.tmp, x) for x in ('origin.git', 'work', 'other'))
+        self.g(self.tmp, 'init', '-q', '--bare', '-b', 'main', self.bare)
+        self.g(self.tmp, 'init', '-q', '-b', 'main', self.work)
+        self.g(self.work, 'remote', 'add', 'origin', self.bare)
+        self.write('seed.txt', 'seed')
+        self.g(self.work, 'add', 'seed.txt')
+        self.g(self.work, 'commit', '-q', '-m', 'seed')
+        self.g(self.work, 'push', '-q', 'origin', 'main')
+        self.g(self.tmp, 'clone', '-q', self.bare, self.other)
+        self.mod = pk.git_mod()
+        self.saved = self.mod.ROOT, self.mod.git, self.mod.PUSH_RETRY_S
+        self.mod.ROOT, self.mod.PUSH_RETRY_S = self.work, 0
+        self.calls: list = []
+        real = self.saved[1]
+
+        def spy(*a):
+            self.calls.append(a)
+            return real(*a)
+        self.mod.git = spy
+        os.chdir(self.work)
+        return self
+
+    def g(self, cwd, *a):
+        return subprocess.run(['git', *a], cwd=cwd, capture_output=True, text=True, check=True).stdout
+
+    def write(self, rel, body='x', root=None):
+        p = os.path.join(root or self.work, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, 'w') as f:
+            f.write(body)
+        return rel
+
+    def __exit__(self, *exc):
+        self.mod.ROOT, self.mod.git, self.mod.PUSH_RETRY_S = self.saved
+        os.chdir(self.old_cwd)
+        for k, v in self.old_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+def test_commit_pick_git():
+    """commit_pick: exactly the pick's files, committed and pushed to main
+    (the commit round.py makes for a Cursor pick), never `git add -A`;
+    unchanged files commit nothing; a failed push, another branch or a
+    broken git module print one loud line and never raise."""
+    def run(label, paths, push=True):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            out = pk.commit_pick(label, paths, push=push)
+        return out, buf.getvalue()
+
+    with GitRepo() as r:
+        files = [r.write('tools/planner/runs/2026-10-06-gt-b1-cohort.txt', 'c'),
+                 r.write('tools/planner/runs/2026-10-06-gt-find.txt', 'f'),
+                 r.write('tools/finder/runs/2026-10-15-gt-precheck-identity.csv', 'i')]
+        r.write('seed.txt', 'someone else is editing this')          # dirty tracked file: not ours
+        r.write('tools/planner/runs/other-batch.json', 'o')
+        r.g(r.work, 'add', 'tools/planner/runs/other-batch.json')    # staged by another session: not ours
+        out, printed = run('gt', files)
+        check('commit_pick: committed and pushed to main', out, 'committed and pushed to main')
+        check('commit_pick: one quiet line', printed.strip(), 'git: pick files committed and pushed to main (3 files)')
+        check('commit_pick: the commit holds exactly the pick files',
+              sorted(r.g(r.work, 'show', '--name-only', '--format=', 'HEAD').split()), sorted(files))
+        check('commit_pick: title "<label>: accounts picked"', r.g(r.bare, 'log', '-1', '--format=%s', 'main').strip(),
+              'gt: accounts picked')
+        check('commit_pick: the other session\'s staged file stays staged, the dirty one dirty',
+              (r.g(r.work, 'diff', '--cached', '--name-only').split(), r.g(r.work, 'diff', '--name-only').split()),
+              (['tools/planner/runs/other-batch.json'], ['seed.txt']))
+        check('commit_pick: never git add -A / add .',
+              [c for c in r.calls if c and c[0] in ('add', '--literal-pathspecs') and ('-A' in c or '.' in c[1:])], [])
+        r.g(r.work, 'rm', '-q', '--cached', 'tools/planner/runs/other-batch.json')
+        head = r.g(r.work, 'rev-parse', 'HEAD')
+        out, printed = run('gt', files)
+        check('commit_pick: unchanged files -> skipped, no new commit',
+              (out, printed.strip(), r.g(r.work, 'rev-parse', 'HEAD')),
+              ('nothing new to commit', 'git: pick files unchanged, nothing to commit', head))
+        r.g(r.other, 'pull', '-q', 'origin', 'main')
+        r.write('b.txt', 'upstream', root=r.other)                     # the other system pushed meanwhile
+        r.g(r.other, 'add', 'b.txt')
+        r.g(r.other, 'commit', '-q', '-m', 'upstream')
+        r.g(r.other, 'push', '-q', 'origin', 'main')
+        files2 = [r.write('tools/planner/runs/2026-10-06-gt2-b1-cohort.txt', 'c2')]
+        out, _ = run('gt2', files2)
+        check('commit_pick: upstream moved -> merged in and pushed', out, 'committed and pushed to main')
+        check('commit_pick: origin holds both', r.g(r.bare, 'log', '--no-merges', '--format=%s', 'main').split('\n')[:2],
+              ['gt2: accounts picked', 'upstream'])
+        files3 = [r.write('tools/planner/runs/2026-10-06-gt3-b1-cohort.txt', 'c3')]
+        out, printed = run('gt3', files3, push=False)
+        check('commit_pick push=False: committed, origin unchanged',
+              (out, r.g(r.bare, 'log', '-1', '--no-merges', '--format=%s', 'main').strip()),
+              ('committed (no push)', 'gt2: accounts picked'))
+        check('commit_pick push=False: one quiet line', printed.startswith('git: pick files committed (no push)'), True)
+
+        real = r.mod.git                                              # stubbed git: every push is rejected
+
+        def no_push(*a):
+            if a and a[0] == 'push':
+                return SimpleNamespace(returncode=1, stdout='', stderr='rejected (stub)')
+            return real(*a)
+        r.mod.git = no_push
+        files4 = [r.write('tools/planner/runs/2026-10-06-gt4-b1-cohort.txt', 'c4')]
+        out, printed = run('gt4', files4)
+        check('commit_pick: push fails -> returned, not raised', out.startswith('committed, push to main failed'), True)
+        check('commit_pick: push fails -> one loud line naming the files and find.sh',
+              (printed.count('\n'), printed.startswith('!!! PICK FILES NOT ON GITHUB'),
+               'before find.sh' in printed, files4[0] in printed), (1, True, True, True))
+        r.mod.git = real
+
+        r.g(r.work, 'checkout', '-q', '-b', 'side')
+        files5 = [r.write('tools/planner/runs/2026-10-06-gt5-b1-cohort.txt', 'c5')]
+        head = r.g(r.work, 'rev-parse', 'HEAD')
+        out, printed = run('gt5', files5)
+        check('commit_pick: not on main -> nothing committed, loud line',
+              (out.startswith('on branch side, not main'), r.g(r.work, 'rev-parse', 'HEAD'),
+               printed.startswith('!!! PICK FILES NOT ON GITHUB')), (True, head, True))
+        r.g(r.work, 'checkout', '-q', 'main')
+
+    saved = pk._GIT, pk.CURSOR_BATCH_PY
+    pk._GIT, pk.CURSOR_BATCH_PY = None, '/nonexistent/batch.py'
+    try:
+        out, printed = run('gt6', ['x.txt'])
+        check('commit_pick: git module missing -> loud line, no raise',
+              (out.startswith('commit failed'), printed.startswith('!!! PICK FILES NOT ON GITHUB')), (True, True))
+    finally:
+        pk._GIT, pk.CURSOR_BATCH_PY = saved
 
 
 def test_log_sync_command():
@@ -225,7 +391,7 @@ def test_log_sync_command():
 
 if __name__ == '__main__':
     for t in (test_rank_uncapped, test_pool_counts, test_pool_only_cli, test_pick_markers_and_syncs,
-              test_log_sync_command):
+              test_commit_pick_git, test_log_sync_command):
         print(t.__name__)
         t()
     print(f'{len(FAILURES)} FAILED' if FAILURES else 'all pick tests passed')

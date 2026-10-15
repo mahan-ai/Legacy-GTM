@@ -59,7 +59,9 @@ flowchart TD
      in the same checkout. Each plan and freeze runs under the same file lock v5 used, so the
      shared plan files never collide and Attio sees at most one plan at a time.
    - holds the conditionals: the second listings round only when a re-plan uncovers
-     accounts, the hooks branch only for podcast and mentorship picks, retries
+     accounts, the hooks branch only for podcast and mentorship picks with an email and
+     LinkedIn picks of any lane (`tools.planner hookable`; LinkedIn's first message is the
+     hook), retries
    - writes a self-contained prompt file for every judgment job it needs. Those are the
      dynamic `agent()` calls.
 3. **The cloud agent is only the worker launcher.** Its whole loop:
@@ -123,7 +125,7 @@ this load on one machine.
 | A subagent writes bad or no output | `round.py` re-issues the task once or twice, then holds those picks (named in the report) |
 | A vendor or setup problem | `check` blocks before spend: secrets, Apify concurrency, Exa credits, git push, label |
 | Attio 429 | the lock serialises plans; jittered retries honouring Retry-After (built). The batch tools opt into 8 attempts and 150 s per call through `batch.env()`; the Lambdas keep 5 attempts and 30 s |
-| Duplicate accounts | impossible: one pick for the round, pushed at once |
+| Duplicate accounts | impossible within a round: one pick, pushed at once. Across systems: both push the pick at once, and neither picks while the Batches tab shows a round open |
 | Secret-scanner blocks | settings aren't secrets (built) |
 
 ## Volume and speed (from 10-12 and 10-13 numbers)
@@ -135,8 +137,11 @@ this load on one machine.
 | **Launch → round in review** | **about 1 h 45 – 2 h 10** |
 | Approval → dispatched (4 batches one at a time) | 20–30 |
 
-That's about 150 leads per round. Two rounds a day is possible if capacity allows. Mailbox
-capacity (630 a day minus follow-ups) is the ceiling, not the pipeline.
+That's about 150 leads per round. Two rounds a day is possible if capacity allows, and a
+second round the same day needs Luka's explicit go (the box prompt's rule, on both systems).
+Mailbox capacity, minus follow-ups, is the ceiling, not the pipeline: read it in the newest
+dispatch report, `report.capacity.daily_send_capacity` (mailboxes on live campaigns; 630 on
+2026-10-15).
 
 ## What to build (about 4 hours, then one live round)
 
@@ -173,12 +178,16 @@ v3 is a second front end over the **same tools**. Neither replaces the other.
 **Coexistence rules** (each one prevents a 10-13 failure):
 
 1. **One round at a time across both systems.** Grok runs a new round only when no round
-   from either system is in pick, people search or bank. On 10-13, parallel picks chose the
-   same accounts four times.
+   from either system is open. The check, the same on both systems, is the planner sheet's
+   Batches tab (`batch-runbook.md` "Before the round" step 2, `prompt-for-grok-round.md`
+   §1): a running batch means wait, one waiting for Luka's review needs his go. On 10-13,
+   parallel picks chose the same accounts four times.
 2. **Account lists go to GitHub the moment they're picked**, by either system. Cursor does
-   this already (`4b5b2e2`). The box prompt gets the same rule: commit and push the cohort
-   files right after `pick.py --apply`, before the people search.
-3. **One dispatch at a time across both systems.** Never two dispatches at once.
+   this already (`4b5b2e2`). Since 2026-10-15 `pick.py --apply` itself commits and pushes
+   the pick's files (cohorts, finder job list, candidates, pool json, pre-check reports)
+   before the people search, on the box and the laptop alike (runbook step 1).
+3. **One dispatch at a time across both systems.** Never two dispatches at once: before an
+   apply, no batch of the other system may show Sending on the Batches tab.
 4. **Shared code serves both.** Every fix to `tools/*` or the round scripts is tested
    against both paths:
    - the Attio dedupe
@@ -197,4 +206,5 @@ v3 is a second front end over the **same tools**. Neither replaces the other.
 3. **Writing model:** Grok 4.7 writes; compared against Claude on the first round.
 4. **LinkedIn:** on, in batch 1 only, for the first round.
 5. **Sheet access:** the Cursor agent has it — reads and writeback both.
-6. **Round triggering:** Luka's and Grok's call, not on a fixed schedule.
+6. **Round triggering:** Luka's and Grok's call, not on a fixed schedule. A second round the
+   same day needs Luka's explicit go (coexistence rule 1).

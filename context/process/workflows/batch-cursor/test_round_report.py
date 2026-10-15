@@ -618,6 +618,15 @@ def test_approval_refusals():
         check('refusals ran nothing', scripts.calls, [])
         check('refusals saved nothing', saves, [])
         check('no approval recorded', rs.get('approval'), None)
+        # 10-15 parity audit: "approved, no changes" was refused for its "no"
+        for words in ('approved, no changes', 'approved all, no edits needed', 'No changes. Send them.',
+                      'yes, no further changes from me', 'all good, no notes'):
+            check(f'an approving "no" passes: {words!r}', rd.refuse_approval(ok_line('b1', 'b2', words=words), L,
+                                                                             ['b1', 'b2']), None)
+        for words in ('no, changes needed', 'no changes to b1, hold b2', 'approved, no changes, but not b2',
+                      'not approved, no changes', 'no changes yet, wait', "no edits but don't send b2", 'no'):
+            check(f'a real hold or negation still refused: {words!r}',
+                  rd.refuse_approval(ok_line('b1', 'b2', words=words), L, ['b1', 'b2']) is not None, True)
         check('the exact Grok template passes', rd.refuse_approval(
             f'Luka approved round `{L}`, batches b1,b2: "yes send them". Run the dispatch section of AGENT-round.md.',
             L, ['b1', 'b2']), None)
@@ -975,6 +984,199 @@ def test_writeback_falls_back_before_setup():
     has('fallback prints the adjust to keep after setup', out, 'adjust --day 2026-10-14 --lane Email:sales --n -1')
 
 
+# ------------------------------------------------------------------ parity (10-15 audit)
+
+AS_OF = rr.date(2026, 10, 13)
+SLOW = 'sales/Leasing/L4/C-suite/11-250/slow-listing'
+CONTENT = 'content/Leasing/L4/C-suite/11-250/advice'
+LI = 'li/podcast/L4/luka/no-note'
+
+
+def add_parity_files(root):
+    """On top of make_round: an allocation and a fill funnel for b1, a
+    preflight file, and one of each hard rule-breaker and research flag.
+      b1-p1 (draft): a1's listing researched at 60 days on 10-01 -> 72 by 10-13
+      b1-p3 (draft, approved by Luka in Attio): its stamped opener says 85 days
+      b2-p3 (draft), b2-p4 (content), b2-p5 (no email): pre-check out_not_pm, senior living
+      b2-p2 (draft): the opener writer held him, 'retired'
+      b2-p6 (LinkedIn): the judge held him, 'gone from the company'
+      b1-p6 (LinkedIn, stamped hook): identify confirmed but 'Do not treat Fay as the founder'
+    and b1's account a1 has a full name the p3 email repeats."""
+    B1, B2 = f'{L}-b1', f'{L}-b2'
+    plan_p = os.path.join(root, f'{RUNS}/{D}-{B1}-final-plan.json')
+    plan = json.load(open(plan_p))
+    for p in plan['picks']:
+        p['campaign_row'] = 13 if p['channel'] == 'LinkedIn' else (6 if p['lane'] == 'content' else 2)
+    plan['allocation'] = {'groups': [
+        {'persona': 'C-suite', 'size': 2, 'rows': [
+            {'row': 2, 'name': SLOW, 'status': 'Live', 'share': 50.0, 'quota': 1, 'assigned': 1},
+            {'row': 6, 'name': CONTENT, 'status': 'Live', 'share': 50.0, 'quota': 1, 'assigned': 0}]},
+        {'persona': 'C-suite', 'size': 1, 'rows': [
+            {'row': 13, 'name': LI, 'status': 'Live', 'share': 8.0, 'quota': 1, 'assigned': 1}]}],
+        'walk': {'landed': [{'head': SLOW, 'row': SLOW, 'count': 1}, {'head': LI, 'row': LI, 'count': 1}]}}
+    w(root, f'{RUNS}/{D}-{B1}-final-plan.json', plan)
+    run_p = os.path.join(root, f'{RUNS}/{T}-{B1}-final.json')
+    run = json.load(open(run_p))
+    run['stages'].append({'name': 'fill', 'arrived': 20, 'passed': 6, 'stopped': (
+        [{'id': f'n{i}', 'reason': 'fill:no_persona'} for i in range(3)]
+        + [{'id': f't{i}', 'reason': 'fill:level_taken'} for i in range(8)]
+        + [{'id': 'r0', 'reason': 'fill:no_row_fits'}, {'id': 'l0', 'reason': 'fill:lookup_failed'},
+           {'id': 'l1', 'reason': 'fill:left_company'}])})
+    w(root, f'{RUNS}/{T}-{B1}-final.json', run)
+    w(root, f'tools/research/runs/{T}-{B1}-listings-facts.json', {'facts': [
+        {'account_id': 'b1-a0', 'name': 'listing_category', 'value': 'with_days', 'found_at': '2026-10-01'},
+        {'account_id': 'b1-a0', 'name': 'listing_name', 'value': 'the Lenox 1-bed', 'found_at': '2026-10-01'},
+        {'account_id': 'b1-a0', 'name': 'listing_days', 'value': '60', 'found_at': '2026-10-01'},
+        {'account_id': 'b1-a1', 'name': 'listing_category', 'value': 'none'}]})
+    w(root, f'tools/research/runs/{T}-{B1}-openers-openers-stamp.json', {'report': {'writes': [
+        {'record_id': pid('b1', 1), 'outreach_hook': 'The Lenox floor plan is up for rent.'},
+        {'record_id': pid('b1', 3), 'outreach_hook': 'The Elm 2-bed has been listed for 85 days.'}]}})
+    w(root, f'tools/research/runs/{T}-{B1}-hooks/responses/identify-01.json', {'people': [
+        {'key': pid('b1', 6), 'identity': 'confirmed', 'company_matches': True,
+         'notes': 'Two profiles. Do not treat Fay as the founder.'},
+        {'key': pid('b1', 1), 'identity': 'confirmed', 'company_matches': True,
+         'notes': 'Same person. A different person shares the name. Not retired.'}]})
+    rv_p = os.path.join(root, f'tools/ingest/runs/{T}-{B1}-review.json')
+    rv = json.load(open(rv_p))
+    rv['report']['review']['renders'][2]['text'] = ('Campaign: c1\n\nSubject: hi\n\nHi Cara,\n\nWho runs leasing at '
+                                                   'Cara Holdings Management Company?')
+    w(root, f'tools/ingest/runs/{T}-{B1}-review.json', rv)
+    w(root, f'tools/finder/runs/{T}-{L}-accounts.csv',
+      'record_id,attio_name,site_name\nb1-a1,Cara Holdings Management Company,\n')
+    buf = io.StringIO()
+    wr = csv.DictWriter(buf, fieldnames=['record_id', 'company_domain', 'icp_verdict', 'icp_evidence'])
+    wr.writeheader()
+    wr.writerow({'record_id': 'b2-a1', 'company_domain': 'acc1-b2.com', 'icp_verdict': 'out_not_pm',
+                 'icp_evidence': 'a senior living community operator in Tampa'})
+    w(root, f'tools/finder/runs/{T}-{L}-precheck-identity.csv', buf.getvalue())
+    w(root, f'tools/research/runs/{T}-{B2}-openers-openers-ingest.json', {'stages': [{'name': 'openers', 'stopped': [
+        {'id': pid('b2', 2), 'reason': 'openers:held_by_writer',
+         'detail': 'retired: his LinkedIn headline reads Retired after 40 yrs'}]}]})
+    w(root, f'tools/research/runs/{T}-{B2}-hooks/state.json', {'cost': {'exa_usd': 0.03}, 'people': {
+        pid('b2', 6): {'status': 'stopped', 'person': {'name': 'Fay Oz'},
+                       'stop': {'stage': 'judge', 'reason': 'judge:hold',
+                                'detail': 'gone from the company: she joined another firm in 2025. Not retired.'}}}})
+    w(root, f'{RUNS}/{D}-{L}-preflight.json', {'at': f'{T}T09:00:30Z', 'vendor_health': {
+        'flags': ['Prospeo: 12 calls and 0 finds in the last 24h'], 'table': ['```', 'Vendor table', '```'],
+        'notes': ['InboxKit: no key on this machine (not a batch vendor), not read']},
+        'demand': {'plan_today': T, 'planned': {'Email': {'Sales': 10, 'Podcast': 5}, 'LinkedIn': {'Podcast LinkedIn': 4}}},
+        'linkedin_engine': {'campaigns': 9, 'live': 6, 'seats_sending': ['luka', 'mahan'],
+                            'dry_run': 'not readable from the facade'}})
+
+
+def test_parity_report_blocks():
+    with tempfile.TemporaryDirectory() as root:
+        rs = make_round(root)
+        add_parity_files(root)
+        hits = rr.rule_breakers(rs, root, AS_OF)
+        check('hard rule-breakers: who, which rule, whose draft', sorted((h['B'][-2:], h['record_id'], h['rule'],
+                                                                           h['draft']) for h in hits),
+              sorted([('b1', pid('b1', 1), 'listing_70', True), ('b1', pid('b1', 3), 'listing_70', True),
+                      ('b2', pid('b2', 3), 'senior_nonprofit', True), ('b2', pid('b2', 4), 'senior_nonprofit', False),
+                      ('b2', pid('b2', 5), 'senior_nonprofit', False), ('b2', pid('b2', 2), 'left_firm', True),
+                      ('b2', pid('b2', 6), 'left_firm', False)]))
+        text = rr.text(rs, root, AS_OF)
+        top = text.split('## Headline')[0]
+        has('vendor health leads the report', top, '## Vendor health (before the round)')
+        has('vendor red flag at the top', top, '**RED FLAGS (1)**\n- Prospeo: 12 calls and 0 finds in the last 24h')
+        has('vendor table at the top', top, 'Vendor table')
+        has('plan day P from the preflight', top, 'Plan day 2026-10-13: Email P 15; LinkedIn P 4.')
+        has('engine status, dryRun not readable', top, 'LinkedIn engine: 6 of 9 campaigns live, seats sending luka, mahan')
+        check('vendor block before the hold block', top.index('## Vendor health') < top.index('## Hold these'), True)
+        has('hold block at the top', top, '## Hold these before approving')
+        has('listing age from the facts', top, 'listing over 70 days | listing facts: listing_days 60 on 2026-10-01, '
+                                               'so 72 days by 2026-10-13')
+        has('a 70+ day count in a stamped opener', top, 'the stamped opener says "')
+        has('senior living from the pre-check', top, 'senior/nonprofit housing | pre-check: pre-check out_not_pm: a senior')
+        has('writer hold: retired', top, '| person left the firm | opener writer hold: retired:')
+        has('a held LinkedIn pick is listed, not rejected', top, 'LinkedIn: not an email draft, not rejected here')
+        has('a non-draft is held already', top, 'held already: no email draft')
+        has('a preview says not rejected yet', top, 'not rejected yet (report preview)')
+        has('research flag: do not treat', top, '| b1 | Fay Oz | Acct 0 b1 | Do not treat |')
+        check('"Not retired" and "a different person" are no flag', '| Ann Lee |' in top.split('Research flags')[1], False)
+        has('plan by campaign: v5 columns', text, '| Campaign | Target % | Allotted | Final | Final % of level |')
+        has('plan row in tab order, its label', text, '| C-suite sales · with days | 50% | 1 | 1 | 100% |')
+        has('a lost quota is a gap line', text, '- C-suite content: 1 of 1 had no campaign that fits (fill:no_row_fits')
+        has('LinkedIn rows by name', text, f'| {LI} (LinkedIn) | 8% | 1 | 1 | 100% |')
+        has('plan line', text, '**Plan: 6 people across 2 accounts**')
+        has('funnel', text, 'Funnel: 20 people in the bank for these accounts → 3 no_persona → 8 level_taken (benched '
+                            'for later batches) → 1 no_row_fits → 2 other stops → 6 picks → 4 with email.')
+        has('content picks by name and company', text, 'Content picks (template copy, go out with the approval): 1; with '
+                                                       'an email: Dan Wu (Acct 1 b1).')
+        has('b2 without an allocation keeps the old table', text, '### Level | Lane | Use case | People')
+        has('ICP Out list in check 4', text, 'short-term rentals (STR), housing authorities, nonprofit housing and senior '
+                                             'living are Out')
+        has('check 6: full company name', text, '| Cara Diaz | Cara Holdings Management Company | rendered email |')
+        has('check 6 when clean', text, 'Code found no full company name in the rendered emails')
+
+
+class RuleAttio:
+    """people records by id; merge honours dry_run, like tools.ingest.attio."""
+
+    def __init__(self, status: dict, dry_run: bool, log: list):
+        self.status, self.dry_run, self.log = status, dry_run, log
+
+    def by_ids(self, obj, ids):
+        return {i: {'values': {'hook_status': [{'option': {'title': self.status[i]}}],
+                               'review_email': [{'value': 'Hi'}]}} for i in ids if i in self.status}
+
+    def merge(self, obj, rid, values):
+        self.log.append((rid, values, self.dry_run))
+        if not self.dry_run:
+            self.status[rid] = values['hook_status']
+
+
+def test_reject_rule_breakers():
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root)
+        add_parity_files(root)
+        status = {pid('b1', 1): 'draft', pid('b1', 3): 'approved', pid('b2', 2): 'draft', pid('b2', 3): 'draft'}
+        writes: list = []
+        real = rd.attio_client
+        try:
+            rd.attio_client = lambda root_, dry_run: RuleAttio(status, dry_run, writes)
+            rec = rd.reject_rule_breakers(rs, root, apply=False, as_of=AS_OF)
+            check('dry: nothing written, said so', (rec['status'], [x for x in writes if not x[2]],
+                                                    rec['by_id'][pid('b1', 1)]), ('dry', [], 'would reject (dry run)'))
+            writes.clear()
+            rec = rd.reject_rule_breakers(rs, root, as_of=AS_OF)
+            check('only the drafts, only hook_status, only draft -> rejected',
+                  sorted((r, v) for r, v, dry in writes if not dry),
+                  sorted([(pid('b1', 1), {'hook_status': 'rejected'}), (pid('b2', 2), {'hook_status': 'rejected'}),
+                          (pid('b2', 3), {'hook_status': 'rejected'})]))
+            check('done, read back', (rec['status'], rec['hits'], rec['drafts']), ('done', 7, 4))
+            check('Luka\'s approval left as is', (status[pid('b1', 3)], rec['by_id'][pid('b1', 3)]),
+                  ('approved', 'approved in Attio by Luka: left as is, Luka decides'))
+            check('a rejected draft says so', rec['by_id'][pid('b2', 3)], 'rejected in Attio (hook_status draft -> rejected)')
+            log = json.load(open(os.path.join(root, rec['log'])))
+            check('logged: every hit and every change', (len(log['runs']), len(log['runs'][0]['hits']),
+                                                         sorted(c['record_id'] for c in log['runs'][0]['changes'])),
+                  (1, 7, sorted([pid('b1', 1), pid('b1', 3), pid('b2', 2), pid('b2', 3)])))
+            text = rr.text(rs, root, AS_OF)
+            has('the report shows the rejection', text, 'rejected in Attio (hook_status draft -> rejected)')
+            has('and the log', text, f"Rejection log: `{rec['log']}`")
+            writes.clear()
+            rec = rd.reject_rule_breakers(rs, root, as_of=AS_OF)
+            check('a re-run writes nothing (already rejected)', (writes, rec['status']), ([], 'done'))
+            check('the log keeps both runs (never truncated)', len(json.load(open(os.path.join(root, rec['log'])))['runs']), 2)
+            # dispatch --apply: a failed rejection is retried, and refuses while it fails
+            rs.pop('rule_rejects')
+
+            def boom(root_, dry_run):
+                raise RuntimeError('ATTIO_API_KEY is not set')
+            rd.attio_client = boom
+            rc, out = quiet(rd.dispatch, rs, save, ['b1', 'b2'], True, ok_line('b1', 'b2'), root)
+            check('rejection failing: dispatch refused before anything ran', (rc, 'REFUSED: the hard rule-breakers' in out,
+                                                                               scripts.calls), (1, True, []))
+            check('the failure recorded', rs['rule_rejects']['status'], 'failed')
+            rd.attio_client = lambda root_, dry_run: RuleAttio(status, dry_run, writes)
+            rc, out = quiet(rd.dispatch, rs, save, ['b1', 'b2'], True, ok_line('b1', 'b2'), root)
+            has('retried, then dispatch goes on', out, 'hard rule-breakers: 7 found, 4 with a draft')
+            check('rejection done before the approvals', rs['rule_rejects']['status'], 'done')
+        finally:
+            rd.attio_client = real
+
+
 TESTS = [test_report_fake_round, test_subagent_exa_spend, test_exa_window_ends_with_the_round,
          test_prepull_bill_counted_once_at_round_level, test_exa_log_dates_no_created_is_empty,
          test_prepare_rerun_minutes, test_bank_rows_not_attributable, test_real_b1_read_only, test_gate_checks_one_at_a_time,
@@ -983,7 +1185,7 @@ TESTS = [test_report_fake_round, test_subagent_exa_spend, test_exa_window_ends_w
          test_resume_after_kill_inside_dispatch,
          test_dry_mode_previews_only, test_dispatch_lock_refuses_second, test_writeback,
          test_log_sync_is_detached, test_sync_failure_never_fails_dispatch, test_writeback_never_writes_e, test_writeback_verify_mismatch_exits_1,
-         test_writeback_falls_back_before_setup]
+         test_writeback_falls_back_before_setup, test_parity_report_blocks, test_reject_rule_breakers]
 
 
 def main() -> int:

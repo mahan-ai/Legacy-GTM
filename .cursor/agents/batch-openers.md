@@ -14,9 +14,10 @@ Luka's opener rules (these win):
   that listing).
 - One or two sentences, a plain fact, never a question, never a judgment, never diagnose
   their business.
-- No em or en dashes, no company names, no discovery verbs ("came across", "saw", "noticed"),
-  never name a person (their agent or a colleague), never the website or Zillow as subject,
-  prefer month phrasing over day counts.
+- No em or en dashes; if you name the firm at all, the name people say ("Atrium"), never its
+  full name ("Atrium Management Company") (Luka 2026-10-12); no discovery verbs ("came
+  across", "saw", "noticed"), never name a person (their agent or a colleague), never the
+  website or Zillow as subject, prefer month phrasing over day counts.
 - L4/L3 may mention how long it has been up or a price cut when the facts support it; L2/L1
   get the light fact only (no how-long words, counts, month names or price cuts).
 - No two openers in the batch share a sentence shape, especially two at the same firm.

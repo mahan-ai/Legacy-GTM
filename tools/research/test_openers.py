@@ -129,6 +129,8 @@ def test_prepare() -> None:
         with open(res['prompts'][0]) as f:
             text = f.read()
         check('OPN-2 prompt starts with the skills line', text.startswith(SKILLS_INSTRUCTION), True)
+        check('OPN-2 skills line is the repo copy, not ~/.claude',
+              '~/.claude' not in text and '.claude/skills/outreach-hooks/SKILL.md' in text, True)
         check('OPN-2 points at the opener section',
               'The opener variable: one personalized line per email' in text, True)
         for want in ('221 Lime St', 'zillow_listed_for_rent; 2026-10-05 minus listed 2026-07-22',

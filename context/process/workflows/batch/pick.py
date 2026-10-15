@@ -24,6 +24,17 @@ started ("started", UTC ISO). The planner sheet's Batches tab (batch_log.py)
 is synced right after it is written (the batches show as Picking accounts)
 and again once the cohorts are pinned (Finding people).
 
+Coexistence rule 2 (both batch systems pick from one pool): right after the
+cohorts, the finder job list, the candidates file and the pool json are
+written, --apply commits exactly those files plus the pre-check's run files
+and pushes them to main, before the sync and before find.sh, so no other
+batch on either system picks these accounts. It is the same commit round.py
+makes for a Cursor pick (batch-cursor/batch.py commit_and_push), and never
+`git add -A`. Only from a checkout on main; elsewhere (a Cursor VM's cursor/...
+branch, where round.py commits right after) nothing is committed.
+--no-push commits without pushing. A failed commit or push prints one loud
+line and never fails the pick: push those files yourself before find.sh.
+
 The pool json (what batch_log's Daily tab reads for "accounts never
 picked"): every --apply pick writes
 tools/planner/runs/<today>-<label>-pool.json, counted after its own cohorts
@@ -42,6 +53,7 @@ from __future__ import annotations
 import argparse
 import csv
 import glob
+import importlib.util
 import json
 import os
 import re
@@ -60,6 +72,10 @@ BANDS = ('51-250', '11-50')
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
 POOL_DEF = ('never_picked = accounts pick_accounts would return (its own gate), uncapped, not in any earlier '
             'cohort/final plan/finder accounts CSV (used_ids); a pick writes it after its own cohorts')
+HERE = os.path.dirname(os.path.abspath(__file__))
+CURSOR_BATCH_PY = os.path.join(HERE, '..', 'batch-cursor', 'batch.py')
+COMMIT_BODY = 'Run files only, written by context/process/workflows/batch/pick.py (coexistence rule 2).'
+_GIT = None
 
 
 def log_sync() -> None:
@@ -81,6 +97,58 @@ def log_sync() -> None:
                        cwd=root, env=env, timeout=900)
     except Exception as e:  # noqa: BLE001
         print(f'batch_log: sync not run ({type(e).__name__}: {e})')
+
+
+def git_mod():
+    """Cursor's batch.py, loaded by path (a script, not a package): its
+    commit_and_push is the one round.py commits a Cursor pick with."""
+    global _GIT
+    if _GIT is None:
+        spec = importlib.util.spec_from_file_location('batch_cursor_batch', os.path.abspath(CURSOR_BATCH_PY))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _GIT = mod
+    return _GIT
+
+
+def pick_files(label: str, plan_date: str, batches: list[str], pool_path: str) -> list[str]:
+    """The pick's files, the set round.py pick_files() pushes for a Cursor
+    pick: the cohorts, the finder job list, the candidates file, the pool json
+    and the pre-check's run files (this label's only)."""
+    paths = [f'tools/planner/runs/{plan_date}-{label}-{b}-cohort.txt' for b in batches] + [
+        f'tools/planner/runs/{plan_date}-{label}-find.txt', f'tools/planner/runs/{plan_date}-{label}-candidates.json',
+        pool_path]
+    for pat in (f'tools/finder/runs/*-{label}-precheck*', f'tools/ingest/runs/*-{label}-precheck*'):
+        paths += glob.glob(pat)
+    return sorted({p for p in paths if os.path.isfile(p)})
+
+
+def commit_pick(label: str, paths: list[str], push: bool = True) -> str:
+    """Coexistence rule 2: commit exactly `paths` and push them to main
+    (batch.commit_and_push: one git lock, upstream merged in when it moved,
+    never a stash, never `git add -A`; unchanged files commit nothing). Only
+    from main: on any other branch nothing is committed (a Cursor VM's
+    cursor/... branch, where round.py commits next; a side branch must never
+    push to main). Fault tolerant: anything but a clean push prints one loud
+    line and returns; it never fails the pick."""
+    try:
+        g = git_mod()
+        branch = g.git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
+        if branch != 'main':
+            out = f'on branch {branch or "?"}, not main: nothing committed (round.py commits a Cursor pick itself)'
+        else:
+            rel = [os.path.relpath(os.path.realpath(p), os.path.realpath(g.ROOT)) for p in paths]
+            out = g.commit_and_push(rel, f'{label}: accounts picked', COMMIT_BODY, push=push, target='main')
+    except Exception as e:  # noqa: BLE001 - git must never fail the pick
+        out = f'commit failed: {type(e).__name__}: {e}'[:300]
+    if out == 'committed and pushed to main' or (not push and out == 'committed (no push)'):
+        print(f'git: pick files {out} ({len(paths)} files)')
+    elif out == 'nothing new to commit':
+        print('git: pick files unchanged, nothing to commit')
+    else:
+        print(f'!!! PICK FILES NOT ON GITHUB ({out}). Commit and push them to main before find.sh, '
+              f'or another batch can pick these accounts: {" ".join(paths)}')
+    return out
 
 
 def used_ids() -> set[str]:
@@ -150,6 +218,8 @@ def main() -> int:
     ap.add_argument('--pool-only', action='store_true',
                     help='count the fresh pool, pick nothing; --apply writes the pool json only')
     ap.add_argument('--apply', action='store_true')
+    ap.add_argument('--no-push', action='store_true',
+                    help="--apply commits the pick's files but does not push them (a caller that pushes itself)")
     a = ap.parse_args()
     if not a.pool_only and not a.batches:
         ap.error('--batches is required (or --pool-only)')
@@ -225,7 +295,10 @@ def main() -> int:
         print('finder job list:', out)
         # after the cohorts exist (used_ids reads them), before the sync that reads it
         doc = pool(a.label, a.plan_date, universe[0], ranked_all)
-        print(f'pool after this pick: {pool_line(doc)} -> {write_pool(doc)}')
+        pool_path = write_pool(doc)
+        print(f'pool after this pick: {pool_line(doc)} -> {pool_path}')
+        # coexistence rule 2: on GitHub before the sync and before find.sh
+        commit_pick(a.label, pick_files(a.label, a.plan_date, batches, pool_path), push=not a.no_push)
         log_sync()
     return 0
 

@@ -169,6 +169,80 @@ def test_approve_marker_write_fails():
         check('approve, marker write fails: still synced', syncs, ['sync'])
 
 
+def test_approve_relay_line():
+    """--approval: the relay line Cursor's dispatch requires (round_dispatch
+    refuse_approval). A clean line naming the round and exactly these batches
+    flips them; anything else refuses (exit 1) before Attio is even opened:
+    no read, no write, no marker, no sync. Without --approval: unchanged."""
+    ad = load('approve_drafts')
+    store: dict = {}
+    opened: list = []
+    syncs: list = []
+    base = fake_attio(store)
+
+    class CountingAttio(base):
+        def __init__(self, dry_run=True):
+            opened.append(dry_run)
+            super().__init__(dry_run)
+    ad.Attio = CountingAttio
+    ad.log_sync = lambda: syncs.append('sync')
+    good = 'Luka approved round rx, batches b1,b2: "approved all"'
+    refused = (
+        ('loose word, not the relay line', ['--approval', 'approved'], 'is not the relay line'),
+        ('another round', ['--approval', 'Luka approved round rx2, batches b1,b2: "approved"'], 'names round rx2'),
+        ('fewer batches than run', ['--approval', 'Luka approved round rx, batches b1: "approved"'],
+         'is not the list Luka approved'),
+        ('a hold word', ['--approval', 'Luka approved round rx, batches b1,b2: "approved, but hold b2"'], '"hold"'),
+        ('a negation', ['--approval', 'Luka approved round rx, batches b1,b2: "don\'t send b2 yet"'], 'negation'),
+        ('--approval with no line', ['--approval'], 'no approval text'),
+    )
+    with Root():
+        for b, rid in (('rx-b1', 'e1'), ('rx-b2', 'e2')):
+            store[rid] = person(f'{rid}@x.com', 'draft')
+            wj(f'tools/planner/runs/2026-10-06-{b}-final-plan.json', {'picks': [{'record_id': rid, 'channel': 'Email'}]})
+        for what, extra, why in refused:
+            opened.clear()
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = ad.main(['2026-10-06', 'rx-b1', 'rx-b2', '--apply'] + extra)
+            out = buf.getvalue()
+            check(f'--approval {what}: refused, exit 1, says why', (code, out.startswith('REFUSED:'), why in out),
+                  (1, True, True))
+            check(f'--approval {what}: Attio never opened, nothing flipped, no marker, no sync',
+                  (opened, [Attio.value(store[r], 'hook_status') for r in ('e1', 'e2')], markers('approved'), syncs),
+                  ([], ['draft', 'draft'], [], []))
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = ad.main(['2026-10-06', 'rx-b1', 'ry-b1', '--apply', '--approval', good])
+        check('--approval with batches of two rounds: refused before Attio',
+              (code, 'not one round' in buf.getvalue(), opened), (1, True, []))
+        saved = ad.ROUND_DISPATCH_PY
+        ad.ROUND_DISPATCH_PY = '/nonexistent/round_dispatch.py'
+        try:
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = ad.main(['2026-10-06', 'rx-b1', 'rx-b2', '--apply', '--approval', good])
+            check('--approval, check cannot load: fails closed before Attio',
+                  (code, 'could not run' in buf.getvalue(), opened), (1, True, []))
+        finally:
+            ad.ROUND_DISPATCH_PY = saved
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = ad.main(['2026-10-06', 'rx-b1', 'rx-b2', '--apply', f'--approval={good}'])
+        check('--approval=<clean line>: exit 0, both batches flipped',
+              (code, [Attio.value(store[r], 'hook_status') for r in ('e1', 'e2')]), (0, ['approved', 'approved']))
+        check('--approval=<clean line>: the relay text is not read as a batch',
+              [x.split()[0] for x in buf.getvalue().splitlines() if ' | read-back ' in x], ['rx-b1', 'rx-b2'])
+        store['e1'] = person('e1@x.com', 'draft')
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = ad.main(['2026-10-06', 'rx-b1', '--apply', '--approval',
+                            'Luka approved round rx, batches rx-b1: "go"'])
+        check('--approval <clean line> (full batch names): exit 0, flipped and the round_dispatch line printed',
+              (code, Attio.value(store['e1'], 'hook_status'),
+               bool(re.search(APPROVED_LINE.format(b='rx-b1'), buf.getvalue(), re.M))), (0, 'approved', True))
+
+
 # ------------------------------------------------------------------ linkedin_approve_queue.py
 
 def test_linkedin_queue_marker_and_sync():
@@ -414,7 +488,13 @@ const run = async (args, answers) => {
 }
 ;(async () => {
   // the contact agent comes back empty twice: the stop carries what the relaunch needs
-  const a = await run(base, { 'find+bank+plan': FIND, presence: { ok: true, notes: '' }, 'listings-r1': { written: true, notes: '' },
+  const a = await run(Object.assign({}, base, { linkedin: true }), { 'find+bank+plan': FIND, presence: { ok: true, notes: '' },
+    'listings-r1': { written: true, notes: '' },
+    'listings-ingest': { facts_path: 'tools/research/runs/f-facts.json', notes: '' }, 'contact+final': null,
+    'contact+final-continue': null })
+  // linkedin left out: LinkedIn is off (one LinkedIn batch per round, like Cursor's round.py), so no
+  // presence agent runs (the fake has no 'presence' answer: calling it would throw)
+  const c = await run(base, { 'find+bank+plan': FIND, 'listings-r1': { written: true, notes: '' },
     'listings-ingest': { facts_path: 'tools/research/runs/f-facts.json', notes: '' }, 'contact+final': null,
     'contact+final-continue': null })
   // the relaunch with presence_ok, facts_path from the stop, the driver's json, and a find without
@@ -423,7 +503,7 @@ const run = async (args, answers) => {
   const find = Object.assign({}, FIND); delete find.listing_prompts
   const b = await run(Object.assign({}, base, { resume_from: 'contact', find, presence_ok: r.presence_ok,
     facts_path: r.facts_path, contact: CONTACT }), { 'prep-writes': null })
-  console.log(JSON.stringify({ a, b, FIND }))
+  console.log(JSON.stringify({ a, b, c, FIND }))
 })()
 """
 
@@ -453,6 +533,12 @@ def test_v5_contact_stop_and_resume():
         check('v5 resume: skips find, listings and contact agents, goes on to prep', b['labels'], ['prep-writes'])
         check('v5 resume: logs 0 listing prompts', any('; 0 listing prompts' in x for x in b['logs']), True)
         check('v5 resume: reaches prep (the next stop)', (b.get('result') or {}).get('stop'), 'prep failed')
+        c = out['c']
+        check('v5: linkedin left out -> no crash', c['error'], None)
+        check('v5: linkedin left out -> no presence agent (LinkedIn off unless linkedin: true)',
+              'presence' in c['labels'], False)
+        check('v5: linkedin left out -> presence_ok false in the stop', (c.get('result') or {}).get('presence_ok'), False)
+        check('v5: linkedin: true -> the presence agent runs', 'presence' in a['labels'], True)
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
@@ -463,7 +549,8 @@ def test_shell_syntax():
 
 
 if __name__ == '__main__':
-    for t in (test_approve_marker_and_sync, test_approve_marker_write_fails, test_linkedin_queue_marker_and_sync,
+    for t in (test_approve_marker_and_sync, test_approve_marker_write_fails, test_approve_relay_line,
+              test_linkedin_queue_marker_and_sync,
               test_linkedin_marker_write_fails, test_bank_syncs_at_start_and_end,
               test_find_sh_syncs, test_dispatch_sh_syncs, test_v5_contact_stop_and_resume, test_shell_syntax):
         print(t.__name__)

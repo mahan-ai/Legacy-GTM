@@ -47,7 +47,7 @@ talked about..." not "Came across your interview about...". Banned discovery
 verbs in openers: saw, read, noticed, came across, caught, stumbled on.
 
 The distilled, reusable version of all copy rules lives in the `human-copy`
-skill (`~/.claude/skills/human-copy/SKILL.md`) — load it before writing ANY
+skill (`.claude/skills/human-copy/SKILL.md` in this repo; the laptop's `~/.claude/skills` copy links to it) — load it before writing ANY
 outreach copy. The 120-phrase AI-tell library (hedges, bridges, marketing
 speak, tricolons, "not just X but Y") is condensed there; source:
 kompozy.io/brand-voice/banned-words.

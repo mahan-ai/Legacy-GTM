@@ -35,7 +35,16 @@ verbatim, naming the round and exactly the batches Luka approved:
 
 The batches dispatched must be exactly that list, and words that hold or
 negate anything (not, hold, except, wait...) refuse it: a partial or unclear
-approval stops and asks Luka, it never sends a batch he held.
+approval stops and asks Luka, it never sends a batch he held. The one "no"
+that approves ("approved, no changes" / "no edits") is not a hold.
+
+Before Luka approves, the runbook's four hard rule-breakers (listing gone or
+not theirs, listing over 70 days, senior/nonprofit housing, person left the
+firm; round_report.rule_breakers) get hook_status=rejected:
+reject_rule_breakers, run by round.py when it drafts the round report, and
+again by dispatch --apply if that did not finish. It writes that one field,
+draft -> rejected, for those people only, and logs every change to
+tools/ingest/runs/<T>-<L>-rule-rejects.json.
 """
 from __future__ import annotations
 
@@ -157,6 +166,125 @@ def review_report(root: str, B: str) -> dict:
     return readj(root, hits[-1], {}) if hits else {}
 
 
+# ------------------------------------------------------------------ hard rule-breakers
+
+CODE_ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
+HOOK_STATUS, REVIEW_EMAIL = 'hook_status', 'review_email'      # tools/ingest/dispatch.py
+DRAFT, APPROVED, REJECTED = 'draft', 'approved', 'rejected'
+_REPORT = None
+
+
+def report_mod():
+    """round_report.py, loaded by path like batch.py."""
+    global _REPORT
+    if _REPORT is None:
+        spec = importlib.util.spec_from_file_location('batch_cursor_round_report', os.path.join(HERE, 'round_report.py'))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _REPORT = mod
+    return _REPORT
+
+
+def attio_client(root: str, dry_run: bool):
+    """tools.ingest.attio with the key batch.py's environment holds (Cursor
+    secrets or .env). Tests replace this."""
+    if CODE_ROOT not in sys.path:
+        sys.path.insert(0, CODE_ROOT)
+    from tools.ingest.attio import Attio
+    return Attio(api_key=batch_mod(root).env().get('ATTIO_API_KEY'), dry_run=dry_run)
+
+
+def attio_value(record: dict | None, slug: str):
+    """tools.ingest.attio.Attio.value: the first value of an attribute."""
+    entries = ((record or {}).get('values') or {}).get(slug) or []
+    first = entries[0] if entries and isinstance(entries[0], dict) else {}
+    return (first.get('value') or (first.get('option') or {}).get('title') or first.get('full_name')
+            or first.get('domain') or first.get('email_address'))
+
+
+def reject_rule_breakers(rs: dict, root: str, apply: bool = True, as_of=None) -> dict:
+    """Runbook steps 6-7 in code: before Luka approves, every hard-rule hit
+    round_report finds (rule_breakers: listing gone or not theirs, listing
+    over 70 days, senior/nonprofit housing, person left the firm) whose
+    email draft is in his Attio review gets hook_status=rejected. Only that
+    field, only draft -> rejected: an approved one (Luka's own click) is
+    left and listed, an already rejected one skipped, and nothing else in
+    Attio is touched. Read back after the write. approve_drafts.py then
+    never flips them and dispatch holds them as push:review_rejected
+    (LUKA_HOLDS). Every run is appended to
+    tools/ingest/runs/<T>-<L>-rule-rejects.json. Returns (and sets)
+    rs['rule_rejects']: status done | dry | failed. Never raises; the caller
+    saves the round state."""
+    L = rs['label']
+    rec = {'status': 'failed', 'at': now(), 'applied': apply, 'hits': 0, 'drafts': 0, 'by_id': {}, 'log': None,
+           'error': None}
+    changes: list[dict] = []
+    hits: list[dict] = []
+    try:
+        hits = report_mod().rule_breakers(rs, root, as_of)
+        drafts = list({h['record_id']: h for h in hits if h.get('draft')}.values())
+        rec.update(hits=len(hits), drafts=len(drafts))
+        ok = True
+        if drafts:
+            reader, writer = attio_client(root, True), attio_client(root, not apply)
+            before = reader.by_ids('people', [h['record_id'] for h in drafts])
+            flipped = []
+            for h in drafts:
+                rid, r = h['record_id'], before.get(h['record_id'])
+                st = attio_value(r, HOOK_STATUS)
+                if r is None:
+                    out = 'no such Attio person'
+                elif st == REJECTED:
+                    out = 'already rejected in Attio'
+                elif st == APPROVED:
+                    out = 'approved in Attio by Luka: left as is, Luka decides'
+                elif not attio_value(r, REVIEW_EMAIL):
+                    out = 'no review email in Attio: nothing to reject'
+                else:
+                    writer.merge('people', rid, {HOOK_STATUS: REJECTED})
+                    flipped.append(rid)
+                    out = 'would reject (dry run)' if not apply else None
+                rec['by_id'][rid] = out
+                changes.append({'record_id': rid, 'name': h.get('name'), 'batch': h.get('B'), 'rule': h.get('rule'),
+                                'evidence': h.get('evidence'), 'before': st})
+            if apply and flipped:
+                after = reader.by_ids('people', flipped)
+                for rid in flipped:
+                    got = attio_value(after.get(rid), HOOK_STATUS)
+                    rec['by_id'][rid] = ('rejected in Attio (hook_status draft -> rejected)' if got == REJECTED
+                                         else f'NOT rejected: read back hook_status {got!r}; reject it in Attio')
+                    ok = ok and got == REJECTED
+            for c in changes:
+                c['outcome'] = rec['by_id'][c['record_id']]
+        rec['status'] = ('done' if ok else 'failed') if apply else 'dry'
+    except Exception as e:  # noqa: BLE001 - recorded: the report says so and dispatch --apply refuses
+        rec['error'] = f'{type(e).__name__}: {str(e)[:300]}'
+    if hits and apply:
+        rec['log'] = rule_log(root, L, {'at': rec['at'], 'status': rec['status'], 'error': rec['error'],
+                                        'hits': hits, 'changes': changes})
+    rs['rule_rejects'] = rec
+    return rec
+
+
+def rule_log(root: str, L: str, run_rec: dict) -> str | None:
+    """Append this run to tools/ingest/runs/<T>-<L>-rule-rejects.json (read
+    first, then replaced whole by a temp file: never a truncating write)."""
+    rel = f'tools/ingest/runs/{now()[:10]}-{L}-rule-rejects.json'
+    path = os.path.join(root, rel)
+    try:
+        doc = readj(root, rel, {}) or {}
+        doc = {'label': L, 'what': 'hard rule-breakers set to hook_status=rejected before approval '
+                                   '(round_dispatch.reject_rule_breakers)', 'runs': list(doc.get('runs') or []) + [run_rec]}
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path + '.tmp', 'w') as f:
+            json.dump(doc, f, indent=1, default=str)
+        os.replace(path + '.tmp', path)
+        return rel
+    except OSError as e:
+        print(f'rule-rejects log not written ({type(e).__name__}: {e})')
+        return None
+
+
 # ------------------------------------------------------------------ approval
 
 APPROVAL_LINE = re.compile(
@@ -165,6 +293,13 @@ APPROVAL_LINE = re.compile(
 # Words that hold or negate: fail closed and ask for a clean approval.
 NEGATION = re.compile(r"\b(not|no|never|hold|holding|wait|except|exclude|excluding|skip|stop|cancel|pause|"
                       r"don'?t|dont)\b|n['’]t\b", re.I)
+# A "no" that approves: "approved, no changes" (10-15 parity audit: it was
+# refused). Only "no" + one of these nouns is lifted out before the negation
+# scan, so "no, changes needed", "no changes to b1, hold b2" and "not
+# approved" are still refused by the words around them.
+APPROVING_NO = re.compile(r"\bno\s+(?:further\s+|more\s+|other\s+)?(?:changes?|edits?|notes?|comments?|tweaks?|"
+                          r"corrections?|fixes|issues?|problems?|concerns?|objections?|feedback)\b(?:\s+(?:needed|"
+                          r"required|from me))?", re.I)
 
 
 def approval_batches(text: str | None, L: str) -> list[str] | None:
@@ -199,7 +334,7 @@ def refuse_approval(text: str | None, L: str, batches: list[str] | None = None) 
     if batches is not None and sorted(set(batches)) != sorted(set(named)):
         return (f"--batches {','.join(batches)} is not the list Luka approved ({','.join(named)}); "
                 f"pass exactly that list")
-    hit = NEGATION.search(t[m.end('label'):])
+    hit = NEGATION.search(APPROVING_NO.sub(' ', t[m.end('label'):]))
     if hit:
         return (f'his words contain "{hit.group(0)}": a hold or a negation is not a clean approval; '
                 'ask Luka which batches go')
@@ -432,6 +567,17 @@ def dispatch(rs: dict, save, batches: list[str], apply: bool, approval: str | No
         if not got:
             print('REFUSED: another dispatch is running on this machine; wait for it to finish')
             return 1
+        if apply and (rs.get('rule_rejects') or {}).get('status') != 'done':
+            # Normally done when the report was drafted; a failed or missing run is
+            # retried here, before approve_drafts.py can flip a rule-breaker.
+            rr = reject_rule_breakers(rs, root)
+            save(rs)
+            if rr['status'] != 'done':
+                print(f"REFUSED: the hard rule-breakers are not all rejected in Attio ({rr.get('error') or 'see '}"
+                      f"{rr.get('log') or ''}): reject them in Attio, then run dispatch again")
+                return 1
+            print(f"hard rule-breakers: {rr['hits']} found, {rr['drafts']} with a draft, all rejected or left "
+                  f"for Luka" + (f" ({rr['log']})" if rr.get('log') else ''))
         # Every approval line is kept; the batches approved so far are their
         # union (Luka can approve b3 later, in its own line).
         ap = rs.get('approval') or {}

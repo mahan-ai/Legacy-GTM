@@ -6,10 +6,39 @@ messages and from files on `main` — never from memory.
 
 ## 1. Before launching
 
-- **One round at a time, across BOTH systems.** Never launch a Cursor round while a
-  Claude Code round or dispatch is running on the box, and never while another Cursor
-  round is still open (no `WAITING FOR APPROVAL` / `DISPATCHED` / `STOPPED` yet).
 - `git pull` and read what's new on `main` since you last looked.
+- **One round at a time, across BOTH systems** (Claude Code `loop-*` rounds on the box
+  or the laptop, Cursor `cursor-*` rounds). Read the planner sheet's **Batches** tab. A
+  batch whose Status is not **Sent** or **Failed** and whose Updated time is in the last
+  12 hours means a round is open:
+  - Picking accounts, Finding people, Saving to CRM, Finding emails & research, Writing
+    emails, Sending: a round is running on one of the systems. Don't launch; wait.
+  - Waiting for you: a round is in Luka's review. Launch only on his explicit go.
+  - Stalled: tell Luka; don't launch.
+
+  Also never launch while a Cursor round agent you started has not yet ended on
+  `WAITING FOR APPROVAL`, `DISPATCHED` or `STOPPED`. Older rows that never reached Sent
+  or Failed are leftover test batches, not open rounds (on 10-15: `loop-oct10t-b1`,
+  `cursor-oct13r-b1`, `cursor-oct13r3-b3`). The full rule is
+  `context/process/batch-runbook.md`, "Before the round" step 2.
+- **No second round the same day without Luka's explicit go.** Real email sending
+  capacity is the ceiling, and follow-ups use it too: read it in the newest dispatch
+  report on main, `tools/ingest/runs/*-dispatch*.json`, field
+  `report.capacity.daily_send_capacity` (mailboxes on live campaigns only).
+- **`<PT>` (plan_today) is a date with P on the planner sheet for email AND LinkedIn**:
+  its column on the month tab has a planned (P) number in the email rows (3–6) and the
+  LinkedIn rows (10–13). An empty column is zero demand: the round would pay for pick,
+  people search and bank, then plan nothing. If today has no P, ask Luka which date to
+  use (on 10-09 he chose "copy Oct 6"). Never guess. The round checks this itself before
+  anything is paid: a prepare that stops with "no P for <date>" means ask Luka which date,
+  then launch a NEW round (new label) with that plan_today.
+- **A round with a LinkedIn batch** (b1 always is): the agent's check reads the engine's
+  kill switch and live campaigns, but it cannot read the engine's `dryRun` flag. Before
+  launching, the laptop or box Claude Code session confirms `control:status` shows
+  `dryRun: false`, `paused: false` (runbook "Before the round" step 5). On 10-15 it did.
+- **Before you list anything as "needs your call" for Luka**, check whether it is
+  already decided or fixed: `git log`, `context/process/decisions.md` and
+  `context/process/loop-ledger.md`.
 
 ## 2. Launch ONE Cursor cloud agent
 
@@ -21,8 +50,10 @@ Launch text (fill in the label, batches, and dates):
 > Follow `context/process/workflows/batch-cursor/AGENT-round.md`. Round label `<L>`,
 > batches b1,b2,b3,b4, today `<T>`, plan_today `<PT>`.
 
-Labels must be new — never reuse one. Pattern used in this repo: `cursor-<mon><day><letter>`,
-e.g. `cursor-oct14a`, then `cursor-oct14b` for the next one that day.
+Labels must be new — never reuse one — and must start with `cursor-`: the Batches tab
+shows only `loop-` and `cursor-` labels, so any other label never reaches Luka's sheet.
+Pattern: `cursor-<mon><day><letter>`, e.g. `cursor-oct14a`, then `cursor-oct14b` for the
+next one that day.
 
 ## 3. While it runs
 
@@ -43,8 +74,20 @@ You are woken automatically when the agent's turn ends — you never poll it.
 
 ## 4. On `WAITING FOR APPROVAL`
 
-Send Luka: the agent's headline, its bars table, the report path, and a link to the
-Attio "To approve" view.
+Send Luka, from the agent's reply, in this order, word for word (never summarised):
+
+1. any vendor-health red lines (a paid vendor with zero finds, refusals or errors) at the
+   very top
+2. the **Hold these before approving** block: the four hard rule-breakers are already
+   rejected in Attio by the round's code (it says which, and any it could not reject); the
+   research flags and output-check hits it lists are for Luka to hold before he approves
+3. the headline and the bars table
+4. the **Listing groups (round)** and **Plan by campaign (round)** tables: every batch
+   report ends with these two, on both systems
+5. the report path, and a link to the Attio "To approve" view
+
+If the agent's reply is missing one of these, take it from the round report on `main`
+(after a `git pull`). Never write one from memory.
 
 ## 5. Relaying Luka's approval
 
@@ -58,14 +101,20 @@ verbatim:
 - List **exactly** the batches Luka approved. If he holds or excludes any ("all but b3",
   "hold b2"), list only the others. If you can't tell which batches he means, ask him;
   never guess.
-- Keep the line's shape exactly: `round.py` refuses anything else, and it also refuses
-  words like "not", "hold", "except" or "wait" inside his quote. If the agent ends with
+- Keep the line's shape exactly: `round.py` refuses anything else, and it refuses a quote
+  that holds or negates ("hold b2", "not approved", "no, changes needed", "except", "wait").
+  "approved, no changes" and "no edits needed" pass. If dispatch refuses with "the hard
+  rule-breakers are not all rejected", tell Luka verbatim; it re-runs once Attio is
+  reachable. If the agent ends with
   `STOPPED` after such a refusal, ask Luka for a clean approval and relay that.
 
 ## 6. On `DISPATCHED`
 
-Report to Luka: pushed/held counts per batch, and the writeback result. With the
-`GSHEETS_*` secrets below, the agent writes the planner sheet itself. Only if it says
+Report to Luka: pushed/held counts per batch, the writeback result, and every `[agent]`
+line of the dispatch gate the agent relays, word for word. That includes any `Draft
+campaigns: ... Tell Luka they need his go to activate: ...` line: those leads wait in a
+Draft campaign and are never sent until Luka activates it (dispatch never activates; the
+Claude Code side asks the same). With the `GSHEETS_*` secrets below, the agent writes the planner sheet itself. Only if it says
 writeback was REFUSED (no sheet helper on the VM) does the box or the laptop run it; don't
 try to run it yourself.
 
@@ -75,8 +124,16 @@ Report the agent's error to Luka verbatim. Don't try to fix it yourself.
 
 ## Status, any time Luka asks
 
-Never poll for this proactively. When Luka asks for status, read it from either:
-- the agent's last message in this conversation, or
+Never poll for this proactively. When Luka asks for status, read it from any of:
+- the agent's last message in this conversation
+- the planner sheet's **Batches** tab: one row per batch, both systems. **Status** is the
+  batch's stage (Picking accounts → Finding people → Saving to CRM → Finding emails &
+  research → Writing emails → Waiting for you → Sending → Sent; or Stalled, nothing new
+  for 3 hours, or Failed, with the reason) and **Progress** is how far inside that stage
+  ("12 of 25 accounts", "email round 2 of 6"). The round syncs it itself, at most once per
+  120 seconds plus one trailing sync, so it can lag about two minutes. The same sync
+  rebuilds the **Daily** tab (one row per day; the Prospecting dashboard reads only it).
+  Never edit either tab.
 - the round state file on `main` after a `git pull`
   (`tools/planner/runs/<D>-<L>-round-state.json`: `runs`, `dispatch`, `writeback`) and
   each batch's `tools/planner/runs/<D>-<L>-bN-cursor-state.json` (`current`, `stages`).

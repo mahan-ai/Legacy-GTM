@@ -54,7 +54,7 @@ batch:
     "name": "listing_name", "value": "221 Lime St", "source_url": "https://www.zillow.com/homes/...",
     "found_at": "2026-10-05", "expires_at": "2026-10-07", "evidence": "Listed for rent 7/22/2026; on firm feed today"},
    {"scope": "account", "account_id": "...", "domain": "texasbmg.com",
-    "name": "listing_days", "value": "75", "source_url": "...", "found_at": "2026-10-05",
+    "name": "listing_days", "value": "44", "source_url": "...", "found_at": "2026-10-05",
     "expires_at": "2026-10-07", "evidence": "today minus latest Listed-for-rent row"}
  ]}
 ```

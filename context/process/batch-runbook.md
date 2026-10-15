@@ -26,8 +26,13 @@ batches" to dispatched, of which Luka's review is the only human step.
 - **Approval:** Luka approves every personalised email ("approved" /
   "approved all" means flip every draft to approved). LinkedIn needs no
   separate approval: the judge's pass is the approval (2026-10-09).
+- **Two batch systems, one round at a time.** Cursor cloud agents run the
+  same rounds on the same tools (`context/process/workflows/batch-cursor/`,
+  labels `cursor-*`; Luka, 2026-10-13: keep both). Never pick while a round
+  of either system is open (Before the round, step 2), and never run a
+  second round the same day without Luka's explicit go.
 - **Dispatch** runs one batch at a time, from the main session, never from a
-  workflow agent.
+  workflow agent, and never while the other system is dispatching.
 - **Never:** deploy gtm-ingest / gtm-reply-agent (gtm-hub-78 owns deploys);
   print or commit `.env` keys; buy a recurring vendor subscription.
 - **Reporting:** every batch report ends with the listing-groups table and
@@ -37,18 +42,37 @@ batches" to dispatched, of which Luka's review is the only human step.
 ## Before the round (10 minutes)
 
 1. `git pull` and read `context/history/status.md`.
-2. **Daily review** — `python3 -m tools.planner.daily_review`. Read vendor health
+2. **No round open on either system.** Read the planner sheet's **Batches**
+   tab (or run `context/process/workflows/batch/batch_log.py sync` with no
+   `--apply`: it prints every row and writes nothing). Both systems sync it
+   at every stage, so it is the one view of both. A batch, `loop-*` or
+   `cursor-*`, whose Status is not **Sent** or **Failed** and whose Updated
+   time is in the last 12 hours means a round is open:
+   - Picking accounts, Finding people, Saving to CRM, Finding emails &
+     research, Writing emails, Sending: a round is running. Wait.
+   - Waiting for you: a round is in Luka's review. Start another only on his
+     explicit go (the second-round rule above).
+   - Stalled: tell Luka, never pick past it.
+
+   Older rows that never reached Sent or Failed are leftover test batches,
+   not open rounds (on 10-15: `loop-oct10t-b1`, `cursor-oct13r-b1`,
+   `cursor-oct13r3-b3`). A Cursor round's own state is
+   `tools/planner/runs/<PD>-<label>-round-state.json` on main.
+3. **Daily review** — `python3 -m tools.planner.daily_review`. Read vendor health
    first. A paid vendor with zero finds or any errors goes to the top of your
-   message to Luka. Check InboxKit/Smartlead capacity.
-3. **The planner sheet** (Oct 2026 tab): today's column needs a planned (P)
+   message to Luka. Check InboxKit/Smartlead capacity: the newest dispatch
+   report (`tools/ingest/runs/*-dispatch*.json`) has
+   `report.capacity.daily_send_capacity`, the most the mailboxes on live
+   campaigns can send in a day. Follow-ups use it too.
+4. **The planner sheet** (Oct 2026 tab): today's column needs a planned (P)
    number for email (rows 3–6) *and* LinkedIn (rows 10–13). If today has none,
    ask Luka. Pass `plan_today` = a date that has P (on 10-09 he chose "copy
    Oct 6").
-4. **Completion sweep, once per round** (the workflows skip it):
+5. **Completion sweep, once per round** (the workflows skip it):
    `python3 -m tools.ingest.sweep_completed --apply`.
-5. **LinkedIn engine:** `cd tools/linkedin && npx convex run control:status '{"now":<ms>}'`.
+6. **LinkedIn engine:** `cd tools/linkedin && npx convex run control:status '{"now":<ms>}'`.
    Check `dryRun=false`, two seats live, nothing paused.
-6. Coordinate: other sessions edit the same repo. Commit only your own files
+7. Coordinate: other sessions edit the same repo. Commit only your own files
    and never `git add -A`.
 
 ## The round, step by step
@@ -60,7 +84,7 @@ the finder refuses a reused one.
 
 | # | Step | Command | Time | Parallel? |
 |---|---|---|---|---|
-| 1 | Pick + pre-check + pin | `python3 context/process/workflows/batch/pick.py --label $L --batches $B --apply` | 5 min | one job |
+| 1 | Pick + pre-check + pin + push | `python3 context/process/workflows/batch/pick.py --label $L --batches $B --apply` | 5 min | one job |
 | 2 | Finder, all accounts | `context/process/workflows/batch/find.sh tools/planner/runs/$PD-$L-find.txt` | 16 min | 8 accounts at a time |
 | 3 | Bank, all batches at once | `python3 context/process/workflows/batch/bank.py tools/planner/runs/$PD-$L-find.txt --apply` | 15–20 min | one job (one CRM load) |
 | 4 | Workflows, one per batch | Workflow `batch-to-review-v5.js` (args below) | 50–90 min | all batches in parallel |
@@ -161,6 +185,11 @@ on different machines use to keep the newest row. Then `batch_log.py verify`.
 - The tab is the same on every machine: committed run files are timed
   by their commit, sends are credited by the dispatch reports' own
   timestamps, and times print in UK time.
+- **The Daily tab** (2026-10-15): the same sync rebuilds it, one row per day
+  (contacted, sent, accounts used and left, new conversations). It is the
+  Prospecting dashboard's only source; never edit it by hand. Only the
+  laptop or the box can create it if it goes missing: the Cursor sheet
+  helper can't add a tab.
 
 ### Step 1 — pick
 
@@ -172,10 +201,19 @@ on different machines use to keep the newest row. Then `batch_log.py verify`.
 - Writes one cohort file per batch: `tools/planner/runs/$PD-$L-bN-cohort.txt`.
 - Writes the finder job list: `$PD-$L-find.txt`.
 - Writes the pool counts for the dashboard: `tools/planner/runs/<today>-$L-pool.json`
-  (In-ICP and never-picked accounts). Commit it with the cohorts.
+  (In-ICP and never-picked accounts).
 - With `--apply`, the candidates file `$PD-$L-candidates.json` also names the
   round's batches and when the pick started (the Batches tab shows them as
-  Picking accounts until their cohorts exist). Commit it with the cohorts too.
+  Picking accounts until their cohorts exist).
+- **The pick reaches GitHub before the people search** (coexistence rule 2,
+  DESIGN-v3): right after `--apply`, `pick.py` commits and pushes the pick's
+  files itself: the cohort files, `$PD-$L-find.txt`, `$PD-$L-candidates.json`,
+  the pool json and the pre-check reports (the set Cursor's `round.py`
+  pushes). The other system's `pick.py` skips only accounts it can see on
+  main. Read its `git:` line before step 2: `git: pick files committed and
+  pushed to main` is the go. `!!! PICK FILES NOT ON GITHUB` lists the files:
+  commit and push exactly those yourself before `find.sh`, never
+  `git add -A`. It commits only from a checkout on `main`.
 - A `pick.py --apply` that died before the cohorts were pinned (for example
   the pre-check failed) leaves its batches on Picking accounts, then
   Stalled: re-run it with the same `--label` and `--batches` (it rewrites
@@ -189,7 +227,7 @@ on different machines use to keep the newest row. Then `batch_log.py verify`.
 - One shell job runs the finder for every account of every batch, 8 at a time.
 - Do not let workflow agents run the finder in parallel batches. On 10-09 they
   shared scratch files and searched each other's domains.
-- Cap: $0.50 per account. Full depth is about $0.15–0.20.
+- Cap: $0.60 per account (`find.sh`). Full depth is about $0.15–0.20.
 - Failed accounts (usually a network drop): re-run them with a new label,
   for example `$L-bN-find2-<slug>`. `bank.py` picks up the newest report.
 
@@ -271,24 +309,75 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
 
 ### Steps 6–7 — review and approval
 
+**Before you send the report, check every batch against the bars and run
+the five output checks.** These are the same bars and checks the Cursor
+system computes in code (`batch-cursor/round_report.py`), so the two
+systems' rounds compare like for like.
+
+| Measure (per 25-account batch) | Bar | 10-09 range |
+|---|---|---|
+| Accounts | 25 = 12 at 51–250 + 13 at 11–50, all pre-checked, none used before | — |
+| Target-role people banked | ≥ 190 | 193–250 |
+| Picks in the final plan | ≥ 48 | 49–59 |
+| Email picks with a verified email | ≥ 38 | 41–44 (b17: 29, Prospeo errors) |
+| Personalised emails rendered for review (with an address) | ≥ 20 | 19–31 |
+| Vendor spend | ≤ $4.50 | $1.25–5.34 |
+| LinkedIn picks (the LinkedIn batch only) | 4–12 | 4–11 |
+| After approval: emails pushed | ≥ 35 | 32–47 |
+
+If a batch misses a bar, say which one and why, with evidence from its run
+reports. Don't paper over it.
+
+Output checks. List every hit, with the person and the file it is in:
+
+1. **Greeting names.** No greeting name may be one letter or an initial.
+   The code greets "C David Barton" as David and holds a person with no
+   usable first name as `preflight:no_first_name`; list every such hold.
+2. **Email domains.** Every pick whose email domain differs from the
+   account's domain, with both domains. Luka decides. (A foreign country
+   domain is already rejected.)
+3. **No review row without an email address.** The render stops them as
+   `review:no_email`; report the count (0 rendered expected).
+4. **Out-of-ICP accounts**, with evidence: every account the research or the
+   judge held as outside the ICP or commercial only. Mixed commercial and
+   residential is **In**. Pure office, retail or industrial, HOA-only,
+   short-term rentals, housing authorities, nonprofit housing and senior
+   living are **Out**. Never change `icp_status` yourself; Luka decides.
+5. **Copy rules.** Every opener and hook follows `.claude/skills/human-copy`
+   and `.claude/skills/outreach-hooks`: no em or en dashes, no "I came across
+   / saw / noticed", no explaining their business to them, a clear ask where
+   the template requires one.
+
 - Send Luka the batch report:
+  - first line: `System: Claude Code v5`, so it compares with the Cursor
+    round reports (DESIGN-v3 coexistence rule 6)
   - per-batch numbers: accounts, people found, picks, with email, rendered,
-    spend
+    spend, and every bar missed
+  - every output-check hit, and anything held, with the reason
   - the listing-groups table and the plan-by-campaign table
-  - anything held, with the reason
 - Before he approves, reject hard rule-breakers: listing gone or not theirs,
   listing over 70 days, senior/nonprofit housing, person left the firm.
   Set those to `hook_status=rejected`.
 - "Approved" → run `approve_drafts.py`. It flips only drafts that are still
-  drafts, then reads them back.
+  drafts, then reads them back. When the approval reaches you through
+  someone else (Grok on the box), pass Grok's relay line verbatim as
+  `--approval '<line>'` (format in the box prompt §5.1, the same line Cursor's
+  dispatch requires). It prints `REFUSED` and approves nothing when the line
+  holds or negates, names another round, or lists other batches.
 
 ### Steps 8–9 — dispatch and record
 
 - Run `DRY_ONLY=1 dispatch.sh ...` first and check every dry run:
   - Smartlead is the provider
-  - campaigns are Active
+  - campaigns are Active, or Draft with the pre-flight flag
+    `preflight:draft_needs_activation`: the leads wait in the Draft until it
+    is activated, and dispatch never activates. Tell Luka by name which Draft
+    campaigns need his go (Cursor's dispatch gate passes the same Drafts and
+    asks the same, `round_dispatch.py`). Any other non-Active campaign: stop.
   - one campaign per person
   - the push count is what was approved
+- **One dispatch at a time across both systems:** before the apply, check
+  the Batches tab again. No batch of the other system may show **Sending**.
 - Then run `dispatch.sh` as ONE background job from the main session.
 - Per batch, it does a dry run first, then `--apply`. It retries once, only if
   no report was written.
@@ -332,11 +421,13 @@ openers 17–24, find 2–15, bank 7–18. Listings and contact are the long pol
 
 **Speed-ups you can use without asking (orchestration only):**
 
-- **Overlap rounds.** When round N's workflows start, run steps 1–3 for round
-  N+1 at once. They touch different accounts: pick excludes round N's pinned
-  cohorts. This saves ~40 min per extra round. Do not start a second set of
-  workflows until the first set has frozen its final plans. Four batches
-  already queue on the plan lock.
+- **No overlapping rounds** (this was a speed-up until the two systems ran
+  side by side). Round N+1 waits until no round is open on either system
+  (Before the round, step 2), and a second round the same day needs Luka's
+  explicit go. Two rounds planning at once
+  each read the same P minus E and overshoot it (61 LinkedIn picks against
+  12 on 10-09), and parallel picks chose the same accounts four times on
+  10-13.
 - **Queue LinkedIn per batch as each workflow finishes.** Don't wait for all four.
 - **Ask Luka to approve batch by batch** when he is around. Dispatch can then
   start on the first batch while the others still run.
@@ -379,6 +470,7 @@ openers 17–24, find 2–15, bank 7–18. Listings and contact are the long pol
 | What | Where |
 |---|---|
 | Scripts for steps 1–9 | `context/process/workflows/batch/` |
+| The Cursor system (same tools, `cursor-*` rounds) | `context/process/workflows/batch-cursor/README.md`, `prompt-for-grok-round.md`, `AGENT-round.md` |
 | Cohorts, plans, routing (per batch) | `tools/planner/runs/$PD-<batch>-*` |
 | Finder reports + combined CSVs | `tools/finder/runs/` |
 | Bank, dispatch reports; approved and LinkedIn-queued markers | `tools/ingest/runs/` |

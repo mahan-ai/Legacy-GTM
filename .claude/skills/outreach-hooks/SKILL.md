@@ -31,6 +31,11 @@ different lane. Never fake intimacy on thin data.
 
 No artifact → tier down. A blank hook beats a fake one.
 
+**Business-only sources (Luka, 2026-10-10).** Never build a hook or opener on
+religion, family or age. The artifact is about their work; a hook already
+built on one of these gets redone from a business source (or the no-artifact
+form), never sent. Two LinkedIn openers were redone this way on 10-10.
+
 ## Anatomy of a hook (in order)
 
 ```
@@ -184,6 +189,12 @@ their about page, company LinkedIn page) are LAST RESORT, and even then the
 sentence avoids the company name. People's first names, places, buildings,
 projects, publications are all fine. "Your firm / the shop / a family run
 outfit" replaces the name.
+Anywhere else in an email where the firm is named, it's the short name people
+say ("leasing at Atrium"), never the full one ("Atrium Management Company")
+(Luka, 2026-10-12: "PLEASE NEVER USE THE ENTIRE COMPANIES NAME!!!").
+Problem first (Luka, 2026-10-12): after the hook, the email names the reader's
+persona-specific problem, then our solution, then the ask. Never solution-only.
+The persona map lives in `human-copy` rule 13.
 
 ## Invite — approved forms
 

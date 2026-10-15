@@ -1,3 +1,28 @@
+# AGENTS.md
+
+gtm-hub is Nairon AI's shared go-to-market repo. The full guide for agents is
+`CLAUDE.md` at the repo root; this file holds the rules every agent here must
+follow, for tools (Cursor) that load AGENTS.md and may not load CLAUDE.md.
+
+## Rules for every agent here
+
+- Everything is dry-run by default; `--apply` is the only thing that writes.
+- Never print or commit `.env` values or Unipile links.
+- Never run `tools.ingest.fleet_order` with `--apply` (non-refundable spend).
+- Dispatch runs one batch at a time, from the main session. There are two
+  batch systems (Claude Code `loop-*` rounds, Cursor `cursor-*` rounds): never
+  dispatch while the other one is dispatching.
+- Never `git add -A`; commit only your own files.
+
+## Batch rounds on Cursor
+
+- Grok Bot's prompt: `context/process/workflows/batch-cursor/prompt-for-grok-round.md`.
+- The round agent's procedure: `context/process/workflows/batch-cursor/AGENT-round.md`.
+- One round at a time across both systems: the check is in
+  `prompt-for-grok-round.md` §1 (the planner sheet's Batches tab).
+- `AGENT.md` and `prompt-for-grok.md` in that folder are the superseded v1
+  single-batch design: never use them for a round.
+
 <!-- convex-ai-start -->
 
 This project uses [Convex](https://convex.dev) as its backend.

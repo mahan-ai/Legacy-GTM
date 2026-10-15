@@ -112,7 +112,8 @@ The provenance IS the opener; the story follows; the invite lands.
 9. Match the pitch to the level. Savings/ROI copy is for L3/L4 buyers. L2s
    (leasing managers, maintenance supervisors) want to run their people
    better, not save the company money. Wrong level = re-target the campaign.
-10. **Never explain their own business to them.** "Often a listing sits
+10. **Never explain their own business to them** (problem-first, rule 13, is
+   not a lecture: name THEIR problem in one line or ask it). "Often a listing sits
    because renters don't hear back fast enough" = arrogant, it assumes they
    don't know (Luka, 2026-10-05). No diagnoses of why their problem happens,
    no "most firms...", no "here's how leasing works". Allowed instead: a
@@ -125,6 +126,35 @@ The provenance IS the opener; the story follows; the invite lands.
    the Atlanta apartment operator, booked 40% of its tours with an ai
    assistant that answered every call." No "a case study shows", no vendor
    or publisher name.
+12. **Never a company's full name, in any email.** "Would Adam Wonus be the
+   one who runs leasing at Atrium Management Company?" got "PLEASE NEVER USE
+   THE ENTIRE COMPANIES NAME!!! THIS SHOULD BE just 'leasing at Atrium'"
+   (Luka, 2026-10-12). Say the name people say: "Atrium", "Pure", "Burton
+   Carol", never "Atrium Management Company", "Pure Real Estate Management",
+   "Burton Carol Management (formerly Consolidated Mgmt)".
+
+13. **Problem first, then the solution (Luka, 2026-10-12).** "here we need
+   to lead with the problem. then offer our solution. just telling them a
+   solution isnt good enough. this should be the case across the board ...
+   also the problem should be perosna specific, not generic." Any email that
+   offers what we do runs: the reader's problem, then our solution, then the
+   ask. Never solution-only. The problem is the one a person in THEIR seat
+   has, never a generic one:
+   - **Leasing agent / leasing consultant (L1):** the phone rings while
+     they're out on a showing, on another call or gone for the day, and that
+     renter calls the next listing.
+   - **Leasing manager (L2):** the team can't cover every call, nights and
+     weekends included, so tours never land on the team's calendar, or
+     someone ends up on phone duty after hours.
+   - **Head of leasing / head of operations (L3):** across all their listings
+     or communities, calls go unanswered after hours and nobody sees how
+     many; covering nights and weekends means more staff.
+   - **C-suite / owner (L4):** units sit empty longer when the inquiries that
+     would fill them come in after hours and nobody answers.
+   Say it in one plain line from their seat, tied to their listing or
+   property when we have one, or as a question. That is not a lecture (rule
+   10): no "most firms...", no "often...", no diagnosis of why it happens, no
+   number we don't have.
 
 ## The AI-tell library (condensed from kompozy.io/brand-voice/banned-words)
 

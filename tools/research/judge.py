@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING
 
 from ..ingest.ledger import LedgerError, Stage  # noqa: F401  (LedgerError: caller's contract)
 from .state import stop_row
-from .write import SALES_RULES
+from .write import SALES_RULES, SKILLS_INSTRUCTION
 
 if TYPE_CHECKING:
     from .state import RunDir
@@ -30,11 +30,6 @@ STAGE = 'judge'
 
 EM_DASH = "\u2014"   # written as the escape so this file never contains one
 _EN_DASH = "\u2013"  # same U+2014/U+2013 check the spec asks for
-
-SKILLS_INSTRUCTION = (
-    "Read ~/.claude/skills/outreach-hooks/SKILL.md and "
-    "~/.claude/skills/human-copy/SKILL.md in full before answering."
-)
 
 _TASK = (
     "Judge specificity, voice and diversity across these ten hooks. Return "

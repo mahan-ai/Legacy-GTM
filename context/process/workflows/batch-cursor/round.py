@@ -41,6 +41,15 @@ log, never a failed step.
 
 `next` exits 0 = run the printed jobs (or: wait for Luka, run dispatch again, done),
 1 = stop and report the error, 3 = call next again, 4 = write the round report.
+
+Parity with the Claude Code runbook (10-15 audit): a new round's label must
+start with cursor- (batch_log.py shows only loop-* and cursor-* rounds on the
+Batches tab); prepare's first step, batch.py check, refuses a plan day with
+no P for email (and LinkedIn with a LinkedIn batch), reads the LinkedIn
+engine and writes the vendor health the report leads with
+(<D>-<L>-preflight.json), all before anything is paid; and before the report
+is drafted the hard rule-breakers' drafts are set to hook_status=rejected
+(round_dispatch.reject_rule_breakers), which the report lists at the top.
 """
 from __future__ import annotations
 
@@ -82,6 +91,7 @@ MAX_PREPARE_LAUNCHES = 3                # a prepare process that keeps dying sto
 FIND_FAIL_SHARE = 0.25                  # more accounts than this with no finder report = a setup problem, not a blip
 FIND_CAP_USD = '0.60'                   # the per-account finder cap find.sh uses
 POLL = 10                               # seconds between checks while next blocks
+LABEL_PREFIX = 'cursor-'                # batch_log.py's Batches tab rows: loop-* (Claude Code) and cursor-* only
 CHILDREN: dict[int, subprocess.Popen] = {}
 
 
@@ -854,6 +864,12 @@ def cmd_init(a) -> int:
             show(rs, *survey(rs))
             print(f'NEXT: run python3 {X}/round.py next')
             return 0
+        if not L.startswith(LABEL_PREFIX):
+            # batch_log.py builds Batches tab rows only for loop- and cursor-
+            # labels: any other round would never show on Luka's sheet.
+            print(f'--label must start with {LABEL_PREFIX} (got {L}): the planner sheet\'s Batches tab shows only '
+                  f'{LABEL_PREFIX}* rounds, e.g. {LABEL_PREFIX}oct15a')
+            return 2
         if not a.force:
             used = label_used(L)
             if used:
@@ -888,6 +904,17 @@ def finish_round(rs: dict, pv: dict, views: list[dict]) -> int:
     rep = rs.setdefault('report', {'status': 'pending', 'path': None})
     drafted = False
     if rep.get('status') in (None, 'pending'):
+        # Runbook steps 6-7: the hard rule-breakers' drafts are rejected before
+        # Luka reads the report (it lists them). Never raises; a failure is in
+        # the report, and dispatch --apply retries it and refuses until it works.
+        try:
+            rr = _lib('round_dispatch').reject_rule_breakers(rs, ROOT)
+            log_event(rs, f"hard rule-breakers: {rr.get('hits')} found, {rr.get('drafts')} drafts, "
+                          f"status {rr.get('status')}" + (f" ({rr['error']})" if rr.get('error') else ''))
+        except Exception as e:  # noqa: BLE001
+            rs['rule_rejects'] = {'status': 'failed', 'error': f'{type(e).__name__}: {e}'[:300], 'at': now()}
+            log_event(rs, f"hard rule-breakers: rejection failed: {rs['rule_rejects']['error']}")
+        save_round(rs)
         try:
             path = _lib('round_report').draft(rs, ROOT)
         except Exception as e:  # noqa: BLE001
@@ -905,6 +932,11 @@ def finish_round(rs: dict, pv: dict, views: list[dict]) -> int:
     if drafted:
         log_sync(rs, background=True)      # after the commit: the whole round shows Waiting for you
     print(f"report draft: {rep['path']}")
+    rr = rs.get('rule_rejects') or {}
+    if rr:
+        print(f"hard rule-breakers: {rr.get('hits', 0)} found, {rr.get('drafts', 0)} with an email draft; rejection "
+              f"{rr.get('status')}" + (f" ({rr.get('error')})" if rr.get('error') else '')
+              + ": the report's 'Hold these before approving' lists them")
     print(f'Fill in the draft (it says what goes where; re-check every number from the files), '
           f'then run: python3 {X}/round.py report --written')
     print('NEXT: write the round report')
@@ -1026,13 +1058,44 @@ def finder_report(b: str, d: str) -> str | None:
     return hits[0] if hits else None
 
 
+def source_failed(b: str, d: str) -> str | None:
+    """Why the account's finder report stopped it as result:source_failed (a
+    vendor refused or was out: Apify, OpenRouter), else None. Such an account
+    has a report, so the no-report count never saw it (audit 2026-10-15)."""
+    p = finder_report(b, d)
+    try:
+        doc = json.load(open(p)) if p else None
+    except (OSError, ValueError):
+        return None
+    for st in (doc or {}).get('stages') or []:
+        for x in (st.get('stopped') or []) if isinstance(st, dict) else []:
+            if isinstance(x, dict) and x.get('reason') == 'result:source_failed':
+                return str(x.get('detail') or 'source failed')[:80]
+    return None
+
+
+def preflight_rel(rs: dict) -> str:
+    """batch.py check's findings (round_report puts the vendor health at the
+    top of the round report)."""
+    return f"{RUNS}/{rs['plan_date']}-{rs['label']}-preflight.json"
+
+
 def step_check(rs: dict) -> dict:
-    cmd = py(BATCH_PY, 'check') + (['--linkedin'] if rs.get('linkedin_batch') else []) \
+    """batch.py check, first of all and before anything is paid: secrets,
+    sheet, P for email (and LinkedIn with a LinkedIn batch) on the plan day,
+    the LinkedIn engine, Apify, Exa, vendor health, git push."""
+    cmd = py(BATCH_PY, 'check', '--plan-today', rs.get('plan_today') or rs['today'], '--out', preflight_rel(rs)) \
+        + (['--linkedin'] if rs.get('linkedin_batch') else []) \
         + (['--sheet-snapshot', rs['sheet_snapshot']] if rs.get('sheet_snapshot') else [])
     code, out = prep_run(rs, cmd)
     if code != 0:
         raise PrepError('batch.py check is not OK (nothing was paid):\n' + tail(out))
-    return {}
+    try:
+        pre = readj(preflight_rel(rs)) or {}
+    except ValueError:
+        pre = {}
+    return {'preflight': preflight_rel(rs) if pre else None,
+            'vendor_flags': len((pre.get('vendor_health') or {}).get('flags') or [])}
 
 
 def step_sweep(rs: dict) -> dict:
@@ -1116,10 +1179,14 @@ def step_find(rs: dict) -> dict:
         if again:
             out['retried'] = retry_finds(rs, again)
         out['failed'] = [f'{b} {d}' for b, d in missing if not finder_report(b, d)]
-    if len(out['failed']) > FIND_FAIL_SHARE * max(1, len(pairs)):
-        raise PrepError(f"{len(out['failed'])} of {len(pairs)} accounts have no finder report after a retry "
-                        f"(a vendor or setup problem, not a blip): {', '.join(out['failed'][:8])}; "
-                        f'see {log_rel(rs)}')
+    # a report that stopped its account as result:source_failed is a vendor failure too
+    out['source_failed'] = [f'{b} {d} ({why})' for b, d in pairs if (why := source_failed(b, d))]
+    bad = len(out['failed']) + len(out['source_failed'])
+    if bad > FIND_FAIL_SHARE * max(1, len(pairs)):
+        raise PrepError(f"{bad} of {len(pairs)} accounts failed the people search after a retry "
+                        f"(no finder report: {len(out['failed'])}, a vendor refused or was out: "
+                        f"{len(out['source_failed'])}; a vendor or setup problem, not a blip): "
+                        f"{', '.join((out['failed'] + out['source_failed'])[:8])}; see {log_rel(rs)}")
     return out
 
 

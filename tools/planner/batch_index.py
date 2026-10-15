@@ -94,12 +94,24 @@ def _as_of_midnight(today: str) -> datetime:
 
 # -------------------------------------------------------------- per-source
 
+# Any run date, not only `--today`: a batch's files carry the date each step
+# ran, and both systems pass the plan day as `--today` (batch.py finish,
+# batch-to-review-v5.js). cursor-oct14a started 23:00Z on 10-13 with plan
+# day 10-14, so its finder files were dated 10-13 and all four index rows
+# read `finder: null` ($9.59 missing). Labels are never reused (the finder
+# refuses a used label), so `<date>-<batch>-` is one batch on any date.
+ANY_DATE = '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+
+
 def _find_docs(root, batch, today) -> list[tuple[str, dict]]:
-    """`tools/finder/runs/<today>-<batch>-find-*.json` — the per-account
+    """`tools/finder/runs/<any date>-<batch>-find-*.json` — the per-account
     find reports. The sibling `-find-*-accounts.csv`/`-people.csv` files
-    never match this glob (wrong extension), so they're never summed in."""
+    never match this glob (wrong extension), so they're never summed in;
+    nor does a team-page `-site-email-facts.json`."""
     out = []
-    for p in _glob(root, f'tools/finder/runs/{today}-{batch}-find-*.json'):
+    for p in _glob(root, f'tools/finder/runs/{ANY_DATE}-{batch}-find-*.json'):
+        if p.endswith('-site-email-facts.json'):
+            continue
         d = _read_json(p)
         if d is not None:
             out.append((p, d))
@@ -265,11 +277,11 @@ def _contact_block(docs: list[tuple[str, dict]]) -> dict | None:
 
 
 def _openers_docs(root, batch, today) -> tuple[list, list, list, list[str]]:
-    """One glob over `<today>-<batch>-openers*-openers-*.json` catches every
+    """One glob over `<any date>-<batch>-openers*-openers-*.json` catches every
     round's ingest/prepare/stamp reports (`-openers-openers-ingest.json`,
     `-openers-b-openers-stamp.json`, ...); classified by their own suffix."""
     ingest, stamp, prepare, paths = [], [], [], []
-    for p in _glob(root, f'tools/research/runs/{today}-{batch}-openers*-openers-*.json'):
+    for p in _glob(root, f'tools/research/runs/{ANY_DATE}-{batch}-openers*-openers-*.json'):
         d = _read_json(p)
         if d is None:
             continue
@@ -299,7 +311,7 @@ def _openers_block(ingest: list, stamp: list, prepare: list) -> dict | None:
 
 def _hooks_docs(root, batch, today) -> tuple[list, list[str]]:
     docs, paths = [], []
-    pattern = os.path.join(root, f'tools/research/runs/{today}-{batch}-hooks*')
+    pattern = os.path.join(root, f'tools/research/runs/{ANY_DATE}-{batch}-hooks*')
     for d in sorted(p for p in glob.glob(pattern) if os.path.isdir(p)):
         path = os.path.normpath(os.path.join(d, 'state.json'))
         doc = _read_json(path)
@@ -385,7 +397,8 @@ def build_row(batch: str, *, plan_date: str, today: str, root: str = '.') -> dic
     review_docs = _review_docs(root, batch)
     run_files += [p for p, _ in review_docs]
 
-    listings_paths = _glob(root, f'tools/research/runs/{today}-{batch}*listings*.json')
+    # `<batch>-listings`, not `<batch>*listings`: b1 must not read b10's.
+    listings_paths = _glob(root, f'tools/research/runs/{ANY_DATE}-{batch}-listings*.json')
     listings_docs = []
     for p in listings_paths:
         d = _read_json(p)
@@ -646,6 +659,34 @@ def selftest() -> list[str]:
                empty['spend_usd'] == {'finder': None, 'contact': None, 'hooks_exa': None, 'total': 0.0},
                failures)
         _check('run_files is empty', empty['run_files'] == [], failures)
+
+        print('a round that crosses UTC midnight (cursor-oct14a, 10-13 23:00Z, plan day 10-14)')
+        mid, run_day, plan_day = 'mid-b1', '2026-01-02', '2026-01-03'
+        _write(os.path.join(root, 'tools/finder/runs', f'{run_day}-{mid}-find-acme-com.json'), {
+            'started': f'{run_day}T23:10:00Z', 'ended': f'{run_day}T23:12:00Z',
+            'cost': {'total_usd': 0.4, 'accounts_searched': 1, 'people': 7}})
+        _write(os.path.join(root, 'tools/finder/runs', f'{plan_day}-{mid}-find-beta-com.json'), {
+            'started': f'{plan_day}T00:10:00Z', 'ended': f'{plan_day}T00:11:00Z',
+            'cost': {'total_usd': 0.2, 'accounts_searched': 1, 'people': 3}})
+        _write(os.path.join(root, 'tools/finder/runs', f'{run_day}-{mid}-find-acme-com-site-email-facts.json'),
+               {'cost': {'total_usd': 9.0}})
+        _write(os.path.join(root, 'tools/research/runs', f'{run_day}-{mid}-openers-openers-prepare.json'), {
+            'started': f'{run_day}T23:30:00Z', 'ended': f'{run_day}T23:30:01Z', 'report': {'prompts': ['p.md']}})
+        _write(os.path.join(root, 'tools/research/runs', f'{run_day}-{mid}-hooks', 'state.json'), {
+            'people': {'x': {'status': 'stamped'}}, 'cost': {'exa_usd': 0.05}})
+        _write(os.path.join(root, 'tools/research/runs', f'{run_day}-{mid}-listings-listings-ingest.json'), {
+            'started': f'{run_day}T23:20:00Z', 'ended': f'{run_day}T23:25:00Z'})
+        _write(os.path.join(root, 'tools/research/runs', f'{run_day}-mid-b10-listings-listings-ingest.json'), {
+            'started': f'{run_day}T01:00:00Z', 'ended': f'{run_day}T09:00:00Z'})
+        row_mid = build_row(mid, plan_date=plan_date, today=plan_day, root=root)
+        _check('finder spend from both run dates (10-13 and 10-14 files), never null',
+               row_mid['finder'] == {'searched_accounts': 2, 'people_found': 10, 'people_per_searched_account': 5.0,
+                                     'spend_usd': 0.6}, failures)
+        _check('a site-email-facts file is no find report', row_mid['spend_usd']['finder'] == 0.6, failures)
+        _check('openers and hooks from the day before the plan day',
+               row_mid['research']['openers'] == {'prompts': 1, 'passed': 0, 'stopped': 0}
+               and row_mid['research']['hooks'] == {'people_by_status': {'stamped': 1}, 'exa_usd': 0.05}, failures)
+        _check('listings from the day before, never b10\'s', row_mid['minutes_by_step']['listings'] == 5.0, failures)
 
         print('append + dedupe')
         index_path = os.path.join(root, 'context/history/batch-index.jsonl')

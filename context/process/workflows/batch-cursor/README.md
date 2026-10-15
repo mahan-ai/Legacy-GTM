@@ -8,8 +8,15 @@ agent per batch (below). Start with `DESIGN-v3.md` for the why, then:
   words>"`, and `--batches` with exactly that list; anything else is REFUSED
 - a lost VM is relaunched only when Cursor shows the agent terminated; `round.py init` then
   needs `--takeover` while the old VM was active in the last 30 minutes
+- **two systems, one round at a time:** the Claude Code system (`batch-runbook.md`,
+  `box-batch-prompt.md`, `workflows/batch/`) runs on the same tools and the same accounts.
+  Never launch while the planner sheet's Batches tab shows a round open on either system
+  (`prompt-for-grok-round.md` §1), and never dispatch while the other system is dispatching
+- writeback and the LinkedIn batch (batch 1) both run on the Cursor VM in v3 (`AGENT-round.md`)
 
-Everything below this point is the v1 single-batch design (still here, not replaced).
+**Everything below this point is the v1 single-batch design: SUPERSEDED, never use it for a
+round.** v1 had each batch pick its own accounts (the 10-13 duplicate picks). Kept for
+history; its setup notes are corrected where they would mislead.
 
 ---
 
@@ -95,13 +102,11 @@ What this fixes:
    - check which plan you're on (old Pro/Ultra pools or The X Subscription)
    - set on-demand to **$0**, so nothing bills past the included pool
 2. **Cloud agent default model:** Grok 4.7, at cursor.com/agents → settings.
-3. **Secrets:** at cursor.com/agents → Secrets, type "environment variable". Add these 12 from
-   the box `.env`:
-   - `ATTIO_API_KEY`, `APIFY_TOKEN`
-   - `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`
-   - `FINDYMAIL_API_KEY`, `PROSPEO_API_KEY`, `ANYMAILFINDER_API_KEY`, `ICYPEAS_API_KEY`, `ENROW_API_KEY`
-   - `EXA_API_KEY`
-   - `SENDING_PROVIDER` (= `smartlead`), `SMARTLEAD_API_KEY`
+3. **Secrets:** at cursor.com/agents → Secrets, type "environment variable": the 15 names
+   listed at the end of `prompt-for-grok-round.md` (Attio, Apify, OpenRouter, the five email
+   finders, Exa, Smartlead, `GSHEETS_*`, `ENGINE_*`). `SENDING_PROVIDER` and
+   `OPENROUTER_MODEL` are settings, not secrets: `batch.py` defaults them (as Secrets they
+   blocked commits on 10-13).
 4. **GitHub:** Cursor already has access to Nairon-AI/gtm-hub (it opened PR #3). The agent
    must be allowed to push to `main`. `batch.py check` tests this.
 5. **Exa MCP is optional:** `exa_cli.py` covers it.
@@ -113,11 +118,13 @@ What this fixes:
 - Take a sheet snapshot where the real gsheets helper works, and push it:
   `batch.py snapshot-sheet --out tools/planner/runs/<date>-<label>-sheet-snapshot.json --month 'Oct 2026'`.
 
-## What it can't do yet
+## What v1 couldn't do (2026-10-13; v3 does the first two)
 
-- **Writeback** (planner sheet E) needs the crm@ login, so it runs on the box or the laptop after dispatch.
-- **LinkedIn** is off (no Convex keys in the cloud).
-- **One batch per agent:** the plan files are shared within a checkout, and a second batch needs its own agent.
+- **Writeback** needed the crm@ login, so it ran on the box or the laptop. v3: the agent runs
+  it with the `GSHEETS_*` oauth helper.
+- **LinkedIn** was off (no engine keys in the cloud). v3: on, in batch 1, with `ENGINE_*`.
+- **One batch per agent:** the plan files are shared within a checkout. v3 runs 4 batches in
+  one agent under the plan lock.
 
 ## How we judge the experiment (against 10-09 and 10-12)
 

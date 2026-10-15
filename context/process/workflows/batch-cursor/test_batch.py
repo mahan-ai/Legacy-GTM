@@ -9,6 +9,7 @@ from __future__ import annotations
 import contextlib
 import fcntl
 import importlib.util
+import io
 import json
 import multiprocessing
 import os
@@ -1016,6 +1017,183 @@ def test_sheet_source():
             check('an explicit GSHEETS_BIN wins', batch.env().get('GSHEETS_BIN'), os.path.join(root, 'mine'))
 
 
+# ------------------------------------------------------------------ check (preflight)
+
+def test_apify_concurrency_field():
+    """10-15 parity audit: the check read maxConcurrentActorRuns, a field the
+    limits answer never has, and passed every token (cursor-oct14a log:
+    'concurrent runs limit none', then 'check: OK')."""
+    check('the real field', batch.apify_concurrency({'maxConcurrentActorJobs': 128}), 128)
+    check('the old name still read', batch.apify_concurrency({'maxConcurrentActorRuns': 50}), 50)
+    check('the real field wins', batch.apify_concurrency({'maxConcurrentActorJobs': 5, 'maxConcurrentActorRuns': 99}), 5)
+    check('neither field: None', batch.apify_concurrency({'maxMonthlyUsageUsd': 100}), None)
+    check('not a number: None', batch.apify_concurrency({'maxConcurrentActorJobs': '128'}), None)
+    check('128 is ready', batch.apify_check({'maxConcurrentActorJobs': 128}), ('apify: concurrent runs limit 128', True))
+    check('the floor is 40', (batch.apify_check({'maxConcurrentActorJobs': 40})[1],
+                              batch.apify_check({'maxConcurrentActorJobs': 39})[1]), (True, False))
+    check('a limit-5 token (10-13) is not ready', batch.apify_check({'maxConcurrentActorRuns': 5})[1], False)
+    line, ok = batch.apify_check({})
+    check('no limit in the answer is NOT ready', (ok, 'maxConcurrentActorJobs' in line), (False, True))
+    check('None limits is NOT ready', batch.apify_check(None)[1], False)
+
+
+DEMAND_TAB = [['', 'Oct 14', '', 'Oct 15', '', 'Oct 16', ''], ['', 'P', 'E', 'P', 'E', 'P', 'E'],
+              ['Podcast', '5', '0', '', '', '3', ''], ['Mentorship', '5', '0', '', '', '0', ''],
+              ['Sales', '10', '7', '', '', '12', ''], ['Content advice', '10', '0', '', '', '', ''],
+              ['Total', '30', '7'], [], ['LinkedIn'], ['Podcast LinkedIn', '4', '0', '', '', '', ''],
+              ['Sales LinkedIn', '6', '0', '', '', '0', '']]
+
+
+def demand_sheet():
+    sheet_mod = batch.code_import('tools.planner.sheet')
+    return sheet_mod.FixtureSheet({sheet_mod.DEMAND_RANGE_FMT.format(tab='Oct 2026'): DEMAND_TAB})
+
+
+def test_demand_check():
+    """Runbook 'Before the round' 3: the plan day needs P for email, and for
+    LinkedIn when the round has a LinkedIn batch; a blank or 0 P is
+    demand:no_demand (no P)."""
+    lines, miss, rec = batch.demand_check(demand_sheet(), '2026-10-14', True)
+    check('a day with both: nothing missing', miss, [])
+    check('P read by lane', rec['planned'], {'Email': {'Podcast': 5, 'Mentorship': 5, 'Sales': 10, 'Content advice': 10},
+                                              'LinkedIn': {'Podcast LinkedIn': 4, 'Sales LinkedIn': 6}})
+    check('lines name both channels', [ln.split(':')[0] for ln in lines],
+          ['plan day 2026-10-14, Email', 'plan day 2026-10-14, LinkedIn'])
+    lines, miss, rec = batch.demand_check(demand_sheet(), '2026-10-15', True)
+    check('an empty column: both missing', miss, ['Email', 'LinkedIn'])
+    check('the refusal says ask Luka, never guess', any('ask Luka which date' in ln and 'never guess' in ln
+                                                       for ln in lines), True)
+    lines, miss, rec = batch.demand_check(demand_sheet(), '2026-10-16', True)
+    check('email P but LinkedIn only 0 or blank: LinkedIn missing', miss, ['LinkedIn'])
+    check('a 0 P is no P', rec['planned']['Email'], {'Podcast': 3, 'Sales': 12})
+    check('no LinkedIn batch: LinkedIn not required', batch.demand_check(demand_sheet(), '2026-10-16', False)[1], [])
+    lines, miss, rec = batch.demand_check(demand_sheet(), '2026-10-20', False)
+    check('no column for the day at all', (miss, rec['no_day_column']), (['Email'], True))
+
+
+def test_engine_verdict():
+    """The facade's GET /campaigns: live flags and each seat's governor
+    verdict. dryRun is on no facade route: reported, never guessed."""
+    def camp(cid, seat, live=True, can=True, reason=None):
+        return {'campaignId': cid, 'seatId': seat, 'live': live,
+                'seatCapacity': {'seatId': seat, 'canPace': can, 'reason': reason}}
+    ok = {'campaigns': [camp('li-1', 'luka'), camp('li-2', 'mahan'), camp('li-3', 'filip', live=False, can=False,
+                                                                          reason='govern:seat_halted')]}
+    lines, problems, rec = batch.engine_verdict(ok)
+    check('live campaigns on sending seats: ready', problems, [])
+    check('a halted seat with no live campaign is no problem', rec['seats_sending'], ['luka', 'mahan'])
+    check('dryRun said to be unreadable here', ('dryRun is not readable' in lines[1], rec['dry_run']),
+          (True, 'not readable from the facade'))
+    glob_off = {'campaigns': [camp('li-1', 'luka', can=False, reason='govern:kill_switch_global'),
+                              camp('li-2', 'mahan', can=False, reason='govern:kill_switch_global')]}
+    check('the global kill switch: not ready, said once', batch.engine_verdict(glob_off)[1],
+          ['the global kill switch is on: every seat is paused'])
+    seat_off = {'campaigns': [camp('li-1', 'luka'), camp('li-2', 'mahan', can=False, reason='govern:kill_switch_seat')]}
+    check('a paused seat behind a live campaign: not ready', batch.engine_verdict(seat_off)[1],
+          ['seat mahan behind a live campaign cannot send (govern:kill_switch_seat)'])
+    check('no live campaign: not ready', batch.engine_verdict({'campaigns': [camp('li-1', 'luka', live=False)]})[1],
+          ['no LinkedIn campaign is live'])
+
+
+def test_vendor_health():
+    """The daily review's red flags, run by check: a paid vendor taking calls
+    and finding nothing, and a balance under its floor, lead; a vendor whose
+    key is no batch secret (InboxKit) is left out, not flagged."""
+    with tempfile.TemporaryDirectory() as root:
+        batch.ROOT = root
+        now_ = batch.datetime(2026, 10, 15, 12, 0, tzinfo=batch.timezone.utc)
+        write(root, 'context/history/review-watchlist.json', json.dumps({'balance_floors': {'anymailfinder': 500}}))
+        rows = [{'record_id': f'p{i}', 'outcome': 'not_found',
+                 'vendor_calls': [{'vendor': 'prospeo', 'http_status': 200, 'verdict': 'not_found'}]} for i in range(5)]
+        write(root, 'tools/finder/runs/2026-10-15-x-b1-c1-contact.json', json.dumps(
+            {'started': '2026-10-15T10:00:00Z', 'cost': {'total_usd': 0.1, 'by_kind': {'prospeo_find': 0.1}},
+             'report': {'rows': rows}}))
+        answers = {'credits': (200, {'credits': 900}), 'account-information': (200, {'response': {'remaining_credits': 400}}),
+                   'v5.1/account': (200, {'credits_left': 50}), 'account/info': (200, {'credits': 300}),
+                   'users/me/limits': (200, {'data': {'limits': {'maxMonthlyUsageUsd': 100},
+                                                      'current': {'monthlyUsageUsd': 10}}}),
+                   'api/v1/credits': (200, {'data': {'total_credits': 20, 'total_usage': 5}}),
+                   'acts/': (200, {'data': {'id': 'vulnv'}}), 'actor-runs': (200, {'data': {'items': []}})}
+        seen = []
+
+        def http(method, url, headers, body=None, timeout=20):
+            seen.append(url)
+            key = next(k for k in answers if k in url)
+            status, parsed = answers[key]
+            return status, parsed, None
+        e = {k: 'x' for k in batch.REQUIRED_ENV}
+        vh = batch.vendor_health(e, http=http, now_=now_)
+        check('zero finds flagged', any('Prospeo: 5 calls and 0 finds in the last 24h' in f for f in vh['flags']), True)
+        check('a balance under its floor flagged', any(f.startswith('Anymailfinder: balance') and 'under the 500 floor' in f
+                                                       for f in vh['flags']), True)
+        check('InboxKit never read without its key', any('inboxkit' in u for u in seen), False)
+        check('InboxKit left out, not flagged', (any('InboxKit' in f for f in vh['flags']),
+                                                any('InboxKit' in n for n in vh['notes'])), (False, True))
+        check('the vendor table is the daily review\'s', (vh['table'][0], 'Prospeo' in '\n'.join(vh['table'])),
+              ('```', True))
+
+
+def test_check_writes_the_preflight():
+    """cmd_check end to end with every network call faked: a day with no P
+    is NOT READY and named, the Apify field is the real one, and --out holds
+    the vendor health round_report puts at the top."""
+    import argparse
+    import urllib.request
+
+    class Answer:
+        def __init__(self, body):
+            self.body = json.dumps(body).encode()
+
+        def read(self):
+            return self.body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    calls = []
+
+    def urlopen(req, timeout=30):
+        calls.append(req.full_url)
+        if 'apify' in req.full_url:
+            return Answer({'data': {'limits': {'maxConcurrentActorJobs': 128}}})
+        return Answer({'results': []})
+    envs = dict({k: 'x' for k in batch.REQUIRED_ENV}, SENDING_PROVIDER='smartlead', ENGINE_URL='u',
+                ENGINE_FACADE_KEY='k', GSHEETS_BIN=None, GSHEETS_REFRESH_TOKEN=None)
+    with tempfile.TemporaryDirectory() as root, environ(HOME=root, **envs):
+        batch.ROOT = root
+        reader = demand_sheet()
+        vh = {'flags': ['Prospeo: 5 calls and 0 finds in the last 24h'], 'table': ['```', 'x', '```'], 'notes': []}
+        real_open = urllib.request.urlopen
+        try:
+            urllib.request.urlopen = urlopen
+            with patched(sheet_status=lambda e, snap: ('fixture', True), sheet_reader=lambda e, snap: reader,
+                         vendor_health=lambda e: vh,
+                         engine_check=lambda e: batch.engine_verdict({'campaigns': [
+                             {'seatId': 'luka', 'live': True, 'seatCapacity': {'canPace': True}}]})):
+                for day, want in (('2026-10-14', 0), ('2026-10-15', 1)):
+                    out = os.path.join(root, f'pre-{day}.json')
+                    buf = io.StringIO()
+                    with contextlib.redirect_stdout(buf):
+                        rc = batch.cmd_check(argparse.Namespace(sheet_snapshot=None, linkedin=True, plan_today=day,
+                                                                out=out))
+                    text = buf.getvalue()
+                    check(f'{day}: exit', rc, want)
+                    rec = json.load(open(out))
+                    check(f'{day}: preflight vendor health', rec['vendor_health']['flags'], vh['flags'])
+                    check(f'{day}: apify read the real field', 'apify: concurrent runs limit 128' in text, True)
+                    check(f'{day}: red flag printed', 'RED FLAG Prospeo' in text, True)
+                    if want:
+                        check('no P: NOT READY names the plan day', ('plan_today' in rec['bad'],
+                                                                     'NOT READY (plan_today)' in text), (True, True))
+                        check('no P: which channels', rec['demand']['missing'], ['Email', 'LinkedIn'])
+                    else:
+                        check('a day with P is ready', (rec['ready'], rec['linkedin_engine']['problems']), (True, []))
+        finally:
+            urllib.request.urlopen = real_open
+
+
 TESTS = (test_pure, test_contact_rounds_freeze_last_round, test_budget_stops_rounds,
          test_resume_after_vm_loss_between_round_and_replan, test_resume_after_vm_loss_mid_round,
          test_batch_files_never_touch_other_files,
@@ -1027,7 +1205,8 @@ TESTS = (test_pure, test_contact_rounds_freeze_last_round, test_budget_stops_rou
          test_linkedin_queue_runs_once, test_sheet_source, test_presence_wait_ends_on_exit_line_and_zombies_are_dead,
          test_stage_lock_refuses_a_second_run, test_given_up_tasks_run_with_what_exists,
          test_sync_points_commit_then_sync, test_wait_dead_process_commits_then_syncs,
-         test_log_sync_runs_in_the_background)
+         test_log_sync_runs_in_the_background, test_apify_concurrency_field, test_demand_check, test_engine_verdict,
+         test_vendor_health, test_check_writes_the_preflight)
 
 
 def main() -> int:

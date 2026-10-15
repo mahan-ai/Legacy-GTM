@@ -28,9 +28,12 @@ STAGE = 'write'
 # even though they never appear in any batch or model response.
 NO_ANGLE_FIELD = 'write_no_angle'
 
+# The one copy of the skills is the repo's own (.claude/skills/), so the
+# laptop, the box and a Cursor VM (which has no ~/.claude) read the same
+# rules. identify.py and judge.py import this line; openers.py too.
 SKILLS_INSTRUCTION = (
-    "Read ~/.claude/skills/outreach-hooks/SKILL.md and "
-    "~/.claude/skills/human-copy/SKILL.md in full before answering."
+    "Read .claude/skills/outreach-hooks/SKILL.md and "
+    ".claude/skills/human-copy/SKILL.md (repo root) in full before answering."
 )
 
 _TASK = (
