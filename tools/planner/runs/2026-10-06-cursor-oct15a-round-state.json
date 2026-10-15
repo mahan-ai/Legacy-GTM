@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-15T18:36:57Z",
- "updated": "2026-10-15T19:41:04Z",
+ "updated": "2026-10-15T19:41:14Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct15a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct15a-b2-cursor-state.json",
@@ -76,10 +76,117 @@
    "error": null
   }
  },
- "prompt_attempts": {},
- "prompt_issued": {},
+ "prompt_attempts": {
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-02.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-03.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-04.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-05.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/prompts/listings-02.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/prompts/listings-03.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/prompts/listings-04.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-02.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-03.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-04.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-02.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-03.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-04.md": 1
+ },
+ "prompt_issued": {
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-01.md": 1792093274.5048094,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-02.md": 1792093274.5048094,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-03.md": 1792093274.5048094,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-04.md": 1792093274.5048194,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-05.md": 1792093274.5048194,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/prompts/listings-01.md": 1792093274.504844,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/prompts/listings-02.md": 1792093274.504844,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/prompts/listings-03.md": 1792093274.5048487,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/prompts/listings-04.md": 1792093274.5048487,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-01.md": 1792093274.5048556,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-02.md": 1792093274.5048556,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-03.md": 1792093274.5048556,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-04.md": 1792093274.5048556,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-01.md": 1792093274.5048623,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-02.md": 1792093274.5048623,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-03.md": 1792093274.5048623,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-04.md": 1792093274.5048623
+ },
  "gave_up": [],
- "waves": [],
+ "waves": [
+  {
+   "at": "2026-10-15T19:41:14Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct15a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-01.md",
+      "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-02.md",
+      "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-03.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct15a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-04.md",
+      "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-05.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct15a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/prompts/listings-01.md",
+      "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/prompts/listings-02.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct15a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/prompts/listings-03.md",
+      "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/prompts/listings-04.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct15a-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-01.md",
+      "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-02.md",
+      "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-03.md",
+      "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-04.md"
+     ]
+    },
+    {
+     "n": 6,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct15a-b4",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-01.md",
+      "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-02.md",
+      "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-03.md",
+      "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-04.md"
+     ]
+    }
+   ]
+  }
+ ],
  "report": {
   "status": "pending",
   "path": null
@@ -135,11 +242,11 @@
    [
     "b4",
     "prepare",
-    "prepare",
+    "contact",
     [
      [
       "prepare",
-      "running",
+      "done",
       "2026-10-15T19:40:04Z"
      ]
     ],
@@ -147,8 +254,8 @@
     0
    ]
   ],
-  "changes": 5,
-  "at": "2026-10-15T19:41:04Z",
-  "stages_done": 3
+  "changes": 6,
+  "at": "2026-10-15T19:41:14Z",
+  "stages_done": 4
  }
 }
