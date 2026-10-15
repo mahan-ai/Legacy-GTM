@@ -1,0 +1,281 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-ramshaw-com",
+ "label": "cursor-oct15a-b4-find-ramshaw-com",
+ "started": "2026-10-15T19:09:55Z",
+ "ended": "2026-10-15T19:11:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.176
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.996
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.977
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.024
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:ramshaw.com:ACwAAAGJgUkBKAGexztMbGJDSf3mFk3gRsWFtPE",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:ramshaw.com:ACwAAAK2ASgBrYLBnKO90sed5ANH69PkCVtbfwk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ramshaw.com:ACwAAAG8hIMB7HCtxYsz-OFjQdpr9lE_lQ5YbR0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ramshaw.com:ACwAAD9gs_oB9XaR5hI0D4C20YZTpKo_9SmgKcE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ramshaw.com:ACwAAANN0gQB1Uqd6i6iJtssRClPQmOQ5-qkiaA",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:ramshaw.com:cindy-millerlay",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ramshaw.com:jay-ramshaw",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ramshaw.com:meredith-ramshawbutts",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ramshaw.com:john-carson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ramshaw.com:jordan-dunahee",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 20.458
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:ramshaw.com:jerry-ramshaw",
+     "reason": "merge:duplicate",
+     "detail": "li:ramshaw.com:ACwAAAGVbzQBAZuR0UYVKxGtVAm1O9fCuuOnaXM"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000951,
+  "total_usd": 0.021,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.021,
+  "usd_per_person": 0.0105
+ },
+ "timings": {
+  "total_seconds": 67.631,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.176,
+   "linkedin": 7.996,
+   "website": 38.977,
+   "extract": 0.024,
+   "label": 20.458,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-ramshaw-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-ramshaw-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.021,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000338,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ramshaw.com",
+    "record_id": "8f05545c-75cf-4fac-a9f6-5bf525b7798f",
+    "identity": {
+     "attio_name": "Ramshaw Real Estate",
+     "site_name": "Ramshaw Real Estate",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ramshaw-real-estate",
+     "linkedin": "https://www.linkedin.com/company/ramshaw-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ramshaw.com/about-us/",
+     "https://ramshaw.com/our-team/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-ramshaw-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b3-find-sterlingpropertiesmgmt-com",
+ "label": "cursor-oct15a-b3-find-sterlingpropertiesmgmt-com",
+ "started": "2026-10-15T19:05:47Z",
+ "ended": "2026-10-15T19:07:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.408
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.092
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:sterlingpropertiesmgmt.com",
+     "reason": "website:redirected",
+     "detail": "sterlingproperties.com"
+    },
+    {
+     "id": "site:sterlingpropertiesmgmt.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 42.769
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.026
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:sterlingpropertiesmgmt.com:ACwAACtjsTkB6R7GhqsdoA7NMz9RW3ZBwotM7BE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:sterlingpropertiesmgmt.com:ACwAABLfICIBF88X67Wb-EioArEx8j-KqYjn7LM",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sterlingpropertiesmgmt.com:ACwAABczG2ABlJEIM40gCmlknnG_npl3nEYkLbc",
+     "reason": "label:company_mismatch",
+     "detail": "Sterling Properties, LLC"
+    },
+    {
+     "id": "li:sterlingpropertiesmgmt.com:ACwAABczG2ABlJEIM40gCmlknnG_npl3nEYkLbc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:sterlingpropertiesmgmt.com:bjorn-hess",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:sterlingpropertiesmgmt.com:andrew-sterlinghess",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 18.546
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:sterlingpropertiesmgmt.com:erik-hess",
+     "reason": "merge:duplicate",
+     "detail": "li:sterlingpropertiesmgmt.com:ACwAABMp3yMBH7UpmwSxKq5vJFn-95WT2gxIbXw"
+    },
+    {
+     "id": "web:sterlingpropertiesmgmt.com:scott-hess",
+     "reason": "merge:duplicate",
+     "detail": "li:sterlingpropertiesmgmt.com:ACwAABczG2ABlJEIM40gCmlknnG_npl3nEYkLbc"
+    },
+    {
+     "id": "web:sterlingpropertiesmgmt.com:bjorn-hess",
+     "reason": "merge:duplicate",
+     "detail": "li:sterlingpropertiesmgmt.com:ACwAAFa2ykEBX5ehJL8cZ5UeUxHm6PbvWoYIi0c"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sterlingpropertiesmgmt.com:ACwAABczG2ABlJEIM40gCmlknnG_npl3nEYkLbc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABczG2ABlJEIM40gCmlknnG_npl3nEYkLbc -> https://www.linkedin.com/in/scott-hess-168426aa"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00079,
+  "total_usd": 0.0333,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0333,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 75.841,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.408,
+   "linkedin": 13.092,
+   "website": 42.769,
+   "extract": 0.026,
+   "label": 18.546,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-sterlingpropertiesmgmt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-sterlingpropertiesmgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0333,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000241,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sterlingpropertiesmgmt.com",
+    "record_id": "da4d99dd-c175-4ea8-b17b-c69520a280d0",
+    "identity": {
+     "attio_name": "Sterling Properties Real Estate Services",
+     "site_name": "Sterling Properties Real Estate Services",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sterling-properties-llc",
+     "linkedin": "https://www.linkedin.com/company/sterling-properties-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.sterlingproperties.com/about"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-sterlingpropertiesmgmt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,386 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b3-find-arrowcos-com",
+ "label": "cursor-oct15a-b3-find-arrowcos-com",
+ "started": "2026-10-15T19:05:55Z",
+ "ended": "2026-10-15T19:07:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.305
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:arrowcos.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/arrow-companies)"
+    }
+   ],
+   "seconds": 11.369
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.135
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:arrowcos.com:0",
+     "reason": "extract:site_email",
+     "detail": "sfischer@arrowcos.com"
+    },
+    {
+     "id": "xr:arrowcos.com:1",
+     "reason": "extract:site_email",
+     "detail": "cweeks@arrowcos.com"
+    },
+    {
+     "id": "xr:arrowcos.com:2",
+     "reason": "extract:site_email",
+     "detail": "jpenfield@arrowcos.com"
+    },
+    {
+     "id": "xr:arrowcos.com:3",
+     "reason": "extract:site_email",
+     "detail": "cfischer@arrowcos.com"
+    },
+    {
+     "id": "xr:arrowcos.com:4",
+     "reason": "extract:site_email",
+     "detail": "jspillers@arrowcos.com"
+    },
+    {
+     "id": "xr:arrowcos.com:5",
+     "reason": "extract:site_email",
+     "detail": "kspindler@arrowcos.com"
+    },
+    {
+     "id": "xr:arrowcos.com:6",
+     "reason": "extract:site_email",
+     "detail": "kmitchell@arrowcos.com"
+    },
+    {
+     "id": "xr:arrowcos.com:7",
+     "reason": "extract:site_email",
+     "detail": "johland@arrowcos.com"
+    },
+    {
+     "id": "xr:arrowcos.com:8",
+     "reason": "extract:site_email",
+     "detail": "nspindler@arrowcos.com"
+    },
+    {
+     "id": "xr:arrowcos.com:10",
+     "reason": "extract:site_email",
+     "detail": "nweeks@arrowcos.com"
+    },
+    {
+     "id": "xr:arrowcos.com:11",
+     "reason": "extract:site_email",
+     "detail": "lbrager@arrowcos.com"
+    },
+    {
+     "id": "xr:arrowcos.com:12",
+     "reason": "extract:site_email",
+     "detail": "sbivans@arrowcos.com"
+    }
+   ],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:arrowcos.com:ACwAABUIa_MBk_9W0xNNpcBkZpipUbmkxmSxKjs",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "li:arrowcos.com:ACwAAATCTXsBJ8krkdnTX3rK314IDorzeWFfUdA",
+     "reason": "label:not_target",
+     "detail": "Business Agent"
+    },
+    {
+     "id": "web:arrowcos.com:jeff-penfield",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:arrowcos.com:cuyler-fischer",
+     "reason": "label:not_target",
+     "detail": "Property manager & agent"
+    },
+    {
+     "id": "web:arrowcos.com:john-spillers",
+     "reason": "label:not_target",
+     "detail": "property manager"
+    },
+    {
+     "id": "web:arrowcos.com:kaden-spindler",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:arrowcos.com:karth-mitchell",
+     "reason": "label:not_target",
+     "detail": "Construction Superintendent"
+    },
+    {
+     "id": "web:arrowcos.com:jon-ohland",
+     "reason": "label:not_target",
+     "detail": "Construction Superintendent/Carpenter"
+    },
+    {
+     "id": "web:arrowcos.com:nate-spindler",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:arrowcos.com:jason-wood",
+     "reason": "label:not_target",
+     "detail": "Residential Realtor"
+    },
+    {
+     "id": "web:arrowcos.com:nancy-weeks",
+     "reason": "label:not_target",
+     "detail": "business operations manager"
+    },
+    {
+     "id": "web:arrowcos.com:laura-brager",
+     "reason": "label:not_target",
+     "detail": "Administrative Coordinator"
+    },
+    {
+     "id": "web:arrowcos.com:sarah-bivans",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:arrowcos.com:ACwAAARYhF8BNlkV17-HgkzCjEqwFZTBzcvK8yg",
+     "reason": "label:company_mismatch",
+     "detail": "Arrow Companies"
+    },
+    {
+     "id": "li:arrowcos.com:ACwAAARYhF8BNlkV17-HgkzCjEqwFZTBzcvK8yg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:arrowcos.com:ACwAAAEiAS4B9ix6KKa0ko6c9Q5NqgRIvqmNAWs",
+     "reason": "label:company_mismatch",
+     "detail": "Arrow Companies"
+    },
+    {
+     "id": "li:arrowcos.com:ACwAAAEiAS4B9ix6KKa0ko6c9Q5NqgRIvqmNAWs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.56
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:arrowcos.com:chad-weeks",
+     "reason": "merge:duplicate",
+     "detail": "li:arrowcos.com:ACwAAARYhF8BNlkV17-HgkzCjEqwFZTBzcvK8yg"
+    },
+    {
+     "id": "web:arrowcos.com:steve-fischer",
+     "reason": "merge:duplicate",
+     "detail": "li:arrowcos.com:ACwAAAEiAS4B9ix6KKa0ko6c9Q5NqgRIvqmNAWs"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000724,
+  "total_usd": 0.0377,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0377,
+  "usd_per_person": 0.0188
+ },
+ "timings": {
+  "total_seconds": 63.39,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.305,
+   "linkedin": 11.369,
+   "website": 40.135,
+   "extract": 0.021,
+   "label": 11.56,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-arrowcos-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-arrowcos-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-arrowcos-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0377,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000141,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "arrowcos.com",
+    "record_id": "37234f0a-477e-4295-913a-8549ecc944c4",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Your Trusted Commercial and Residential Real Estate Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/arrow-companies",
+     "linkedin": "https://www.linkedin.com/company/arrow-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'arrowcos'; the company page arrow-companies does; repair: exa names the page already tried (https://www.linkedin.com/company/arrow-companies)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.arrowcos.com/about"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-arrowcos-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

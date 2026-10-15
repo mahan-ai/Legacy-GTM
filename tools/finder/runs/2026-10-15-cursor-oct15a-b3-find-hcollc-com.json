@@ -1,0 +1,661 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b3-find-hcollc-com",
+ "label": "cursor-oct15a-b3-find-hcollc-com",
+ "started": "2026-10-15T19:04:03Z",
+ "ended": "2026-10-15T19:06:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.34
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.444
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:hcollc.com",
+     "reason": "website:redirected",
+     "detail": "hawkinscompanies.com"
+    }
+   ],
+   "seconds": 50.146
+  },
+  {
+   "name": "extract",
+   "arrived": 53,
+   "passed": 53,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:hcollc.com:0",
+     "reason": "extract:site_email",
+     "detail": "markhawkins@hcollc.com"
+    },
+    {
+     "id": "xr:hcollc.com:7",
+     "reason": "extract:site_email",
+     "detail": "sgreear@hcollc.com"
+    },
+    {
+     "id": "xr:hcollc.com:8",
+     "reason": "extract:site_email",
+     "detail": "markhawkins@hcollc.com"
+    },
+    {
+     "id": "xr:hcollc.com:26",
+     "reason": "extract:site_email",
+     "detail": "bmanwaring@hcollc.com"
+    },
+    {
+     "id": "xr:hcollc.com:31",
+     "reason": "extract:site_email",
+     "detail": "pstephens@hcollc.com"
+    },
+    {
+     "id": "xr:hcollc.com:32",
+     "reason": "extract:site_email",
+     "detail": "ryanm@hcollc.com"
+    },
+    {
+     "id": "xr:hcollc.com:33",
+     "reason": "extract:site_email",
+     "detail": "tmackenzie@hcollc.com"
+    },
+    {
+     "id": "xr:hcollc.com:34",
+     "reason": "extract:site_email",
+     "detail": "bgrange@hcollc.com"
+    },
+    {
+     "id": "xr:hcollc.com:35",
+     "reason": "extract:site_email",
+     "detail": "jhess@hcollc.com"
+    }
+   ],
+   "seconds": 0.084
+  },
+  {
+   "name": "label",
+   "arrived": 79,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:hcollc.com:ACwAAARG7nMBfrFfWT8YgbAwNgHyHLOMEtIkA6w",
+     "reason": "label:not_target",
+     "detail": "EVP, Head of Development"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAAJSF1ABLAjs2Ubwb8mPzfCCyR0u4d5N2R0",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAAUhi7EBWCzGUYL49rdicouitqiQJwzMd0I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hcollc.com:ACwAABQQahEBFnaVvA-DhiPEg5wORZg7kpOkByI",
+     "reason": "label:not_target",
+     "detail": "Accounting Operations Manager"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAAE14j8BZgyCQTnpsOZk-xQdT1ezfWFBrzU",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAA1TMSMBx7XgKw4nnOz-0mFuLdiIwyeJiRE",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAAGFdZwBpBtUc6EALVw3nVZudi85HsAmhDk",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAAMHBeEBRVdReA6PwSF5MYUepbyPvxA27ac",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAAKEU8oBbx3UA33qV3N40vGVc5dFPzXkHq8",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "li:hcollc.com:ACwAACFj-RoBfeiA0_OqpwKzMNN3CPv0WcVbNKw",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAAU6lGsBc3Reh3PAQ5bWmTgatsE_7A8S1JM",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAAGWBTQBX2acHRUGKyu8LTNpXaU1BI_exJQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:mark-hawkins",
+     "reason": "label:title_noise",
+     "detail": "Development Partner, Board Member"
+    },
+    {
+     "id": "web:hcollc.com:jeff-devoe",
+     "reason": "label:not_target",
+     "detail": "EVP, Head of Development"
+    },
+    {
+     "id": "web:hcollc.com:angela-ware",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:april-brenisholtz",
+     "reason": "label:not_target",
+     "detail": "Director of HR"
+    },
+    {
+     "id": "web:hcollc.com:shayna-cox",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:hcollc.com:mark-mitchell",
+     "reason": "label:not_target",
+     "detail": "Director of Development Services"
+    },
+    {
+     "id": "web:hcollc.com:devin-throngard",
+     "reason": "label:not_target",
+     "detail": "Director of IT"
+    },
+    {
+     "id": "web:hcollc.com:stuart-summers",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:hcollc.com:kendra-stillwaugh",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:hcollc.com:don-pierotti",
+     "reason": "label:not_target",
+     "detail": "Accounting Operations Manager"
+    },
+    {
+     "id": "web:hcollc.com:kristine-hunt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:kathy-grubb",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:mike-willett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:andrea-hickey",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant-Cost"
+    },
+    {
+     "id": "web:hcollc.com:brittney-elliott",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:hcollc.com:allison-abraham",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:hcollc.com:brittney-pisano",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:hcollc.com:courtney-sasser",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:hcollc.com:jennifer-buseman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:trevor-thompson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:kaylee-durrer",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:hcollc.com:heather-renk",
+     "reason": "label:not_target",
+     "detail": "Hawkins Homes Group Staff Accountant"
+    },
+    {
+     "id": "web:hcollc.com:serena-rhuman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:beau-manwaring",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:hcollc.com:kevin-gannon",
+     "reason": "label:not_target",
+     "detail": "Asset Management Coordinator"
+    },
+    {
+     "id": "web:hcollc.com:ken-tucker",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:hcollc.com:nate-crofts",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:hcollc.com:ryan-sills",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:hcollc.com:paul-stephens",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "web:hcollc.com:ryan-manteuffel",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "web:hcollc.com:tucker-mackenzie",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:bronson-grange",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:jeff-hess",
+     "reason": "label:title_noise",
+     "detail": "Hawkins Homes Development Partner"
+    },
+    {
+     "id": "web:hcollc.com:rachael-caiazzo",
+     "reason": "label:not_target",
+     "detail": "Development Coordinator"
+    },
+    {
+     "id": "web:hcollc.com:megan-stephens",
+     "reason": "label:board_or_advisor",
+     "detail": "VP of Design, Board Member"
+    },
+    {
+     "id": "web:hcollc.com:tim-kilpatrick",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Investments"
+    },
+    {
+     "id": "web:hcollc.com:montana-carranza",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:adam-wheeler",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager - Stabilized Assets & Loans"
+    },
+    {
+     "id": "web:hcollc.com:molli-prince",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:tamra-frisch",
+     "reason": "label:title_noise",
+     "detail": "Executive Administrative Assistant"
+    },
+    {
+     "id": "web:hcollc.com:karen-culver",
+     "reason": "label:not_target",
+     "detail": "Office Assistant"
+    },
+    {
+     "id": "web:hcollc.com:sam-funston",
+     "reason": "label:not_target",
+     "detail": "Systems Administrator"
+    },
+    {
+     "id": "web:hcollc.com:ethan-mansfield",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:christina-albi",
+     "reason": "label:not_target",
+     "detail": "Property Manager, CPM"
+    },
+    {
+     "id": "web:hcollc.com:nate-rex",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:hcollc.com:rachel-nyby",
+     "reason": "label:not_target",
+     "detail": "Associate Property Manager"
+    },
+    {
+     "id": "web:hcollc.com:noe-devalle",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:rebecca-watson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hcollc.com:kate-vissotski",
+     "reason": "label:not_target",
+     "detail": "Property Management Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hcollc.com:ACwAAAlw8gUBBbeTQE0trzdZ41kDZxAylsrsv0g",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAAKCllsBo7T-GEiXRmaMo85CsueW-BVAirI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hcollc.com:ACwAACpnuRYBXzYE2e2thXFW1iFrQkqsSjl8iRQ",
+     "reason": "label:company_mismatch",
+     "detail": "HAWKINS"
+    },
+    {
+     "id": "li:hcollc.com:ACwAACpnuRYBXzYE2e2thXFW1iFrQkqsSjl8iRQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hcollc.com:ACwAACkRzUgB3NMB04028y9bMAzoQ3puJwJToI8",
+     "reason": "label:company_mismatch",
+     "detail": "HAWKINS"
+    },
+    {
+     "id": "li:hcollc.com:ACwAACkRzUgB3NMB04028y9bMAzoQ3puJwJToI8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAAaXZCgBK9s8IEQVxHxeSU0k2101gjj22u4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAAGWBTQBX2acHRUGKyu8LTNpXaU1BI_exJQ",
+     "reason": "label:company_mismatch",
+     "detail": "Hawkins and Co"
+    },
+    {
+     "id": "web:hcollc.com:ryan-carlson",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 35.624
+  },
+  {
+   "name": "merge",
+   "arrived": 18,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:hcollc.com:ryan-carlson",
+     "reason": "merge:duplicate",
+     "detail": "li:hcollc.com:ACwAAAlw8gUBBbeTQE0trzdZ41kDZxAylsrsv0g"
+    },
+    {
+     "id": "web:hcollc.com:dan-sabala",
+     "reason": "merge:duplicate",
+     "detail": "li:hcollc.com:ACwAACpnuRYBXzYE2e2thXFW1iFrQkqsSjl8iRQ"
+    },
+    {
+     "id": "web:hcollc.com:shaun-greear",
+     "reason": "merge:duplicate",
+     "detail": "li:hcollc.com:ACwAAACfbbgBUbQcLyfnsf9wu6aLCzMgG7JWK6A"
+    },
+    {
+     "id": "web:hcollc.com:brian-huffaker",
+     "reason": "merge:duplicate",
+     "detail": "li:hcollc.com:ACwAAAJUghQBaxKq1DZBVG0_uIX6uBEjqBubAmk"
+    },
+    {
+     "id": "li:hcollc.com:ACwAAAFVGK8BAlb5_uzjJF49WoOROyw1p3LxTNs",
+     "reason": "merge:duplicate",
+     "detail": "li:hcollc.com:ACwAAD6xDaoBmy5RE7c0A4WwO4tVkEsaOnkjM5w"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hcollc.com:ACwAAAFVGK8BAlb5_uzjJF49WoOROyw1p3LxTNs",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:hcollc.com:ACwAAD6xDaoBmy5RE7c0A4WwO4tVkEsaOnkjM5w"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.085,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001484,
+  "total_usd": 0.0865,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0865,
+  "usd_per_person": 0.0067
+ },
+ "timings": {
+  "total_seconds": 119.638,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.34,
+   "linkedin": 33.444,
+   "website": 50.146,
+   "extract": 0.084,
+   "label": 35.624,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-hcollc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-hcollc-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-hcollc-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0865,
+   "by_kind": {
+    "persona_profile": 0.085,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 21,
+    "distinct_rows": 21,
+    "batches": 1,
+    "answered": 21,
+    "retried": 0,
+    "usd": 0.000596,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hcollc.com",
+    "record_id": "706b3a3e-961a-4546-b252-dc156afefe53",
+    "identity": {
+     "attio_name": "Hawkins Companies",
+     "site_name": "Hawkins Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hawkins-companies",
+     "linkedin": "https://www.linkedin.com/company/hawkins-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'hcollc'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 26
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.hawkinscompanies.com/about/team/"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 10,
+     "Head of leasing": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 10,
+   "Head of leasing": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 9,
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-hcollc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

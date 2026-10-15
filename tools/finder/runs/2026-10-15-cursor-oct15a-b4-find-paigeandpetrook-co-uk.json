@@ -1,0 +1,312 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-paigeandpetrook-co-uk",
+ "label": "cursor-oct15a-b4-find-paigeandpetrook-co-uk",
+ "started": "2026-10-15T19:11:43Z",
+ "ended": "2026-10-15T19:13:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.211
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.96
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 44.154
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:paigeandpetrook.co.uk:0",
+     "reason": "extract:site_email",
+     "detail": "suzie@paigeandpetrook.co.uk"
+    },
+    {
+     "id": "xr:paigeandpetrook.co.uk:2",
+     "reason": "extract:site_email",
+     "detail": "esmerelda@paigeandpetrook.co.uk"
+    },
+    {
+     "id": "xr:paigeandpetrook.co.uk:3",
+     "reason": "extract:site_email",
+     "detail": "sharon@paigeandpetrook.co.uk"
+    },
+    {
+     "id": "xr:paigeandpetrook.co.uk:4",
+     "reason": "extract:site_email",
+     "detail": "giuseppina@paigeandpetrook.co.uk"
+    },
+    {
+     "id": "xr:paigeandpetrook.co.uk:5",
+     "reason": "extract:site_email",
+     "detail": "chandni@paigeandpetrook.co.uk"
+    },
+    {
+     "id": "xr:paigeandpetrook.co.uk:6",
+     "reason": "extract:site_email",
+     "detail": "catherine@paigeandpetrook.co.uk"
+    },
+    {
+     "id": "xr:paigeandpetrook.co.uk:7",
+     "reason": "extract:site_email",
+     "detail": "loraine@paigeandpetrook.co.uk"
+    }
+   ],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:paigeandpetrook.co.uk:kaaren-rapoportmarla",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:paigeandpetrook.co.uk:esmerelda-diergaardt",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:paigeandpetrook.co.uk:sharon-shinn",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:paigeandpetrook.co.uk:chandni-hirani",
+     "reason": "label:not_target",
+     "detail": "Lettings Administrator"
+    },
+    {
+     "id": "web:paigeandpetrook.co.uk:catherine-himer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:paigeandpetrook.co.uk:loraine-bartlett",
+     "reason": "label:not_target",
+     "detail": "Lettings Administrator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:paigeandpetrook.co.uk:ACwAAAXQehABQvUo8a8JTcVVsv-b7lHrkbmP42E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:paigeandpetrook.co.uk:suzie-petrookmarla",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:paigeandpetrook.co.uk:giuseppina-costigliola",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    }
+   ],
+   "seconds": 11.118
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:paigeandpetrook.co.uk:ACwAAAXQehABQvUo8a8JTcVVsv-b7lHrkbmP42E",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAXQehABQvUo8a8JTcVVsv-b7lHrkbmP42E -> https://www.linkedin.com/in/suziesummer"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000751,
+  "total_usd": 0.0258,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0258,
+  "usd_per_person": 0.0065
+ },
+ "timings": {
+  "total_seconds": 81.456,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.211,
+   "linkedin": 25.96,
+   "website": 44.154,
+   "extract": 0.013,
+   "label": 11.118,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-paigeandpetrook-co-uk-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-paigeandpetrook-co-uk-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-paigeandpetrook-co-uk-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0258,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.00016,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "paigeandpetrook.co.uk",
+    "record_id": "ca3a4334-10ac-4dad-b527-bd080ee44b99",
+    "identity": {
+     "attio_name": "Paige & Petrook",
+     "site_name": "Paige & Petrook",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/paige-and-petrook",
+     "linkedin": "https://www.linkedin.com/company/paige-and-petrook",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://paigeandpetrook.co.uk/about-us/meet-the-team/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-paigeandpetrook-co-uk-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

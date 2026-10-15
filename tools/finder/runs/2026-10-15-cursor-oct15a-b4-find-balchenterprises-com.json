@@ -1,0 +1,283 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-balchenterprises-com",
+ "label": "cursor-oct15a-b4-find-balchenterprises-com",
+ "started": "2026-10-15T19:10:44Z",
+ "ended": "2026-10-15T19:12:00Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.298
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:balchenterprises.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa answered 400"
+    }
+   ],
+   "seconds": 23.296
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:balchenterprises.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:balchenterprises.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 46.612
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "xr:balchenterprises.com:2",
+     "reason": "extract:duplicate",
+     "detail": "Sherman D. Balch / Founder & Vice President"
+    },
+    {
+     "id": "xr:balchenterprises.com:3",
+     "reason": "extract:duplicate",
+     "detail": "Jack O. Balch / Secretary and Chief Financial Officer"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:balchenterprises.com:sherman-balch",
+     "reason": "label:not_current",
+     "detail": "Chairman Emeritus"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:balchenterprises.com:ACwAABihm6UB0fLm1wJIzYDZQRy3UbFzpkTuqeM",
+     "reason": "label:company_mismatch",
+     "detail": "Balch Enterprises, Inc."
+    },
+    {
+     "id": "li:balchenterprises.com:ACwAABihm6UB0fLm1wJIzYDZQRy3UbFzpkTuqeM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:balchenterprises.com:ACwAAAWCENwBAZGjV1WD5BLm45WiAdta_q7VMxw",
+     "reason": "label:company_mismatch",
+     "detail": "Balch Enterprises, Inc."
+    },
+    {
+     "id": "li:balchenterprises.com:ACwAAAWCENwBAZGjV1WD5BLm45WiAdta_q7VMxw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 3.169
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:balchenterprises.com:jack-balch",
+     "reason": "merge:duplicate",
+     "detail": "li:balchenterprises.com:ACwAABihm6UB0fLm1wJIzYDZQRy3UbFzpkTuqeM"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000607,
+  "total_usd": 0.0326,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0326,
+  "usd_per_person": 0.0163
+ },
+ "timings": {
+  "total_seconds": 74.379,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.298,
+   "linkedin": 23.296,
+   "website": 46.612,
+   "extract": 0.004,
+   "label": 3.169,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-balchenterprises-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-balchenterprises-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0326,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 6.1e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "balchenterprises.com",
+    "record_id": "f4a3a7f7-1f91-48a8-8a22-864dcfa7cdc8",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/balch-enterprises-inc",
+     "linkedin": "https://www.linkedin.com/company/balch-enterprises-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'balchenterprises'; the company page balch-enterprises-inc does (homepage not read: 0); repair: exa answered 400",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "http://www.balchenterprises.com/company/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-balchenterprises-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

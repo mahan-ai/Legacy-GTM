@@ -1,0 +1,355 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-silbertrealestate-com",
+ "label": "cursor-oct15a-b4-find-silbertrealestate-com",
+ "started": "2026-10-15T19:10:21Z",
+ "ended": "2026-10-15T19:12:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.919
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:silbertrealestate.com:M:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:silbertrealestate.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/silbert-realty-and-management-company-inc. -> https://www.linkedin.com/company/silbert-realty-and-management-company-inc"
+    }
+   ],
+   "seconds": 41.268
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.095
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.023
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:silbertrealestate.com:ACwAAAG7DL0BzU9Addw027u-AsWVBNEerzgkfDs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:silbertrealestate.com:ACwAAAD0w6IBEccMHZUpt45PZbz4P65KzNNTbUg",
+     "reason": "label:not_target",
+     "detail": "Sr. Leasing Administrator"
+    },
+    {
+     "id": "li:silbertrealestate.com:ACwAABxdC5QBh4bi-yBQWHuh2uyPyEmn8jVh7BU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:silbertrealestate.com:ACwAAAEEpG8B6_hM3vdONQImAvowW5hKAAvfQeg",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President Brokerage"
+    },
+    {
+     "id": "li:silbertrealestate.com:ACwAAAXYfxMB7ogdaALmgOfYkrx08_3IENfpOws",
+     "reason": "label:not_target",
+     "detail": "Managing Director - Brokerage"
+    },
+    {
+     "id": "web:silbertrealestate.com:david-greenman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:silbertrealestate.com:david-marconi",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "web:silbertrealestate.com:joel-tomlinson",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President, Retail Brokerage"
+    },
+    {
+     "id": "web:silbertrealestate.com:elisa-gabriele",
+     "reason": "label:not_target",
+     "detail": "Controller & Operations/HR Manager"
+    },
+    {
+     "id": "web:silbertrealestate.com:joseph-ferrante",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:silbertrealestate.com:raymond-chan",
+     "reason": "label:not_target",
+     "detail": "Accounting Department Supervisor"
+    },
+    {
+     "id": "web:silbertrealestate.com:christian-harrington",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Sales Associate"
+    },
+    {
+     "id": "web:silbertrealestate.com:tara-spates",
+     "reason": "label:not_target",
+     "detail": "Senior Lease Administrator"
+    },
+    {
+     "id": "web:silbertrealestate.com:michael-schwartz",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Property Management"
+    },
+    {
+     "id": "web:silbertrealestate.com:lori-griffith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:silbertrealestate.com:mark-adler",
+     "reason": "label:not_current",
+     "detail": "General Counsel - Retired"
+    },
+    {
+     "id": "web:silbertrealestate.com:joe-gangemi",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:silbertrealestate.com:ACwAAAJn7U0BFvrlHOOYJaC3XmsLQ5SQI9TOFGA",
+     "reason": "label:company_mismatch",
+     "detail": "Silbert Partners"
+    },
+    {
+     "id": "li:silbertrealestate.com:ACwAAAJn7U0BFvrlHOOYJaC3XmsLQ5SQI9TOFGA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:silbertrealestate.com:ACwAAAKftpgBeyYzeVQblvcqZSqp1NixfAxeOVE",
+     "reason": "label:company_mismatch",
+     "detail": "Silbert Realty & Management Co."
+    },
+    {
+     "id": "li:silbertrealestate.com:ACwAAAKftpgBeyYzeVQblvcqZSqp1NixfAxeOVE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.148
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "web:silbertrealestate.com:brian-silbert",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/brian-silbert-99923a63"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000841,
+  "total_usd": 0.0408,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0408,
+  "usd_per_person": 0.0136
+ },
+ "timings": {
+  "total_seconds": 104.453,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.919,
+   "linkedin": 41.268,
+   "website": 34.095,
+   "extract": 0.023,
+   "label": 27.148,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-silbertrealestate-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-silbertrealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0408,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000419,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "silbertrealestate.com",
+    "record_id": "c7ad3265-d591-4ed5-a9a4-a8c49ac00890",
+    "identity": {
+     "attio_name": "Silbert Realty",
+     "site_name": "Silbert Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/silbert-realty-and-management-company-inc.",
+     "linkedin": "https://www.linkedin.com/company/silbert-realty-and-management-company-inc",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/silbert-realty-and-management-company-inc; repair: homepage https://www.linkedin.com/company/silbert-realty-and-management-company-inc. -> https://www.linkedin.com/company/silbert-realty-and-management-company-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.silbertrealestate.com/team-1"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "silbertrealestate.com",
+     "old": "https://www.linkedin.com/company/silbert-realty-and-management-company-inc.",
+     "new": "https://www.linkedin.com/company/silbert-realty-and-management-company-inc",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-silbertrealestate-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

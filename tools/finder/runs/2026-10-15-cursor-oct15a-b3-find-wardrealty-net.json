@@ -1,0 +1,330 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b3-find-wardrealty-net",
+ "label": "cursor-oct15a-b3-find-wardrealty-net",
+ "started": "2026-10-15T19:07:02Z",
+ "ended": "2026-10-15T19:08:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.19
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:wardrealty.net:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/ward-realty)"
+    }
+   ],
+   "seconds": 26.431
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:wardrealty.net",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 24.822
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:wardrealty.net:0",
+     "reason": "extract:title_not_near_name",
+     "detail": "Ray Ward / real estate broker"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:wardrealty.net:ACwAAAc-BJsBHNsh9_7JlqMQYVuHErCoBJVh2G0",
+     "reason": "label:not_target",
+     "detail": "Commercial Real Estate Agent"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAAAKqsecBk1ENoq35DZJTQg4Jm8FVhiP36UE",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wardrealty.net:ACwAAAXexigBK4v5QE8i0IWAoPEHVcivshBwllQ",
+     "reason": "label:company_mismatch",
+     "detail": "Ward Realty LLC"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAAAXexigBK4v5QE8i0IWAoPEHVcivshBwllQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAAAdnM5YBIXqblJ_NLeuk6XuxOToCJpImXaQ",
+     "reason": "label:company_mismatch",
+     "detail": "Ward Realty"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAAAdnM5YBIXqblJ_NLeuk6XuxOToCJpImXaQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAAAhpjWYBW7XRi2r9_e7OE9Jr2XTYnGRSzVk",
+     "reason": "label:company_mismatch",
+     "detail": "Ward Realty"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAAAhpjWYBW7XRi2r9_e7OE9Jr2XTYnGRSzVk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAAAQJP6EB39frRs8h6VJDM0pe9MePDLwGzZA",
+     "reason": "label:company_mismatch",
+     "detail": "Ward Realty"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAAAQJP6EB39frRs8h6VJDM0pe9MePDLwGzZA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAACO8xH4BIYi8i1QJ22DeBklc3qFNn4srfSo",
+     "reason": "label:company_mismatch",
+     "detail": "WARD REALTY GROUP LLC."
+    },
+    {
+     "id": "li:wardrealty.net:ACwAACO8xH4BIYi8i1QJ22DeBklc3qFNn4srfSo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAABK-fOABcPBw3an6WSlHgidplhLuLJqNG0g",
+     "reason": "label:company_mismatch",
+     "detail": "Ward Realty Company, LLC & Winstead Realty, Inc"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAABK-fOABcPBw3an6WSlHgidplhLuLJqNG0g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAAAetQFkBsWF5NEkqP--NKv7YN8CvgKywQ8Q",
+     "reason": "label:company_mismatch",
+     "detail": "Ward Realty"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAAAetQFkBsWF5NEkqP--NKv7YN8CvgKywQ8Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAAARUM2EBlx_Y3YIe-hrodSsyt_77MLhViQg",
+     "reason": "label:company_mismatch",
+     "detail": "Ward Realty"
+    },
+    {
+     "id": "li:wardrealty.net:ACwAAARUM2EBlx_Y3YIe-hrodSsyt_77MLhViQg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 8.765
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000439,
+  "total_usd": 0.0594,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0594,
+  "usd_per_person": 0.0074
+ },
+ "timings": {
+  "total_seconds": 60.208,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.19,
+   "linkedin": 26.431,
+   "website": 24.822,
+   "extract": 0.0,
+   "label": 8.765,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-wardrealty-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-wardrealty-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0594,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000166,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "wardrealty.net",
+    "record_id": "ecbdf74d-72cf-4e19-970a-2465847bfe7e",
+    "identity": {
+     "attio_name": "Ray Ward Realty & Property Management",
+     "site_name": "Ray Ward Realty & Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ward-realty",
+     "linkedin": "https://www.linkedin.com/company/ward-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/ward-realty)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 8
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-wardrealty-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

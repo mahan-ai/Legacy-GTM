@@ -1,0 +1,289 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b3-find-tsbrealestate-com",
+ "label": "cursor-oct15a-b3-find-tsbrealestate-com",
+ "started": "2026-10-15T19:07:07Z",
+ "ended": "2026-10-15T19:08:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.688
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.532
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:tsbrealestate.com",
+     "reason": "website:redirected",
+     "detail": "sandysellspensacola.com"
+    }
+   ],
+   "seconds": 46.274
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:tsbrealestate.com:ACwAAC3761IB0QEh-CohA2EAalF5oNlM5eVe5mU",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:tsbrealestate.com:ryan-ruebenson",
+     "reason": "label:not_target",
+     "detail": "Operations Manager | Realtor"
+    },
+    {
+     "id": "web:tsbrealestate.com:johanna-freeman",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:tsbrealestate.com:tommy-huynh",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tsbrealestate.com:shelby-tudor",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:tsbrealestate.com:lindsay-ford",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tsbrealestate.com:raeanna-askfeldt",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:tsbrealestate.com:tyler-hopkins",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    }
+   ],
+   "flags": [],
+   "seconds": 19.637
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:tsbrealestate.com:ACwAAAFs4E8BWnnG55YXQiYT-2MdC1jTHQyO59o",
+     "reason": "merge:duplicate",
+     "detail": "li:tsbrealestate.com:ACwAAAGUIS0BcE3BYuJiQbM2KhgjJOzwAGDhzEk"
+    },
+    {
+     "id": "web:tsbrealestate.com:sandy-blanton",
+     "reason": "merge:duplicate",
+     "detail": "li:tsbrealestate.com:ACwAAAGUIS0BcE3BYuJiQbM2KhgjJOzwAGDhzEk"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tsbrealestate.com:ACwAAAFs4E8BWnnG55YXQiYT-2MdC1jTHQyO59o",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:tsbrealestate.com:ACwAAAGUIS0BcE3BYuJiQbM2KhgjJOzwAGDhzEk"
+    },
+    {
+     "id": "li:tsbrealestate.com:ACwAAAGUIS0BcE3BYuJiQbM2KhgjJOzwAGDhzEk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAGUIS0BcE3BYuJiQbM2KhgjJOzwAGDhzEk -> https://www.linkedin.com/in/sandyb1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000889,
+  "total_usd": 0.0284,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0284,
+  "usd_per_person": 0.0284
+ },
+ "timings": {
+  "total_seconds": 78.15,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.688,
+   "linkedin": 10.532,
+   "website": 46.274,
+   "extract": 0.019,
+   "label": 19.637,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-tsbrealestate-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-tsbrealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0284,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.00029,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tsbrealestate.com",
+    "record_id": "31347044-ccf8-4008-ab93-70339bb49059",
+    "identity": {
+     "attio_name": "Team Sandy Blanton Realty, Inc",
+     "site_name": "Team Sandy Blanton Realty, Inc",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/teamsandyblanton",
+     "linkedin": "https://www.linkedin.com/company/teamsandyblanton",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.sandysellspensacola.com/about"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-tsbrealestate-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

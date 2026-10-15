@@ -1,0 +1,419 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-jwbcompanies-com",
+ "label": "cursor-oct15a-b4-find-jwbcompanies-com",
+ "started": "2026-10-15T19:09:01Z",
+ "ended": "2026-10-15T19:10:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:jwbcompanies.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> JWB Real Estate Capital"
+    }
+   ],
+   "seconds": 3.457
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:jwbcompanies.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa answered 400"
+    }
+   ],
+   "seconds": 10.712
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:jwbcompanies.com",
+     "reason": "website:redirected",
+     "detail": "jwbrealestatecapital.com"
+    }
+   ],
+   "seconds": 29.144
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:jwbcompanies.com:ACwAAEoRvgsBrnztiFXCT4mItYjdXInPjGHNFS4",
+     "reason": "label:not_target",
+     "detail": "Accounting Specialist"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAEVKPvQBp8rKYKrrRTdC_oSlE0cyYYv--UU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAAYkF70BrJFr-p9A9Aa_hTq3EMpuPG3UVTs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAEF0Eq8BPC0gzqjAeosEpGJkkxCTLqO0wJI",
+     "reason": "label:not_target",
+     "detail": "Operations Administrator"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAACdKu1IBOl08aRSD6hxrUKH5WNyTDKNc7Aw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAALpAEkBj6JWs7kLbZqZwpYMGD1pT5sL4tg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAACvSMFABhf303gmmCA6rP0K0D4SXfeVN4VU",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Chief Executive Officer"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAEwIqC4BrQfIOiiuCFZwyH11jI1t_WZYezo",
+     "reason": "label:not_target",
+     "detail": "Client Relations Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jwbcompanies.com:ACwAAAJzXq8B6j51l_bqecXSU74BQD_K-txaD88",
+     "reason": "label:company_mismatch",
+     "detail": "JWB Real Estate Companies"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAAJzXq8B6j51l_bqecXSU74BQD_K-txaD88",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAAKCbf4B-SB9DoUbPq4qH2OU6oL2PJRUx0U",
+     "reason": "label:company_mismatch",
+     "detail": "JWB Real Estate Capital"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAAKCbf4B-SB9DoUbPq4qH2OU6oL2PJRUx0U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAADZ5ZAB7OzVhOVyPEE33XMfwZPObtAuXIc",
+     "reason": "label:company_mismatch",
+     "detail": "JWB Real Estate Capital"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAADZ5ZAB7OzVhOVyPEE33XMfwZPObtAuXIc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAABIZIwBjaNUEvG3BOA2GrOXU_-x7SP3kSQ",
+     "reason": "label:company_mismatch",
+     "detail": "JWB Real Estate Investments"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAABIZIwBjaNUEvG3BOA2GrOXU_-x7SP3kSQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAAer70wB4uKYftnNvUsn7AbkvO0vRawW3oA",
+     "reason": "label:company_mismatch",
+     "detail": "JWB Real Estate Companies"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAAer70wB4uKYftnNvUsn7AbkvO0vRawW3oA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAAqWLtUBnxE8cYcoH8eIiM1I__7_J41i8pg",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAASD1CcBNSXn3nXXwAVj9a1Bwn48jS1PzRE",
+     "reason": "label:company_mismatch",
+     "detail": "JWB Real Estate Capital"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAASD1CcBNSXn3nXXwAVj9a1Bwn48jS1PzRE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAACdKu1IBOl08aRSD6hxrUKH5WNyTDKNc7Aw",
+     "reason": "label:company_mismatch",
+     "detail": "JWB Real Estate Companies"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAADZ49ABTkYjesc_W3jc8VKR8vd7zQrGc1E",
+     "reason": "label:company_mismatch",
+     "detail": "JWB Real Estate Capital"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAADZ49ABTkYjesc_W3jc8VKR8vd7zQrGc1E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAABqQsUMBUCxW8VaAn9sts4Xv-LNhFOvXTaQ",
+     "reason": "label:company_mismatch",
+     "detail": "JWB Real Estate, Inc"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAABqQsUMBUCxW8VaAn9sts4Xv-LNhFOvXTaQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAEoE_6YBofWr9LYGrQn2GkrPtKJYJbImFq8",
+     "reason": "label:company_mismatch",
+     "detail": "JWB Real Estate Companies"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAEoE_6YBofWr9LYGrQn2GkrPtKJYJbImFq8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAEgspJABu6TnJy57b0aJ2MrXSb1OPVJC0V8",
+     "reason": "label:company_mismatch",
+     "detail": "JWB Real Estate Companies"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAEgspJABu6TnJy57b0aJ2MrXSb1OPVJC0V8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 32.722
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:jwbcompanies.com:melissa-gillispie",
+     "reason": "merge:duplicate",
+     "detail": "li:jwbcompanies.com:ACwAAAJzXq8B6j51l_bqecXSU74BQD_K-txaD88"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jwbcompanies.com:ACwAAAJzXq8B6j51l_bqecXSU74BQD_K-txaD88",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of leasing"
+    },
+    {
+     "id": "li:jwbcompanies.com:ACwAAADZ5ZAB7OzVhOVyPEE33XMfwZPObtAuXIc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAADZ5ZAB7OzVhOVyPEE33XMfwZPObtAuXIc -> https://www.linkedin.com/in/adamrigel"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0675,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000898,
+  "total_usd": 0.0684,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0684,
+  "usd_per_person": 0.0062
+ },
+ "timings": {
+  "total_seconds": 76.04,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.457,
+   "linkedin": 10.712,
+   "website": 29.144,
+   "extract": 0.005,
+   "label": 32.722,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-jwbcompanies-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-jwbcompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0684,
+   "by_kind": {
+    "persona_profile": 0.0675,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000564,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jwbcompanies.com",
+    "record_id": "7bc3df69-38df-4d52-b504-a96d97fdc370",
+    "identity": {
+     "attio_name": null,
+     "site_name": "JWB Real Estate Capital",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/jwb-real-estate",
+     "linkedin": "https://www.linkedin.com/company/jwb-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'jwbcompanies'; the site's og_site_name does; repair: exa answered 400",
+     "confirmed_by": "site_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.jwbrealestatecapital.com/"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 8,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "jwbcompanies.com",
+     "old": null,
+     "new": "JWB Real Estate Capital",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 10,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-jwbcompanies-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

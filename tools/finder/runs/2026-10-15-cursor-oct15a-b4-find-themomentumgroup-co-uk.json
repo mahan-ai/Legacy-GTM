@@ -1,0 +1,333 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-themomentumgroup-co-uk",
+ "label": "cursor-oct15a-b4-find-themomentumgroup-co-uk",
+ "started": "2026-10-15T19:11:41Z",
+ "ended": "2026-10-15T19:13:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:themomentumgroup.co.uk",
+     "reason": "identity:name_fix",
+     "detail": "None -> The Momentum Group"
+    }
+   ],
+   "seconds": 1.644
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:themomentumgroup.co.uk:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa answered 400"
+    }
+   ],
+   "seconds": 20.96
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:themomentumgroup.co.uk",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 58.41
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "xr:themomentumgroup.co.uk:5",
+     "reason": "extract:duplicate",
+     "detail": "Dan Lewis / Interim Direct or"
+    },
+    {
+     "id": "xr:themomentumgroup.co.uk:7",
+     "reason": "extract:title_not_near_name",
+     "detail": "Phil Hutchinson / Associate Director"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:themomentumgroup.co.uk:dan-lewis",
+     "reason": "label:not_target",
+     "detail": "Construction Director"
+    },
+    {
+     "id": "web:themomentumgroup.co.uk:jacqui-saunders",
+     "reason": "label:not_target",
+     "detail": "Property Management Director"
+    },
+    {
+     "id": "web:themomentumgroup.co.uk:gary-pinch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:themomentumgroup.co.uk:paul-cammack",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:themomentumgroup.co.uk:ACwAAAGNCfcB7ZPiyE6ausTedfwxA-l7Tn7dQt0",
+     "reason": "label:company_mismatch",
+     "detail": "Momentum Group | Certified B Corp"
+    },
+    {
+     "id": "li:themomentumgroup.co.uk:ACwAAAGNCfcB7ZPiyE6ausTedfwxA-l7Tn7dQt0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:themomentumgroup.co.uk:ACwAAAKe7QABsKfg2s9VMp8ZrNrshyXquY0x-CQ",
+     "reason": "label:company_mismatch",
+     "detail": "Momentum Group"
+    },
+    {
+     "id": "li:themomentumgroup.co.uk:ACwAAAKe7QABsKfg2s9VMp8ZrNrshyXquY0x-CQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:themomentumgroup.co.uk:chris-renshaw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:themomentumgroup.co.uk:chris-bliss",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:themomentumgroup.co.uk:andrew-quinn",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 22.966
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:themomentumgroup.co.uk:chris-renshaw",
+     "reason": "merge:duplicate",
+     "detail": "li:themomentumgroup.co.uk:ACwAAAGNCfcB7ZPiyE6ausTedfwxA-l7Tn7dQt0"
+    },
+    {
+     "id": "web:themomentumgroup.co.uk:chris-bliss",
+     "reason": "merge:duplicate",
+     "detail": "li:themomentumgroup.co.uk:ACwAAAKe7QABsKfg2s9VMp8ZrNrshyXquY0x-CQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:themomentumgroup.co.uk:ACwAAAKe7QABsKfg2s9VMp8ZrNrshyXquY0x-CQ",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAKe7QABsKfg2s9VMp8ZrNrshyXquY0x-CQ -> https://www.linkedin.com/in/chris-bliss-59488512"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000901,
+  "total_usd": 0.0329,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0329,
+  "usd_per_person": 0.011
+ },
+ "timings": {
+  "total_seconds": 103.984,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.644,
+   "linkedin": 20.96,
+   "website": 58.41,
+   "extract": 0.004,
+   "label": 22.966,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-themomentumgroup-co-uk-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-themomentumgroup-co-uk-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0329,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000336,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "themomentumgroup.co.uk",
+    "record_id": "b2b2f2ba-9b40-48da-9d48-7b8c5e0bb75a",
+    "identity": {
+     "attio_name": null,
+     "site_name": "The Momentum Group",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/momentum-property-solutions-ltd",
+     "linkedin": "https://www.linkedin.com/company/momentum-property-solutions-ltd",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'themomentumgroupco'; the site's og_site_name does; repair: exa answered 400",
+     "confirmed_by": "site_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.themomentumgroup.co.uk/about-us/our-team/",
+     "https://www.themomentumgroup.co.uk/key-new-hires/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "themomentumgroup.co.uk",
+     "old": null,
+     "new": "The Momentum Group",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-themomentumgroup-co-uk-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b3-find-richeypm-com",
+ "label": "cursor-oct15a-b3-find-richeypm-com",
+ "started": "2026-10-15T19:07:40Z",
+ "ended": "2026-10-15T19:09:00Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.587
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.278
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:richeypm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 39.589
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.112
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:richeypm.com:ACwAAAwnxe4BCHESD8SXJGOPjAYNCBT-vOtAsBQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:richeypm.com:bill-cahill",
+     "reason": "label:not_target",
+     "detail": "Onboarding Manager, Realtor"
+    },
+    {
+     "id": "web:richeypm.com:philip-jonkers",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Realtor"
+    },
+    {
+     "id": "web:richeypm.com:mariana-marquez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:richeypm.com:sergio-gonzalez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:richeypm.com:brittany-mimms",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:richeypm.com:diego-zeron",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:richeypm.com:kim-lawhorn",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:richeypm.com:sue-fitzhugh",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:richeypm.com:ACwAAAJ37agB1sWD9A7fX3_pGFTLwWaYgmzD4o0",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:richeypm.com:ACwAAGCH0zYBHFFWUt9pEXTxkwAHLtpbW-nDwus",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "web:richeypm.com:rick-costa",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 20.599
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:richeypm.com:craig-richey",
+     "reason": "merge:duplicate",
+     "detail": "li:richeypm.com:ACwAAAEQksABsRD4t_-GYRj0Inlj34TlnAPIwT8"
+    },
+    {
+     "id": "li:richeypm.com:ACwAABeBPE8BSNHAoScYOUiQFlWP5T2SzviXRUg",
+     "reason": "merge:duplicate",
+     "detail": "li:richeypm.com:ACwAAAD1oXoB_RL78vNmdkzZIIoPqASjO1yduZM"
+    },
+    {
+     "id": "web:richeypm.com:sue-richey",
+     "reason": "merge:duplicate",
+     "detail": "li:richeypm.com:ACwAAAD1oXoB_RL78vNmdkzZIIoPqASjO1yduZM"
+    },
+    {
+     "id": "web:richeypm.com:david-buckingham",
+     "reason": "merge:duplicate",
+     "detail": "li:richeypm.com:ACwAAAJ37agB1sWD9A7fX3_pGFTLwWaYgmzD4o0"
+    },
+    {
+     "id": "web:richeypm.com:evelyn-mieszala",
+     "reason": "merge:duplicate",
+     "detail": "li:richeypm.com:ACwAAGCH0zYBHFFWUt9pEXTxkwAHLtpbW-nDwus"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:richeypm.com:ACwAABeBPE8BSNHAoScYOUiQFlWP5T2SzviXRUg",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:richeypm.com:ACwAAAD1oXoB_RL78vNmdkzZIIoPqASjO1yduZM"
+    },
+    {
+     "id": "li:richeypm.com:ACwAAAJ37agB1sWD9A7fX3_pGFTLwWaYgmzD4o0",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of operations"
+    },
+    {
+     "id": "li:richeypm.com:ACwAAAD1oXoB_RL78vNmdkzZIIoPqASjO1yduZM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAD1oXoB_RL78vNmdkzZIIoPqASjO1yduZM -> https://www.linkedin.com/in/suerichey"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001044,
+  "total_usd": 0.036,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.036,
+  "usd_per_person": 0.006
+ },
+ "timings": {
+  "total_seconds": 79.165,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.587,
+   "linkedin": 18.278,
+   "website": 39.589,
+   "extract": 0.112,
+   "label": 20.599,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-richeypm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-richeypm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.036,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000308,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "richeypm.com",
+    "record_id": "55062db2-a145-46db-a8c9-dc8e7f2c57f6",
+    "identity": {
+     "attio_name": "Richey Property Management",
+     "site_name": "Richey Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/richey-property-management",
+     "linkedin": "https://www.linkedin.com/company/richey-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.richeypm.com/meet-our-team"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-richeypm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

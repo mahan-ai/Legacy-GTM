@@ -1,0 +1,321 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-boydwilson-com",
+ "label": "cursor-oct15a-b4-find-boydwilson-com",
+ "started": "2026-10-15T19:08:41Z",
+ "ended": "2026-10-15T19:09:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.149
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.174
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.326
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:boydwilson.com:ACwAAAa6hj8BiEmIBB18miNQqWZ_slIMVkrV2XY",
+     "reason": "label:not_target",
+     "detail": "Vice President, Facilities and Services at Boyd Wilson, LLC."
+    },
+    {
+     "id": "li:boydwilson.com:ACwAAE76pA4BeYrfVYhfMqdto3tbY9eV2uSXu1I",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:boydwilson.com:ACwAABDfPMsBWkIuvuWYzW9QE8lXlyD2lyeEGGU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:boydwilson.com:brian-hurter",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "web:boydwilson.com:lisa-bushey",
+     "reason": "label:not_target",
+     "detail": "VP of Property Management"
+    },
+    {
+     "id": "web:boydwilson.com:bill-kreider",
+     "reason": "label:not_target",
+     "detail": "VP of Grounds Maintenance"
+    },
+    {
+     "id": "web:boydwilson.com:judi-rineer",
+     "reason": "label:not_target",
+     "detail": "VP of Construction Management"
+    },
+    {
+     "id": "web:boydwilson.com:randy-waughtel",
+     "reason": "label:not_target",
+     "detail": "VP of Facilities Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:boydwilson.com:ACwAAALDjIIBI5_w9TREqXnIVqZGyLaLltUqVWw",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:boydwilson.com:ACwAAAQXo_wBWU2G20uS_9uVbumnI0lS_o5nVg0",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:boydwilson.com:ACwAAASG7zsBNLm71wVJZEok6YmctR_1PX8kjPg",
+     "reason": "label:company_mismatch",
+     "detail": "Boyd/Wilson Property Management"
+    },
+    {
+     "id": "li:boydwilson.com:ACwAAASG7zsBNLm71wVJZEok6YmctR_1PX8kjPg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:boydwilson.com:ACwAACnbvdgBgGl4wGk-SaHslCe5B1WurxBmZ9Q",
+     "reason": "label:company_mismatch",
+     "detail": "Boyd Wilson Property Management"
+    },
+    {
+     "id": "li:boydwilson.com:ACwAACnbvdgBgGl4wGk-SaHslCe5B1WurxBmZ9Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:boydwilson.com:ACwAABJFmqgBaqAPI7K5RdZvPuOtFc0ORJxrfRM",
+     "reason": "label:company_mismatch",
+     "detail": "Boyd/Wilson Property Management"
+    },
+    {
+     "id": "li:boydwilson.com:ACwAABJFmqgBaqAPI7K5RdZvPuOtFc0ORJxrfRM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:boydwilson.com:lisa-delgado",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 21.412
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "web:boydwilson.com:lisa-delgado",
+     "reason": "merge:duplicate",
+     "detail": "li:boydwilson.com:ACwAAALDjIIBI5_w9TREqXnIVqZGyLaLltUqVWw"
+    },
+    {
+     "id": "web:boydwilson.com:craig-gingrich",
+     "reason": "merge:duplicate",
+     "detail": "li:boydwilson.com:ACwAADBOIBMBkYrdi0vMzXDV9A-fJroVUz1Q-NI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000577,
+  "total_usd": 0.0706,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.0706,
+  "usd_per_person": 0.0042
+ },
+ "timings": {
+  "total_seconds": 52.067,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.149,
+   "linkedin": 13.174,
+   "website": 17.326,
+   "extract": 0.006,
+   "label": 21.412,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-boydwilson-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-boydwilson-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0706,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000324,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "boydwilson.com",
+    "record_id": "d1ce77bb-87fa-4c05-8cf6-8910189cfa94",
+    "identity": {
+     "attio_name": "Boyd Wilson",
+     "site_name": "Boyd Wilson",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/boyd-wilson-property-management",
+     "linkedin": "https://www.linkedin.com/company/boyd-wilson-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 20
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://boydwilson.com/about"
+    ],
+    "people_found": 17,
+    "people_banked": 17,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 12
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 17,
+   "banked": 17,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 12
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 15
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-boydwilson-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

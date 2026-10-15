@@ -1,0 +1,571 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-vestarealproperty-com",
+ "label": "cursor-oct15a-b4-find-vestarealproperty-com",
+ "started": "2026-10-15T19:08:30Z",
+ "ended": "2026-10-15T19:10:22Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.251
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:vestarealproperty.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa answered 400"
+    }
+   ],
+   "seconds": 41.137
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.018
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.03
+  },
+  {
+   "name": "label",
+   "arrived": 43,
+   "passed": 29,
+   "stopped": [
+    {
+     "id": "li:vestarealproperty.com:ACwAADDt2QMBll6jDILRF0PHHg0dF_o8HwypM6o",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAAxdc9UBAOEBKIEyAnMoZz9SScVy-dQw9Bw",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAC3dGUsBC-pUi-L8FPItBa_mjllNN15WuZA",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAABQMBNoBzISkk2qJtuMA28Q9d40DVZ5Mw0A",
+     "reason": "label:not_target",
+     "detail": "Director Asset Management"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAADDkCfQB6eMA3mSXca-zjPLNhyqfIdQ7yBY",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the COO"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAA_lnm8BbDlm86dqE1s7NSnN4qHeZnn4F-s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAC5IC_UBTWVms3TzneZ-lqo1-es833A3Wyw",
+     "reason": "label:not_target",
+     "detail": "Associate Analyst"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAGw1BQABJ3qkQPB2vi8oRFIR3k_C043rBe8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAEQSj_QBYzHv6C5TEUrs2xptDBgxARMRTzY",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:vestarealproperty.com:kara-thomas",
+     "reason": "label:not_target",
+     "detail": "LEAD CONTROLLER"
+    },
+    {
+     "id": "web:vestarealproperty.com:courtney-merritt",
+     "reason": "label:not_target",
+     "detail": "EXECUTIVE VICE PRESIDENT OF ACCOUNTING"
+    },
+    {
+     "id": "web:vestarealproperty.com:camille-bohnert",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF HUMAN RESOURCES"
+    },
+    {
+     "id": "web:vestarealproperty.com:rohan-joseph",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF ASSET MANAGEMENT"
+    },
+    {
+     "id": "web:vestarealproperty.com:sarah-gordon",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF MARKETING"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:vestarealproperty.com:ACwAAA3i49ABX85-o-OAgykukCgzFIGdxqGcXdE",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAA3i49ABX85-o-OAgykukCgzFIGdxqGcXdE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAACL2WqEBQqfH9v4MEuE7QV78lhJqGrJey_k",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty Group, LLC"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAACL2WqEBQqfH9v4MEuE7QV78lhJqGrJey_k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAALClUcB-clCk5VIwSkZ_uBfOzM4DInSZi4",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAALClUcB-clCk5VIwSkZ_uBfOzM4DInSZi4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAAaMCrYB6kpTXNnd-9NjYyNnfssUYvMnlyw",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty Group, LLC"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAAaMCrYB6kpTXNnd-9NjYyNnfssUYvMnlyw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAAiPJ1sBw-DHQOQCHoKyAYnjke5RGkMmUBc",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAAiPJ1sBw-DHQOQCHoKyAYnjke5RGkMmUBc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAElL2b8BsydAl2sFF7D-He1UHQo1CXHwme8",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAElL2b8BsydAl2sFF7D-He1UHQo1CXHwme8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAABmWMrIBBsIXF54ajWOYArYI-5ubk2EjFlE",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty with eXp"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAABmWMrIBBsIXF54ajWOYArYI-5ubk2EjFlE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAFp8Hn0BZ-4fPTDukhrDys0Ua8OCCmAr7QE",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAFp8Hn0BZ-4fPTDukhrDys0Ua8OCCmAr7QE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAGQzLcYBXxtnbypkUC4RYRQEX8tm4_MJ7yw",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAGQzLcYBXxtnbypkUC4RYRQEX8tm4_MJ7yw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAE-YHmYBJa3Zpnx5C4PoKSPlsCZuXEPUY-s",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAE-YHmYBJa3Zpnx5C4PoKSPlsCZuXEPUY-s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAADHpST8Bt8shQy8Ba7GZk-VXSHMrkj7eypo",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAADHpST8Bt8shQy8Ba7GZk-VXSHMrkj7eypo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAC31IMMBud0Ck_bZo_b2dyuMiyIKO5p03k0",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAC31IMMBud0Ck_bZo_b2dyuMiyIKO5p03k0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAGGWZ1wBPF7a0uI9ADvMPlBREo24pityK4c",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAGGWZ1wBPF7a0uI9ADvMPlBREo24pityK4c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAD5vWGsBTfkJ4tXn79cQGzhETE1MocorgSg",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAD5vWGsBTfkJ4tXn79cQGzhETE1MocorgSg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAEFGwcIBKmlfR6NrBcolVCiIeS8NMEqISko",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAEFGwcIBKmlfR6NrBcolVCiIeS8NMEqISko",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAC31FtsBlHNkwlwnZ5pMZ3IXMHCYhSeoUNc",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAC31FtsBlHNkwlwnZ5pMZ3IXMHCYhSeoUNc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAACt6JDQBv6Vp9E7pgMzZoS9UDAwC3lMlZeo",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAACt6JDQBv6Vp9E7pgMzZoS9UDAwC3lMlZeo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAGBJ1O4B-GGlGS0gxxyf0cb-2i-MTcFXH-U",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAGBJ1O4B-GGlGS0gxxyf0cb-2i-MTcFXH-U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAEP5sIwB5wSXhvNsv2REZu8nQxE8dnCAxME",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAEP5sIwB5wSXhvNsv2REZu8nQxE8dnCAxME",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAFqGfE4BViBFfWvt-FpcqpVj5hyAHJea4ao",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAFqGfE4BViBFfWvt-FpcqpVj5hyAHJea4ao",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAFmVh64BeKpXT2p2dIIkeq81P5WJ0HWAhQE",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAFmVh64BeKpXT2p2dIIkeq81P5WJ0HWAhQE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAENqnbkBdRP-VRvaFvCAfQs2DszEuIxufz4",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAENqnbkBdRP-VRvaFvCAfQs2DszEuIxufz4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAFl285UByITWX-WJe6kNW_Vmw9lQn5qyGXQ",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAAFl285UByITWX-WJe6kNW_Vmw9lQn5qyGXQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAADrzyF0B_ee0tFd5skyIDu0lSeUGY-LPoM8",
+     "reason": "label:company_mismatch",
+     "detail": "Vesta Realty LLC "
+    },
+    {
+     "id": "li:vestarealproperty.com:ACwAADrzyF0B_ee0tFd5skyIDu0lSeUGY-LPoM8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:vestarealproperty.com:joe-loeffler",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.204
+  },
+  {
+   "name": "merge",
+   "arrived": 29,
+   "passed": 26,
+   "stopped": [
+    {
+     "id": "web:vestarealproperty.com:misty-maxwell",
+     "reason": "merge:duplicate",
+     "detail": "li:vestarealproperty.com:ACwAAALClUcB-clCk5VIwSkZ_uBfOzM4DInSZi4"
+    },
+    {
+     "id": "web:vestarealproperty.com:ben-didier",
+     "reason": "merge:duplicate",
+     "detail": "li:vestarealproperty.com:ACwAAAiPJ1sBw-DHQOQCHoKyAYnjke5RGkMmUBc"
+    },
+    {
+     "id": "web:vestarealproperty.com:marc-kulick",
+     "reason": "merge:duplicate",
+     "detail": "li:vestarealproperty.com:ACwAAElL2b8BsydAl2sFF7D-He1UHQo1CXHwme8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:vestarealproperty.com:ACwAAAiPJ1sBw-DHQOQCHoKyAYnjke5RGkMmUBc",
+     "reason": "merge:name_variant",
+     "detail": "Ben Didier (web:vestarealproperty.com:ben-didier)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 26,
+   "passed": 26,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001069,
+  "total_usd": 0.1036,
+  "accounts_searched": 1,
+  "people": 26,
+  "usd_per_account": 0.1036,
+  "usd_per_person": 0.004
+ },
+ "timings": {
+  "total_seconds": 110.641,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.251,
+   "linkedin": 41.137,
+   "website": 42.018,
+   "extract": 0.03,
+   "label": 27.204,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-vestarealproperty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-vestarealproperty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1036,
+   "by_kind": {
+    "persona_profile": 0.1025,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 16,
+    "distinct_rows": 16,
+    "batches": 1,
+    "answered": 16,
+    "retried": 0,
+    "usd": 0.000482,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "vestarealproperty.com",
+    "record_id": "fb78a898-1b5b-495b-a938-c05790e05536",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Vesta Capital",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/vesta-realty",
+     "linkedin": "https://www.linkedin.com/company/vesta-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'vestarealproperty'; the company page vesta-realty does; repair: exa answered 400",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 33
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://vestarealproperty.com/about-us/"
+    ],
+    "people_found": 26,
+    "people_banked": 26,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 3,
+     "Leasing agent": 17
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 26,
+   "banked": 26,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of operations": 3,
+   "Leasing agent": 17
+  },
+  "found_via_counts": {
+   "linkedin": 21,
+   "linkedin, website": 3,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-vestarealproperty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

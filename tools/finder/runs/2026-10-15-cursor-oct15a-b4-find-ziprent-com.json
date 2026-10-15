@@ -1,0 +1,277 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-ziprent-com",
+ "label": "cursor-oct15a-b4-find-ziprent-com",
+ "started": "2026-10-15T19:10:14Z",
+ "ended": "2026-10-15T19:11:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.182
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.689
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:ziprent.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:ziprent.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 35.709
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:ziprent.com:ACwAABPakBEBF9stJEiVEpWq8mqH5vZnVVkzzHI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ziprent.com:ACwAAELLVu8BsyvwvPLmu6ESwPgJumTjjPdSfN4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ziprent.com:ACwAAAuEpW0Bt1yU45-3Get08vZgDbijLLfL_uY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ziprent.com:ACwAAAKuTAQBXEVtS09v65ICSQibyrKMYLAzoUE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ziprent.com:ACwAADXaa6sBvxXn8xVUDDSgkXXRpxp8hdgmkxY",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ziprent.com:ACwAABctrZUBbOAhDqxOSn1o90fPfCr89a0VPBw",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:ziprent.com:ACwAAFL8QVABcvJns-sfQNRNTmWqodZtjJ61-SE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.445
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:ziprent.com:ACwAAFL8QVABcvJns-sfQNRNTmWqodZtjJ61-SE",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAFL8QVABcvJns-sfQNRNTmWqodZtjJ61-SE -> https://www.linkedin.com/in/arvandsabetian"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0575,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000741,
+  "total_usd": 0.0582,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0582,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 77.025,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.182,
+   "linkedin": 15.689,
+   "website": 35.709,
+   "extract": 0.0,
+   "label": 25.445,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-ziprent-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-ziprent-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0582,
+   "by_kind": {
+    "persona_profile": 0.0575,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000319,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ziprent.com",
+    "record_id": "ad0c7c86-38be-4141-b6ed-b12c8fa58e94",
+    "identity": {
+     "attio_name": "Ziprent",
+     "site_name": "Ziprent",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ziprent",
+     "linkedin": "https://www.linkedin.com/company/ziprent",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 15
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing manager": 6
+  },
+  "found_via_counts": {
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-ziprent-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,248 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b3-find-landlord-net",
+ "label": "cursor-oct15a-b3-find-landlord-net",
+ "started": "2026-10-15T19:06:52Z",
+ "ended": "2026-10-15T19:08:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.126
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:landlord.net:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/landlord-property-&-rental-management-inc- -> https://www.linkedin.com/company/1745927"
+    }
+   ],
+   "seconds": 26.125
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:landlord.net",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 65.303
+  },
+  {
+   "name": "extract",
+   "arrived": 39,
+   "passed": 35,
+   "stopped": [
+    {
+     "id": "xr:landlord.net:29",
+     "reason": "extract:duplicate",
+     "detail": "Trevor Valade / Broker of Record"
+    },
+    {
+     "id": "xr:landlord.net:30",
+     "reason": "extract:duplicate",
+     "detail": "Brian Reid-Moran / Broker"
+    },
+    {
+     "id": "xr:landlord.net:33",
+     "reason": "extract:duplicate",
+     "detail": "Victoria Reid / Realtor"
+    },
+    {
+     "id": "xr:landlord.net:38",
+     "reason": "extract:duplicate",
+     "detail": "Gotham Chandidas / Realtor"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.303
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.095,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001152,
+  "total_usd": 0.0962,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0962,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 91.857,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.126,
+   "linkedin": 26.125,
+   "website": 65.303,
+   "extract": 0.303,
+   "label": 0.0,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": false,
+ "unbalanced": [
+  "label: arrived 11 != passed 0 + stopped 0; unaccounted (11) ['li:landlord.net:ACwAADbQRj8BeawcFUJ1UnWm-ru7h3i7SNCz8eU', 'li:landlord.net:ACwAABj8vJ4B_fKc9sR236pj8tb8a1KOF4PCP-8', 'li:landlord.net:ACwAAAxCTesBIIy8XjAE_YBsF3upPGUXPtcNWGE', 'li:landlord.net:ACwAAB7xIfgBvgFwD9yk_YVieUue5RpXeBynxzY', 'li:landlord.net:ACwAAAX0_DoBnEc0678LVB8SlCKKzPb7Fj1BNSk', 'li:landlord.net:ACwAABwg2P8BsLNSm4qAwW5ngxvnSwp3mzxOy4M', 'li:landlord.net:ACwAAAnMFycB-7FlwMMdo6baVK9UQpUYCLqivNw', 'li:landlord.net:ACwAAAM2PIIBCMNUhfHG_3fYMCahZtG3H0XuRaI', 'li:landlord.net:ACwAAAhyzoEBCADBeIGwmPKe4CqDz3xB2y1STww', 'li:landlord.net:ACwAAEBfRyYBtHH9-z2RynahvMDv80--54ki8nM']; phantom (0) []",
+  "label: row li:landlord.net:ACwAADbQRj8BeawcFUJ1UnWm-ru7h3i7SNCz8eU arrived twice"
+ ],
+ "report": {
+  "people_csv": null,
+  "accounts_csv": null,
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0962,
+   "by_kind": {
+    "persona_profile": 0.095,
+    "llm_extract": 0.0012
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {},
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "landlord.net",
+    "record_id": "c9074a8c-6d3c-49fc-80c0-9ff3891a2015",
+    "identity": {
+     "attio_name": "LandLord",
+     "site_name": "LandLord",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/landlord-property-&-rental-management-inc-",
+     "linkedin": "https://www.linkedin.com/company/1745927",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/1745927; repair: homepage https://www.linkedin.com/company/landlord-property-&-rental-management-inc- -> https://www.linkedin.com/company/1745927",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 22
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://landlord.net/about-us/",
+     "https://landlord.net/services/real-estate/real-estate-team/"
+    ],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "landlord.net",
+     "old": "https://www.linkedin.com/company/landlord-property-&-rental-management-inc-",
+     "new": "https://www.linkedin.com/company/1745927",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-landlord-net-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}

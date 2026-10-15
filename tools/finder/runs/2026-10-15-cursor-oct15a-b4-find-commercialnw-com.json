@@ -1,0 +1,360 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-commercialnw-com",
+ "label": "cursor-oct15a-b4-find-commercialnw-com",
+ "started": "2026-10-15T19:11:35Z",
+ "ended": "2026-10-15T19:12:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.942
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.161
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:commercialnw.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 17.618
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:commercialnw.com:ACwAAArzPEQBogHkh8TQ0i2DpOdYEbDEW4XsmVA",
+     "reason": "label:not_target",
+     "detail": "Vice President, Director of Maintenance"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAAELeJcBusK4XlIsgXPybr0_Cjs60nYhLRc",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAACsUbjMBZTJ8xM-nXOzX-5_X3cVb4PVcFMc",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the CEO & HR Assistant"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAEP6zHQBBX0vFXudrPOrjaMYsrC3MfrNl3M",
+     "reason": "label:not_target",
+     "detail": "Facility Operations Assistant"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAADupkBQBB2yfFw7uz_7PZEM4ZQF8mnDyLOw",
+     "reason": "label:not_target",
+     "detail": "Field Operations Manager"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAAd8Yd8BBPct_N8f_C5r4H_OGxLgk2YMVjA",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAAEZXssBaKt_-J19VeX-LCyu8kOK1xfTk3U",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAByFLrcB9BnkDfZDQTE73nAJhU5FJqZg1dI",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAEWu7coByxaoGIDXNOuIg0q7mGIAJU4V_6Q",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:commercialnw.com:ACwAAEjsw8sBPxxApUV8MWaZDPqljLbQM1aUxiM",
+     "reason": "label:company_mismatch",
+     "detail": "Commercial Northwest"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAEjsw8sBPxxApUV8MWaZDPqljLbQM1aUxiM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAACDk5oBdGDiNO-if7aV6ZpN0oaCEXW5VeY",
+     "reason": "label:company_mismatch",
+     "detail": "Commercial Northwest Real Estate"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAACDk5oBdGDiNO-if7aV6ZpN0oaCEXW5VeY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAA5DO0UBuminEaeaQhE1zb6QERXrscRF83g",
+     "reason": "label:company_mismatch",
+     "detail": "Commercial property services northwest"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAA5DO0UBuminEaeaQhE1zb6QERXrscRF83g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAAEpkcgBiHAWefCPjP0NTLexBo98RotigjE",
+     "reason": "label:company_mismatch",
+     "detail": "NorthWest Commercial"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAAEpkcgBiHAWefCPjP0NTLexBo98RotigjE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAARaWLgBA6W8a96Lpd7RDlbp6yM2sje49rI",
+     "reason": "label:company_mismatch",
+     "detail": "Commercial Northwest"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAARaWLgBA6W8a96Lpd7RDlbp6yM2sje49rI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAAd8Yd8BBPct_N8f_C5r4H_OGxLgk2YMVjA",
+     "reason": "label:company_mismatch",
+     "detail": "Commercial Northwest Painting @ Associates"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAACxKx2cB3qYe2FWuBjqls3MAGy83k-xTxE0",
+     "reason": "label:company_mismatch",
+     "detail": "Commercial Northwest"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAACxKx2cB3qYe2FWuBjqls3MAGy83k-xTxE0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAAR0mKgBpbT-1Xsrjl8YqENBuZ_tEACTPIA",
+     "reason": "label:company_mismatch",
+     "detail": "Northwest Commercial"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAAR0mKgBpbT-1Xsrjl8YqENBuZ_tEACTPIA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAGVSTCQBwnm_rL9DKY2r5Ya9XmO-EH9TbKc",
+     "reason": "label:company_mismatch",
+     "detail": "Commercial Northwest"
+    },
+    {
+     "id": "li:commercialnw.com:ACwAAGVSTCQBwnm_rL9DKY2r5Ya9XmO-EH9TbKc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.575
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.065,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000446,
+  "total_usd": 0.0654,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0654,
+  "usd_per_person": 0.0073
+ },
+ "timings": {
+  "total_seconds": 50.296,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.942,
+   "linkedin": 13.161,
+   "website": 17.618,
+   "extract": 0.0,
+   "label": 18.575,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-commercialnw-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-commercialnw-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0654,
+   "by_kind": {
+    "persona_profile": 0.065,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000259,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "commercialnw.com",
+    "record_id": "43f0cecf-6e9d-4171-9b5c-3b30ed955110",
+    "identity": {
+     "attio_name": "Commercial Northwest Property Management",
+     "site_name": "Commercial Northwest Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/commercial-northwest",
+     "linkedin": "https://www.linkedin.com/company/commercial-northwest",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 18
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing manager": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing manager": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-commercialnw-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

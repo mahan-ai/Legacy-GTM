@@ -1,0 +1,309 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-vicinialiving-com",
+ "label": "cursor-oct15a-b4-find-vicinialiving-com",
+ "started": "2026-10-15T19:09:38Z",
+ "ended": "2026-10-15T19:10:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.694
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.064
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.713
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:vicinialiving.com:ACwAABHIAuEBNQ9vi0pNdtWVpYeooUufE8V6bkk",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales and Marketing"
+    },
+    {
+     "id": "li:vicinialiving.com:ACwAAAKdoNsBeAWg-2YXvdB5CfIgcnndo_rB1mo",
+     "reason": "label:not_target",
+     "detail": "Construction Project Manager"
+    },
+    {
+     "id": "li:vicinialiving.com:ACwAACv7nA0BVJcZJhFZw4fjT2Ec-N5N5x5tFPI",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "li:vicinialiving.com:ACwAAEXHPdIBiFHiTGdE6AdQR3ws6P9pFXMTEPg",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:vicinialiving.com:ACwAAAIEt_cBvlHdg57OkDQjjRlaOl-vXc_xCeY",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Construction"
+    },
+    {
+     "id": "web:vicinialiving.com:kevin-groomes",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Finance"
+    },
+    {
+     "id": "web:vicinialiving.com:diane-ashcraft",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vicinialiving.com:chris-dunn",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Construction Services"
+    },
+    {
+     "id": "web:vicinialiving.com:lindsey-vannewkirk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:vicinialiving.com:carly-iannaco",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Enterprise Technology"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:vicinialiving.com:ACwAAAFnsiYBUqQwNvXtbPMprMQ-H2kWx65evew",
+     "reason": "label:company_mismatch",
+     "detail": "Vicinia Real Estate LLC / Vicinia Property Management LLC"
+    },
+    {
+     "id": "li:vicinialiving.com:ACwAAAFnsiYBUqQwNvXtbPMprMQ-H2kWx65evew",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 6.393
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:vicinialiving.com:kimra-holcomb",
+     "reason": "merge:duplicate",
+     "detail": "li:vicinialiving.com:ACwAAAAe8f0BnKZLCdw-hh_Vbhf_h0IyyDOzGjg"
+    },
+    {
+     "id": "web:vicinialiving.com:matt-brown",
+     "reason": "merge:duplicate",
+     "detail": "li:vicinialiving.com:ACwAAAs0iokBbobA1s7x2Ta4kvFJN9-ewq1XGck"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:vicinialiving.com:ACwAAAs0iokBbobA1s7x2Ta4kvFJN9-ewq1XGck",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of operations"
+    },
+    {
+     "id": "li:vicinialiving.com:ACwAAAAe8f0BnKZLCdw-hh_Vbhf_h0IyyDOzGjg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAAe8f0BnKZLCdw-hh_Vbhf_h0IyyDOzGjg -> https://www.linkedin.com/in/kimraholcombcpm"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0575,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000419,
+  "total_usd": 0.0579,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0579,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 46.877,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.694,
+   "linkedin": 13.064,
+   "website": 26.713,
+   "extract": 0.013,
+   "label": 6.393,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-vicinialiving-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-vicinialiving-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0579,
+   "by_kind": {
+    "persona_profile": 0.0575,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000101,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "vicinialiving.com",
+    "record_id": "befd6d99-9da2-485c-950d-6d56749f9bad",
+    "identity": {
+     "attio_name": "Vicinia Property Management",
+     "site_name": "Vicinia Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/vicinia-property-management",
+     "linkedin": "https://www.linkedin.com/company/vicinia-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 15
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.vicinialiving.com/team/"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 3,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 3,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-vicinialiving-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

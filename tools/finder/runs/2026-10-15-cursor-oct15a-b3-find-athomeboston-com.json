@@ -1,0 +1,563 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b3-find-athomeboston-com",
+ "label": "cursor-oct15a-b3-find-athomeboston-com",
+ "started": "2026-10-15T19:03:51Z",
+ "ended": "2026-10-15T19:05:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.185
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:athomeboston.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/at-home-real-estate)"
+    }
+   ],
+   "seconds": 48.099
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:athomeboston.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 21.75
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 37,
+   "passed": 27,
+   "stopped": [
+    {
+     "id": "li:athomeboston.com:ACwAADBje_0Bis72E3-5ZhWLZ8Wmu8twsqcEHB0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAADUjPFcBVmo-VNI_qDd6wKXoJcQReGqgWy8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAT0aWMB1DyKBNhaRSzVFtFlYPAtoWBDplI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAKY7B4BoKAgnj3MQelJJDybQnEozDonCgg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAABApcIBF_DKX4dNzuosc9F9HBjeNaRNBZc",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAj1NdgBcFYCKwcyj02ru405PtsPD8h9zLk",
+     "reason": "label:not_target",
+     "detail": "Springfield MO Realtor "
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAzFUYIBgSM6oOrZsC0g9GXS2usbx2GDwFg",
+     "reason": "label:not_target",
+     "detail": "Sales"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAALgUsIBuQV3j57Pme7lSmGC_HSBm4ztBec",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAACwbGAEB6aCco0QaakO_wrRxR9HlfXcGsrA",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:athomeboston.com:kenneth-osherow",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:athomeboston.com:ACwAADBje_0Bis72E3-5ZhWLZ8Wmu8twsqcEHB0",
+     "reason": "label:company_mismatch",
+     "detail": "HealthyBaby"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAzdn5YB-yG57QAAqPC6TV9cGuhd22pV7nY",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate Services Inc."
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAzdn5YB-yG57QAAqPC6TV9cGuhd22pV7nY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAHcDcUB6GIud3d64WVqmCvXmQYnOll4LnA",
+     "reason": "label:company_mismatch",
+     "detail": "AT Real Estate Services"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAHcDcUB6GIud3d64WVqmCvXmQYnOll4LnA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAYK7kYBw3jcdja8ABkanfjRXtW8_BwFFEI",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate Services"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAYK7kYBw3jcdja8ABkanfjRXtW8_BwFFEI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAABoPRWQBIAQSctTVui0FUG_YuO5-ygudG5Q",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate Services"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAABoPRWQBIAQSctTVui0FUG_YuO5-ygudG5Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAALIydoB7Wn5PwHO3RZfH3IwU8w1Q_C7pQc",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAALIydoB7Wn5PwHO3RZfH3IwU8w1Q_C7pQc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAABifJ4sBcG5xpDvah4kMGzI_5_iuZxyj49o",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate Services"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAABifJ4sBcG5xpDvah4kMGzI_5_iuZxyj49o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAJD-BgB-9dJflX2X-IVnVWbeT-4v2Nom14",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate, Inc"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAJD-BgB-9dJflX2X-IVnVWbeT-4v2Nom14",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAADof2ABrnAwTfZ_t0uQEQH9ZSK7MvnjmXc",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate Group, Inc"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAADof2ABrnAwTfZ_t0uQEQH9ZSK7MvnjmXc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAE32LIBlhitXaaFP3n550SI1-iWiYB-7eI",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate Group"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAE32LIBlhitXaaFP3n550SI1-iWiYB-7eI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAArf_IoBXoDrVN5P8WogkaTOLlJsTTUawzE",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAArf_IoBXoDrVN5P8WogkaTOLlJsTTUawzE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAK7zWcBbTkTmXDAbj9Yqh1n5yisSXxXi74",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAK7zWcBbTkTmXDAbj9Yqh1n5yisSXxXi74",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAIN_GcByuyaUJYMfJKNH8ZNXn1abmnV5r8",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAIN_GcByuyaUJYMfJKNH8ZNXn1abmnV5r8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAABySFFoBjMBxZRCIABimTdmNJ9FUAslF3Yg",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate "
+    },
+    {
+     "id": "li:athomeboston.com:ACwAABySFFoBjMBxZRCIABimTdmNJ9FUAslF3Yg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAEOC4TYBQZX2waUzSTW9LArEDK8S07xNYOc",
+     "reason": "label:company_mismatch",
+     "detail": "At Real estate "
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAEOC4TYBQZX2waUzSTW9LArEDK8S07xNYOc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAiDPmkBEJIzVxw4snwJzbDOcFhA-PyJKoA",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAiDPmkBEJIzVxw4snwJzbDOcFhA-PyJKoA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAADGx7cBrSe8SeMNFO4sWbqYBagRkbaz4Xk",
+     "reason": "label:company_mismatch",
+     "detail": "At home internet / Real Estate"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAADGx7cBrSe8SeMNFO4sWbqYBagRkbaz4Xk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAABPxHvAB-ln3rqQtciTJPQu0UznOoRugKnk",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate Property Management LLC"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAABPxHvAB-ln3rqQtciTJPQu0UznOoRugKnk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAATro9EBmipYfej9ltzX6eUscg8GHPHg0t0",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate Services"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAATro9EBmipYfej9ltzX6eUscg8GHPHg0t0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAApkAmMBHRDKXA8ld1__odPiAb-Ls7UJDLE",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAApkAmMBHRDKXA8ld1__odPiAb-Ls7UJDLE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAFxBjMB0sDZD5jWU-FVI7JTXR3i2t6syKw",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Atlanta Real Estate, Inc."
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAFxBjMB0sDZD5jWU-FVI7JTXR3i2t6syKw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAIF-u8BsUXc6LkOzw6xRMKMMQLuivQcGTs",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAIF-u8BsUXc6LkOzw6xRMKMMQLuivQcGTs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAjqai8BrjHWRw_NcBz0dAu1P3Sx0G8W3pI",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAjqai8BrjHWRw_NcBz0dAu1P3Sx0G8W3pI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAFCc14BMif1laRUEwIZ9ThwZt8GdRhJnL4",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate L.L.C."
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAFCc14BMif1laRUEwIZ9ThwZt8GdRhJnL4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAfZrS4B4Kr45nBWXI-iLS94eyzqL5ebWVg",
+     "reason": "label:company_mismatch",
+     "detail": "at-Home Real Estate"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAfZrS4B4Kr45nBWXI-iLS94eyzqL5ebWVg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAblqcEBY-JZbuxp9fzsC9DWKK2HWSgPAlg",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAAblqcEBY-JZbuxp9fzsC9DWKK2HWSgPAlg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAALn_NkBa4KytwZIQvhTEipdxUInnxOLh84",
+     "reason": "label:company_mismatch",
+     "detail": "At Home Real Estate"
+    },
+    {
+     "id": "li:athomeboston.com:ACwAAALn_NkBa4KytwZIQvhTEipdxUInnxOLh84",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 42.755
+  },
+  {
+   "name": "merge",
+   "arrived": 27,
+   "passed": 27,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:athomeboston.com:ACwAAADof2ABrnAwTfZ_t0uQEQH9ZSK7MvnjmXc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAADof2ABrnAwTfZ_t0uQEQH9ZSK7MvnjmXc -> https://www.linkedin.com/in/kenneth-osherow-8281295"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 27,
+   "passed": 27,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1075,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000853,
+  "total_usd": 0.1224,
+  "accounts_searched": 1,
+  "people": 27,
+  "usd_per_account": 0.1224,
+  "usd_per_person": 0.0045
+ },
+ "timings": {
+  "total_seconds": 113.79,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.185,
+   "linkedin": 48.099,
+   "website": 21.75,
+   "extract": 0.0,
+   "label": 42.755,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-athomeboston-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-athomeboston-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1224,
+   "by_kind": {
+    "persona_profile": 0.1075,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 29,
+    "distinct_rows": 29,
+    "batches": 1,
+    "answered": 29,
+    "retried": 0,
+    "usd": 0.000657,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "athomeboston.com",
+    "record_id": "27d3ef2e-3f3b-4618-836e-b8c04801b563",
+    "identity": {
+     "attio_name": "Dorchester and great Boston real estate",
+     "site_name": "Dorchester and great Boston real estate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/at-home-real-estate",
+     "linkedin": "https://www.linkedin.com/company/at-home-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/at-home-real-estate)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 35
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.athomeboston.com/james-silva",
+     "https://www.athomeboston.com/kenneth-osherow"
+    ],
+    "people_found": 27,
+    "people_banked": 27,
+    "by_persona": {
+     "C-suite": 23,
+     "Head of leasing": 3,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 27,
+   "banked": 27,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 23,
+   "Head of leasing": 3,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 26,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-athomeboston-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

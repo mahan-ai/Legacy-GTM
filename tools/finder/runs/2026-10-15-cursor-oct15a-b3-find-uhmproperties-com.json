@@ -1,0 +1,288 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b3-find-uhmproperties-com",
+ "label": "cursor-oct15a-b3-find-uhmproperties-com",
+ "started": "2026-10-15T19:05:35Z",
+ "ended": "2026-10-15T19:07:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.956
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.079
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 92.589
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:uhmproperties.com:ACwAACRS6Y0Buf7sNHZyRZ2Ir_6v5ja8xmgOmlQ",
+     "reason": "label:not_target",
+     "detail": "Building Operations Manager"
+    },
+    {
+     "id": "web:uhmproperties.com:james-freeman",
+     "reason": "label:not_target",
+     "detail": "Director of Development/Facilities"
+    },
+    {
+     "id": "web:uhmproperties.com:nichelle-purvisdonnell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:uhmproperties.com:mayra-leith",
+     "reason": "label:not_target",
+     "detail": "Resident Services Portfolio Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:uhmproperties.com:ACwAAAsBQyMBmZYB6JpRKu_LP0f88SQ7EijKMMM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:uhmproperties.com:ACwAAASuIWcBikEaBv8Y1410LvNUwTj_411ojLc",
+     "reason": "label:company_mismatch",
+     "detail": "UNITED HOUSING MANAGEMENT"
+    },
+    {
+     "id": "li:uhmproperties.com:ACwAAASuIWcBikEaBv8Y1410LvNUwTj_411ojLc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 8.371
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:uhmproperties.com:cindy-almeida",
+     "reason": "merge:duplicate",
+     "detail": "li:uhmproperties.com:ACwAACJiUWwB9bvGKzFYu3Lbe9X4049IKf9gQIo"
+    },
+    {
+     "id": "web:uhmproperties.com:genesa-mendes",
+     "reason": "merge:duplicate",
+     "detail": "li:uhmproperties.com:ACwAACI2N3UBnxto-aUPq3IrUWZciEekSMm2K-A"
+    },
+    {
+     "id": "web:uhmproperties.com:jeffrey-caputi",
+     "reason": "merge:duplicate",
+     "detail": "li:uhmproperties.com:ACwAAAEOxGUBmD6BfL6TAuPNmMOYHYbfrhLP6DI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:uhmproperties.com:ACwAAASuIWcBikEaBv8Y1410LvNUwTj_411ojLc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAASuIWcBikEaBv8Y1410LvNUwTj_411ojLc -> https://www.linkedin.com/in/otis-gates-25b36822"
+    },
+    {
+     "id": "li:uhmproperties.com:ACwAAAEOxGUBmD6BfL6TAuPNmMOYHYbfrhLP6DI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAEOxGUBmD6BfL6TAuPNmMOYHYbfrhLP6DI -> https://www.linkedin.com/in/jeffreycaputi"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00069,
+  "total_usd": 0.0357,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0357,
+  "usd_per_person": 0.006
+ },
+ "timings": {
+  "total_seconds": 122.022,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 7.956,
+   "linkedin": 13.079,
+   "website": 92.589,
+   "extract": 0.027,
+   "label": 8.371,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-uhmproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-uhmproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0357,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000135,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "uhmproperties.com",
+    "record_id": "6b75a591-a630-4255-a4c3-e564c4da75d6",
+    "identity": {
+     "attio_name": "UHM Properties",
+     "site_name": "UHM Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/uhmproperties",
+     "linkedin": "https://www.linkedin.com/company/uhmproperties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.uhmproperties.com/about-us/team/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 3,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-uhmproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

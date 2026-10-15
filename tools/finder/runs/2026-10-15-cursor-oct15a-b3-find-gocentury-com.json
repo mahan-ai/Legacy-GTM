@@ -1,0 +1,363 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b3-find-gocentury-com",
+ "label": "cursor-oct15a-b3-find-gocentury-com",
+ "started": "2026-10-15T19:07:34Z",
+ "ended": "2026-10-15T19:08:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.294
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:gocentury.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/century-sales-)"
+    }
+   ],
+   "seconds": 20.706
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:gocentury.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:gocentury.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 8.092
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:gocentury.com:ACwAACbqODcB2XukJQpiMc3GPqu8V_VerINyUCo",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAJP-oEBUmwzkC4thMNqYnr7s8m8miI0dzA",
+     "reason": "label:not_target",
+     "detail": "Outsourced VP of Sales "
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAvPXDQBCcLtZz97fBT2A0rZfq_a3FsKtC4",
+     "reason": "label:not_target",
+     "detail": "Scattered Operations Manager Omaha"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:gocentury.com:ACwAAAe0smcBScXpEiqRn5gq1ZGrMjNKanTBHDs",
+     "reason": "label:company_mismatch",
+     "detail": "Century Sales & Management, LLC"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAe0smcBScXpEiqRn5gq1ZGrMjNKanTBHDs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAIKgw0Bw3MPrzMTufJ-h5ndNnrI0LaOfMU",
+     "reason": "label:company_mismatch",
+     "detail": "Century Sales & Management, LLC"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAIKgw0Bw3MPrzMTufJ-h5ndNnrI0LaOfMU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAC__VoBtZBT1hba5-7OtLRDnNDRNg56CMA",
+     "reason": "label:company_mismatch",
+     "detail": "Century Sales & Management, LLC"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAC__VoBtZBT1hba5-7OtLRDnNDRNg56CMA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAM_W8sB2Xv5aWa59QMn4G1Cd_0_rS24UXY",
+     "reason": "label:company_mismatch",
+     "detail": "Century Sales & Management, LLC"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAM_W8sB2Xv5aWa59QMn4G1Cd_0_rS24UXY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAFqckaMBrHIQEY-1MWrhuCbKwJtnG_i6S28",
+     "reason": "label:company_mismatch",
+     "detail": "Century Sales & Management, LLC"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAFqckaMBrHIQEY-1MWrhuCbKwJtnG_i6S28",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAA7JpR4BdGiWvzmOyxxxHVsIH9Sib_Wl7IM",
+     "reason": "label:company_mismatch",
+     "detail": "Century Sales & Management, LLC"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAA7JpR4BdGiWvzmOyxxxHVsIH9Sib_Wl7IM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAIKpjwBOvaxK5ACtJuEvgmsr_wv4B6b0t4",
+     "reason": "label:company_mismatch",
+     "detail": "Century Sales and Mgt. LLC"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAIKpjwBOvaxK5ACtJuEvgmsr_wv4B6b0t4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAbMyR4Bp83WLE3E4s5B3Z3sqXoZJrKcI8w",
+     "reason": "label:company_mismatch",
+     "detail": "Century Sales & Management, LLC"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAbMyR4Bp83WLE3E4s5B3Z3sqXoZJrKcI8w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.296
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:gocentury.com:ACwAAAIKpjwBOvaxK5ACtJuEvgmsr_wv4B6b0t4",
+     "reason": "merge:duplicate",
+     "detail": "li:gocentury.com:ACwAAAe0smcBScXpEiqRn5gq1ZGrMjNKanTBHDs"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAbMyR4Bp83WLE3E4s5B3Z3sqXoZJrKcI8w",
+     "reason": "merge:duplicate",
+     "detail": "li:gocentury.com:ACwAAAe0smcBScXpEiqRn5gq1ZGrMjNKanTBHDs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:gocentury.com:ACwAAAIKpjwBOvaxK5ACtJuEvgmsr_wv4B6b0t4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:gocentury.com:ACwAAAe0smcBScXpEiqRn5gq1ZGrMjNKanTBHDs"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAbMyR4Bp83WLE3E4s5B3Z3sqXoZJrKcI8w",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:gocentury.com:ACwAAAe0smcBScXpEiqRn5gq1ZGrMjNKanTBHDs"
+    },
+    {
+     "id": "li:gocentury.com:ACwAAAe0smcBScXpEiqRn5gq1ZGrMjNKanTBHDs",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAe0smcBScXpEiqRn5gq1ZGrMjNKanTBHDs -> https://www.linkedin.com/in/john-watson-43336837"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0475,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000311,
+  "total_usd": 0.0618,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0618,
+  "usd_per_person": 0.0103
+ },
+ "timings": {
+  "total_seconds": 52.388,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.294,
+   "linkedin": 20.706,
+   "website": 8.092,
+   "extract": 0.0,
+   "label": 23.296,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-gocentury-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-gocentury-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0618,
+   "by_kind": {
+    "persona_profile": 0.0475,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000311,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "gocentury.com",
+    "record_id": "43702fe7-8e32-44bb-82bb-d0667f680705",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/century-sales-&-management-llc",
+     "linkedin": "https://www.linkedin.com/company/century-sales-&-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'gocentury'; the company page century-sales-management-llc does; repair: exa names the page already tried (https://www.linkedin.com/company/century-sales-)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-gocentury-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

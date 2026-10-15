@@ -1,0 +1,331 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-find-raystoneinc-com",
+ "label": "cursor-oct15a-b4-find-raystoneinc-com",
+ "started": "2026-10-15T19:07:41Z",
+ "ended": "2026-10-15T19:08:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.023
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:raystoneinc.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/ray-stone-incorporated)"
+    }
+   ],
+   "seconds": 21.872
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:raystoneinc.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:raystoneinc.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    }
+   ],
+   "seconds": 30.356
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:raystoneinc.com:ACwAAAsVvvEB9MXjW5TSF8S_LlJNHuxx76gwPrU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Investments"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAAEBicYEBG7jQtciQ2GEATJA3JMM69L5EVh4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAAAlGvTwBfdIycBIHMmsB34K0qiXeOsZW-lE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAABnpiYQBrQC48VqPy1cH21-80_lLTQQEsME",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAAASJ3CIB4IBZxA0Ohlh_CxiOCvusraHKmLQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:raystoneinc.com:ACwAABE1QJkBwzlFHXqeGGR-f9WUDwiU2UmcmHI",
+     "reason": "label:company_mismatch",
+     "detail": "Ray Stone Incorporated"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAABE1QJkBwzlFHXqeGGR-f9WUDwiU2UmcmHI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAAAElpK0BbKsjyGjlYWAgLMjGoheRatFUumA",
+     "reason": "label:company_mismatch",
+     "detail": "Ray Stone Incorporated"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAAAElpK0BbKsjyGjlYWAgLMjGoheRatFUumA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAABIJEkUB-rXtsGC7RrR6iH3cAcZWBFmO0DA",
+     "reason": "label:company_mismatch",
+     "detail": "Ray Stone Incorporated"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAABIJEkUB-rXtsGC7RrR6iH3cAcZWBFmO0DA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAADod-RwBpuf_30qKEZu9Eawtg3SludN5g18",
+     "reason": "label:company_mismatch",
+     "detail": "Ray Stone Incorporated"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAADod-RwBpuf_30qKEZu9Eawtg3SludN5g18",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAAAnjpXcB2GqjGm4EnNJQyVrsksuH4hmpfS8",
+     "reason": "label:company_mismatch",
+     "detail": "Ray Stone Incorporated"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAAAnjpXcB2GqjGm4EnNJQyVrsksuH4hmpfS8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.226
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:raystoneinc.com:ACwAABE1QJkBwzlFHXqeGGR-f9WUDwiU2UmcmHI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABE1QJkBwzlFHXqeGGR-f9WUDwiU2UmcmHI -> https://www.linkedin.com/in/candice-burney-ph-d-33582980"
+    },
+    {
+     "id": "li:raystoneinc.com:ACwAAAElpK0BbKsjyGjlYWAgLMjGoheRatFUumA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAElpK0BbKsjyGjlYWAgLMjGoheRatFUumA -> https://www.linkedin.com/in/todd-stone-8395406"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000571,
+  "total_usd": 0.0526,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0526,
+  "usd_per_person": 0.0105
+ },
+ "timings": {
+  "total_seconds": 71.477,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.023,
+   "linkedin": 21.872,
+   "website": 30.356,
+   "extract": 0.0,
+   "label": 18.226,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-raystoneinc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-raystoneinc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0526,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "exa_company": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000358,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "raystoneinc.com",
+    "record_id": "fc5e8bf0-ac49-44b1-9f66-e64e1643fab0",
+    "identity": {
+     "attio_name": "Ray Stone Inc.",
+     "site_name": "Ray Stone Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ray-stone-incorporated",
+     "linkedin": "https://www.linkedin.com/company/ray-stone-incorporated",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/ray-stone-incorporated)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b4-find-raystoneinc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
