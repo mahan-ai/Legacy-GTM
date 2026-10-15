@@ -334,3 +334,25 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-15T20:32:37Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct15a-b3-c5-input.json --label cursor-oct15a-b3-c5 --cap-usd 0.50 --apply   [2026-10-15T20:32:37Z]
+[contact] WARNING: findymail did not answer 4 lookup(s) (4 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 5  passed 5  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 5  passed 1  stopped 4  BALANCED
+finders  arrived 4  passed 0  stopped 4  BALANCED
+verify  arrived 1  passed 1  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 5  passed 1  stopped 4  BALANCED
+write  arrived 5  passed 5  stopped 0  BALANCED
+queue  arrived 1  passed 1  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (2)  96a6d916-d6ac-432d-af23-543bc9214a5d, c4f8554f-ea34-43cd-8ab9-111b2275bb6b
+  convention:not_verified  (2)  2737bb71-d8ec-482b-b945-aa723931528f, 58fc2c12-e88f-4b81-bcb6-7627002aeef7
+-- finders stopped, by reason --
+  finder:not_found  (4)  96a6d916-d6ac-432d-af23-543bc9214a5d, c4f8554f-ea34-43cd-8ab9-111b2275bb6b, 2737bb71-d8ec-482b-b945-aa723931528f, 58fc2c12-e88f-4b81-bcb6-7627002aeef7
+-- outcome stopped, by reason --
+  contact:not_found  (4)  2737bb71-d8ec-482b-b945-aa723931528f, 96a6d916-d6ac-432d-af23-543bc9214a5d, c4f8554f-ea34-43cd-8ab9-111b2275bb6b, 58fc2c12-e88f-4b81-bcb6-7627002aeef7
+[exit 0]
+[plan lock: waited 2s]   [2026-10-15T20:35:51Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct15a-b3-cohort.txt --date 2026-10-06 --today 2026-10-15 --label cursor-oct15a-b3-r5 --facts /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b3-listings-facts.json   [2026-10-15T20:35:51Z]
