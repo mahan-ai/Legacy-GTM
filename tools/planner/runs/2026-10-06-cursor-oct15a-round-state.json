@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-15T18:36:57Z",
- "updated": "2026-10-15T21:47:51Z",
+ "updated": "2026-10-15T21:50:56Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct15a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct15a-b2-cursor-state.json",
@@ -546,7 +546,7 @@
  },
  "dispatch": {
   "b1": {
-   "status": "dry",
+   "status": "gate",
    "gate": {
     "ok": true,
     "checks": [
@@ -583,31 +583,31 @@
      {
       "check": "no unexpected holds",
       "ok": true,
-      "detail": "none unexpected (2 held as the review already stopped them, 0 rejected by Luka, 28 drafts awaiting approval)"
+      "detail": "none unexpected (2 held as the review already stopped them, 0 rejected by Luka)"
      },
      {
       "check": "push count = approved + content picks",
       "ok": true,
-      "detail": "would push 22: email 12 vs approved 0 + content 12, LinkedIn 10"
+      "detail": "would push 50: email 40 vs approved 28 + content 12, LinkedIn 10"
      }
     ],
-    "would_push": 22,
+    "would_push": 50,
     "manual": [
      "10 of 11 LinkedIn picks go to the engine: confirm they are the ones linkedin_approve_queue.py queued (the judge passed them)",
      "12 content picks go out with this push: if Luka said to hold the content lane, stop"
     ],
     "holds": {
-     "gate:hook_not_approved": 28,
      "preflight:hook": 1,
      "dispatch:not_in_queue": 1
     },
     "drafts": []
    },
    "report": "tools/ingest/runs/2026-10-15-cursor-oct15a-b1-dispatch-dry-check.json",
-   "at": "2026-10-15T21:38:04Z",
+   "at": "2026-10-15T21:50:56Z",
    "approved": 28,
    "flipped": 28,
-   "approved_at": "2026-10-15T21:47:51Z"
+   "approved_at": "2026-10-15T21:47:51Z",
+   "dry_report": "tools/ingest/runs/2026-10-15-cursor-oct15a-b1-dispatch-dry-check-2.json"
   },
   "b2": {
    "status": "dry",
