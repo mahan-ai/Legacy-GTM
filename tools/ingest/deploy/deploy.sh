@@ -24,7 +24,7 @@
 # Fast reply (2026-10-08; runbook: tools/ingest/docs/fast-reply.md "Fast reply — prod
 # rollout"). The same zip also deploys `gtm-reply-agent` (reply_handler.handler,
 # role `gtm-reply-agent-role`, S3 `prod/reply-threads/*`, `prod/reply-drafts/*`,
-# `prod/referrals/*`, `prod/reply-categories/*` and `prod/reply-edits/*` only) and points gtm-ingest
+# `prod/referrals/*`, `prod/reply-categories/*`, `prod/reply-edits/*` and `prod/reply-digest/*` only) and points gtm-ingest
 # at it with REPLY_AGENT_FUNCTION. Switches, read from the shell or .env, all
 # persistent across redeploys:
 #   FAST_REPLY=off      rollback: gtm-ingest gets no REPLY_AGENT_FUNCTION, so
@@ -220,7 +220,8 @@ if [ "$FAST_REPLY" = on ]; then
                      \"arn:aws:s3:::$BUCKET/${REPLY_STATE_PREFIX}reply-drafts/*\",
                      \"arn:aws:s3:::$BUCKET/${REPLY_STATE_PREFIX}referrals/*\",
                      \"arn:aws:s3:::$BUCKET/${REPLY_STATE_PREFIX}reply-categories/*\",
-                     \"arn:aws:s3:::$BUCKET/${REPLY_STATE_PREFIX}reply-edits/*\"]},
+                     \"arn:aws:s3:::$BUCKET/${REPLY_STATE_PREFIX}reply-edits/*\",
+                     \"arn:aws:s3:::$BUCKET/${REPLY_STATE_PREFIX}reply-digest/*\"]},
       {\"Effect\":\"Allow\",\"Action\":\"s3:ListBucket\",\"Resource\":\"arn:aws:s3:::$BUCKET\",
        \"Condition\":{\"StringLike\":{\"s3:prefix\":[\"${REPLY_STATE_PREFIX}reply-threads/*\",
                                                  \"${REPLY_STATE_PREFIX}reply-drafts/*\",

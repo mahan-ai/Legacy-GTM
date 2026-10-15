@@ -3634,6 +3634,70 @@ class Agent:
         items.sort(key=lambda i: (i["since"] is None, i["since"] or ""))
         return items
 
+    def digest_key(self) -> str:
+        return f"{self.config.prefix}reply-digest/latest.json"
+
+    def _item_outcome(self, item: dict) -> str:
+        """'' while the item still waits on Luka, else what happened to it
+        (sent / replaced / closed / approved / skipped / decided)."""
+        ref = str(item.get("ref") or "")
+        kind, _, rest = ref.partition(":")
+        if kind == "draft":
+            draft = self.store.get(self.draft_key(rest)) or {}
+            status = draft.get("status")
+            if status == "sent":
+                return "sent"
+            if status == "superseded":
+                return "replaced"
+            if status in ("pending", "sending"):
+                thread = self.store.get(self.thread_key(draft.get("lead_email") or item.get("lead") or "")) or {}
+                return "" if status == "sending" or not send_refusal(draft, rest, thread) else "closed"
+            return "closed" if draft else "closed"
+        if kind == "referral":
+            rec = self.store.get(rest) or {}
+            status = rec.get("status")
+            return "" if status in ("pending", "working", None) and rec else (
+                "approved" if status == "queued" else str(status or "closed"))
+        if kind == "unsub":
+            state = self.store.get(rest.rsplit(":", 1)[0]) or {}
+            field_name = rest.rsplit(":", 1)[-1]
+            rec = state.get(field_name) if field_name else state
+            return "" if is_pending_unsub(rec) else "decided"
+        return ""
+
+    def refresh_digest(self) -> dict:
+        """Strike off what is resolved in today's digest message (`digest`
+        saved it): each item re-checked (`_item_outcome`), the header counts
+        down, the message updated only when its text changed. Only a digest
+        under 24 h old. Never raises."""
+        try:
+            rec = self.store.get(self.digest_key())
+            if not rec or not rec.get("ts"):
+                return {"ok": True, "action": "no_digest"}
+            posted = _parse_time(rec.get("posted_at"))
+            if posted is None or (self.now() - posted).total_seconds() > 24 * 3600:
+                return {"ok": True, "action": "digest_too_old"}
+            outcomes = {}
+            for item in rec.get("items") or []:
+                try:
+                    outcomes[item.get("ref")] = self._item_outcome(item)
+                except Exception as e:
+                    self.log(kind="digest_refresh_skip", ref=item.get("ref"), error=type(e).__name__)
+                    outcomes[item.get("ref")] = ""
+            text, blocks = digest_message(rec.get("items") or [], outcomes=outcomes, now=self.now())
+            if text == rec.get("rendered") and outcomes == (rec.get("outcomes") or {}):
+                return {"ok": True, "action": "unchanged"}
+            self.slack.update(rec["channel"], rec["ts"], text, blocks)
+            rec.update(rendered=text, outcomes=outcomes, refreshed_at=_iso(self.now()))
+            self.store.put(self.digest_key(), rec)
+            self.log(kind="digest_refreshed", done=sum(1 for v in outcomes.values() if v),
+                     waiting=sum(1 for v in outcomes.values() if not v))
+            return {"ok": True, "action": "refreshed", "outcomes": outcomes}
+        except Exception as e:
+            self.log(kind="digest_refresh_failed", error=str(e)[:120] if isinstance(e, ReplyAgentError)
+                     else type(e).__name__)
+            return {"ok": False, "action": "refresh_failed"}
+
     def digest(self, apply: bool = False) -> dict:
         """`reply_agent digest` / EventBridge 07:00 UTC daily: ONE top-level
         message in #alerts, "☀️ Morning: N drafts waiting", one line per
@@ -3650,6 +3714,15 @@ class Agent:
                 result.update(ok=False, error=str(e))
             else:
                 result.update(posted=True, link=slack_thread_link(self.config.channel, ts))
+                # Kept so the message can strike items off as they resolve
+                # (Luka, 2026-10-15: "these drafts waiting need to get updated
+                # when they are resolved").
+                try:
+                    self.store.put(self.digest_key(), {"channel": self.config.channel, "ts": ts,
+                                                       "posted_at": _iso(self.now()), "items": items,
+                                                       "rendered": text})
+                except Exception as e:
+                    self.log(kind="digest_save_failed", error=type(e).__name__)
         by_type: dict[str, int] = {}
         for item in items:
             by_type[item["type"]] = by_type.get(item["type"], 0) + 1
@@ -5817,6 +5890,8 @@ class Agent:
                     self.slack.update(draft["channel"], draft["message_ts"], text, blocks)
                 except ReplyAgentError as e:
                     self.log(kind="slack_error", lead=draft.get("lead_email"), error=str(e))
+        if first_time:
+            self.refresh_digest()
         if first_time and self.sheet.enabled and draft.get("sheet_row"):
             how = "replaced by newer draft" if header == REPLACED_BY_DRAFT else "replaced by newer reply"
             try:
@@ -6569,6 +6644,8 @@ class Agent:
             crash_event = {"kind": "slack_action", "payload": payload}
             lead, label = self.crash_target(crash_event)
             self.crash_alert(lead, self.crash_reason(e, crash_event), lead_name=label)
+        if kind in ("send", "ref_approve", "ref_skip", "ref_level", "unsub", "unsub_no"):
+            self.refresh_digest()
         self.log(kind="action", action_kind=kind, target=value, user=user,
                  seconds=round(time.monotonic() - started, 2), **result)
         return result
@@ -11994,8 +12071,11 @@ def selftest() -> list[str]:
 DIGEST_TYPES = ("reply draft", "follow-up", "objection", "referral", "unsubscribe?")
 
 
-def digest_header(count: int) -> str:
-    return f"☀️ Morning: {count} draft{'' if count == 1 else 's'} waiting"
+def digest_header(count: int, done: int = 0) -> str:
+    if done and done >= count + done:
+        return f"✅ Morning: all {done} draft{'' if done == 1 else 's'} done"
+    head = f"☀️ Morning: {count} draft{'' if count == 1 else 's'} waiting"
+    return head + (f" · {done} done" if done else "")
 
 
 def is_pending_unsub(record) -> bool:
@@ -12064,22 +12144,34 @@ def record_link(record: dict, channel: str | None = None, thread_ts: str | None 
     return slack_thread_link(card.get("channel") or record.get("channel") or channel, ts)
 
 
-def digest_line(item: dict) -> str:
-    """'• Name (Company) · reply draft · waiting 14h · <link|open thread>'."""
+def digest_line(item: dict, outcome: str = "") -> str:
+    """'• Name (Company) · reply draft · waiting 14h · <link|open thread>';
+    resolved: '• ~Name (Company) · reply draft~ · ✅ sent · <link|open thread>'."""
     m = events_mod._mrkdwn
     who = m(item.get("name") or "someone") + (f" ({m(item['company'])})" if item.get("company") else "")
     link = f" · <{item['link']}|open thread>" if item.get("link") else ""
+    if outcome:
+        return f"• ~{who} · {item.get('type')}~ · ✅ {outcome}{link}"
     # Its offered times went stale (2026-10-09): Send refreshes the block or refuses.
     stale = " · ⚠️ times went stale" if item.get("stale_times") else ""
     return f"• {who} · {item.get('type')} · waiting {item.get('waiting')}{stale}{link}"
 
 
-def digest_message(items: list[dict]) -> tuple[str, list]:
-    """The header + the lines, packed into sections under Slack's limits."""
-    header = digest_header(len(items))
+def digest_message(items: list[dict], outcomes: dict | None = None,
+                   now: datetime | None = None) -> tuple[str, list]:
+    """The header + the lines, packed into sections under Slack's limits.
+    `outcomes` (ref -> what happened, '' = still waiting): the refresh's
+    struck-off lines and count-down header; `now` re-ages the waiting ones."""
+    outcomes = outcomes or {}
+    done = sum(1 for i in items if outcomes.get(i.get("ref")))
+    header = digest_header(len(items) - done, done)
     blocks: list = [{"type": "header", "text": {"type": "plain_text", "text": header, "emoji": True}}]
     chunk = ""
-    for line in (digest_line(i) for i in items):
+
+    def aged(item: dict) -> dict:
+        since = _parse_time(item.get("since")) if now else None
+        return {**item, "waiting": waiting_text((now - since).total_seconds())} if since else item
+    for line in (digest_line(aged(i), outcomes.get(i.get("ref")) or "") for i in items):
         if chunk and len(chunk) + 1 + len(line) > 2900:
             blocks.append(_section(chunk))
             chunk = ""
@@ -12199,6 +12291,37 @@ def _digest_selftest(make, now: datetime, failures: list[str]) -> None:
     failed = a.digest(apply=True)
     _check("a Slack failure is reported (ok false), never raised",
            failed.get("ok") is False and failed.get("error") and not failed.get("posted"), failures)
+    # Live digest (Luka, 2026-10-15: "these drafts waiting need to get updated when they are resolved"):
+    # Dana's draft sent, then the rest resolved; the message strikes them off and counts down.
+    f.slack_fail_hard, f.slack_invalid = False, 0
+    s.data[a.draft_key("d-reply")]["status"] = "sent"
+    rr1 = a.refresh_digest()
+    upd = [c for c in f.slack("chat.update") if (c.get("body") or {}).get("channel") == "C-TEST"]
+    upd_text = json.dumps((upd or [{}])[-1].get("body") or {}, ensure_ascii=False)
+    rr_same = a.refresh_digest()
+    s.data[a.draft_key("d-obj")]["status"] = "superseded"
+    s.data[a.draft_key("d-fu")]["status"] = "sent"
+    s.data[a.draft_key("d-unsub")]["status"] = "sent"
+    s.data[a.thread_key("alison@x.com")]["unsub"]["status"] = "unsubscribed"
+    s.data[f"{p}referrals/alex%40x.com.json"]["status"] = "queued"
+    rr_all = a.refresh_digest()
+    last = json.dumps((f.slack("chat.update") or [{}])[-1].get("body") or {}, ensure_ascii=False)
+    _check("live digest: a sent draft is struck off ('~Dana Podcast ... reply draft~ · ✅ sent'), the header "
+           "counts down to '5 drafts waiting · 1 done', the same message is updated, a refresh with nothing "
+           "new changes nothing in Slack",
+           rr1.get("action") == "refreshed" and (rr1.get("outcomes") or {}).get("draft:d-reply") == "sent"
+           and "☀️ Morning: 5 drafts waiting · 1 done" in upd_text
+           and "~Dana Podcast (Dev &amp; Test Realty) · reply draft~ · ✅ sent" in upd_text
+           and "waiting 3h" not in upd_text.split("Dana Podcast")[1].split("\\n")[0]
+           and rr_same.get("action") == "unchanged", failures)
+    _check("live digest: everything resolved -> '✅ Morning: all 6 drafts done' (replaced / sent / decided / "
+           "approved)",
+           rr_all.get("action") == "refreshed" and "✅ Morning: all 6 drafts done" in last
+           and set((rr_all.get("outcomes") or {}).values()) == {"sent", "replaced", "decided", "approved"},
+           failures)
+    a_none, _, _ = make()
+    _check("live digest: no digest posted yet -> nothing to refresh", a_none.refresh_digest().get("action")
+           == "no_digest", failures)
 
 
 def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list) -> None:
