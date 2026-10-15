@@ -1,0 +1,323 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-westovercompanies-com",
+ "label": "cursor-oct15a-b2-find-westovercompanies-com",
+ "started": "2026-10-15T18:57:41Z",
+ "ended": "2026-10-15T19:00:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.174
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 129.45
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:westovercompanies.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 35.685
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:westovercompanies.com:ACwAABjWxhYBlG5MUEXhzqmVkvWVNxnCiCCs2Gg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAAAKlPHABBr76KYMlrxpkJjsguoIE_qQeCeg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAACv6U7EB6mydFZKFKcdIKS_OaUaswkBBS18",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAAEkw07gBKBUaaG_O_MpdUPynxAQQZbF0PtY",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAAA829ygBL_LrV3avBGZL-mAZmUXbE80XuYs",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAAAP6-eABZzo-4plc0WxNHKjDozNG4V1yYro",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAAEktey4BX-ChFv8FpSb5PKf6lmm3HidEMAg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAABBUcGsBz87e-uBSk80S1FfrfGuZn5ck1xA",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAAAFDm7UBzXfQalVqZbvNfYaDRjB4itz02Gk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAAAhNqRsBgeveQ5nB79xw-CaU2rOlqDpzKSQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAABTnYI0BIASWRcgU6pFxWjyFM48orq0K69I",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:westovercompanies.com:ACwAAE2C-GYBX8WtG2ZmkZv11MevWp_OYnpokBQ",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAABjWxhYBlG5MUEXhzqmVkvWVNxnCiCCs2Gg",
+     "reason": "label:company_mismatch",
+     "detail": "JXCS technolgy"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAAFyLq5MB95arsmnCUu04oWvLTlKqnKcNPtU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAAAFDm7UBzXfQalVqZbvNfYaDRjB4itz02Gk",
+     "reason": "label:company_mismatch",
+     "detail": "JP&SONS SERVICES LTD"
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAAAhNqRsBgeveQ5nB79xw-CaU2rOlqDpzKSQ",
+     "reason": "label:company_mismatch",
+     "detail": "Westover Inc."
+    },
+    {
+     "id": "li:westovercompanies.com:ACwAABTnYI0BIASWRcgU6pFxWjyFM48orq0K69I",
+     "reason": "label:company_mismatch",
+     "detail": "SVL Services LLC."
+    }
+   ],
+   "seconds": 30.057
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:westovercompanies.com:ACwAAFyLq5MB95arsmnCUu04oWvLTlKqnKcNPtU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAFyLq5MB95arsmnCUu04oWvLTlKqnKcNPtU -> https://www.linkedin.com/in/sue-yukenavitch-980a4412"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000733,
+  "total_usd": 0.0607,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0607,
+  "usd_per_person": 0.0121
+ },
+ "timings": {
+  "total_seconds": 195.366,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.174,
+   "linkedin": 129.45,
+   "website": 35.685,
+   "extract": 0.0,
+   "label": 30.057,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-westovercompanies-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-westovercompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0607,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000559,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "westovercompanies.com",
+    "record_id": "94209a21-695e-4857-ad0a-62777558e7f7",
+    "identity": {
+     "attio_name": "Westover Companies",
+     "site_name": "Westover Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-westover-companies",
+     "linkedin": "https://www.linkedin.com/company/the-westover-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-westovercompanies-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

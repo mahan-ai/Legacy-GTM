@@ -1,0 +1,327 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-etkinllc-com",
+ "label": "cursor-oct15a-b2-find-etkinllc-com",
+ "started": "2026-10-15T18:57:15Z",
+ "ended": "2026-10-15T19:00:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.13
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:etkinllc.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 124.242
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:etkinllc.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:etkinllc.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 23.661
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:etkinllc.com:ACwAAADbRMoBCRErA1m06V1xSTWKF-OL_U1CMaE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:etkinllc.com:ACwAAF3alPMBxkwN1N_lOB-gWxpsnxZ3VbQQgGg",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:etkinllc.com:ACwAAATSplYBkjZYIfMIQhD3ylQXTli9-oopaV8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:etkinllc.com:ACwAAAHSF6UBSpIadOwtOiVD89UAHjX55FJ0DPA",
+     "reason": "label:not_target",
+     "detail": "Property Management Operations Manager"
+    },
+    {
+     "id": "li:etkinllc.com:ACwAAAEnvwsBnasalXx66IEIt4lbUas9nKiqQeY",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "web:etkinllc.com:josh-suardini",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:etkinllc.com:joel-bartram",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:etkinllc.com:rebecca-vanbuskirk",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "web:etkinllc.com:marci-ruble",
+     "reason": "label:not_target",
+     "detail": "CPA, Controller"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:etkinllc.com:ACwAAAKuHLkB1ShwUbiz13QPBJvefIrn31savxM",
+     "reason": "label:company_mismatch",
+     "detail": "Etkin"
+    },
+    {
+     "id": "li:etkinllc.com:ACwAAAKuHLkB1ShwUbiz13QPBJvefIrn31savxM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:etkinllc.com:ACwAAATSplYBkjZYIfMIQhD3ylQXTli9-oopaV8",
+     "reason": "label:company_mismatch",
+     "detail": "etkin and co."
+    },
+    {
+     "id": "li:etkinllc.com:ACwAAAAxAsoBfyErYgsFAtIE2p5V9gM1iTTIAQc",
+     "reason": "label:company_mismatch",
+     "detail": "Etkin"
+    },
+    {
+     "id": "li:etkinllc.com:ACwAAAAxAsoBfyErYgsFAtIE2p5V9gM1iTTIAQc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.767
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:etkinllc.com:curtis-burstein",
+     "reason": "merge:duplicate",
+     "detail": "li:etkinllc.com:ACwAAAKuHLkB1ShwUbiz13QPBJvefIrn31savxM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:etkinllc.com:ACwAAAKuHLkB1ShwUbiz13QPBJvefIrn31savxM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAKuHLkB1ShwUbiz13QPBJvefIrn31savxM -> https://www.linkedin.com/in/curtis-burstein-53508513"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000601,
+  "total_usd": 0.0521,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0521,
+  "usd_per_person": 0.0174
+ },
+ "timings": {
+  "total_seconds": 165.808,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.13,
+   "linkedin": 124.242,
+   "website": 23.661,
+   "extract": 0.008,
+   "label": 17.767,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-etkinllc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-etkinllc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0521,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000268,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "etkinllc.com",
+    "record_id": "2acbbe95-d8fc-4c7a-9e44-c2cc04abbc66",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/etkin",
+     "linkedin": "https://www.linkedin.com/company/etkin",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'etkinllc'; the company page etkin does (homepage not read: 403); repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://etkinllc.com/leadership_bio.php?id=8"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-etkinllc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

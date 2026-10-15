@@ -1,0 +1,372 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-corridormn-com",
+ "label": "cursor-oct15a-b1-find-corridormn-com",
+ "started": "2026-10-15T18:54:40Z",
+ "ended": "2026-10-15T18:56:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.419
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:corridormn.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/corridormn)"
+    }
+   ],
+   "seconds": 77.188
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.219
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:corridormn.com:0",
+     "reason": "extract:site_email",
+     "detail": "brad@corridormn.com"
+    }
+   ],
+   "seconds": 0.022
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:corridormn.com:ACwAABkjVpYB4C1hQw44b0MGzWXK1C9gXNS4SH8",
+     "reason": "label:company_mismatch",
+     "detail": "Corridor MN"
+    },
+    {
+     "id": "li:corridormn.com:ACwAABkjVpYB4C1hQw44b0MGzWXK1C9gXNS4SH8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:corridormn.com:ACwAAA4C234BzLB_YPHirLi60hfQPb8aOuggs8o",
+     "reason": "label:company_mismatch",
+     "detail": "Corridor MN"
+    },
+    {
+     "id": "li:corridormn.com:ACwAAA4C234BzLB_YPHirLi60hfQPb8aOuggs8o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:corridormn.com:ACwAAC9DTwMBpQyTd8M_Yho8au-0MC5fC8c5PGI",
+     "reason": "label:company_mismatch",
+     "detail": "Corridor MN"
+    },
+    {
+     "id": "li:corridormn.com:ACwAAC9DTwMBpQyTd8M_Yho8au-0MC5fC8c5PGI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:corridormn.com:ACwAABvF_qcBADy7zAghx21-jJxckc8yTX0tw84",
+     "reason": "label:company_mismatch",
+     "detail": "Corridor MN"
+    },
+    {
+     "id": "li:corridormn.com:ACwAABvF_qcBADy7zAghx21-jJxckc8yTX0tw84",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:corridormn.com:ACwAAChzyRoBGtKCpd1A9sUalp6cCg7YVC7r99E",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:corridormn.com:ACwAAC6cgFgBnav2RiftFbJEW1dahCGeIgG9gBk",
+     "reason": "label:company_mismatch",
+     "detail": "Corridor MN"
+    },
+    {
+     "id": "li:corridormn.com:ACwAAC6cgFgBnav2RiftFbJEW1dahCGeIgG9gBk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:corridormn.com:ACwAACnaFVIBgR0bz4vaf2zWLfxf4hSGtUOKUZ8",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:corridormn.com:ACwAADPE2hQB6j2Y5yDkTwxUkU6GSZClsOmBjbE",
+     "reason": "label:company_mismatch",
+     "detail": "Corridor MN"
+    },
+    {
+     "id": "li:corridormn.com:ACwAADPE2hQB6j2Y5yDkTwxUkU6GSZClsOmBjbE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:corridormn.com:ACwAADxCICgB_qzYbnn3ad_UpXz2AXQTtnxD7HQ",
+     "reason": "label:company_mismatch",
+     "detail": "Corridor MN"
+    },
+    {
+     "id": "li:corridormn.com:ACwAADxCICgB_qzYbnn3ad_UpXz2AXQTtnxD7HQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:corridormn.com:ACwAAFT04NYBYAe6i6wAk5-9PGJ3R0UgEzPC7EY",
+     "reason": "label:company_mismatch",
+     "detail": "Corridor Leasing"
+    },
+    {
+     "id": "li:corridormn.com:ACwAAFT04NYBYAe6i6wAk5-9PGJ3R0UgEzPC7EY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.521
+  },
+  {
+   "name": "merge",
+   "arrived": 25,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "web:corridormn.com:angie-roach",
+     "reason": "merge:duplicate",
+     "detail": "li:corridormn.com:ACwAABkjVpYB4C1hQw44b0MGzWXK1C9gXNS4SH8"
+    },
+    {
+     "id": "web:corridormn.com:megan-edens",
+     "reason": "merge:duplicate",
+     "detail": "li:corridormn.com:ACwAAA4C234BzLB_YPHirLi60hfQPb8aOuggs8o"
+    },
+    {
+     "id": "web:corridormn.com:ryan-lathrobe",
+     "reason": "merge:duplicate",
+     "detail": "li:corridormn.com:ACwAAC9DTwMBpQyTd8M_Yho8au-0MC5fC8c5PGI"
+    },
+    {
+     "id": "web:corridormn.com:brad-baar",
+     "reason": "merge:duplicate",
+     "detail": "li:corridormn.com:ACwAABvF_qcBADy7zAghx21-jJxckc8yTX0tw84"
+    },
+    {
+     "id": "web:corridormn.com:jadan-fix",
+     "reason": "merge:duplicate",
+     "detail": "li:corridormn.com:ACwAADPE2hQB6j2Y5yDkTwxUkU6GSZClsOmBjbE"
+    },
+    {
+     "id": "web:corridormn.com:johannes-nixon",
+     "reason": "merge:duplicate",
+     "detail": "li:corridormn.com:ACwAADxCICgB_qzYbnn3ad_UpXz2AXQTtnxD7HQ"
+    },
+    {
+     "id": "web:corridormn.com:amy-halvorson",
+     "reason": "merge:duplicate",
+     "detail": "li:corridormn.com:ACwAAFT04NYBYAe6i6wAk5-9PGJ3R0UgEzPC7EY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:corridormn.com:ACwAAA4C234BzLB_YPHirLi60hfQPb8aOuggs8o",
+     "reason": "merge:name_variant",
+     "detail": "Megan Edens (web:corridormn.com:megan-edens)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000694,
+  "total_usd": 0.0277,
+  "accounts_searched": 1,
+  "people": 18,
+  "usd_per_account": 0.0277,
+  "usd_per_person": 0.0015
+ },
+ "timings": {
+  "total_seconds": 126.37,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.419,
+   "linkedin": 77.188,
+   "website": 37.219,
+   "extract": 0.022,
+   "label": 11.521,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-corridormn-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-corridormn-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-corridormn-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0277,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000188,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "corridormn.com",
+    "record_id": "2a2e77ab-8d1f-4ba3-8ebe-d97c898ff6e9",
+    "identity": {
+     "attio_name": "Corridor",
+     "site_name": "Corridor",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/corridormn",
+     "linkedin": "https://www.linkedin.com/company/corridormn",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/corridormn)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://corridormn.com/team"
+    ],
+    "people_found": 18,
+    "people_banked": 18,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 3,
+     "Leasing agent": 14
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 18,
+   "banked": 18,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 3,
+   "Leasing agent": 14
+  },
+  "found_via_counts": {
+   "linkedin, website": 7,
+   "website": 8,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-corridormn-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

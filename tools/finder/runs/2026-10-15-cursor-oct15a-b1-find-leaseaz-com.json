@@ -1,0 +1,321 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-leaseaz-com",
+ "label": "cursor-oct15a-b1-find-leaseaz-com",
+ "started": "2026-10-15T18:54:21Z",
+ "ended": "2026-10-15T18:57:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.706
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 94.089
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:leaseaz.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 45.281
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.086
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:leaseaz.com:ACwAAB1Pn2sBTt0rQPTDJqPY6wAjpP4kGwmbA6s",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:leaseaz.com:ACwAAAXyQwEBhtP_T3pm46IUXeNPp3lqvwAji5Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:leaseaz.com:ACwAAAGIyFgBPE3DCO1ozvTn6Mze_SK5sZEVyAE",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:leaseaz.com:dora-pinter",
+     "reason": "label:not_target",
+     "detail": "RMP\u00ae, CRPM\u00ae, MPM\u00ae, Master Property Manager"
+    },
+    {
+     "id": "web:leaseaz.com:jenna-trottier",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:leaseaz.com:michele-filener",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:leaseaz.com:randa-wiseman",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:leaseaz.com:amanda-mully",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:leaseaz.com:rachel-cameron",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:leaseaz.com:brietta-boyle",
+     "reason": "label:not_target",
+     "detail": "Resident Coordinator"
+    },
+    {
+     "id": "web:leaseaz.com:kayla-nelson",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:leaseaz.com:richard-noeltner",
+     "reason": "label:not_target",
+     "detail": "Director of Sales"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:leaseaz.com:ACwAAAODxRIBBh2lXfBk-xbRDZy3m5VRjn_u1oM",
+     "reason": "label:company_mismatch",
+     "detail": "STAR REALTY, INC. - PROPERTY MANAGEMENT"
+    },
+    {
+     "id": "li:leaseaz.com:ACwAAAODxRIBBh2lXfBk-xbRDZy3m5VRjn_u1oM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:leaseaz.com:ACwAAAXyQwEBhtP_T3pm46IUXeNPp3lqvwAji5Y",
+     "reason": "label:company_mismatch",
+     "detail": "Premium Residential Maintenance LLC"
+    },
+    {
+     "id": "web:leaseaz.com:david-swaim",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.283
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:leaseaz.com:david-swaim",
+     "reason": "merge:duplicate",
+     "detail": "li:leaseaz.com:ACwAAApKWFwBJ_KO2Jo6d8gRuTPn1yfBRiMdHFU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:leaseaz.com:ACwAAA9rsJIBjTFqk7ybaFoOVEo9aNElz0EWad0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAA9rsJIBjTFqk7ybaFoOVEo9aNElz0EWad0 -> https://www.linkedin.com/in/dora-pinter-95678772"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000961,
+  "total_usd": 0.031,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.031,
+  "usd_per_person": 0.0077
+ },
+ "timings": {
+  "total_seconds": 161.445,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.706,
+   "linkedin": 94.089,
+   "website": 45.281,
+   "extract": 0.086,
+   "label": 21.283,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-leaseaz-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-leaseaz-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.031,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000283,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "leaseaz.com",
+    "record_id": "dcc0d435-e719-4c39-8b2e-2edfc88cd7dd",
+    "identity": {
+     "attio_name": "Service Star Realty",
+     "site_name": "Service Star Realty",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/service-star-realty",
+     "linkedin": "https://www.linkedin.com/company/service-star-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'leaseaz'; the site's json_ld carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.leaseaz.com/about"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-leaseaz-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

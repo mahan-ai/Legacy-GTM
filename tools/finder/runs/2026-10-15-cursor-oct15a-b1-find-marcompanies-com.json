@@ -1,0 +1,308 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-marcompanies-com",
+ "label": "cursor-oct15a-b1-find-marcompanies-com",
+ "started": "2026-10-15T18:53:42Z",
+ "ended": "2026-10-15T18:55:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.264
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:marcompanies.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/mar-companies)"
+    }
+   ],
+   "seconds": 102.306
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:marcompanies.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 16.714
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:marcompanies.com:ACwAABsY_csBdOdDTtSPldKQBtcoR2qsSuXyVzo",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:marcompanies.com:ACwAAAuijXkBw56A8ioTnxsKNWdjwbpdkH7JNsc",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:marcompanies.com:ACwAAADtOjYBhRpSQhhFNHBq113XCd_nNOT9VFE",
+     "reason": "label:company_mismatch",
+     "detail": "MAR Companies"
+    },
+    {
+     "id": "li:marcompanies.com:ACwAAADtOjYBhRpSQhhFNHBq113XCd_nNOT9VFE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marcompanies.com:ACwAAAvqIkABXiEkOiuGAmB3qgkySVMDuV4MxRQ",
+     "reason": "label:company_mismatch",
+     "detail": "MAR Companies"
+    },
+    {
+     "id": "li:marcompanies.com:ACwAAAvqIkABXiEkOiuGAmB3qgkySVMDuV4MxRQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marcompanies.com:ACwAADUJ3WMBy7Gx991UTo9_JhjhqAZa_LHYnF8",
+     "reason": "label:company_mismatch",
+     "detail": "MAR Companies"
+    },
+    {
+     "id": "li:marcompanies.com:ACwAADUJ3WMBy7Gx991UTo9_JhjhqAZa_LHYnF8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marcompanies.com:ACwAAAE2GGgBLuUIBTqt5yCfZDcPnBRyvdBYeWA",
+     "reason": "label:company_mismatch",
+     "detail": "MAR Companies"
+    },
+    {
+     "id": "li:marcompanies.com:ACwAAAE2GGgBLuUIBTqt5yCfZDcPnBRyvdBYeWA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.721
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:marcompanies.com:mark-roady",
+     "reason": "merge:duplicate",
+     "detail": "li:marcompanies.com:ACwAAAE2GGgBLuUIBTqt5yCfZDcPnBRyvdBYeWA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:marcompanies.com:ACwAAADtOjYBhRpSQhhFNHBq113XCd_nNOT9VFE",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAADtOjYBhRpSQhhFNHBq113XCd_nNOT9VFE -> https://www.linkedin.com/in/lisa-roady-09a2595"
+    },
+    {
+     "id": "li:marcompanies.com:ACwAAAE2GGgBLuUIBTqt5yCfZDcPnBRyvdBYeWA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAE2GGgBLuUIBTqt5yCfZDcPnBRyvdBYeWA -> https://www.linkedin.com/in/markroady"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000362,
+  "total_usd": 0.0494,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0494,
+  "usd_per_person": 0.0123
+ },
+ "timings": {
+  "total_seconds": 134.006,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.264,
+   "linkedin": 102.306,
+   "website": 16.714,
+   "extract": 0.001,
+   "label": 14.721,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-marcompanies-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-marcompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0494,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000207,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "marcompanies.com",
+    "record_id": "c4b4dd39-e30d-4d4c-b3e4-406e396c70c9",
+    "identity": {
+     "attio_name": "MAR Companies Real Estate Investment and Property Management",
+     "site_name": "MAR Companies Real Estate Investment and Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mar-companies",
+     "linkedin": "https://www.linkedin.com/company/mar-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/mar-companies)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://marcompanies.com/our-company.html"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-marcompanies-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

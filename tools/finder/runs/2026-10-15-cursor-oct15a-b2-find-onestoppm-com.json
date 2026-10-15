@@ -1,0 +1,273 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-onestoppm-com",
+ "label": "cursor-oct15a-b2-find-onestoppm-com",
+ "started": "2026-10-15T19:00:02Z",
+ "ended": "2026-10-15T19:01:19Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.313
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.521
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:onestoppm.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.656
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:onestoppm.com:ACwAACWJCLMBGz0AQ0v-61_wCO_lUrttbOU9ct0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onestoppm.com:ACwAAAMyb0EBM8bJ3b2zCwNHStgi9TNLQQnb7C0",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:onestoppm.com:ACwAAARi5_EBpnWCsGMW9o3iyKMy2UVEpnAdKuU",
+     "reason": "label:company_mismatch",
+     "detail": "One Stop Property Management KC"
+    },
+    {
+     "id": "li:onestoppm.com:ACwAAARi5_EBpnWCsGMW9o3iyKMy2UVEpnAdKuU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:onestoppm.com:ACwAAChplHsBYEQzUi6mJLMzca0QY4Q_H80mk_k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:onestoppm.com:ACwAACWJCLMBGz0AQ0v-61_wCO_lUrttbOU9ct0",
+     "reason": "label:company_mismatch",
+     "detail": "One Stop Property Guys, LLC"
+    },
+    {
+     "id": "li:onestoppm.com:ACwAAAMyb0EBM8bJ3b2zCwNHStgi9TNLQQnb7C0",
+     "reason": "label:company_mismatch",
+     "detail": "One Stop Shop Property Management & Investments LLC"
+    }
+   ],
+   "seconds": 19.957
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:onestoppm.com:ACwAAChplHsBYEQzUi6mJLMzca0QY4Q_H80mk_k",
+     "reason": "merge:duplicate",
+     "detail": "li:onestoppm.com:ACwAAARi5_EBpnWCsGMW9o3iyKMy2UVEpnAdKuU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:onestoppm.com:ACwAAChplHsBYEQzUi6mJLMzca0QY4Q_H80mk_k",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:onestoppm.com:ACwAAARi5_EBpnWCsGMW9o3iyKMy2UVEpnAdKuU"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000472,
+  "total_usd": 0.0305,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0305,
+  "usd_per_person": 0.0305
+ },
+ "timings": {
+  "total_seconds": 71.447,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.313,
+   "linkedin": 38.521,
+   "website": 12.656,
+   "extract": 0.0,
+   "label": 19.957,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-onestoppm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-onestoppm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0305,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000334,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "onestoppm.com",
+    "record_id": "95ffc708-fba9-4b50-adcf-04edb8b36ddd",
+    "identity": {
+     "attio_name": "One Stop Property Management",
+     "site_name": "One Stop Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/one-stop-property-management-kc",
+     "linkedin": "https://www.linkedin.com/company/one-stop-property-management-kc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-onestoppm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

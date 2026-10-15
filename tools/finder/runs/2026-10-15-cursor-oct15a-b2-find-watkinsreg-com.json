@@ -1,0 +1,435 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-watkinsreg-com",
+ "label": "cursor-oct15a-b2-find-watkinsreg-com",
+ "started": "2026-10-15T19:01:31Z",
+ "ended": "2026-10-15T19:03:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.178
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.769
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.467
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:watkinsreg.com:0",
+     "reason": "extract:site_email",
+     "detail": "maide@watkinsreg.com"
+    },
+    {
+     "id": "xr:watkinsreg.com:1",
+     "reason": "extract:site_email",
+     "detail": "droberts@watkinsreg.com"
+    },
+    {
+     "id": "xr:watkinsreg.com:2",
+     "reason": "extract:site_email",
+     "detail": "gpark@watkinsreg.com"
+    },
+    {
+     "id": "xr:watkinsreg.com:3",
+     "reason": "extract:site_email",
+     "detail": "lfreeman@watkinsreg.com"
+    },
+    {
+     "id": "xr:watkinsreg.com:4",
+     "reason": "extract:site_email",
+     "detail": "rpeck@watkinsreg.com"
+    },
+    {
+     "id": "xr:watkinsreg.com:5",
+     "reason": "extract:site_email",
+     "detail": "rswan@watkinsreg.com"
+    },
+    {
+     "id": "xr:watkinsreg.com:6",
+     "reason": "extract:site_email",
+     "detail": "mcawthon@watkinsreg.com"
+    },
+    {
+     "id": "xr:watkinsreg.com:7",
+     "reason": "extract:site_email",
+     "detail": "jdean@watkinsreg.com"
+    },
+    {
+     "id": "xr:watkinsreg.com:8",
+     "reason": "extract:site_email",
+     "detail": "dfreeman@watkinsreg.com"
+    },
+    {
+     "id": "xr:watkinsreg.com:9",
+     "reason": "extract:site_email",
+     "detail": "jdilts@watkinsreg.com"
+    },
+    {
+     "id": "xr:watkinsreg.com:10",
+     "reason": "extract:site_email",
+     "detail": "khiggins@watkinsreg.com"
+    },
+    {
+     "id": "xr:watkinsreg.com:11",
+     "reason": "extract:site_email",
+     "detail": "tjohnson@watkinsreg.com"
+    },
+    {
+     "id": "xr:watkinsreg.com:12",
+     "reason": "extract:site_email",
+     "detail": "ckinchla@watkinsreg.com"
+    }
+   ],
+   "seconds": 0.053
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:watkinsreg.com:ACwAAACo468BDDiUMRZN74CuzLvaXuM04Dr4sus",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:watkinsreg.com:ACwAACdMFqwByeCdOeFT0EI_g2LAPRkFuDSfrmk",
+     "reason": "label:not_target",
+     "detail": "Vice President - Development"
+    },
+    {
+     "id": "li:watkinsreg.com:ACwAABBECiABHejNFdJq3DYXhLAtURQMxgeHSRc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:watkinsreg.com:ACwAAAWB-7sBZS2WrYVQEjzRB8vvpq8RFrGDKtY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:watkinsreg.com:ACwAAA69-rAB3Rt2IYs3RbMJJJV831gTLHMFK2o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:watkinsreg.com:ACwAAC3JDV0BVauF-ZeoBV2EenwFz6s-kh9ubns",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor"
+    },
+    {
+     "id": "li:watkinsreg.com:ACwAACZADIsBITNQTn0uwoi7G5mQ_Aa2CAqlanQ",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:watkinsreg.com:ACwAABkqivkBOZJ-aUyaf2y8S_TfN2afYBSWMK8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:watkinsreg.com:ACwAABV-HM4Byc1evHeu4QQGZapyzfGCzT2DRrQ",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor"
+    },
+    {
+     "id": "li:watkinsreg.com:ACwAAAaKcx0BAu-sQV5y46PTqXF1tgNBuuVbL9g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:watkinsreg.com:ACwAAAFyYB8Bb9pkpE-qysfvRWoiAbyu_NmC2DA",
+     "reason": "label:not_target",
+     "detail": "Vice President Retail Development"
+    },
+    {
+     "id": "web:watkinsreg.com:ginger-park",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Controller"
+    },
+    {
+     "id": "web:watkinsreg.com:lee-freeman",
+     "reason": "label:not_target",
+     "detail": "Vice President Multifamily Development"
+    },
+    {
+     "id": "web:watkinsreg.com:robert-peck",
+     "reason": "label:not_target",
+     "detail": "Vice President Retail Development"
+    },
+    {
+     "id": "web:watkinsreg.com:robbie-swan",
+     "reason": "label:not_target",
+     "detail": "Vice President Retail Development"
+    },
+    {
+     "id": "web:watkinsreg.com:matthew-cawthon",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:watkinsreg.com:jefferson-dean",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:watkinsreg.com:donna-freeman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:watkinsreg.com:jeff-dilts",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:watkinsreg.com:kim-higgins",
+     "reason": "label:not_target",
+     "detail": "Retail Property Manager"
+    },
+    {
+     "id": "web:watkinsreg.com:thomas-johnson",
+     "reason": "label:not_target",
+     "detail": "Development Analyst"
+    },
+    {
+     "id": "web:watkinsreg.com:cole-kinchla",
+     "reason": "label:not_target",
+     "detail": "Senior Development Analyst"
+    },
+    {
+     "id": "web:watkinsreg.com:david-parry",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:watkinsreg.com:ACwAAACo468BDDiUMRZN74CuzLvaXuM04Dr4sus",
+     "reason": "label:company_mismatch",
+     "detail": "Watkins Real Estate Associates LLC"
+    },
+    {
+     "id": "li:watkinsreg.com:ACwAAA69-rAB3Rt2IYs3RbMJJJV831gTLHMFK2o",
+     "reason": "label:company_mismatch",
+     "detail": "Diamond National Realty"
+    },
+    {
+     "id": "li:watkinsreg.com:ACwAABkqivkBOZJ-aUyaf2y8S_TfN2afYBSWMK8",
+     "reason": "label:company_mismatch",
+     "detail": "LoanSky Mortgage"
+    }
+   ],
+   "seconds": 22.388
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:watkinsreg.com:michael-aide",
+     "reason": "merge:duplicate",
+     "detail": "li:watkinsreg.com:ACwAAAGLg-sB4KrrhkKop9HXzlD0iTgG-myrQXQ"
+    },
+    {
+     "id": "web:watkinsreg.com:diane-roberts",
+     "reason": "merge:duplicate",
+     "detail": "li:watkinsreg.com:ACwAAAJDV1wB_B7T-mVTUKzP3K_0gTY4N1TMUMw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:watkinsreg.com:ACwAAAJDV1wB_B7T-mVTUKzP3K_0gTY4N1TMUMw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAJDV1wB_B7T-mVTUKzP3K_0gTY4N1TMUMw -> https://www.linkedin.com/in/diane-l-roberts-cfa"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000963,
+  "total_usd": 0.051,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.051,
+  "usd_per_person": 0.0255
+ },
+ "timings": {
+  "total_seconds": 88.855,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.178,
+   "linkedin": 25.769,
+   "website": 40.467,
+   "extract": 0.053,
+   "label": 22.388,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-watkinsreg-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-watkinsreg-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-watkinsreg-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.051,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000396,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "watkinsreg.com",
+    "record_id": "59300242-36a7-4b15-904f-c90523e262b1",
+    "identity": {
+     "attio_name": "Watkins Real Estate Group",
+     "site_name": "Watkins Real Estate Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/wilwat-properties",
+     "linkedin": "https://www.linkedin.com/company/wilwat-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.watkinsreg.com/our-team/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-watkinsreg-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

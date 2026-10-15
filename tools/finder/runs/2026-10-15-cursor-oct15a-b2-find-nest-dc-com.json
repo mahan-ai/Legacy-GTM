@@ -1,0 +1,580 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-nest-dc-com",
+ "label": "cursor-oct15a-b2-find-nest-dc-com",
+ "started": "2026-10-15T19:01:20Z",
+ "ended": "2026-10-15T19:03:23Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.239
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:nest-dc.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 34.597
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.893
+  },
+  {
+   "name": "extract",
+   "arrived": 41,
+   "passed": 40,
+   "stopped": [
+    {
+     "id": "xr:nest-dc.com:19",
+     "reason": "extract:incomplete_name",
+     "detail": "MICHELLE / Maintenance Lead"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.13
+  },
+  {
+   "name": "label",
+   "arrived": 54,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:nest-dc.com:ACwAAAvQa90BrfurWO2gCj1d6zPAm5S4vwc2Jxw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAAjsjDgBrrbskZkf6zCC5KPEy_qZ_SikrJk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAACD57zsBGZDMctplVizJBpZqGhPrs1JfZLg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAEpDYnEBVt9LWi-jXoBf5JPAsKW5sxbmeTQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:grace-langham",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:samantha-paredes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:mimi-concannon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:mark-petruniak",
+     "reason": "label:not_target",
+     "detail": "Digital Marketing + Media Specialist"
+    },
+    {
+     "id": "web:nest-dc.com:pervaiz-iqbal",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:robert-lizardi",
+     "reason": "label:not_target",
+     "detail": "Showing and Sales Specialist"
+    },
+    {
+     "id": "web:nest-dc.com:vince-kusiak",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:jessica-frye",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:nest-dc.com:angelina-inshman",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:nest-dc.com:mich-cebreros",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:nest-dc.com:taha",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:nest-dc.com:kevin-chase",
+     "reason": "label:not_target",
+     "detail": "Turnover Technician"
+    },
+    {
+     "id": "web:nest-dc.com:danny-montoya",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:nest-dc.com:sibhat-ezra",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:nest-dc.com:christopher-young",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:nest-dc.com:amy-hong",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:edwin-lopez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:muhammad-bilal",
+     "reason": "label:not_target",
+     "detail": "Finance Coordinator"
+    },
+    {
+     "id": "web:nest-dc.com:kevin-horrocks",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:demarco-owens",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance and Risk Management"
+    },
+    {
+     "id": "web:nest-dc.com:isaac-appiah",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:audrey-davis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:joshua-brown",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:subhan-khan",
+     "reason": "label:not_target",
+     "detail": "Turnover and Preventative Maintenance Coordinator"
+    },
+    {
+     "id": "web:nest-dc.com:abdul-khan",
+     "reason": "label:not_target",
+     "detail": "Home Management Assistant"
+    },
+    {
+     "id": "web:nest-dc.com:kirby-howell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nest-dc.com:carmen-kingsbury",
+     "reason": "label:not_target",
+     "detail": "Co-Living Community Manager"
+    },
+    {
+     "id": "web:nest-dc.com:jonathan-moran",
+     "reason": "label:not_target",
+     "detail": "Co-Living Maintenance Manager"
+    },
+    {
+     "id": "web:nest-dc.com:sean-ramey",
+     "reason": "label:not_target",
+     "detail": "Co-Living Maintenance Technician"
+    },
+    {
+     "id": "web:nest-dc.com:ryan-shahid",
+     "reason": "label:not_target",
+     "detail": "Co-living Community Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nest-dc.com:ACwAAABe5mwBdpA3dQqerT8Ro0hpUF5WgPpOcfU",
+     "reason": "label:company_mismatch",
+     "detail": "Nest DC"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAABe5mwBdpA3dQqerT8Ro0hpUF5WgPpOcfU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAADZV2oB1dBd9xLB_sIs_WIocmsFhTRhUbQ",
+     "reason": "label:company_mismatch",
+     "detail": "Nest DC"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAADZV2oB1dBd9xLB_sIs_WIocmsFhTRhUbQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAAYIfr8BH8vliPUhvoJHtkMawrG2y-JwhE4",
+     "reason": "label:company_mismatch",
+     "detail": "Nest DC"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAAYIfr8BH8vliPUhvoJHtkMawrG2y-JwhE4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAACoR6aMBYRjaCubfy6GiilAoll4r7tka2U4",
+     "reason": "label:company_mismatch",
+     "detail": "Nest DC"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAACoR6aMBYRjaCubfy6GiilAoll4r7tka2U4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAAGtDokBCbpo-ovGWRnabVTu4sCS5rzIXmQ",
+     "reason": "label:company_mismatch",
+     "detail": "Nest DC"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAAGtDokBCbpo-ovGWRnabVTu4sCS5rzIXmQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAACTUvxABKpZGSqMjrySl-fU6n9B8EWBSBko",
+     "reason": "label:company_mismatch",
+     "detail": "Nest DC"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAACTUvxABKpZGSqMjrySl-fU6n9B8EWBSBko",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAATp5pgBmRV2QaqQHhcPygyFIDsryhckU50",
+     "reason": "label:company_mismatch",
+     "detail": "Nest-DC"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAATp5pgBmRV2QaqQHhcPygyFIDsryhckU50",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAADJr4RQB1jEzuW2bonFcOqi3tde-h7lqvF8",
+     "reason": "label:company_mismatch",
+     "detail": "Nest DC"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAADJr4RQB1jEzuW2bonFcOqi3tde-h7lqvF8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAAsmwKIBAC9txkQeMgv8wUHPTpNHFBmGc3E",
+     "reason": "label:company_mismatch",
+     "detail": "Nest DC"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAAsmwKIBAC9txkQeMgv8wUHPTpNHFBmGc3E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAFEso00BTGrLek8yJn9Oqt9WO9q5_WaRU6o",
+     "reason": "label:company_mismatch",
+     "detail": "Nest DC"
+    },
+    {
+     "id": "li:nest-dc.com:ACwAAFEso00BTGrLek8yJn9Oqt9WO9q5_WaRU6o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:nest-dc.com:lisa-wise",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:nest-dc.com:pavan-khoobchandani",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:nest-dc.com:stefanie-sullivan",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:nest-dc.com:aedan-nikas",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:nest-dc.com:steve-long",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 46.972
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:nest-dc.com:lisa-wise",
+     "reason": "merge:duplicate",
+     "detail": "li:nest-dc.com:ACwAAABe5mwBdpA3dQqerT8Ro0hpUF5WgPpOcfU"
+    },
+    {
+     "id": "web:nest-dc.com:pavan-khoobchandani",
+     "reason": "merge:duplicate",
+     "detail": "li:nest-dc.com:ACwAAADZV2oB1dBd9xLB_sIs_WIocmsFhTRhUbQ"
+    },
+    {
+     "id": "web:nest-dc.com:tanae-gamble",
+     "reason": "merge:duplicate",
+     "detail": "li:nest-dc.com:ACwAACoR6aMBYRjaCubfy6GiilAoll4r7tka2U4"
+    },
+    {
+     "id": "web:nest-dc.com:shannon-sloat",
+     "reason": "merge:duplicate",
+     "detail": "li:nest-dc.com:ACwAAAGtDokBCbpo-ovGWRnabVTu4sCS5rzIXmQ"
+    },
+    {
+     "id": "web:nest-dc.com:nikolas-tran",
+     "reason": "merge:duplicate",
+     "detail": "li:nest-dc.com:ACwAADJr4RQB1jEzuW2bonFcOqi3tde-h7lqvF8"
+    },
+    {
+     "id": "web:nest-dc.com:stefanie-sullivan",
+     "reason": "merge:duplicate",
+     "detail": "li:nest-dc.com:ACwAAAsmwKIBAC9txkQeMgv8wUHPTpNHFBmGc3E"
+    },
+    {
+     "id": "web:nest-dc.com:aedan-nikas",
+     "reason": "merge:duplicate",
+     "detail": "li:nest-dc.com:ACwAAFEso00BTGrLek8yJn9Oqt9WO9q5_WaRU6o"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nest-dc.com:ACwAAABe5mwBdpA3dQqerT8Ro0hpUF5WgPpOcfU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAABe5mwBdpA3dQqerT8Ro0hpUF5WgPpOcfU -> https://www.linkedin.com/in/lisawise"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0525,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001538,
+  "total_usd": 0.061,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.061,
+  "usd_per_person": 0.0047
+ },
+ "timings": {
+  "total_seconds": 119.832,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.239,
+   "linkedin": 34.597,
+   "website": 37.893,
+   "extract": 0.13,
+   "label": 46.972,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-nest-dc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-nest-dc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.061,
+   "by_kind": {
+    "persona_profile": 0.0525,
+    "exa_company": 0.007,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 28,
+    "distinct_rows": 28,
+    "batches": 1,
+    "answered": 28,
+    "retried": 0,
+    "usd": 0.000661,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nest-dc.com",
+    "record_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+    "identity": {
+     "attio_name": "Nest",
+     "site_name": "Nest",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nest-dc",
+     "linkedin": "https://www.linkedin.com/company/nest-dc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.nest-dc.com/about"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 7,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-nest-dc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

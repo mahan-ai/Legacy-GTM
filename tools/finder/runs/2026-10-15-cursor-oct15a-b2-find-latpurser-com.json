@@ -1,0 +1,309 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-latpurser-com",
+ "label": "cursor-oct15a-b2-find-latpurser-com",
+ "started": "2026-10-15T18:58:59Z",
+ "ended": "2026-10-15T19:01:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.278
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 89.173
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:latpurser.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 33.292
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:latpurser.com:ACwAAAF3j-UBlnST-Jm5Jg8u6rb02VTVYDq_m3M",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:latpurser.com:ACwAAAGcPFEBoCuBjKsqgnRp_0pG9VQl4LKc0zU",
+     "reason": "label:not_target",
+     "detail": "Construction Development Manager"
+    },
+    {
+     "id": "li:latpurser.com:ACwAAAGb_0sB2Rc6psOalM3HjQ6E91LfebnzajQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:latpurser.com:ACwAAAw861EBRTcbm_BPBefP7IOcYoev8DMF3P4",
+     "reason": "label:not_target",
+     "detail": "Portfolio Operations Manager"
+    },
+    {
+     "id": "li:latpurser.com:ACwAAEUdt4QBlfFgZmtlXfjC6gRLzaUmdDZl8Ik",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:latpurser.com:ACwAACCFjmABluMOJt576HGuGX1lCD1Oq5fYL1s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:latpurser.com:ACwAAAH6ekgBtNyw-C7FR6M4JZ2WxxLuPYkmhNM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:latpurser.com:ACwAAAX62bwBSSXHAA_qchQb6WblEH9yNI6mSuI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:latpurser.com:ACwAAAUyU1ABpFCR4dRweB4maBnGoqzZVNaK2F4",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:latpurser.com:ACwAAAJ1BvAB7AAb4l97eQYGPaOfqJja09DoMSM",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:latpurser.com:ACwAAADjJgEB7m-ctKwu7CVgao4B57EwztnoUo8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:latpurser.com:ACwAAAK_6fIBtGwwK_BgaM5NI1d1fMvPS7PHIFQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:latpurser.com:ACwAAC1f_x8B7eQJarFzcXDnF6SdtY4T7pdnuHw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 27.719
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:latpurser.com:ACwAAC1f_x8B7eQJarFzcXDnF6SdtY4T7pdnuHw",
+     "reason": "merge:duplicate",
+     "detail": "li:latpurser.com:ACwAAAv6umEBNLOkprkwFtc-swBTO5GT4YFMi1w"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:latpurser.com:ACwAAC1f_x8B7eQJarFzcXDnF6SdtY4T7pdnuHw",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:latpurser.com:ACwAAAv6umEBNLOkprkwFtc-swBTO5GT4YFMi1w"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0675,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000793,
+  "total_usd": 0.0683,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0683,
+  "usd_per_person": 0.0076
+ },
+ "timings": {
+  "total_seconds": 150.462,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.278,
+   "linkedin": 89.173,
+   "website": 33.292,
+   "extract": 0.0,
+   "label": 27.719,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-latpurser-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-latpurser-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0683,
+   "by_kind": {
+    "persona_profile": 0.0675,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000491,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "latpurser.com",
+    "record_id": "61b1fc7f-7850-40d4-8312-774d7a387ac6",
+    "identity": {
+     "attio_name": "Lat Purser & Associates",
+     "site_name": "Lat Purser & Associates",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/gva-lat-purser-&-associates-inc.",
+     "linkedin": "https://www.linkedin.com/company/gva-lat-purser-&-associates-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-latpurser-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

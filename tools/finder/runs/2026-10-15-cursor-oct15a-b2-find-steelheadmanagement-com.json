@@ -1,0 +1,342 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-steelheadmanagement-com",
+ "label": "cursor-oct15a-b2-find-steelheadmanagement-com",
+ "started": "2026-10-15T18:56:49Z",
+ "ended": "2026-10-15T18:59:38Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.335
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 116.882
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:steelheadmanagement.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 39.205
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.042
+  },
+  {
+   "name": "label",
+   "arrived": 34,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:steelheadmanagement.com:ACwAACprl38BESJNRzGRKG-ueP5oP_ryNN147DU",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:steelheadmanagement.com:ACwAAFcA1VsBcDM2hwdIDb6DJgkIiq_11kACdHI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:steelheadmanagement.com:ACwAABXqjSsBSaUq5ekF_LccUjCtQN6jyAEST5Y",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:steelheadmanagement.com:ACwAAFNB2ScB_LejJcFDanHKBL5tu0kzDhRMXjc",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:steelheadmanagement.com:pete-rose",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:steelheadmanagement.com:krystina-donaldson",
+     "reason": "label:not_target",
+     "detail": "Director of Development"
+    },
+    {
+     "id": "web:steelheadmanagement.com:angelo-davila",
+     "reason": "label:not_target",
+     "detail": "Assistant Director of Development"
+    },
+    {
+     "id": "web:steelheadmanagement.com:ana-miralles",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:steelheadmanagement.com:brandon-scott",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:steelheadmanagement.com:dave-clarke",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:steelheadmanagement.com:jimmy-albright",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:steelheadmanagement.com:sharina-rice",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:steelheadmanagement.com:kayla-marentes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:steelheadmanagement.com:kimi-wong",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:steelheadmanagement.com:lauren-wright",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:steelheadmanagement.com:jennifer-heller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:steelheadmanagement.com:jessica-newcomb",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.828
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:steelheadmanagement.com:eddie-duke",
+     "reason": "merge:duplicate",
+     "detail": "li:steelheadmanagement.com:ACwAAAIqqI0BcrQzls329R9E72JuqYJTGF_gTD8"
+    },
+    {
+     "id": "web:steelheadmanagement.com:spenser-coleman",
+     "reason": "merge:duplicate",
+     "detail": "li:steelheadmanagement.com:ACwAACJBmdQBnEK9WlBrnmf_iT5b045uywTkrH8"
+    },
+    {
+     "id": "web:steelheadmanagement.com:rebecca-bryan",
+     "reason": "merge:duplicate",
+     "detail": "li:steelheadmanagement.com:ACwAAAmmbFMB-4f69PzdX6MGwmVGWof6LYhtwu4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:steelheadmanagement.com:ACwAAAmmbFMB-4f69PzdX6MGwmVGWof6LYhtwu4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAmmbFMB-4f69PzdX6MGwmVGWof6LYhtwu4 -> https://www.linkedin.com/in/rebecca-bryan-10327946"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.065,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000886,
+  "total_usd": 0.0729,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0729,
+  "usd_per_person": 0.0052
+ },
+ "timings": {
+  "total_seconds": 168.292,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.335,
+   "linkedin": 116.882,
+   "website": 39.205,
+   "extract": 0.042,
+   "label": 11.828,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-steelheadmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-steelheadmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0729,
+   "by_kind": {
+    "persona_profile": 0.065,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000185,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "steelheadmanagement.com",
+    "record_id": "71d59727-3684-4da1-a111-26a31983d200",
+    "identity": {
+     "attio_name": "SteelHead Management",
+     "site_name": "SteelHead Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/steelhead-management",
+     "linkedin": "https://www.linkedin.com/company/steelhead-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 18
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.steelheadmanagement.com/about-us"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Leasing manager": 4,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Leasing manager": 4,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 11
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-steelheadmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

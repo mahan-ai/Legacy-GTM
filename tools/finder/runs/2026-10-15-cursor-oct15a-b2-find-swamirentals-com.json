@@ -1,0 +1,397 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-swamirentals-com",
+ "label": "cursor-oct15a-b2-find-swamirentals-com",
+ "started": "2026-10-15T18:59:39Z",
+ "ended": "2026-10-15T19:02:43Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.588
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 142.562
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:swamirentals.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 15.532
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:swamirentals.com:ACwAAAMMOZsBmG01zgAmHsKwyBCg7EmihtMPHJI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAkdbJoBLhheS0h5X2AdXzDmsu4pANSczoc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAB93IFEBRUvVbZFod5xqQNfWdX3rd93nsbw",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAACRIBe8B-Y9aL7793SolA9mmqTZoZhsfPHg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAABxbUwgBQgg1_HE7sTgn-HkHD_4NJ_eQHDo",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:swamirentals.com:ACwAAACnty0B_X33SVka_xRQIBJChViDRpj0ylg",
+     "reason": "label:company_mismatch",
+     "detail": "Swami International"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAACnty0B_X33SVka_xRQIBJChViDRpj0ylg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAATqxwkBFdHArLL1qBoNsmmHBvXxvccB0qk",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAMMOZsBmG01zgAmHsKwyBCg7EmihtMPHJI",
+     "reason": "label:company_mismatch",
+     "detail": "Investment Properties Group"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAB0E9ocBufCvMLh_J4myxOQ1irRpVvvjPl0",
+     "reason": "label:company_mismatch",
+     "detail": "Swami International"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAB0E9ocBufCvMLh_J4myxOQ1irRpVvvjPl0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAkdbJoBLhheS0h5X2AdXzDmsu4pANSczoc",
+     "reason": "label:company_mismatch",
+     "detail": "Royal City Enterprise"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAANOxaQB6UW3u8xPpbrP0npqhFfFilORs44",
+     "reason": "label:company_mismatch",
+     "detail": "swami international"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAANOxaQB6UW3u8xPpbrP0npqhFfFilORs44",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAACMIWW0BymQQCBzZYVZsCKEcQcJMwLCJFQs",
+     "reason": "label:company_mismatch",
+     "detail": "Swami International"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAACMIWW0BymQQCBzZYVZsCKEcQcJMwLCJFQs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAt3zbMBMTkUTu9-7VLEcRTXj3gR2Dh2zVM",
+     "reason": "label:company_mismatch",
+     "detail": "Swami International"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAt3zbMBMTkUTu9-7VLEcRTXj3gR2Dh2zVM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAlkvNcBuWatX2r3PPW49pKohCWEluMZOCM",
+     "reason": "label:company_mismatch",
+     "detail": "Swami International"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAlkvNcBuWatX2r3PPW49pKohCWEluMZOCM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAoHNyIBPPIfBcyglXLB2ymnd4P3gkrDSLA",
+     "reason": "label:company_mismatch",
+     "detail": "Swami International"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAoHNyIBPPIfBcyglXLB2ymnd4P3gkrDSLA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAMGIZsBQX52kHD9xyPv45QofKDQy1nR6kE",
+     "reason": "label:company_mismatch",
+     "detail": "SWAMI   INTERNATIONAL"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAMGIZsBQX52kHD9xyPv45QofKDQy1nR6kE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAABXgwUMBB5Gm5RU-10S4sJ1yozBSxayHJfI",
+     "reason": "label:company_mismatch",
+     "detail": "swami international"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAABXgwUMBB5Gm5RU-10S4sJ1yozBSxayHJfI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.709
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:swamirentals.com:ACwAAAMGIZsBQX52kHD9xyPv45QofKDQy1nR6kE",
+     "reason": "merge:duplicate",
+     "detail": "li:swamirentals.com:ACwAAANOxaQB6UW3u8xPpbrP0npqhFfFilORs44"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAlkvNcBuWatX2r3PPW49pKohCWEluMZOCM",
+     "reason": "merge:duplicate",
+     "detail": "li:swamirentals.com:ACwAAAt3zbMBMTkUTu9-7VLEcRTXj3gR2Dh2zVM"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAoHNyIBPPIfBcyglXLB2ymnd4P3gkrDSLA",
+     "reason": "merge:duplicate",
+     "detail": "li:swamirentals.com:ACwAAAt3zbMBMTkUTu9-7VLEcRTXj3gR2Dh2zVM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:swamirentals.com:ACwAAAMGIZsBQX52kHD9xyPv45QofKDQy1nR6kE",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:swamirentals.com:ACwAAANOxaQB6UW3u8xPpbrP0npqhFfFilORs44"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAlkvNcBuWatX2r3PPW49pKohCWEluMZOCM",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:swamirentals.com:ACwAAAt3zbMBMTkUTu9-7VLEcRTXj3gR2Dh2zVM"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAAoHNyIBPPIfBcyglXLB2ymnd4P3gkrDSLA",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:swamirentals.com:ACwAAAt3zbMBMTkUTu9-7VLEcRTXj3gR2Dh2zVM"
+    },
+    {
+     "id": "li:swamirentals.com:ACwAAB0E9ocBufCvMLh_J4myxOQ1irRpVvvjPl0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAB0E9ocBufCvMLh_J4myxOQ1irRpVvvjPl0 -> https://www.linkedin.com/in/lillian-mittal-373072117"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0575,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000624,
+  "total_usd": 0.0581,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0581,
+  "usd_per_person": 0.0073
+ },
+ "timings": {
+  "total_seconds": 182.391,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.588,
+   "linkedin": 142.562,
+   "website": 15.532,
+   "extract": 0.0,
+   "label": 23.709,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-swamirentals-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-swamirentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0581,
+   "by_kind": {
+    "persona_profile": 0.0575,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000388,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "swamirentals.com",
+    "record_id": "871b1d5e-116f-4680-aa7a-3473facae190",
+    "identity": {
+     "attio_name": "Swami International Property Management",
+     "site_name": "Swami International Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/swami-international",
+     "linkedin": "https://www.linkedin.com/company/swami-international",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-swamirentals-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,332 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-carolinamornings-com",
+ "label": "cursor-oct15a-b2-find-carolinamornings-com",
+ "started": "2026-10-15T19:00:59Z",
+ "ended": "2026-10-15T19:02:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.271
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:carolinamornings.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 24.5
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:carolinamornings.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 53.278
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "xr:carolinamornings.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Shari / Chief Executive Officer & NC Real Estate Broker"
+    },
+    {
+     "id": "xr:carolinamornings.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Gay / Chief Operating Officer"
+    },
+    {
+     "id": "xr:carolinamornings.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Katie / Director of Owner Relations & Broker In Charge"
+    },
+    {
+     "id": "xr:carolinamornings.com:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Mark / Director of Property Operations"
+    },
+    {
+     "id": "xr:carolinamornings.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Dana / Full Charge Bookkeeping Manager"
+    },
+    {
+     "id": "xr:carolinamornings.com:5",
+     "reason": "extract:incomplete_name",
+     "detail": "Zoe / Guest Services Manager"
+    },
+    {
+     "id": "xr:carolinamornings.com:6",
+     "reason": "extract:incomplete_name",
+     "detail": "Tonya / Housekeeping Manager"
+    },
+    {
+     "id": "xr:carolinamornings.com:7",
+     "reason": "extract:incomplete_name",
+     "detail": "Dean / Marketing Manager"
+    },
+    {
+     "id": "xr:carolinamornings.com:8",
+     "reason": "extract:incomplete_name",
+     "detail": "Marissa / Accounting and HR Coordinator"
+    },
+    {
+     "id": "xr:carolinamornings.com:9",
+     "reason": "extract:incomplete_name",
+     "detail": "Mark / Business Development Specialist"
+    },
+    {
+     "id": "xr:carolinamornings.com:10",
+     "reason": "extract:incomplete_name",
+     "detail": "Kristie / Property Management Coordinator"
+    },
+    {
+     "id": "xr:carolinamornings.com:11",
+     "reason": "extract:incomplete_name",
+     "detail": "Jodi / Guest Services Coordinator"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:carolinamornings.com:ACwAACjf57wBccKPpcbWw89vReclhmQkgbv89UI",
+     "reason": "label:title_noise",
+     "detail": "Owner Relations Coordinator"
+    },
+    {
+     "id": "li:carolinamornings.com:ACwAAAG95PUBHhTeYtUhV431nh-GHQnT1V89NCk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:carolinamornings.com:shelley-hughes",
+     "reason": "label:not_target",
+     "detail": "Director of Housekeeping Services"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:carolinamornings.com:ACwAAAG8teMB2auGjGSw5UyAXzijDbGbf_Nd58Y",
+     "reason": "label:company_mismatch",
+     "detail": "Carolina Mornings"
+    },
+    {
+     "id": "li:carolinamornings.com:ACwAAAG8teMB2auGjGSw5UyAXzijDbGbf_Nd58Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:carolinamornings.com:ACwAAAKXGHABqCnCrJtlBclUEFGx-KBbCMv5k-Y",
+     "reason": "label:company_mismatch",
+     "detail": "Carolina Mornings"
+    },
+    {
+     "id": "li:carolinamornings.com:ACwAAAKXGHABqCnCrJtlBclUEFGx-KBbCMv5k-Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.747
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000891,
+  "total_usd": 0.0449,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0449,
+  "usd_per_person": 0.0225
+ },
+ "timings": {
+  "total_seconds": 85.802,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.271,
+   "linkedin": 24.5,
+   "website": 53.278,
+   "extract": 0.006,
+   "label": 7.747,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-carolinamornings-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-carolinamornings-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0449,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000122,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "carolinamornings.com",
+    "record_id": "fafd53af-6fca-4a7d-a110-9e4086364a61",
+    "identity": {
+     "attio_name": null,
+     "site_name": "403 Forbidden",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/carolina-mornings",
+     "linkedin": "https://www.linkedin.com/company/carolina-mornings",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'carolinamornings'; the company page carolina-mornings does; repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.carolinamornings.com/vacation-rental-success-with-carolina-mornings/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-carolinamornings-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

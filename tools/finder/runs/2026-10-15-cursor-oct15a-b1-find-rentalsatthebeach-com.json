@@ -1,0 +1,284 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-rentalsatthebeach-com",
+ "label": "cursor-oct15a-b1-find-rentalsatthebeach-com",
+ "started": "2026-10-15T18:55:14Z",
+ "ended": "2026-10-15T18:57:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.489
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:rentalsatthebeach.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/oak-island-accommodations)"
+    }
+   ],
+   "seconds": 56.685
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.743
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.016
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:rentalsatthebeach.com:ACwAACwlktMBd2eAO9GFsbVQe1mjwRT-BwqV5aY",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentalsatthebeach.com:ACwAAFOEo_gB7mGVTqFnP_t0mbp_3zxAn283ZBE",
+     "reason": "label:title_noise",
+     "detail": "Owner Services Representative"
+    },
+    {
+     "id": "li:rentalsatthebeach.com:ACwAADyyWZEBpGDYQvEot6Puxx40Ys_G57mpr3U",
+     "reason": "label:title_noise",
+     "detail": "Owner Services"
+    },
+    {
+     "id": "web:rentalsatthebeach.com:sarah-broom",
+     "reason": "label:title_noise",
+     "detail": "Owner Services Manager/Broker-in-charge"
+    },
+    {
+     "id": "web:rentalsatthebeach.com:ashley-jamerson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentalsatthebeach.com:nicky-vanmeter",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentalsatthebeach.com:dawn-grant",
+     "reason": "label:title_noise",
+     "detail": "Owner Services Representative"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentalsatthebeach.com:ACwAAAtL614BwpAuMvnnrhg2yd7B__2SedhHcHU",
+     "reason": "label:company_mismatch",
+     "detail": "Oak Island Accommodations"
+    },
+    {
+     "id": "li:rentalsatthebeach.com:ACwAAAtL614BwpAuMvnnrhg2yd7B__2SedhHcHU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentalsatthebeach.com:ACwAAA9T2EwBQ21MJA_716lXassD89wS789_1rE",
+     "reason": "label:company_mismatch",
+     "detail": "Oak Island Accommodations"
+    },
+    {
+     "id": "li:rentalsatthebeach.com:ACwAAA9T2EwBQ21MJA_716lXassD89wS789_1rE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.134
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000785,
+  "total_usd": 0.0403,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0403,
+  "usd_per_person": 0.0202
+ },
+ "timings": {
+  "total_seconds": 118.067,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.489,
+   "linkedin": 56.685,
+   "website": 39.743,
+   "extract": 0.016,
+   "label": 21.134,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-rentalsatthebeach-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-rentalsatthebeach-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0403,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000264,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rentalsatthebeach.com",
+    "record_id": "2cff4e7e-9950-4e5c-bb0c-eb0148e2087a",
+    "identity": {
+     "attio_name": "Oak Island Vacation Rentals & Beach Homes",
+     "site_name": "Oak Island Vacation Rentals & Beach Homes",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/oak-island-accommodations",
+     "linkedin": "https://www.linkedin.com/company/oak-island-accommodations",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/oak-island-accommodations)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rentalsatthebeach.com/owner-services-team"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-rentalsatthebeach-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

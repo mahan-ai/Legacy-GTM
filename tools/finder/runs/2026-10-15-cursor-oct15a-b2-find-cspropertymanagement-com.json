@@ -1,0 +1,326 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-cspropertymanagement-com",
+ "label": "cursor-oct15a-b2-find-cspropertymanagement-com",
+ "started": "2026-10-15T19:02:53Z",
+ "ended": "2026-10-15T19:03:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.253
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:cspropertymanagement.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/cs-property-management)"
+    }
+   ],
+   "seconds": 19.004
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:cspropertymanagement.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:cspropertymanagement.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 8.107
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:cspropertymanagement.com:ACwAAG2QzRABcjVCkZvKoBe0k4g-yY67jUg7eKk",
+     "reason": "label:company_mismatch",
+     "detail": "CS PROPERTY SERVICES"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAAG2QzRABcjVCkZvKoBe0k4g-yY67jUg7eKk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAAAUsCKcBC4jizxMw-honJ7fiXYXM5kWqI9I",
+     "reason": "label:company_mismatch",
+     "detail": "CS Property Management"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAAAUsCKcBC4jizxMw-honJ7fiXYXM5kWqI9I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAADtbzlUB-jhikpgpPoxC7j7AfRSKR60IjGA",
+     "reason": "label:company_mismatch",
+     "detail": "CS Property Management"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAADtbzlUB-jhikpgpPoxC7j7AfRSKR60IjGA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAAC4_nRgBmtgQpkWLRDGsYb1CUtyQ1c7XYqg",
+     "reason": "label:company_mismatch",
+     "detail": "CS Property Management Services, LLC"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAAC4_nRgBmtgQpkWLRDGsYb1CUtyQ1c7XYqg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAABDJzUQB7tMme6C92hxipCLJwnMALSfj0-g",
+     "reason": "label:company_mismatch",
+     "detail": "CS Property Management LLC"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAABDJzUQB7tMme6C92hxipCLJwnMALSfj0-g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAAAR_SE4BfRb1zR_Wa5IGktzIbm-ZrGCy_T8",
+     "reason": "label:company_mismatch",
+     "detail": "CS Property"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAAAR_SE4BfRb1zR_Wa5IGktzIbm-ZrGCy_T8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAAABwUwMBN9zlDgw1nzsprfWS_VHvVxHvrMc",
+     "reason": "label:company_mismatch",
+     "detail": "CS Property Management"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAAABwUwMBN9zlDgw1nzsprfWS_VHvVxHvrMc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAAAN20GsB1yxzV4BmdptIBfVNgicqHGEDgZs",
+     "reason": "label:company_mismatch",
+     "detail": "CS Property Management"
+    },
+    {
+     "id": "li:cspropertymanagement.com:ACwAAAN20GsB1yxzV4BmdptIBfVNgicqHGEDgZs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.226
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:cspropertymanagement.com:ACwAAAUsCKcBC4jizxMw-honJ7fiXYXM5kWqI9I",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAUsCKcBC4jizxMw-honJ7fiXYXM5kWqI9I -> https://www.linkedin.com/in/connie-ferguson-25b08725"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000114,
+  "total_usd": 0.0541,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0541,
+  "usd_per_person": 0.0068
+ },
+ "timings": {
+  "total_seconds": 34.59,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.253,
+   "linkedin": 19.004,
+   "website": 8.107,
+   "extract": 0.0,
+   "label": 7.226,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-cspropertymanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-cspropertymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0541,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000114,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "cspropertymanagement.com",
+    "record_id": "4894d8ca-5ea1-4058-9f57-dfe03155ac7c",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Affordable, clean and convenient apartments",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cs-property-management",
+     "linkedin": "https://www.linkedin.com/company/cs-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'cspropertymanagement'; the company page cs-property-management does; repair: exa names the page already tried (https://www.linkedin.com/company/cs-property-management)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-cspropertymanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

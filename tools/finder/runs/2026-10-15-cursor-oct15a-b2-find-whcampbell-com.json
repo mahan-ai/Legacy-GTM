@@ -1,0 +1,264 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-whcampbell-com",
+ "label": "cursor-oct15a-b2-find-whcampbell-com",
+ "started": "2026-10-15T18:55:59Z",
+ "ended": "2026-10-15T18:58:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.128
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 83.881
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.8
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:whcampbell.com:0",
+     "reason": "extract:site_email",
+     "detail": "ccampbell@whcampbell.com"
+    },
+    {
+     "id": "xr:whcampbell.com:1",
+     "reason": "extract:site_email",
+     "detail": "jwoloszyn@whcampbell.com"
+    }
+   ],
+   "seconds": 0.016
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:whcampbell.com:ACwAAAjZFO4BYOlcD_lghUds04vYsSbFOpDZOd8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:whcampbell.com:ACwAAAbdxTgB0FP1pZGA_CauDAGX2Ohob2vzou8",
+     "reason": "label:not_current",
+     "detail": "model"
+    },
+    {
+     "id": "li:whcampbell.com:ACwAABprrUYB2E-tkqp-N44RHev77eRGjnvUxoM",
+     "reason": "label:not_target",
+     "detail": "Property Administrator"
+    }
+   ],
+   "flags": [],
+   "seconds": 14.368
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:whcampbell.com:jack-woloszyn",
+     "reason": "merge:duplicate",
+     "detail": "li:whcampbell.com:ACwAAAGhHWoBzYjU_Wo4SkMQDBSaz5Id4sDy-R0"
+    },
+    {
+     "id": "web:whcampbell.com:curtis-campbell",
+     "reason": "merge:duplicate",
+     "detail": "li:whcampbell.com:ACwAADCeiqcBda51NATVuc_4kXlzfvyv5tdpgXM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:whcampbell.com:ACwAAAGhHWoBzYjU_Wo4SkMQDBSaz5Id4sDy-R0",
+     "reason": "merge:name_variant",
+     "detail": "Jack Woloszyn (web:whcampbell.com:jack-woloszyn)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000763,
+  "total_usd": 0.0208,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0208,
+  "usd_per_person": 0.0104
+ },
+ "timings": {
+  "total_seconds": 130.193,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.128,
+   "linkedin": 83.881,
+   "website": 31.8,
+   "extract": 0.016,
+   "label": 14.368,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-whcampbell-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-whcampbell-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-whcampbell-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0208,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000231,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "whcampbell.com",
+    "record_id": "62e978c8-41fb-4003-9379-253ac1beed15",
+    "identity": {
+     "attio_name": "Wallace H. Campbell & Co.",
+     "site_name": "Wallace H. Campbell & Co.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/wallace-h-campbell-&-co-inc-",
+     "linkedin": "https://www.linkedin.com/company/wallace-h-campbell-&-co-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://whcampbell.com/about/team/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-whcampbell-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

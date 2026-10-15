@@ -1,0 +1,339 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-landmarkrgc-com",
+ "label": "cursor-oct15a-b2-find-landmarkrgc-com",
+ "started": "2026-10-15T19:02:20Z",
+ "ended": "2026-10-15T19:04:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.639
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.887
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:landmarkrgc.com",
+     "reason": "website:redirected",
+     "detail": "chicagospropertymanagement.com"
+    },
+    {
+     "id": "site:landmarkrgc.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 61.716
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.098
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:landmarkrgc.com:ACwAAAq4AWAB-FEmpZWdtIzFW0rYV6vrxQt5G3Y",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:landmarkrgc.com:ACwAACLz2HEBMzHdbOCQ7RCpCZb02VtxmknTETk",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:landmarkrgc.com:eriel-davis",
+     "reason": "label:not_target",
+     "detail": "VP of Business Development"
+    },
+    {
+     "id": "web:landmarkrgc.com:jill-ferguson",
+     "reason": "label:title_noise",
+     "detail": "VP of Owner Relations"
+    },
+    {
+     "id": "web:landmarkrgc.com:adam-sieger",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:landmarkrgc.com:natasha-ascanio",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:landmarkrgc.com:alvaro-rosales",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:landmarkrgc.com:juan-miranda",
+     "reason": "label:not_target",
+     "detail": "Field Technician"
+    },
+    {
+     "id": "web:landmarkrgc.com:karla-jacinto",
+     "reason": "label:not_target",
+     "detail": "Social Media & Digital Marketing"
+    },
+    {
+     "id": "web:landmarkrgc.com:carlos-martinez",
+     "reason": "label:title_noise",
+     "detail": "Owner Relations"
+    },
+    {
+     "id": "web:landmarkrgc.com:veruska-lopez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:landmarkrgc.com:aura-vanaessamanlongat",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:landmarkrgc.com:mike-iceta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:landmarkrgc.com:joe-fontanilla",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:landmarkrgc.com:ACwAAAOJrQwBmJoacT1350au-VjKkaaDmmyIhvs",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:landmarkrgc.com:kristy-marcordes",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.898
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:landmarkrgc.com:jason-marcordes",
+     "reason": "merge:duplicate",
+     "detail": "li:landmarkrgc.com:ACwAAAcTp88BI8td7veG0bVnBkWmYcpHF4pylak"
+    },
+    {
+     "id": "web:landmarkrgc.com:kristy-marcordes",
+     "reason": "merge:duplicate",
+     "detail": "li:landmarkrgc.com:ACwAABEYGloBzVli2mjQBXJWyE1uihjk4JUdiZQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:landmarkrgc.com:ACwAABEYGloBzVli2mjQBXJWyE1uihjk4JUdiZQ",
+     "reason": "merge:name_variant",
+     "detail": "Kristy Marcordes (web:landmarkrgc.com:kristy-marcordes)"
+    },
+    {
+     "id": "li:landmarkrgc.com:ACwAAAcTp88BI8td7veG0bVnBkWmYcpHF4pylak",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAcTp88BI8td7veG0bVnBkWmYcpHF4pylak -> https://www.linkedin.com/in/jasonmarcordes"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001178,
+  "total_usd": 0.0387,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0387,
+  "usd_per_person": 0.0065
+ },
+ "timings": {
+  "total_seconds": 101.238,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.639,
+   "linkedin": 15.887,
+   "website": 61.716,
+   "extract": 0.098,
+   "label": 22.898,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-landmarkrgc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-landmarkrgc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0387,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000373,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "landmarkrgc.com",
+    "record_id": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9",
+    "identity": {
+     "attio_name": "Landmark Property Management",
+     "site_name": "Landmark Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/landmarkrealtygroupofchicago",
+     "linkedin": "https://www.linkedin.com/company/landmarkrealtygroupofchicago",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.chicagospropertymanagement.com/about"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 3,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-landmarkrgc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

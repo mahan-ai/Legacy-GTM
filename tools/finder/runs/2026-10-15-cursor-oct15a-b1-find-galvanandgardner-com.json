@@ -1,0 +1,358 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-galvanandgardner-com",
+ "label": "cursor-oct15a-b1-find-galvanandgardner-com",
+ "started": "2026-10-15T18:53:52Z",
+ "ended": "2026-10-15T18:55:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.238
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.267
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.504
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:galvanandgardner.com:0",
+     "reason": "extract:site_email",
+     "detail": "don@galvanandgardner.com"
+    },
+    {
+     "id": "xr:galvanandgardner.com:1",
+     "reason": "extract:site_email",
+     "detail": "daniela@galvanandgardner.com"
+    },
+    {
+     "id": "xr:galvanandgardner.com:2",
+     "reason": "extract:site_email",
+     "detail": "gina@galvanandgardner.com"
+    },
+    {
+     "id": "xr:galvanandgardner.com:3",
+     "reason": "extract:site_email",
+     "detail": "sharon@galvanandgardner.com"
+    },
+    {
+     "id": "xr:galvanandgardner.com:4",
+     "reason": "extract:site_email",
+     "detail": "diana@galvanandgardner.com"
+    },
+    {
+     "id": "xr:galvanandgardner.com:6",
+     "reason": "extract:site_email",
+     "detail": "jocelyn@galvanandgardner.com"
+    },
+    {
+     "id": "xr:galvanandgardner.com:7",
+     "reason": "extract:site_email",
+     "detail": "doris@galvanandgardner.com"
+    },
+    {
+     "id": "xr:galvanandgardner.com:8",
+     "reason": "extract:site_email",
+     "detail": "sierra@galvanandgardner.com"
+    },
+    {
+     "id": "xr:galvanandgardner.com:9",
+     "reason": "extract:site_email",
+     "detail": "cynthia@galvanandgardner.com"
+    },
+    {
+     "id": "xr:galvanandgardner.com:10",
+     "reason": "extract:site_email",
+     "detail": "barb@galvanandgardner.com"
+    }
+   ],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:galvanandgardner.com:ACwAACrHgJsBFf6uT1kLXT4hjvbWzA0aWXnP1Z0",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:galvanandgardner.com:ACwAAAzLI3QBbWRgqoWd2yvppdk0IckaHkYtNOw",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:galvanandgardner.com:daniela-galvan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:galvanandgardner.com:diana-bailey",
+     "reason": "label:not_target",
+     "detail": "Property Coordinator"
+    },
+    {
+     "id": "web:galvanandgardner.com:jennifer-messick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:galvanandgardner.com:jocelyn-estick",
+     "reason": "label:not_target",
+     "detail": "Office Manager, Property Coordinator"
+    },
+    {
+     "id": "web:galvanandgardner.com:doris-riverablack",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:galvanandgardner.com:sierra-hale",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:galvanandgardner.com:barb-hagar",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:galvanandgardner.com:ACwAAAIyMucByr4h-b8xfz6qtrL2hNNWVHRW7Xo",
+     "reason": "label:company_mismatch",
+     "detail": "Galvan & Gardner Real Estate Group Inc. "
+    },
+    {
+     "id": "li:galvanandgardner.com:ACwAAAIyMucByr4h-b8xfz6qtrL2hNNWVHRW7Xo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:galvanandgardner.com:ACwAACrHgJsBFf6uT1kLXT4hjvbWzA0aWXnP1Z0",
+     "reason": "label:company_mismatch",
+     "detail": "Galvan & Gardner Real Estate Group Inc. "
+    },
+    {
+     "id": "li:galvanandgardner.com:ACwAAAJGC44B8dSgLchYslSor_LDXDp9X6uJN9U",
+     "reason": "label:company_mismatch",
+     "detail": "Galvan and Gardner Property Management"
+    },
+    {
+     "id": "li:galvanandgardner.com:ACwAAAJGC44B8dSgLchYslSor_LDXDp9X6uJN9U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:galvanandgardner.com:don-gardner",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 29.321
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:galvanandgardner.com:don-gardner",
+     "reason": "merge:duplicate",
+     "detail": "li:galvanandgardner.com:ACwAAAIyMucByr4h-b8xfz6qtrL2hNNWVHRW7Xo"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00087,
+  "total_usd": 0.0309,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0309,
+  "usd_per_person": 0.0052
+ },
+ "timings": {
+  "total_seconds": 99.357,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.238,
+   "linkedin": 33.267,
+   "website": 36.504,
+   "extract": 0.027,
+   "label": 29.321,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-galvanandgardner-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-galvanandgardner-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-galvanandgardner-com-site-email-facts.json",
+  "site_emails": 4,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0309,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000367,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "galvanandgardner.com",
+    "record_id": "c7a12d4e-7beb-4556-87c0-152ef20a0a58",
+    "identity": {
+     "attio_name": "Galvan & Gardner",
+     "site_name": "Galvan & Gardner",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/galvangardner",
+     "linkedin": "https://www.linkedin.com/company/galvangardner",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://galvanandgardner.com/team/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 1,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-galvanandgardner-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

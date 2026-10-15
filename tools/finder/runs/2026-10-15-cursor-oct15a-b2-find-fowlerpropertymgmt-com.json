@@ -1,0 +1,364 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-fowlerpropertymgmt-com",
+ "label": "cursor-oct15a-b2-find-fowlerpropertymgmt-com",
+ "started": "2026-10-15T19:02:31Z",
+ "ended": "2026-10-15T19:03:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.057
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.134
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 53.12
+  },
+  {
+   "name": "extract",
+   "arrived": 29,
+   "passed": 29,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.077
+  },
+  {
+   "name": "label",
+   "arrived": 38,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:fowlerpropertymgmt.com:ACwAABlFtO8BvzrbI4JcOe45opnt10lWPUnoCZU",
+     "reason": "label:not_target",
+     "detail": "Finance Director"
+    },
+    {
+     "id": "li:fowlerpropertymgmt.com:ACwAAA0s2k0BO9iXoqeTjPAuVEXcP-wRFDXl7LA",
+     "reason": "label:title_noise",
+     "detail": "Executive Administrative Assistant"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:kristie-schrack",
+     "reason": "label:not_target",
+     "detail": "Finance Director"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:cindy-martin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:maegan-johnson",
+     "reason": "label:not_target",
+     "detail": "Multisite Senior Property Manager"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:adam-carriker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:shanice-dawkins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:isaiah-jones",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:randy-picazo",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:damion-patton",
+     "reason": "label:not_target",
+     "detail": "Field Coordinator/Maintenance Assistant"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:carolina-flores",
+     "reason": "label:not_target",
+     "detail": "Multisite Property Manager"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:lupe-garcia",
+     "reason": "label:not_target",
+     "detail": "The Meadows Property Manager"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:zyra-bradley",
+     "reason": "label:not_target",
+     "detail": "Multisite Assistant Property Manager"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:jenae-brent",
+     "reason": "label:not_target",
+     "detail": "Tarrant County Property Manager"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:kelly-foster",
+     "reason": "label:not_target",
+     "detail": "Multisite Assistant Property Manager"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:nina-martinez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:cleo-todd",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:loren-weldon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:james-melton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:casey-prisel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:derick-porter",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:kyle-lockett",
+     "reason": "label:not_target",
+     "detail": "Accounting/Maintenance Support Specialist"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:rachel-fisher",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:crisha-hines",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    }
+   ],
+   "flags": [],
+   "seconds": 10.155
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:fowlerpropertymgmt.com:hali-jordan",
+     "reason": "merge:duplicate",
+     "detail": "li:fowlerpropertymgmt.com:ACwAAG6jZOMBS7D97LQao3e_a6llLleM6D1Vn2U"
+    },
+    {
+     "id": "web:fowlerpropertymgmt.com:blake-fowler",
+     "reason": "merge:duplicate",
+     "detail": "li:fowlerpropertymgmt.com:ACwAAAQvmhQB_RGDlI8UqzVpbEG2ukmWFsVecCw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fowlerpropertymgmt.com:ACwAAAQvmhQB_RGDlI8UqzVpbEG2ukmWFsVecCw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAQvmhQB_RGDlI8UqzVpbEG2ukmWFsVecCw -> https://www.linkedin.com/in/blake-fowler-5b06291b"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001175,
+  "total_usd": 0.0437,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0437,
+  "usd_per_person": 0.0036
+ },
+ "timings": {
+  "total_seconds": 77.544,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.057,
+   "linkedin": 13.134,
+   "website": 53.12,
+   "extract": 0.077,
+   "label": 10.155,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-fowlerpropertymgmt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-fowlerpropertymgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0437,
+   "by_kind": {
+    "persona_profile": 0.0425,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000196,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fowlerpropertymgmt.com",
+    "record_id": "2e7b0c7d-10e1-493f-a107-4ae9befadf25",
+    "identity": {
+     "attio_name": "Fowler Property Management",
+     "site_name": "Fowler Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/fowler-property-management",
+     "linkedin": "https://www.linkedin.com/company/fowler-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.fowlerpropertymgmt.com/theteam/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 5,
+   "website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-fowlerpropertymgmt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

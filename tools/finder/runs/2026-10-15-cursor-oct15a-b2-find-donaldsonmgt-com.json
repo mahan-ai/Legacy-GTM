@@ -1,0 +1,688 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-donaldsonmgt-com",
+ "label": "cursor-oct15a-b2-find-donaldsonmgt-com",
+ "started": "2026-10-15T18:58:11Z",
+ "ended": "2026-10-15T19:02:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.76
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:donaldsonmgt.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 183.338
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.93
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.033
+  },
+  {
+   "name": "label",
+   "arrived": 54,
+   "passed": 44,
+   "stopped": [
+    {
+     "id": "li:donaldsonmgt.com:ACwAAEiDkAsB6L_PY1f-X5LB9DH2geX2GXa64-4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABUs-b4BIfx7AOx7qssFdg30ayOWWTBMQHo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAF3yIABjgZlUMYXpNEeb8dxLRi7BWxhqys",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Human Resources"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAbXbMsBHapexEIGEeObtfygPszR1zCd9VA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAELE4qMBltRDIgqYbNx13dL3NsokfV9KtC4",
+     "reason": "label:board_or_advisor",
+     "detail": "Lead Leasing Advisor"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAGRlBQ0BER20ChSVyIPZzf94kGNXlnbE6Kg",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAPmISUBhG1mdbKroso2Vq1sx7E6SnlfK6E",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABOvaTIBztpco6paAClvKihYXIrocyPeAa8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:donaldsonmgt.com:misti-mitchell",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Property Management"
+    },
+    {
+     "id": "web:donaldsonmgt.com:jeanette-stahli",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAitl60BAu-eWslJMtdrpFOi0fyMqzSP3oU",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAitl60BAu-eWslJMtdrpFOi0fyMqzSP3oU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABLWRpwBBnBH63OdPWnECtqcD9_BjBMFOwg",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABLWRpwBBnBH63OdPWnECtqcD9_BjBMFOwg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAE9UIJgBa_rwnUV5VaMjpNGYLnBWbZUGPFE",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAE9UIJgBa_rwnUV5VaMjpNGYLnBWbZUGPFE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABN_0nEB_MNrUkej0QAM8e-hamNozIr79WI",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABN_0nEB_MNrUkej0QAM8e-hamNozIr79WI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAExlHjQB9b-C77R_eCFqd29CTt5M_pT94go",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAExlHjQB9b-C77R_eCFqd29CTt5M_pT94go",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABGuTcoBWHHi_O0zGnYWuQw1u4YVqfA32oA",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABGuTcoBWHHi_O0zGnYWuQw1u4YVqfA32oA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAFge82sBPALWuCOfwnMoDII_bASHt0Kp2Pw",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAFge82sBPALWuCOfwnMoDII_bASHt0Kp2Pw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAD5owkB-oWudj3xcwcq2ZDEJPUAONYrnNI",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAR9GjUBA3RXM63t5e3LDaVEm8azXYkMUm4",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAR9GjUBA3RXM63t5e3LDaVEm8azXYkMUm4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAALPA8wBzIvgYHH-WLihV1pXkjZhPnJCOD8",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAALPA8wBzIvgYHH-WLihV1pXkjZhPnJCOD8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAEMpP0BEby4fnyAnPz4k9lxL3optwuzttI",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAEMpP0BEby4fnyAnPz4k9lxL3optwuzttI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAEDqD8BgFsPPkoBbzLwUnqiN9woHDjsDZw",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAEDqD8BgFsPPkoBbzLwUnqiN9woHDjsDZw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAgZfQgBqJGc4NlFHQABSRkvDKCBi9K97Qs",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAgZfQgBqJGc4NlFHQABSRkvDKCBi9K97Qs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAACCYzw8BnHo7_JKkeeh4xeqWOjT379mlB40",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAACCYzw8BnHo7_JKkeeh4xeqWOjT379mlB40",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAEFQdo0BOlgmb0MMlwocJ0BbDgSDMeIq2Ls",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAEFQdo0BOlgmb0MMlwocJ0BbDgSDMeIq2Ls",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAB_HuCIB9VQFpPq99FjzkeoLriMqS9e11Rk",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAB_HuCIB9VQFpPq99FjzkeoLriMqS9e11Rk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABqbCEYBdYvkbZoja_HoI4xzzq5KTnHvFlQ",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABqbCEYBdYvkbZoja_HoI4xzzq5KTnHvFlQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAFgdOKEBc3ejjQwKpQeBj1VXtCKj7HA6-8k",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAFgdOKEBc3ejjQwKpQeBj1VXtCKj7HA6-8k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAF-kI-4BW4wU8ekldi1kOW_Q8ZRUl-o_tYU",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAF-kI-4BW4wU8ekldi1kOW_Q8ZRUl-o_tYU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAACazxysBT-pREoEbVqXvJExCL2VlPLwhHMo",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAACazxysBT-pREoEbVqXvJExCL2VlPLwhHMo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAlea98Bn7ml0bb-SJ1y7LaeY8WNvvKglOI",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAlea98Bn7ml0bb-SJ1y7LaeY8WNvvKglOI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAV2zlgB-EWHKI9NO754A1IXj5Z71G5lUHA",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAADkYK9oBHOj3JlLoghyKYTGBnL2PP24-MDA",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAADkYK9oBHOj3JlLoghyKYTGBnL2PP24-MDA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAfgy0wBdGYWJItDsa77COg5tF_7guF2odc",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAACxMqtkBsVNOqHKygOD3sVkZaQjMsZboduE",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAACxMqtkBsVNOqHKygOD3sVkZaQjMsZboduE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAACTrH3UBkoDvri9xPouBFOhG0CpMuU2qrGI",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAACTrH3UBkoDvri9xPouBFOhG0CpMuU2qrGI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABgNPIYBZPh7svE6w6MtPagUHt2khnAtyR8",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABgNPIYBZPh7svE6w6MtPagUHt2khnAtyR8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABccxywBNgxaNwmfxUFW6xG4xoPBlTpGh6M",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABccxywBNgxaNwmfxUFW6xG4xoPBlTpGh6M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAADG6p60BJGEUDZZ1mPmynEIgfqpn0z4QVSE",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAADG6p60BJGEUDZZ1mPmynEIgfqpn0z4QVSE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABgwEJABiN0RhdJT_ufbA_9W9nxHOQyUevs",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAABgwEJABiN0RhdJT_ufbA_9W9nxHOQyUevs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAADwNJ2oBs1OEmeb3JyerrGvBal9GM6un3ZA",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAADwNJ2oBs1OEmeb3JyerrGvBal9GM6un3ZA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAa3UdcBSOR2wm3wGomQSJcm-h_pNpSJops",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAAa3UdcBSOR2wm3wGomQSJcm-h_pNpSJops",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAC0T23MB8wDpUiWO9GXeVawZBzT2mTx3Wxk",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAC0T23MB8wDpUiWO9GXeVawZBzT2mTx3Wxk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAD4Fuo8BFc4WIY-rKcACNDPlcPe3jFrP4hE",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAD4Fuo8BFc4WIY-rKcACNDPlcPe3jFrP4hE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAFdO1RkBS5uggpzpzETMp-fPMpDi4fwZyw4",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAFdO1RkBS5uggpzpzETMp-fPMpDi4fwZyw4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAF0CfeIBLBksZygDZlSmKWYgv4M3xn4-2WI",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAF0CfeIBLBksZygDZlSmKWYgv4M3xn4-2WI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAFfcJ9MB7VhgBjfge_3dKDweeYrGAFbEoDU",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAFfcJ9MB7VhgBjfge_3dKDweeYrGAFbEoDU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAELgrhQBRwIQONMTRX_Jyo2zH4cGwdFOiBc",
+     "reason": "label:company_mismatch",
+     "detail": "The Donaldson Group"
+    },
+    {
+     "id": "li:donaldsonmgt.com:ACwAAELgrhQBRwIQONMTRX_Jyo2zH4cGwdFOiBc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:donaldsonmgt.com:walter-donaldson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:donaldsonmgt.com:carlton-einsel",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:donaldsonmgt.com:kevin-smith",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 33.866
+  },
+  {
+   "name": "merge",
+   "arrived": 44,
+   "passed": 40,
+   "stopped": [
+    {
+     "id": "web:donaldsonmgt.com:sylviane-nguyen",
+     "reason": "merge:duplicate",
+     "detail": "li:donaldsonmgt.com:ACwAAAR9GjUBA3RXM63t5e3LDaVEm8azXYkMUm4"
+    },
+    {
+     "id": "web:donaldsonmgt.com:carlton-einsel",
+     "reason": "merge:duplicate",
+     "detail": "li:donaldsonmgt.com:ACwAAALPA8wBzIvgYHH-WLihV1pXkjZhPnJCOD8"
+    },
+    {
+     "id": "web:donaldsonmgt.com:scott-altman",
+     "reason": "merge:duplicate",
+     "detail": "li:donaldsonmgt.com:ACwAAAEMpP0BEby4fnyAnPz4k9lxL3optwuzttI"
+    },
+    {
+     "id": "web:donaldsonmgt.com:kevin-smith",
+     "reason": "merge:duplicate",
+     "detail": "li:donaldsonmgt.com:ACwAAAEDqD8BgFsPPkoBbzLwUnqiN9woHDjsDZw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 40,
+   "passed": 40,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.135,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001139,
+  "total_usd": 0.1431,
+  "accounts_searched": 1,
+  "people": 40,
+  "usd_per_account": 0.1431,
+  "usd_per_person": 0.0036
+ },
+ "timings": {
+  "total_seconds": 258.928,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.76,
+   "linkedin": 183.338,
+   "website": 40.93,
+   "extract": 0.033,
+   "label": 33.866,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-donaldsonmgt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-donaldsonmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1431,
+   "by_kind": {
+    "persona_profile": 0.135,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 24,
+    "distinct_rows": 24,
+    "batches": 1,
+    "answered": 24,
+    "retried": 0,
+    "usd": 0.000507,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "donaldsonmgt.com",
+    "record_id": "4dfbae52-cfdc-4d35-b75b-835e45e39a82",
+    "identity": {
+     "attio_name": "Donaldson",
+     "site_name": "Donaldson",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/donaldsonmgt",
+     "linkedin": "https://www.linkedin.com/company/donaldsonmgt",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 46
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.donaldsonmgt.com/about/leadership/"
+    ],
+    "people_found": 40,
+    "people_banked": 40,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 2,
+     "Leasing manager": 4,
+     "Leasing agent": 29
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 40,
+   "banked": 40,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 2,
+   "Leasing manager": 4,
+   "Leasing agent": 29
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "website": 2,
+   "linkedin": 34
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-donaldsonmgt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

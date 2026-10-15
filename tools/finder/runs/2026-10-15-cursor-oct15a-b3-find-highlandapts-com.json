@@ -1,0 +1,404 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b3-find-highlandapts-com",
+ "label": "cursor-oct15a-b3-find-highlandapts-com",
+ "started": "2026-10-15T19:03:03Z",
+ "ended": "2026-10-15T19:04:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.153
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:highlandapts.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/highland-management-group-inc)"
+    }
+   ],
+   "seconds": 19.4
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:highlandapts.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:highlandapts.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:highlandapts.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 24.624
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:highlandapts.com:ACwAAAcj-vgBU28N_bs_N__KV1yaYyg_4bJ0XCg",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAAAVMZKkBEIIUXh3QOsHEJRyY2vpvYAVxlnU",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAABpcK4MBtYeEdqx7qtnt7MKHHw4pym0h-PY",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAAF-U9FMBwQmh0PCklSSSyzOjxD0kPAqvhmw",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:highlandapts.com:ACwAACk9gEkBcfaiCd_8eMEjIKNkudmd0B3ZmIk",
+     "reason": "label:company_mismatch",
+     "detail": "Highland Management Group, Inc"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAACk9gEkBcfaiCd_8eMEjIKNkudmd0B3ZmIk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAACRmaW8BEw3O27zGrDPuMI_J9xLpjWZR-FU",
+     "reason": "label:company_mismatch",
+     "detail": "Highland Management Group, Inc"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAACRmaW8BEw3O27zGrDPuMI_J9xLpjWZR-FU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAABNzoYwBEkWvKB_tYgImDao4j8gAXcy0MFY",
+     "reason": "label:company_mismatch",
+     "detail": "Highland Management Group, Inc"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAABNzoYwBEkWvKB_tYgImDao4j8gAXcy0MFY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAADrrS8gBjTl-82IoxCaTLA4gB3xXgqPDpos",
+     "reason": "label:company_mismatch",
+     "detail": "Highland Management Group, Inc"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAADrrS8gBjTl-82IoxCaTLA4gB3xXgqPDpos",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAAClX9-YBF_KkmZBCJ4sM7NPrv-JBDo49R_4",
+     "reason": "label:company_mismatch",
+     "detail": "Highland Management Group, Inc"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAAClX9-YBF_KkmZBCJ4sM7NPrv-JBDo49R_4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAAFpYjT0BjDd0hXmGQRaetyN0u5g8mVi2k7k",
+     "reason": "label:company_mismatch",
+     "detail": "Highland Management Group, Inc"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAAFpYjT0BjDd0hXmGQRaetyN0u5g8mVi2k7k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAAGLMQukBvQgWsDJE5bh1_N0sbZ7183632e8",
+     "reason": "label:company_mismatch",
+     "detail": "Highland Management Group, Inc"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAAGLMQukBvQgWsDJE5bh1_N0sbZ7183632e8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAABxl8zcBVBa3nwkTA6QSCzv8sT9X-RowMWY",
+     "reason": "label:company_mismatch",
+     "detail": "Highland Management Group, Inc"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAABxl8zcBVBa3nwkTA6QSCzv8sT9X-RowMWY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAACfwY1gBf1aqD9IeBFlUrY928S13GAXEg_M",
+     "reason": "label:company_mismatch",
+     "detail": "Highland Management Group, Inc"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAACfwY1gBf1aqD9IeBFlUrY928S13GAXEg_M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAABVEz2AB6SpLj2nPA_O4hhtr6XgPi47uJ6o",
+     "reason": "label:company_mismatch",
+     "detail": "Highland Management Group, Inc"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAABVEz2AB6SpLj2nPA_O4hhtr6XgPi47uJ6o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAAAJRlg8BOWx4H2l3MGKspwaJ3eXe2poXeJI",
+     "reason": "label:company_mismatch",
+     "detail": "Highland Management Group, Inc."
+    },
+    {
+     "id": "li:highlandapts.com:ACwAAAJRlg8BOWx4H2l3MGKspwaJ3eXe2poXeJI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAACCYkgYBKyApWWcDKAUE1RXbe7NP1gu0gZo",
+     "reason": "label:company_mismatch",
+     "detail": "Highland Management Group, Inc"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAACCYkgYBKyApWWcDKAUE1RXbe7NP1gu0gZo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.493
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:highlandapts.com:ACwAACfwY1gBf1aqD9IeBFlUrY928S13GAXEg_M",
+     "reason": "merge:duplicate",
+     "detail": "li:highlandapts.com:ACwAAFpYjT0BjDd0hXmGQRaetyN0u5g8mVi2k7k"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:highlandapts.com:ACwAACfwY1gBf1aqD9IeBFlUrY928S13GAXEg_M",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:highlandapts.com:ACwAAFpYjT0BjDd0hXmGQRaetyN0u5g8mVi2k7k"
+    },
+    {
+     "id": "li:highlandapts.com:ACwAACCYkgYBKyApWWcDKAUE1RXbe7NP1gu0gZo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACCYkgYBKyApWWcDKAUE1RXbe7NP1gu0gZo -> https://www.linkedin.com/in/mark-jones-68618b133"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000481,
+  "total_usd": 0.0745,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0745,
+  "usd_per_person": 0.0068
+ },
+ "timings": {
+  "total_seconds": 58.67,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.153,
+   "linkedin": 19.4,
+   "website": 24.624,
+   "extract": 0.0,
+   "label": 14.493,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-highlandapts-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-highlandapts-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0745,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000222,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "highlandapts.com",
+    "record_id": "9caa66f0-7c8b-4f30-8bc3-2e70fe54a5c2",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/highland-management-group-inc",
+     "linkedin": "https://www.linkedin.com/company/highland-management-group-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'highlandapts'; the company page highland-management-group-inc does (homepage not read: 403); repair: exa names the page already tried (https://www.linkedin.com/company/highland-management-group-inc)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 11
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b3-find-highlandapts-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-newbymanagement-com",
+ "label": "cursor-oct15a-b2-find-newbymanagement-com",
+ "started": "2026-10-15T18:57:45Z",
+ "ended": "2026-10-15T18:59:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.269
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 78.876
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.021
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:newbymanagement.com:3",
+     "reason": "extract:site_email",
+     "detail": "john.hall@newbymanagement.com"
+    },
+    {
+     "id": "xr:newbymanagement.com:6",
+     "reason": "extract:site_email",
+     "detail": "mandycampbell@newbymanagement.com"
+    },
+    {
+     "id": "xr:newbymanagement.com:7",
+     "reason": "extract:site_email",
+     "detail": "adam.pike@newbymanagement.com"
+    },
+    {
+     "id": "xr:newbymanagement.com:9",
+     "reason": "extract:site_email",
+     "detail": "natecampbell@newbymanagement.com"
+    },
+    {
+     "id": "xr:newbymanagement.com:10",
+     "reason": "extract:site_email",
+     "detail": "johnkensinger@newbymanagement.com"
+    },
+    {
+     "id": "xr:newbymanagement.com:11",
+     "reason": "extract:site_email",
+     "detail": "marklind@newbymanagement.com"
+    },
+    {
+     "id": "xr:newbymanagement.com:12",
+     "reason": "extract:site_email",
+     "detail": "barry.campbell@newbymanagement.com"
+    }
+   ],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:newbymanagement.com:ACwAAAKLXpoBW7iFBDB6715_JivGcwoGovWyOrY",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:newbymanagement.com:ACwAAABuDPwB98jiBpHe6-1bRRwnTTrv1LWFMzM",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:newbymanagement.com:ACwAAA4omQMBdGV_Cabvz-y5O1V4raTXDR580Zk",
+     "reason": "label:not_target",
+     "detail": "IT Administrator"
+    },
+    {
+     "id": "web:newbymanagement.com:timothy-newby",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman of the Board"
+    },
+    {
+     "id": "web:newbymanagement.com:cindy-miller",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "web:newbymanagement.com:mike-bynum",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newbymanagement.com:mandy-campbell",
+     "reason": "label:not_target",
+     "detail": "Director of Training & Sales"
+    },
+    {
+     "id": "web:newbymanagement.com:adam-wilkerson",
+     "reason": "label:not_target",
+     "detail": "CRM Administrator"
+    },
+    {
+     "id": "web:newbymanagement.com:chris-dillard",
+     "reason": "label:not_target",
+     "detail": "IT Specialist"
+    },
+    {
+     "id": "web:newbymanagement.com:nate-campbell",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:newbymanagement.com:john-kensinger",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:newbymanagement.com:mark-lind",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:newbymanagement.com:barry-campbell",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 2.901
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:newbymanagement.com:todd-newby",
+     "reason": "merge:duplicate",
+     "detail": "li:newbymanagement.com:ACwAAAJiIBIBJ80WR5m4ReDtiKI6Cu6FVRO9Lik"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:newbymanagement.com:ACwAAAJiIBIBJ80WR5m4ReDtiKI6Cu6FVRO9Lik",
+     "reason": "merge:name_variant",
+     "detail": "TODD NEWBY (web:newbymanagement.com:todd-newby)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000381,
+  "total_usd": 0.0204,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0204,
+  "usd_per_person": 0.0068
+ },
+ "timings": {
+  "total_seconds": 114.075,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.269,
+   "linkedin": 78.876,
+   "website": 32.021,
+   "extract": 0.008,
+   "label": 2.901,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-newbymanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-newbymanagement-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-newbymanagement-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0204,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 6.3e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "newbymanagement.com",
+    "record_id": "2e202453-6d3f-416a-adac-4189af415198",
+    "identity": {
+     "attio_name": "Newby Management",
+     "site_name": "Newby Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/newby-management-realty",
+     "linkedin": "https://www.linkedin.com/company/newby-management-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.newbymanagement.com/who-we-are/the-newby-team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-newbymanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

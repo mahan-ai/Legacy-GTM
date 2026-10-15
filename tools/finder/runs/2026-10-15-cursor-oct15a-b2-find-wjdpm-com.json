@@ -1,0 +1,262 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-find-wjdpm-com",
+ "label": "cursor-oct15a-b2-find-wjdpm-com",
+ "started": "2026-10-15T19:02:44Z",
+ "ended": "2026-10-15T19:04:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.208
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.393
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:wjdpm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 55.444
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:wjdpm.com:0",
+     "reason": "extract:site_email",
+     "detail": "david@wjdpm.com"
+    }
+   ],
+   "seconds": 0.012
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:wjdpm.com:ACwAABNgHDgBz0dCx-RCRIJhmhhLlJI9_3azB7A",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:wjdpm.com:ACwAAAm8TjMB_SDDbM5maC2JWSenrlp3tEofWiE",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wjdpm.com:ACwAABNgHDgBz0dCx-RCRIJhmhhLlJI9_3azB7A",
+     "reason": "label:company_mismatch",
+     "detail": "MMK Realty LLC"
+    }
+   ],
+   "seconds": 9.063
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:wjdpm.com:david-norod",
+     "reason": "merge:duplicate",
+     "detail": "li:wjdpm.com:ACwAAAIQF1ABNqOKQAIBXZmmYmkCyl-zWWdQ01I"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wjdpm.com:ACwAAAIQF1ABNqOKQAIBXZmmYmkCyl-zWWdQ01I",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAIQF1ABNqOKQAIBXZmmYmkCyl-zWWdQ01I -> https://www.linkedin.com/in/david-norod-wjd-management"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00068,
+  "total_usd": 0.0332,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0332,
+  "usd_per_person": 0.0111
+ },
+ "timings": {
+  "total_seconds": 78.12,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.208,
+   "linkedin": 13.393,
+   "website": 55.444,
+   "extract": 0.012,
+   "label": 9.063,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-wjdpm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-wjdpm-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-wjdpm-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0332,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000128,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "wjdpm.com",
+    "record_id": "2e25b03b-b568-4209-9282-d0322cfd9e5c",
+    "identity": {
+     "attio_name": "WJD Management",
+     "site_name": "WJD Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/wjd-management",
+     "linkedin": "https://www.linkedin.com/company/wjd-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://wjdpm.com/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b2-find-wjdpm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
