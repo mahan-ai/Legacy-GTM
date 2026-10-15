@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-15T18:36:57Z",
- "updated": "2026-10-15T20:33:58Z",
+ "updated": "2026-10-15T20:35:48Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct15a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct15a-b2-cursor-state.json",
@@ -99,7 +99,12 @@
   "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-02.md": 1,
   "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-03.md": 1,
   "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-04.md": 1,
-  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings2/prompts/listings-01.md": 1
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/identify-02.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-openers/prompts/openers-02.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-01.md": 1792093274.5048094,
@@ -119,7 +124,12 @@
   "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-02.md": 1792093274.5048623,
   "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-03.md": 1792093274.5048623,
   "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-04.md": 1792093274.5048623,
-  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings2/prompts/listings-01.md": 1792095886.9023561
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings2/prompts/listings-01.md": 1792095886.9023561,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings2/prompts/listings-01.md": 1792096548.5006766,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/identify-01.md": 1792096548.5006838,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/identify-02.md": 1792096548.5006883,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-openers/prompts/openers-01.md": 1792096548.5006924,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-openers/prompts/openers-02.md": 1792096548.5006924
  },
  "gave_up": [],
  "waves": [
@@ -206,6 +216,48 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2026-10-15T20:35:48Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct15a-b4",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct15a-b2",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct15a-b2",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/identify-02.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct15a-b2",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b2-openers/prompts/openers-01.md",
+      "tools/research/runs/2026-10-15-cursor-oct15a-b2-openers/prompts/openers-02.md"
+     ]
+    }
+   ]
   }
  ],
  "report": {
@@ -235,12 +287,12 @@
      ]
     ],
     4,
-    3
+    4
    ],
    [
     "b2",
     "contact2",
-    "contact2",
+    "hooks-write",
     [
      [
       "contact",
@@ -249,7 +301,7 @@
      ],
      [
       "contact2",
-      "running",
+      "done",
       "2026-10-15T20:33:48Z"
      ],
      [
@@ -300,8 +352,8 @@
     7
    ]
   ],
-  "changes": 34,
-  "at": "2026-10-15T20:33:58Z",
-  "stages_done": 6
+  "changes": 36,
+  "at": "2026-10-15T20:35:38Z",
+  "stages_done": 7
  }
 }
