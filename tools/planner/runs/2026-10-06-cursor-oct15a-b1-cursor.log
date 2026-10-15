@@ -97,3 +97,35 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-15T19:57:47Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct15a-b1-f1-contact.json --label cursor-oct15a-b1-c1 --cap-usd 2.00 --apply   [2026-10-15T19:57:47Z]
+[contact] WARNING: findymail did not answer 39 lookup(s) (39 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 52  passed 51  stopped 1  BALANCED
+recheck  arrived 7  passed 6  stopped 1  BALANCED
+convention  arrived 45  passed 6  stopped 39  BALANCED
+finders  arrived 39  passed 21  stopped 18  BALANCED
+verify  arrived 27  passed 23  stopped 4  BALANCED
+refind  arrived 4  passed 0  stopped 4  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 51  passed 27  stopped 24  BALANCED
+write  arrived 52  passed 52  stopped 0  BALANCED
+queue  arrived 27  passed 27  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (1)  ed0a8e11-3474-4cff-9114-278dfec9438e
+-- recheck stopped, by reason --
+  verify:invalid  (1)  e95cfa46-c45c-4e3f-abb7-74a560779869
+-- convention stopped, by reason --
+  convention:no_pattern  (38)  0d3bfaf6-7625-4208-8656-c700f0822662, 0fb9847b-8422-4fc3-9e8e-42f4212a41ca, 1fc7fdbb-10bc-4f8d-baeb-dbf43a5e242b, 210a5082-7a11-4687-8967-7f2eb0c9be54, 2121a69b-c7fb-41b7-aae4-77b31f1eaab9
+  convention:not_verified  (1)  79733066-715b-4948-8721-fee5af664761
+-- finders stopped, by reason --
+  finder:not_found  (18)  1fc7fdbb-10bc-4f8d-baeb-dbf43a5e242b, 210a5082-7a11-4687-8967-7f2eb0c9be54, 2121a69b-c7fb-41b7-aae4-77b31f1eaab9, 561aa232-923d-4713-895c-c85268e12567, 09f76dcc-17e1-4740-81f8-94e576ae6dc0
+-- verify stopped, by reason --
+  verify:invalid  (4)  5737f903-0c09-4abe-9ea3-13facac36067, e95cfa46-c45c-4e3f-abb7-74a560779869, ae976dde-5ebd-4e4e-8d6e-c4e1fa3d6b24, 1c5a8c0c-c8b9-4f72-a9b4-5697b0633bfd
+-- refind stopped, by reason --
+  finder:not_found  (4)  5737f903-0c09-4abe-9ea3-13facac36067, e95cfa46-c45c-4e3f-abb7-74a560779869, ae976dde-5ebd-4e4e-8d6e-c4e1fa3d6b24, 1c5a8c0c-c8b9-4f72-a9b4-5697b0633bfd
+-- outcome stopped, by reason --
+  contact:email_taken  (2)  0d3bfaf6-7625-4208-8656-c700f0822662, 0fb9847b-8422-4fc3-9e8e-42f4212a41ca
+  contact:not_found  (18)  1fc7fdbb-10bc-4f8d-baeb-dbf43a5e242b, 210a5082-7a11-4687-8967-7f2eb0c9be54, 2121a69b-c7fb-41b7-aae4-77b31f1eaab9, 561aa232-923d-4713-895c-c85268e12567, 09f76dcc-17e1-4740-81f8-94e576ae6dc0
+  contact:invalid  (4)  e95cfa46-c45c-4e3f-abb7-74a560779869, 5737f903-0c09-4abe-9ea3-13facac36067, ae976dde-5ebd-4e4e-8d6e-c4e1fa3d6b24, 1c5a8c0c-c8b9-4f72-a9b4-5697b0633bfd
+[exit 0]
+[plan lock: waited 4s]   [2026-10-15T20:13:08Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct15a-b1-cohort.txt --date 2026-10-06 --today 2026-10-15 --label cursor-oct15a-b1-r1 --facts /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-listings-facts.json --facts tools/finder/runs/2026-10-15-cursor-oct15a-b1-presence-presence-facts.json   [2026-10-15T20:13:08Z]
