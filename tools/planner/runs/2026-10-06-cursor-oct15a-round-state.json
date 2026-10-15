@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-15T18:36:57Z",
- "updated": "2026-10-15T20:35:48Z",
+ "updated": "2026-10-15T20:41:52Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct15a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct15a-b2-cursor-state.json",
@@ -44,14 +44,15 @@
    "error": null
   },
   "b2": {
-   "stage": "contact2",
-   "pid": 49317,
+   "stage": "hooks-write",
+   "pid": 59415,
    "host": "cursor:bc3193f3-7892-4a26-a8d5-3638f0c03cbf",
-   "started": "2026-10-15T20:33:48Z",
+   "started": "2026-10-15T20:41:52Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
-    "contact2": 1
+    "contact2": 1,
+    "hooks-write": 1
    },
    "failed": false,
    "error": null
@@ -69,13 +70,14 @@
    "error": null
   },
   "b4": {
-   "stage": "contact",
-   "pid": 26693,
+   "stage": "contact2",
+   "pid": 59416,
    "host": "cursor:bc3193f3-7892-4a26-a8d5-3638f0c03cbf",
-   "started": "2026-10-15T19:57:26Z",
+   "started": "2026-10-15T20:41:52Z",
    "attempts": {
     "prepare": 1,
-    "contact": 1
+    "contact": 1,
+    "contact2": 1
    },
    "failed": false,
    "error": null
@@ -273,11 +275,11 @@
    [
     "b1",
     "contact",
-    "contact",
+    "contact2",
     [
      [
       "contact",
-      "running",
+      "done",
       "2026-10-15T19:57:27Z"
      ],
      [
@@ -286,8 +288,8 @@
       "2026-10-15T19:40:04Z"
      ]
     ],
-    4,
-    4
+    7,
+    7
    ],
    [
     "b2",
@@ -316,11 +318,11 @@
    [
     "b3",
     "contact",
-    "contact",
+    "contact2",
     [
      [
       "contact",
-      "running",
+      "done",
       "2026-10-15T19:57:27Z"
      ],
      [
@@ -329,8 +331,8 @@
       "2026-10-15T19:40:04Z"
      ]
     ],
-    5,
-    4
+    7,
+    7
    ],
    [
     "b4",
@@ -352,8 +354,8 @@
     7
    ]
   ],
-  "changes": 36,
-  "at": "2026-10-15T20:35:38Z",
-  "stages_done": 7
+  "changes": 37,
+  "at": "2026-10-15T20:41:52Z",
+  "stages_done": 9
  }
 }
