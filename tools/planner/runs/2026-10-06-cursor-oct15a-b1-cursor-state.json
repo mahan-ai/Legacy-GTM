@@ -19,7 +19,9 @@
   "host": "cursor:bc3193f3-7892-4a26-a8d5-3638f0c03cbf",
   "label": "cursor-oct15a-b1-presence",
   "started": "2026-10-15T19:40:21Z",
-  "log": "tools/planner/runs/2026-10-06-cursor-oct15a-b1-presence.log"
+  "log": "tools/planner/runs/2026-10-06-cursor-oct15a-b1-presence.log",
+  "exit": 0,
+  "ok": true
  },
  "final": {
   "plan": "tools/planner/runs/2026-10-06-cursor-oct15a-b1-final-plan.json",
@@ -42,7 +44,9 @@
    "pid": 26690
   }
  },
- "facts": [],
+ "facts": [
+  "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-listings-facts.json"
+ ],
  "listings": [
   {
    "run_id": "2026-10-15-cursor-oct15a-b1-listings",
@@ -52,7 +56,8 @@
     "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-03.md",
     "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-04.md",
     "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-05.md"
-   ]
+   ],
+   "ingested": true
   }
  ],
  "tasks": [],
@@ -65,10 +70,12 @@
   "found": 0,
   "failed": 0,
   "by_round": [],
-  "notes": []
+  "notes": [],
+  "replanned": 0
  },
  "summary": {},
  "created": "2026-10-15T18:36:58Z",
- "updated": "2026-10-15T19:57:27Z",
- "p2_picks": 63
+ "updated": "2026-10-15T19:57:29Z",
+ "p2_picks": 63,
+ "presence_facts": "tools/finder/runs/2026-10-15-cursor-oct15a-b1-presence-presence-facts.json"
 }

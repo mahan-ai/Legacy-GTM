@@ -1,0 +1,49 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "2e7b0c7d-10e1-493f-a107-4ae9befadf25",
+      "domain": "fowlerpropertymgmt.com",
+      "name": "Fowler Property Management",
+      "listing_model": "per-address",
+      "live_listings": 53,
+      "feed_url": "https://fowlerpropertymgmt.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "16012 Alvarado Dr",
+        "address_full": "16012 Alvarado Dr, Prosper, TX 75078",
+        "days": 58,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-18",
+        "source_url": "https://www.zillow.com/homes/16012-Alvarado-Dr-Prosper,-TX-75078_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address, 3 bed/2.5 bath, and current $2,799 rent match Fowler Property Management's AppFolio feed, and the Zillow copy uses Fowler's deposit-free wording."
+      },
+      "evidence": "fowlerpropertymgmt.appfolio.com/listings/listings showed 53 residential rentals on 2026-10-15, including 16012 Alvarado Dr, Prosper, TX 75078 at $2,799. Zillow price history shows the latest Listed for rent on 2026-08-18 ($2,900), 58 days before 2026-10-15, with a 2026-09-23 price change to $2,799. 6817 Haltom Rd listed 2026-09-04 (41 days).",
+      "unknowns": "Zillow URLs for 2805 Reagan St #104, 1008 Canal St Unit A, 2106 Bennett Ave #210, and 202 S Willomet Ave #4 did not return those units' rental pages, so those list dates are unknown."
+    },
+    {
+      "account_id": "4894d8ca-5ea1-4058-9f57-dfe03155ac7c",
+      "domain": "cspropertymanagement.com",
+      "name": "CS Property Management",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://cspm.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "210 North Washington Street",
+        "address_full": "210 North Washington Street, Apartment 2, Bloomington, IN 47408",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://cspm.appfolio.com/listings/detail/7ef7c51e-ccc2-4fd0-95c5-f0687d3c8d64",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio detail page is branded CS Property Management, phone (812) 330-1411, matching cspropertymanagement.com, and the same unit is on cspm.appfolio.com/listings."
+      },
+      "evidence": "cspm.appfolio.com/listings, linked to CS Property Management in Bloomington, showed two residential vacancies on 2026-10-15: Apartment 2 at 210 North Washington Street ($1,300, 2 bed/1 bath, available now) and Apartment 5 at 217 North Washington Street ($1,600). Zillow URLs for both units resolved to other units and had no Listed for rent row.",
+      "unknowns": "No Zillow, Zumper, or HotPads list date for either Bloomington apartment. A third feed item, 5695 Pebble Village Ln, Noblesville, is a 3,365 sq ft listing priced per square foot per year and was not used."
+    }
+  ]
+}
