@@ -242,6 +242,7 @@ for b in a.batches.split(','):
     lines += [f'{a.label}-{b} {d}' for d in doms]
 open(os.path.join(ROOT, f'tools/planner/runs/{a.plan_date}-{a.label}-find.txt'), 'w').write('\n'.join(lines) + '\n')
 open(os.path.join(ROOT, f'tools/finder/runs/{DAY}-{a.label}-precheck.json'), 'w').write('{}')
+json.dump({'label': a.label, 'never_picked': 9}, open(os.path.join(ROOT, f'tools/planner/runs/{DAY}-{a.label}-pool.json'), 'w'))
 '''
 
 FAKE_FIND = COMMON + r'''
@@ -529,6 +530,9 @@ def test_full_round():
             check('the pick commit holds all 4 cohorts and the find list',
                   sorted(f for f in picked[0]['files'] if f.endswith(('cohort.txt', 'find.txt'))),
                   sorted([f'{RUNS}/{D}-{L}-b{i}-cohort.txt' for i in range(1, 5)] + [f'{RUNS}/{D}-{L}-find.txt']))
+            pools = [f for f in picked[0]['files'] if f.endswith('-pool.json')]
+            check('the pick commit holds the pool json (dated the real day, not the plan date)',
+                  (len(pools), pools and pools[0].startswith(f'{RUNS}/{D}-')), (1, False))
             check('pick commit comes before prepare done',
                   cm.index(picked[0]) < [x['title'] for x in cm].index(f'{L} (cursor round): prepare done'), True)
         check('every next commits with the round title', all(x['title'].startswith(f'{L} (cursor round): ') for x in cm), True)

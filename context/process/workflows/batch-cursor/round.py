@@ -979,9 +979,12 @@ def step_sweep(rs: dict) -> dict:
 
 
 def pick_files(rs: dict) -> list[str]:
+    """The pick's files, pushed together. The pool json is dated the pick's
+    real day, not the plan date; batch_log on any machine reads it."""
     D, L = rs['plan_date'], rs['label']
     return [cohort_rel(rs, b) for b in rs['batches']] + [find_rel(rs)] + [os.path.relpath(x, ROOT) for pat in (
-        f'{RUNS}/{D}-{L}-candidates.json', f'tools/finder/runs/*-{L}-precheck*', f'tools/ingest/runs/*-{L}-precheck*')
+        f'{RUNS}/{D}-{L}-candidates.json', f'{RUNS}/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-{L}-pool.json',
+        f'tools/finder/runs/*-{L}-precheck*', f'tools/ingest/runs/*-{L}-precheck*')
         for x in glob.glob(os.path.join(ROOT, pat))]
 
 

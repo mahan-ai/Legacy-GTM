@@ -132,6 +132,8 @@ writeback that never ran (stale E), not a correction.
   other band.
 - Writes one cohort file per batch: `tools/planner/runs/$PD-$L-bN-cohort.txt`.
 - Writes the finder job list: `$PD-$L-find.txt`.
+- Writes the pool counts for the dashboard: `tools/planner/runs/<today>-$L-pool.json`
+  (In-ICP and never-picked accounts). Commit it with the cohorts.
 - About 25% of fresh accounts fail the pre-check. The fresh pool is shrinking:
   on 10-10 it held 1,287 accounts, at about 200 used per day.
 

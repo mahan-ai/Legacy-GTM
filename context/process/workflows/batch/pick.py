@@ -19,6 +19,19 @@ Writes tools/planner/runs/<plan-date>-<label>-<bN>-cohort.txt and
 tools/planner/runs/<plan-date>-<label>-find.txt ("<bN> <domain>" per line,
 the input of find.sh). With --apply the planner sheet's Batches tab is then
 synced (batch_log.py), so the new batches show as Picked.
+
+The pool json (what batch_log's Daily tab reads for "accounts never
+picked"): every --apply pick writes
+tools/planner/runs/<today>-<label>-pool.json, counted after its own cohorts
+are written. --pool-only counts it without picking:
+
+    python3 context/process/workflows/batch/pick.py --label pool-oct15 --pool-only [--apply]
+
+- in_icp: Luka's In-ICP view (niche Property Management, 11-50 or 51-250)
+  minus icp_status Out - .../Unreachable/Borderline.
+- never_picked: every account pick_accounts would return, uncapped (the
+  pick ranks from its top 200 per band), minus used_ids(). Dry prints the
+  numbers; --apply writes the json (no Attio write, no sheet sync).
 """
 from __future__ import annotations
 
@@ -30,7 +43,7 @@ import os
 import re
 import subprocess
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 
 from tools.ingest.attio import Attio
 from tools.ingest.ledger import Ledger
@@ -38,7 +51,11 @@ from tools.planner import accounts as accounts_mod, fill, reasons, sheet as shee
 
 BIG, SMALL = 12, 13          # 51-250 / 11-50 accounts per batch
 SPARE = 1.25                 # pre-check this many candidates per needed slot
+RANKED = 400                 # the pick ranks from pick_accounts(n=400): the top 200 per band
+BANDS = ('51-250', '11-50')
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+POOL_DEF = ('never_picked = accounts pick_accounts would return (its own gate), uncapped, not in any earlier '
+            'cohort/final plan/finder accounts CSV (used_ids); a pick writes it after its own cohorts')
 
 
 def log_sync() -> None:
@@ -70,22 +87,79 @@ def used_ids() -> set[str]:
     return used
 
 
+def rank(attio, universe, n: int, plan_date: str, rows, persona_fn) -> list:
+    """pick_accounts' survivors in rank order (its own gate and ranking).
+    `n` caps the bands at n/2 each; n = the universe size keeps every
+    survivor. A fresh ledger per call: a stage takes each account once."""
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('accounts')
+    picked, _ = accounts_mod.pick_accounts(attio, n, today=date.fromisoformat(plan_date), stage=stage,
+                                           universe=universe, rows=rows, persona_fn=persona_fn,
+                                           share_51_250=50, linkedin=False)
+    return picked
+
+
+def is_in_icp(company: dict) -> bool:
+    """Luka's In-ICP view: the universe minus the icp_status values the
+    pick's gate excludes (accounts._gate)."""
+    icp = Attio.value(company, 'icp_status') or ''
+    return not (icp.startswith('Out') or icp in ('Unreachable', 'Borderline'))
+
+
+def pool(label: str, plan_date: str, companies: list[dict], ranked_all: list, out=()) -> dict:
+    """The pool json (Contract 1). `ranked_all` is rank(n=universe size);
+    `out` is optional ids to leave out of both counts. A pick passes none:
+    only some pre-check rejects get binned in Attio (bank.identity_values marks
+    unverified names and out_ verdicts on a blank icp_status, not missing
+    identity rows or accounts already 'In ICP'), so the rest come straight back
+    on the next pick and belong in the pool (review 2026-10-15). used_ids() is
+    read now, so a pick's own new cohorts already count as used."""
+    out = set(out)
+    used = used_ids() | out
+    never = [p for p in ranked_all if p.record_id not in used]
+    return {'at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'label': label, 'plan_date': plan_date,
+            'in_icp': sum(1 for c in companies if is_in_icp(c) and Attio.record_id(c) not in out),
+            'never_picked': len(never),
+            'never_picked_by_band': {b: sum(1 for p in never if p.employee_range == b) for b in BANDS},
+            'definition': POOL_DEF}
+
+
+def write_pool(doc: dict) -> str:
+    path = f"tools/planner/runs/{date.today().isoformat()}-{doc['label']}-pool.json"
+    json.dump(doc, open(path, 'w'), indent=1)
+    return path
+
+
+def pool_line(doc: dict) -> str:
+    by = doc['never_picked_by_band']
+    return (f"In-ICP {doc['in_icp']}, never picked {doc['never_picked']} "
+            f"(51-250 {by['51-250']}, 11-50 {by['11-50']})")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--label', required=True)
-    ap.add_argument('--batches', required=True, help='comma list, e.g. b21,b22,b23,b24')
+    ap.add_argument('--batches', help='comma list, e.g. b21,b22,b23,b24 (required unless --pool-only)')
     ap.add_argument('--plan-date', default='2026-10-06')
+    ap.add_argument('--pool-only', action='store_true',
+                    help='count the fresh pool, pick nothing; --apply writes the pool json only')
     ap.add_argument('--apply', action='store_true')
     a = ap.parse_args()
-    batches = a.batches.split(',')
-    n = len(batches)
+    if not a.pool_only and not a.batches:
+        ap.error('--batches is required (or --pool-only)')
 
     attio = Attio(dry_run=True)
     rows = sheet_mod.read_campaigns(sheet_mod.GsheetsCLI(dry_run=True))
     persona_fn, _ = fill.load_persona_fn()
-    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('accounts')
-    picked, _ = accounts_mod.pick_accounts(attio, 400, today=date.fromisoformat(a.plan_date), stage=stage,
-                                           rows=rows, persona_fn=persona_fn, share_51_250=50, linkedin=False)
+    universe = accounts_mod.load_universe(attio)     # one read, shared by both rankings
+    ranked_all = rank(attio, universe, len(universe[0]), a.plan_date, rows, persona_fn)
+    if a.pool_only:
+        doc = pool(a.label, a.plan_date, universe[0], ranked_all)
+        print(f"pool: {pool_line(doc)} -> {write_pool(doc) if a.apply else '(dry run)'}")
+        return 0
+
+    batches = a.batches.split(',')
+    n = len(batches)
+    picked = rank(attio, universe, RANKED, a.plan_date, rows, persona_fn)
     used = used_ids()
     bands = {'51-250': [], '11-50': []}
     for p in picked:
@@ -95,6 +169,7 @@ def main() -> int:
     want = {'51-250': int(BIG * n * SPARE) + 2, '11-50': int(SMALL * n * SPARE) + 2}
     cand = bands['51-250'][:want['51-250']] + bands['11-50'][:want['11-50']]
     print(f"fresh ranked: 51-250 {len(bands['51-250'])}, 11-50 {len(bands['11-50'])}; pre-checking {len(cand)}")
+    print(f"fresh pool before this pick (uncapped): {pool_line(pool(a.label, a.plan_date, universe[0], ranked_all))}")
     cfile = f'tools/planner/runs/{a.plan_date}-{a.label}-candidates.json'
     json.dump({'refill_accounts': cand}, open(cfile, 'w'), indent=1)
 
@@ -134,6 +209,9 @@ def main() -> int:
         out = f'tools/planner/runs/{a.plan_date}-{a.label}-find.txt'
         open(out, 'w').write('\n'.join(find_lines) + '\n')
         print('finder job list:', out)
+        # after the cohorts exist (used_ids reads them), before the sync that reads it
+        doc = pool(a.label, a.plan_date, universe[0], ranked_all)
+        print(f'pool after this pick: {pool_line(doc)} -> {write_pool(doc)}')
         log_sync()
     return 0
 

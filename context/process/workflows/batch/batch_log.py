@@ -23,6 +23,14 @@ Same rows on every machine: a tracked, unmodified run file is timed by its
 last commit (a fresh clone resets mtimes), a send is credited by the dispatch
 reports' own timestamps, and times print in Europe/London.
 
+The "Daily" tab (2026-10-15, the Prospecting dashboard's only source; Luka:
+built from sheet data only): one row per day from TRUTH_START, rebuilt by the
+same sync from the same rows, plus the pool json files pick.py writes
+(tools/planner/runs/<date>-<label>-pool.json) and the reply sheet (first
+yes/later/question reply per person, counts only). Columns are found by their
+header names (DAILY_HEADER), so the dashboard never reads a letter. A missing
+pool json or an unreadable reply sheet leaves its columns blank, never fails.
+
     python3 context/process/workflows/batch/batch_log.py sync [--apply] [--quiet] [--min-interval-s N] [--strict]
     python3 context/process/workflows/batch/batch_log.py setup [--apply] [--month 'Oct 2026' ...] [--seed-adjustments] [--seed-through 2026-10-14]
     python3 context/process/workflows/batch/batch_log.py adjust --day 2026-10-09 --lane Email:content --n -2 --note '...' [--apply]
@@ -65,8 +73,9 @@ SEED_THROUGH = date(2026, 10, 14)
 try:
     from zoneinfo import ZoneInfo
     TZ = ZoneInfo('Europe/London')          # the laptop's zone; one zone on every machine
+    ET = ZoneInfo('America/New_York')       # the reply sheet's dates
 except Exception:  # noqa: BLE001 - no tz database: local time
-    TZ = None
+    TZ = ET = None
 LAST_PATH = 'tools/planner/runs/batch-log-last.json'
 RUN_DIRS = ('tools/planner/runs', 'tools/finder/runs', 'tools/research/runs', 'tools/ingest/runs')
 INDEX_PATH = 'context/history/batch-index.jsonl'
@@ -77,7 +86,7 @@ OTHER_NOTE = 'referrals, chase, pre-batch sends'
 # are the personalised emails that went to his review; Sent is everything that went
 # out = the approved drafts (Podcast, Mentorship, Sales) + Content (template copy,
 # never reviewed) + LinkedIn. "Not sent" = picks that did not go out (reason in Note).
-# Lane columns stay L..S so the month-tab E formulas never move.
+# Lane columns stay M..T so the month-tab E formulas never move.
 # Luka 2026-10-15: "put bench before sent".
 HEADER = ['Date sent', 'Batch', 'System', 'Status', 'Updated', 'Accounts', 'People found', 'Picks',
           'With email', 'Drafts written', 'Bench', 'Sent', 'Podcast', 'Mentorship', 'Sales', 'Content (template)',
@@ -87,7 +96,9 @@ LEGEND = [['How to read a row'],
           ['Drafts written = personalised emails that went to your Attio review'],
           ['Sent = approved drafts (Podcast + Mentorship + Sales) + Content (template, no review) + LinkedIn'],
           ['Not sent = picks that did not go out: held at review or by the rules, or no email (see Note)'],
-          ['Bench = target-role people found at these accounts but not picked this time (one per level per account per 21-day cycle); later sweeps pick them'],
+          # 2026-10-15: pick.py never returns to a used account, so "later sweeps pick them" was false.
+          ['Bench = target-role people found at these accounts but not picked this time (one per level per '
+           'account per 21-day cycle). No second pass over used accounts exists yet.'],
           ['Executed (E) on the month tabs = these lane columns summed per day']]
 # lane key (writeback's models.lane_key form) -> its header, and from HEADER its
 # column letter. Rows already on the tab are read by their header names
@@ -100,6 +111,24 @@ OLD_NAMES = {'Content (template)': ('Content',)}          # headers before 2026-
 LANE_COL = {k: chr(65 + HEADER.index(h)) for k, h in LANE_HEADER.items()}
 LANES = list(LANE_COL)
 COL_IDX = {chr(65 + i): i for i in range(26)}
+
+# The Daily tab (Contract 2 of the 2026-10-15 Prospecting build spec). The
+# dashboard finds every column by these exact names, so renaming one breaks it.
+DAILY_TAB = 'Daily'
+DAILY_HEADER = ['Date', 'People contacted', 'Emails sent', 'Accounts used', 'Accounts selected', 'People found',
+                'Contacted at searched accounts', 'Accounts reached to date', 'In-ICP accounts',
+                'Accounts never picked', 'Never picked 51-250', 'Never picked 11-50', 'New conversations']
+DAILY_LAST_COL = chr(64 + len(DAILY_HEADER))    # M
+SYNCED_RANGE = f'{DAILY_TAB}!O1:O2'             # "Synced" / "15 Oct 2026, 14:02"
+POOL_DIR = 'tools/planner/runs'
+POOL_RE = re.compile(r'^\d{4}-\d{2}-\d{2}-.+-pool\.json$')
+BANDS = ('51-250', '11-50')
+# The fast-reply sheet (tools/ingest/lead_lists.py SHEET_ID): A Date (ET text
+# "YYYY-MM-DD HH:MM"), D Email, H Type. A conversation = a person's first reply
+# of one of these types; only counts ever reach the planner sheet.
+REPLY_SHEET_ID = '1lmqrTyC8lY5zuK_Le3rF7MsioZdEZ6jtYEtHe_fH8fU'
+REPLY_RANGE = 'Replies!A1:H5000'
+CONVERSATION_TYPES = ('yes', 'later', 'question')
 
 
 def header_index(header_row) -> dict[str, int]:
@@ -372,9 +401,91 @@ def _preferred(paths: list[str], docs: dict) -> dict | None:
     return docs[pick[-1]] if pick else None
 
 
-def batch_numbers(root: str, b: dict) -> dict:
+def batch_accounts(root: str, b: dict) -> dict[str, set[str]]:
+    """{account record_id: its domains} of a batch: the cohort file's lines
+    (id, domain, domain), else the batch-index row's accounts. {} = unknown."""
+    out = {}
+    if b.get('cohort'):
+        try:
+            with open(os.path.join(root, b['cohort']), encoding='utf-8') as f:
+                for line in f:
+                    parts = [p.strip() for p in line.rstrip('\n').split('\t')]
+                    if parts and parts[0]:
+                        out.setdefault(parts[0], set()).update(p.lower() for p in parts[1:] if p)
+        except OSError:
+            pass
+    if not out:
+        for a in ((b.get('index') or {}).get('accounts') or []):
+            if isinstance(a, dict) and a.get('record_id'):
+                out.setdefault(str(a['record_id']), set()).update(
+                    {str(a['domain']).strip().lower()} if a.get('domain') else set())
+    return out
+
+
+FIND_RE = re.compile(r'^\d{4}-\d{2}-\d{2}-(.+?)-find-.+\.json$')
+
+
+def finder_people(root: str, batches, listing) -> dict[str, int]:
+    """People found per batch, by cohort membership, not by file name.
+
+    WHY (2026-10-15): on 10-09 finder reports were filed under the wrong batch
+    label (the b13-labelled reports hold b14's cohort, b14's hold b15's) and
+    b15's accounts were searched twice, so summing by label double-counted
+    213 people. Every finder report filed under some batch's label is read;
+    each account it covers (report.accounts) goes to the batch whose cohort
+    holds that account (its own label's batch when that one does, else the
+    cohort that started last before the report), and a batch keeps one report
+    per account: the newest by its ended time (what the batch's own merged
+    accounts CSV kept). Reports under no batch label (proof, research runs)
+    are never a batch's search. A batch with no account assigned is absent,
+    unless its label's reports covered accounts that went to other batches:
+    then it is None (blank), never the label sum, which would count those
+    people a second time."""
+    names = {b['batch'] for b in batches}
+    start = {b['batch']: b['start'] for b in batches}
+    accts = {b['batch']: batch_accounts(root, b) for b in batches}
+    by_id, by_dom = collections.defaultdict(set), collections.defaultdict(set)
+    for name, ids in accts.items():
+        for rid, doms in ids.items():
+            by_id[rid].add(name)
+            for d in doms:
+                by_dom[d].add(name)
+    best = collections.defaultdict(dict)        # batch -> {account id: ((ended, file), people)}
+    listed = set()                              # labels whose reports covered some cohort's account
+    for n in listing.get('tools/finder/runs', []):
+        m = FIND_RE.match(n)
+        if not m or m.group(1) not in names or n.endswith('-site-email-facts.json'):
+            continue
+        doc = _read_json(os.path.join(root, 'tools/finder/runs', n))
+        if not isinstance(doc, dict):
+            continue
+        t = _epoch(doc.get('ended')) or _epoch(doc.get('started')) or 0
+        for a in ((doc.get('report') or {}).get('accounts') or []):
+            if not isinstance(a, dict):
+                continue
+            rid, dom = str(a.get('record_id') or '').strip(), str(a.get('domain') or '').strip().lower()
+            hits = by_id.get(rid, set()) | by_dom.get(dom, set())
+            if not hits:
+                continue
+            listed.add(m.group(1))
+            if m.group(1) in hits:
+                target = m.group(1)
+            else:
+                order = sorted(hits, key=lambda x: (start[x], x))
+                target = ([x for x in order if start[x] <= t] or order)[-1]
+            key = rid if rid in accts[target] else next(
+                (i for i, ds in accts[target].items() if dom in ds), rid or dom)
+            prev = best[target].get(key)
+            if prev is None or (t, n) > prev[0]:
+                best[target][key] = ((t, n), int(_num(a.get('people_found'))))
+    out = {b: sum(p for _, p in v.values()) for b, v in best.items() if v}
+    return {**{lab: None for lab in listed - set(out)}, **out}
+
+
+def batch_numbers(root: str, b: dict, found=None) -> dict:
     """Everything the row shows except Sent, read from the batch's own files.
-    Missing file -> blank, never a crash (a batch mid-run is the normal case)."""
+    Missing file -> blank, never a crash (a batch mid-run is the normal case).
+    `found` = finder_people(): People found by cohort membership."""
     files = sorted(b['files'])
     idx = b.get('index') or {}
     j = {}
@@ -388,8 +499,9 @@ def batch_numbers(root: str, b: dict) -> dict:
     name = b['batch']
     finds = load([f for f in files if f.startswith('tools/finder/runs/') and f'-{name}-find-' in f
                   and f.endswith('.json') and not f.endswith('-site-email-facts.json')])
+    # c1b reruns and -contact-2 retries cost money too (2026-10-15: they were skipped)
     contacts = load([f for f in files if f.startswith('tools/finder/runs/') and re.search(
-        rf'-{re.escape(name)}-c\d+-contact\.json$', f)])
+        rf'-{re.escape(name)}-c\d+[a-z]?-contact(-\d+)?\.json$', f)])
     plans = load([f for f in files if f.endswith(f'-{name}-final-plan.json')])
     routings = [f for f in files if f.endswith(f'-{name}-final-routing.json')]
     reviews = load([f for f in files if f.startswith('tools/ingest/runs/') and f'-{name}-review' in f
@@ -412,15 +524,18 @@ def batch_numbers(root: str, b: dict) -> dict:
         accounts = len(idx['accounts'])
 
     people = None
-    if finds:
+    if found is not None and name in found:      # by cohort membership (finder_people); None = blank
+        people = found[name]
+    elif finds:                                  # reports that cover no known account
         people = int(sum(_num((j[p].get('cost') or {}).get('people')) for p in finds))
     elif (idx.get('finder') or {}).get('people_found') is not None:
         people = idx['finder']['people_found']
 
     plan = j[sorted(plans)[-1]] if plans else None
     # Bench: the final plan's fill stage stops a target-role person at an
-    # account whose level is already taken this cycle as fill:level_taken;
-    # later sweeps pick them (lookup_failed and no_persona are not bench).
+    # account whose level is already taken this cycle as fill:level_taken
+    # (lookup_failed and no_persona are not bench). pick.py never returns to a
+    # used account, so nothing picks them later yet.
     finals = load([f for f in files if f.startswith('tools/planner/runs/') and re.search(
         rf'\d{{4}}-\d\d-\d\d-{re.escape(name)}-final2?\.json$', f)])
     bench = None
@@ -431,9 +546,12 @@ def batch_numbers(root: str, b: dict) -> dict:
                 bench = sum(1 for x in st.get('stopped') or [] if isinstance(x, dict)
                             and x.get('reason') == 'fill:level_taken')
     picks = with_email = None
+    pick_accounts = {}                           # person record_id -> account_id (Accounts reached)
     if plan and isinstance(plan.get('picks'), list):
         picks = len(plan['picks'])
         with_email = sum(1 for p in plan['picks'] if isinstance(p, dict) and str(p.get('email') or '').strip())
+        pick_accounts = {p['record_id']: p['account_id'] for p in plan['picks']
+                         if isinstance(p, dict) and p.get('record_id') and p.get('account_id')}
 
     if plan is None and isinstance(idx.get('picks'), dict):   # files moved away: the index row remembers
         picks, with_email = idx['picks'].get('total'), idx['picks'].get('with_email')
@@ -444,10 +562,16 @@ def batch_numbers(root: str, b: dict) -> dict:
         rev = idx['review']
     in_review = rev.get('rendered') if isinstance(rev.get('rendered'), int) else None
 
-    spend = (idx.get('spend_usd') or {}).get('total')
+    isp = idx.get('spend_usd') or {}
+    spend = isp.get('total')
+    find_usd = sum(_num((j[p].get('cost') or {}).get('total_usd')) for p in finds)
     if not isinstance(spend, (int, float)) or (not spend and (finds or contacts or hooks)):
-        spend = sum(_num((j[p].get('cost') or {}).get('total_usd')) for p in finds + contacts) \
+        spend = find_usd + sum(_num((j[p].get('cost') or {}).get('total_usd')) for p in contacts) \
             + sum(_num((j[p].get('cost') or {}).get('exa_usd')) for p in hooks)
+    elif not _num(isp.get('finder')) and finds:
+        # The index row has no finder part (cursor-oct14a-b1..b4: finder null,
+        # $9.59 of searches missing): its total plus the find reports' own.
+        spend += find_usd
     spend = round(spend, 2) if (spend or finds or contacts or hooks) else None
 
     if in_review:
@@ -498,7 +622,7 @@ def batch_numbers(root: str, b: dict) -> dict:
     newest = max(stamps) if stamps else max(b['files'].values()) if b['files'] else b['start']
     return {'accounts': accounts, 'people': people, 'picks': picks, 'with_email': with_email, 'bench': bench,
             'in_review': in_review, 'spend': spend, 'stage': stage, 'notes': notes, 'failure': fail,
-            'review_holds': review_holds,
+            'review_holds': review_holds, 'pick_accounts': pick_accounts,
             'has_dispatch_report': bool(applied), 'allow': allow,
             'allow_at': allow_at, 'windows': windows,
             'newest': newest,
@@ -569,14 +693,24 @@ def attribute(enrollments, allowlists) -> tuple[dict, dict]:
     (allowlists = {batch: (people, allow_at[, windows])}), so no send is ever
     counted twice. Returns ({(batch, day): Counter(lane)}, {(batch, day):
     first enrollment time})."""
+    counts = collections.defaultdict(collections.Counter)
+    first = {}
+    for e, b in attributed_each(enrollments, allowlists):
+        counts[(b, e['day'])][e['lane']] += 1
+        t = e.get('at') if e.get('at') is not None else 0
+        first[(b, e['day'])] = min(first.get((b, e['day']), t), t)
+    return dict(counts), first
+
+
+def attributed_each(enrollments, allowlists):
+    """(enrollment, batch) for every sheet-lane enrollment a batch claims, by
+    attribute()'s rule; the Daily tab maps each person to their account."""
     by_person = collections.defaultdict(list)
     for b, spec in allowlists.items():
         people, at = spec[0], spec[1]
         windows = spec[2] if len(spec) > 2 else ()
         for p in people:
             by_person[p].append((at or 0, b, tuple(windows or ())))
-    counts = collections.defaultdict(collections.Counter)
-    first = {}
     lo, hi = WINDOW_SLACK_S
     for e in enrollments:
         cands = sorted(by_person.get(e['person']) or [])
@@ -585,11 +719,7 @@ def attribute(enrollments, allowlists) -> tuple[dict, dict]:
         at = e.get('at')
         live = [c for c in cands if at is not None and any(a - lo <= at <= z + hi for a, z in c[2])]
         before = [c for c in cands if at is None or c[0] <= at]
-        b = (live[-1] if live else before[-1] if before else cands[0])[1]
-        counts[(b, e['day'])][e['lane']] += 1
-        t = at if at is not None else 0
-        first[(b, e['day'])] = min(first.get((b, e['day']), t), t)
-    return dict(counts), first
+        yield e, (live[-1] if live else before[-1] if before else cands[0])[1]
 
 
 # --------------------------------------------------------------------- rows
@@ -694,7 +824,10 @@ def build_rows(batches, numbers, attributed, first_at, truth, adjustments, now: 
         if days:
             total = sum(sum(attributed[(b['batch'], d)].values()) for d in days)
             if isinstance(n['picks'], int):
-                notes.insert(0, not_sent_note(max(0, n['picks'] - total), n.get('review_holds') or {}))
+                # Not sent = picks minus everything the batch sent on ALL its
+                # days, the (cont.) rows included (the note and the cell agree)
+                base['not_sent'] = max(0, n['picks'] - total)
+                notes.insert(0, not_sent_note(base['not_sent'], n.get('review_holds') or {}))
             if not n['has_dispatch_report']:
                 notes.append('no dispatch report, sent counts from Attio')
             for i, d in enumerate(days):
@@ -737,11 +870,12 @@ def _cell(v):
 
 
 def _not_sent(r) -> int | str:
-    """Picks that did not go out, on a batch's first sent row only."""
+    """Picks that did not go out, on a batch's first sent row only: picks
+    minus the batch's total sent across all its days (build_rows)."""
     lanes, picks = r.get('lanes'), r.get('picks')
     if lanes is None or not isinstance(picks, int) or r.get('batch', '').endswith('(cont.)'):
         return ''
-    return max(0, picks - sum(lanes.values()))
+    return r['not_sent'] if isinstance(r.get('not_sent'), int) else max(0, picks - sum(lanes.values()))
 
 
 def render(rows) -> list[list]:
@@ -873,16 +1007,204 @@ def write_formulas(client, tab: str, cells, apply: bool) -> list[str]:
     return ranges
 
 
-def add_sheet(client, title: str) -> None:
-    """Creates the tab with row 1 frozen. Only ~/bin/gsheets has 'batch'
-    (spreadsheets.batchUpdate); the Cursor helper is get/update only."""
+def add_sheet(client, title: str, index: int | None = None) -> None:
+    """Creates the tab with row 1 frozen (at `index` when given). Only
+    ~/bin/gsheets has 'batch' (spreadsheets.batchUpdate); the Cursor helper
+    is get/update only."""
     if hasattr(client, 'add_sheet'):
-        return client.add_sheet(title)
-    req = [{'addSheet': {'properties': {'title': title, 'gridProperties': {'frozenRowCount': 1}}}}]
+        return client.add_sheet(title, **({'index': index} if index is not None else {}))
+    props = {'title': title, 'gridProperties': {'frozenRowCount': 1}}
+    if index is not None:
+        props['index'] = index
+    req = [{'addSheet': {'properties': props}}]
     res = subprocess.run([client.binary, 'batch', client.sheet_id], input=json.dumps(req),
                          capture_output=True, text=True, check=False, timeout=120)
     if res.returncode != 0:
         raise sh.SheetError(sh.GsheetsCLI._first_line(res.stderr or res.stdout, 'gsheets batch failed'))
+
+
+def tab_titles(client) -> list[str] | None:
+    """The tab names in sheet order (~/bin/gsheets 'tabs'), None when this
+    helper cannot list them (the Cursor helper): the caller then appends."""
+    if hasattr(client, 'tab_titles'):
+        return client.tab_titles()
+    if not getattr(client, 'binary', None):
+        return None
+    try:
+        res = subprocess.run([client.binary, 'tabs', client.sheet_id], capture_output=True, text=True,
+                             check=False, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return [ln.strip() for ln in res.stdout.splitlines() if ln.strip()] if res.returncode == 0 else None
+
+
+# --------------------------------------------------------------- the Daily tab
+
+def read_pools(root: str, listing, times=None) -> list[dict]:
+    """The pool json files (Contract 1, written by pick.py), oldest first:
+    {'at': epoch, 'day': local day of at, 'ftime': file time, 'in_icp',
+    'never_picked', 'bands': {band: n}}. A file that does not parse is skipped."""
+    out = []
+    for n in listing.get(POOL_DIR, []):
+        if not POOL_RE.match(n):
+            continue
+        rel = f'{POOL_DIR}/{n}'
+        doc = _read_json(os.path.join(root, rel))
+        at = _epoch((doc or {}).get('at')) if isinstance(doc, dict) else None
+        if at is None or not all(isinstance(doc.get(k), int) and not isinstance(doc.get(k), bool)
+                                 for k in ('in_icp', 'never_picked')):
+            continue
+        bands = doc.get('never_picked_by_band') if isinstance(doc.get('never_picked_by_band'), dict) else {}
+        out.append({'at': at, 'day': _local(at).date(), 'ftime': _ftime(root, rel, times or {}) or at,
+                    'in_icp': doc['in_icp'], 'never_picked': doc['never_picked'],
+                    'bands': {b: bands[b] for b in BANDS if isinstance(bands.get(b), int)}, 'file': rel})
+    return sorted(out, key=lambda p: (p['at'], p['file']))
+
+
+def _reply_day(text) -> date | None:
+    """The reply sheet's 'YYYY-MM-DD HH:MM' (ET) as a Europe/London day, the
+    Daily tab's days (10-13 20:12 ET is 10-14 in London). No zone database:
+    the date as written."""
+    s = str(text or '').strip()
+    try:
+        t = datetime.strptime(s[:16], '%Y-%m-%d %H:%M')
+    except ValueError:
+        return _day(s[:10])
+    if ET is None or TZ is None:
+        return t.date()
+    return t.replace(tzinfo=ET).astimezone(TZ).date()
+
+
+def conversations(rows) -> collections.Counter:
+    """{day: people whose FIRST qualifying reply (Type in CONVERSATION_TYPES)
+    is that day}, one per unique lower(Email). Columns found by header name
+    (Date / Email / Type), else A / D / H."""
+    head = [str(x).strip().lower() for x in ((rows or [[]])[0] if rows else [])]
+
+    def col(name, default):
+        return next((i for i, h in enumerate(head) if h.startswith(name)), default)
+    di, ei, ti = col('date', 0), col('email', 3), col('type', 7)
+    first = {}
+    for r in (rows or [])[1:]:
+        r = list(r) + [''] * (max(di, ei, ti) + 1 - len(r))
+        email, typ = str(r[ei]).strip().lower(), str(r[ti]).strip().lower()
+        d = _reply_day(r[di])
+        if typ in CONVERSATION_TYPES and email and d is not None and (email not in first or d < first[email]):
+            first[email] = d
+    return collections.Counter(first.values())
+
+
+def read_conversations(client) -> tuple[collections.Counter | None, str | None]:
+    """(conversations per day, None), or (None, why) when the reply sheet
+    cannot be read: the sync then leaves New conversations blank."""
+    if client is None:
+        return None, 'no reply-sheet client'
+    try:
+        return conversations(client.get(REPLY_RANGE)), None
+    except Exception as e:  # noqa: BLE001 - a read failure must not fail the sync
+        return None, (str(e).splitlines()[0][:120] if str(e) else type(e).__name__)
+
+
+def daily_rows(today: date, rows, batches, numbers, attributed, who, pools, convs, root: str = REPO) -> list[dict]:
+    """One dict per day TRUTH_START..today, keyed by DAILY_HEADER (None = blank).
+
+    People contacted / Emails sent: every Batches row of the day (batch,
+    Other, Adjustment), so they equal the month tabs' E. Accounts used: the
+    accounts (cohort ids) first used that day, by the earliest-starting batch
+    that holds them (a stopped batch counts, a re-used account does not).
+    Accounts selected / People found: batches with a People found value, on
+    their first send day; Contacted at searched accounts: their sends on every
+    send day. Accounts reached to date: distinct accounts of the people sent so
+    far (their pick's account_id in the batch's final plan). In-ICP and Never
+    picked: the newest pool json on or before the day; before the first one,
+    In-ICP carries the first value back and Never picked adds back the
+    accounts first used after the day by batches that started no later than
+    that file (backfill by identity); the bands stay blank there."""
+    days = [TRUTH_START + timedelta(days=i) for i in range((today - TRUTH_START).days + 1)]
+    out = {d: dict.fromkeys(DAILY_HEADER[1:]) for d in days}
+    for d in days:
+        for k in ('People contacted', 'Emails sent', 'Accounts used', 'Accounts selected', 'People found',
+                  'Contacted at searched accounts'):
+            out[d][k] = 0
+    for r in rows:
+        if r.get('day') in out and r.get('lanes'):
+            out[r['day']]['People contacted'] += sum(r['lanes'].values())
+            out[r['day']]['Emails sent'] += sum(v for k, v in r['lanes'].items() if k.startswith('Email:'))
+
+    first_use = {}                                  # account id -> (start epoch, batch)
+    for b in sorted(batches, key=lambda x: (x['start'], x['batch'])):
+        for rid in batch_accounts(root, b):
+            first_use.setdefault(rid, (b['start'], b['batch']))
+    for t, _ in first_use.values():
+        if _local(t).date() in out:
+            out[_local(t).date()]['Accounts used'] += 1
+
+    searched = {name for name, n in numbers.items() if n.get('people') is not None}
+    for name in searched:
+        sent_days = sorted(d for (b, d) in attributed if b == name)
+        if sent_days and sent_days[0] in out:
+            out[sent_days[0]]['Accounts selected'] += numbers[name].get('accounts') or 0
+            out[sent_days[0]]['People found'] += numbers[name]['people']
+    for (name, d), c in attributed.items():
+        if name in searched and d in out:
+            out[d]['Contacted at searched accounts'] += sum(c.values())
+
+    reached = {}
+    for name, d, person in who:
+        acct = (numbers.get(name) or {}).get('pick_accounts', {}).get(person)
+        if acct and (acct not in reached or d < reached[acct]):
+            reached[acct] = d
+    for d in days:
+        out[d]['Accounts reached to date'] = sum(1 for x in reached.values() if x <= d)
+
+    for d in days:
+        on = [p for p in pools if p['day'] <= d]
+        if on:
+            cur = on[-1]
+            out[d].update({'In-ICP accounts': cur['in_icp'], 'Accounts never picked': cur['never_picked'],
+                           'Never picked 51-250': cur['bands'].get('51-250'),
+                           'Never picked 11-50': cur['bands'].get('11-50')})
+        elif pools:
+            first = pools[0]
+            back = sum(1 for t, _ in first_use.values()
+                       if d < _local(t).date() <= first['day'] and t <= first['ftime'])
+            out[d].update({'In-ICP accounts': first['in_icp'], 'Accounts never picked': first['never_picked'] + back})
+        out[d]['New conversations'] = convs.get(d, 0) if convs is not None else None
+    return [{'Date': d, **out[d]} for d in days]
+
+
+def render_daily(drows) -> list[list]:
+    """Header + one row per day; the date as ISO (USER_ENTERED: a real date)."""
+    return [list(DAILY_HEADER)] + [[r['Date'].isoformat()] + [_cell(r[h]) for h in DAILY_HEADER[1:]]
+                                   for r in drows]
+
+
+def synced_text(now: datetime) -> str:
+    t = _local(now.timestamp())
+    return f'{t.day} {t:%b %Y}, {t:%H:%M}'                # "15 Oct 2026, 14:02"
+
+
+def ensure_daily_tab(client, apply: bool) -> bool:
+    """True when the Daily tab exists or was just created (after Batches)."""
+    try:
+        client.get(f'{DAILY_TAB}!A1:A1')
+        return True
+    except Exception:  # noqa: BLE001 - missing tab (or a helper failure: the add then fails too)
+        pass
+    if not apply:
+        return False
+    titles = tab_titles(client)
+    add_sheet(client, DAILY_TAB, titles.index(TAB) + 1 if titles and TAB in titles else None)
+    return True
+
+
+def write_daily(client, values, now: datetime, apply: bool) -> str:
+    """The whole Daily tab in one update, then the Synced cell (O1:O2)."""
+    a1 = f'{DAILY_TAB}!A1:{DAILY_LAST_COL}{len(values)}'
+    if apply:
+        _paced_update(client, a1, values)
+        _paced_update(client, SYNCED_RANGE, [['Synced'], [f"'{synced_text(now)}"]])
+    return a1
 
 
 # ------------------------------------------------------------------- engine
@@ -892,11 +1214,14 @@ def _client(apply: bool):
 
 
 def _collect(root, client, attio, now, enrollments=None):
-    """Discovery + numbers + Attio + attribution, shared by sync and setup."""
+    """Discovery + numbers + Attio + attribution, shared by sync and setup.
+    `who` = (batch, day, person) per attributed send; `pools` = read_pools()."""
     listing = _listing(root)
     index = _index_rows(root)
-    batches = discover_batches(root, listing, index, git_times(root))
-    numbers = {b['batch']: batch_numbers(root, b) for b in batches}
+    times = git_times(root)
+    batches = discover_batches(root, listing, index, times)
+    found = finder_people(root, batches, listing)
+    numbers = {b['batch']: batch_numbers(root, b, found) for b in batches}
     if enrollments is None:
         enrollments = fetch_enrollments(TRUTH_START, attio)
     # No upper bound: a send dated after this machine's today (another zone,
@@ -904,15 +1229,57 @@ def _collect(root, client, attio, now, enrollments=None):
     days = sorted({e['day'] for e in enrollments if TRUTH_START <= e['day']})
     truth = attio_truth(days, enrollments)
     allow = {b: (n['allow'], n['allow_at'], n['windows']) for b, n in numbers.items() if n['allow']}
-    attributed, first_at = attribute([e for e in enrollments if TRUTH_START <= e['day']], allow)
-    return batches, numbers, enrollments, truth, attributed, first_at
+    sends = [e for e in enrollments if TRUTH_START <= e['day']]
+    attributed, first_at = attribute(sends, allow)
+    who = [(b, e['day'], e['person']) for e, b in attributed_each(sends, allow)]
+    return {'batches': batches, 'numbers': numbers, 'enrollments': enrollments, 'truth': truth,
+            'attributed': attributed, 'first_at': first_at, 'who': who,
+            'pools': read_pools(root, listing, times)}
+
+
+def _daily(root, client, reply_client, c, rows, now, apply, quiet) -> dict:
+    """Build (and with apply write) the Daily tab. A reply sheet that does not
+    read leaves New conversations blank and says so; it never fails the sync."""
+    convs, why = read_conversations(reply_client)
+    if why:
+        _say(f'reply sheet not read ({why}): New conversations left blank')
+    drows = daily_rows(_today(now), rows, c['batches'], c['numbers'], c['attributed'], c['who'], c['pools'],
+                       convs, root)
+    values = render_daily(drows)
+    if not c['pools']:
+        _say('no pool json yet (pick.py writes it): In-ICP and Never picked left blank')
+    exists = ensure_daily_tab(client, apply)
+    if not exists and not apply:
+        _say(f'would create the {DAILY_TAB} tab')
+    a1 = write_daily(client, values, now, apply)
+    if not quiet and not apply:
+        for v in values:
+            print(' | '.join(str(x) for x in v))
+    tot = {h: sum(r[h] or 0 for r in drows) for h in ('People contacted', 'Emails sent', 'Accounts used',
+                                                      'Accounts selected', 'People found',
+                                                      'Contacted at searched accounts', 'New conversations')}
+    last = drows[-1] if drows else {}
+    _say(f'{DAILY_TAB}: {len(drows)} days; totals ' + ', '.join(f'{k} {v}' for k, v in tot.items())
+         + f"; reached to date {last.get('Accounts reached to date')}, In-ICP {last.get('In-ICP accounts')}, "
+         f"never picked {last.get('Accounts never picked')}"
+         + (f'; written to {a1} + {SYNCED_RANGE}' if apply else '; dry run, nothing written'))
+    return {'values': values, 'rows': drows, 'range': a1, 'conversations_error': why}
+
+
+def _reply_client(client):
+    """The reply sheet through the same helper as the planner sheet
+    (~/bin/gsheets, or $GSHEETS_BIN = gsheets_oauth.py on the Cursor VM),
+    read-only. A test fake has no helper: None (New conversations blank)."""
+    binary = getattr(client, 'binary', None)
+    return sh.GsheetsCLI(sheet_id=REPLY_SHEET_ID, binary=binary, dry_run=True) if binary else None
 
 
 def sync(apply: bool = False, quiet: bool = False, min_interval_s: int = 0, strict: bool = False, *,
          root: str = REPO, client=None, attio=None, now: datetime | None = None,
-         extra_adjustments=None, enrollments=None) -> dict:
-    """Rebuild every row and (with apply) write the Batches tab. Never raises
-    unless strict: a caller step must never fail because of the log."""
+         extra_adjustments=None, enrollments=None, reply_client=None) -> dict:
+    """Rebuild every row and (with apply) write the Batches tab, then the
+    Daily tab. Never raises unless strict: a caller step must never fail
+    because of the log. A Daily failure is said and never undoes Batches."""
     now = now or datetime.now()
     last_path = os.path.join(root, LAST_PATH)
     try:
@@ -929,7 +1296,8 @@ def sync(apply: bool = False, quiet: bool = False, min_interval_s: int = 0, stri
         if existing is None and apply:
             raise sh.SheetError(f'cannot read the {TAB} tab (missing? run setup --apply first)')
         adjustments = parse_adjustments(existing) + list(extra_adjustments or [])
-        batches, numbers, enrollments, truth, attributed, first_at = _collect(root, client, attio, now, enrollments)
+        c = _collect(root, client, attio, now, enrollments)
+        batches, truth = c['batches'], c['truth']
         if apply:
             # The Attio read above takes seconds; an `adjust` or another sync
             # may have written meanwhile. Re-read right before the write and
@@ -939,7 +1307,7 @@ def sync(apply: bool = False, quiet: bool = False, min_interval_s: int = 0, stri
                 raise sh.SheetError(f'cannot re-read the {TAB} tab before writing')
             adjustments = merge_adjustments(adjustments, parse_adjustments(latest))
             existing = latest
-        rows = build_rows(batches, numbers, attributed, first_at, truth, adjustments, now)
+        rows = build_rows(batches, c['numbers'], c['attributed'], c['first_at'], truth, adjustments, now)
         values = render(rows)
         a1 = write_tab(client, values, len(existing or []), apply)
         if apply:
@@ -953,8 +1321,18 @@ def sync(apply: bool = False, quiet: bool = False, min_interval_s: int = 0, stri
             for v in values:
                 print(' | '.join(str(x) for x in v))
         _say(msg)
-        return {'ok': True, 'applied': apply, 'rows': rows, 'values': values, 'truth': truth,
-                'adjustments': adjustments, 'batches': len(batches), 'range': a1}
+        out = {'ok': True, 'applied': apply, 'rows': rows, 'values': values, 'truth': truth,
+               'adjustments': adjustments, 'batches': len(batches), 'range': a1}
+        try:
+            rc = reply_client if reply_client is not None else _reply_client(client)
+            out['daily'] = _daily(root, client, rc, c, rows, now, apply, quiet)
+        except Exception as e:  # noqa: BLE001 - the Batches tab is already written
+            # Never raised, even under strict: `adjust` (strict) must return
+            # once its row is on the Batches tab, or writeback.py adds it twice.
+            line = str(e).splitlines()[0][:200] if str(e) else type(e).__name__
+            _say(f'{DAILY_TAB} not written: {type(e).__name__}: {line}')
+            out['daily'] = {'error': line}
+        return out
     except Exception as e:  # noqa: BLE001 - the log must never break a caller
         line = str(e).splitlines()[0][:200] if str(e) else type(e).__name__
         _say(f'failed: {type(e).__name__}: {line}')

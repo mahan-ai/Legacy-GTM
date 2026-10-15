@@ -70,10 +70,15 @@ class FakeSheet:
         self.updates: list[tuple[str, list]] = []
         self.can_add = can_add
 
-    def add_sheet(self, title):
+    def add_sheet(self, title, index=None):
         if not self.can_add:
             raise SheetError('unknown command: batch')
-        self.tabs[title] = {}
+        items = list(self.tabs.items())
+        items.insert(len(items) if index is None else index, (title, {}))
+        self.tabs = dict(items)
+
+    def tab_titles(self):
+        return list(self.tabs)
 
     @staticmethod
     def _parse(v):
@@ -399,7 +404,8 @@ def test_setup_seed_formulas_and_rerun():
         out2, _ = quiet(bl.setup, apply=True, months=['Oct 2026'], seed=True, **kw(root, sheet, enr))
         check('rerun seeds nothing new', out2['seeds'], [])
         check('rerun leaves the tab identical', sheet.tabs['Batches'], tab1)
-        check('rerun writes the same 62 formula ranges + 1 tab update + 1 legend', len(sheet.updates) - n1, 64)
+        check('rerun writes the same 62 formula ranges + 1 tab update + 1 legend + Daily + Synced',
+              len(sheet.updates) - n1, 66)
         check('rerun keeps E 10-14 Sales at 5', sheet.value('Oct 2026', e_cell(14, 5)), 5)
         mism, _ = quiet(bl.verify, ['2026-10-14', '2026-10-15'], **kw(root, sheet, enr))
         check('verify: clean after setup', mism, [])
@@ -732,6 +738,259 @@ def test_seed_through():
         shutil.rmtree(root, ignore_errors=True)
 
 
+# ------------------------------------------------- the Daily tab + data fixes
+
+def find_report(accounts, people, started, ended, usd=0.0):
+    """A finder report as tools/finder writes it: report.accounts lists what it covered."""
+    return {'started': started, 'ended': ended, 'cost': {'people': sum(people), 'total_usd': usd},
+            'report': {'accounts': [{'record_id': rid, 'domain': dom, 'people_found': n}
+                                    for (rid, dom), n in zip(accounts, people)]}}
+
+
+A1, A2, A3, A4 = ('A1', 'da1.com'), ('A2', 'da2.com'), ('A3', 'da3.com'), ('A4', 'da4.com')
+
+
+def make_daily_repo():
+    """Three batches with distinct accounts (A2 re-used by b2), mislabelled and
+    duplicate finder reports, sends across two days, a stopped batch."""
+    root = tempfile.mkdtemp(prefix='batch-log-daily-')
+    P, F, I = 'tools/planner/runs', 'tools/finder/runs', 'tools/ingest/runs'
+
+    def cohort(*accts):
+        return ''.join(f'{rid}\t{dom}\t{dom}\n' for rid, dom in accts)
+    # b1: A1, A2; picks p1 (A1), p2 + p3 (A2); sends 10-13 and 10-14 (cont.)
+    w(root, f'{P}/2026-10-06-loop-d-b1-cohort.txt', text=cohort(A1, A2), mtime=datetime(2026, 10, 13, 9))
+    w(root, f'{P}/2026-10-06-loop-d-b1-final-plan.json', {'picks': [
+        {'record_id': 'p1', 'account_id': 'A1', 'email': 'p1@x.com'},
+        {'record_id': 'p2', 'account_id': 'A2', 'email': 'p2@x.com'},
+        {'record_id': 'p3', 'account_id': 'A2', 'email': ''}]}, mtime=datetime(2026, 10, 13, 10))
+    w(root, f'{P}/2026-10-06-loop-d-b1-final-routing.json', {'people': ['p1', 'p2', 'p3']},
+      mtime=datetime(2026, 10, 13, 10))
+    w(root, f'{F}/2026-10-13-loop-d-b1-find-da2-com.json',
+      find_report([A2], [4], '2026-10-13T09:10:00Z', '2026-10-13T09:12:00Z', 0.25), mtime=datetime(2026, 10, 13, 9))
+    # b2: A2 (re-used), A3; pick p4 (A3); sends 10-14
+    w(root, f'{P}/2026-10-06-loop-d-b2-cohort.txt', text=cohort(A2, A3), mtime=datetime(2026, 10, 14, 9))
+    w(root, f'{P}/2026-10-06-loop-d-b2-final-plan.json', {'picks': [
+        {'record_id': 'p4', 'account_id': 'A3', 'email': 'p4@x.com'}]}, mtime=datetime(2026, 10, 14, 10))
+    w(root, f'{P}/2026-10-06-loop-d-b2-final-routing.json', {'people': ['p4']}, mtime=datetime(2026, 10, 14, 10))
+    # filed under b2's label but A1 is b1's account (the 10-09 mislabel)
+    w(root, f'{F}/2026-10-13-loop-d-b2-find-da1-com.json',
+      find_report([A1], [5], '2026-10-13T09:10:00Z', '2026-10-13T09:11:00Z', 0.3), mtime=datetime(2026, 10, 13, 9))
+    # A3 searched twice: the one that ENDED last wins (it started first)
+    w(root, f'{F}/2026-10-14-loop-d-b2-find-da3-com.json',
+      find_report([A3], [6], '2026-10-14T09:00:00Z', '2026-10-14T09:05:00Z', 0.2), mtime=datetime(2026, 10, 14, 9))
+    w(root, f'{F}/2026-10-14-loop-d-b2-find-da3-com-x.json',
+      find_report([A3], [1], '2026-10-14T09:01:00Z', '2026-10-14T09:03:00Z', 0.1), mtime=datetime(2026, 10, 14, 9))
+    # c1b reruns and -contact-2 retries cost money too
+    for n, usd in (('c1', 0.05), ('c1b', 0.07), ('c2', 0.0)):
+        w(root, f'{F}/2026-10-14-loop-d-b2-{n}-contact.json', {'cost': {'total_usd': usd}},
+          mtime=datetime(2026, 10, 14, 9))
+    w(root, f'{F}/2026-10-14-loop-d-b2-c2-contact-2.json', {'cost': {'total_usd': 0.01}},
+      mtime=datetime(2026, 10, 14, 9))
+    # a research run (no batch label) re-searched A1 later: never a batch's search
+    w(root, f'{F}/2026-10-14-research-x-find-da1-com.json',
+      find_report([A1], [50], '2026-10-14T12:00:00Z', '2026-10-14T12:01:00Z', 1.0), mtime=datetime(2026, 10, 14, 12))
+    # b3: Cursor, A4, stopped (nothing sent, files > 24 h old)
+    w(root, f'{P}/2026-10-06-cursor-d-b3-cohort.txt', text=cohort(A4), mtime=datetime(2026, 10, 14, 10))
+    w(root, 'context/history/batch-index.jsonl', text=json.dumps(
+        {'batch': 'loop-d-b1', 'run_date': '2026-10-13',
+         'spend_usd': {'finder': None, 'contact': 0.5, 'total': 0.5}}) + '\n')
+    return root
+
+
+def daily_enrollments():
+    return [
+        {'person': 'x', 'day': date(2026, 10, 12), 'lane': 'Email:sales', 'at': at(2026, 10, 12, 11)},
+        {'person': 'p1', 'day': date(2026, 10, 13), 'lane': 'Email:sales', 'at': at(2026, 10, 13, 11)},
+        {'person': 'p2', 'day': date(2026, 10, 14), 'lane': 'Email:podcast', 'at': at(2026, 10, 14, 11)},
+        {'person': 'p3', 'day': date(2026, 10, 14), 'lane': 'LinkedIn:sales', 'at': at(2026, 10, 14, 11)},
+        {'person': 'p4', 'day': date(2026, 10, 14), 'lane': 'Email:content', 'at': at(2026, 10, 14, 11)},
+    ]
+
+
+def replies_tab(rows):
+    g = {}
+    for r, row in enumerate([['Date (ET)', 'Lead', 'Company', 'Email', 'Campaign', 'Lane', 'Their reply', 'Type']]
+                            + rows, start=1):
+        for c, v in enumerate(row, start=1):
+            if v != '':
+                g[(r, c)] = v
+    return FakeSheet({'Replies': g})
+
+
+REPLIES = [
+    ['2026-10-13 10:00', 'Ann', 'Co', 'a@x.com', '', '', '', 'question'],
+    ['2026-10-14 09:00', 'Ann', 'Co', 'A@X.com', '', '', '', 'yes'],          # same person: counted once
+    ['2026-10-14 11:00', 'Bob', 'Co', 'b@x.com', '', '', '', 'Later'],
+    ['2026-10-14 12:00', 'Cy', 'Co', 'c@x.com', '', '', '', 'out of office'],  # not a conversation
+    ['2026-10-15 01:00', 'Di', 'Co', '', '', '', '', 'yes'],                  # no email: nobody to count
+]
+
+
+def daily(sheet):
+    """The Daily tab read back: {iso day: {header: formatted cell}}."""
+    rows = sheet.get(f'{bl.DAILY_TAB}!A1:M400')
+    head = rows[0]
+    return head, {r[0]: dict(zip(head, list(r) + [''] * (len(head) - len(r)))) for r in rows[1:]}
+
+
+def test_people_found_by_membership():
+    print('People found: reports matched to cohorts by account, one per account (newest), no label trust')
+    root = make_daily_repo()
+    try:
+        res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}}), daily_enrollments()))
+        rows = by_batch(res['values'])
+        PF = bl.HEADER.index('People found')
+        check('b1 = its own A2 report (4) + the A1 report filed under b2 (5)', rows['loop-d-b1'][PF], 9)
+        check('b2 = A3 only, the report that ended last (6, not 1); A2 was searched for b1',
+              rows['loop-d-b2'][PF], 6)
+        check('a research run under no batch label is ignored (A1 stays 5, not 50)', rows['loop-d-b1'][PF], 9)
+        # b4's only labelled report covers b2's account and nobody searched b4's own A5:
+        # blank, never the label sum (that would count those 2 people twice)
+        w(root, 'tools/planner/runs/2026-10-06-loop-d-b4-cohort.txt', text='A5\tda5.com\tda5.com\n',
+          mtime=datetime(2026, 10, 14, 11))
+        w(root, 'tools/finder/runs/2026-10-14-loop-d-b4-find-da3-com.json',
+          find_report([A3], [2], '2026-10-14T08:00:00Z', '2026-10-14T08:01:00Z', 0.1),
+          mtime=datetime(2026, 10, 14, 11))
+        res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}}), daily_enrollments()))
+        rows = by_batch(res['values'])
+        check('a batch whose reports all covered other cohorts is blank, not the label sum',
+              rows['loop-d-b4'][PF], '')
+        check('the other cohort keeps its newest report (b2 still 6)', rows['loop-d-b2'][PF], 6)
+        old = make_repo()
+        try:
+            res, _ = quiet(bl.sync, **kw(old, FakeSheet({'Batches': {}})))
+            check('a report that lists no accounts keeps the label sum (b2 = 7)',
+                  by_batch(res['values'])['loop-t-b2'][PF], 7)
+        finally:
+            shutil.rmtree(old, ignore_errors=True)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_not_sent_and_spend_fixes():
+    print('Not sent counts the (cont.) days; spend adds missing finder cost and c1b/-2 contact files')
+    root = make_daily_repo()
+    try:
+        res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}}), daily_enrollments()))
+        rows = by_batch(res['values'])
+        NS, SP = bl.HEADER.index('Not sent'), bl.HEADER.index('Spend $')
+        check('b1: 3 picks, 1 sent day one + 2 on (cont.) -> Not sent 0', rows['loop-d-b1'][NS], 0)
+        check('...and the note agrees', rows['loop-d-b1'][NOTE].startswith('all sent'), True)
+        check('(cont.) row has no Not sent', rows['loop-d-b1 (cont.)'][NS], '')
+        check('index total with finder null + find reports = 0.5 + 0.25', rows['loop-d-b1'][SP], 0.75)
+        check('no index row: finds 0.6 + contacts c1 + c1b + c2-contact-2 0.13', rows['loop-d-b2'][SP], 0.73)
+        check('legend: no "later sweeps" promise', any('later sweeps' in x[0] for x in bl.LEGEND), False)
+        check('legend: Bench line', bl.LEGEND[4][0],
+              'Bench = target-role people found at these accounts but not picked this time (one per level per '
+              'account per 21-day cycle). No second pass over used accounts exists yet.')
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_daily_tab():
+    print('Daily tab: one row per day, every column by header name, Synced cell')
+    root = make_daily_repo()
+    try:
+        adj = {(1, 1): 'Date sent', (1, 2): 'Batch', (1, bl.HEADER.index('Note') + 1): 'Note',
+               **{(1, i + 1): h for i, h in enumerate(bl.HEADER)},
+               (2, 1): date(2026, 10, 14), (2, 2): 'Adjustment', (2, LI['Email:content'] + 1): -1,
+               (2, NOTE + 1): 'paused'}
+        sheet = FakeSheet({'Batches': adj, 'Oct 2026': month_tab()})
+        res, out = quiet(bl.sync, apply=True, reply_client=replies_tab(REPLIES),
+                         **kw(root, sheet, daily_enrollments()))
+        check('sync ok', res['ok'], True)
+        check('Daily created right after Batches', list(sheet.tabs)[:3], ['Batches', 'Daily', 'Oct 2026'])
+        head, d = daily(sheet)
+        check('exact header names (Contract 2)', head, [
+            'Date', 'People contacted', 'Emails sent', 'Accounts used', 'Accounts selected', 'People found',
+            'Contacted at searched accounts', 'Accounts reached to date', 'In-ICP accounts',
+            'Accounts never picked', 'Never picked 51-250', 'Never picked 11-50', 'New conversations'])
+        check('one row per day 10-01..10-15, real dates', list(d), [f'2026-10-{i:02d}' for i in range(1, 16)])
+        check('the date cells are dates, not text', isinstance(sheet.tabs['Daily'][(2, 1)], date), True)
+        col = {h: [d[k][h] for k in ('2026-10-12', '2026-10-13', '2026-10-14', '2026-10-15')] for h in head}
+        check('People contacted = every row incl. Other and Adjustment (10-14: 2 + 1 - 1)', col['People contacted'],
+              ['1', '1', '2', '0'])
+        check('Emails sent: email lanes only (LinkedIn p3 out, Adjustment -1 in)', col['Emails sent'],
+              ['1', '1', '1', '0'])
+        check('Accounts used: first use only (A2 re-used by b2 not counted; stopped b3 counts)',
+              col['Accounts used'], ['0', '2', '2', '0'])
+        check('Accounts selected on the first send day', col['Accounts selected'], ['0', '2', '2', '0'])
+        check('People found on the first send day', col['People found'], ['0', '9', '6', '0'])
+        check('Contacted at searched accounts: batch sends only, (cont.) days included',
+              col['Contacted at searched accounts'], ['0', '1', '3', '0'])
+        check('Accounts reached to date: cumulative distinct accounts (A1; then A2 twice + A3)',
+              col['Accounts reached to date'], ['0', '1', '3', '3'])
+        check('no pool json: In-ICP / never picked blank', {d[k][h] for k in d for h in head[8:12]}, {''})
+        check('New conversations: first qualifying reply per person', col['New conversations'],
+              ['0', '1', '1', '0'])
+        check('People contacted equals the month-tab E total of the day (SUMIFS over Batches)',
+              int(col['People contacted'][2]),
+              sum(bl.tab_totals(sheet.get(bl.TAB_RANGE), adjustments=True)[date(2026, 10, 14)].values()))
+        check('Synced cell', (sheet.value('Daily', 'O1'), sheet.value('Daily', 'O2')),
+              ('Synced', bl.synced_text(NOW)))
+        check("Synced text looks like '15 Oct 2026, 12:00'", bl.synced_text(NOW), '15 Oct 2026, 12:00')
+        dw = [a for a, _ in sheet.updates if a.startswith('Daily!')]
+        check('one Daily update + one Synced update', dw, ['Daily!A1:M16', 'Daily!O1:O2'])
+        check('no email or name reaches the planner sheet',
+              any('@' in str(v) or v == 'Ann' for v in sheet.tabs['Daily'].values()), False)
+
+        # pool json files: carried forward, and backfilled by identity before the first one
+        P = 'tools/planner/runs'
+        w(root, f'{P}/2026-10-14-loop-d-pool.json', {'at': '2026-10-14T12:00:00Z', 'label': 'loop-d', 'in_icp': 100,
+          'never_picked': 50, 'never_picked_by_band': {'51-250': 30, '11-50': 20}},
+          mtime=datetime(2026, 10, 14, 9, 30))           # after b2 started (A3), before b3 (A4)
+        w(root, f'{P}/2026-10-15-loop-d2-pool.json', {'at': '2026-10-15T09:00:00Z', 'label': 'loop-d2', 'in_icp': 99,
+          'never_picked': 47, 'never_picked_by_band': {'51-250': 28, '11-50': 19}}, mtime=datetime(2026, 10, 15, 9))
+        w(root, f'{P}/2026-10-15-broken-pool.json', text='{not json')
+        quiet(bl.sync, apply=True, reply_client=replies_tab(REPLIES), **kw(root, sheet, daily_enrollments()))
+        _, d = daily(sheet)
+
+        def pool(k):
+            return [d[k][h] for h in ('In-ICP accounts', 'Accounts never picked', 'Never picked 51-250',
+                                      'Never picked 11-50')]
+        check('10-15: the newest pool json', pool('2026-10-15'), ['99', '47', '28', '19'])
+        check('10-14: that day\'s pool json', pool('2026-10-14'), ['100', '50', '30', '20'])
+        check('10-13: first In-ICP carried back; never = 50 + A3 (b2 started before the file); bands blank',
+              pool('2026-10-13'), ['100', '51', '', ''])
+        check('10-12: + A1, A2 first used 10-13', pool('2026-10-12'), ['100', '53', '', ''])
+        check('10-01 same as 10-12', pool('2026-10-01'), pool('2026-10-12'))
+
+        # the reply sheet does not read: blank column, the sync still succeeds
+        class Down(FakeSheet):
+            def get(self, a1):
+                raise SheetError('403 forbidden')
+        res, out = quiet(bl.sync, apply=True, reply_client=Down(), **kw(root, sheet, daily_enrollments()))
+        _, d = daily(sheet)
+        check('reply sheet down: ok, New conversations blank, said', (res['ok'], {d[k]['New conversations'] for k in d},
+              'New conversations left blank' in out), (True, {''}, True))
+        res, out = quiet(bl.sync, reply_client=replies_tab(REPLIES), **kw(root, FakeSheet({'Batches': {}}),
+                                                                          daily_enrollments()))
+        check('dry run prints the Daily totals and writes nothing',
+              ('New conversations 2' in out and 'would create the Daily tab' in out, res['daily']['range']),
+              (True, 'Daily!A1:M16'))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_daily_never_breaks_batches():
+    print('Daily: a tab that cannot be created is said, the Batches write still stands')
+    root = make_daily_repo()
+    try:
+        sheet = FakeSheet({'Batches': {}}, can_add=False)
+        res, out = quiet(bl.sync, apply=True, strict=True, reply_client=replies_tab(REPLIES),
+                         **kw(root, sheet, daily_enrollments()))
+        check('ok, Batches written, Daily not', (res['ok'], 'Daily' in sheet.tabs,
+                                                 any(a.startswith('Batches!A1') for a, _ in sheet.updates)),
+              (True, False, True))
+        check('...and it says so', 'Daily not written' in out, True)
+        res, _ = quiet(bl.sync, apply=True, **kw(root, FakeSheet({'Batches': {}}), daily_enrollments()))
+        check('a fake sheet with no helper: New conversations blank, no real read', res['daily']['conversations_error'],
+              'no reply-sheet client')
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def test_fixed_zone():
     print('Updated prints in Europe/London on every machine')
     if REAL_TZ is None:
@@ -743,6 +1002,10 @@ def test_fixed_zone():
         now = datetime.fromisoformat('2026-10-15T09:00:00+00:00')
         check("17:20Z on 10-14 is 'Oct 14 18:20' (BST)", bl._updated(t, now), 'Oct 14 18:20')
         check('23:30Z on 10-14 is 10-15 in London', bl._local(t + 6 * 3600 + 600).date(), date(2026, 10, 15))
+        check('a reply at 10-13 20:12 ET is a 10-14 conversation (London day)',
+              bl._reply_day('2026-10-13 20:12'), date(2026, 10, 14))
+        check('a reply at 10-14 14:53 ET stays 10-14', bl._reply_day('2026-10-14 14:53'), date(2026, 10, 14))
+        check("Synced prints London time", bl.synced_text(now), '15 Oct 2026, 10:00')
     finally:
         bl.TZ = None
 
@@ -752,7 +1015,9 @@ if __name__ == '__main__':
               test_setup_seed_formulas_and_rerun, test_adjust_persists, test_failures_and_interval,
               test_dates_are_real_dates, test_same_rows_on_a_fresh_clone, test_attribution_by_dispatch_window,
               test_dry_dispatch_note, test_future_day_kept, test_adjustments_never_lost,
-              test_verify_never_silently_ok, test_lane_rows_by_label, test_seed_through, test_fixed_zone]:
+              test_verify_never_silently_ok, test_lane_rows_by_label, test_seed_through,
+              test_people_found_by_membership, test_not_sent_and_spend_fixes, test_daily_tab,
+              test_daily_never_breaks_batches, test_fixed_zone]:
         t()
     print(f'\n{len(FAILURES)} failing check(s)' if FAILURES else '\nall batch_log checks passed')
     sys.exit(1 if FAILURES else 0)

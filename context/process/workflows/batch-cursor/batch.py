@@ -928,7 +928,8 @@ def batch_files(s: dict) -> list[str]:
     """Only this batch's run files and the shared index; never `git add -A`."""
     D, L, B = s['plan_date'], s['label'], s['B']
     pats = [f'tools/*/runs/*{B}*', f'tools/*/runs/*{B}*/**', f'{RUNS}/{D}-{L}-*', f'{RUNS}/*{L}-precheck*',
-            f'tools/finder/runs/*{L}-precheck*', f'tools/ingest/runs/*{L}-*', 'context/history/batch-index.jsonl']
+            f'tools/finder/runs/*{L}-precheck*', f'tools/ingest/runs/*{L}-*', 'context/history/batch-index.jsonl',
+            f'{RUNS}/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-{L}-pool.json']   # named by the real day
     if s.get('sheet_snapshot'):
         pats.append(s['sheet_snapshot'])
     out = []
