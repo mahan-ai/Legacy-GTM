@@ -36,3 +36,180 @@ run report: /workspace/tools/ingest/runs/2026-10-15-sweep-completed.json
 [exit 0]
 
 $ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct15a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-15T18:37:51Z]
+fresh ranked: 51-250 158, 11-50 140; pre-checking 129
+fresh pool before this pick (uncapped): In-ICP 1708, never picked 529 (51-250 206, 11-50 323)
+batch_log: 54 rows (49 batches, 9 days) written to Batches!A1:Y55
+batch_log: Daily: 15 days; totals People contacted 1362, Emails sent 1305, Accounts used 914, Accounts selected 897, People found 6103, Contacted at searched accounts 1230, New conversations 7; reached to date 714, In-ICP 1708, never picked 529; written to Daily!A1:M16 + Daily!O1:O2
+account  arrived 129  passed 128  stopped 1  BALANCED
+identity  arrived 128  passed 120  stopped 8  BALANCED
+icp  arrived 120  passed 98  stopped 22  BALANCED
+-- account stopped, by reason --
+  account:no_domain  (1)  acct:215-management-inc.ueniweb.com
+-- identity stopped, by reason --
+  identity:unverified  (3)  acct:rndhouse.com, acct:thepmcompany.com, acct:pcamlv.com
+  identity:homepage_unread  (5)  acct:positiveinvestments.com, acct:phillyskylinepm.com, acct:weichertspm.com, acct:truhomeproperties.com, acct:redsailpm.com
+-- icp stopped, by reason --
+  icp:out_not_pm  (8)  acct:avestahousing.org, acct:landmark-property.com, acct:unihomes.co.uk, acct:woodburycorp.com, acct:rafcoprop.com
+  icp:out_commercial  (14)  acct:themullercompany.com, acct:cressy.com, acct:viawestgroup.com, acct:jshproperties.com, acct:tnrg.net
+[identity] names: {'keep': 29, 'write': 91, 'unverified': 3, 'retry': 5}; linkedin: {'keep': 127, 'none': 1}
+[identity] name  haleyres.com: None -> 'Haley Companies' (og_site_name)
+[identity] name  shpmanagement.com: None -> 'SHP Management Corp.' (og_site_name)
+[identity] name  jlgray.com: None -> 'JL Gray Company' (title)
+[identity] name  westernwealthcommunities.com: None -> 'Western Wealth Communities' (title)
+[identity] name  avestahousing.org: None -> 'Avesta Housing' (og_site_name)
+[identity] name  camproperties.com: None -> 'CAM Properties' (og_site_name)
+[identity] name  ampresidential.com: None -> 'AMP Residential' (title)
+[identity] name  lhp.net: None -> 'LHP Capital, LLC' (og_site_name)
+[identity] name  hayden-properties.com: None -> 'HAYDEN PROPERTIES' (og_site_name)
+[identity] name  schnitzerwest.com: None -> 'Schnitzer West' (title)
+[identity] name  whcampbell.com: None -> 'Wallace H. Campbell & Co.' (og_site_name)
+[identity] name  themullercompany.com: None -> 'The Muller Company' (title)
+[identity] name  cressy.com: None -> 'Cressy' (og_site_name)
+[identity] name  viawestgroup.com: None -> 'Viawest Group' (og_site_name)
+[identity] name  steelheadmanagement.com: None -> 'SteelHead Management' (title)
+[identity] name  thefinchgroup.com: None -> 'The Finch Group' (og_site_name)
+[identity] name  jshproperties.com: None -> 'JSH Properties' (title)
+[identity] name  westovercompanies.com: None -> 'Westover Companies' (og_site_name)
+[identity] name  newbymanagement.com: None -> 'Newby Management' (title)
+[identity] name  donaldsonmgt.com: None -> 'Donaldson' (og_site_name)
+[identity] name  latpurser.com: None -> 'Lat Purser & Associates' (title)
+[identity] name  swamirentals.com: None -> 'Swami International Property Management' (json_ld)
+[identity] name  excelsiorllc.com: None -> 'The Excelsior Group' (title)
+[identity] name  tnrg.net: None -> 'The National Realty Group, Inc.' (title)
+[identity] name  barkermgt.com: None -> 'Barker Management, Inc.' (title)
+[identity] name  athomeboston.com: None -> 'Dorchester and great Boston real estate' (title)
+[identity] name  holtlunsford.com: None -> 'Holt Lunsford Commercial' (og_site_name)
+[identity] name  unihomes.co.uk: None -> 'UniHomes' (og_site_name)
+[identity] name  hcollc.com: None -> 'Hawkins Companies' (og_site_name)
+[identity] name  remmgroup.com: None -> 'The REMM Group' (title)
+[identity] name  jvmrealty.com: None -> 'JVM Realty' (og_site_name)
+[identity] name  uhmproperties.com: None -> 'UHM Properties' (title)
+[identity] name  raystoneinc.com: None -> 'Ray Stone Inc.' (title)
+[identity] name  bellainvgroup.com: None -> 'The Bella Group' (og_site_name)
+[identity] name  tmgnorthwest.com: None -> 'TMG Property Management Services NW' (og_site_name)
+[identity] name  gcrealtyinc.com: None -> 'GC Realty Inc.' (json_ld)
+[identity] name  boydwilson.com: None -> 'Boyd Wilson' (json_ld)
+[identity] name  indigorealestate.com: None -> 'Indigo Real Estate' (og_site_name)
+[identity] name  bell-realty.com: None -> 'Bell Real Estate Inc.' (title)
+[identity] name  woodburycorp.com: None -> 'Woodbury' (og_site_name)
+[identity] name  vicinialiving.com: None -> 'Vicinia Property Management' (title)
+[identity] name  ramshaw.com: None -> 'Ramshaw Real Estate' (json_ld)
+[identity] name  cymliving.com: None -> 'CYM Living' (og_site_name)
+[identity] name  nxtmgt.com: None -> 'Nxt Property Management' (og_site_name)
+[identity] name  galvanandgardner.com: None -> 'Galvan & Gardner' (og_site_name)
+[identity] name  roberthancockco.com: None -> 'Robert Hancock & Co' (og_site_name)
+[identity] name  leaseaz.com: None -> 'Service Star Realty' (json_ld)
+[identity] name  evergreenproperty.net: None -> 'Evergreen Property Management, Inc.' (json_ld)
+[identity] name  corridormn.com: None -> 'Corridor' (og_site_name)
+[identity] name  rentalsatthebeach.com: None -> 'Oak Island Vacation Rentals & Beach Homes' (title)
+[identity] name  rentwithtitan.com: None -> 'Titan Property Management' (title)
+[identity] name  benjaminapartments.com: None -> 'BENJAMIN Apartments + Cityside Homes' (og_site_name)
+[identity] name  onestoppm.com: None -> 'One Stop Property Management' (title)
+[identity] name  nest-dc.com: None -> 'Nest' (title)
+[identity] name  watkinsreg.com: None -> 'Watkins Real Estate Group' (og_site_name)
+[identity] name  landmarkrgc.com: None -> 'Landmark Property Management' (json_ld)
+[identity] name  fowlerpropertymgmt.com: None -> 'Fowler Property Management' (og_site_name)
+[identity] name  cspmanagement.com: None -> 'C.S.P. Management' (og_site_name)
+[identity] name  solutions4buildings.com: None -> 'Olivieri Real Estate' (og_site_name)
+[identity] name  icpllc.com: None -> 'ICP' (og_site_name)
+[identity] name  navpointre.com: None -> 'NavPoint Real Estate' (og_site_name)
+[identity] name  stcom.us: None -> 'Southtree Commercial' (og_site_name)
+[identity] name  wjdpm.com: None -> 'WJD Management' (json_ld)
+[identity] name  nyecommercial.com: None -> 'A Full Service Commercial Real Estate Brokerage Firm' (og_site_name)
+[identity] name  rafcoprop.com: None -> 'Rafco Properties' (json_ld)
+[identity] name  conceptproperty.com: None -> 'Concept Property Management' (title)
+[identity] name  sterlingpropertiesmgmt.com: None -> 'Sterling Properties Real Estate Services' (title)
+[identity] name  foxpropertymgmt.com: None -> 'Fox Property Management' (json_ld)
+[identity] name  zenithpro.com: None -> 'Zenith Properties NW, LLC.' (og_site_name)
+[identity] name  bemny.com: None -> 'Building Equity Management' (og_site_name)
+[identity] name  landlord.net: None -> 'LandLord' (og_site_name)
+[identity] name  wardrealty.net: None -> 'Ray Ward Realty & Property Management' (title)
+[identity] name  sundanceco.com: None -> 'Sundance Co' (title)
+[identity] name  tsbrealestate.com: None -> 'Team Sandy Blanton Realty, Inc' (title)
+[identity] name  redtreeboston.com: None -> 'Red Tree Real Estate' (og_site_name)
+[identity] name  richeypm.com: None -> 'Richey Property Management' (json_ld)
+[identity] name  wwreynolds.com: None -> 'WW Reynolds Companies' (og_site_name)
+[identity] name  booerealty.net: None -> 'Booe Realty' (og_site_name)
+[identity] name  nomadicrealestate.com: None -> 'Nomadic Real Estate' (og_site_name)
+[identity] name  ziprent.com: None -> 'Ziprent' (og_site_name)
+[identity] name  aplacelikehome.com: None -> 'A Place Like Home' (json_ld)
+[identity] name  silbertrealestate.com: None -> 'Silbert Realty' (og_site_name)
+[identity] name  alliancemhk.com: None -> 'Alliance Property Management' (json_ld)
+[identity] name  lonestarrealty.net: None -> 'Lone Star Realty & Property Management Inc.' (og_site_name)
+[identity] name  commercialnw.com: None -> 'Commercial Northwest Property Management' (title)
+[identity] name  forthelandlords.com: None -> 'ForTheLandlords' (og_site_name)
+[identity] name  stanfordestates.london: None -> 'Stanford' (title)
+[identity] name  creativespaceman.com: None -> 'Creative Space Management' (og_site_name)
+[identity] name  paigeandpetrook.co.uk: None -> 'Paige & Petrook' (og_site_name)
+[identity] name  bristolreslet.com: None -> 'The Bristol Residential Letting Co' (json_ld)
+[identity] name  charlton.co.nz: None -> 'Charlton Property Management' (json_ld)
+[identity] retry  positiveinvestments.com: homepage not read (0); attio name shares no word with 'positiveinvestments'; searched again later, not binned (try 1 of 3)
+[identity] retry  phillyskylinepm.com: homepage not read (202); attio name shares no word with 'phillyskylinepm'; searched again later, not binned (try 1 of 3)
+[identity] retry  weichertspm.com: homepage not read (202); attio name shares no word with 'weichertspm'; searched again later, not binned (try 1 of 3)
+[identity] retry  truhomeproperties.com: homepage not read (202); attio name shares no word with 'truhomeproperties'; searched again later, not binned (try 1 of 3)
+[identity] retry  redsailpm.com: homepage not read (202); attio name shares no word with 'redsailpm'; searched again later, not binned (try 1 of 3)
+[identity] icp: {'in_icp': 72, 'out_not_pm': 8, 'out_commercial': 14, 'unclear': 5} asked 99, not asked {'icp_status set': 10, 'no text': 11}; $0.0208 of $0.50
+[identity] icp  avestahousing.org: out_not_pm "Avesta Housing is a 501(c)3 organization founded in 1972"
+[identity] icp  themullercompany.com: out_commercial "CAM Estimates and Reconciliations"
+[identity] icp  cressy.com: out_commercial "We manage a comprehensive range of properties which include Class A office space for major corporations, financial institutions, medical facilities and many others."
+[identity] icp  viawestgroup.com: out_commercial "engaged in commercial real estate investments, development, and property management"
+[identity] icp  jshproperties.com: out_commercial "The leader for commercial properties in the greater Puget Sound region"
+[identity] icp  landmark-property.com: out_not_pm "Property Management Software & Services"
+[identity] icp  tnrg.net: out_commercial "Commercial Real Estate and Senior Living Communities"
+[identity] icp  holtlunsford.com: out_commercial "Holt Lunsford Commercial is a values-based, customer-focused, full-service, third-party commercial real estate company."
+[identity] icp  unihomes.co.uk: out_not_pm "UniHomes showcase the best all-inclusive student homes across the UK."
+[identity] icp  woodburycorp.com: out_not_pm "trusted Utah Real Estate Developers and leaders in Commercial Real Estate Development in Utah and the Intermountain West."
+[identity] icp  solutions4buildings.com: out_commercial "Olivieri Real Estate is a premier commercial real estate company"
+[identity] icp  icpllc.com: out_commercial "We specialize in commercial real estate solutions"
+[identity] icp  navpointre.com: out_commercial "Buy, sell, lease or invest in Colorado commercial real estate with NavPoint."
+[identity] icp  stcom.us: out_commercial "management of commercial real estate projects"
+[identity] icp  nyecommercial.com: out_commercial "A Full Service Commercial Real Estate Brokerage Firm"
+[identity] icp  rafcoprop.com: out_not_pm "provides owner representation and project advisory support for property owners, developers, condominium associations, and building owners"
+[identity] icp  sundanceco.com: out_commercial "COMMERICAL REAL ESTATE SERVICES"
+[identity] icp  wwreynolds.com: out_commercial "commercial real estate development, leasing, and professional property management firm."
+[identity] icp  forthelandlords.com: out_not_pm "ForTheLandlords – 360 Degree Lettings and Property Management UK-Wide"
+[identity] icp  stanfordestates.london: out_not_pm "We’re a local, independent estate agency with a fresh perspective."
+[identity] icp  creativespaceman.com: out_commercial "transforming workspaces into thriving business communities"
+[identity] icp  charlton.co.nz: out_not_pm "Charlton Property Management - stress-free property management in Auckland."
+[identity] /workspace/tools/finder/runs/2026-10-15-cursor-oct15a-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   128 accounts, 100 written: 91 company names, 0 company LinkedIn pages, 3 binned (icp_status Unreachable), 94 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                 28  identity:nothing_to_write
+             name            9dcd6df6-e4b8-49d7-89c1-762ff0a07a70 haleyres.com -> Haley Companies
+             icp_set         9dcd6df6-e4b8-49d7-89c1-762ff0a07a70 icp_status - -> In ICP (in_icp)
+             name            a2db9a31-bfd3-4848-a47b-f7852f456105 shpmanagement.com -> SHP Management Corp.
+             icp_set         a2db9a31-bfd3-4848-a47b-f7852f456105 icp_status - -> In ICP (in_icp)
+             name            dde5f8f5-7e07-49ec-8144-7baa894a1fe7 jlgray.com -> JL Gray Company
+             icp_set         dde5f8f5-7e07-49ec-8144-7baa894a1fe7 icp_status - -> In ICP (in_icp)
+             name            e4edeae7-d70b-4882-8f1c-37c1ef9b69f0 westernwealthcommunities.com -> Western Wealth Communities
+             icp_set         e4edeae7-d70b-4882-8f1c-37c1ef9b69f0 icp_status - -> In ICP (in_icp)
+             name            e545a6e5-4184-40f1-a542-7a9a750cfe45 avestahousing.org -> Avesta Housing
+             icp_set         e545a6e5-4184-40f1-a542-7a9a750cfe45 icp_status - -> Out - Not PM (out_not_pm)
+             name            fa587e12-4224-4439-88cd-59a7d48d4e9b camproperties.com -> CAM Properties
+             icp_set         fa587e12-4224-4439-88cd-59a7d48d4e9b icp_status - -> In ICP (in_icp)
+             name            2f28696c-8a41-41e1-8eee-1dc8d25f4252 ampresidential.com -> AMP Residential
+             icp_set         2f28696c-8a41-41e1-8eee-1dc8d25f4252 icp_status - -> In ICP (in_icp)
+             name            5d86e394-637c-4237-949a-bdeb6444aca3 lhp.net -> LHP Capital, LLC
+             icp_set         5d86e394-637c-4237-949a-bdeb6444aca3 icp_status - -> In ICP (in_icp)
+             binned          ad8119fd-8a59-4085-902f-4a8786c85e5e icp_status - -> Unreachable
+             name            d78d3094-0a75-4c0c-a1d8-e292cca1b274 hayden-properties.com -> HAYDEN PROPERTIES
+             icp_set         d78d3094-0a75-4c0c-a1d8-e292cca1b274 icp_status - -> In ICP (in_icp)
+             name            29fa0c2c-9d33-437d-9180-e5cb6169f633 schnitzerwest.com -> Schnitzer West
+             ... 168 more in the run report
+
+run report: /workspace/tools/ingest/runs/2026-10-15-cursor-oct15a-precheck.json
+ledger: balanced — 128 accounts in, 28 stopped with a reason
+passing pre-check: 51-250 50, 11-50 53
+b1: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct15a-b1-cohort.txt
+b2: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct15a-b2-cohort.txt
+b3: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct15a-b3-cohort.txt
+b4: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct15a-b4-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct15a-find.txt
+pool after this pick: In-ICP 1708, never picked 429 (51-250 158, 11-50 271) -> tools/planner/runs/2026-10-15-cursor-oct15a-pool.json
+git: pick files committed and pushed to main (10 files)
+batch_log: 54 rows (49 batches, 9 days) written to Batches!A1:Y55
+batch_log: Daily: 15 days; totals People contacted 1362, Emails sent 1305, Accounts used 1014, Accounts selected 897, People found 6103, Contacted at searched accounts 1230, New conversations 7; reached to date 714, In-ICP 1708, never picked 429; written to Daily!A1:M16 + Daily!O1:O2
+[exit 0]
