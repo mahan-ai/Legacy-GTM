@@ -1,0 +1,1179 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b3-c3-contact",
+ "label": "cursor-oct15a-b3-c3-contact",
+ "started": "2026-10-15T20:21:34Z",
+ "ended": "2026-10-15T20:26:54Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "647e9584-415b-43cb-bf7a-f3ce6c14db6a",
+     "reason": "contact:pending_on_file",
+     "detail": "john.watson@gocentury.com (no grade)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.988
+  },
+  {
+   "name": "convention",
+   "arrived": 12,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "16926130-c075-48a4-bbad-85a631bc86bd",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "6f97575b-20a3-4989-b660-8cb656c064a7",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "ac032f48-c1b3-4be6-a29d-d035d158a6fc",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "0fd001cc-0bc9-455b-ba2e-4d3f3a16d4c4",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "40bcb9d1-2c50-4a64-9eb8-6f549c8388d8",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "d3423975-a3a8-4c5f-97d4-8cb87830e03b",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "e6ef26d5-76d3-449c-a34f-54ef59f1dbcb",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "6facf1c7-ec3d-4188-8796-0583fd5a0055",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "49b76988-a443-4f25-902e-b112a187fd50",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 23.328
+  },
+  {
+   "name": "finders",
+   "arrived": 9,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "16926130-c075-48a4-bbad-85a631bc86bd",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "6f97575b-20a3-4989-b660-8cb656c064a7",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "0fd001cc-0bc9-455b-ba2e-4d3f3a16d4c4",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "d3423975-a3a8-4c5f-97d4-8cb87830e03b",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "e6ef26d5-76d3-449c-a34f-54ef59f1dbcb",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "49b76988-a443-4f25-902e-b112a187fd50",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "16926130-c075-48a4-bbad-85a631bc86bd",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "6f97575b-20a3-4989-b660-8cb656c064a7",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "ac032f48-c1b3-4be6-a29d-d035d158a6fc",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "0fd001cc-0bc9-455b-ba2e-4d3f3a16d4c4",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    },
+    {
+     "id": "40bcb9d1-2c50-4a64-9eb8-6f549c8388d8",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    },
+    {
+     "id": "d3423975-a3a8-4c5f-97d4-8cb87830e03b",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    },
+    {
+     "id": "e6ef26d5-76d3-449c-a34f-54ef59f1dbcb",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    },
+    {
+     "id": "6facf1c7-ec3d-4188-8796-0583fd5a0055",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    },
+    {
+     "id": "49b76988-a443-4f25-902e-b112a187fd50",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    }
+   ],
+   "seconds": 197.024
+  },
+  {
+   "name": "verify",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "40bcb9d1-2c50-4a64-9eb8-6f549c8388d8",
+     "reason": "verify:invalid",
+     "detail": ""
+    },
+    {
+     "id": "6facf1c7-ec3d-4188-8796-0583fd5a0055",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.016
+  },
+  {
+   "name": "refind",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "40bcb9d1-2c50-4a64-9eb8-6f549c8388d8",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "6facf1c7-ec3d-4188-8796-0583fd5a0055",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "40bcb9d1-2c50-4a64-9eb8-6f549c8388d8",
+     "reason": "finder:rejected_find",
+     "detail": "anymailfinder tbyron@highlandapts.com: the address vulnv just rejected"
+    },
+    {
+     "id": "6facf1c7-ec3d-4188-8796-0583fd5a0055",
+     "reason": "finder:rejected_find",
+     "detail": "anymailfinder caleb@foxpropertymgmt.com: the address vulnv just rejected"
+    },
+    {
+     "id": "40bcb9d1-2c50-4a64-9eb8-6f549c8388d8",
+     "reason": "finder:rejected_find",
+     "detail": "icypeas tbyron@highlandapts.com: the address vulnv just rejected"
+    },
+    {
+     "id": "6facf1c7-ec3d-4188-8796-0583fd5a0055",
+     "reason": "finder:rejected_find",
+     "detail": "icypeas caleb@foxpropertymgmt.com: the address vulnv just rejected"
+    },
+    {
+     "id": "40bcb9d1-2c50-4a64-9eb8-6f549c8388d8",
+     "reason": "finder:rejected_find",
+     "detail": "enrow tbyron@highlandapts.com: the address vulnv just rejected"
+    },
+    {
+     "id": "6facf1c7-ec3d-4188-8796-0583fd5a0055",
+     "reason": "finder:rejected_find",
+     "detail": "enrow caleb@foxpropertymgmt.com: the address vulnv just rejected"
+    }
+   ],
+   "seconds": 26.965
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 13,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "16926130-c075-48a4-bbad-85a631bc86bd",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "6f97575b-20a3-4989-b660-8cb656c064a7",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "6facf1c7-ec3d-4188-8796-0583fd5a0055",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid and no later vendor had another"
+    },
+    {
+     "id": "ac032f48-c1b3-4be6-a29d-d035d158a6fc",
+     "reason": "contact:email_taken",
+     "detail": "bill@realtyexpertsfl.com is on 1ad8c044-da5a-4ef0-8152-17a445268499"
+    },
+    {
+     "id": "0fd001cc-0bc9-455b-ba2e-4d3f3a16d4c4",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "40bcb9d1-2c50-4a64-9eb8-6f549c8388d8",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid and no later vendor had another"
+    },
+    {
+     "id": "49b76988-a443-4f25-902e-b112a187fd50",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "d3423975-a3a8-4c5f-97d4-8cb87830e03b",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "e6ef26d5-76d3-449c-a34f-54ef59f1dbcb",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 2.447
+  },
+  {
+   "name": "write",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.231
+  },
+  {
+   "name": "queue",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.866
+  }
+ ],
+ "cost": {
+  "total_usd": 0.232,
+  "by_kind": {
+   "catch_all_probe": 0.06,
+   "verify": 0.0101,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0498,
+   "anymailfinder_find": 0.04,
+   "icypeas_find": 0.038,
+   "enrow_find": 0.034
+  },
+  "found": 3,
+  "usd_per_found": 0.0773
+ },
+ "timings": {
+  "total_seconds": 284.865,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 7.988,
+   "convention": 23.328,
+   "finders": 197.024,
+   "verify": 13.016,
+   "refind": 26.965,
+   "reverify": 0.0,
+   "outcome": 2.447,
+   "write": 6.231,
+   "queue": 7.866
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct15a-b3-c3-input.json",
+  "today": "2026-10-15",
+  "rows": [
+   {
+    "record_id": "16926130-c075-48a4-bbad-85a631bc86bd",
+    "account_id": "27d3ef2e-3f3b-4618-836e-b8c04801b563",
+    "domain": "athomeboston.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "6f97575b-20a3-4989-b660-8cb656c064a7",
+    "account_id": "ecbdf74d-72cf-4e19-970a-2465847bfe7e",
+    "domain": "wardrealty.net",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "6facf1c7-ec3d-4188-8796-0583fd5a0055",
+    "account_id": "8c6f124f-7534-4790-b0e6-b9eb30fb2f54",
+    "domain": "foxpropertymgmt.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid and no later vendor had another",
+    "email": "caleb@foxpropertymgmt.com",
+    "email_source": "prospeo",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.0266,
+    "writes": {
+     "contact_checked_at": "2026-10-15",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected caleb@foxpropertymgmt.com: the address vulnv just rejected"
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected caleb@foxpropertymgmt.com: the address vulnv just rejected"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected caleb@foxpropertymgmt.com: the address vulnv just rejected"
+     }
+    ]
+   },
+   {
+    "record_id": "ac032f48-c1b3-4be6-a29d-d035d158a6fc",
+    "account_id": "a2136af0-cfed-4eea-b12d-0254303824cb",
+    "domain": "realtyexpertsfl.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:email_taken",
+    "detail": "bill@realtyexpertsfl.com is on 1ad8c044-da5a-4ef0-8152-17a445268499",
+    "email": "bill@realtyexpertsfl.com",
+    "email_source": "prospeo",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "37748935-c65c-441a-9de7-fc5c14fac263",
+    "account_id": "6a69c5b8-eb74-4ca1-8c95-bbc490d34e9c",
+    "domain": "jvmrealty.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "alexis.mellegard@jvmrealty.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "alexis.mellegard@jvmrealty.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "0fd001cc-0bc9-455b-ba2e-4d3f3a16d4c4",
+    "account_id": "9caa66f0-7c8b-4f30-8bc3-2e70fe54a5c2",
+    "domain": "highlandapts.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "40bcb9d1-2c50-4a64-9eb8-6f549c8388d8",
+    "account_id": "9caa66f0-7c8b-4f30-8bc3-2e70fe54a5c2",
+    "domain": "highlandapts.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid and no later vendor had another",
+    "email": "tbyron@highlandapts.com",
+    "email_source": "prospeo",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "contact_checked_at": "2026-10-15",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected tbyron@highlandapts.com: the address vulnv just rejected"
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected tbyron@highlandapts.com: the address vulnv just rejected"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected tbyron@highlandapts.com: the address vulnv just rejected"
+     }
+    ]
+   },
+   {
+    "record_id": "448934f8-335e-4954-9160-33222bf0412e",
+    "account_id": "6a69c5b8-eb74-4ca1-8c95-bbc490d34e9c",
+    "domain": "jvmrealty.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "steve.boyack@jvmrealty.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "steve.boyack@jvmrealty.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "49b76988-a443-4f25-902e-b112a187fd50",
+    "account_id": "395513ac-3b72-49ee-90fe-3c9e91337904",
+    "domain": "mancoabbott.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "d3423975-a3a8-4c5f-97d4-8cb87830e03b",
+    "account_id": "d48137ee-739d-4d01-84ca-4f773237369d",
+    "domain": "excelsiorllc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "e6ef26d5-76d3-449c-a34f-54ef59f1dbcb",
+    "account_id": "27d3ef2e-3f3b-4618-836e-b8c04801b563",
+    "domain": "athomeboston.com",
+    "level": "L3",
+    "persona": "Head of leasing",
+    "campaign_ids": [
+     "4091652"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "b2dbf1d2-e82d-4ebc-b241-6a3fd1326cc5",
+    "account_id": "571c0924-9949-455d-ae5e-7c6d2aed0d50",
+    "domain": "cmamanagement.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4091652"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "bbrassfield@cmamanagement.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "bbrassfield@cmamanagement.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "647e9584-415b-43cb-bf7a-f3ce6c14db6a",
+    "account_id": "43702fe7-8e32-44bb-82bb-d0667f680705",
+    "domain": "gocentury.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "john.watson@gocentury.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 4,
+   "found_catch_all": 0,
+   "not_found": 7,
+   "invalid": 2,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "16926130-c075-48a4-bbad-85a631bc86bd",
+   "6f97575b-20a3-4989-b660-8cb656c064a7",
+   "6facf1c7-ec3d-4188-8796-0583fd5a0055",
+   "ac032f48-c1b3-4be6-a29d-d035d158a6fc",
+   "0fd001cc-0bc9-455b-ba2e-4d3f3a16d4c4",
+   "40bcb9d1-2c50-4a64-9eb8-6f549c8388d8",
+   "49b76988-a443-4f25-902e-b112a187fd50",
+   "d3423975-a3a8-4c5f-97d4-8cb87830e03b",
+   "e6ef26d5-76d3-449c-a34f-54ef59f1dbcb"
+  ],
+  "rechecked": {
+   "picks": 1,
+   "still_sendable": 1,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 1,
+   "used": 1,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 1.05,
+   "spent_usd": 0.232,
+   "by_kind": {
+    "catch_all_probe": 0.06,
+    "verify": 0.0101,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0498,
+    "anymailfinder_find": 0.04,
+    "icypeas_find": 0.038,
+    "enrow_find": 0.034
+   }
+  },
+  "catch_all": {
+   "athomeboston.com": "No",
+   "wardrealty.net": "No",
+   "foxpropertymgmt.com": "No",
+   "realtyexpertsfl.com": "No",
+   "jvmrealty.com": "No",
+   "highlandapts.com": "No",
+   "mancoabbott.com": "No",
+   "excelsiorllc.com": "No",
+   "cmamanagement.com": "No",
+   "gocentury.com": "No"
+  },
+  "catch_all_control": {
+   "athomeboston.com": {
+    "addresses": [
+     "zheckjmquram@athomeboston.com",
+     "sgjmgvxbttrp@athomeboston.com",
+     "plbvgxolilsn@athomeboston.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "wardrealty.net": {
+    "addresses": [
+     "yfozrtbmjkcr@wardrealty.net",
+     "uwjcvnxnjccb@wardrealty.net",
+     "obtbgotsakpc@wardrealty.net"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "foxpropertymgmt.com": {
+    "addresses": [
+     "httnmlgybber@foxpropertymgmt.com",
+     "wqcouohyjzod@foxpropertymgmt.com",
+     "uwdeaikuascn@foxpropertymgmt.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "realtyexpertsfl.com": {
+    "addresses": [
+     "zullfbzuapbz@realtyexpertsfl.com",
+     "echaladkhmea@realtyexpertsfl.com",
+     "zvphvnxvdung@realtyexpertsfl.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "jvmrealty.com": {
+    "addresses": [
+     "ldgwedsurfsy@jvmrealty.com",
+     "rhsrmbqtfunu@jvmrealty.com",
+     "vrdpdwheznjb@jvmrealty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "highlandapts.com": {
+    "addresses": [
+     "jeykdxerwrok@highlandapts.com",
+     "blcllpraioxq@highlandapts.com",
+     "hdeuobbnekyw@highlandapts.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "mancoabbott.com": {
+    "addresses": [
+     "rhjvefujweaz@mancoabbott.com",
+     "ujtcoizodnwq@mancoabbott.com",
+     "tfsnjvurcvvh@mancoabbott.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "excelsiorllc.com": {
+    "addresses": [
+     "qwurpzsvaozj@excelsiorllc.com",
+     "gttwnokvrprc@excelsiorllc.com",
+     "fvzzfxgmlfoc@excelsiorllc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "cmamanagement.com": {
+    "addresses": [
+     "uaosdxndsvap@cmamanagement.com",
+     "wvyddeyseych@cmamanagement.com",
+     "ydkzbnltnevi@cmamanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "gocentury.com": {
+    "addresses": [
+     "nsjylcxvecid@gocentury.com",
+     "fdyqntshphgn@gocentury.com",
+     "cmloxsnkurqq@gocentury.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "gocentury.com",
+    "record_id": "43702fe7-8e32-44bb-82bb-d0667f680705",
+    "email_convention": "first.last",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "foxpropertymgmt.com": "flast",
+   "jvmrealty.com": "first.last",
+   "mancoabbott.com": "flast",
+   "cmamanagement.com": "flast",
+   "gocentury.com": "first.last"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 3,
+    "not_sent refused": 6
+   },
+   "prospeo": {
+    "200 found": 3,
+    "200 not_found": 6
+   },
+   "anymailfinder": {
+    "200 found": 2,
+    "200 not_found": 6
+   },
+   "icypeas": {
+    "200 found": 2,
+    "200 not_found": 6
+   },
+   "enrow": {
+    "200 found": 2,
+    "200 not_found": 6
+   }
+  },
+  "second_pass": {
+   "picks": 2,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}
