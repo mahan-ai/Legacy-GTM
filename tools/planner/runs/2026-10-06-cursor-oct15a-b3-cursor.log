@@ -473,3 +473,29 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-15T20:38:38Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct15a-b3-c7-input.json --label cursor-oct15a-b3-c7 --cap-usd 0.30 --apply   [2026-10-15T20:38:38Z]
+[contact] WARNING: findymail did not answer 3 lookup(s) (3 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 3  passed 3  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 3  passed 0  stopped 3  BALANCED
+finders  arrived 3  passed 0  stopped 3  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 3  passed 0  stopped 3  BALANCED
+write  arrived 3  passed 3  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (2)  e920014d-6e2d-4baa-beec-0a01a281b5f0, d8fc8d7d-a756-429b-b348-4da43f2ca3fd
+  convention:not_verified  (1)  424cab87-943a-4092-8fa1-39ffc2c15d31
+-- finders stopped, by reason --
+  finder:not_found  (3)  e920014d-6e2d-4baa-beec-0a01a281b5f0, d8fc8d7d-a756-429b-b348-4da43f2ca3fd, 424cab87-943a-4092-8fa1-39ffc2c15d31
+-- outcome stopped, by reason --
+  contact:not_found  (3)  424cab87-943a-4092-8fa1-39ffc2c15d31, e920014d-6e2d-4baa-beec-0a01a281b5f0, d8fc8d7d-a756-429b-b348-4da43f2ca3fd
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct15a-b3-uncovered-facts-needed.json --label cursor-oct15a-b3-listings2   [2026-10-15T20:40:44Z]
+run 2026-10-15-cursor-oct15a-b3-listings2
+/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b3-listings2/prompts/listings-01.md
+listings  arrived 3  passed 3  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b3-listings2-listings-prepare.json
+[exit 0]

@@ -30,10 +30,11 @@
    "ended": "2026-10-15T19:40:56Z"
   },
   "contact": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-15T19:57:27Z",
    "host": "cursor:bc3193f3-7892-4a26-a8d5-3638f0c03cbf",
-   "pid": 26692
+   "pid": 26692,
+   "ended": "2026-10-15T20:40:44Z"
   }
  },
  "facts": [
@@ -49,17 +50,30 @@
     "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b3-listings/prompts/listings-04.md"
    ],
    "ingested": true
+  },
+  {
+   "run_id": "2026-10-15-cursor-oct15a-b3-listings2",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b3-listings2/prompts/listings-01.md"
+   ]
   }
  ],
- "tasks": [],
- "next": "contact",
+ "tasks": [
+  {
+   "kind": "listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b3-listings2/prompts/listings-01.md"
+   ]
+  }
+ ],
+ "next": "contact2",
  "current": "contact",
  "contact": {
-  "rounds": 6,
+  "rounds": 7,
   "rounds_attempted": 6,
-  "spend": 1.2361,
+  "spend": 1.2362,
   "found": 33,
-  "failed": 64,
+  "failed": 67,
   "by_round": [
    {
     "round": 1,
@@ -144,6 +158,20 @@
      "catch_all_cap": 0,
      "api_error": 0
     }
+   },
+   {
+    "round": 7,
+    "picks": 3,
+    "cap": 0.3,
+    "spend": 0.0001,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 3,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
    }
   ],
   "notes": [],
@@ -157,6 +185,8 @@
  },
  "summary": {},
  "created": "2026-10-15T18:36:58Z",
- "updated": "2026-10-15T20:38:36Z",
- "p2_picks": 46
+ "updated": "2026-10-15T20:40:44Z",
+ "p2_picks": 46,
+ "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct15a-b3-uncovered-facts-needed.json",
+ "uncovered": 3
 }
