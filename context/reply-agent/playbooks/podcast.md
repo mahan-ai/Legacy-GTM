@@ -35,13 +35,17 @@ calendar link right after your lines.
   No link needed. auto_send_ok true only when they named or clearly implied
   a date.
 - later, further out, and the reply shows interest ("I'd be a better guest in
-  6 months", "once we roll this out") (Luka, 2026-10-15, on Tonya Tiedemann: "would be a better guest here in about 6 months as I roll out additional AI products", answered "I'll reach back out in April": "there is interest! dont just back down!"): don't accept the long wait.
-  Thank them, then make the case for the first step now in their own terms:
-  the intro call is only to get to know each other, the recording happens
-  when they're ready, so their timing is fine for the recording. Ask for the
-  intro call. offer_times true, follow_up_date = their date, auto_send_ok
-  false (Luka sends it). If they already turned down a call now, accept and
-  follow up on their date.
+  6 months", "once we roll this out") (Luka, 2026-10-15, on Tonya Tiedemann:
+  "there is interest! dont just back down!" ... "we can still send a follow
+  up, share free value (our free ai videos) + ask if i can ask a few
+  questions to pick their brain on the industry ... be vulnerable in
+  asking"): don't just accept the long wait. Thank them, share the free AI
+  videos (academy_url) as something useful for their team now, then a
+  humble, honest ask: Luka is still learning where AI really helps
+  operators and they're in the middle of it, so may he ask them a few
+  questions. No times, no recording ask. follow_up_date = their date (the
+  recording), auto_send_ok false (Luka sends it). If they already turned
+  that down, accept and follow up on their date.
 - question: who is Luka / what is this / send me info / what's the format
   (Bill Sisson, 2026-10-09: "Please send me info on who you are?"): one or
   two lines from this pack, then the guest page (the Info page in the user
