@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-15T18:36:57Z",
- "updated": "2026-10-15T20:42:02Z",
+ "updated": "2026-10-15T20:43:52Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct15a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct15a-b2-cursor-state.json",
@@ -106,7 +106,10 @@
   "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/identify-01.md": 1,
   "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/identify-02.md": 1,
   "tools/research/runs/2026-10-15-cursor-oct15a-b2-openers/prompts/openers-01.md": 1,
-  "tools/research/runs/2026-10-15-cursor-oct15a-b2-openers/prompts/openers-02.md": 1
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-openers/prompts/openers-02.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/write-01.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings/prompts/listings-01.md": 1792093274.5048094,
@@ -131,7 +134,10 @@
   "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/identify-01.md": 1792096548.5006838,
   "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/identify-02.md": 1792096548.5006883,
   "tools/research/runs/2026-10-15-cursor-oct15a-b2-openers/prompts/openers-01.md": 1792096548.5006924,
-  "tools/research/runs/2026-10-15-cursor-oct15a-b2-openers/prompts/openers-02.md": 1792096548.5006924
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-openers/prompts/openers-02.md": 1792096548.5006924,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings2/prompts/listings-01.md": 1792097032.7040274,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings2/prompts/listings-01.md": 1792097032.7040384,
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/write-01.md": 1792097032.704046
  },
  "gave_up": [],
  "waves": [
@@ -260,6 +266,38 @@
      ]
     }
    ]
+  },
+  {
+   "at": "2026-10-15T20:43:52Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct15a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct15a-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct15a-b2",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-15-cursor-oct15a-b2-hooks/prompts/write-01.md"
+     ]
+    }
+   ]
   }
  ],
  "report": {
@@ -360,12 +398,12 @@
       "2026-10-15T19:40:04Z"
      ]
     ],
-    7,
-    7
+    8,
+    8
    ]
   ],
-  "changes": 38,
-  "at": "2026-10-15T20:42:02Z",
+  "changes": 40,
+  "at": "2026-10-15T20:43:02Z",
   "stages_done": 10
  }
 }

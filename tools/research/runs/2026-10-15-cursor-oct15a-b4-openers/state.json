@@ -1,0 +1,1721 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-15-cursor-oct15a-b4-openers",
+ "label": "cursor-oct15a-b4-openers",
+ "started": "2026-10-15T20:42:59Z",
+ "today": "2026-10-15",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct15a-b4-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-15-cursor-oct15a-b4-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "24f3cc6b-f105-4a04-89ca-a9a400da1c83": {
+   "record_id": "24f3cc6b-f105-4a04-89ca-a9a400da1c83",
+   "account_id": "66633f73-f973-476f-97b4-0c1c428b0823",
+   "first_name": "Bryan",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "gcrealtyinc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "33W249 Butterfield Rd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "66633f73-f973-476f-97b4-0c1c428b0823",
+     "domain": "gcrealtyinc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 33W249 Butterfield Rd, Batavia, IL 60510 shows the latest Listed for rent on 8/20/2026 at $2,495, then price changes through 10/5/2026. That is 56 days before 2026-10-15. Other GC homes dated on Zillow were newer, and 313 Ridge Rd, Kenilworth was listed 7/31/2026 (76 days) so it was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "66633f73-f973-476f-97b4-0c1c428b0823",
+     "domain": "gcrealtyinc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "33W249 Butterfield Rd",
+     "source_url": "https://www.zillow.com/homes/33W249-Butterfield-Rd-Batavia,-IL-60510_rb/",
+     "evidence": "The Zillow rental uses the same Batavia address and the same 'Lease for 18 Months & Save Half Off Month Two' / nearly 3 acres wording as GC Realty's AppFolio listing, which was still Available Now today. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "66633f73-f973-476f-97b4-0c1c428b0823",
+     "domain": "gcrealtyinc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "56",
+     "source_url": "https://www.zillow.com/homes/33W249-Butterfield-Rd-Batavia,-IL-60510_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-20"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "5",
+    "7",
+    "8",
+    "08",
+    "10",
+    "15",
+    "18",
+    "20",
+    "31",
+    "33",
+    "56",
+    "76",
+    "249",
+    "313",
+    "495",
+    "2026",
+    "60510"
+   ],
+   "body": ""
+  },
+  "e14b7e19-407c-487c-ade7-688b7507ae27": {
+   "record_id": "e14b7e19-407c-487c-ade7-688b7507ae27",
+   "account_id": "ca3a4334-10ac-4dad-b527-bd080ee44b99",
+   "first_name": "Clive",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "paigeandpetrook.co.uk",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "Rickmansworth Road",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "ca3a4334-10ac-4dad-b527-bd080ee44b99",
+     "domain": "paigeandpetrook.co.uk",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Rightmove's Paige and Petrook Pinner lettings results show Rickmansworth Road added on 28/08/2026 (firstVisibleDate 2026-08-28), a 3-bed bungalow at \u00a32,950 pcm. That is 48 days before 2026-10-15. The other three live listings were added 13/10/2026, 18/09/2026, and 08/10/2026."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "ca3a4334-10ac-4dad-b527-bd080ee44b99",
+     "domain": "paigeandpetrook.co.uk",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "Rickmansworth Road",
+     "source_url": "https://www.rightmove.co.uk/properties/92511891",
+     "evidence": "Paige & Petrook's own page for Rickmansworth Road, Pinner, HA5 3TG is To Let at \u00a32,950 pcm, and Rightmove shows the same bungalow added by Paige and Petrook, Pinner. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "ca3a4334-10ac-4dad-b527-bd080ee44b99",
+     "domain": "paigeandpetrook.co.uk",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "48",
+     "source_url": "https://www.rightmove.co.uk/properties/92511891",
+     "evidence": "other; 2026-10-15 minus listed 2026-08-28"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "5",
+    "08",
+    "09",
+    "10",
+    "13",
+    "15",
+    "18",
+    "28",
+    "48",
+    "950",
+    "2026"
+   ],
+   "body": ""
+  },
+  "ee179143-0ac1-451e-855a-059f8bc05b95": {
+   "record_id": "ee179143-0ac1-451e-855a-059f8bc05b95",
+   "account_id": "c5683728-f630-4094-a4e4-c9b1b59c7503",
+   "first_name": "Huston",
+   "job_title": "Managing Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "stuttsproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "2100 Woodland Rd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c5683728-f630-4094-a4e4-c9b1b59c7503",
+     "domain": "stuttsproperties.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Stutts' AppFolio feed showed 41 available-now listings today, including this 4-bed house. The Zillow page named Stutts but the extract did not include a Price history Listed-for-rent row."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c5683728-f630-4094-a4e4-c9b1b59c7503",
+     "domain": "stuttsproperties.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "2100 Woodland Rd",
+     "source_url": "https://stutts.appfolio.com/listings/listings",
+     "evidence": "The AppFolio feed for Stutts Properties lists 2100 Woodland Rd, Florence, AL 35633 as available now at $1,295, and the Zillow rental text names Stutts Properties Inc. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "41",
+    "295",
+    "2100",
+    "35633"
+   ],
+   "body": ""
+  },
+  "091c900d-5f34-4771-b445-f15dd98c990b": {
+   "record_id": "091c900d-5f34-4771-b445-f15dd98c990b",
+   "account_id": "90fbfed4-ba14-41bb-a446-6a937855a026",
+   "first_name": "Juan",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "nomadicrealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1109 Abbey Pl NE",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "90fbfed4-ba14-41bb-a446-6a937855a026",
+     "domain": "nomadicrealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; nomadicrealestate.com/rentals/ listed 40 rental URLs today. The Abbey Place page gives 1109 Abbey Pl NE, Washington, DC 20002-3415, move-in now, with two weeks free. Zillow rental price history was not returned for the DC addresses checked."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "90fbfed4-ba14-41bb-a446-6a937855a026",
+     "domain": "nomadicrealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "1109 Abbey Pl NE",
+     "source_url": "https://www.nomadicrealestate.com/rental/1109-abbey-pl-ne/",
+     "evidence": "The home is on Nomadic's rentals index and on its own detail page, which offers a 4-bed home available immediately. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "40",
+    "1109",
+    "3415",
+    "20002"
+   ],
+   "body": ""
+  },
+  "2f727390-c169-4ff9-81ef-04c188a3130d": {
+   "record_id": "2f727390-c169-4ff9-81ef-04c188a3130d",
+   "account_id": "c5683728-f630-4094-a4e4-c9b1b59c7503",
+   "first_name": "Cristian",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "stuttsproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "2100 Woodland Rd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c5683728-f630-4094-a4e4-c9b1b59c7503",
+     "domain": "stuttsproperties.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Stutts' AppFolio feed showed 41 available-now listings today, including this 4-bed house. The Zillow page named Stutts but the extract did not include a Price history Listed-for-rent row."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c5683728-f630-4094-a4e4-c9b1b59c7503",
+     "domain": "stuttsproperties.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "2100 Woodland Rd",
+     "source_url": "https://stutts.appfolio.com/listings/listings",
+     "evidence": "The AppFolio feed for Stutts Properties lists 2100 Woodland Rd, Florence, AL 35633 as available now at $1,295, and the Zillow rental text names Stutts Properties Inc. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "41",
+    "295",
+    "2100",
+    "35633"
+   ],
+   "body": ""
+  },
+  "3bf5aa27-4aa4-4380-b4a0-f313ded07874": {
+   "record_id": "3bf5aa27-4aa4-4380-b4a0-f313ded07874",
+   "account_id": "adcf4b5c-52cf-4754-bebb-d7af85c332e8",
+   "first_name": "Destiny",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "bellainvgroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at University Square Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "adcf4b5c-52cf-4754-bebb-d7af85c332e8",
+     "domain": "bellainvgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The University Square floor-plans page shows the 2-bed / 2-bath (900 sq ft) as Available at $1,705 to $2,760, and says the community has apartments available for rent."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "adcf4b5c-52cf-4754-bebb-d7af85c332e8",
+     "domain": "bellainvgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 2-bed at University Square Apartments",
+     "source_url": "https://www.universitysquaresite.com/floorplans",
+     "evidence": "NAU Louie's List, updated today, lists University Square Apartments as The Bella Group. bellainvgroup.com is the Google-listed site for that Flagstaff firm (info@bella.llc). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "705",
+    "760",
+    "900"
+   ],
+   "body": ""
+  },
+  "44167427-25f7-4087-adaf-2da36bb2f79f": {
+   "record_id": "44167427-25f7-4087-adaf-2da36bb2f79f",
+   "account_id": "43f0cecf-6e9d-4171-9b5c-3b30ed955110",
+   "first_name": "Yasmin",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "commercialnw.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "569 Furrow Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "43f0cecf-6e9d-4171-9b5c-3b30ed955110",
+     "domain": "commercialnw.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; commercialnw.appfolio.com/listings showed 120 residential rentals on 2026-10-15, including 569 Furrow Drive (Sugar Mill Townhomes, no available date). Zillow price history for 4023 N Bayou Ln, Garden City, ID 83703, also on that feed, has a latest Listed for rent row of 7/29/2026 (78 days), so that home was not used. Zillow rental pages did not resolve for Furrow Drive, and Zumper's page for 1152 E Winding Creek Dr (same firm, $2,350) showed no Days on market figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "43f0cecf-6e9d-4171-9b5c-3b30ed955110",
+     "domain": "commercialnw.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "569 Furrow Drive",
+     "source_url": "https://commercialnw.appfolio.com/listings/detail/aa682b68-28be-44c2-a7f9-4c511ab77751",
+     "evidence": "On Commercial Northwest's AppFolio feed today as Sugar Mill Townhomes, 569 Furrow Drive, Sugar City, ID 83448, 3 bed, $1,649. Rentable lists the same unit as managed by Commercial Northwest Property Management. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "7",
+    "10",
+    "15",
+    "29",
+    "78",
+    "120",
+    "350",
+    "569",
+    "649",
+    "1152",
+    "2026",
+    "4023",
+    "83448",
+    "83703"
+   ],
+   "body": ""
+  },
+  "b1a66732-24bf-4fd7-b1e0-351663dcae76": {
+   "record_id": "b1a66732-24bf-4fd7-b1e0-351663dcae76",
+   "account_id": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25",
+   "first_name": "Melissa",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "alliancemhk.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "913 Bluemont Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25",
+     "domain": "alliancemhk.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The AppFolio feed showed 13 listings today. Unit 01 at 913 Bluemont Ave is a 3-bed / 1.5-bath apartment, available now at $1,270. Several other rows are storage units at 210 Knox Lane and were not used. The Zillow URL for 913 Bluemont Ave resolved to Cleveland, OH."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25",
+     "domain": "alliancemhk.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "913 Bluemont Ave",
+     "source_url": "https://alliancepropertymgmt.appfolio.com/listings/listings",
+     "evidence": "The unit is on alliancepropertymgmt.appfolio.com, and alliancemhk.com is Alliance Property Management in Manhattan, KS, with the same rental addresses. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "5",
+    "01",
+    "13",
+    "210",
+    "270",
+    "913"
+   ],
+   "body": ""
+  },
+  "0df948f4-c311-4eb3-811f-c2c80a83b537": {
+   "record_id": "0df948f4-c311-4eb3-811f-c2c80a83b537",
+   "account_id": "5a182993-9dad-4343-ac14-c6a78ac47679",
+   "first_name": "Honesty",
+   "job_title": "Relocation & Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "tmgnorthwest.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "15012 NE 68th Way",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "5a182993-9dad-4343-ac14-c6a78ac47679",
+     "domain": "tmgnorthwest.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; TMG's AppFolio feed showed 291 listing cards today, including 15012 NE 68th Way, Vancouver, WA 98682 as available now. The Zillow URL for that address returned a sale estimate, not a rental price history."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "5a182993-9dad-4343-ac14-c6a78ac47679",
+     "domain": "tmgnorthwest.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "15012 NE 68th Way",
+     "source_url": "https://tmgwashington.appfolio.com/listings",
+     "evidence": "The address is on TMG's AppFolio feed, linked from tmgnorthwest.com, and marked Available Now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "68",
+    "291",
+    "15012",
+    "98682"
+   ],
+   "body": ""
+  },
+  "ccf7cac3-1f86-4813-96b5-6fed5b4b9ca9": {
+   "record_id": "ccf7cac3-1f86-4813-96b5-6fed5b4b9ca9",
+   "account_id": "b86e7f16-5ea2-44e1-9811-884678e186cd",
+   "first_name": "Vanessa",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "indigorealestate.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Honey Creek",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b86e7f16-5ea2-44e1-9811-884678e186cd",
+     "domain": "indigorealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Indigo's Honey Creek page lists 1-2 bedroom homes starting at $1,675 at 1332 Duvall Avenue NE, Renton, WA 98059, with Check Availability and Schedule a Tour. The communities map shows a large portfolio, not vacancies."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b86e7f16-5ea2-44e1-9811-884678e186cd",
+     "domain": "indigorealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "Honey Creek",
+     "source_url": "https://indigorealestate.com/property/honey-creek0/",
+     "evidence": "The Honey Creek page is on indigorealestate.com, the Renton, WA firm (not the Australian agency of the same name), and it offers 1- and 2-bedroom homes. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "675",
+    "1332",
+    "98059"
+   ],
+   "body": ""
+  },
+  "9147d70e-38b4-46f5-85cc-925a10f9d046": {
+   "record_id": "9147d70e-38b4-46f5-85cc-925a10f9d046",
+   "account_id": "27ae0e47-4fdb-4cc8-ac4e-e00529df5c83",
+   "first_name": "Sali",
+   "job_title": "Founder & Senior Director",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "cheltonbrown.co.uk",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "York Road",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "27ae0e47-4fdb-4cc8-ac4e-e00529df5c83",
+     "domain": "cheltonbrown.co.uk",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Rightmove's Chelton Brown Northampton lettings branch (resultCount 39, let-agreed excluded) shows this 1-bed apartment first visible 2026-08-13. That is 63 days before 2026-10-15. Older branch listings, including Quintonside (2026-06-25) and Milton Street (2026-07-09), are past 70 days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "27ae0e47-4fdb-4cc8-ac4e-e00529df5c83",
+     "domain": "cheltonbrown.co.uk",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "York Road",
+     "source_url": "https://www.rightmove.co.uk/properties/91959930",
+     "evidence": "Chelton Brown's own page for York Road, Northampton, NN1 5QH is To Let at \u00a3800 pcm (ref NOR230029), matching Rightmove property 91959930, which says Added on 13/08/2026. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "27ae0e47-4fdb-4cc8-ac4e-e00529df5c83",
+     "domain": "cheltonbrown.co.uk",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "63",
+     "source_url": "https://www.rightmove.co.uk/properties/91959930",
+     "evidence": "other; 2026-10-15 minus listed 2026-08-13"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "5",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "13",
+    "15",
+    "25",
+    "39",
+    "63",
+    "70",
+    "800",
+    "2026",
+    "230029",
+    "91959930"
+   ],
+   "body": ""
+  },
+  "1db25462-bf07-45b5-9452-68206eae9cad": {
+   "record_id": "1db25462-bf07-45b5-9452-68206eae9cad",
+   "account_id": "fb78a898-1b5b-495b-a938-c05790e05536",
+   "first_name": "Misty",
+   "job_title": "EXECUTIVE VICE PRESIDENT OF BUSINESS OPERATIONS",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "vestarealproperty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at The Montgomery",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "fb78a898-1b5b-495b-a938-c05790e05536",
+     "domain": "vestarealproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Montgomery floor-plan page shows Studio A (studio, 1 bath, 800 sq ft) as Available at $1,370 to $1,505. Vesta's own site describes Vesta Realty as its management arm and does not list unit dates."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "fb78a898-1b5b-495b-a938-c05790e05536",
+     "domain": "vestarealproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the studio at The Montgomery",
+     "source_url": "https://www.themontgomeryokc.com/floorplans",
+     "evidence": "Apartments.com's Vesta Capital portfolio lists The Montgomery at 500 W Main St, Oklahoma City, and that community's floor-plan page shows Studio A available. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "370",
+    "500",
+    "505",
+    "800"
+   ],
+   "body": ""
+  },
+  "3d26ff2d-8685-4008-9f67-945682bd2f74": {
+   "record_id": "3d26ff2d-8685-4008-9f67-945682bd2f74",
+   "account_id": "43f0cecf-6e9d-4171-9b5c-3b30ed955110",
+   "first_name": "Sarai",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "commercialnw.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "569 Furrow Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "43f0cecf-6e9d-4171-9b5c-3b30ed955110",
+     "domain": "commercialnw.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; commercialnw.appfolio.com/listings showed 120 residential rentals on 2026-10-15, including 569 Furrow Drive (Sugar Mill Townhomes, no available date). Zillow price history for 4023 N Bayou Ln, Garden City, ID 83703, also on that feed, has a latest Listed for rent row of 7/29/2026 (78 days), so that home was not used. Zillow rental pages did not resolve for Furrow Drive, and Zumper's page for 1152 E Winding Creek Dr (same firm, $2,350) showed no Days on market figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "43f0cecf-6e9d-4171-9b5c-3b30ed955110",
+     "domain": "commercialnw.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "569 Furrow Drive",
+     "source_url": "https://commercialnw.appfolio.com/listings/detail/aa682b68-28be-44c2-a7f9-4c511ab77751",
+     "evidence": "On Commercial Northwest's AppFolio feed today as Sugar Mill Townhomes, 569 Furrow Drive, Sugar City, ID 83448, 3 bed, $1,649. Rentable lists the same unit as managed by Commercial Northwest Property Management. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "7",
+    "10",
+    "15",
+    "29",
+    "78",
+    "120",
+    "350",
+    "569",
+    "649",
+    "1152",
+    "2026",
+    "4023",
+    "83448",
+    "83703"
+   ],
+   "body": ""
+  },
+  "53261082-0431-4f0a-a2a1-41b5396d6f23": {
+   "record_id": "53261082-0431-4f0a-a2a1-41b5396d6f23",
+   "account_id": "90fbfed4-ba14-41bb-a446-6a937855a026",
+   "first_name": "Breon",
+   "job_title": "Remote Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "nomadicrealestate.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1109 Abbey Pl NE",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "90fbfed4-ba14-41bb-a446-6a937855a026",
+     "domain": "nomadicrealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; nomadicrealestate.com/rentals/ listed 40 rental URLs today. The Abbey Place page gives 1109 Abbey Pl NE, Washington, DC 20002-3415, move-in now, with two weeks free. Zillow rental price history was not returned for the DC addresses checked."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "90fbfed4-ba14-41bb-a446-6a937855a026",
+     "domain": "nomadicrealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "1109 Abbey Pl NE",
+     "source_url": "https://www.nomadicrealestate.com/rental/1109-abbey-pl-ne/",
+     "evidence": "The home is on Nomadic's rentals index and on its own detail page, which offers a 4-bed home available immediately. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "40",
+    "1109",
+    "3415",
+    "20002"
+   ],
+   "body": ""
+  },
+  "de573a0c-b7ef-4179-8727-c900e723df95": {
+   "record_id": "de573a0c-b7ef-4179-8727-c900e723df95",
+   "account_id": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25",
+   "first_name": "Hagan",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "alliancemhk.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "913 Bluemont Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25",
+     "domain": "alliancemhk.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The AppFolio feed showed 13 listings today. Unit 01 at 913 Bluemont Ave is a 3-bed / 1.5-bath apartment, available now at $1,270. Several other rows are storage units at 210 Knox Lane and were not used. The Zillow URL for 913 Bluemont Ave resolved to Cleveland, OH."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25",
+     "domain": "alliancemhk.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "913 Bluemont Ave",
+     "source_url": "https://alliancepropertymgmt.appfolio.com/listings/listings",
+     "evidence": "The unit is on alliancepropertymgmt.appfolio.com, and alliancemhk.com is Alliance Property Management in Manhattan, KS, with the same rental addresses. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "5",
+    "01",
+    "13",
+    "210",
+    "270",
+    "913"
+   ],
+   "body": ""
+  },
+  "e3d9b10a-5032-43b4-b911-8100998171a9": {
+   "record_id": "e3d9b10a-5032-43b4-b911-8100998171a9",
+   "account_id": "fc5e8bf0-ac49-44b1-9f66-e64e1643fab0",
+   "first_name": "Amanda",
+   "job_title": "Commercial Property Manager and Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "raystoneinc.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 60 at Castle Hill Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "fc5e8bf0-ac49-44b1-9f66-e64e1643fab0",
+     "domain": "raystoneinc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; ApartmentFinder, last updated 1 day before this check, shows Castle Hill's Maple 1-bed with 1 unit available (unit 60, $1,352, now) and the Oak 2-bed with 4 units available. Ray Stone's own floor-plan pages do not print unit-level dates."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "fc5e8bf0-ac49-44b1-9f66-e64e1643fab0",
+     "domain": "raystoneinc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "unit 60 at Castle Hill Apartments",
+     "source_url": "https://www.apartmentfinder.com/California/Sacramento-Apartments/Castle-Hill-Apartments",
+     "evidence": "Castle Hill Apartments is on Ray Stone Apartments' Sacramento community list, and ApartmentFinder shows Maple unit 60 available now at $1,352. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "60",
+    "352"
+   ],
+   "body": ""
+  },
+  "941a53f1-e808-4ae3-9038-94d66a645c90": {
+   "record_id": "941a53f1-e808-4ae3-9038-94d66a645c90",
+   "account_id": "c7ad3265-d591-4ed5-a9a4-a8c49ac00890",
+   "first_name": "Brian",
+   "job_title": "President and CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "silbertrealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Diamond at Warren",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c7ad3265-d591-4ed5-a9a4-a8c49ac00890",
+     "domain": "silbertrealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; thediamondatwarren.com offers 1- and 2-bedroom apartments and an Apply Today link, and the footer names Silbert Realty & Management Company, Inc. Fanwood Crossing and Maplewood Crossing on the same portfolio page now resolve to Elite Properties, so they were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c7ad3265-d591-4ed5-a9a4-a8c49ac00890",
+     "domain": "silbertrealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "The Diamond at Warren",
+     "source_url": "https://www.thediamondatwarren.com/",
+     "evidence": "The Diamond at Warren page names Silbert Realty & Management Company, Inc. as the leasing and managing agent, and silbertresidential.com lists the community in its residential portfolio. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2"
+   ],
+   "body": ""
+  },
+  "f4569b9d-774c-4993-8a58-3c269b2c9a6c": {
+   "record_id": "f4569b9d-774c-4993-8a58-3c269b2c9a6c",
+   "account_id": "adcf4b5c-52cf-4754-bebb-d7af85c332e8",
+   "first_name": "Emma",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "bellainvgroup.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at University Square Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "adcf4b5c-52cf-4754-bebb-d7af85c332e8",
+     "domain": "bellainvgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The University Square floor-plans page shows the 2-bed / 2-bath (900 sq ft) as Available at $1,705 to $2,760, and says the community has apartments available for rent."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "adcf4b5c-52cf-4754-bebb-d7af85c332e8",
+     "domain": "bellainvgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 2-bed at University Square Apartments",
+     "source_url": "https://www.universitysquaresite.com/floorplans",
+     "evidence": "NAU Louie's List, updated today, lists University Square Apartments as The Bella Group. bellainvgroup.com is the Google-listed site for that Flagstaff firm (info@bella.llc). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "705",
+    "760",
+    "900"
+   ],
+   "body": ""
+  },
+  "eece2578-9b58-4401-9da8-f67bb7af9bec": {
+   "record_id": "eece2578-9b58-4401-9da8-f67bb7af9bec",
+   "account_id": "ca3a4334-10ac-4dad-b527-bd080ee44b99",
+   "first_name": "Giuseppina",
+   "job_title": "Lettings Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "paigeandpetrook.co.uk",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "Rickmansworth Road",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "ca3a4334-10ac-4dad-b527-bd080ee44b99",
+     "domain": "paigeandpetrook.co.uk",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Rightmove's Paige and Petrook Pinner lettings results show Rickmansworth Road added on 28/08/2026 (firstVisibleDate 2026-08-28), a 3-bed bungalow at \u00a32,950 pcm. That is 48 days before 2026-10-15. The other three live listings were added 13/10/2026, 18/09/2026, and 08/10/2026."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "ca3a4334-10ac-4dad-b527-bd080ee44b99",
+     "domain": "paigeandpetrook.co.uk",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "Rickmansworth Road",
+     "source_url": "https://www.rightmove.co.uk/properties/92511891",
+     "evidence": "Paige & Petrook's own page for Rickmansworth Road, Pinner, HA5 3TG is To Let at \u00a32,950 pcm, and Rightmove shows the same bungalow added by Paige and Petrook, Pinner. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "ca3a4334-10ac-4dad-b527-bd080ee44b99",
+     "domain": "paigeandpetrook.co.uk",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "48",
+     "source_url": "https://www.rightmove.co.uk/properties/92511891",
+     "evidence": "other; 2026-10-15 minus listed 2026-08-28"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "5",
+    "08",
+    "09",
+    "10",
+    "13",
+    "15",
+    "18",
+    "28",
+    "48",
+    "950",
+    "2026"
+   ],
+   "body": ""
+  },
+  "8b9f8873-5438-4721-97fa-47619522ed22": {
+   "record_id": "8b9f8873-5438-4721-97fa-47619522ed22",
+   "account_id": "5a182993-9dad-4343-ac14-c6a78ac47679",
+   "first_name": "Carmen",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "tmgnorthwest.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "15012 NE 68th Way",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "5a182993-9dad-4343-ac14-c6a78ac47679",
+     "domain": "tmgnorthwest.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; TMG's AppFolio feed showed 291 listing cards today, including 15012 NE 68th Way, Vancouver, WA 98682 as available now. The Zillow URL for that address returned a sale estimate, not a rental price history."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "5a182993-9dad-4343-ac14-c6a78ac47679",
+     "domain": "tmgnorthwest.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "15012 NE 68th Way",
+     "source_url": "https://tmgwashington.appfolio.com/listings",
+     "evidence": "The address is on TMG's AppFolio feed, linked from tmgnorthwest.com, and marked Available Now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "68",
+    "291",
+    "15012",
+    "98682"
+   ],
+   "body": ""
+  },
+  "d4a389c7-14e1-4224-9c07-1ea0a9d97290": {
+   "record_id": "d4a389c7-14e1-4224-9c07-1ea0a9d97290",
+   "account_id": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25",
+   "first_name": "Brice",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "alliancemhk.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "913 Bluemont Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25",
+     "domain": "alliancemhk.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The AppFolio feed showed 13 listings today. Unit 01 at 913 Bluemont Ave is a 3-bed / 1.5-bath apartment, available now at $1,270. Several other rows are storage units at 210 Knox Lane and were not used. The Zillow URL for 913 Bluemont Ave resolved to Cleveland, OH."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25",
+     "domain": "alliancemhk.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "913 Bluemont Ave",
+     "source_url": "https://alliancepropertymgmt.appfolio.com/listings/listings",
+     "evidence": "The unit is on alliancepropertymgmt.appfolio.com, and alliancemhk.com is Alliance Property Management in Manhattan, KS, with the same rental addresses. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "5",
+    "01",
+    "13",
+    "210",
+    "270",
+    "913"
+   ],
+   "body": ""
+  },
+  "dde2ad04-9f93-4920-ade1-b231a2bca268": {
+   "record_id": "dde2ad04-9f93-4920-ade1-b231a2bca268",
+   "account_id": "b86e7f16-5ea2-44e1-9811-884678e186cd",
+   "first_name": "Chris",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "indigorealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Honey Creek",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b86e7f16-5ea2-44e1-9811-884678e186cd",
+     "domain": "indigorealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Indigo's Honey Creek page lists 1-2 bedroom homes starting at $1,675 at 1332 Duvall Avenue NE, Renton, WA 98059, with Check Availability and Schedule a Tour. The communities map shows a large portfolio, not vacancies."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b86e7f16-5ea2-44e1-9811-884678e186cd",
+     "domain": "indigorealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "Honey Creek",
+     "source_url": "https://indigorealestate.com/property/honey-creek0/",
+     "evidence": "The Honey Creek page is on indigorealestate.com, the Renton, WA firm (not the Australian agency of the same name), and it offers 1- and 2-bedroom homes. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "675",
+    "1332",
+    "98059"
+   ],
+   "body": ""
+  },
+  "34d43f29-a7a9-4b9c-a38e-09e19f0e67e5": {
+   "record_id": "34d43f29-a7a9-4b9c-a38e-09e19f0e67e5",
+   "account_id": "adcf4b5c-52cf-4754-bebb-d7af85c332e8",
+   "first_name": "Amanda",
+   "job_title": "Vice President, Operations (SAZ)",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "bellainvgroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at University Square Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "adcf4b5c-52cf-4754-bebb-d7af85c332e8",
+     "domain": "bellainvgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The University Square floor-plans page shows the 2-bed / 2-bath (900 sq ft) as Available at $1,705 to $2,760, and says the community has apartments available for rent."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "adcf4b5c-52cf-4754-bebb-d7af85c332e8",
+     "domain": "bellainvgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 2-bed at University Square Apartments",
+     "source_url": "https://www.universitysquaresite.com/floorplans",
+     "evidence": "NAU Louie's List, updated today, lists University Square Apartments as The Bella Group. bellainvgroup.com is the Google-listed site for that Flagstaff firm (info@bella.llc). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "705",
+    "760",
+    "900"
+   ],
+   "body": ""
+  },
+  "beef5220-66fa-4c2c-97c0-ecab4e745920": {
+   "record_id": "beef5220-66fa-4c2c-97c0-ecab4e745920",
+   "account_id": "b86e7f16-5ea2-44e1-9811-884678e186cd",
+   "first_name": "Donna",
+   "job_title": "Vice President, Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "indigorealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Honey Creek",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b86e7f16-5ea2-44e1-9811-884678e186cd",
+     "domain": "indigorealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Indigo's Honey Creek page lists 1-2 bedroom homes starting at $1,675 at 1332 Duvall Avenue NE, Renton, WA 98059, with Check Availability and Schedule a Tour. The communities map shows a large portfolio, not vacancies."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b86e7f16-5ea2-44e1-9811-884678e186cd",
+     "domain": "indigorealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "Honey Creek",
+     "source_url": "https://indigorealestate.com/property/honey-creek0/",
+     "evidence": "The Honey Creek page is on indigorealestate.com, the Renton, WA firm (not the Australian agency of the same name), and it offers 1- and 2-bedroom homes. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "675",
+    "1332",
+    "98059"
+   ],
+   "body": ""
+  },
+  "47f4e950-6fa1-4455-b09f-5c27a785ec85": {
+   "record_id": "47f4e950-6fa1-4455-b09f-5c27a785ec85",
+   "account_id": "66633f73-f973-476f-97b4-0c1c428b0823",
+   "first_name": "Melissa",
+   "job_title": "VP of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "gcrealtyinc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "33W249 Butterfield Rd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "66633f73-f973-476f-97b4-0c1c428b0823",
+     "domain": "gcrealtyinc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 33W249 Butterfield Rd, Batavia, IL 60510 shows the latest Listed for rent on 8/20/2026 at $2,495, then price changes through 10/5/2026. That is 56 days before 2026-10-15. Other GC homes dated on Zillow were newer, and 313 Ridge Rd, Kenilworth was listed 7/31/2026 (76 days) so it was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "66633f73-f973-476f-97b4-0c1c428b0823",
+     "domain": "gcrealtyinc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "33W249 Butterfield Rd",
+     "source_url": "https://www.zillow.com/homes/33W249-Butterfield-Rd-Batavia,-IL-60510_rb/",
+     "evidence": "The Zillow rental uses the same Batavia address and the same 'Lease for 18 Months & Save Half Off Month Two' / nearly 3 acres wording as GC Realty's AppFolio listing, which was still Available Now today. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "66633f73-f973-476f-97b4-0c1c428b0823",
+     "domain": "gcrealtyinc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "56",
+     "source_url": "https://www.zillow.com/homes/33W249-Butterfield-Rd-Batavia,-IL-60510_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-20"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "5",
+    "7",
+    "8",
+    "08",
+    "10",
+    "15",
+    "18",
+    "20",
+    "31",
+    "33",
+    "56",
+    "76",
+    "249",
+    "313",
+    "495",
+    "2026",
+    "60510"
+   ],
+   "body": ""
+  },
+  "dd86e28e-5be4-4120-b062-ce37093f595f": {
+   "record_id": "dd86e28e-5be4-4120-b062-ce37093f595f",
+   "account_id": "fc5e8bf0-ac49-44b1-9f66-e64e1643fab0",
+   "first_name": "Thomas",
+   "job_title": "Sales And Leasing Director",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "raystoneinc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 60 at Castle Hill Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "fc5e8bf0-ac49-44b1-9f66-e64e1643fab0",
+     "domain": "raystoneinc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; ApartmentFinder, last updated 1 day before this check, shows Castle Hill's Maple 1-bed with 1 unit available (unit 60, $1,352, now) and the Oak 2-bed with 4 units available. Ray Stone's own floor-plan pages do not print unit-level dates."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "fc5e8bf0-ac49-44b1-9f66-e64e1643fab0",
+     "domain": "raystoneinc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "unit 60 at Castle Hill Apartments",
+     "source_url": "https://www.apartmentfinder.com/California/Sacramento-Apartments/Castle-Hill-Apartments",
+     "evidence": "Castle Hill Apartments is on Ray Stone Apartments' Sacramento community list, and ApartmentFinder shows Maple unit 60 available now at $1,352. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "60",
+    "352"
+   ],
+   "body": ""
+  },
+  "a2242c76-0982-471d-b5be-56d5aaf54de9": {
+   "record_id": "a2242c76-0982-471d-b5be-56d5aaf54de9",
+   "account_id": "27ae0e47-4fdb-4cc8-ac4e-e00529df5c83",
+   "first_name": "Stephanie",
+   "job_title": "Operation Manager",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "cheltonbrown.co.uk",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "York Road",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "27ae0e47-4fdb-4cc8-ac4e-e00529df5c83",
+     "domain": "cheltonbrown.co.uk",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Rightmove's Chelton Brown Northampton lettings branch (resultCount 39, let-agreed excluded) shows this 1-bed apartment first visible 2026-08-13. That is 63 days before 2026-10-15. Older branch listings, including Quintonside (2026-06-25) and Milton Street (2026-07-09), are past 70 days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "27ae0e47-4fdb-4cc8-ac4e-e00529df5c83",
+     "domain": "cheltonbrown.co.uk",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "York Road",
+     "source_url": "https://www.rightmove.co.uk/properties/91959930",
+     "evidence": "Chelton Brown's own page for York Road, Northampton, NN1 5QH is To Let at \u00a3800 pcm (ref NOR230029), matching Rightmove property 91959930, which says Added on 13/08/2026. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "27ae0e47-4fdb-4cc8-ac4e-e00529df5c83",
+     "domain": "cheltonbrown.co.uk",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "63",
+     "source_url": "https://www.rightmove.co.uk/properties/91959930",
+     "evidence": "other; 2026-10-15 minus listed 2026-08-13"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "5",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "13",
+    "15",
+    "25",
+    "39",
+    "63",
+    "70",
+    "800",
+    "2026",
+    "230029",
+    "91959930"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "24f3cc6b-f105-4a04-89ca-a9a400da1c83",
+    "e14b7e19-407c-487c-ade7-688b7507ae27",
+    "ee179143-0ac1-451e-855a-059f8bc05b95",
+    "091c900d-5f34-4771-b445-f15dd98c990b",
+    "2f727390-c169-4ff9-81ef-04c188a3130d",
+    "3bf5aa27-4aa4-4380-b4a0-f313ded07874",
+    "44167427-25f7-4087-adaf-2da36bb2f79f",
+    "b1a66732-24bf-4fd7-b1e0-351663dcae76",
+    "0df948f4-c311-4eb3-811f-c2c80a83b537",
+    "ccf7cac3-1f86-4813-96b5-6fed5b4b9ca9"
+   ],
+   [
+    "9147d70e-38b4-46f5-85cc-925a10f9d046",
+    "1db25462-bf07-45b5-9452-68206eae9cad",
+    "3d26ff2d-8685-4008-9f67-945682bd2f74",
+    "53261082-0431-4f0a-a2a1-41b5396d6f23",
+    "de573a0c-b7ef-4179-8727-c900e723df95",
+    "e3d9b10a-5032-43b4-b911-8100998171a9",
+    "941a53f1-e808-4ae3-9038-94d66a645c90",
+    "f4569b9d-774c-4993-8a58-3c269b2c9a6c",
+    "eece2578-9b58-4401-9da8-f67bb7af9bec",
+    "8b9f8873-5438-4721-97fa-47619522ed22"
+   ],
+   [
+    "d4a389c7-14e1-4224-9c07-1ea0a9d97290",
+    "dde2ad04-9f93-4920-ade1-b231a2bca268",
+    "34d43f29-a7a9-4b9c-a38e-09e19f0e67e5",
+    "beef5220-66fa-4c2c-97c0-ecab4e745920",
+    "47f4e950-6fa1-4455-b09f-5c27a785ec85",
+    "dd86e28e-5be4-4120-b062-ce37093f595f",
+    "a2242c76-0982-471d-b5be-56d5aaf54de9"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "52070604-44ae-4e05-a029-56429b19cef2",
+   "reason": "openers:held",
+   "detail": "row 2 (ziprent.com): pick is held"
+  },
+  {
+   "id": "c2538fa9-6b68-4256-94b3-fda8b8be349d",
+   "reason": "openers:held",
+   "detail": "row 3 (lonestarrealty.net): pick is held"
+  },
+  {
+   "id": "1edb3d57-4918-45b2-8be3-1f13c0067a06",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (gcrealtyinc.com): lane content"
+  },
+  {
+   "id": "a23f01cc-3317-4534-8f95-8f393efb020b",
+   "reason": "openers:not_sales",
+   "detail": "row 11 (ziprent.com): lane content"
+  },
+  {
+   "id": "6e676462-1489-4433-b9ba-9fc0eb8815ce",
+   "reason": "openers:not_sales",
+   "detail": "row 14 (vicinialiving.com): lane content"
+  },
+  {
+   "id": "8414fd9e-7602-40d6-a5c4-f63eab07d70e",
+   "reason": "openers:not_sales",
+   "detail": "row 16 (themomentumgroup.co.uk): lane content"
+  },
+  {
+   "id": "a01e4f25-1c5d-43f7-bbe5-f5537549d14b",
+   "reason": "openers:held",
+   "detail": "row 18 (nomadicrealestate.com): pick is held"
+  },
+  {
+   "id": "b44a0193-7492-4196-bea6-9c275c608910",
+   "reason": "openers:held",
+   "detail": "row 19 (vestarealproperty.com): pick is held"
+  },
+  {
+   "id": "ca7a15b8-019b-45d1-b341-e9d81a02d652",
+   "reason": "openers:not_sales",
+   "detail": "row 20 (jwbcompanies.com): lane content"
+  },
+  {
+   "id": "dbed4833-6f4a-4d56-b1e2-c755ab30c983",
+   "reason": "openers:not_sales",
+   "detail": "row 24 (boydwilson.com): lane content"
+  },
+  {
+   "id": "fc0fade0-f6c8-4d3b-afe4-a2118bb3525f",
+   "reason": "openers:not_sales",
+   "detail": "row 27 (jwbcompanies.com): lane content"
+  },
+  {
+   "id": "940d5509-3e57-4fff-99bb-7a94ca7364a6",
+   "reason": "openers:no_email",
+   "detail": "row 28 (vestarealproperty.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "6b578905-bcc3-4c77-8321-96f5f2dcf741",
+   "reason": "openers:held",
+   "detail": "row 31 (vicinialiving.com): pick is held"
+  },
+  {
+   "id": "ff04ea78-6c95-4e57-a7c3-d4b75504e3c7",
+   "reason": "openers:not_sales",
+   "detail": "row 33 (jwbcompanies.com): lane content"
+  },
+  {
+   "id": "7b5bc1ab-2240-480d-a30b-6531b64b50d9",
+   "reason": "openers:held",
+   "detail": "row 34 (boydwilson.com): pick is held"
+  },
+  {
+   "id": "dd944b96-3fd7-4f54-bac8-85b3b118ebf5",
+   "reason": "openers:not_sales",
+   "detail": "row 37 (bellainvgroup.com): lane content"
+  },
+  {
+   "id": "326d8c04-a8b6-4309-87af-51955d0dbabe",
+   "reason": "openers:held",
+   "detail": "row 39 (vicinialiving.com): pick is held"
+  },
+  {
+   "id": "23ac0b4b-802f-42ea-9795-fd22893e5cc3",
+   "reason": "openers:not_sales",
+   "detail": "row 42 (cheltonbrown.co.uk): lane content"
+  },
+  {
+   "id": "25b7bca9-62e2-48b2-a9ab-f7c4627530c8",
+   "reason": "openers:held",
+   "detail": "row 44 (raystoneinc.com): pick is held"
+  },
+  {
+   "id": "f1966b7a-40cb-445b-913f-347badb71f1b",
+   "reason": "openers:held",
+   "detail": "row 45 (tmgnorthwest.com): pick is held"
+  }
+ ]
+}
