@@ -1,0 +1,95 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "a2db9a31-bfd3-4848-a47b-f7852f456105",
+      "domain": "shpmanagement.com",
+      "name": "SHP Management Corp.",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://shpmanagement.com/communities/",
+      "category": "none",
+      "listing": null,
+      "evidence": "SHP Management Corp. publishes a state-by-state community directory for about 9,200 affordable units and no vacancy or floor-plan feed. A different firm, SHP Property Management at shprent.com, was not used.",
+      "unknowns": "Individual community sites were not opened for a vacant unit."
+    },
+    {
+      "account_id": "dde5f8f5-7e07-49ec-8144-7baa894a1fe7",
+      "domain": "jlgray.com",
+      "name": "JL Gray Company",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://jlgray.com/find-my-new-home",
+      "category": "none",
+      "listing": null,
+      "evidence": "JL Gray's Find My New Home page lists USDA and HUD communities with rent based on income and rental assistance. It does not show a vacant unit, rent, or available date.",
+      "unknowns": "No property-level vacancy page was found beyond the community directory."
+    },
+    {
+      "account_id": "e4edeae7-d70b-4882-8f1c-37c1ef9b69f0",
+      "domain": "westernwealthcommunities.com",
+      "name": "Western Wealth Communities",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.westernwealthcommunities.com/our-communities",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Presidio North",
+        "address_full": "17031 N 11th Ave, Phoenix, AZ 85023",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.westernwealthcommunities.com/apartments/az/phoenix/n-11th-ave/floor-plans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Presidio North is on Western Wealth Communities' own communities page, and the floor-plan page is on westernwealthcommunities.com."
+      },
+      "evidence": "The Presidio North floor-plan page on westernwealthcommunities.com advertises studio, 1-, and 2-bedroom plans and a current offer: Fall Into Savings with up to $750 off move-in and free electric on studios.",
+      "unknowns": "No unit number or days on market. Other communities on the portfolio page were not checked for vacancies."
+    },
+    {
+      "account_id": "fa587e12-4224-4439-88cd-59a7d48d4e9b",
+      "domain": "camproperties.com",
+      "name": "CAM Properties, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://camproperties.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Tides on East Cactus",
+        "address_full": "2645 East Cactus Road, Phoenix, AZ 85032",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.tidesoneastcactus.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Tides on East Cactus privacy policy names the company as CAM Properties, and Apartments.com lists the community under the CAM Properties Phoenix portfolio."
+      },
+      "evidence": "The community floor-plan page offers studio and 1-bedroom apartments at 2645 East Cactus Road, Phoenix, AZ 85032, with 1-bedrooms starting at $1,035. camproperties.com/communities/ describes the portfolio but does not name individual communities in the page text.",
+      "unknowns": "No unit number or days on market. The corporate communities page did not render the property list."
+    },
+    {
+      "account_id": "2f28696c-8a41-41e1-8eee-1dc8d25f4252",
+      "domain": "ampresidential.com",
+      "name": "AMP Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.ampresidential.com/communities",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at The Valley",
+        "address_full": "4100 Whispering Ln NE, Grand Rapids, MI 49525",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.ampresidential.com/apartments/mi/grand-rapids/the-valley/floor-plans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Valley floor-plan page is on ampresidential.com and names the community The Valley at 4100 Whispering Ln NE, Grand Rapids, MI 49525."
+      },
+      "evidence": "AMP Residential's page for The Valley advertises 1-, 2-, 3-, and 4-bedroom apartments and townhomes and asks prospects to choose a floor plan and contact leasing.",
+      "unknowns": "The floor-plan widget did not render a unit number, rent, or days on market. The communities index is script-loaded, so the portfolio count was not taken."
+    }
+  ]
+}

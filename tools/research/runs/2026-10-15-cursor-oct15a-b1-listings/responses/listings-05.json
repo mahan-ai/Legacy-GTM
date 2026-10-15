@@ -1,0 +1,61 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "f2db1aee-5bf2-4efb-84e6-8047d0bdf795",
+      "domain": "evergreenproperty.net",
+      "name": "Evergreen Property Management, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 22,
+      "feed_url": "https://evergreen.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "4728 E County Road 40",
+        "address_full": "4728 E County Road 40, Fort Collins, CO 80525",
+        "days": 27,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-18",
+        "source_url": "https://www.zillow.com/homes/4728-E-County-Road-40-Fort-Collins,-CO-80525_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio feed at evergreen.appfolio.com, linked from ftcrent.com (info@evergreenproperty.net), lists 4728 E County Road 40 as available now, and the Zillow rental names Evergreen Property Management, Inc."
+      },
+      "evidence": "Zillow's latest Listed for rent is 2026-09-18, 27 days before 2026-10-15, under the 30-day floor. AppFolio shows 24 cards; 22 are residential after excluding the Cargill-only and roommate-reassignment cards. 1912 W Elizabeth St listed 2026-07-16 (91 days) and 1912 W Plum St listed 2026-06-29 (108 days) are still on the feed and were not used.",
+      "unknowns": "Several available-now apartments (113 W Myrtle St #5, 2036 W Plum #A1, 3023 Denver St #4, 1100 McHugh St #3) did not return a Zillow rental price history, so a 30-69 day apartment was not confirmed."
+    },
+    {
+      "account_id": "2a2e77ab-8d1f-4ba3-8ebe-d97c898ff6e9",
+      "domain": "corridormn.com",
+      "name": "Corridor",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://corridormn.com/properties",
+      "category": "none",
+      "listing": null,
+      "evidence": "corridormn.com says leasing is all Corridor does and that management stays with its partners. The properties page is a directory of other firms' communities, including Aeon at Blooming Meadows South, not a feed of homes Corridor manages.",
+      "unknowns": "Individual partner availability links were not opened."
+    },
+    {
+      "account_id": "2cff4e7e-9950-4e5c-bb0c-eb0148e2087a",
+      "domain": "rentalsatthebeach.com",
+      "name": "Oak Island Accommodations",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://www.rentalsatthebeach.com/long-term-rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "5214 Minnesota Drive",
+        "address_full": "5214 Minnesota Drive, Oak Island, NC 28465",
+        "days": 50,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-26",
+        "source_url": "https://www.zillow.com/homes/5214-Minnesota-Dr-Southport,-NC-28461_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The long-term page and https://www.rentalsatthebeach.com/beach-front-blog/zcoyne list 5214 Minnesota Drive at $2,500, furnished, utilities included; the Zillow rental uses that same description and rent."
+      },
+      "evidence": "Zillow's latest Listed for rent is 2026-08-26, 50 days before 2026-10-15. The long-term page has five residential leases; 8903 E Oak Island Dr is commercial office space and was not used. 236 NE 62nd St listed 2026-09-22 (23 days) and is newer. Zillow titles this rental Southport, NC 28461; the firm's page says Oak Island, NC 28465.",
+      "unknowns": "Zillow did not return a rental price history for 472 Grand River Dr SE, 403 N Fodale Ave Apt B, or 139 NE 2nd St."
+    }
+  ]
+}

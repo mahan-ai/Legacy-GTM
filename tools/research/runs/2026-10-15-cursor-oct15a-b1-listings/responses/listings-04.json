@@ -1,0 +1,115 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "b1b76258-f6e7-4fd3-9947-669b1f9fe52c",
+      "domain": "phillyskylinepm.com",
+      "name": "Skyline Property Management",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://showmojo.com/9d1a8330e2/listings/mapsearch",
+      "category": "with_days",
+      "listing": {
+        "name": "924 Catharine St",
+        "address_full": "924 Catharine St, Philadelphia, PA 19147",
+        "days": 37,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-08",
+        "source_url": "https://www.zillow.com/homes/924-Catharine-St-Philadelphia,-PA-19147_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "ShowMojo feed names Skyline Property Management and links applications to phillyskylinepm.com; 924 Catharine St is on that feed at $3,195, matching Zillow's 2026-10-06 price, and the Zillow description names Skyline Property Management."
+      },
+      "evidence": "The ShowMojo mapsearch feed had 9 Skyline listings today, including 924 Catharine St. Zillow's latest Listed for rent row is 2026-09-08, which is 37 days before 2026-10-15. 3525 Indian Queen Ln's latest Listed for rent is 2026-07-22 (85 days) and was not used; 759 N Uber St #4 listed 2026-09-10 (35 days) is newer.",
+      "unknowns": "1816 E Lehigh Ave, 2443 Jasper St unit B, 1524 W Shunk St unit 1A, 1420 Locust St unit 18R, and 719 S Philip St are on the ShowMojo feed but had no Zillow rental price history (1816 resolves to a for-sale page)."
+    },
+    {
+      "account_id": "c4b4dd39-e30d-4d4c-b3e4-406e396c70c9",
+      "domain": "marcompanies.com",
+      "name": "MAR Companies",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://marcommunities.com/availability/",
+      "category": "with_days",
+      "listing": {
+        "name": "5200 E Main St Lot C06",
+        "address_full": "5200 E Main St Lot C06, Mesa, AZ 85205",
+        "days": 41,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-04",
+        "source_url": "https://www.zillow.com/homes/5200-E-Main-St-Mesa,-AZ-85205_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "MAR Communities availability (same Scottsdale address and 480-282-6014 as marcompanies.com) lists X-B Ranch Lot C06 as a manufactured-home rental at $1,030, with a ShowMojo link for 5200 E Main Street Lot C06; Zillow's 2026-10-02 price is $1,030."
+      },
+      "evidence": "Zillow's latest Listed for rent for 5200 E Main St Lot C06 is 2026-09-04, 41 days before 2026-10-15. The availability page has 35 listing headings; 14 are manufactured-home rentals, and the rest are for-sale homes, RV lots, or a storage lot. 4555 W Tonto Rd Lot 167 listed 2026-03-19 (210 days) and was not used.",
+      "unknowns": "Not every manufactured-home lot on the availability page was dated on Zillow, so an undated lot between 42 and 69 days is possible. RV-lot rentals were not treated as homes."
+    },
+    {
+      "account_id": "c7a12d4e-7beb-4556-87c0-152ef20a0a58",
+      "domain": "galvanandgardner.com",
+      "name": "Galvan & Gardner",
+      "listing_model": "per-address",
+      "live_listings": 17,
+      "feed_url": "https://galvanandgardner.com/listings/",
+      "category": "with_days",
+      "listing": {
+        "name": "9462 Timberlake Loop",
+        "address_full": "9462 Timberlake Loop, Colorado Springs, CO 80927",
+        "days": 64,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-12",
+        "source_url": "https://www.zillow.com/homes/9462-Timberlake-Loop-Colorado-Springs,-CO-80927_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Galvan & Gardner listings archive page 2 shows 9462 Timberlake Loop as FOR RENT (Banning Lewis Ranch, 1,932 sq ft, $2,500), and the Zillow rental uses that same description."
+      },
+      "evidence": "Zillow's latest Listed for rent is 2026-08-12, 64 days before 2026-10-15. The archive has 17 FOR RENT homes across two pages. 305 E Arvada St #10 listed 2026-06-15 (122 days) and 2512 Obsidian Forest Vw listed 2026-05-29 (139 days) are still on the archive and were not used.",
+      "unknowns": "Zillow timed out twice for 2039 Chamberlin South, Colorado Springs, CO 80906; the firm's archive dates that post 2026-08-13, one day after Timberlake."
+    },
+    {
+      "account_id": "c8e958cf-5cbe-48d5-abe1-1364dc756ad8",
+      "domain": "roberthancockco.com",
+      "name": "Robert Hancock & Co",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://roberthancockco.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Barbaro studio at Pinhook Flats",
+        "address_full": "6440 Cedar Plaza, Omaha, NE 68106",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://pinhookflats.roberthancockco.com/availableunits.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Pinhook Flats is on Robert Hancock & Co's communities page, and its RentCafe subdomain lists the Barbaro 0-bed/1-bath floor plan with apartment #6349307 open to select."
+      },
+      "evidence": "Pinhook Flats at Aksarben Village shows one Barbaro studio (#6349307, 481 sq ft) and two Sea Biscuit 2-bed units open today. South Park's 2-bed/1.5-bath plan is also marked Available. This is an apartment-community operator, so there is no per-unit days figure.",
+      "unknowns": "The count of 4 is only the openings confirmed at Pinhook Flats and South Park. Other Robert Hancock communities were not fully inventoried."
+    },
+    {
+      "account_id": "dcc0d435-e719-4c39-8b2e-2edfc88cd7dd",
+      "domain": "leaseaz.com",
+      "name": "Service Star Realty",
+      "listing_model": "per-address",
+      "live_listings": 68,
+      "feed_url": "https://www.leaseaz.com/phoenix-homes-for-rent",
+      "category": "no_days",
+      "listing": {
+        "name": "1141 W Diamondback Dr",
+        "address_full": "1141 W Diamondback Dr, Chandler, AZ 85286",
+        "days": 6,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-09",
+        "source_url": "https://www.zillow.com/homes/1141-W-Diamondback-Dr-Chandler,-AZ-85286_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "leaseaz.com lists 1141 W Diamondback Dr at $2,499 under Service Star Realty, and the Zillow rental repeats that Service Star description, including property manager Michele Filener at LeaseAZ.com."
+      },
+      "evidence": "The homes-for-rent index has 68 address lines across four pages. Zillow's latest Listed for rent for 1141 W Diamondback Dr is 2026-10-09, 6 days before 2026-10-15, under the 30-day floor. Two other feed homes were newer: 2514 E Pebble Beach Dr listed 2026-10-13 and 3834 S 84th Ln listed 2026-10-14.",
+      "unknowns": "Only three of the 68 listings were dated. No 30-69 day listing was found in that sample, and the index is not ordered by age."
+    }
+  ]
+}

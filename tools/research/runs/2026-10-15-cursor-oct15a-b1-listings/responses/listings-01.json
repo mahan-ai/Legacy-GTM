@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "698771ff-0f90-4a32-bb32-b1d5c69c7e76",
+      "domain": "columbiares.com",
+      "name": "Columbia Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.columbiares.com/search-apartments/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Columbia Residential's search page is a directory of mixed-income and senior communities, not a vacancy list. The only availability page found is a site-based waitlist notice at https://www.columbiares.com/waitlist/.",
+      "unknowns": "Individual community pages were not all opened; no unit-level vacancy was found."
+    },
+    {
+      "account_id": "72adab02-dac3-4e63-afe7-31f4e2e73e18",
+      "domain": "henwebb.com",
+      "name": "Hendersen-Webb, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.aptrent.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Kings Mill Apartments and Townhomes",
+        "address_full": "1460 E Hadwick Drive, Essex, MD 21221",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartmentfinder.com/Maryland/Essex-Apartments/Kings-Mill-Apartments-And-Townhomes-Apartments-0kh3lv0",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Kings Mill Apartments and Townhomes is a featured community on Hendersen-Webb's site aptrent.com (henwebb.com did not load). Apartment Finder lists a 1-bedroom as Available Now."
+      },
+      "evidence": "aptrent.com features Kings Mill at 1460 E Hadwick Drive, Essex, MD 21221. Apartment Finder, last updated 5 days ago, shows a 1-bedroom available now. The firm's floor-plan page lists 1-bedroom rents but the availability cells did not render.",
+      "unknowns": "henwebb.com resolved but did not respond; the live site is aptrent.com. No days-on-market figure. Full portfolio vacancy count not taken."
+    },
+    {
+      "account_id": "9322d0c1-6fb3-462c-85a6-70433306e2b7",
+      "domain": "smsiliving.com",
+      "name": "Summit Management Services, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://summitmanagementliving.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at The Estates at Legends",
+        "address_full": "2354 Mosteller Estate Ave SE, Hickory, NC 28602",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.estatesatlegends.com/floor-plans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Estates at Legends contact page uses estates@smsiliving.com, and its RentCafe floor-plan page footer reads Summit Management Services, Inc. The community is listed on summitmanagementliving.com."
+      },
+      "evidence": "smsiliving.com did not load; the firm site is summitmanagementliving.com. The Estates at Legends floor-plan page offers 1-, 2-, and 3-bedroom apartments, and the 2026 RentCafe leasing page is branded Summit Management Services, Inc.",
+      "unknowns": "The RentCafe floor-plan extract did not include unit rows, so a specific vacant unit number was not confirmed. smsiliving.com itself timed out."
+    },
+    {
+      "account_id": "9dcd6df6-e4b8-49d7-89c1-762ff0a07a70",
+      "domain": "haleyres.com",
+      "name": "Haley Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 9,
+      "feed_url": "https://haleyres.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 10-527 at Ashbrooke",
+        "address_full": "415 NE Delaware Ave, Ankeny, IA 50021",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.realtor.com/rentals/details/415-NE-Delaware-Ave_Ankeny_IA_50021_M77085-03618",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "Realtor.com listing for Ashbrooke says Managed By Haley Residential and was last verified today. Haley Residential is the firm behind haleyres.com."
+      },
+      "evidence": "Realtor.com shows Ashbrooke at 415 NE Delaware Ave, Ankeny, IA, managed by Haley Residential, with unit 10-527 (Magnolia 2-bed) available on Oct 30, plus other floor plans with units available. haleyres.com did not load from this network.",
+      "unknowns": "haleyres.com timed out, so the unit was not seen on the firm's own RentCafe domain. The count of 9 is only the Ashbrooke units shown, not the full portfolio. A cached Creekside Landing RentCafe URL with a 1/31/2025 move-in date was not used."
+    },
+    {
+      "account_id": "a115f1e5-0a0b-4f95-acfc-27a4d7badcca",
+      "domain": "dunlap-magee.com",
+      "name": "Dunlap & Magee Property Management Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://www.dunlap-magee.com/ourproperties.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 207 at Mesa Artspace Lofts",
+        "address_full": "155 South Hibbert, Mesa, AZ 85210",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentcafe.com/housing/az/mesa/mesa-artspace-lofts/default.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Mesa Artspace Lofts, 155 South Hibbert, Mesa, AZ 85210, is the community on Dunlap & Magee's properties page."
+      },
+      "evidence": "RentCafe's Mesa Artspace Lofts page, updated today, shows unit 207, a 1-bedroom, at $735 available Now, and unit 318 available Jun 21 with no year. The community is listed on dunlap-magee.com/ourproperties.aspx.",
+      "unknowns": "The page marks the community income-restricted. Unit 318's Jun 21 date has no year. The properties page extract showed only this community."
+    }
+  ]
+}

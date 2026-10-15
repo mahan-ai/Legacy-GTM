@@ -1,0 +1,105 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "5b813e12-5304-4dfd-b6e9-0c6ddf770cf5",
+      "domain": "fourstarrealty.com",
+      "name": "Four Star Realty",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://fourstarrealty.com/apartment-search/",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Baker Flats",
+        "address_full": "Baker Flats, Denver, CO",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://bakerflats.fourstardenver.com/floorplans.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Baker Flats floor-plan page is on fourstardenver.com and the footer names Four Star Realty & Property Management."
+      },
+      "evidence": "Baker Flats floor plans show a studio, 1 bath, 350 sq ft, rent $875 to $995, with Availability 4 Available. The community page is branded Four Star Realty.",
+      "unknowns": "fourstarrealty.com returned 403, so the corporate search page was not read. The studio page does not give a street address; 156 W Ellsworth Ave is the Four Star office in the footer and was not used as the property address. The count of 4 is this floor plan only."
+    },
+    {
+      "account_id": "5d86e394-637c-4237-949a-bdeb6444aca3",
+      "domain": "lhp.net",
+      "name": "LHP Capital, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.lhp.net/our-communities/property-search/",
+      "category": "none",
+      "listing": null,
+      "evidence": "LHP Property Management's property search is a directory of LIHTC and Section 8 communities with manager emails and phones. It says to contact the property to apply and does not list a vacant unit.",
+      "unknowns": "Individual property sites were not opened for a current vacancy."
+    },
+    {
+      "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+      "domain": "platinumrentalproperty.com",
+      "name": "Platinum Property Management Services, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 44,
+      "feed_url": "https://platinumpmsvcs.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1823 Broadway St",
+        "address_full": "1823 Broadway St, Decatur, GA 30035",
+        "days": 68,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-08",
+        "source_url": "https://www.zillow.com/homes/1823-Broadway-St-Decatur,-GA-30035_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "1823 Broadway St, Decatur, GA 30035 is on the Platinum AppFolio feed, and the firm's site lists it at $1,699, matching Zillow's latest rent."
+      },
+      "evidence": "Zillow price history for 1823 Broadway St, Decatur, GA 30035 shows the latest Listed for rent on 8/8/2026 at $1,799, then a price change to $1,699 on 10/12/2026. Today 2026-10-15 minus 2026-08-08 is 68 days. The address is one of 44 listings on platinumpmsvcs.appfolio.com/listings. Older feed listings such as 4730 Parks Rd (listed 6/11/2026) and 5687 Windfall Ln (listed 2/26/2026) are past 70 days and were not used.",
+      "unknowns": "A few AppFolio addresses, including 326 Nelson St SW #308 and 1344 Bexley Pl NW #10, did not open a Zillow rental price history. 7115 Red Fox Ln has price changes back to 7/15/2026 with the listed-for-rent row behind Show more, so it was treated as 70+ days."
+    },
+    {
+      "account_id": "7b5f32d6-2953-4ef6-93b2-22ea3cfd9cb4",
+      "domain": "renturhome.com",
+      "name": "Pioneer Enterprises",
+      "listing_model": "per-address",
+      "live_listings": 11,
+      "feed_url": "https://renturhome.com/rental-search/",
+      "category": "no_days",
+      "listing": {
+        "name": "2102 N Charles St Unit 2",
+        "address_full": "2102 N Charles St Unit 2, Baltimore, MD 21218",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://renturhome.com/rental-search/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The address is on Pioneer Enterprises' rental search as 2102 N Charles St - Unit 2, Baltimore, MD 21218, 2 beds, 1 bath, available now."
+      },
+      "evidence": "The rental search lists 11 available addresses. HotPads shows Listed dates with no year for several of them, and those pages were published in 2026: 102 S Curley St Listed Jun 9, 517 N Rose St Listed Jun 9, 2221 E Preston St Listed May 19, 1332 Stevens Ave Listed May 21, 216 Charles St Listed May 7 (Zumper names Pioneer Enterprises), and 1211 N Calvert St Listed Apr 17. Those are past 70 days as of 2026-10-15, so they were not used. No Zillow rental price history or HotPads listed date was found for 2102 N Charles St Unit 2.",
+      "unknowns": "Zillow house pages for the dated addresses showed values, not rentals. 2 W 21st St units on the feed have N/A beds and were not used. Unit 2 at 2102 N Charles may be older than 70 days; that was not verified."
+    },
+    {
+      "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+      "domain": "keyrenterdenver.com",
+      "name": "Keyrenter Denver",
+      "listing_model": "mixed",
+      "live_listings": 1,
+      "feed_url": "https://keyrenterdenver.com/rental-search/",
+      "category": "with_days",
+      "listing": {
+        "name": "58 S Emerson St",
+        "address_full": "58 S Emerson St, Denver, CO 80209",
+        "days": 42,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-03",
+        "source_url": "https://www.zillow.com/homedetails/58-S-Emerson-St-Denver-CO-80209/13347188_zpid/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "The Zillow rental description says Keyrenter Denver processes applications and refers to Keyrenter's application criteria. The page city is Denver, CO 80209."
+      },
+      "evidence": "Zillow price history for 58 S Emerson St, Denver, CO 80209, a 3-bed house for rent, shows the latest Listed for rent on 9/3/2026 at $3,931, then a price change to $3,831 on 9/14/2026. Today 2026-10-15 minus 2026-09-03 is 42 days.",
+      "unknowns": "keyrenterdenver.com/rental-search/ did not render address listings, so this house was not seen on the firm's own page. The live_listings count is this confirmed home only. Other Keyrenter Denver multifamily listings (9850 E Girard Ave, 4923 King St) were not dated."
+    }
+  ]
+}
