@@ -427,3 +427,61 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-15T19:13:47Z] find done; commit: committed and pushed to main
 
 $ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct15a-find.txt --apply   [2026-10-15T19:13:47Z]
+100 accounts, missing [], people 891, accounts rows 94, team-page facts 61, finder spend $5.32
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    891 rows -> 886 kept, 5 dropped
+           team-page emails: 61 matched of 61 facts (2026-10-15-cursor-oct15a-site-email-facts.json)
+                  5  not_a_person
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  [preload] indexing companies
+  [preload] indexing people
+  [preload] indexed 30515 domains, 42254 emails, 37418 linkedin urls
+  ...resolved 250/886
+  ...resolved 500/886
+  ...resolved 750/886
+
+2 MATCH    886 people -> 885 matched, 0 new, 1 review
+                 60  matched_linkedin
+                  6  matched_name_company
+
+3 ENRICH   886/886 person rows classified
+                711  lookup table — no model call
+                175  model tail (qwen/qwen3.7-flash), 175 sent
+
+4 SCREEN   883 eligible, 3 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+                  2  next_eligible 2027-01-13
+                  2  enrollment contacted 0d ago
+                  1  next_eligible 2027-01-10
+                  1  enrollment contacted 3d ago
+
+5 WRITE    companies  0 created, 872 updated, 14 unchanged
+           people     819 created, 56 updated, 10 unchanged, 1 skipped (review)
+           blank fields that would be filled:
+                872  source_list
+                 56  persona
+                 56  bench
+                 55  job_title
+                 55  seniority
+                 55  role_type
+           team-page emails banked Unknown: 47, skipped {'record_has_email': 9, 'owned_by_other': 5}
+
+6 QUEUE    0 queued, 0 already there, 3 suppressed
+
+7 STAMP    94 accounts, 94 stamped people_found_at = 2026-10-15
+           in the same PUT: 2 company names, 1 company LinkedIn pages (C10), 1 binned (icp_status Unreachable); 0 not written, Attio changed after the finder read it
+             binned          68936869-50dc-4941-96b0-084f73862669 icp_status - -> Unreachable
+             name            7bc3df69-38df-4d52-b504-a96d97fdc370 jwbcompanies.com -> JWB Real Estate Capital
+             linkedin        c7ad3265-d591-4ed5-a9a4-a8c49ac00890 https://www.linkedin.com/company/silbert-realty-and-management-company-inc. -> https://www.linkedin.com/company/silbert-realty-and-management-company-inc
+             name            b2b2f2ba-9b40-48da-9d48-7b8c5e0bb75a themomentumgroup.co.uk -> The Momentum Group
+
+run report: /workspace/tools/ingest/runs/2026-10-15-cursor-oct15a-bank.json
+ledger: balanced — 891 rows in, 0 queued, 892 stopped with a reason
+batch_log: 54 rows (49 batches, 9 days) written to Batches!A1:Y55
+batch_log: Daily: 15 days; totals People contacted 1362, Emails sent 1305, Accounts used 1014, Accounts selected 897, People found 6103, Contacted at searched accounts 1230, New conversations 7; reached to date 714, In-ICP 1708, never picked 429; written to Daily!A1:M16 + Daily!O1:O2
+[exit 0]
