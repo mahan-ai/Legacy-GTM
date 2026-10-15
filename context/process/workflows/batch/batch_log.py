@@ -52,7 +52,7 @@ from tools.planner import sheet as sh  # noqa: E402
 from tools.planner.models import SHEET_CHANNEL_ROWS, SHEET_LANE_ROWS  # noqa: E402
 
 TAB = sh.BATCHES_TAB
-TAB_RANGE = f'{TAB}!A1:U5000'
+TAB_RANGE = f'{TAB}!A1:V5000'
 MONTHS = ['Oct 2026', 'Nov 2026', 'Dec 2026']
 MONTH_RANGE = "'{tab}'!A1:BM20"
 LANE_SCAN_ROWS = range(3, 21)                # lane rows found by label; totals are not lanes
@@ -73,16 +73,42 @@ INDEX_PATH = 'context/history/batch-index.jsonl'
 OTHER, ADJUST = 'Other (not a batch)', 'Adjustment'
 OTHER_NOTE = 'referrals, chase, pre-batch sends'
 
+# 2026-10-15 (Luka: "33 in review and 38 in sent? i dont understand"): drafts written
+# are the personalised emails that went to his review; Sent is everything that went
+# out = the approved drafts (Podcast, Mentorship, Sales) + Content (template copy,
+# never reviewed) + LinkedIn. "Not sent" = picks that did not go out (reason in Note).
+# Lane columns stay L..S so the month-tab E formulas never move.
 HEADER = ['Date sent', 'Batch', 'System', 'Status', 'Updated', 'Accounts', 'People found', 'Picks',
-          'With email', 'In review', 'Sent', 'Podcast', 'Mentorship', 'Sales', 'Content',
-          'LI Podcast', 'LI Mentorship', 'LI Sales', 'LI Content', 'Spend $', 'Note']
+          'With email', 'Drafts written', 'Sent', 'Podcast', 'Mentorship', 'Sales', 'Content (template)',
+          'LI Podcast', 'LI Mentorship', 'LI Sales', 'LI Content', 'Not sent', 'Spend $', 'Note']
+WIDTH = len(HEADER)                           # 22: A..V
+LEGEND = [['How to read a row'],
+          ['Drafts written = personalised emails that went to your Attio review'],
+          ['Sent = approved drafts (Podcast + Mentorship + Sales) + Content (template, no review) + LinkedIn'],
+          ['Not sent = picks that did not go out: held at review or by the rules, or no email (see Note)'],
+          ['Executed (E) on the month tabs = these lane columns summed per day']]
 # lane key (writeback's models.lane_key form) -> Batches column letter
 LANE_COL = {'Email:podcast': 'L', 'Email:mentorship': 'M', 'Email:sales': 'N', 'Email:content': 'O',
             'LinkedIn:podcast': 'P', 'LinkedIn:mentorship': 'Q', 'LinkedIn:sales': 'R',
             'LinkedIn:content': 'S'}
 LANES = list(LANE_COL)
-COL_IDX = {c: ord(c) - 65 for c in 'ABCDEFGHIJKLMNOPQRSTU'}
+COL_IDX = {c: ord(c) - 65 for c in 'ABCDEFGHIJKLMNOPQRSTUV'}
 STAGES = ['Picked', 'Searching', 'Researching', 'In review']
+REVIEW_SENT_ANYWAY = ('not_personalized', 'not_email')   # template + LinkedIn picks: they go out
+HOLD_LABEL = {'no_email': 'no email', 'missing_variable': 'missing personal line'}
+
+
+def not_sent_note(not_sent: int, review_holds) -> str:
+    """'not sent 8: no email 2, missing personal line 1, held at pre-send check 5'.
+    The pre-send part is the rest: picks the review passed that dispatch or
+    the pre-send rules (a hold by Claude or Luka) kept back."""
+    parts = [f'{HOLD_LABEL.get(k, k.replace("_", " "))} {v}' for k, v in
+             sorted(review_holds.items(), key=lambda kv: -kv[1]) if v]
+    rest = not_sent - sum(review_holds.values())
+    if rest > 0:
+        parts.append(f'held at pre-send check {rest}')
+    return f'not sent {not_sent}: ' + ', '.join(parts) if parts and not_sent else (
+        'all sent' if not not_sent else f'not sent {not_sent}')
 
 
 # ------------------------------------------------------------------ helpers
@@ -401,18 +427,15 @@ def batch_numbers(root: str, b: dict) -> dict:
         stage = 'Picked'
 
     notes = []
+    # Review stops that are NOT holds: content picks go out as template copy
+    # (not_personalized) and LinkedIn picks go to the engine (not_email). Luka
+    # 2026-10-15 read "review held 10 not personalized" as 10 people held.
     stops = rev.get('by_reason') or {}
-    if stops:
-        notes.append('review held ' + ', '.join(
-            f'{n} {k.split(":")[-1].replace("_", " ")}' for k, n in sorted(stops.items(), key=lambda kv: -kv[1]) if n))
+    review_holds = collections.Counter({k.split(':')[-1]: v for k, v in stops.items()
+                                        if v and k.split(':')[-1] not in REVIEW_SENT_ANYWAY})
     applied = [p for p in dispatches if 'dry' not in p.rsplit('/', 1)[-1]]
     dry = [p for p in dispatches if p not in applied]
     disp = _preferred(applied, j) or _preferred(dispatches, j)
-    rep = (disp or {}).get('report') or {}
-    held = {k[5:].replace('_', ' '): v for k, v in rep.items() if k.startswith('held_') and _num(v)}
-    if held:   # with no applied report the holds are a dry run's: say so
-        notes.append(('dispatch held ' if applied else 'dry dispatch held ')
-                     + ', '.join(f'{v} {k}' for k, v in held.items()))
     if disp is not None and disp.get('balanced') is False:
         notes.append('dispatch report unbalanced')
     fail = _cursor_failure(root, [f for f in files if f.endswith('-cursor.log')])
@@ -442,6 +465,7 @@ def batch_numbers(root: str, b: dict) -> dict:
     newest = max(stamps) if stamps else max(b['files'].values()) if b['files'] else b['start']
     return {'accounts': accounts, 'people': people, 'picks': picks, 'with_email': with_email,
             'in_review': in_review, 'spend': spend, 'stage': stage, 'notes': notes, 'failure': fail,
+            'review_holds': review_holds,
             'has_dispatch_report': bool(applied), 'allow': allow,
             'allow_at': allow_at, 'windows': windows,
             'newest': newest,
@@ -562,7 +586,7 @@ def parse_adjustments(rows) -> list[dict]:
     number does not parse raises AdjustmentRowError (never skipped)."""
     out = []
     for n, r in enumerate((rows or [])[1:], start=2):
-        r = list(r) + [''] * (21 - len(r))
+        r = list(r) + [''] * (WIDTH - len(r))
         if not _is_adjust(r[1]):
             continue
         d = _day(r[0])
@@ -577,7 +601,7 @@ def parse_adjustments(rows) -> list[dict]:
             if v:
                 lanes[k] = v
         if lanes:
-            out.append({'day': d, 'lanes': lanes, 'note': str(r[20]).strip()})
+            out.append({'day': d, 'lanes': lanes, 'note': str(r[WIDTH - 1]).strip()})
     return out
 
 
@@ -603,7 +627,7 @@ def tab_totals(rows, *, adjustments: bool) -> dict[date, collections.Counter]:
     """Per day the lane sums of the tab rows (with or without Adjustment rows)."""
     out = collections.defaultdict(collections.Counter)
     for r in (rows or [])[1:]:
-        r = list(r) + [''] * (21 - len(r))
+        r = list(r) + [''] * (WIDTH - len(r))
         d = _day(r[0])
         if d is None or (not adjustments and _is_adjust(r[1])):
             continue
@@ -631,6 +655,9 @@ def build_rows(batches, numbers, attributed, first_at, truth, adjustments, now: 
                 'in_review': n['in_review'], 'spend': n['spend']}
         notes = list(n['notes'])
         if days:
+            total = sum(sum(attributed[(b['batch'], d)].values()) for d in days)
+            if isinstance(n['picks'], int):
+                notes.insert(0, not_sent_note(max(0, n['picks'] - total), n.get('review_holds') or {}))
             if not n['has_dispatch_report']:
                 notes.append('no dispatch report, sent counts from Attio')
             for i, d in enumerate(days):
@@ -643,6 +670,9 @@ def build_rows(batches, numbers, attributed, first_at, truth, adjustments, now: 
             stopped = now.timestamp() - n['newest'] > 24 * 3600
             if stopped:
                 notes.insert(0, f"stopped at {n['stage']}")
+            rh = n.get('review_holds') or {}
+            if rh:
+                notes.append('review held ' + ', '.join(f'{HOLD_LABEL.get(k, k)} {v}' for k, v in rh.items()))
             if n['failure']:
                 notes.append(n['failure'])
             row = dict(base)
@@ -669,8 +699,16 @@ def _cell(v):
     return '' if v is None else v
 
 
+def _not_sent(r) -> int | str:
+    """Picks that did not go out, on a batch's first sent row only."""
+    lanes, picks = r.get('lanes'), r.get('picks')
+    if lanes is None or not isinstance(picks, int) or r.get('batch', '').endswith('(cont.)'):
+        return ''
+    return max(0, picks - sum(lanes.values()))
+
+
 def render(rows) -> list[list]:
-    """Header + one list per row, exactly A..U. Dates go out as ISO strings
+    """Header + one list per row, exactly A..V. Dates go out as ISO strings
     (USER_ENTERED turns them into real dates, so SUMIFS on DATE() matches);
     Updated is forced to text ("'18:20") so the sheet never re-reads it as a time."""
     out = [list(HEADER)]
@@ -683,19 +721,20 @@ def render(rows) -> list[list]:
             _cell(r.get('with_email')), _cell(r.get('in_review')),
             sum(lanes.values()) if lanes is not None else '',
             *[(lanes[k] or '') if lanes is not None else '' for k in LANES],
-            _cell(r.get('spend')), r.get('note') or '',
+            _not_sent(r), _cell(r.get('spend')), r.get('note') or '',
         ])
     return out
 
 
 def write_tab(client, values, existing_rows: int, apply: bool) -> str:
-    """One update of A1:U<n>, padded with blank rows down to the old length
+    """One update of A1:V<n>, padded with blank rows down to the old length
     so a row that disappeared never lingers below the new ones."""
     n = max(len(values), existing_rows)
-    padded = values + [[''] * 21 for _ in range(n - len(values))]
-    a1 = f'{TAB}!A1:U{n}'
+    padded = values + [[''] * WIDTH for _ in range(n - len(values))]
+    a1 = f'{TAB}!A1:V{n}'
     if apply:
         client.update(a1, padded)
+        client.update(f'{TAB}!X1:X{len(LEGEND)}', LEGEND)   # the how-to-read note beside the table
     return a1
 
 

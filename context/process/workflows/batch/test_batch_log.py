@@ -298,7 +298,7 @@ def test_statuses_and_numbers():
         res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}})))
         rows = by_batch(res['values'])
         check('header is exactly A..U', res['values'][0], bl.HEADER)
-        check('every row is 21 cells', {len(r) for r in res['values']}, {21})
+        check('every row is 22 cells', {len(r) for r in res['values']}, {22})
         check('Picked', rows['loop-t-b1'][3], 'Picked')
         check('Searching', rows['loop-t-b2'][3], 'Searching')
         check('Researching', rows['loop-t-b3'][3], 'Researching')
@@ -312,15 +312,18 @@ def test_statuses_and_numbers():
         check('people found = finder reports cost.people', rows['loop-t-b2'][6], 7)
         check('picks / with email from the final plan', rows['loop-t-b4'][7:9], [3, 2])
         check('in review = rendered', rows['loop-t-b4'][9], 2)
-        check('spend from batch-index when present', rows['loop-t-b5'][19], 1.23)
-        check('spend from run reports otherwise', rows['loop-t-b2'][19], 0.2)
+        check('spend from batch-index when present', rows['loop-t-b5'][20], 1.23)
+        check('spend from run reports otherwise', rows['loop-t-b2'][20], 0.2)
         check('unsent batch has no date and no Sent', (rows['loop-t-b1'][0], rows['loop-t-b1'][10]), ('', ''))
         check('Updated today is HH:MM (forced text)', rows['loop-t-b1'][4], "'11:00")
         check("Updated another day is 'Oct 13 10:00'", rows['cursor-t-b6'][4], "'Oct 13 10:00")
-        check('review stops in the note', rows['loop-t-b4'][20], 'review held 1 not personalized')
-        check('Stopped note names the stage and the failure', rows['cursor-t-b6'][20],
+        check('a template (not personalized) pick is not called held', rows['loop-t-b4'][21], '')
+        check('not-sent note explains every pick', bl.not_sent_note(8, collections.Counter(no_email=2, missing_variable=1)),
+              'not sent 8: no email 2, missing personal line 1, held at pre-send check 5')
+        check('nothing held', bl.not_sent_note(0, {}), 'all sent')
+        check('Stopped note names the stage and the failure', rows['cursor-t-b6'][21],
               'stopped at Picked; failed: AttioError 429')
-        check('dispatch holds in the note', rows['loop-t-b7'][20], 'dispatch held 2 preflight')
+        check('dispatch holds are not repeated in the note (Not sent explains them)', rows['loop-t-b7'][21], '')
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
@@ -337,15 +340,15 @@ def test_attribution_rows():
         check('b30-style batch (no dispatch report) gets Sent from enrollments',
               (b5[0], b5[10], b5[L['Email:sales']], b5[L['LinkedIn:podcast']]), ('2026-10-14', 2, 1, 1))
         check('LinkedIn li/... lands in LI Podcast', b5[bl.COL_IDX['P']], 1)
-        check('b30-style note says so', 'no dispatch report, sent counts from Attio' in b5[20], True)
+        check('b30-style note says so', 'no dispatch report, sent counts from Attio' in b5[21], True)
         b7, b7c = rows['loop-t-b7'], rows['loop-t-b7 (cont.)']
         check('across midnight: first row', (b7[0], b7[10], b7[L['Email:podcast']]), ('2026-10-14', 1, 1))
         check('across midnight: (cont.) row', (b7c[0], b7c[10], b7c[L['Email:content']]), ('2026-10-15', 1, 1))
-        check('(cont.) row carries only the sends', b7c[5:10] + [b7c[19]], [''] * 6)
+        check('(cont.) row carries only the sends', b7c[5:10] + [b7c[20]], [''] * 6)
         others = [r for r in v[1:] if r[1] == bl.OTHER]
         check('one Other row, the non-batch remainder only', [(r[0], r[10], r[L['Email:sales']]) for r in others],
               [('2026-10-14', 1, 1)])
-        check("Other row's System/Status/Note", others[0][2:4] + [others[0][20]], ['-', '-', bl.OTHER_NOTE])
+        check("Other row's System/Status/Note", others[0][2:4] + [others[0][21]], ['-', '-', bl.OTHER_NOTE])
         days = [r[0] for r in v[1:] if r[0]]
         check('chronological, oldest first', days, sorted(days))
         # a re-picked person counts once: the batch frozen last before the enrollment
@@ -389,14 +392,14 @@ def test_setup_seed_formulas_and_rerun():
         check('E 10-13 (all blank before) takes Attio, not seeded', sheet.value('Oct 2026', e_cell(13, 5)), 1)
         check('E for an empty day is 0', sheet.value('Oct 2026', e_cell(3, 4)), 0)
         adj_rows = [r for r in sheet.get(bl.TAB_RANGE)[1:] if r[1] == bl.ADJUST]
-        check('seeded Adjustment row note', [r[20] for r in adj_rows], ['kept from the sheet before 2026-10-15'])
+        check('seeded Adjustment row note', [r[21] for r in adj_rows], ['kept from the sheet before 2026-10-15'])
 
         tab1 = dict(sheet.tabs['Batches'])
         n1 = len(sheet.updates)
         out2, _ = quiet(bl.setup, apply=True, months=['Oct 2026'], seed=True, **kw(root, sheet, enr))
         check('rerun seeds nothing new', out2['seeds'], [])
         check('rerun leaves the tab identical', sheet.tabs['Batches'], tab1)
-        check('rerun writes the same 62 formula ranges + 1 tab update', len(sheet.updates) - n1, 63)
+        check('rerun writes the same 62 formula ranges + 1 tab update + 1 legend', len(sheet.updates) - n1, 64)
         check('rerun keeps E 10-14 Sales at 5', sheet.value('Oct 2026', e_cell(14, 5)), 5)
         mism, _ = quiet(bl.verify, ['2026-10-14', '2026-10-15'], **kw(root, sheet, enr))
         check('verify: clean after setup', mism, [])
@@ -420,7 +423,7 @@ def test_adjust_persists():
         res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
         adj = [r for r in res['values'][1:] if r[1] == bl.ADJUST]
         check('one Adjustment row kept after two more syncs',
-              [(r[0], r[bl.COL_IDX['N']], r[10], r[20]) for r in adj],
+              [(r[0], r[bl.COL_IDX['N']], r[10], r[21]) for r in adj],
               [('2026-10-14', -1, -1, 'paused before sending')])
         quiet(bl.setup, apply=True, months=['Oct 2026'], **kw(root, sheet))
         check('E 10-14 Sales = Attio 2 - 1 adjusted', sheet.value('Oct 2026', e_cell(14, 5)), 1)
@@ -557,8 +560,8 @@ def test_dry_dispatch_note():
           {'started': '2026-10-14T09:00:00Z', 'ended': '2026-10-14T09:01:00Z',
            'report': {'held_preflight': 6}}, mtime=datetime(2026, 10, 14, 10))
         res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}})))
-        check('note', by_batch(res['values'])['loop-t-b5'][20],
-              'dry dispatch held 6 preflight; no dispatch report, sent counts from Attio')
+        check('note', by_batch(res['values'])['loop-t-b5'][21],
+              'all sent; no dispatch report, sent counts from Attio')
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
@@ -588,7 +591,7 @@ class RacingSheet(FakeSheet):
             self.reads += 1
             if self.reads == 1 and self.row:
                 n = max([r for (r, _c) in self.tabs['Batches']] + [1]) + 1
-                FakeSheet.update(self, f'Batches!A{n}:U{n}', [self.row])
+                FakeSheet.update(self, f'Batches!A{n}:V{n}', [self.row])
         return out
 
 
@@ -597,11 +600,11 @@ def test_adjustments_never_lost():
     root = make_repo()
     try:
         row = ['2026-10-14', 'Adjustment', '-', '-', '', '', '', '', '', '', -2, '', '', -2, '', '', '', '', '', '',
-               'paused before sending']
+               '', 'paused before sending']
         sheet = RacingSheet({'Batches': {(1, 1): 'Date sent'}}, row=row)
         res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
         adj = [r for r in sheet.get(bl.TAB_RANGE)[1:] if r[1] == bl.ADJUST]
-        check('the row written mid-sync is still on the tab', [(r[0], r[13], r[20]) for r in adj],
+        check('the row written mid-sync is still on the tab', [(r[0], r[13], r[21]) for r in adj],
               [('2026-10-14', '-2', 'paused before sending')])
         res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
         check('...and is not doubled by the next sync',
