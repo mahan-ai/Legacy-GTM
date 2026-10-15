@@ -78,9 +78,10 @@ OTHER_NOTE = 'referrals, chase, pre-batch sends'
 # out = the approved drafts (Podcast, Mentorship, Sales) + Content (template copy,
 # never reviewed) + LinkedIn. "Not sent" = picks that did not go out (reason in Note).
 # Lane columns stay L..S so the month-tab E formulas never move.
+# Luka 2026-10-15: "put bench before sent".
 HEADER = ['Date sent', 'Batch', 'System', 'Status', 'Updated', 'Accounts', 'People found', 'Picks',
-          'With email', 'Drafts written', 'Sent', 'Podcast', 'Mentorship', 'Sales', 'Content (template)',
-          'LI Podcast', 'LI Mentorship', 'LI Sales', 'LI Content', 'Not sent', 'Bench', 'Spend $', 'Note']
+          'With email', 'Drafts written', 'Bench', 'Sent', 'Podcast', 'Mentorship', 'Sales', 'Content (template)',
+          'LI Podcast', 'LI Mentorship', 'LI Sales', 'LI Content', 'Not sent', 'Spend $', 'Note']
 WIDTH = len(HEADER)                           # 23: A..W
 LEGEND = [['How to read a row'],
           ['Drafts written = personalised emails that went to your Attio review'],
@@ -88,12 +89,31 @@ LEGEND = [['How to read a row'],
           ['Not sent = picks that did not go out: held at review or by the rules, or no email (see Note)'],
           ['Bench = target-role people found at these accounts but not picked this time (one per level per account per 21-day cycle); later sweeps pick them'],
           ['Executed (E) on the month tabs = these lane columns summed per day']]
-# lane key (writeback's models.lane_key form) -> Batches column letter
-LANE_COL = {'Email:podcast': 'L', 'Email:mentorship': 'M', 'Email:sales': 'N', 'Email:content': 'O',
-            'LinkedIn:podcast': 'P', 'LinkedIn:mentorship': 'Q', 'LinkedIn:sales': 'R',
-            'LinkedIn:content': 'S'}
+# lane key (writeback's models.lane_key form) -> its header, and from HEADER its
+# column letter. Rows already on the tab are read by their header names
+# (header_index), so moving a column never misreads a number; only the month-tab
+# E formulas then need `setup --apply` to point at the new letters.
+LANE_HEADER = {'Email:podcast': 'Podcast', 'Email:mentorship': 'Mentorship', 'Email:sales': 'Sales',
+               'Email:content': 'Content (template)', 'LinkedIn:podcast': 'LI Podcast',
+               'LinkedIn:mentorship': 'LI Mentorship', 'LinkedIn:sales': 'LI Sales', 'LinkedIn:content': 'LI Content'}
+OLD_NAMES = {'Content (template)': ('Content',)}          # headers before 2026-10-15
+LANE_COL = {k: chr(65 + HEADER.index(h)) for k, h in LANE_HEADER.items()}
 LANES = list(LANE_COL)
-COL_IDX = {c: ord(c) - 65 for c in 'ABCDEFGHIJKLMNOPQRSTUVW'}
+COL_IDX = {chr(65 + i): i for i in range(26)}
+
+
+def header_index(header_row) -> dict[str, int]:
+    """{column name: index} of a tab's row 1 (current names, plus the old ones);
+    falls back to HEADER's own positions when row 1 is missing or unreadable."""
+    names = [str(x).strip() for x in (header_row or [])]
+    idx = {n: i for i, n in enumerate(names) if n}
+    for new, olds in OLD_NAMES.items():
+        for o in olds:
+            if new not in idx and o in idx:
+                idx[new] = idx[o]
+    if not all(h in idx for h in ('Date sent', 'Batch', 'Note', *LANE_HEADER.values())):
+        return {h: i for i, h in enumerate(HEADER)}
+    return idx
 STAGES = ['Picked', 'Searching', 'Researching', 'In review']
 REVIEW_SENT_ANYWAY = ('not_personalized', 'not_email')   # template + LinkedIn picks: they go out
 HOLD_LABEL = {'no_email': 'no email', 'missing_variable': 'missing personal line'}
@@ -598,23 +618,25 @@ def parse_adjustments(rows) -> list[dict]:
     matched case- and space-insensitively; a row whose date or any lane
     number does not parse raises AdjustmentRowError (never skipped)."""
     out = []
+    hi = header_index((rows or [[]])[0] if rows else [])
+    width = max(hi.values()) + 1
     for n, r in enumerate((rows or [])[1:], start=2):
-        r = list(r) + [''] * (WIDTH - len(r))
-        if not _is_adjust(r[1]):
+        r = list(r) + [''] * (width - len(r))
+        if not _is_adjust(r[hi['Batch']]):
             continue
-        d = _day(r[0])
+        d = _day(r[hi['Date sent']])
         if d is None:
-            raise AdjustmentRowError(f'{TAB} row {n}: Adjustment date {str(r[0])!r} does not parse '
+            raise AdjustmentRowError(f'{TAB} row {n}: Adjustment date {str(r[hi["Date sent"]])!r} does not parse '
                                      '(write it as YYYY-MM-DD)')
         lanes = collections.Counter()
-        for k, c in LANE_COL.items():
-            v = _strict_int(r[COL_IDX[c]])
+        for k, h in LANE_HEADER.items():
+            v = _strict_int(r[hi[h]])
             if v is None:
-                raise AdjustmentRowError(f'{TAB} row {n}: Adjustment {c} {str(r[COL_IDX[c]])!r} is not a number')
+                raise AdjustmentRowError(f'{TAB} row {n}: Adjustment {h} {str(r[hi[h]])!r} is not a number')
             if v:
                 lanes[k] = v
         if lanes:
-            out.append({'day': d, 'lanes': lanes, 'note': str(r[WIDTH - 1]).strip()})
+            out.append({'day': d, 'lanes': lanes, 'note': str(r[hi['Note']]).strip()})
     return out
 
 
@@ -639,13 +661,15 @@ def merge_adjustments(have: list[dict], latest: list[dict]) -> list[dict]:
 def tab_totals(rows, *, adjustments: bool) -> dict[date, collections.Counter]:
     """Per day the lane sums of the tab rows (with or without Adjustment rows)."""
     out = collections.defaultdict(collections.Counter)
+    hi = header_index((rows or [[]])[0] if rows else [])
+    width = max(hi.values()) + 1
     for r in (rows or [])[1:]:
-        r = list(r) + [''] * (WIDTH - len(r))
-        d = _day(r[0])
-        if d is None or (not adjustments and _is_adjust(r[1])):
+        r = list(r) + [''] * (width - len(r))
+        d = _day(r[hi['Date sent']])
+        if d is None or (not adjustments and _is_adjust(r[hi['Batch']])):
             continue
-        for k, c in LANE_COL.items():
-            out[d][k] += _int(r[COL_IDX[c]])
+        for k, h in LANE_HEADER.items():
+            out[d][k] += _int(r[hi[h]])
     return out
 
 
@@ -731,10 +755,10 @@ def render(rows) -> list[list]:
             r['day'].isoformat() if r.get('day') else '', r['batch'], r.get('system', ''), r.get('status', ''),
             f"'{r['updated']}" if r.get('updated') else '',
             _cell(r.get('accounts')), _cell(r.get('people')), _cell(r.get('picks')),
-            _cell(r.get('with_email')), _cell(r.get('in_review')),
+            _cell(r.get('with_email')), _cell(r.get('in_review')), _cell(r.get('bench')),
             sum(lanes.values()) if lanes is not None else '',
             *[(lanes[k] or '') if lanes is not None else '' for k in LANES],
-            _not_sent(r), _cell(r.get('bench')), _cell(r.get('spend')), r.get('note') or '',
+            _not_sent(r), _cell(r.get('spend')), r.get('note') or '',
         ])
     return out
 

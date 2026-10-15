@@ -314,7 +314,7 @@ def test_statuses_and_numbers():
         check('in review = rendered', rows['loop-t-b4'][9], 2)
         check('spend from batch-index when present', rows['loop-t-b5'][21], 1.23)
         check('spend from run reports otherwise', rows['loop-t-b2'][21], 0.2)
-        check('unsent batch has no date and no Sent', (rows['loop-t-b1'][0], rows['loop-t-b1'][10]), ('', ''))
+        check('unsent batch has no date and no Sent', (rows['loop-t-b1'][0], rows['loop-t-b1'][SENT]), ('', ''))
         check('Updated today is HH:MM (forced text)', rows['loop-t-b1'][4], "'11:00")
         check("Updated another day is 'Oct 13 10:00'", rows['cursor-t-b6'][4], "'Oct 13 10:00")
         check('a template (not personalized) pick is not called held', rows['loop-t-b4'][22], '')
@@ -338,15 +338,15 @@ def test_attribution_rows():
         L = {k: bl.COL_IDX[c] for k, c in bl.LANE_COL.items()}
         b5 = rows['loop-t-b5']
         check('b30-style batch (no dispatch report) gets Sent from enrollments',
-              (b5[0], b5[10], b5[L['Email:sales']], b5[L['LinkedIn:podcast']]), ('2026-10-14', 2, 1, 1))
-        check('LinkedIn li/... lands in LI Podcast', b5[bl.COL_IDX['P']], 1)
+              (b5[0], b5[SENT], b5[L['Email:sales']], b5[L['LinkedIn:podcast']]), ('2026-10-14', 2, 1, 1))
+        check('LinkedIn li/... lands in LI Podcast', b5[L['LinkedIn:podcast']], 1)
         check('b30-style note says so', 'no dispatch report, sent counts from Attio' in b5[22], True)
         b7, b7c = rows['loop-t-b7'], rows['loop-t-b7 (cont.)']
-        check('across midnight: first row', (b7[0], b7[10], b7[L['Email:podcast']]), ('2026-10-14', 1, 1))
-        check('across midnight: (cont.) row', (b7c[0], b7c[10], b7c[L['Email:content']]), ('2026-10-15', 1, 1))
+        check('across midnight: first row', (b7[0], b7[SENT], b7[L['Email:podcast']]), ('2026-10-14', 1, 1))
+        check('across midnight: (cont.) row', (b7c[0], b7c[SENT], b7c[L['Email:content']]), ('2026-10-15', 1, 1))
         check('(cont.) row carries only the sends', b7c[5:10] + [b7c[21]], [''] * 6)
         others = [r for r in v[1:] if r[1] == bl.OTHER]
-        check('one Other row, the non-batch remainder only', [(r[0], r[10], r[L['Email:sales']]) for r in others],
+        check('one Other row, the non-batch remainder only', [(r[0], r[SENT], r[L['Email:sales']]) for r in others],
               [('2026-10-14', 1, 1)])
         check("Other row's System/Status/Note", others[0][2:4] + [others[0][22]], ['-', '-', bl.OTHER_NOTE])
         days = [r[0] for r in v[1:] if r[0]]
@@ -423,7 +423,7 @@ def test_adjust_persists():
         res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
         adj = [r for r in res['values'][1:] if r[1] == bl.ADJUST]
         check('one Adjustment row kept after two more syncs',
-              [(r[0], r[bl.COL_IDX['N']], r[10], r[22]) for r in adj],
+              [(r[0], r[LI['Email:sales']], r[SENT], r[NOTE]) for r in adj],
               [('2026-10-14', -1, -1, 'paused before sending')])
         quiet(bl.setup, apply=True, months=['Oct 2026'], **kw(root, sheet))
         check('E 10-14 Sales = Attio 2 - 1 adjusted', sheet.value('Oct 2026', e_cell(14, 5)), 1)
@@ -478,12 +478,17 @@ def test_failures_and_interval():
         shutil.rmtree(root, ignore_errors=True)
 
 
+SENT = bl.HEADER.index('Sent')
+NOTE = bl.HEADER.index('Note')
+LI = {k: bl.COL_IDX[c] for k, c in bl.LANE_COL.items()}
+
+
 def test_dates_are_real_dates():
     print('the DATE() criterion only matches real dates')
     sheet = FakeSheet({'Batches': {}, 'X': {}})
     sheet.update('Batches!A1:B2', [['Date sent', 'n'], ['2026-10-14', 3]])
     sheet.update('Batches!A3:B3', [["'2026-10-14", 5]])   # a text date would be missed
-    sheet.update('X!A1', [[bl.e_formula(date(2026, 10, 14), 'Email:podcast').replace('!L:L', '!B:B')]])
+    sheet.update('X!A1', [[bl.e_formula(date(2026, 10, 14), 'Email:podcast').replace(f"!{bl.LANE_COL['Email:podcast']}:{bl.LANE_COL['Email:podcast']}", '!B:B')]])
     check('ISO written USER_ENTERED is a date, text is not', sheet.value('X', 'A1'), 3)
 
 
@@ -529,7 +534,7 @@ def test_same_rows_on_a_fresh_clone():
         check('every row identical on the clone', res2['values'], res1['values'])
         rows = by_batch(res1['values'])
         check('re-picked person credited to the batch whose dispatch was running (b8), not b9',
-              (rows['loop-t-b8'][10], rows['loop-t-b9'][10]), (1, ''))
+              (rows['loop-t-b8'][SENT], rows['loop-t-b9'][SENT]), (1, ''))
         check('Updated is the commit time, not the checkout time', rows['loop-t-b1'][4], "'Oct 14 23:00")
         ended = datetime.fromisoformat('2026-10-14T13:10:00+00:00').timestamp()
         check("Updated is a report's own ended time when it has one (not the later commit)",
@@ -572,7 +577,7 @@ def test_future_day_kept():
     try:
         more = enrollments() + [{'person': 'x7', 'day': date(2026, 10, 16), 'lane': 'Email:sales', 'at': 1}]
         res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}}), more))
-        others = [(r[0], r[10]) for r in res['values'][1:] if r[1] == bl.OTHER]
+        others = [(r[0], r[SENT]) for r in res['values'][1:] if r[1] == bl.OTHER]
         check('10-16 Other row present', ('2026-10-16', 1) in others, True)
     finally:
         shutil.rmtree(root, ignore_errors=True)
@@ -599,12 +604,13 @@ def test_adjustments_never_lost():
     print('adjustments: kept through a concurrent write, bad rows abort the sync')
     root = make_repo()
     try:
-        row = ['2026-10-14', 'Adjustment', '-', '-', '', '', '', '', '', '', -2, '', '', -2, '', '', '', '', '', '',
-               '', '', 'paused before sending']
+        row = [''] * len(bl.HEADER)
+        row[0], row[1], row[2], row[3] = '2026-10-14', 'Adjustment', '-', '-'
+        row[SENT], row[LI['Email:sales']], row[NOTE] = -2, -2, 'paused before sending'
         sheet = RacingSheet({'Batches': {(1, 1): 'Date sent'}}, row=row)
         res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
         adj = [r for r in sheet.get(bl.TAB_RANGE)[1:] if r[1] == bl.ADJUST]
-        check('the row written mid-sync is still on the tab', [(r[0], r[13], r[22]) for r in adj],
+        check('the row written mid-sync is still on the tab', [(r[0], r[LI['Email:sales']], r[NOTE]) for r in adj],
               [('2026-10-14', '-2', 'paused before sending')])
         res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
         check('...and is not doubled by the next sync',
@@ -613,12 +619,12 @@ def test_adjustments_never_lost():
         def tab_with(r):
             return FakeSheet({'Batches': {(1, 1): 'Date sent', **{(2, c + 1): v for c, v in enumerate(r) if v != ''}}})
         ok = list(row)
-        ok[1], ok[13], ok[10] = ' adjustment ', '(2)', ''
+        ok[1], ok[LI['Email:sales']], ok[SENT] = ' adjustment ', '(2)', ''
         sheet = tab_with(ok)
         res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
         check("' adjustment ' and '(2)' read as an Adjustment of -2", [dict(a['lanes']) for a in res['adjustments']],
               [{'Email:sales': -2}])
-        ok[13] = '−2'
+        ok[LI['Email:sales']] = '−2'
         res, _ = quiet(bl.sync, apply=True, **kw(root, tab_with(ok)))
         check('a typographic minus reads -2', [dict(a['lanes']) for a in res['adjustments']], [{'Email:sales': -2}])
 
@@ -631,7 +637,7 @@ def test_adjustments_never_lost():
               (False, 0))
         check('...and says which row', 'row 2' in out and 'Oct 14' in out, True)
         bad = list(row)
-        bad[13] = 'two'
+        bad[LI['Email:sales']] = 'two'
         try:
             quiet(bl.sync, apply=True, strict=True, **kw(root, tab_with(bad)))
             check('unparseable lane value raises under strict', False, True)
