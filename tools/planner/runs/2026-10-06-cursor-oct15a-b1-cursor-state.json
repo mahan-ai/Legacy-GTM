@@ -64,11 +64,11 @@
  "next": "contact",
  "current": "contact",
  "contact": {
-  "rounds": 1,
-  "rounds_attempted": 1,
-  "spend": 0.7182,
-  "found": 27,
-  "failed": 25,
+  "rounds": 2,
+  "rounds_attempted": 2,
+  "spend": 0.9716,
+  "found": 32,
+  "failed": 39,
   "by_round": [
    {
     "round": 1,
@@ -83,17 +83,31 @@
      "catch_all_cap": 0,
      "api_error": 0
     }
+   },
+   {
+    "round": 2,
+    "picks": 19,
+    "cap": 1.28,
+    "spend": 0.2534,
+    "outcomes": {
+     "found_verified": 5,
+     "found_catch_all": 0,
+     "not_found": 11,
+     "invalid": 3,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
    }
   ],
   "notes": [],
-  "replanned": 1,
+  "replanned": 2,
   "f1_done": true,
-  "round_started": 2,
-  "round_started_at": "2026-10-15T20:13:22Z"
+  "round_started": 3,
+  "round_started_at": "2026-10-15T20:23:25Z"
  },
  "summary": {},
  "created": "2026-10-15T18:36:58Z",
- "updated": "2026-10-15T20:13:22Z",
+ "updated": "2026-10-15T20:23:25Z",
  "p2_picks": 63,
  "presence_facts": "tools/finder/runs/2026-10-15-cursor-oct15a-b1-presence-presence-facts.json"
 }
