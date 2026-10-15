@@ -68,11 +68,60 @@ the finder refuses a reused one.
 | 6 | Luka reviews in Attio | — | his time | — |
 | 7 | Approve all drafts | `python3 context/process/workflows/batch/approve_drafts.py $PD $L-b21 $L-b22 ... --apply` | 2 min | one job |
 | 8 | Dispatch | `context/process/workflows/batch/dispatch.sh $PD $L-b21 $L-b22 ...` (background) | 5–15 min per batch | **sequential only** |
-| 9 | Executed numbers (email + LinkedIn) | `python3 context/process/workflows/batch/writeback.py <today> --apply` | 1 min | — |
+| 9 | Check executed numbers (email + LinkedIn) | `python3 context/process/workflows/batch/writeback.py <today> --apply` | 2 min | — |
 
 Load secrets first in every shell (`set -a && . ./.env && set +a`) and set
 `PYTHONPATH=.` for the python scripts. Run every step without `--apply`
 first when anything about it is new. Each script prints what it would do.
+
+### The Batches tab (since 2026-10-15)
+
+**Go-live order (once, on the laptop, the same day; nothing dispatches in
+between):**
+
+1. Every machine pulls the new `writeback.py` first: laptop, box, Cursor
+   image. An old checkout's writeback writes E values with force and
+   would overwrite the formulas.
+2. `batch_log.py setup --seed-adjustments` (dry): read the seeds it
+   prints. Then the same with `--apply`. It creates the tab, keeps every
+   past day's E as it is (Adjustment rows, up to `--seed-through`,
+   default 2026-10-14) and turns the E cells into formulas.
+3. `batch_log.py verify`: must print `0 mismatch(es)`.
+4. Then commit, push, and dispatch again.
+
+Until step 2 has run, `writeback.py --apply` falls back to writing E the
+old way and prints a WARNING saying so; any `--adjust` it applied is
+printed as a `batch_log.py adjust` command to re-run after setup.
+Seeding never keeps a difference after `--seed-through`: there it is a
+writeback that never ran (stale E), not a correction.
+
+- The planner sheet has a **Batches** tab: one row per batch per day sent,
+  oldest first. Status, accounts, people found, picks, drafts in review,
+  sent per lane, spend, and a one-line note (holds, failures).
+- Sent numbers come from Attio enrollments, never from dispatch reports
+  (10-14 b30 sent with no report). Sends that are not a batch's (referrals,
+  chase) land on an "Other (not a batch)" row for that day.
+- **It updates itself.** pick.py, bank.py, linkedin_approve_queue.py,
+  approve_drafts.py and dispatch.sh each sync it after an `--apply` step
+  (`context/process/workflows/batch/batch_log.py sync --apply`). A failed
+  sync prints one `batch_log:` line and never fails the step.
+- **The month tabs' E cells are formulas** that add up the Batches tab per
+  day and lane. Nobody writes an E value any more, writeback.py included
+  (a value would overwrite the formula). P stays Luka's.
+- A manual correction is an Adjustment row, kept on every sync:
+  `writeback.py <day> --adjust Email:content=-2 --apply`, or
+  `batch_log.py adjust --day <day> --lane Email:content --n -2 --note '...' --apply`.
+- Check it any time, read-only: `batch_log.py verify --day <day>`. It
+  exits 1 on any mismatch, and also when it could not read a tab or a
+  recorded adjustment is missing from the tab (never a silent OK).
+- **writeback.py exits 1 on a mismatch:** report the printed lines
+  verbatim. Never fix it by typing an E value: E is a formula.
+- **A lane row added later** (Nov/Dec have no LinkedIn block yet): run
+  `batch_log.py setup --apply --month 'Nov 2026'` again, or its E stays a
+  plain value nothing updates.
+- The tab is the same on every machine: committed run files are timed
+  by their commit, sends are credited by the dispatch reports' own
+  timestamps, and times print in UK time.
 
 ### Step 1 — pick
 
@@ -173,13 +222,20 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
 - Read each report's `pushed` and held counts. Normal values:
   - `picks_not_in_queue`: picks with no email.
   - `held_review`: Luka held them.
-- Then run `writeback.py <today> --apply`. It writes the executed (E) numbers
-  on the planner sheet, for email and LinkedIn lanes.
+- Then run `writeback.py <today> --apply`. It never writes E (E is
+  formulas over the Batches tab). It records any `--adjust`, syncs the
+  Batches tab from Attio, and verifies E per lane against Attio. It prints
+  E next to Attio for each lane, and exits 1 on a mismatch.
   - **Run it after every dispatch.** Each batch plans against P minus E. On
     10-09 LinkedIn E stayed blank, so every batch saw all 12 LinkedIn slots
     as free: 61 picks were taken against a plan of 12.
   - Anyone dispatched and then paused before sending gets subtracted with
-    `--adjust Email:content=-2`.
+    `--adjust Email:content=-2`. It becomes an Adjustment row. A re-run
+    skips an adjustment already recorded for that day and lane.
+  - `python3 -m tools.planner writeback ... --apply` (and
+    `dispatch execute --planner-run`) no longer write E: once the Batches
+    tab exists, `sheet.write_executed` refuses every lane
+    (`writeback:e_is_formula`).
 - Commit the run artifacts (`tools/*/runs/` files of this round) and push.
 
 ## What runs in parallel, and where the time goes
@@ -192,7 +248,7 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
                                      └─ b24 workflow ──────┘
  2:10                                   LinkedIn queue → Luka review → approve
  2:30                                   dispatch b21 → b22 → b23 → b24 (sequential)
- 3:10                                   E write-back, commit, push
+ 3:10                                   E check (writeback.py), commit, push
 ```
 
 Per batch on 10-09 (minutes): listings 4–93 (median ~52), contact 18–58,
@@ -252,5 +308,6 @@ openers 17–24, find 2–15, bank 7–18. Listings and contact are the long pol
 | Bank, dispatch reports | `tools/ingest/runs/` |
 | Research state (listings, openers, hooks) | `tools/research/runs/<today>-<batch>-*/` |
 | One row per batch (numbers, minutes, spend) | `context/history/batch-index.jsonl` |
+| The Batches tab (sync, setup, adjust, verify) | `context/process/workflows/batch/batch_log.py`; last sync `tools/planner/runs/batch-log-last.json` |
 | KPI baselines | `context/history/outbound-kpis.md` |
 | What changed 10-08/09 | `context/history/changes-2026-10-08-09.md` |

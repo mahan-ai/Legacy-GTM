@@ -402,6 +402,46 @@ def test_run_offline_attio_and_slack() -> None:
         shutil.rmtree(root, ignore_errors=True)
 
 
+def test_batches_tab_verify() -> None:
+    """batch_log.verify over yesterday and today: a mismatch is one red flag,
+    a failure to read the sheet is 'batches tab not verified', never a crash."""
+    seen = []
+
+    def mism(days):
+        seen.append(days)
+        return [{'kind': 'month_e', 'day': '2026-10-09', 'lane': 'Email:sales', 'cell': 'C5', 'sheet': 40,
+                 'expected': 42, 'truth': 42, 'adjust': 0},
+                {'kind': 'tab', 'day': '2026-10-09', 'lane': 'Email:sales', 'tab': 41, 'truth': 42}]
+
+    def boom(days):
+        raise RuntimeError('gsheets get failed')
+    flags, err = dr.batches_tab_flags('.', date(2026, 10, 9), mism)
+    check('verify asked for yesterday and today', seen == [[date(2026, 10, 8), date(2026, 10, 9)]])
+    check('one red flag naming both mismatches', len(flags) == 1 and '2 mismatch(es)' in flags[0]
+          and 'Email:sales E 40 (want 42)' in flags[0] and 'tab 41 vs Attio 42' in flags[0] and err is None)
+    flags, err = dr.batches_tab_flags('.', date(2026, 10, 9), boom)
+    check('a failure is reported, not raised', flags == [] and err.startswith('batches tab not verified')
+          and 'gsheets get failed' in err)
+    check('clean: nothing', dr.batches_tab_flags('.', date(2026, 10, 9), lambda days: []) == ([], None))
+    unread = [{'kind': 'unread', 'what': 'Oct 2026', 'reason': 'helper missing'},
+              {'kind': 'adjust_missing', 'day': '2026-10-09', 'lane': 'Email:content=-2', 'note': 'x', 'missing': 1}]
+    flags, err = dr.batches_tab_flags('.', date(2026, 10, 9), lambda days: unread)
+    check('an unread tab and a lost adjustment are red flags, in words',
+          len(flags) == 1 and 'Oct 2026 not read: helper missing' in flags[0]
+          and '2026-10-09 adjustment Email:content=-2 missing from the Batches tab' in flags[0])
+    root = tempfile.mkdtemp()
+    try:
+        check('no batch_log.py under root: not verified', dr.batches_tab_flags(root, date(2026, 10, 9))
+              == ([], 'batches tab not verified (no batch_log.py)'))
+        rv = dr.build(date(2026, 10, 9), root=root, env={}, now=NOW, live=False, batch_verify=mism)
+        check('build puts the flag in red_flags', any(f.startswith('Batches tab: 2 mismatch') for f in rv['red_flags']))
+        rv = dr.build(date(2026, 10, 9), root=root, env={}, now=NOW, live=False, batch_verify=boom)
+        check('build records the failure under errors', rv['errors'].get('batches_tab', '').startswith(
+            'batches tab not verified'))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def run_all() -> int:
     tests = [v for k, v in sorted(globals().items()) if k.startswith('test_') and callable(v)]
     for t in tests:

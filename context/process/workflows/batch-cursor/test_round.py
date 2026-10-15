@@ -279,6 +279,11 @@ json.dump({}, open(os.path.join(ROOT, f'tools/ingest/runs/{DAY}-{label}-bank.jso
 
 FAKE_SWEEP = COMMON + "log('sweep')\n"
 
+FAKE_BATCH_LOG = COMMON + r'''
+log('batch_log ' + ' '.join(sys.argv[1:]))
+sys.exit(SC.get('batch_log_exit', 0))
+'''
+
 
 def make_root(scenario: dict | None = None) -> str:
     root = tempfile.mkdtemp(prefix='round-test-')
@@ -289,6 +294,7 @@ def make_root(scenario: dict | None = None) -> str:
              'tools/ingest/sweep_completed.py': FAKE_SWEEP, 'tools/finder/__init__.py': '',
              'tools/finder/__main__.py': FAKE_FINDER, 'context/process/workflows/batch/pick.py': FAKE_PICK,
              'context/process/workflows/batch/bank.py': FAKE_BANK, 'fake_find.py': FAKE_FIND,
+             'context/process/workflows/batch/batch_log.py': FAKE_BATCH_LOG,
              'context/process/workflows/batch/find.sh': f'#!/bin/bash\nexec "{sys.executable}" "{root}/fake_find.py" "$@"\n',
              'scenario.json': json.dumps(scenario or {})}
     for rel, body in files.items():
@@ -855,6 +861,35 @@ def test_takeover_guard():
         check('a batch stage running on another VM just now: refused', (code, 'b2 contact running' in out), (1, True))
 
 
+def test_batches_tab_synced():
+    """The round keeps the Batches tab current itself: a sync after prepare's
+    pick and bank, one per completed stage seen by next (background,
+    --min-interval-s 300), and one when the round reaches review. A sync that
+    fails changes nothing in the round."""
+    with repo({'batch_log_exit': 1}) as (root, rp):
+        init(rp, 'b1,b2')
+        outs = drive(rp, root)
+        check('round still reaches the report with a failing sync', outs[-1][0], 4)
+        time.sleep(0.5)                      # the background syncs are detached
+        syncs = [x for x in calls(root) if x.startswith('batch_log ')]
+        throttled = 'batch_log sync --apply --quiet --min-interval-s 300'
+        check('every sync is the throttled one or the review one',
+              set(syncs) - {throttled, 'batch_log sync --apply --quiet --min-interval-s 0'}, set())
+        c = [x.split()[0] for x in calls(root) if x.split()[0] in ('pick', 'bank', 'batch_log')]
+        check('a sync right after pick and after bank', c[:4], ['pick', 'batch_log', 'bank', 'batch_log'])
+        check('stage completions synced too', len([x for x in syncs if x == throttled]) > 2, True)
+        check('one unthrottled sync when the round reaches review',
+              syncs.count('batch_log sync --apply --quiet --min-interval-s 0'), 1)
+        check('progress recorded in the round state', rstate(root)['batch_log']['stages_done'], 10)
+    with repo() as (root, rp):
+        os.remove(os.path.join(root, 'context/process/workflows/batch/batch_log.py'))
+        init(rp, 'b1')
+        outs = drive(rp, root)
+        check('no batch_log.py: the round runs anyway', outs[-1][0], 4)
+        has_line = 'batch_log.py not found' in open(os.path.join(root, RUNS, f'{D}-{L}-round.log')).read()
+        check('and says so in the round log', has_line, True)
+
+
 def test_contract_note():
     """Not a failure: say which contract functions the real batch.py lacks
     today (another builder adds them in parallel)."""
@@ -870,7 +905,7 @@ TESTS = (test_group_jobs, test_paths_and_responses, test_full_round, test_settle
          test_reissue_then_give_up, test_lost_process_relaunched, test_failed_stage_retry_once_then_failed,
          test_init_resume_regenerates_pointers, test_prepare_skips_what_exists, test_find_retry_and_prepare_failure,
          test_label_reuse_refused, test_second_next_waits_for_the_first, test_live_stage_never_launched_twice,
-         test_quick_recall_does_not_burn_issues, test_takeover_guard, test_contract_note)
+         test_quick_recall_does_not_burn_issues, test_takeover_guard, test_batches_tab_synced, test_contract_note)
 
 
 def main() -> int:

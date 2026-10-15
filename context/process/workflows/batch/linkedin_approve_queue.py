@@ -8,12 +8,32 @@ CLAUDE.md open issue).
 <batch> is the full batch label (e.g. loop-oct09-b17). The hooks run's
 state.json is found as the newest tools/research/runs/*-<batch>-hooks/state.json
 unless --state is given. A pick also needs a real first and last name: an
-initial-only first name ("P David Bramble") would greet "Hi P".
+initial-only first name ("P David Bramble") would greet "Hi P". With --apply
+the planner sheet's Batches tab is then synced (batch_log.py).
 """
-import glob, json, os, sys
+import glob, json, os, subprocess, sys
 from tools.ingest.attio import Attio
 from tools.ingest import dispatch
 from tools.ingest.queue import Queue
+
+
+def log_sync() -> None:
+    """Refresh the planner sheet's Batches tab (batch_log.py) after this step
+    changed a batch. Fault tolerant: a failed sync prints one line and never
+    changes this step's exit code (the log must never stop a batch)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.abspath(os.path.join(here, '..', '..', '..', '..'))
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(x for x in (root, os.environ.get('PYTHONPATH')) if x))
+    if not os.path.exists(os.path.join(here, 'batch_log.py')):
+        print('batch_log: batch_log.py not found, Batches tab not synced')
+        return
+    sys.stdout.flush()           # this step's own lines first, then the sync's
+    try:
+        subprocess.run([sys.executable, os.path.join(here, 'batch_log.py'), 'sync', '--apply', '--quiet'],
+                       cwd=root, env=env, timeout=900)
+    except Exception as e:  # noqa: BLE001
+        print(f'batch_log: sync not run ({type(e).__name__}: {e})')
+
 
 plan_date, batch = sys.argv[1], sys.argv[2]
 apply = '--apply' in sys.argv
@@ -44,3 +64,5 @@ for x in li:
     else:
         print('skip', x['name'], '| stamped', x['record_id'] in stamped, '| hook', bool(hook), '| name', repr(first), repr(last))
 print(f'{batch}: {n} of {len(li)} LinkedIn picks approved and queued' + ('' if apply else ' (dry run)'))
+if apply:
+    log_sync()

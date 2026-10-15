@@ -17,7 +17,8 @@ and pin one cohort file per batch.
 
 Writes tools/planner/runs/<plan-date>-<label>-<bN>-cohort.txt and
 tools/planner/runs/<plan-date>-<label>-find.txt ("<bN> <domain>" per line,
-the input of find.sh).
+the input of find.sh). With --apply the planner sheet's Batches tab is then
+synced (batch_log.py), so the new batches show as Picked.
 """
 from __future__ import annotations
 
@@ -25,6 +26,7 @@ import argparse
 import csv
 import glob
 import json
+import os
 import re
 import subprocess
 import sys
@@ -37,6 +39,24 @@ from tools.planner import accounts as accounts_mod, fill, reasons, sheet as shee
 BIG, SMALL = 12, 13          # 51-250 / 11-50 accounts per batch
 SPARE = 1.25                 # pre-check this many candidates per needed slot
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+
+
+def log_sync() -> None:
+    """Refresh the planner sheet's Batches tab (batch_log.py) after this step
+    changed a batch. Fault tolerant: a failed sync prints one line and never
+    changes this step's exit code (the log must never stop a batch)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.abspath(os.path.join(here, '..', '..', '..', '..'))
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(x for x in (root, os.environ.get('PYTHONPATH')) if x))
+    if not os.path.exists(os.path.join(here, 'batch_log.py')):
+        print('batch_log: batch_log.py not found, Batches tab not synced')
+        return
+    sys.stdout.flush()           # this step's own lines first, then the sync's
+    try:
+        subprocess.run([sys.executable, os.path.join(here, 'batch_log.py'), 'sync', '--apply', '--quiet'],
+                       cwd=root, env=env, timeout=900)
+    except Exception as e:  # noqa: BLE001
+        print(f'batch_log: sync not run ({type(e).__name__}: {e})')
 
 
 def used_ids() -> set[str]:
@@ -114,6 +134,7 @@ def main() -> int:
         out = f'tools/planner/runs/{a.plan_date}-{a.label}-find.txt'
         open(out, 'w').write('\n'.join(find_lines) + '\n')
         print('finder job list:', out)
+        log_sync()
     return 0
 
 

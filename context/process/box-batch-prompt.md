@@ -20,7 +20,7 @@ You are running one full round of Nairon's outbound batches: **4 batches of 25 a
    - email lookups on one-letter last names and vendor errors now get closed, so the slot refills
    - foreign-domain finds are rejected
    - `dispatch.sh` has `DRY_ONLY=1`
-   - `writeback.py` writes LinkedIn executed numbers
+   - `writeback.py` syncs the planner sheet's Batches tab and checks E (email and LinkedIn) against Attio; E cells are formulas since 2026-10-15
 2. **Environment.** `.env` must hold these names. Check that each one is set; never print any value.
    - Attio: `ATTIO_API_KEY`
    - Sending: `SENDING_PROVIDER=smartlead`, `SMARTLEAD_API_KEY`
@@ -142,7 +142,7 @@ If a batch misses a bar, say which one and why, with evidence from its run repor
    - no held surprises
    - the push count matches the approved and content counts
 4. **Apply:** only if the gate passes, run `$W/dispatch.sh 2026-10-06 loop-oct12-b21 loop-oct12-b22 loop-oct12-b23 loop-oct12-b24`. It goes one batch at a time, sequentially, as ONE background job. Never run two dispatches at once.
-5. **Executed numbers:** `python3 $W/writeback.py 2026-10-12 --apply`. Both email and LinkedIn rows get E.
+5. **Executed numbers:** `python3 $W/writeback.py 2026-10-12 --apply`. It syncs the Batches tab and checks E against Attio for email and LinkedIn (E are SUMIFS formulas over that tab; it never writes an E value). On exit 1, report the printed mismatch lines verbatim and never write an E cell by hand.
 
 ## 6. Never
 

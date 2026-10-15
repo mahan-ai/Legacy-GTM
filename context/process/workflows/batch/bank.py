@@ -8,7 +8,9 @@ combined run costs one. Concatenates each account's newest finder report
 (people CSV, accounts CSV, team-page email facts) into
 tools/finder/runs/<date>-<label>-people.csv (+ -accounts.csv,
 -site-email-facts.json beside it, which the bank reads by stem), then runs
-`tools.ingest.run run ... --source finder --accounts-file ...`.
+`tools.ingest.run run ... --source finder --accounts-file ...`. After an
+--apply bank the planner sheet's Batches tab is synced (batch_log.py), so the
+batches' people-found numbers show there.
 """
 from __future__ import annotations
 
@@ -20,6 +22,24 @@ import re
 import subprocess
 import sys
 from datetime import date
+
+
+def log_sync() -> None:
+    """Refresh the planner sheet's Batches tab (batch_log.py) after this step
+    changed a batch. Fault tolerant: a failed sync prints one line and never
+    changes this step's exit code (the log must never stop a batch)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.abspath(os.path.join(here, '..', '..', '..', '..'))
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(x for x in (root, os.environ.get('PYTHONPATH')) if x))
+    if not os.path.exists(os.path.join(here, 'batch_log.py')):
+        print('batch_log: batch_log.py not found, Batches tab not synced')
+        return
+    sys.stdout.flush()           # this step's own lines first, then the sync's
+    try:
+        subprocess.run([sys.executable, os.path.join(here, 'batch_log.py'), 'sync', '--apply', '--quiet'],
+                       cwd=root, env=env, timeout=900)
+    except Exception as e:  # noqa: BLE001
+        print(f'batch_log: sync not run ({type(e).__name__}: {e})')
 
 
 def slug(d: str) -> str:
@@ -72,7 +92,10 @@ def main() -> int:
           f'team-page facts {sum(len(f.get("facts", [])) for f in facts)}, finder spend ${spend:.2f}')
     cmd = [sys.executable, '-u', '-m', 'tools.ingest.run', 'run', f'{base}-people.csv', '--source', 'finder',
            '--accounts-file', f'{base}-accounts.csv', '--label', f'{label}-bank'] + (['--apply'] if apply else [])
-    return subprocess.run(cmd).returncode
+    rc = subprocess.run(cmd).returncode
+    if apply:
+        log_sync()
+    return rc
 
 
 if __name__ == '__main__':

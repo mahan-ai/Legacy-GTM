@@ -218,6 +218,12 @@ fixture that proves it.
 
 ### 2b · Planner write-back (`--planner-run`)
 
+Since 2026-10-15 the E part of this write-back is refused in code: the
+month tabs' E cells are SUMIFS formulas over the planner sheet's Batches
+tab (`context/process/workflows/batch/batch_log.py`), and
+`sheet.write_executed` stops every lane `writeback:e_is_formula` once
+that tab exists. The sweep_state part still runs.
+
 The CLI (and `execute(..., planner_run=...)`) accepts an optional planner
 run id. When given, once `execute` finishes it calls
 `tools.planner.writeback(report, planner_run=..., attio=..., apply=...)` —

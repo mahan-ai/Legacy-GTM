@@ -25,6 +25,12 @@ Who writes what, so no two processes ever write one file: the round state
 only the foreground commands here; <D>-<L>-round-prepare.json only `_prepare`;
 each batch state only its own batch.py process.
 
+The planner sheet's Batches tab (batch_log.py) is synced by the round
+itself: after prepare's pick and bank, whenever `next` sees a batch stage
+complete (in the background, --min-interval-s 300, so a 9-minute loop does
+not hammer Attio and the sheet), and after each batch's dispatch. A failed
+sync is one line in the round log, never a failed step.
+
 `next` exits 0 = run the printed jobs (or: wait for Luka, run dispatch again, done),
 1 = stop and report the error, 3 = call next again, 4 = write the round report.
 """
@@ -338,6 +344,41 @@ def tool_env(rs: dict) -> dict:
 
 def py(*args) -> list[str]:
     return [sys.executable, '-u', *args]
+
+
+LOG_SYNC_MIN_S = 300
+
+
+def log_sync_cmd(min_s: int = LOG_SYNC_MIN_S) -> list[str]:
+    return py(f'{W}/batch_log.py', 'sync', '--apply', '--quiet', '--min-interval-s', str(min_s))
+
+
+def log_sync(rs: dict, background: bool = False, min_s: int = LOG_SYNC_MIN_S) -> None:
+    """Refresh the Batches tab (batch_log.py). Never raises and never fails
+    the caller: the log must not stop a round. Output goes to the round log."""
+    try:
+        if not exists(f'{W}/batch_log.py'):
+            log_event(rs, 'batch_log: batch_log.py not found, Batches tab not synced')
+        elif background:
+            launch(log_sync_cmd(min_s), log_rel(rs), tool_env(rs))
+        else:
+            prep_run(rs, log_sync_cmd(min_s))
+    except Exception as e:  # noqa: BLE001
+        try:
+            log_event(rs, f'batch_log: sync not run ({type(e).__name__}: {e})')
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def log_progress(rs: dict, views: list[dict]) -> None:
+    """A batch stage completed since the last look: sync the Batches tab in
+    the background (next never waits for it)."""
+    n = sum(1 for v in views for st in (((v.get('state') or {}).get('stages')) or {}).values()
+            if isinstance(st, dict) and st.get('status') == 'done')
+    if n > (rs.get('batch_log') or {}).get('stages_done', 0):
+        rs['batch_log'] = {'stages_done': n, 'at': now()}
+        save_round(rs)
+        log_sync(rs, background=True)
 
 
 # ------------------------------------------------------------------ git
@@ -798,6 +839,7 @@ def finish_round(rs: dict, pv: dict, views: list[dict]) -> int:
         rep.update(status='drafted', path=path, drafted=now())
         save_round(rs)
         log_event(rs, f'every batch is in review or failed; report draft {path}')
+        log_sync(rs, background=True, min_s=0)      # the whole round shows In review now
     show(rs, pv, views)
     print(f'commit: {commit(rs, short_status(views, "report drafted"))}')
     print(f"report draft: {rep['path']}")
@@ -849,6 +891,7 @@ def _next(a, deadline: float) -> int:
     while True:
         pv, views = survey(rs)
         act(rs, pv, views)
+        log_progress(rs, views)
         if pv['action'] == 'failed':
             show(rs, pv, views)
             print(f"round prepare FAILED: {tail(pv.get('error') or '', 15)}")
@@ -1055,6 +1098,8 @@ def cmd_prepare_bg(a) -> int:
             writej(pp, pf)
             steps[name] = dict(fn(rs), status='done', started=t0, at=now(), host=me)
             writej(pp, pf)
+            if name in ('pick', 'bank'):
+                log_sync(rs)
         name, t0 = 'commit', now()
         pf['step'] = name
         steps['commit'] = {'result': commit(rs, 'prepare done'), 'status': 'done', 'started': t0, 'at': now()}

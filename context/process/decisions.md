@@ -698,3 +698,37 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **Open for Luka:** the Apify account's monthly usage limit is $199, and $144.45 was used by
   10-14 (cycle 10-06..11-05). Also, whether to stay on the Scale plan ($199/month of prepaid
   usage that lapses) or move to Starter, which depends on monthly search volume.
+
+## 2026-10-15 — A Batches tab on the planner sheet; E rolls up from it (Luka)
+- Luka: "add a tab for batches ... keep tab of everything ... the numbers in there roll up
+  into the executed columns ... this is getting unmanageable ... updates on status ... dont
+  overly complicate it. its just to keep a log of everything happening."
+- **The tab:** "Batches", one row per batch per day sent, oldest first. Columns: date sent,
+  batch, system (Claude Code / Cursor), status (Picked, Searching, Researching, In review,
+  Sent, Stopped), updated, accounts, people found, picks, with email, in review, sent, the 8
+  lanes (email and LinkedIn), spend, and a one-line note (holds, failures).
+- **Roll-up:** every E cell of the month tabs is a SUMIFS formula over the tab, per day and
+  lane. P stays Luka's and is never touched, and neither are the total rows. Nobody writes an
+  E value again; `writeback.py` now only syncs and verifies.
+- **Truth is Attio enrollments,** counted the same way as before. A batch's sends are the
+  enrollments of the people on its frozen routing allowlist. Every day gets an "Other (not a
+  batch)" row for the remainder (referrals, chase), and manual corrections are kept as
+  Adjustment rows. At setup, past days get seeded Adjustment rows, so the switch to formulas
+  changes no number.
+- **It updates itself:** pick, bank, LinkedIn queue, approve, dispatch, and the Cursor round
+  each sync it after their step (`context/process/workflows/batch/batch_log.py`). A failed
+  sync never fails the step, and `daily_review` raises a red flag when E and Attio disagree.
+- **Went live 2026-10-15 ~11:50** (`batch_log.py setup --seed-adjustments --apply`): 50 rows (45
+  batches, 2 Other, 1 Adjustment: 10-09 Email:content -2 kept), 492 E cells across Oct/Nov/Dec
+  switched to SUMIFS; `verify` 0 mismatches against Attio for 10-01..10-15. The only value that
+  changed was 10-13 (E never written, blank) which now shows Attio's 159. Backup of the month
+  tabs before the switch: `/private/tmp/claude-501/people-search-v2/month-tabs-backup-2026-10-15.json`
+  (session-local).
+
+## 2026-10-15 — LinkedIn Draft campaigns activated (Luka)
+- Luka: "activate the linkedin campaigns".
+- `li-mentorship-l4-luka-no-note`, `li-mentorship-l4-luka-note` (luka-main) and
+  `li-podcast-l4-mahan-no-note` (mahan-main) went draft -> active (`engine_client.activate_campaign`,
+  live=True, by luka; read back active/live). They had held the cursor-oct14a b1 LinkedIn leads
+  (and older pushes into the two Drafts since 10-09). Dispatch still never activates; a new Draft
+  campaign needs the same go.

@@ -15,8 +15,9 @@ calls them.
 
 Per batch (apply): approve_drafts.py --apply, then the gate (DRY_ONLY=1
 dispatch.sh, report checked in code), then dispatch.sh, then a commit of the
-batch's run files. Without apply: approve_drafts.py and DRY_ONLY=1 dispatch.sh
-only, gate printed.
+batch's run files, then a Batches tab sync (batch_log.py; dispatch.sh already
+synced, so --min-interval-s 60 skips it unless that sync failed). Without
+apply: approve_drafts.py and DRY_ONLY=1 dispatch.sh only, gate printed.
 
 The approval is one structured line Grok Bot relays and the agent passes
 verbatim, naming the round and exactly the batches Luka approved:
@@ -531,7 +532,19 @@ def record_done(rs: dict, save, root: str, b: str, path: str, day: str | None = 
     d['commit'] = commit(rs, root, b, f'{L} (cursor round): {B} dispatched')
     save(rs)
     print(d['commit'])
+    log_sync(root)
     return True
+
+
+def log_sync(root: str) -> None:
+    """The planner sheet's Batches tab, after a batch's dispatch. One line out;
+    a failure never changes the dispatch's result."""
+    try:
+        code, out = run([sys.executable, f'{W}/batch_log.py', 'sync', '--apply', '--quiet',
+                         '--min-interval-s', '60'], root)
+        print(tail(out, 1) or f'batch_log: sync exited {code}')
+    except Exception as e:  # noqa: BLE001
+        print(f'batch_log: sync not run ({type(e).__name__}: {e})')
 
 
 def commit(rs: dict, root: str, b: str, title: str) -> str:
@@ -555,8 +568,9 @@ def commit(rs: dict, root: str, b: str, title: str) -> str:
 # ------------------------------------------------------------------ writeback
 
 def writeback(rs: dict, save, apply: bool, root: str) -> int:
-    """The day's executed numbers to the planner sheet (writeback.py), for
-    every day a batch of this round was dispatched on. Refused before any
+    """writeback.py for every day a batch of this round was dispatched on:
+    it syncs the Batches tab and verifies the month tab's E (SUMIFS formulas
+    over that tab since 2026-10-15; it never writes an E value). Refused before any
     dispatch, and --apply refused where no sheet helper exists. A Cursor VM
     with the GSHEETS_* oauth secrets has one (batch.env() points GSHEETS_BIN
     at gsheets_oauth.py), so there --apply writes the live sheet; without

@@ -889,6 +889,44 @@ def test_write_executed_missing_or_duplicated_label_writes_nothing() -> None:
           {'writeback:no_lane_row', 'writeback:ambiguous_lane'} <= REASONS['writeback'], True)
 
 
+def test_write_executed_refuses_once_e_is_formulas() -> None:
+    """2026-10-15: once the Batches tab exists every E cell is a SUMIFS
+    formula over it. `write_executed(apply=True)` then writes nothing and
+    stops every lane `writeback:e_is_formula`, whichever caller (the CLI,
+    `dispatch --planner-run`, daily-loop.js). Dry runs still compute; with
+    no Batches tab (before setup) it still writes; when neither the Batches
+    tab nor the month tab reads it stops `writeback:sheet_error`."""
+    from .sheet import BATCHES_TAB, e_cells_are_formulas
+    ranges = dict(_load('sheet_sep_2026.json'))
+    ranges[f'{BATCHES_TAB}!A1:A1'] = [['Date sent']]
+    fixture = FixtureSheet(ranges)
+    demands, _stops = read_demand(fixture, _DAY16)
+    executed = {_LANE_KEY_BY_LABEL[d.label]: 3 for d in demands}
+    check("Batches tab present -> formulas", e_cells_are_formulas(fixture, _DAY16), True)
+    results = write_executed(fixture, _DAY16, demands, executed, apply=True, force=True)
+    check("every lane stops writeback:e_is_formula, even forced",
+          {r['stop'] for r in results}, {'writeback:e_is_formula'})
+    check("...and nothing is written", fixture.writes, [])
+    check("...the detail points at the batch writeback",
+          all('writeback.py' in r.get('detail', '') for r in results), True)
+    check("the code is in the closed writeback vocabulary",
+          'writeback:e_is_formula' in REASONS['writeback'], True)
+    dry = write_executed(fixture, _DAY16, demands, executed, apply=False, force=False)
+    check("dry run unaffected (computes, no stop)", {r['stop'] for r in dry}, {None})
+
+    before = FixtureSheet(_load('sheet_sep_2026.json'))
+    check("no Batches tab, month tab reads -> not formulas", e_cells_are_formulas(before, _DAY16), False)
+    results = write_executed(before, _DAY16, demands, executed, apply=True, force=True)
+    check("before setup it still writes (writeback.py's fallback)",
+          [r['written'] for r in results], [True] * len(demands))
+
+    blind = FixtureSheet({})
+    check("nothing reads -> cannot tell", e_cells_are_formulas(blind, _DAY16), None)
+    results = write_executed(blind, _DAY16, demands, executed, apply=True, force=True)
+    check("cannot tell -> writeback:sheet_error, no write",
+          ({r['stop'] for r in results}, blind.writes), ({'writeback:sheet_error'}, []))
+
+
 def test_writeback_sorted_mid_run_balances() -> None:
     """End to end through `run.writeback`: the tab is sorted (and 'Sales'
     renamed) after its demand read. Podcast's E lands on Podcast's new row;
@@ -1576,6 +1614,7 @@ TESTS = (
     test_write_executed_linkedin_own_cell_never_the_email_row,
     test_write_executed_follows_lane_rows_after_a_sort,
     test_write_executed_missing_or_duplicated_label_writes_nothing,
+    test_write_executed_refuses_once_e_is_formulas,
     test_gsheets_cli_dry_run_raises,
     test_fixture_sheet_unknown_range_raises,
     test_went_ids_subtraction, test_went_ids_push_passed_zero_forces_empty,

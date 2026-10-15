@@ -17,5 +17,8 @@ one() {
 export -f one
 xargs -P "$P" -n 2 bash -c 'one "$0" "$1"' < "$LIST" | tee "${LIST%.txt}-find.log"
 echo "finder: $(grep -c 'exit 0' "${LIST%.txt}-find.log") ok / $(grep -vc 'exit 0' "${LIST%.txt}-find.log") failed"
+# The planner sheet's Batches tab shows the batches as Searching (people
+# found so far). One line out; a failed sync never fails the finder step.
+PYTHONPATH=".${PYTHONPATH:+:$PYTHONPATH}" python3 context/process/workflows/batch/batch_log.py sync --apply --quiet || true
 # A failed account (network) can be retried with a new label: the finder
 # refuses to reuse one ("one label, one run").

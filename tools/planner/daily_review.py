@@ -29,6 +29,10 @@ the run reports (floors, renewals, open tests, baseline) is
 
 Costs are vendor costs only: no Claude tokens, no fixed stack (Luka,
 2026-10-08).
+
+The month tabs' E cells are SUMIFS formulas over the planner sheet's Batches
+tab since 2026-10-15, so a red flag also leads when batch_log.verify finds
+E or the tab disagreeing with Attio for today or yesterday (read-only).
 """
 from __future__ import annotations
 
@@ -498,6 +502,46 @@ def red_flags(usage: dict, balances: dict, watchlist: dict, today: date) -> list
             flags.append(f"{LABEL.get(r['vendor'], r['vendor'])}: renewal date {r['date']} has passed; "
                          f"update the watchlist once it is paid")
     return flags
+
+
+BATCH_LOG_PATH = 'context/process/workflows/batch/batch_log.py'
+
+
+def _mismatch_text(m: dict) -> str:
+    if m.get('kind') == 'month_e':
+        return f"{m.get('day')} {m.get('lane')} E {m.get('sheet')} (want {m.get('expected')})"
+    if m.get('kind') == 'tab':
+        return f"{m.get('day')} {m.get('lane')} tab {m.get('tab')} vs Attio {m.get('truth')}"
+    if m.get('kind') == 'unread':
+        return f"{m.get('what')} not read: {str(m.get('reason') or '')[:80]}"
+    if m.get('kind') == 'adjust_missing':
+        return f"{m.get('day')} adjustment {m.get('lane')} missing from the Batches tab"
+    return ', '.join(f'{k} {v}' for k, v in m.items())[:120]
+
+
+def batches_tab_flags(root: str, today: date, verify=None) -> tuple[list[str], str | None]:
+    """(red flags, error) from batch_log.verify over yesterday and today.
+    Read-only; any failure (no batch_log.py, no sheet helper, Attio down) is
+    'batches tab not verified', never a crash."""
+    days = [today - timedelta(days=1), today]
+    try:
+        if verify is None:
+            import importlib.util
+            path = os.path.join(root, BATCH_LOG_PATH)
+            if not os.path.exists(path):
+                return [], 'batches tab not verified (no batch_log.py)'
+            spec = importlib.util.spec_from_file_location('batch_log', path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            verify = lambda ds: mod.verify(ds, root=os.path.abspath(root))  # noqa: E731
+        mism = list(verify(days) or [])
+    except Exception as e:  # noqa: BLE001
+        return [], f'batches tab not verified ({type(e).__name__}: {str(e)[:150]})'
+    if not mism:
+        return [], None
+    shown = '; '.join(_mismatch_text(m) for m in mism[:3]) + (f'; +{len(mism) - 3} more' if len(mism) > 3 else '')
+    return [f"Batches tab: {len(mism)} mismatch(es) vs Attio on {days[0]}/{days[1]} ({shown}); "
+            f"run python3 {BATCH_LOG_PATH} verify"], None
 
 
 def _statuses(statuses: dict, verdict: str | None) -> str:
@@ -1169,7 +1213,7 @@ def write_run_report(root: str, day: str, doc: dict) -> str:
 # ================================================================== build
 
 def build(day: date, *, root: str, env: dict, now: datetime, live: bool = True, attio=None,
-          http=_http) -> dict:
+          http=_http, batch_verify=None) -> dict:
     """Everything the review shows, as one dict. Each live read is guarded:
     a failure becomes a red flag or an 'errors' entry, never a crash."""
     from . import batch_index
@@ -1192,6 +1236,11 @@ def build(day: date, *, root: str, env: dict, now: datetime, live: bool = True, 
     usage = {w: vendor_usage(reports, since=clock - delta, apify_runs=apify_runs, vulnv_actor_id=vulnv_id)
              for w, delta in WINDOWS}
     flags = red_flags(usage, balances, watchlist, clock.date())
+    if live or batch_verify is not None:
+        tab_flags, tab_err = batches_tab_flags(root, clock.date(), batch_verify)
+        flags += tab_flags
+        if tab_err:
+            errors['batches_tab'] = tab_err
     untracked = usage['7d'].pop('_untracked_contact_reports')
     usage['24h'].pop('_untracked_contact_reports')
     if untracked:
@@ -1273,11 +1322,12 @@ def build(day: date, *, root: str, env: dict, now: datetime, live: bool = True, 
 
 def run(day: date, *, root: str = '.', write: bool = False, slack: bool = False, live: bool = True,
         attio=None, http=_http, opener=None, now: datetime | None = None, env: dict | None = None,
-        report: bool = True) -> tuple[int, dict]:
+        report: bool = True, batch_verify=None) -> tuple[int, dict]:
     started = datetime.now(timezone.utc)
     now = now or started
     env = env if env is not None else load_env(root)
-    review = build(day, root=root, env=env, now=now, live=live, attio=attio, http=http)
+    review = build(day, root=root, env=env, now=now, live=live, attio=attio, http=http,
+                   batch_verify=batch_verify)
     text = render(review)
     result = {'text': text, 'kpi_written': False, 'kpi_error': None, 'slack': None, 'path': None}
     if write:

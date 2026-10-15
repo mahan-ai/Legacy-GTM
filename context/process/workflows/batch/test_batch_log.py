@@ -1,0 +1,749 @@
+"""Offline tests for batch_log.py: fake run files in a temp repo root, fake
+Attio enrollments, and a fake sheet that records every update and evaluates
+the SUMIFS formulas over the Batches rows it was given (ISO dates written
+USER_ENTERED become real dates, so the DATE() criterion is what is tested).
+Nothing real is read or written.
+
+    python3 context/process/workflows/batch/test_batch_log.py
+"""
+from __future__ import annotations
+
+import collections
+import importlib.util
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from contextlib import redirect_stdout
+from datetime import date, datetime, timedelta
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location('batch_log', os.path.join(HERE, 'batch_log.py'))
+bl = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bl)
+from tools.planner.sheet import SheetError  # noqa: E402  (batch_log put the repo on sys.path)
+
+FAILURES: list[str] = []
+NOW = datetime(2026, 10, 15, 12, 0)
+E_ROWS = (3, 4, 5, 6, 10, 11, 12, 13)   # the Oct 2026 lane rows (found by label, not assumed)
+REAL_TZ = bl.TZ
+bl.TZ = None   # the fake run files carry naive local times; test_fixed_zone sets the real zone
+
+
+def check(label, got, want):
+    ok = got == want
+    print(f"  {'PASS' if ok else 'FAIL'}  {label}" + ('' if ok else f'\n        got  {got!r}\n        want {want!r}'))
+    if not ok:
+        FAILURES.append(label)
+
+
+def quiet(fn, *a, **kw):
+    with redirect_stdout(io.StringIO()) as buf:
+        out = fn(*a, **kw)
+    return out, buf.getvalue()
+
+
+# ------------------------------------------------------------------ fakes
+
+def _col(letters):
+    n = 0
+    for ch in letters:
+        n = n * 26 + ord(ch) - 64
+    return n
+
+
+A1_RE = re.compile(r"^'?([^'!]+)'?!([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$")
+SUMIFS_RE = re.compile(r'^=SUMIFS\((\w+)!([A-Z]+):\2,\1!\$A:\$A,DATE\((\d+),(\d+),(\d+)\)\)$')
+
+
+class FakeSheet:
+    """Tabs of {(row, col): value}. update() applies USER_ENTERED parsing
+    (ISO date -> date, "'text" -> text, numbers -> numbers, '=' -> formula);
+    get() returns formatted, ragged rows with formulas evaluated."""
+
+    def __init__(self, tabs=None, can_add=True):
+        self.tabs = {k: dict(v) for k, v in (tabs or {}).items()}
+        self.updates: list[tuple[str, list]] = []
+        self.can_add = can_add
+
+    def add_sheet(self, title):
+        if not self.can_add:
+            raise SheetError('unknown command: batch')
+        self.tabs[title] = {}
+
+    @staticmethod
+    def _parse(v):
+        if isinstance(v, (int, float)):
+            return v
+        s = str(v)
+        if s == '':
+            return None
+        if s.startswith("'"):
+            return s[1:]
+        if re.match(r'^\d{4}-\d{2}-\d{2}$', s):
+            return date.fromisoformat(s)
+        if s.startswith('='):
+            return s
+        try:
+            return int(s)
+        except ValueError:
+            try:
+                return float(s)
+            except ValueError:
+                return s
+
+    def update(self, a1, values):
+        m = A1_RE.match(a1)
+        assert m, a1
+        tab, c0, r0 = m.group(1), _col(m.group(2)), int(m.group(3))
+        if tab not in self.tabs:
+            raise SheetError(f'Unable to parse range: {a1}')
+        self.updates.append((a1, values))
+        g = self.tabs[tab]
+        for i, row in enumerate(values):
+            for j, v in enumerate(row):
+                p = self._parse(v)
+                if p is None:
+                    g.pop((r0 + i, c0 + j), None)
+                else:
+                    g[(r0 + i, c0 + j)] = p
+
+    def _eval(self, v):
+        if isinstance(v, str) and v.startswith('='):
+            m = SUMIFS_RE.match(v)
+            assert m, v
+            src, col = self.tabs[m.group(1)], _col(m.group(2))
+            want = date(int(m.group(3)), int(m.group(4)), int(m.group(5)))
+            return sum(x for (r, c), x in src.items() if c == col and isinstance(x, (int, float))
+                       and src.get((r, 1)) == want)
+        return v
+
+    def _fmt(self, v):
+        v = self._eval(v)
+        if isinstance(v, date):
+            return v.isoformat()
+        if isinstance(v, float) and v.is_integer():
+            return str(int(v))
+        return str(v)
+
+    def get(self, a1):
+        m = A1_RE.match(a1)
+        tab = m.group(1)
+        if tab not in self.tabs:
+            raise SheetError(f'Unable to parse range: {a1}')
+        r0, c0 = int(m.group(3)), _col(m.group(2))
+        r1, c1 = int(m.group(5)), _col(m.group(4))
+        g = self.tabs[tab]
+        rows = []
+        for r in range(r0, r1 + 1):
+            row = [self._fmt(g[(r, c)]) if (r, c) in g else '' for c in range(c0, c1 + 1)]
+            while row and row[-1] == '':
+                row.pop()
+            rows.append(row)
+        while rows and not rows[-1]:
+            rows.pop()
+        return rows
+
+    def value(self, tab, cell):
+        m = re.match(r'([A-Z]+)(\d+)', cell)
+        return self._eval(self.tabs[tab].get((int(m.group(2)), _col(m.group(1)))))
+
+
+def month_tab(e_values=None, p_values=None):
+    """'Oct 2026' laid out like the real tab: row 1 'Oct N' on each P column,
+    row 2 P/E, lanes in rows 3-6 and 10-13, totals in 7 and 14."""
+    g = {(1, 1): 'Approach', (2, 1): 'Email', (9, 1): 'LinkedIn', (7, 1): 'Total', (14, 1): 'LinkedIn total'}
+    labels = {3: 'Podcast', 4: 'Mentorship', 5: 'Sales', 6: 'Content', 10: 'Podcast LinkedIn',
+              11: 'Mentorship LinkedIn', 12: 'Sales LinkedIn', 13: 'Content LinkedIn'}
+    for r, lab in labels.items():
+        g[(r, 1)] = lab
+    for d in range(1, 32):
+        pc = 2 + 2 * (d - 1)
+        g[(1, pc)] = f'Oct {d}'
+        g[(2, pc)], g[(2, pc + 1)] = 'P', 'E'
+        g[(7, pc)], g[(14, pc)] = 'TOTAL-P', 'LI-TOTAL-P'
+        g[(7, pc + 1)], g[(14, pc + 1)] = 'TOTAL-E', 'LI-TOTAL-E'
+        for r in labels:
+            g[(r, pc)] = 60   # Luka's P
+    for (d, r), v in (e_values or {}).items():
+        g[(r, 2 + 2 * (d - 1) + 1)] = v
+    return g
+
+
+def e_cell(day, row):
+    return f'{bl.sh.col_letter(2 + 2 * (day - 1) + 1)}{row}'
+
+
+# ------------------------------------------------------------- fake repo
+
+def ts(dt):
+    return dt.timestamp()
+
+
+def w(root, rel, obj=None, text=None, mtime=None):
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(text if text is not None else json.dumps(obj))
+    if mtime is not None:
+        os.utime(p, (ts(mtime), ts(mtime)))
+    return p
+
+
+RECENT = NOW - timedelta(hours=1)
+OLD = datetime(2026, 10, 13, 10, 0)
+
+
+def make_repo():
+    root = tempfile.mkdtemp(prefix='batch-log-test-')
+    P, F, I, R = 'tools/planner/runs', 'tools/finder/runs', 'tools/ingest/runs', 'tools/research/runs'
+    acc = 'a1\td1.com\td1.com\na2\td2.com\td2.com\n'
+    # b1 Picked: cohort only, fresh
+    w(root, f'{P}/2026-10-06-loop-t-b1-cohort.txt', text=acc, mtime=RECENT)
+    # b2 Searching: + finder report
+    w(root, f'{P}/2026-10-06-loop-t-b2-cohort.txt', text=acc, mtime=RECENT)
+    w(root, f'{F}/2026-10-15-loop-t-b2-find-d1-com.json', {'cost': {'people': 7, 'total_usd': 0.2}}, mtime=RECENT)
+    # b3 Researching: + listings run
+    w(root, f'{P}/2026-10-06-loop-t-b3-cohort.txt', text=acc, mtime=RECENT)
+    w(root, f'{F}/2026-10-15-loop-t-b3-find-d1-com.json', {'cost': {'people': 4, 'total_usd': 0.1}}, mtime=RECENT)
+    w(root, f'{R}/2026-10-15-loop-t-b3-listings-facts.json', {}, mtime=RECENT)
+    # b4 In review: + plan + review with rendered rows
+    w(root, f'{P}/2026-10-06-loop-t-b4-cohort.txt', text=acc, mtime=RECENT)
+    w(root, f'{P}/2026-10-06-loop-t-b4-final-plan.json',
+      {'picks': [{'email': 'a@x.com'}, {'email': ''}, {'email': 'b@x.com'}]}, mtime=RECENT)
+    w(root, f'{I}/2026-10-15-loop-t-b4-review.json',
+      {'applied': True, 'report': {'review': {'rendered': 2, 'by_reason': {'review:not_personalized': 1}}}},
+      mtime=RECENT)
+    # b5 Sent, b30-style: routing + enrollments, no dispatch report at all
+    w(root, f'{P}/2026-10-06-loop-t-b5-cohort.txt', text=acc, mtime=datetime(2026, 10, 14, 9))
+    w(root, f'{P}/2026-10-06-loop-t-b5-final-plan.json', {'picks': [{'email': 'a@x.com'}]},
+      mtime=datetime(2026, 10, 14, 10))
+    w(root, f'{P}/2026-10-06-loop-t-b5-final-routing.json', {'people': ['p5a', 'p5b']},
+      mtime=datetime(2026, 10, 14, 10))
+    # b6 Stopped: Cursor, cohort two days old, its round log failed
+    w(root, f'{P}/2026-10-06-cursor-t-b6-cohort.txt', text=acc, mtime=OLD)
+    w(root, f'{P}/2026-10-06-cursor-t-b6-cursor.log', mtime=OLD,
+      text='Traceback\ntools.ingest.attio.AttioError: POST /x failed after 5 attempts: 429: {"s":1}\n[exit 1]\n')
+    # b7 Sent across midnight, with a dispatch report holding 2 preflight
+    w(root, f'{P}/2026-10-06-loop-t-b7-cohort.txt', text=acc, mtime=datetime(2026, 10, 14, 20))
+    w(root, f'{P}/2026-10-06-loop-t-b7-final-routing.json', {'people': ['p7a', 'p7b']},
+      mtime=datetime(2026, 10, 14, 21))
+    w(root, f'{I}/2026-10-14-loop-t-b7-dispatch.json',
+      {'applied': True, 'balanced': True, 'report': {'held_preflight': 2, 'held_review': 0}},
+      mtime=datetime(2026, 10, 14, 23))
+    # an old pre-START batch and a non-batch cohort are never discovered
+    w(root, f'{P}/2026-09-15-cohort.txt', text=acc, mtime=datetime(2026, 9, 15))
+    w(root, f'{P}/2026-10-06-loop-old-b1-cohort.txt', text=acc, mtime=datetime(2026, 10, 5))
+    w(root, 'context/history/batch-index.jsonl', text=json.dumps(
+        {'batch': 'loop-t-b5', 'run_date': '2026-10-14', 'spend_usd': {'total': 1.234},
+         'finder': {'people_found': 99}}) + '\n')
+    return root
+
+
+def at(y, m, d, h, mi=0):
+    return ts(datetime(y, m, d, h, mi))
+
+
+def enrollments():
+    return [
+        {'person': 'p5a', 'day': date(2026, 10, 14), 'lane': 'Email:sales', 'at': at(2026, 10, 14, 11)},
+        {'person': 'p5b', 'day': date(2026, 10, 14), 'lane': bl.lane_key_of('LinkedIn', 'li/podcast/Leasing/L4'),
+         'at': at(2026, 10, 14, 11, 5)},
+        {'person': 'p7a', 'day': date(2026, 10, 14), 'lane': 'Email:podcast', 'at': at(2026, 10, 14, 23, 50)},
+        {'person': 'p7b', 'day': date(2026, 10, 15), 'lane': 'Email:content', 'at': at(2026, 10, 15, 0, 10)},
+        {'person': 'x1', 'day': date(2026, 10, 14), 'lane': 'Email:sales', 'at': at(2026, 10, 14, 8)},
+        {'person': 'x2', 'day': date(2026, 10, 14), 'lane': 'Email:referral', 'at': at(2026, 10, 14, 8)},
+    ]
+
+
+def kw(root, sheet, enr=None):
+    return dict(root=root, client=sheet, now=NOW, enrollments=enr if enr is not None else enrollments())
+
+
+def by_batch(values):
+    return {r[1]: r for r in values[1:]}
+
+
+# ------------------------------------------------------------------ tests
+
+def test_lane_counting():
+    print('lane counting (writeback.py rules)')
+    check('first path segment', bl.lane_key_of('Email', 'sales/Leasing/L4/x'), 'Email:sales')
+    check("li/<lane>/... uses the second", bl.lane_key_of('LinkedIn', 'li/mentorship/x'), 'LinkedIn:mentorship')
+    check('blank channel counts as Email', bl.lane_key_of(None, 'Podcast/x'), 'Email:podcast')
+
+    class FakeAttio:
+        def query(self, obj, flt):
+            assert obj == 'campaign_enrollments' and flt == {'enrolled_date': {'$gte': '2026-10-14'}}
+            return [{'created_at': '2026-10-14T17:23:41.969203628Z', 'values': {
+                'enrolled_date': [{'value': '2026-10-14'}], 'channel': [{'option': {'title': 'LinkedIn'}}],
+                'campaign_name': [{'value': 'li/sales/Leasing/L4'}], 'person': [{'target_record_id': 'p1'}]}}]
+    enr = bl.fetch_enrollments(date(2026, 10, 14), FakeAttio())
+    check('fetch_enrollments normalises person/day/lane', (enr[0]['person'], enr[0]['day'], enr[0]['lane']),
+          ('p1', date(2026, 10, 14), 'LinkedIn:sales'))
+    check('created_at with nanoseconds parses', enr[0]['at'] is not None, True)
+    truth = bl.attio_truth(['2026-10-14'], enrollments())
+    check('truth drops non-sheet lanes (referral)', dict(truth[date(2026, 10, 14)]),
+          {'Email:sales': 2, 'LinkedIn:podcast': 1, 'Email:podcast': 1})
+
+
+def test_statuses_and_numbers():
+    print('statuses and numbers from the run files')
+    root = make_repo()
+    try:
+        res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}})))
+        rows = by_batch(res['values'])
+        check('header is exactly A..U', res['values'][0], bl.HEADER)
+        check('every row is 21 cells', {len(r) for r in res['values']}, {21})
+        check('Picked', rows['loop-t-b1'][3], 'Picked')
+        check('Searching', rows['loop-t-b2'][3], 'Searching')
+        check('Researching', rows['loop-t-b3'][3], 'Researching')
+        check('In review', rows['loop-t-b4'][3], 'In review')
+        check('Sent', rows['loop-t-b5'][3], 'Sent')
+        check('Stopped (no file < 24 h, nothing sent)', rows['cursor-t-b6'][3], 'Stopped')
+        check('pre-START and non-batch cohorts are not discovered',
+              [b for b in rows if 'old' in b or b == '2026-09-15'], [])
+        check('System column', (rows['loop-t-b1'][2], rows['cursor-t-b6'][2]), ('Claude Code', 'Cursor'))
+        check('accounts = cohort lines', rows['loop-t-b1'][5], 2)
+        check('people found = finder reports cost.people', rows['loop-t-b2'][6], 7)
+        check('picks / with email from the final plan', rows['loop-t-b4'][7:9], [3, 2])
+        check('in review = rendered', rows['loop-t-b4'][9], 2)
+        check('spend from batch-index when present', rows['loop-t-b5'][19], 1.23)
+        check('spend from run reports otherwise', rows['loop-t-b2'][19], 0.2)
+        check('unsent batch has no date and no Sent', (rows['loop-t-b1'][0], rows['loop-t-b1'][10]), ('', ''))
+        check('Updated today is HH:MM (forced text)', rows['loop-t-b1'][4], "'11:00")
+        check("Updated another day is 'Oct 13 10:00'", rows['cursor-t-b6'][4], "'Oct 13 10:00")
+        check('review stops in the note', rows['loop-t-b4'][20], 'review held 1 not personalized')
+        check('Stopped note names the stage and the failure', rows['cursor-t-b6'][20],
+              'stopped at Picked; failed: AttioError 429')
+        check('dispatch holds in the note', rows['loop-t-b7'][20], 'dispatch held 2 preflight')
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_attribution_rows():
+    print('attribution: lanes, midnight, Other, b30-style')
+    root = make_repo()
+    try:
+        res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}})))
+        v = res['values']
+        rows = by_batch(v)
+        L = {k: bl.COL_IDX[c] for k, c in bl.LANE_COL.items()}
+        b5 = rows['loop-t-b5']
+        check('b30-style batch (no dispatch report) gets Sent from enrollments',
+              (b5[0], b5[10], b5[L['Email:sales']], b5[L['LinkedIn:podcast']]), ('2026-10-14', 2, 1, 1))
+        check('LinkedIn li/... lands in LI Podcast', b5[bl.COL_IDX['P']], 1)
+        check('b30-style note says so', 'no dispatch report, sent counts from Attio' in b5[20], True)
+        b7, b7c = rows['loop-t-b7'], rows['loop-t-b7 (cont.)']
+        check('across midnight: first row', (b7[0], b7[10], b7[L['Email:podcast']]), ('2026-10-14', 1, 1))
+        check('across midnight: (cont.) row', (b7c[0], b7c[10], b7c[L['Email:content']]), ('2026-10-15', 1, 1))
+        check('(cont.) row carries only the sends', b7c[5:10] + [b7c[19]], [''] * 6)
+        others = [r for r in v[1:] if r[1] == bl.OTHER]
+        check('one Other row, the non-batch remainder only', [(r[0], r[10], r[L['Email:sales']]) for r in others],
+              [('2026-10-14', 1, 1)])
+        check("Other row's System/Status/Note", others[0][2:4] + [others[0][20]], ['-', '-', bl.OTHER_NOTE])
+        days = [r[0] for r in v[1:] if r[0]]
+        check('chronological, oldest first', days, sorted(days))
+        # a re-picked person counts once: the batch frozen last before the enrollment
+        cnt, _ = bl.attribute([{'person': 'p', 'day': date(2026, 10, 14), 'lane': 'Email:sales', 'at': 300}],
+                              {'old': ({'p'}, 100), 'new': ({'p'}, 200), 'later': ({'p'}, 400)})
+        check('overlapping allowlists: counted once, to the right batch', list(cnt), [('new', date(2026, 10, 14))])
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_setup_seed_formulas_and_rerun():
+    print('setup: tab, seeded adjustments, formulas, idempotent rerun')
+    root = make_repo()
+    try:
+        # current E: 10-14 Sales 5 (Attio says 2), Podcast 1 (= truth), 10-15 Content 9 (today: not seeded)
+        e = {(14, 5): 5, (14, 3): 1, (15, 6): 9, (14, 10): 1}
+        # 10-13: every E blank (never written back) while Attio has a send -> not seeded
+        enr = enrollments() + [{'person': 'x3', 'day': date(2026, 10, 13), 'lane': 'Email:sales', 'at': 1}]
+        sheet = FakeSheet({'Oct 2026': month_tab(e)})
+        before = dict(sheet.tabs['Oct 2026'])
+        out, _ = quiet(bl.setup, apply=True, months=['Oct 2026'], seed=True, **kw(root, sheet, enr))
+        check('tab created', out['created'] and 'Batches' in sheet.tabs, True)
+        check('one seed row for the past day that differed', [(s['day'], dict(s['lanes'])) for s in out['seeds']],
+              [(date(2026, 10, 14), {'Email:sales': 3})])
+        month_writes = [a for a, _ in sheet.updates if a.startswith("'Oct 2026'")]
+        ok_ranges = all(re.match(r"^'Oct 2026'!([A-Z]+)(3|10):\1(6|13)$", a) for a in month_writes)
+        check('formulas only in E3:E6 / E10:E13 ranges', ok_ranges, True)
+        e_cols = {bl.sh.col_letter(2 + 2 * (d - 1) + 1) for d in range(1, 32)}
+        check('every write is in an E column (read from rows 1-2)',
+              {re.match(r"^'Oct 2026'!([A-Z]+)", a).group(1) for a in month_writes} <= e_cols, True)
+        check('62 updates (31 days x 2 blocks)', len(month_writes), 62)
+        after = sheet.tabs['Oct 2026']
+        untouched = all(after.get(k) == v for k, v in before.items() if not (k[0] in E_ROWS and
+                                                                               bl.sh.col_letter(k[1]) in e_cols))
+        check('P cells, labels and rows 7/14 untouched', untouched, True)
+        check('E cell is the SUMIFS formula', after[(5, 2 + 2 * 13 + 1)], bl.e_formula(date(2026, 10, 14), 'Email:sales'))
+        check('E 10-14 Sales unchanged after the switch (seeded)', sheet.value('Oct 2026', e_cell(14, 5)), 5)
+        check('E 10-14 Podcast = Attio', sheet.value('Oct 2026', e_cell(14, 3)), 1)
+        check('E 10-14 LI Podcast = Attio', sheet.value('Oct 2026', e_cell(14, 10)), 1)
+        check('E 10-15 Content = Attio (today never seeded)', sheet.value('Oct 2026', e_cell(15, 6)), 1)
+        check('E 10-13 (all blank before) takes Attio, not seeded', sheet.value('Oct 2026', e_cell(13, 5)), 1)
+        check('E for an empty day is 0', sheet.value('Oct 2026', e_cell(3, 4)), 0)
+        adj_rows = [r for r in sheet.get(bl.TAB_RANGE)[1:] if r[1] == bl.ADJUST]
+        check('seeded Adjustment row note', [r[20] for r in adj_rows], ['kept from the sheet before 2026-10-15'])
+
+        tab1 = dict(sheet.tabs['Batches'])
+        n1 = len(sheet.updates)
+        out2, _ = quiet(bl.setup, apply=True, months=['Oct 2026'], seed=True, **kw(root, sheet, enr))
+        check('rerun seeds nothing new', out2['seeds'], [])
+        check('rerun leaves the tab identical', sheet.tabs['Batches'], tab1)
+        check('rerun writes the same 62 formula ranges + 1 tab update', len(sheet.updates) - n1, 63)
+        check('rerun keeps E 10-14 Sales at 5', sheet.value('Oct 2026', e_cell(14, 5)), 5)
+        mism, _ = quiet(bl.verify, ['2026-10-14', '2026-10-15'], **kw(root, sheet, enr))
+        check('verify: clean after setup', mism, [])
+        more = enr + [{'person': 'x9', 'day': date(2026, 10, 14), 'lane': 'Email:sales', 'at': 1}]
+        mism, _ = quiet(bl.verify, ['2026-10-14'], **kw(root, sheet, more))
+        check('verify: a new enrollment not yet synced is two mismatches', sorted(m['kind'] for m in mism),
+              ['month_e', 'tab'])
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_adjust_persists():
+    print('adjustments persist across syncs')
+    root = make_repo()
+    try:
+        sheet = FakeSheet({'Batches': {}, 'Oct 2026': month_tab()})
+        quiet(bl.sync, apply=True, **kw(root, sheet))
+        quiet(bl.adjust, date(2026, 10, 14), 'Email:sales', -1, 'paused before sending', apply=True,
+              **kw(root, sheet))
+        quiet(bl.sync, apply=True, **kw(root, sheet))
+        res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
+        adj = [r for r in res['values'][1:] if r[1] == bl.ADJUST]
+        check('one Adjustment row kept after two more syncs',
+              [(r[0], r[bl.COL_IDX['N']], r[10], r[20]) for r in adj],
+              [('2026-10-14', -1, -1, 'paused before sending')])
+        quiet(bl.setup, apply=True, months=['Oct 2026'], **kw(root, sheet))
+        check('E 10-14 Sales = Attio 2 - 1 adjusted', sheet.value('Oct 2026', e_cell(14, 5)), 1)
+        mism, _ = quiet(bl.verify, ['2026-10-14'], **kw(root, sheet))
+        check('verify accepts kept adjustments', mism, [])
+        res, _ = quiet(bl.sync, apply=True, **kw(root, sheet, enrollments()[:2]))
+        n = len(sheet.get(bl.TAB_RANGE))
+        check('fewer rows: stale rows below are cleared', n, len(res['values']))
+        try:
+            bl.adjust(date(2026, 10, 14), 'Email:nope', 1, '', root=root, client=sheet, now=NOW)
+            check('bad lane refused', False, True)
+        except ValueError:
+            check('bad lane refused', True, True)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_failures_and_interval():
+    print('failure never raises without strict; min interval')
+    root = make_repo()
+    try:
+        class Broken(FakeSheet):
+            def get(self, a1):
+                raise SheetError('network down')
+        res, out = quiet(bl.sync, apply=True, **kw(root, Broken()))
+        check('apply with an unreadable tab: ok False, no raise', res['ok'], False)
+        check('one batch_log line', out.strip().startswith('batch_log: failed'), True)
+        try:
+            quiet(bl.sync, apply=True, strict=True, **kw(root, Broken()))
+            check('strict raises', False, True)
+        except SheetError:
+            check('strict raises', True, True)
+
+        class Exploding(FakeSheet):
+            def update(self, a1, values):
+                raise RuntimeError('boom')
+        res, _ = quiet(bl.sync, apply=True, **kw(root, Exploding({'Batches': {}})))
+        check('a write failure is swallowed too', res['ok'], False)
+        check('no last-sync record after a failure', os.path.exists(os.path.join(root, bl.LAST_PATH)), False)
+        res, _ = quiet(bl.sync, apply=False, **kw(root, Broken()))
+        check('dry run with no tab still builds rows', res['ok'] and len(res['values']) > 1, True)
+
+        sheet = FakeSheet({'Batches': {}})
+        quiet(bl.sync, apply=True, **kw(root, sheet))
+        n = len(sheet.updates)
+        res, _ = quiet(bl.sync, apply=True, min_interval_s=600, **kw(root, sheet))
+        check('min interval: skipped, nothing written', (res.get('skipped'), len(sheet.updates)), (True, n))
+        out, _ = quiet(bl.setup, apply=True, months=['Oct 2026'],
+                       **kw(root, FakeSheet({'Oct 2026': month_tab()}, can_add=False)))
+        check('setup without addSheet: says so and skips', out['ok'], False)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_dates_are_real_dates():
+    print('the DATE() criterion only matches real dates')
+    sheet = FakeSheet({'Batches': {}, 'X': {}})
+    sheet.update('Batches!A1:B2', [['Date sent', 'n'], ['2026-10-14', 3]])
+    sheet.update('Batches!A3:B3', [["'2026-10-14", 5]])   # a text date would be missed
+    sheet.update('X!A1', [[bl.e_formula(date(2026, 10, 14), 'Email:podcast').replace('!L:L', '!B:B')]])
+    check('ISO written USER_ENTERED is a date, text is not', sheet.value('X', 'A1'), 3)
+
+
+def _git(root, *args, when=None):
+    env = dict(os.environ, GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@x', GIT_COMMITTER_NAME='t',
+               GIT_COMMITTER_EMAIL='t@x')
+    if when:
+        env['GIT_AUTHOR_DATE'] = env['GIT_COMMITTER_DATE'] = when.strftime('%Y-%m-%dT%H:%M:%S')
+    subprocess.run(['git', '-C', root, *args], env=env, check=True, capture_output=True)
+
+
+def test_same_rows_on_a_fresh_clone():
+    print('a fresh clone (every mtime = checkout time) builds the same rows')
+    root = make_repo()
+    clone = tempfile.mkdtemp(prefix='batch-log-clone-')
+    try:
+        # b8 / b9 both hold person 'pp' (a re-pick). b9's routing is frozen
+        # LATER but b8 dispatches the person: credit follows b8's applied
+        # dispatch window, never a file time.
+        P, I = 'tools/planner/runs', 'tools/ingest/runs'
+        w(root, f'{P}/2026-10-06-loop-t-b8-cohort.txt', text='a\n', mtime=datetime(2026, 10, 14, 8))
+        w(root, f'{P}/2026-10-06-loop-t-b8-final-routing.json', {'people': ['pp']}, mtime=datetime(2026, 10, 14, 9))
+        w(root, f'{I}/2026-10-14-loop-t-b8-dispatch.json', {'applied': True, 'started': '2026-10-14T13:00:00Z',
+          'ended': '2026-10-14T13:10:00Z', 'report': {}}, mtime=datetime(2026, 10, 14, 14, 20))
+        w(root, f'{P}/2026-10-06-loop-t-b9-cohort.txt', text='a\n', mtime=datetime(2026, 10, 14, 8))
+        w(root, f'{P}/2026-10-06-loop-t-b9-final-routing.json', {'people': ['pp']}, mtime=datetime(2026, 10, 14, 13))
+        w(root, f'{I}/2026-10-14-loop-t-b9-dispatch-dry.json', {'started': '2026-10-14T12:00:00Z',
+          'ended': '2026-10-14T12:01:00Z', 'report': {}}, mtime=datetime(2026, 10, 14, 13))
+        w(root, f'{I}/2026-10-14-loop-t-b9-dispatch.json', {'applied': True, 'started': '2026-10-14T14:00:00Z',
+          'ended': '2026-10-14T14:10:00Z', 'report': {}}, mtime=datetime(2026, 10, 14, 15))
+        enr = enrollments() + [{'person': 'pp', 'day': date(2026, 10, 14), 'lane': 'Email:sales',
+                                'at': datetime.fromisoformat('2026-10-14T13:05:00+00:00').timestamp()}]
+        _git(root, 'init', '-q')
+        _git(root, 'add', '-A')
+        _git(root, 'commit', '-qm', 'runs', when=datetime(2026, 10, 14, 23, 0))
+        res1, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}}), enr))
+        shutil.rmtree(clone)
+        _git(root, 'clone', '-q', root, clone)
+        for dp, _dn, fn in os.walk(clone):          # checkout time, like a Cursor VM
+            for f in fn:
+                os.utime(os.path.join(dp, f), (ts(NOW), ts(NOW)))
+        res2, _ = quiet(bl.sync, **kw(clone, FakeSheet({'Batches': {}}), enr))
+        check('every row identical on the clone', res2['values'], res1['values'])
+        rows = by_batch(res1['values'])
+        check('re-picked person credited to the batch whose dispatch was running (b8), not b9',
+              (rows['loop-t-b8'][10], rows['loop-t-b9'][10]), (1, ''))
+        check('Updated is the commit time, not the checkout time', rows['loop-t-b1'][4], "'Oct 14 23:00")
+        ended = datetime.fromisoformat('2026-10-14T13:10:00+00:00').timestamp()
+        check("Updated is a report's own ended time when it has one (not the later commit)",
+              rows['loop-t-b8'][4], "'" + bl._updated(ended, NOW))
+        # a file changed locally (a batch running here) still uses its mtime
+        w(clone, f'{P}/2026-10-06-loop-t-b1-cohort.txt', text='a1\td1\td1\na2\td2\td2\nx\n', mtime=RECENT)
+        res3, _ = quiet(bl.sync, **kw(clone, FakeSheet({'Batches': {}}), enr))
+        check('an untracked/modified file uses its mtime', by_batch(res3['values'])['loop-t-b1'][4], "'11:00")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+        shutil.rmtree(clone, ignore_errors=True)
+
+
+def test_attribution_by_dispatch_window():
+    print('attribution follows the applied dispatch window, then the latest start')
+    e = [{'person': 'p', 'day': date(2026, 10, 14), 'lane': 'Email:sales', 'at': 180}]
+    cnt, _ = bl.attribute(e, {'a': ({'p'}, 100, [(100, 200)]), 'b': ({'p'}, 150, [(5000, 6000)])})
+    check('inside a\'s window -> a, though b started later', list(cnt), [('a', date(2026, 10, 14))])
+    cnt, _ = bl.attribute(e, {'a': ({'p'}, 100, []), 'b': ({'p'}, 150, [])})
+    check('no window holds it -> the latest start before it', list(cnt), [('b', date(2026, 10, 14))])
+
+
+def test_dry_dispatch_note():
+    print('a batch with only a dry dispatch report says the holds are dry')
+    root = make_repo()
+    try:
+        w(root, 'tools/ingest/runs/2026-10-14-loop-t-b5-dispatch-dry.json',
+          {'started': '2026-10-14T09:00:00Z', 'ended': '2026-10-14T09:01:00Z',
+           'report': {'held_preflight': 6}}, mtime=datetime(2026, 10, 14, 10))
+        res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}})))
+        check('note', by_batch(res['values'])['loop-t-b5'][20],
+              'dry dispatch held 6 preflight; no dispatch report, sent counts from Attio')
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_future_day_kept():
+    print("a send dated after this machine's today still gets its row")
+    root = make_repo()
+    try:
+        more = enrollments() + [{'person': 'x7', 'day': date(2026, 10, 16), 'lane': 'Email:sales', 'at': 1}]
+        res, _ = quiet(bl.sync, **kw(root, FakeSheet({'Batches': {}}), more))
+        others = [(r[0], r[10]) for r in res['values'][1:] if r[1] == bl.OTHER]
+        check('10-16 Other row present', ('2026-10-16', 1) in others, True)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+class RacingSheet(FakeSheet):
+    """An `adjust` from another process lands while this sync reads Attio:
+    right after the sync's first read of the Batches tab."""
+    def __init__(self, *a, row=None, **k):
+        super().__init__(*a, **k)
+        self.row, self.reads = row, 0
+
+    def get(self, a1):
+        out = super().get(a1)
+        if a1 == bl.TAB_RANGE:
+            self.reads += 1
+            if self.reads == 1 and self.row:
+                n = max([r for (r, _c) in self.tabs['Batches']] + [1]) + 1
+                FakeSheet.update(self, f'Batches!A{n}:U{n}', [self.row])
+        return out
+
+
+def test_adjustments_never_lost():
+    print('adjustments: kept through a concurrent write, bad rows abort the sync')
+    root = make_repo()
+    try:
+        row = ['2026-10-14', 'Adjustment', '-', '-', '', '', '', '', '', '', -2, '', '', -2, '', '', '', '', '', '',
+               'paused before sending']
+        sheet = RacingSheet({'Batches': {(1, 1): 'Date sent'}}, row=row)
+        res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
+        adj = [r for r in sheet.get(bl.TAB_RANGE)[1:] if r[1] == bl.ADJUST]
+        check('the row written mid-sync is still on the tab', [(r[0], r[13], r[20]) for r in adj],
+              [('2026-10-14', '-2', 'paused before sending')])
+        res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
+        check('...and is not doubled by the next sync',
+              len([r for r in sheet.get(bl.TAB_RANGE)[1:] if r[1] == bl.ADJUST]), 1)
+
+        def tab_with(r):
+            return FakeSheet({'Batches': {(1, 1): 'Date sent', **{(2, c + 1): v for c, v in enumerate(r) if v != ''}}})
+        ok = list(row)
+        ok[1], ok[13], ok[10] = ' adjustment ', '(2)', ''
+        sheet = tab_with(ok)
+        res, _ = quiet(bl.sync, apply=True, **kw(root, sheet))
+        check("' adjustment ' and '(2)' read as an Adjustment of -2", [dict(a['lanes']) for a in res['adjustments']],
+              [{'Email:sales': -2}])
+        ok[13] = '−2'
+        res, _ = quiet(bl.sync, apply=True, **kw(root, tab_with(ok)))
+        check('a typographic minus reads -2', [dict(a['lanes']) for a in res['adjustments']], [{'Email:sales': -2}])
+
+        bad = list(row)
+        bad[0] = 'Oct 14'          # a reformatted date column: no year
+        sheet = tab_with(bad)
+        n0 = len(sheet.updates)
+        res, out = quiet(bl.sync, apply=True, **kw(root, sheet))
+        check('unparseable Adjustment date: sync fails, writes nothing', (res['ok'], len(sheet.updates) - n0),
+              (False, 0))
+        check('...and says which row', 'row 2' in out and 'Oct 14' in out, True)
+        bad = list(row)
+        bad[13] = 'two'
+        try:
+            quiet(bl.sync, apply=True, strict=True, **kw(root, tab_with(bad)))
+            check('unparseable lane value raises under strict', False, True)
+        except bl.AdjustmentRowError:
+            check('unparseable lane value raises under strict', True, True)
+
+        class Forgetful(FakeSheet):   # the write "succeeds" but nothing sticks
+            def update(self, a1, values):
+                self.updates.append((a1, values))
+        try:
+            quiet(bl.adjust, date(2026, 10, 14), 'Email:sales', -1, 'x', apply=True,
+                  **kw(root, Forgetful({'Batches': {}})))
+            check('adjust raises when its row is not on the tab after the write', False, True)
+        except SheetError:
+            check('adjust raises when its row is not on the tab after the write', True, True)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_verify_never_silently_ok():
+    print('verify: unreadable sheet and missing recorded adjustments are mismatches')
+    root = make_repo()
+    try:
+        class Broken(FakeSheet):
+            def get(self, a1):
+                raise SheetError('helper missing')
+        mism, _ = quiet(bl.verify, ['2026-10-14'], **kw(root, Broken()))
+        check('both tabs unread -> two unread mismatches', sorted((m['kind'], m['what']) for m in mism),
+              [('unread', 'Batches'), ('unread', 'Oct 2026')])
+        sheet = FakeSheet({'Batches': {}, 'Oct 2026': month_tab()})
+        quiet(bl.setup, apply=True, months=['Oct 2026'], **kw(root, sheet))
+        mism, _ = quiet(bl.verify, ['2026-10-14'], **kw(root, sheet))
+        check('clean after setup', mism, [])
+        w(root, 'tools/planner/runs/2026-10-14-writeback-adjust.json',
+          {'day': '2026-10-14', 'adjustments': [{'lane': 'Email:content', 'n': -2, 'note': 'paused', 'at': 'x'}]})
+        mism, _ = quiet(bl.verify, ['2026-10-14'], **kw(root, sheet))
+        check('a recorded adjustment missing from the tab is flagged',
+              [(m['kind'], m['lane']) for m in mism], [('adjust_missing', 'Email:content=-2')])
+        n = max(r for (r, _c) in sheet.tabs['Batches']) + 1
+        sheet.tabs['Batches'].update({(n, 1): 'Oct 14', (n, 2): 'Adjustment', (n, 15): -2})
+        mism, _ = quiet(bl.verify, ['2026-10-14'], **kw(root, sheet))
+        check('an unparseable Adjustment row is an unread mismatch, not a silent skip',
+              [m['kind'] for m in mism if m['kind'] == 'unread'], ['unread'])
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_lane_rows_by_label():
+    print('E cells found by lane label: moved LinkedIn block, Nov with email rows only')
+    root = make_repo()
+    try:
+        g = month_tab()
+        for r in (13, 12, 11, 10):                  # the LinkedIn block moves down two rows
+            g[(r + 2, 1)] = g.pop((r, 1))
+            for c in range(2, 64):
+                if (r, c) in g:
+                    g[(r + 2, c)] = g.pop((r, c))
+        sheet = FakeSheet({'Batches': {}, 'Oct 2026': g})
+        quiet(bl.setup, apply=True, months=['Oct 2026'], **kw(root, sheet))
+        spans = {(int(m.group(2)), int(m.group(3))) for m in
+                 (re.search(r"!([A-Z]+)(\d+):\1(\d+)$", a) for a, _ in sheet.updates if a.startswith("'Oct 2026'"))}
+        check('formulas at email rows 3-6 and the moved LinkedIn rows 12-15', spans, {(3, 6), (12, 15)})
+        check('LI Podcast E 10-14 = Attio via the moved row', sheet.value('Oct 2026', e_cell(14, 12)), 1)
+        nov = {(1, 1): 'Approach', (3, 1): 'Podcast', (4, 1): 'Mentorship', (5, 1): 'Sales', (6, 1): 'Content',
+               (7, 1): 'Total'}
+        for d in range(1, 31):
+            nov[(1, 2 + 2 * (d - 1))] = f'Nov {d}'
+            nov[(2, 2 + 2 * (d - 1))], nov[(2, 3 + 2 * (d - 1))] = 'P', 'E'
+        cells = bl.month_e_cells(FakeSheet({'Nov 2026': nov}), 'Nov 2026')
+        check('Nov: only the four email lanes per day', len(cells), 30 * 4)
+        dup = month_tab()
+        dup[(11, 1)] = 'Podcast LinkedIn'           # two rows carry one lane
+        cells, out = quiet(bl.month_e_cells, FakeSheet({'Oct 2026': dup}), 'Oct 2026')
+        check('a lane on two rows is left out and said', ((date(2026, 10, 1), 'LinkedIn:podcast') in cells,
+                                                         'carry the same lane' in out), (False, True))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_seed_through():
+    print('seeding stops at --seed-through: a later stale gap is printed, never kept')
+    root = make_repo()
+    try:
+        e = {(14, 5): 5, (14, 3): 1, (14, 10): 1}
+        sheet = FakeSheet({'Oct 2026': month_tab(e)})
+        out, text = quiet(bl.setup, apply=True, months=['Oct 2026'], seed=True,
+                          seed_through=date(2026, 10, 13), **kw(root, sheet))
+        check('nothing seeded after the cutoff', out['seeds'], [])
+        check('...and it says so', 'NOT seeded' in text and '2026-10-14' in text, True)
+        check('E 10-14 Sales takes Attio', sheet.value('Oct 2026', e_cell(14, 5)), 2)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def test_fixed_zone():
+    print('Updated prints in Europe/London on every machine')
+    if REAL_TZ is None:
+        check('zoneinfo available', True, True)
+        return
+    bl.TZ = REAL_TZ
+    try:
+        t = datetime.fromisoformat('2026-10-14T17:20:00+00:00').timestamp()
+        now = datetime.fromisoformat('2026-10-15T09:00:00+00:00')
+        check("17:20Z on 10-14 is 'Oct 14 18:20' (BST)", bl._updated(t, now), 'Oct 14 18:20')
+        check('23:30Z on 10-14 is 10-15 in London', bl._local(t + 6 * 3600 + 600).date(), date(2026, 10, 15))
+    finally:
+        bl.TZ = None
+
+
+if __name__ == '__main__':
+    for t in [test_lane_counting, test_statuses_and_numbers, test_attribution_rows,
+              test_setup_seed_formulas_and_rerun, test_adjust_persists, test_failures_and_interval,
+              test_dates_are_real_dates, test_same_rows_on_a_fresh_clone, test_attribution_by_dispatch_window,
+              test_dry_dispatch_note, test_future_day_kept, test_adjustments_never_lost,
+              test_verify_never_silently_ok, test_lane_rows_by_label, test_seed_through, test_fixed_zone]:
+        t()
+    print(f'\n{len(FAILURES)} failing check(s)' if FAILURES else '\nall batch_log checks passed')
+    sys.exit(1 if FAILURES else 0)

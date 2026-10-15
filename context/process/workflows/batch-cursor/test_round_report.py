@@ -21,6 +21,7 @@ from contextlib import redirect_stdout
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
+W_BATCH = 'context/process/workflows/batch'
 
 
 def load(name):
@@ -395,8 +396,9 @@ class FakeScripts:
     files written into the temp root. `bad` = batches whose dry run shows a
     surprise hold; `no_apply_report` = batches whose dispatch writes nothing."""
 
-    def __init__(self, root, bad=(), no_apply_report=(), enrolled=()):
+    def __init__(self, root, bad=(), no_apply_report=(), enrolled=(), sync_fails=False):
         self.root, self.bad, self.no_apply_report = root, set(bad), set(no_apply_report)
+        self.sync_fails = sync_fails      # batch_log.py sync raising must never change a dispatch
         self.enrolled = set(enrolled)     # batches a lost run already pushed p1 and p2 of
         self.calls: list[tuple[list[str], dict]] = []
         self.approved: set[str] = set()
@@ -448,6 +450,10 @@ class FakeScripts:
             return 0, f'== {B}: tools/ingest/runs/x.json'
         if 'writeback.py' in joined:
             return 0, f'{cmd[2]} enrollments 8\n'
+        if 'batch_log.py' in joined:
+            if self.sync_fails:
+                raise OSError('sheet unreachable')
+            return 0, 'batch_log: synced 44 rows\n'
         raise AssertionError(f'unexpected command {joined}')
 
     def kinds(self):
@@ -459,6 +465,8 @@ class FakeScripts:
                 out.append(('approve-apply' if '--apply' in cmd else 'approve-dry', cmd[3]))
             elif 'dispatch.sh' in j:
                 out.append(('dispatch-dry' if env_.get('DRY_ONLY') == '1' else 'dispatch', cmd[-1]))
+            elif 'batch_log.py' in j:
+                out.append(('sync', ' '.join(cmd[cmd.index('sync'):])))
             else:
                 out.append(('writeback-apply' if '--apply' in cmd else 'writeback', cmd[2]))
         return out
@@ -635,8 +643,11 @@ def test_apply_then_resume_is_idempotent():
         has('final line', out, 'DISPATCHED 2 batches (2 this run, 0 already done)')
         has('gate passed', out, 'tst-r1-b1 gate: PASS')
         has('pushed/held printed', out, 'tst-r1-b1: pushed 4, held 2')
-        check('one batch at a time, in order', [k for k, _ in scripts.kinds()],
-              ['approve-apply', 'dispatch-dry', 'dispatch', 'approve-apply', 'dispatch-dry', 'dispatch'])
+        check('one batch at a time, in order, a Batches tab sync after each dispatch', [k for k, _ in scripts.kinds()],
+              ['approve-apply', 'dispatch-dry', 'dispatch', 'sync'] * 2)
+        check('the sync skips when dispatch.sh just synced', [x for k, x in scripts.kinds() if k == 'sync'][0],
+              'sync --apply --quiet --min-interval-s 60')
+        has('the sync prints one line', out, 'batch_log: synced 44 rows')
         check('both done', [rs['dispatch'][b]['status'] for b in ('b1', 'b2')], ['done', 'done'])
         check('pushed recorded', rs['dispatch']['b2']['pushed'], 4)
         check('day recorded (local date, as dispatch stamps it)', rs['dispatch']['b1']['day'],
@@ -674,7 +685,7 @@ def test_adopt_report_of_lost_run():
         rc, out = quiet(rd.dispatch, rs, save, ['b1'], True, ok_line('b1'), root)
         check('adopted ok', rc, 0)
         has('adoption printed', out, 'adopting the dispatch report a lost run wrote')
-        check('nothing re-run', scripts.calls, [])
+        check('nothing re-run, only the Batches tab synced', [k for k, _ in scripts.kinds()], ['sync'])
         check('done', rs['dispatch']['b1']['status'], 'done')
 
 
@@ -748,13 +759,145 @@ def test_writeback():
         check('written', rs['writeback']['status'], 'written')
 
 
+def test_sync_failure_never_fails_dispatch():
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root, sync_fails=True)
+        rc, out = quiet(rd.dispatch, rs, save, ['b1'], True, ok_line('b1'), root)
+        check('dispatch ok although the sync raised', (rc, rs['dispatch']['b1']['status']), (0, 'done'))
+        has('one batch_log line', out, 'batch_log: sync not run (OSError: sheet unreachable)')
+
+
+class FakeAttio:
+    rows = [('2026-10-14', 'Email', 'sales/x'), ('2026-10-14', 'Email', 'content/y'),
+            ('2026-10-14', 'LinkedIn', 'li/podcast/z'), ('2026-10-15', 'Email', 'sales/x')]
+
+    def query(self, obj, flt):
+        return [{'enrolled_date': d, 'channel': c, 'campaign_name': n} for d, c, n in self.rows]
+
+    @staticmethod
+    def value(rec, key):
+        return rec.get(key)
+
+
+def test_writeback_never_writes_e():
+    """writeback.py (E cells are SUMIFS formulas over the Batches tab since
+    2026-10-15) never calls GsheetsCLI.update on a month tab: with --apply it
+    hands the adjust, the sync and the verify to batch_log.py, and only reads
+    the month tab back. An adjustment already recorded is not added twice."""
+    sys.path.insert(0, REPO)
+    from tools.ingest import attio as attio_mod
+    from tools.planner import sheet as sh
+    spec = importlib.util.spec_from_file_location('wb_under_test', os.path.join(REPO, W_BATCH, 'writeback.py'))
+    wb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wb)
+    header = ['', 'Oct 14', '', 'Oct 15', '']
+    tab = [header, ['', 'P', 'E', 'P', 'E'], ['Podcast', '5', '0'], ['Mentorship', '5', '0'],
+           ['Sales', '10', '1'], ['Content', '10', '0'], ['Total', '30', '1'], [], ['LinkedIn'],
+           ['Podcast LinkedIn', '4', '1']]
+    updates, cmds = [], []
+    real = (sh.GsheetsCLI.get, sh.GsheetsCLI.update, attio_mod.Attio.value, wb.batch_log, wb.ROOT)
+    with tempfile.TemporaryDirectory() as root:
+        try:
+            sh.GsheetsCLI.get = lambda self, a1: tab
+            sh.GsheetsCLI.update = lambda self, a1, values: updates.append(a1)
+            attio_mod.Attio.value = staticmethod(FakeAttio.value)
+            wb.batch_log = lambda args: cmds.append(list(args)) or 0
+            wb.ROOT = root
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = wb.main(['2026-10-14', '--adjust', 'Email:content=-2', '--apply'], attio=FakeAttio())
+                rc2 = wb.main(['2026-10-14', '--adjust', 'Email:content=-2', '--apply'], attio=FakeAttio())
+                rc3 = wb.main(['2026-10-14'], attio=FakeAttio())
+            out = buf.getvalue()
+        finally:
+            sh.GsheetsCLI.get, sh.GsheetsCLI.update, attio_mod.Attio.value, wb.batch_log, wb.ROOT = real
+    check('exit codes', (rc, rc2, rc3), (0, 0, 0))
+    check('never a sheet update, month tab or any other', updates, [])
+    check('apply: adjust, sync --strict, verify; the re-run skips the recorded adjust; dry: sync, verify', cmds, [
+        ['adjust', '--day', '2026-10-14', '--lane', 'Email:content', '--n', '-2', '--note',
+         'writeback --adjust (paused before sending)', '--apply'],
+        ['sync', '--apply', '--strict'], ['verify', '--day', '2026-10-14'],
+        ['sync', '--apply', '--strict'], ['verify', '--day', '2026-10-14'],
+        ['sync'], ['verify', '--day', '2026-10-14']])
+    has('the re-run says the adjust is recorded', out, 'already recorded for 2026-10-14')
+    has('E read back next to Attio', out, 'Sales | 1 | 1')
+    has('LinkedIn lane counted from li/<lane>', out, 'Podcast LinkedIn | 1 | 1')
+    has('dry run says so', out, 'dry run: nothing written')
+
+
+def test_writeback_verify_mismatch_exits_1():
+    sys.path.insert(0, REPO)
+    from tools.planner import sheet as sh
+    spec = importlib.util.spec_from_file_location('wb_under_test2', os.path.join(REPO, W_BATCH, 'writeback.py'))
+    wb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wb)
+    wb.batch_log = lambda args: 1 if args[0] == 'verify' else 0
+    wb.attio_counts = lambda day, attio=None: {}
+    wb.sheet_e = lambda day, client=None: 'no helper'
+    real = sh.e_cells_are_formulas
+    try:
+        sh.e_cells_are_formulas = lambda client, day: True     # never the live sheet
+        with redirect_stdout(io.StringIO()):
+            check('apply + mismatch -> exit 1', wb.main(['2026-10-14', '--apply']), 1)
+            check('dry + mismatch -> exit 0 (printed only)', wb.main(['2026-10-14']), 0)
+    finally:
+        sh.e_cells_are_formulas = real
+
+
+def test_writeback_falls_back_before_setup():
+    """Before `batch_log.py setup --apply` there is no Batches tab and E is
+    still plain values that nothing else updates: writeback.py writes E the
+    old way (Attio + --adjust, force) and says so, instead of syncing a tab
+    that does not exist and leaving E stale. Once the tab exists the planner's
+    own write_executed refuses (test_sheet_writeback)."""
+    sys.path.insert(0, REPO)
+    from tools.ingest import attio as attio_mod
+    from tools.planner import sheet as sh
+    spec = importlib.util.spec_from_file_location('wb_under_test3', os.path.join(REPO, W_BATCH, 'writeback.py'))
+    wb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wb)
+    header = ['', 'Oct 14', '', 'Oct 15', '']
+    tab = [header, ['', 'P', 'E', 'P', 'E'], ['Podcast', '5', '0'], ['Mentorship', '5', '0'],
+           ['Sales', '10', '7'], ['Content', '10', '0'], ['Total', '30', '1'], [], ['LinkedIn'],
+           ['Podcast LinkedIn', '4', '0']]
+
+    def get(self, a1):
+        if a1.startswith('Batches!'):
+            raise sh.SheetError('Unable to parse range: Batches!A1:A1')
+        return tab
+    updates, cmds = [], []
+    real = (sh.GsheetsCLI.get, sh.GsheetsCLI.update, attio_mod.Attio.value, wb.batch_log)
+    try:
+        sh.GsheetsCLI.get = get
+        sh.GsheetsCLI.update = lambda self, a1, values: updates.append((a1, values))
+        attio_mod.Attio.value = staticmethod(FakeAttio.value)
+        wb.batch_log = lambda args: cmds.append(list(args)) or 0
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = wb.main(['2026-10-14', '--adjust', 'Email:sales=-1', '--apply'], attio=FakeAttio())
+            n = len(updates)
+            rc2 = wb.main(['2026-10-14'], attio=FakeAttio())
+        out = buf.getvalue()
+    finally:
+        sh.GsheetsCLI.get, sh.GsheetsCLI.update, attio_mod.Attio.value, wb.batch_log = real
+    check('fallback exit codes', (rc, rc2), (0, 0))
+    check('batch_log.py never called in the fallback', cmds, [])
+    check('E written the old way: Content 1, LI Podcast 1; Sales = Attio 1 - 1 adjusted = 0 is not written',
+          sorted((a1, v[0][0]) for a1, v in updates), [("'Oct 2026'!C10", 1), ("'Oct 2026'!C6", 1)])
+    check('dry fallback writes nothing', len(updates), n)
+    has('fallback says so loudly', out, 'the Batches tab does not exist yet')
+    has('fallback prints the adjust to keep after setup', out, 'adjust --day 2026-10-14 --lane Email:sales --n -1')
+
+
 TESTS = [test_report_fake_round, test_subagent_exa_spend, test_exa_window_ends_with_the_round,
          test_prepull_bill_counted_once_at_round_level, test_exa_log_dates_no_created_is_empty,
          test_prepare_rerun_minutes, test_bank_rows_not_attributable, test_real_b1_read_only, test_gate_checks_one_at_a_time,
          test_approval_refusals, test_not_in_review_refusal, test_gate_stop_holds_later_batches,
          test_apply_then_resume_is_idempotent, test_missing_dispatch_report_stops, test_adopt_report_of_lost_run,
          test_resume_after_kill_inside_dispatch,
-         test_dry_mode_previews_only, test_dispatch_lock_refuses_second, test_writeback]
+         test_dry_mode_previews_only, test_dispatch_lock_refuses_second, test_writeback,
+         test_sync_failure_never_fails_dispatch, test_writeback_never_writes_e, test_writeback_verify_mismatch_exits_1,
+         test_writeback_falls_back_before_setup]
 
 
 def main() -> int:

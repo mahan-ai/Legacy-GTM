@@ -32,6 +32,9 @@ DEFAULT_SHEET_ID = '1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90'
 # email lanes' row 9 'Total'. Row numbering (`sheet_row = offset + 3`) is
 # unchanged and still correct for every row in the wider range.
 DEMAND_RANGE_FMT = "'{tab}'!A1:BM20"
+# The Batches tab (context/process/workflows/batch/batch_log.py, 2026-10-15):
+# one row per batch per day sent; every month-tab E cell is a SUMIFS over it.
+BATCHES_TAB = 'Batches'
 # Wide on purpose: columns are resolved by header (`campaign_columns`), so
 # the range only has to be big enough to hold the tab — 54 rows x 17 columns
 # on 2026-10-04.
@@ -667,9 +670,35 @@ def locate_e_cell(client, day: date, label: str) -> str:
     return f'{cols[1]}{hits[0]}'
 
 
+def e_cells_are_formulas(client, day: date) -> bool | None:
+    """True when the Batches tab exists: `batch_log.py setup` created it and
+    turned every E cell into a SUMIFS over it (2026-10-15), so an E value
+    must never be written. False when the month tab reads but the Batches
+    tab does not (setup has not run: E are still plain values, written the
+    old way). None when neither reads (cannot tell)."""
+    try:
+        client.get(f'{BATCHES_TAB}!A1:A1')
+        return True
+    except Exception:  # noqa: BLE001 - a missing tab and a failed read look alike here
+        pass
+    try:
+        client.get(DEMAND_RANGE_FMT.format(tab=month_tab(day)))
+        return False
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def write_executed(client, day: date, demands: list[Demand], executed: dict[str, int],
                    *, apply: bool, force: bool) -> list[dict]:
     """One `update()` per lane, into that lane's E cell on the month tab.
+
+    **Refuses once E is formulas (2026-10-15).** With `apply=True` it first
+    asks `e_cells_are_formulas`: when the Batches tab exists every lane stops
+    `writeback:e_is_formula` and nothing is written, whoever calls (the
+    `tools.planner writeback` CLI, `dispatch execute --planner-run`,
+    daily-loop.js, or a machine on an old checkout's caller); when it cannot
+    tell, `writeback:sheet_error`. Only before `batch_log.py setup` (no
+    Batches tab) does it still write, which is writeback.py's fallback.
 
     **Every write re-reads the tab first** (`locate_e_cell`, 2026-10-04) and
     writes to the row whose column-A label is `d.label`, in the E column the
@@ -695,6 +724,7 @@ def write_executed(client, day: date, demands: list[Demand], executed: dict[str,
     """
     tab = month_tab(day)
     results = []
+    formulas = 'unasked'
     for d in demands:
         cell = f'{d.e_col}{d.row}'
         value = executed.get(models.lane_key(d.channel, d.lane), 0)
@@ -705,6 +735,17 @@ def write_executed(client, day: date, demands: list[Demand], executed: dict[str,
             stop = 'writeback:nothing_executed'
         elif d.executed not in (0, value) and not force:
             stop = 'writeback:already_written'
+
+        if stop is None and apply:
+            if formulas == 'unasked':
+                formulas = e_cells_are_formulas(client, day)
+            if formulas is True:
+                stop = 'writeback:e_is_formula'
+                detail = ('E cells are SUMIFS formulas over the Batches tab since 2026-10-15; '
+                          'use context/process/workflows/batch/writeback.py')
+            elif formulas is None:
+                stop = 'writeback:sheet_error'
+                detail = 'cannot tell whether E is formulas (neither the Batches tab nor the month tab read)'
 
         written = False
         if stop is None and apply:

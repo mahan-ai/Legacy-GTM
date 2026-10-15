@@ -174,6 +174,9 @@ REASONS = {
         'writeback:no_day_column', 'writeback:no_lane_row',
         'writeback:nothing_executed', 'writeback:already_written',
         'writeback:ambiguous_lane', 'writeback:sheet_error',
+        # 2026-10-15: the month tab's E cells are SUMIFS formulas over the
+        # Batches tab (batch_log.py); a value written there would replace one.
+        'writeback:e_is_formula',
     }),
     'sweep': frozenset({
         'sweep:not_dispatched', 'sweep:no_company',

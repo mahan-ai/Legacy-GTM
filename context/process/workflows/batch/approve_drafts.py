@@ -4,11 +4,31 @@ approved, then read the status back.
     python3 context/process/workflows/batch/approve_drafts.py <plan_date> loop-oct09-b17 loop-oct09-b18 ... [--apply]
 
 Only Email picks with a rendered review email whose hook_status is still the
-draft value are touched; anything Luka edited or held keeps its status.
+draft value are touched; anything Luka edited or held keeps its status. With
+--apply the planner sheet's Batches tab is then synced (batch_log.py).
 """
-import collections, json, sys
+import collections, json, os, subprocess, sys
 from tools.ingest.attio import Attio
 from tools.ingest import dispatch
+
+
+def log_sync() -> None:
+    """Refresh the planner sheet's Batches tab (batch_log.py) after this step
+    changed a batch. Fault tolerant: a failed sync prints one line and never
+    changes this step's exit code (the log must never stop a batch)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.abspath(os.path.join(here, '..', '..', '..', '..'))
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(x for x in (root, os.environ.get('PYTHONPATH')) if x))
+    if not os.path.exists(os.path.join(here, 'batch_log.py')):
+        print('batch_log: batch_log.py not found, Batches tab not synced')
+        return
+    sys.stdout.flush()           # this step's own lines first, then the sync's
+    try:
+        subprocess.run([sys.executable, os.path.join(here, 'batch_log.py'), 'sync', '--apply', '--quiet'],
+                       cwd=root, env=env, timeout=900)
+    except Exception as e:  # noqa: BLE001
+        print(f'batch_log: sync not run ({type(e).__name__}: {e})')
+
 
 plan_date, batches = sys.argv[1], [a for a in sys.argv[2:] if not a.startswith('--')]
 apply = '--apply' in sys.argv
@@ -30,3 +50,5 @@ for b in batches:
     tot.update(c)
     print(b, 'approved now' if apply else 'would approve', n, '| read-back', dict(c))
 print('TOTAL', dict(tot))
+if apply:
+    log_sync()

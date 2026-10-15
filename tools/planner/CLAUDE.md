@@ -59,9 +59,10 @@ each batch.
 
 ## Hard invariants
 
-- **The planner never writes the sheet except E write-back.** `--apply`
-  writes Attio + routing files only; `writeback` is the only path that
-  writes sheet cells, resolved fresh by label at write time.
+- **The planner never writes the sheet.** `--apply` writes Attio +
+  routing files only. Since 2026-10-15 the only sheet writer is
+  `batch_log.py` (the Batches tab, plus the E formulas at setup); see
+  Gotchas.
 - **Demand is per channel via `models.lane_key(channel, lane)`.** Never
   use a bare lane string as a dict key — email `podcast` and LinkedIn
   `podcast` are different sheet cells and different budgets.
@@ -94,6 +95,18 @@ each batch.
 
 ## Gotchas
 
+- **E cells are formulas** (2026-10-15): every E cell of the month tabs
+  (each lane row, found by label) is `=SUMIFS(Batches!<lane col>:<lane col>,Batches!$A:$A,DATE(y,m,d))`
+  over the Batches tab, which `context/process/workflows/batch/batch_log.py`
+  rebuilds from Attio enrollments at every batch step. Never write an E
+  value (it overwrites the formula): `writeback.py` only syncs and
+  verifies, and `sheet.write_executed` refuses every lane
+  (`writeback:e_is_formula`) once the Batches tab exists, so
+  `python3 -m tools.planner writeback --apply` and `dispatch execute
+  --planner-run` no longer write E (the sweep_state part still runs).
+  P stays Luka's, never touched. Corrections are Adjustment rows
+  (`batch_log.py adjust`). Lane rows are found by label; a row added
+  later needs `batch_log.py setup --apply` again.
 - Sheets rows are ragged (trailing empty cells truncated) — every read in
   `sheet.py` is bounds-checked, never index-blind.
 - `fill.tried_use_cases` ignores `outcome == 'Never sent'` enrollments — a
