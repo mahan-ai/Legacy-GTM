@@ -1,0 +1,105 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "d1ce77bb-87fa-4c05-8cf6-8910189cfa94",
+      "domain": "boydwilson.com",
+      "name": "Boyd Wilson PMC",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://boydwilson.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the Anvil 1-bed at The Foundry",
+        "address_full": "The Foundry, Lancaster, PA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://boydwilson.com/listing/the-foundry",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Foundry page on boydwilson.com calls it a Boyd Wilson community and prices the Anvil 1-bed floor plan."
+      },
+      "evidence": "boydwilson.com/listing/the-foundry lists four priced floor plans, including The Anvil, a 1 bed / 1 bath / 830 sq ft starting at $1,795. The listings index itself did not render unit rows.",
+      "unknowns": "No street address was printed on the Foundry page. Other Boyd Wilson communities were not unit-counted. No listed date."
+    },
+    {
+      "account_id": "c5683728-f630-4094-a4e4-c9b1b59c7503",
+      "domain": "stuttsproperties.com",
+      "name": "Stutts Properties, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 41,
+      "feed_url": "https://stutts.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "2100 Woodland Rd",
+        "address_full": "2100 Woodland Rd, Florence, AL 35633",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://stutts.appfolio.com/listings/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio feed for Stutts Properties lists 2100 Woodland Rd, Florence, AL 35633 as available now at $1,295, and the Zillow rental text names Stutts Properties Inc."
+      },
+      "evidence": "Stutts' AppFolio feed showed 41 available-now listings today, including this 4-bed house. The Zillow page named Stutts but the extract did not include a Price history Listed-for-rent row.",
+      "unknowns": "A Listed-for-rent date was found only for 408 County Road 25, Killen (10/9/2026, 6 days), which is under 30 days. Other Stutts Zillow pages did not include price history in the extract, so no 30-69 day listing was identified."
+    },
+    {
+      "account_id": "7bc3df69-38df-4d52-b504-a96d97fdc370",
+      "domain": "jwbcompanies.com",
+      "name": "JWB Rental Homes",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.jwbrentalhomes.com/houses-for-rent/",
+      "category": "none",
+      "listing": null,
+      "evidence": "jwbcompanies.com's rental site (jwbrentalhomes.com) describes Jacksonville houses and apartments for rent, but the houses-for-rent, apartments, and single-family pages did not publish any street address. jwbrentalhomes.appfolio.com and jwbcompanies.appfolio.com are not live AppFolio sites.",
+      "unknowns": "No public address-level listing was found, so a live vacancy could not be confirmed."
+    },
+    {
+      "account_id": "b86e7f16-5ea2-44e1-9811-884678e186cd",
+      "domain": "indigorealestate.com",
+      "name": "Indigo Real Estate Services, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://indigorealestate.com/communities-map/",
+      "category": "no_days",
+      "listing": {
+        "name": "Honey Creek",
+        "address_full": "1332 Duvall Avenue NE, Renton, WA 98059",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://indigorealestate.com/property/honey-creek0/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Honey Creek page is on indigorealestate.com, the Renton, WA firm (not the Australian agency of the same name), and it offers 1- and 2-bedroom homes."
+      },
+      "evidence": "Indigo's Honey Creek page lists 1-2 bedroom homes starting at $1,675 at 1332 Duvall Avenue NE, Renton, WA 98059, with Check Availability and Schedule a Tour. The communities map shows a large portfolio, not vacancies.",
+      "unknowns": "No specific vacant unit or floor-plan count was printed, and no listed date was found."
+    },
+    {
+      "account_id": "a9a192d9-eb30-464f-85c2-5c6b4944e4cb",
+      "domain": "bell-realty.com",
+      "name": "Bell Real Estate, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://www.bell-realty.com/availability",
+      "category": "no_days",
+      "listing": {
+        "name": "183 East 19th Ave",
+        "address_full": "183 East 19th Ave #2, Eugene, OR 97401",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.bell-realty.com/listings/detail/d387871d-36d9-4cf8-a8a4-e67e010d530a",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The listing detail page is on bell-realty.com and describes The Lofts 2-bed downstairs apartment as available now, with leasing contacts at Bell."
+      },
+      "evidence": "Bell's listing page for 183 East 19th Ave #2, Eugene, OR 97401 is titled available now. The availability index is a widget that did not render addresses, and the Zillow URL for 183 E 19th Ave resolved to Leland, NC rather than Eugene.",
+      "unknowns": "The full vacancy count on the availability widget was not visible. No listed date was found."
+    }
+  ]
+}

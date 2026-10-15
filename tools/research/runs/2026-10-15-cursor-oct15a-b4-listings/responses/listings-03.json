@@ -1,0 +1,105 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "befd6d99-9da2-485c-950d-6d56749f9bad",
+      "domain": "vicinialiving.com",
+      "name": "Vicinia Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.vicinialiving.com/locations/",
+      "category": "none",
+      "listing": null,
+      "evidence": "vicinialiving.com describes multifamily management (about 41 properties) and collections, but the locations page listed only the Indianapolis office and did not name a community or an open unit. The Apartments.com PMC page did not return listings.",
+      "unknowns": "No public vacancy, floor plan, or community availability page was found."
+    },
+    {
+      "account_id": "8f05545c-75cf-4fac-a9f6-5bf525b7798f",
+      "domain": "ramshaw.com",
+      "name": "Ramshaw Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 32,
+      "feed_url": "https://ram.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "2403 Highview Ct",
+        "address_full": "2403 Highview Ct, Champaign, IL 61822",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://ram.appfolio.com/listings/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The address is on ram.appfolio.com, the listings feed linked from ramshaw.com, marked available now at $1,195."
+      },
+      "evidence": "Ramshaw's AppFolio feed showed 32 listings today, 30 of them available now, including 2403 Highview Ct, Champaign, IL 61822. The Zillow URL for that address resolved to Tampa, FL, so no Listed-for-rent date was read.",
+      "unknowns": "No dated listing in the 30-69 day window was identified."
+    },
+    {
+      "account_id": "90fbfed4-ba14-41bb-a446-6a937855a026",
+      "domain": "nomadicrealestate.com",
+      "name": "Nomadic Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 40,
+      "feed_url": "https://www.nomadicrealestate.com/rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "1109 Abbey Pl NE",
+        "address_full": "1109 Abbey Pl NE, Washington, DC 20002",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.nomadicrealestate.com/rental/1109-abbey-pl-ne/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The home is on Nomadic's rentals index and on its own detail page, which offers a 4-bed home available immediately."
+      },
+      "evidence": "nomadicrealestate.com/rentals/ listed 40 rental URLs today. The Abbey Place page gives 1109 Abbey Pl NE, Washington, DC 20002-3415, move-in now, with two weeks free. Zillow rental price history was not returned for the DC addresses checked.",
+      "unknowns": "No listed date was found, so the oldest listing under 70 days was not identified."
+    },
+    {
+      "account_id": "ad0c7c86-38be-4141-b6ed-b12c8fa58e94",
+      "domain": "ziprent.com",
+      "name": "Ziprent",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://listings.ziprent.com/available-listings",
+      "category": "no_days",
+      "listing": {
+        "name": "12010 27th Ct S",
+        "address_full": "12010 27th Ct S, Burien, WA 98168",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.ziprent.com/show/26674",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The page is on ziprent.com, branded Ziprent, and describes a 4-bedroom single-family home as Available Now."
+      },
+      "evidence": "https://www.ziprent.com/show/26674 shows 12010 27th CT S, Burien, WA 98168 as a single-family rental available now. The available-listings index did not render listing cards, and a Zillow rental price history was not returned for this address.",
+      "unknowns": "The full listing count on the index was not visible. No listed date was found."
+    },
+    {
+      "account_id": "c7ad3265-d591-4ed5-a9a4-a8c49ac00890",
+      "domain": "silbertrealestate.com",
+      "name": "Silbert Realty & Management Company, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.silbertresidential.com/properties-1",
+      "category": "no_days",
+      "listing": {
+        "name": "The Diamond at Warren",
+        "address_full": "40 Mountain Blvd, Warren, NJ 07059",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.thediamondatwarren.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Diamond at Warren page names Silbert Realty & Management Company, Inc. as the leasing and managing agent, and silbertresidential.com lists the community in its residential portfolio."
+      },
+      "evidence": "thediamondatwarren.com offers 1- and 2-bedroom apartments and an Apply Today link, and the footer names Silbert Realty & Management Company, Inc. Fanwood Crossing and Maplewood Crossing on the same portfolio page now resolve to Elite Properties, so they were not used.",
+      "unknowns": "No specific vacant unit or rent was printed on the Diamond page, and no listed date was found."
+    }
+  ]
+}

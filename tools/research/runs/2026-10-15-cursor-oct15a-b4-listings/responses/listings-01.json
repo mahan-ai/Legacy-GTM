@@ -1,0 +1,115 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "fc5e8bf0-ac49-44b1-9f66-e64e1643fab0",
+      "domain": "raystoneinc.com",
+      "name": "Ray Stone Incorporated",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.raystoneapartments.com/apartments/ca/sacramento/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 60 at Castle Hill Apartments",
+        "address_full": "2725 Elvyra Way, Sacramento, CA 95821",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartmentfinder.com/California/Sacramento-Apartments/Castle-Hill-Apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Castle Hill Apartments is on Ray Stone Apartments' Sacramento community list, and ApartmentFinder shows Maple unit 60 available now at $1,352."
+      },
+      "evidence": "ApartmentFinder, last updated 1 day before this check, shows Castle Hill's Maple 1-bed with 1 unit available (unit 60, $1,352, now) and the Oak 2-bed with 4 units available. Ray Stone's own floor-plan pages do not print unit-level dates.",
+      "unknowns": "Only Castle Hill's first two floor plans were captured, so other Ray Stone communities were not unit-counted. No per-unit listed date."
+    },
+    {
+      "account_id": "adcf4b5c-52cf-4754-bebb-d7af85c332e8",
+      "domain": "bellainvgroup.com",
+      "name": "The Bella Group",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://bella.llc/bella-communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at University Square Apartments",
+        "address_full": "700 West University Avenue, Flagstaff, AZ 86001",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.universitysquaresite.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "NAU Louie's List, updated today, lists University Square Apartments as The Bella Group. bellainvgroup.com is the Google-listed site for that Flagstaff firm (info@bella.llc)."
+      },
+      "evidence": "The University Square floor-plans page shows the 2-bed / 2-bath (900 sq ft) as Available at $1,705 to $2,760, and says the community has apartments available for rent.",
+      "unknowns": "bellainvgroup.com itself did not load. The floor-plan page does not print the manager name. Other Bella communities were not unit-counted. No per-unit listed date."
+    },
+    {
+      "account_id": "fb78a898-1b5b-495b-a938-c05790e05536",
+      "domain": "vestarealproperty.com",
+      "name": "Vesta Capital",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.apartments.com/pmc/vesta-capital/rrxh7g1/",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at The Montgomery",
+        "address_full": "500 W Main St, Oklahoma City, OK 73102",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.themontgomeryokc.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Apartments.com's Vesta Capital portfolio lists The Montgomery at 500 W Main St, Oklahoma City, and that community's floor-plan page shows Studio A available."
+      },
+      "evidence": "The Montgomery floor-plan page shows Studio A (studio, 1 bath, 800 sq ft) as Available at $1,370 to $1,505. Vesta's own site describes Vesta Realty as its management arm and does not list unit dates.",
+      "unknowns": "The floor-plan page does not print the name Vesta. Other floor plans and other Vesta communities were not fully counted. No per-unit listed date."
+    },
+    {
+      "account_id": "5a182993-9dad-4343-ac14-c6a78ac47679",
+      "domain": "tmgnorthwest.com",
+      "name": "TMG Property Management Services NW",
+      "listing_model": "mixed",
+      "live_listings": 291,
+      "feed_url": "https://tmgwashington.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "15012 NE 68th Way",
+        "address_full": "15012 NE 68th Way, Vancouver, WA 98682",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://tmgwashington.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The address is on TMG's AppFolio feed, linked from tmgnorthwest.com, and marked Available Now."
+      },
+      "evidence": "TMG's AppFolio feed showed 291 listing cards today, including 15012 NE 68th Way, Vancouver, WA 98682 as available now. The Zillow URL for that address returned a sale estimate, not a rental price history.",
+      "unknowns": "No Listed-for-rent date was recovered for this home or the other TMG addresses checked, so the oldest listing under 70 days was not identified."
+    },
+    {
+      "account_id": "66633f73-f973-476f-97b4-0c1c428b0823",
+      "domain": "gcrealtyinc.com",
+      "name": "GC Realty & Development, LLC",
+      "listing_model": "per-address",
+      "live_listings": 59,
+      "feed_url": "https://gcrealty.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "33W249 Butterfield Rd",
+        "address_full": "33W249 Butterfield Rd, Batavia, IL 60510",
+        "days": 56,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-20",
+        "source_url": "https://www.zillow.com/homes/33W249-Butterfield-Rd-Batavia,-IL-60510_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Zillow rental uses the same Batavia address and the same 'Lease for 18 Months & Save Half Off Month Two' / nearly 3 acres wording as GC Realty's AppFolio listing, which was still Available Now today."
+      },
+      "evidence": "Zillow price history for 33W249 Butterfield Rd, Batavia, IL 60510 shows the latest Listed for rent on 8/20/2026 at $2,495, then price changes through 10/5/2026. That is 56 days before 2026-10-15. Other GC homes dated on Zillow were newer, and 313 Ridge Rd, Kenilworth was listed 7/31/2026 (76 days) so it was not used.",
+      "unknowns": "Not every one of the 59 AppFolio listings was opened on Zillow. Among those with a Listed-for-rent row, Butterfield was the oldest still under 70 days."
+    }
+  ]
+}

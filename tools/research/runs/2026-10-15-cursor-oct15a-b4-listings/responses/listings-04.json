@@ -1,0 +1,83 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25",
+      "domain": "alliancemhk.com",
+      "name": "Alliance Property Management",
+      "listing_model": "mixed",
+      "live_listings": 13,
+      "feed_url": "https://alliancepropertymgmt.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "913 Bluemont Ave",
+        "address_full": "913 Bluemont Ave, unit 01, Manhattan, KS 66502",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://alliancepropertymgmt.appfolio.com/listings/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The unit is on alliancepropertymgmt.appfolio.com, and alliancemhk.com is Alliance Property Management in Manhattan, KS, with the same rental addresses."
+      },
+      "evidence": "The AppFolio feed showed 13 listings today. Unit 01 at 913 Bluemont Ave is a 3-bed / 1.5-bath apartment, available now at $1,270. Several other rows are storage units at 210 Knox Lane and were not used. The Zillow URL for 913 Bluemont Ave resolved to Cleveland, OH.",
+      "unknowns": "No Listed-for-rent date was recovered, so the oldest residential listing under 70 days was not identified."
+    },
+    {
+      "account_id": "27ae0e47-4fdb-4cc8-ac4e-e00529df5c83",
+      "domain": "cheltonbrown.co.uk",
+      "name": "Chelton Brown",
+      "listing_model": "per-address",
+      "live_listings": 39,
+      "feed_url": "https://cheltonbrown.co.uk/?taxonomy=availability&term=to-let",
+      "category": "with_days",
+      "listing": {
+        "name": "York Road",
+        "address_full": "York Road, Northampton, NN1 5QH",
+        "days": 63,
+        "days_signal": "other",
+        "listed_date": "2026-08-13",
+        "source_url": "https://www.rightmove.co.uk/properties/91959930",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Chelton Brown's own page for York Road, Northampton, NN1 5QH is To Let at £800 pcm (ref NOR230029), matching Rightmove property 91959930, which says Added on 13/08/2026."
+      },
+      "evidence": "Rightmove's Chelton Brown Northampton lettings branch (resultCount 39, let-agreed excluded) shows this 1-bed apartment first visible 2026-08-13. That is 63 days before 2026-10-15. Older branch listings, including Quintonside (2026-06-25) and Milton Street (2026-07-09), are past 70 days and were not used.",
+      "unknowns": "Rightmove 'Added on' is the list date used here; it is not a Zillow or US MLS date. A second York Road listing at £775 was added 2026-08-18, which is newer."
+    },
+    {
+      "account_id": "b2b2f2ba-9b40-48da-9d48-7b8c5e0bb75a",
+      "domain": "themomentumgroup.co.uk",
+      "name": "The Momentum Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.themomentumgroup.co.uk/services/manage/",
+      "category": "none",
+      "listing": null,
+      "evidence": "themomentumgroup.co.uk describes commercial, retail, office, and mixed-use property and facilities management in Liverpool. No residential to-let feed or open home was found.",
+      "unknowns": "No public residential rental listing was found."
+    },
+    {
+      "account_id": "ca3a4334-10ac-4dad-b527-bd080ee44b99",
+      "domain": "paigeandpetrook.co.uk",
+      "name": "Paige & Petrook",
+      "listing_model": "per-address",
+      "live_listings": 4,
+      "feed_url": "https://paigeandpetrook.co.uk/property-search/",
+      "category": "with_days",
+      "listing": {
+        "name": "Rickmansworth Road",
+        "address_full": "Rickmansworth Road, Pinner, HA5 3TG",
+        "days": 48,
+        "days_signal": "other",
+        "listed_date": "2026-08-28",
+        "source_url": "https://www.rightmove.co.uk/properties/92511891",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Paige & Petrook's own page for Rickmansworth Road, Pinner, HA5 3TG is To Let at £2,950 pcm, and Rightmove shows the same bungalow added by Paige and Petrook, Pinner."
+      },
+      "evidence": "Rightmove's Paige and Petrook Pinner lettings results show Rickmansworth Road added on 28/08/2026 (firstVisibleDate 2026-08-28), a 3-bed bungalow at £2,950 pcm. That is 48 days before 2026-10-15. The other three live listings were added 13/10/2026, 18/09/2026, and 08/10/2026.",
+      "unknowns": "Rightmove 'Added on' is the list date used here. No house number was published."
+    }
+  ]
+}
