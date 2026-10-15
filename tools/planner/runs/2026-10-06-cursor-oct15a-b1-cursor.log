@@ -656,3 +656,52 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-hooks/responses/judge-01.json /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-hooks/responses/judge-02.json --run 2026-10-15-cursor-oct15a-b1-hooks   [2026-10-15T21:24:55Z]
+judge  arrived 19  passed 18  stopped 1  BALANCED
+-- judge stopped, by reason --
+  judge:hold  (1)  82eab666-96d1-42c2-9364-f354217af7da
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-openers/responses/openers-01.json /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-openers/responses/openers-02.json --run 2026-10-15-cursor-oct15a-b1-openers   [2026-10-15T21:24:56Z]
+run 2026-10-15-cursor-oct15a-b1-openers
+openers /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-openers-openers.json  (20 passed)
+openers  arrived 52  passed 20  stopped 32  BALANCED
+-- openers stopped, by reason --
+  openers:held  (14)  294042ce-425a-4ee3-b7f0-40ccc0f52577, 3eba97b6-d3ce-4831-a83f-be11d649abc4, d41a47a9-19c9-44fa-9a94-4520932c9bca, 6095c7a0-71d5-447b-ac7b-2ca33ce23290, e0ed6d11-9c6f-45ce-91b5-202bf4811b4c
+  openers:not_sales  (12)  731e86d1-8370-457d-a3a0-2b4cca9cd48d, a170a8f5-32ee-4ee4-863f-12245b3fb4b6, 32ae9dd0-18e4-45b2-831a-2549da8f525d, 0bbb0e13-604e-4af4-b83b-0ebc309f36fa, 38146a31-2933-4a53-82e9-5d985824d3fc
+  openers:not_email  (6)  82eab666-96d1-42c2-9364-f354217af7da, 84189d09-8ec8-426c-a308-7a7abe3b5d50, 34ffbf50-7cc5-4ab1-9637-348a2cc99a7f, 2099abdf-d400-4f30-94ce-2075f5de959e, c6e0d184-634a-41a8-8045-3474b01fccb7
+report /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-15-cursor-oct15a-b1-openers --apply   [2026-10-15T21:24:56Z]
+batch_log: 54 rows (49 batches, 9 days) written to Batches!A1:Y55
+run 2026-10-15-cursor-oct15a-b1-openers
+  2092e410-7b51-4ad4-ae77-afb6969a1555  hook_status=draft  outreach_hook='1141 W Diamondback Dr is on the market at $2,499.'
+  4b25942e-2ad8-4ab3-9a9d-864aaecbb4ca  hook_status=draft  outreach_hook='1823 Broadway St has been up for rent since early August.'
+  c5ca8a72-98ec-40eb-81f8-1191fb666401  hook_status=draft  outreach_hook='Since early September, 58 S Emerson St has been listed for rent in Denver.'
+  084adbd3-059f-406f-bbba-01d3b4c36d51  hook_status=draft  outreach_hook='The 1-bed at The Valley is up for rent over in Grand Rapids.'
+  44317b8a-61fe-43c7-9693-68647c8d30d6  hook_status=draft  outreach_hook='4728 E County Road 40 is available now in Fort Collins.'
+  b4fc3433-04e5-4dfb-a0c3-72398be291f9  hook_status=draft  outreach_hook='On the rental market in Denver is 58 S Emerson St.'
+  056165a0-c472-4ee1-9666-ad2f2433298f  hook_status=draft  outreach_hook='Up in Grand Rapids, the 1-bed at The Valley is for rent.'
+  0f199556-1e73-4ba7-9b28-bd2f26dabb80  hook_status=draft  outreach_hook='Unit 10-527 at Ashbrooke is on the market in Ankeny.'
+  589c77ca-a02a-466f-9b17-a21f968ae4f7  hook_status=draft  outreach_hook='The studio at Baker Flats is listed for rent.'
+  fd0f818d-f080-4bf3-962c-24e29c09d282  hook_status=draft  outreach_hook='In Phoenix, the studio at Tides on East Cactus is for rent.'
+  65548e93-88ae-488a-904c-d0147b19e7a4  hook_status=draft  outreach_hook='58 S Emerson St is for rent in Denver.'
+  7b05514d-4646-43e8-bb05-260608a50b9b  hook_status=draft  outreach_hook='Up for rent in Decatur, 1823 Broadway St is on the market.'
+  fb3a4029-6b69-4759-a97a-af40c6dba063  hook_status=draft  outreach_hook='Currently, the 1-bed at The Estates at Legends is up for rent.'
+  9860517b-6226-4a87-990b-bab44fc44767  hook_status=draft  outreach_hook='Listed for rent, the studio at Baker Flats is available.'
+  a8639460-4ae3-4a10-bdf3-0877e1e44202  hook_status=draft  outreach_hook='On the market since early September, 5200 E Main St Lot C06 is for rent in Mesa.'
+  908be26e-4078-437a-94cf-f73cb6c09c39  hook_status=draft  outreach_hook='From $1,799 down to $1,699, 1823 Broadway St is listed for rent.'
+  8ba7d30d-7790-4c12-90db-9ea5334bcf88  hook_status=draft  outreach_hook='For rent in Fort Collins, 4728 E County Road 40 is available.'
+  32254527-d0ef-48b9-82ee-8b02cf428a49  hook_status=draft  outreach_hook='October 30 is when unit 10-527 at Ashbrooke is available.'
+  b479295d-9bb1-4895-b1a5-7b93aa8c3d01  hook_status=draft  outreach_hook='The Barbaro studio at Pinhook Flats is open at Aksarben Village.'
+  a4e3639f-3abd-416c-b282-3c3439079ab2  hook_status=draft  outreach_hook='Listed at $3,831, 58 S Emerson St came down from $3,931.'
+stamp  arrived 20  passed 20  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-15-cursor-oct15a-b1-hooks --apply   [2026-10-15T21:25:07Z]
+batch_log: Daily: 15 days; totals People contacted 1362, Emails sent 1305, Accounts used 1014, Accounts selected 897, People found 6103, Contacted at searched accounts 1230, New conversations 7; reached to date 714, In-ICP 1708, never picked 429; written to Daily!A1:M16 + Daily!O1:O2
+stamp  arrived 18  passed 18  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct15a-b1-final-routing.json --label cursor-oct15a-b1-review --apply   [2026-10-15T21:25:26Z]
