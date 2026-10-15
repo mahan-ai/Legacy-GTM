@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-15T18:36:57Z",
- "updated": "2026-10-15T21:59:32Z",
+ "updated": "2026-10-15T22:02:29Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct15a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct15a-b2-cursor-state.json",
@@ -621,7 +621,7 @@
    "commit": "committed and pushed to main"
   },
   "b2": {
-   "status": "dry",
+   "status": "gate",
    "gate": {
     "ok": true,
     "checks": [
@@ -658,29 +658,29 @@
      {
       "check": "no unexpected holds",
       "ok": true,
-      "detail": "none unexpected (1 held as the review already stopped them, 0 rejected by Luka, 26 drafts awaiting approval)"
+      "detail": "none unexpected (1 held as the review already stopped them, 0 rejected by Luka)"
      },
      {
       "check": "push count = approved + content picks",
       "ok": true,
-      "detail": "would push 11: email 11 vs approved 0 + content 11"
+      "detail": "would push 37: email 37 vs approved 26 + content 11"
      }
     ],
-    "would_push": 11,
+    "would_push": 37,
     "manual": [
      "11 content picks go out with this push: if Luka said to hold the content lane, stop"
     ],
     "holds": {
-     "gate:hook_not_approved": 26,
      "preflight:hook": 1
     },
     "drafts": []
    },
    "report": "tools/ingest/runs/2026-10-15-cursor-oct15a-b2-dispatch-dry-check.json",
-   "at": "2026-10-15T21:41:20Z",
+   "at": "2026-10-15T22:02:29Z",
    "approved": 26,
    "flipped": 26,
-   "approved_at": "2026-10-15T21:59:32Z"
+   "approved_at": "2026-10-15T21:59:32Z",
+   "dry_report": "tools/ingest/runs/2026-10-15-cursor-oct15a-b2-dispatch-dry-check-2.json"
   },
   "b3": {
    "status": "dry",
