@@ -1,0 +1,1318 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-15-cursor-oct15a-b2-openers",
+ "label": "cursor-oct15a-b2-openers",
+ "started": "2026-10-15T20:34:06Z",
+ "today": "2026-10-15",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct15a-b2-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-15-cursor-oct15a-b2-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "1b448935-4bbe-4708-8e7f-628455811161": {
+   "record_id": "1b448935-4bbe-4708-8e7f-628455811161",
+   "account_id": "d78d3094-0a75-4c0c-a1d8-e292cca1b274",
+   "first_name": "Rick",
+   "job_title": "owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "hayden-properties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 2328 at Caprock Crossing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d78d3094-0a75-4c0c-a1d8-e292cca1b274",
+     "domain": "hayden-properties.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-15, hayden-properties.com/locations lists Caprock Crossing, and HotPads shows eight 1-bed units available now (2328, 1124, 2114, 1110, 1112, 1223, 2323, 2406) with Hayden Properties as manager. Apartment community, so no per-unit days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d78d3094-0a75-4c0c-a1d8-e292cca1b274",
+     "domain": "hayden-properties.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "unit 2328 at Caprock Crossing",
+     "source_url": "https://hotpads.com/caprock-crossing-college-station-tx-77845-2471f3c/pad",
+     "evidence": "Hayden Properties' locations page lists Caprock Crossing at 1545 Arrington Road, College Station, TX 77845. HotPads names Hayden Properties as the property manager and shows unit 2328, a 1-bed, available now at $1,714. The community site assets are served under a hayden-properties-inc path. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "15",
+    "714",
+    "1110",
+    "1112",
+    "1124",
+    "1223",
+    "1545",
+    "2026",
+    "2114",
+    "2323",
+    "2328",
+    "2406",
+    "77845"
+   ],
+   "body": ""
+  },
+  "b62ba5fe-9d7b-4e5b-9533-eaecc0efd08e": {
+   "record_id": "b62ba5fe-9d7b-4e5b-9533-eaecc0efd08e",
+   "account_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+   "first_name": "Lisa",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "nest-dc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "72 U Street NW",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+     "domain": "nest-dc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; nestdc.appfolio.com/listings showed 61 live rentals on 2026-10-15, including 72 U Street NW, Washington, DC 20001 at $4,000. Zillow price history shows the latest Listed for rent on 2026-08-14 ($4,200), 62 days before 2026-10-15, then a 2026-09-16 price change to $4,000. 813 Hilltop Ter SE listed 2026-08-05 (71 days) and 317 Elm St NW listed 2026-08-03 (73 days) and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+     "domain": "nest-dc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "72 U Street NW",
+     "source_url": "https://www.zillow.com/homes/72-U-Street-NW-Washington,-DC-20001_rb/",
+     "evidence": "The Zillow rental names Nest DC, asks $4,000, and the same address is on nestdc.appfolio.com/listings today at $4,000. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+     "domain": "nest-dc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "62",
+     "source_url": "https://www.zillow.com/homes/72-U-Street-NW-Washington,-DC-20001_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-14"
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "03",
+    "05",
+    "08",
+    "09",
+    "10",
+    "14",
+    "15",
+    "16",
+    "61",
+    "62",
+    "71",
+    "72",
+    "73",
+    "000",
+    "200",
+    "317",
+    "813",
+    "2026",
+    "20001"
+   ],
+   "body": ""
+  },
+  "57001a91-3f0a-4a2f-a0ba-a5f5a2f66483": {
+   "record_id": "57001a91-3f0a-4a2f-a0ba-a5f5a2f66483",
+   "account_id": "4dfbae52-cfdc-4d35-b75b-835e45e39a82",
+   "first_name": "Angelique",
+   "job_title": "Senior Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "donaldsonmgt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Kentlands Manor",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4dfbae52-cfdc-4d35-b75b-835e45e39a82",
+     "domain": "donaldsonmgt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; kentlandsapts.com, checked 2026-10-15, says Kentlands Manor at 217 Booth Street, Gaithersburg, MD 20878 is leasing now for 62+ residents, with one- and two-bedroom homes. Apartment community, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4dfbae52-cfdc-4d35-b75b-835e45e39a82",
+     "domain": "donaldsonmgt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 1-bed at Kentlands Manor",
+     "source_url": "https://www.kentlandsapts.com/",
+     "evidence": "Donaldson lists Kentlands Manor Senior Apartments on donaldsonmgt.com/apartments/maryland/. The community site says Availability: Leasing Now, offers one- and two-bedroom homes, and uses KentlandsManor@DonaldsonMgt.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "15",
+    "62",
+    "217",
+    "2026",
+    "20878"
+   ],
+   "body": ""
+  },
+  "52ae988f-e262-4a7e-95d3-d962a056055e": {
+   "record_id": "52ae988f-e262-4a7e-95d3-d962a056055e",
+   "account_id": "71d59727-3684-4da1-a111-26a31983d200",
+   "first_name": "Spenser",
+   "job_title": "Development Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "steelheadmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Benny 1-bed at The Ella",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "71d59727-3684-4da1-a111-26a31983d200",
+     "domain": "steelheadmanagement.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Zumper for The Ella at 3810 W Broad St, Richmond, VA 23230 lists 13 available units across floor plans including The Benny, and names SteelHead Management. The firm's homepage features The Ella. Apartment community, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "71d59727-3684-4da1-a111-26a31983d200",
+     "domain": "steelheadmanagement.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the Benny 1-bed at The Ella",
+     "source_url": "https://www.zumper.com/apartment-buildings/p591679/the-ella-scott's-addition-sauer's-gardens-richmond-va",
+     "evidence": "SteelHead Management's homepage features The Ella Scott's Addition, and theellarva.com says residents of SteelHead communities get the Locals Advantage program. Zumper, updated 2 hours before fetch, names SteelHead Management and shows The Benny 1-bed with 2 units available at $1,896. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "13",
+    "896",
+    "3810",
+    "23230"
+   ],
+   "body": ""
+  },
+  "4456e7fa-edac-41f6-b871-e97cecf5906c": {
+   "record_id": "4456e7fa-edac-41f6-b871-e97cecf5906c",
+   "account_id": "4dfbae52-cfdc-4d35-b75b-835e45e39a82",
+   "first_name": "Jocelyn",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "donaldsonmgt.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Kentlands Manor",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4dfbae52-cfdc-4d35-b75b-835e45e39a82",
+     "domain": "donaldsonmgt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; kentlandsapts.com, checked 2026-10-15, says Kentlands Manor at 217 Booth Street, Gaithersburg, MD 20878 is leasing now for 62+ residents, with one- and two-bedroom homes. Apartment community, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4dfbae52-cfdc-4d35-b75b-835e45e39a82",
+     "domain": "donaldsonmgt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 1-bed at Kentlands Manor",
+     "source_url": "https://www.kentlandsapts.com/",
+     "evidence": "Donaldson lists Kentlands Manor Senior Apartments on donaldsonmgt.com/apartments/maryland/. The community site says Availability: Leasing Now, offers one- and two-bedroom homes, and uses KentlandsManor@DonaldsonMgt.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "15",
+    "62",
+    "217",
+    "2026",
+    "20878"
+   ],
+   "body": ""
+  },
+  "9977f811-c4ca-43bf-ae47-d496be8917ae": {
+   "record_id": "9977f811-c4ca-43bf-ae47-d496be8917ae",
+   "account_id": "84bf37e7-758d-462e-8e68-f836e6024e22",
+   "first_name": "Tavion",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "thefinchgroup.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 0513-12 at Ginger Ridge Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "84bf37e7-758d-462e-8e68-f836e6024e22",
+     "domain": "thefinchgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; RentCafe for Ginger Ridge at 1954 Memorial Drive, Calumet City, IL lists units available now, including 0513-12 and 1953-16 (Redbud), and names The Finch Group as manager. Apartment community, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "84bf37e7-758d-462e-8e68-f836e6024e22",
+     "domain": "thefinchgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "unit 0513-12 at Ginger Ridge Apartments",
+     "source_url": "https://www.rcqalive.com/housing/il/calumet-city/ginger-ridge-apartments/default.aspx",
+     "evidence": "The Finch Group's site has a Ginger Ridge community page, and the RentCafe availability page says Property managed by: The Finch Group. That page, marked updated today, shows Redbud unit 0513-12, a 1-bed, available now at $860. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "12",
+    "16",
+    "860",
+    "0513",
+    "1953",
+    "1954"
+   ],
+   "body": ""
+  },
+  "33f584c8-5af7-4079-8c91-8488f9b69fb7": {
+   "record_id": "33f584c8-5af7-4079-8c91-8488f9b69fb7",
+   "account_id": "84bf37e7-758d-462e-8e68-f836e6024e22",
+   "first_name": "Wesley",
+   "job_title": "Founder and Chairman",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "thefinchgroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 0513-12 at Ginger Ridge Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "84bf37e7-758d-462e-8e68-f836e6024e22",
+     "domain": "thefinchgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; RentCafe for Ginger Ridge at 1954 Memorial Drive, Calumet City, IL lists units available now, including 0513-12 and 1953-16 (Redbud), and names The Finch Group as manager. Apartment community, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "84bf37e7-758d-462e-8e68-f836e6024e22",
+     "domain": "thefinchgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "unit 0513-12 at Ginger Ridge Apartments",
+     "source_url": "https://www.rcqalive.com/housing/il/calumet-city/ginger-ridge-apartments/default.aspx",
+     "evidence": "The Finch Group's site has a Ginger Ridge community page, and the RentCafe availability page says Property managed by: The Finch Group. That page, marked updated today, shows Redbud unit 0513-12, a 1-bed, available now at $860. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "12",
+    "16",
+    "860",
+    "0513",
+    "1953",
+    "1954"
+   ],
+   "body": ""
+  },
+  "c9b59f34-d0d4-4452-9c50-ab7805aeaef1": {
+   "record_id": "c9b59f34-d0d4-4452-9c50-ab7805aeaef1",
+   "account_id": "94209a21-695e-4857-ad0a-62777558e7f7",
+   "first_name": "Nina",
+   "job_title": "Executive Vice President",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "westovercompanies.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Brandywine 2-bed at 901 Market Tower",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "94209a21-695e-4857-ad0a-62777558e7f7",
+     "domain": "westovercompanies.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-15 the Westover prospect portal for 901 Market Tower shows Brandywine 2 available, plus Adams 1, Christiana 1, Lafayette 1, Madison 3, and Nottingham 3. Apartment community, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "94209a21-695e-4857-ad0a-62777558e7f7",
+     "domain": "westovercompanies.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the Brandywine 2-bed at 901 Market Tower",
+     "source_url": "https://westovercompanies.prospectportal.com/wilmington/901-market-tower/conventional/",
+     "evidence": "901 Market Tower is on westovercompanies.com/properties/901-market-tower/ and rent901market.com lists 901Market@westovercompanies.com. The Westover prospect portal shows the Brandywine 2-bed/2-bath with 2 available at $2,797. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "15",
+    "797",
+    "901",
+    "2026"
+   ],
+   "body": ""
+  },
+  "009e70f8-0d77-4581-987a-79c14b391db0": {
+   "record_id": "009e70f8-0d77-4581-987a-79c14b391db0",
+   "account_id": "d78d3094-0a75-4c0c-a1d8-e292cca1b274",
+   "first_name": "Alexandria",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "hayden-properties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 2328 at Caprock Crossing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d78d3094-0a75-4c0c-a1d8-e292cca1b274",
+     "domain": "hayden-properties.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-15, hayden-properties.com/locations lists Caprock Crossing, and HotPads shows eight 1-bed units available now (2328, 1124, 2114, 1110, 1112, 1223, 2323, 2406) with Hayden Properties as manager. Apartment community, so no per-unit days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d78d3094-0a75-4c0c-a1d8-e292cca1b274",
+     "domain": "hayden-properties.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "unit 2328 at Caprock Crossing",
+     "source_url": "https://hotpads.com/caprock-crossing-college-station-tx-77845-2471f3c/pad",
+     "evidence": "Hayden Properties' locations page lists Caprock Crossing at 1545 Arrington Road, College Station, TX 77845. HotPads names Hayden Properties as the property manager and shows unit 2328, a 1-bed, available now at $1,714. The community site assets are served under a hayden-properties-inc path. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "15",
+    "714",
+    "1110",
+    "1112",
+    "1124",
+    "1223",
+    "1545",
+    "2026",
+    "2114",
+    "2323",
+    "2328",
+    "2406",
+    "77845"
+   ],
+   "body": ""
+  },
+  "32177e9a-3a37-439c-8f96-3a3f666ad3b1": {
+   "record_id": "32177e9a-3a37-439c-8f96-3a3f666ad3b1",
+   "account_id": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9",
+   "first_name": "Jaime",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "landmarkrgc.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "923 S State St #108",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9",
+     "domain": "landmarkrgc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 923 S State St #108, Lockport, IL 60441 shows the latest Listed for rent on 2026-08-07 ($1,850 row is a later price change). Today 2026-10-15 minus that date is 69 days. The unit is one of 29 live residential listings on the AppFolio feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9",
+     "domain": "landmarkrgc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "923 S State St #108",
+     "source_url": "https://www.zillow.com/homes/923-S-State-St-108-Lockport,-IL-60441_rb/",
+     "evidence": "Same address, unit, and description (move-in 10/15, remaining lease billed at $1750) are on Landmark Realty Group of Chicago's AppFolio listings page today. landmarkrgc.com redirects to chicagospropertymanagement.com, branded Landmark Property Management. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9",
+     "domain": "landmarkrgc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "69",
+     "source_url": "https://www.zillow.com/homes/923-S-State-St-108-Lockport,-IL-60441_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-07"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "07",
+    "08",
+    "10",
+    "15",
+    "29",
+    "69",
+    "108",
+    "850",
+    "923",
+    "1750",
+    "2026",
+    "60441"
+   ],
+   "body": ""
+  },
+  "c01d0877-7990-4e58-9531-e71563eb97ca": {
+   "record_id": "c01d0877-7990-4e58-9531-e71563eb97ca",
+   "account_id": "2e7b0c7d-10e1-493f-a107-4ae9befadf25",
+   "first_name": "David",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "fowlerpropertymgmt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "16012 Alvarado Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2e7b0c7d-10e1-493f-a107-4ae9befadf25",
+     "domain": "fowlerpropertymgmt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; fowlerpropertymgmt.appfolio.com/listings/listings showed 53 residential rentals on 2026-10-15, including 16012 Alvarado Dr, Prosper, TX 75078 at $2,799. Zillow price history shows the latest Listed for rent on 2026-08-18 ($2,900), 58 days before 2026-10-15, with a 2026-09-23 price change to $2,799. 6817 Haltom Rd listed 2026-09-04 (41 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2e7b0c7d-10e1-493f-a107-4ae9befadf25",
+     "domain": "fowlerpropertymgmt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "16012 Alvarado Dr",
+     "source_url": "https://www.zillow.com/homes/16012-Alvarado-Dr-Prosper,-TX-75078_rb/",
+     "evidence": "Address, 3 bed/2.5 bath, and current $2,799 rent match Fowler Property Management's AppFolio feed, and the Zillow copy uses Fowler's deposit-free wording. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2e7b0c7d-10e1-493f-a107-4ae9befadf25",
+     "domain": "fowlerpropertymgmt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "58",
+     "source_url": "https://www.zillow.com/homes/16012-Alvarado-Dr-Prosper,-TX-75078_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-18"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "5",
+    "04",
+    "08",
+    "09",
+    "10",
+    "15",
+    "18",
+    "23",
+    "41",
+    "53",
+    "58",
+    "799",
+    "900",
+    "2026",
+    "6817",
+    "16012",
+    "75078"
+   ],
+   "body": ""
+  },
+  "00d9344b-1d97-4e79-92f1-0e5cb7973806": {
+   "record_id": "00d9344b-1d97-4e79-92f1-0e5cb7973806",
+   "account_id": "2e7b0c7d-10e1-493f-a107-4ae9befadf25",
+   "first_name": "Hali",
+   "job_title": "Leasing Specialist/Assistant Field Coordinator",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "fowlerpropertymgmt.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "16012 Alvarado Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2e7b0c7d-10e1-493f-a107-4ae9befadf25",
+     "domain": "fowlerpropertymgmt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; fowlerpropertymgmt.appfolio.com/listings/listings showed 53 residential rentals on 2026-10-15, including 16012 Alvarado Dr, Prosper, TX 75078 at $2,799. Zillow price history shows the latest Listed for rent on 2026-08-18 ($2,900), 58 days before 2026-10-15, with a 2026-09-23 price change to $2,799. 6817 Haltom Rd listed 2026-09-04 (41 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2e7b0c7d-10e1-493f-a107-4ae9befadf25",
+     "domain": "fowlerpropertymgmt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "16012 Alvarado Dr",
+     "source_url": "https://www.zillow.com/homes/16012-Alvarado-Dr-Prosper,-TX-75078_rb/",
+     "evidence": "Address, 3 bed/2.5 bath, and current $2,799 rent match Fowler Property Management's AppFolio feed, and the Zillow copy uses Fowler's deposit-free wording. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2e7b0c7d-10e1-493f-a107-4ae9befadf25",
+     "domain": "fowlerpropertymgmt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "58",
+     "source_url": "https://www.zillow.com/homes/16012-Alvarado-Dr-Prosper,-TX-75078_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-18"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "5",
+    "04",
+    "08",
+    "09",
+    "10",
+    "15",
+    "18",
+    "23",
+    "41",
+    "53",
+    "58",
+    "799",
+    "900",
+    "2026",
+    "6817",
+    "16012",
+    "75078"
+   ],
+   "body": ""
+  },
+  "0e821443-8a01-41e8-ac2d-9b7944c63b43": {
+   "record_id": "0e821443-8a01-41e8-ac2d-9b7944c63b43",
+   "account_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+   "first_name": "Daniel",
+   "job_title": "Multi Property Co-Living Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "nest-dc.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "72 U Street NW",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+     "domain": "nest-dc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; nestdc.appfolio.com/listings showed 61 live rentals on 2026-10-15, including 72 U Street NW, Washington, DC 20001 at $4,000. Zillow price history shows the latest Listed for rent on 2026-08-14 ($4,200), 62 days before 2026-10-15, then a 2026-09-16 price change to $4,000. 813 Hilltop Ter SE listed 2026-08-05 (71 days) and 317 Elm St NW listed 2026-08-03 (73 days) and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+     "domain": "nest-dc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "72 U Street NW",
+     "source_url": "https://www.zillow.com/homes/72-U-Street-NW-Washington,-DC-20001_rb/",
+     "evidence": "The Zillow rental names Nest DC, asks $4,000, and the same address is on nestdc.appfolio.com/listings today at $4,000. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+     "domain": "nest-dc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "62",
+     "source_url": "https://www.zillow.com/homes/72-U-Street-NW-Washington,-DC-20001_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-14"
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "03",
+    "05",
+    "08",
+    "09",
+    "10",
+    "14",
+    "15",
+    "16",
+    "61",
+    "62",
+    "71",
+    "72",
+    "73",
+    "000",
+    "200",
+    "317",
+    "813",
+    "2026",
+    "20001"
+   ],
+   "body": ""
+  },
+  "502ac80c-7fc4-42f4-88be-2133bc0db3ba": {
+   "record_id": "502ac80c-7fc4-42f4-88be-2133bc0db3ba",
+   "account_id": "61b1fc7f-7850-40d4-8312-774d7a387ac6",
+   "first_name": "Geneva",
+   "job_title": "Executive Vice President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "latpurser.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at The Matadora",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "61b1fc7f-7850-40d4-8312-774d7a387ac6",
+     "domain": "latpurser.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The Matadora page says it is now leasing 1- and 2-bedroom apartments in Savannah's Starland District. Lat Purser's own listings page (latpurser.com/listings) is retail, office, industrial, and land, so the residential pick is the MyNiche community. Apartment community, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "61b1fc7f-7850-40d4-8312-774d7a387ac6",
+     "domain": "latpurser.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 1-bed at The Matadora",
+     "source_url": "https://www.mynicheapartments.com/apartment/the-matadora",
+     "evidence": "latpurser.com/about/myniche-apartments presents MyNiche as Lat Purser's apartment brand; Adam Purser, President of MyNiche, uses adam.purser@latpurser.com and the Charlotte office at 4530 Park Road, Suite 410. The Matadora page on mynicheapartments.com says Now Leasing for studio, 1-, and 2-bedroom homes at East 31st and Bull Street, Savannah. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "31",
+    "410",
+    "4530"
+   ],
+   "body": ""
+  },
+  "f06b3f97-3032-424c-9aaf-9b11146184c2": {
+   "record_id": "f06b3f97-3032-424c-9aaf-9b11146184c2",
+   "account_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+   "first_name": "Shannon",
+   "job_title": "Vice President of Leasing + Growth",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "nest-dc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "72 U Street NW",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+     "domain": "nest-dc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; nestdc.appfolio.com/listings showed 61 live rentals on 2026-10-15, including 72 U Street NW, Washington, DC 20001 at $4,000. Zillow price history shows the latest Listed for rent on 2026-08-14 ($4,200), 62 days before 2026-10-15, then a 2026-09-16 price change to $4,000. 813 Hilltop Ter SE listed 2026-08-05 (71 days) and 317 Elm St NW listed 2026-08-03 (73 days) and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+     "domain": "nest-dc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "72 U Street NW",
+     "source_url": "https://www.zillow.com/homes/72-U-Street-NW-Washington,-DC-20001_rb/",
+     "evidence": "The Zillow rental names Nest DC, asks $4,000, and the same address is on nestdc.appfolio.com/listings today at $4,000. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba",
+     "domain": "nest-dc.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "62",
+     "source_url": "https://www.zillow.com/homes/72-U-Street-NW-Washington,-DC-20001_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-14"
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "03",
+    "05",
+    "08",
+    "09",
+    "10",
+    "14",
+    "15",
+    "16",
+    "61",
+    "62",
+    "71",
+    "72",
+    "73",
+    "000",
+    "200",
+    "317",
+    "813",
+    "2026",
+    "20001"
+   ],
+   "body": ""
+  },
+  "08805c24-eb8a-4f84-b1b4-c049efc23085": {
+   "record_id": "08805c24-eb8a-4f84-b1b4-c049efc23085",
+   "account_id": "84bf37e7-758d-462e-8e68-f836e6024e22",
+   "first_name": "Deborah",
+   "job_title": "VP, Commercial Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "thefinchgroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 0513-12 at Ginger Ridge Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "84bf37e7-758d-462e-8e68-f836e6024e22",
+     "domain": "thefinchgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; RentCafe for Ginger Ridge at 1954 Memorial Drive, Calumet City, IL lists units available now, including 0513-12 and 1953-16 (Redbud), and names The Finch Group as manager. Apartment community, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "84bf37e7-758d-462e-8e68-f836e6024e22",
+     "domain": "thefinchgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "unit 0513-12 at Ginger Ridge Apartments",
+     "source_url": "https://www.rcqalive.com/housing/il/calumet-city/ginger-ridge-apartments/default.aspx",
+     "evidence": "The Finch Group's site has a Ginger Ridge community page, and the RentCafe availability page says Property managed by: The Finch Group. That page, marked updated today, shows Redbud unit 0513-12, a 1-bed, available now at $860. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "12",
+    "16",
+    "860",
+    "0513",
+    "1953",
+    "1954"
+   ],
+   "body": ""
+  },
+  "8cc1360b-c8c4-45d5-b3bf-20f8869d477a": {
+   "record_id": "8cc1360b-c8c4-45d5-b3bf-20f8869d477a",
+   "account_id": "d78d3094-0a75-4c0c-a1d8-e292cca1b274",
+   "first_name": "Madison",
+   "job_title": "Director of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "hayden-properties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 2328 at Caprock Crossing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d78d3094-0a75-4c0c-a1d8-e292cca1b274",
+     "domain": "hayden-properties.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-15, hayden-properties.com/locations lists Caprock Crossing, and HotPads shows eight 1-bed units available now (2328, 1124, 2114, 1110, 1112, 1223, 2323, 2406) with Hayden Properties as manager. Apartment community, so no per-unit days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d78d3094-0a75-4c0c-a1d8-e292cca1b274",
+     "domain": "hayden-properties.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "unit 2328 at Caprock Crossing",
+     "source_url": "https://hotpads.com/caprock-crossing-college-station-tx-77845-2471f3c/pad",
+     "evidence": "Hayden Properties' locations page lists Caprock Crossing at 1545 Arrington Road, College Station, TX 77845. HotPads names Hayden Properties as the property manager and shows unit 2328, a 1-bed, available now at $1,714. The community site assets are served under a hayden-properties-inc path. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "15",
+    "714",
+    "1110",
+    "1112",
+    "1124",
+    "1223",
+    "1545",
+    "2026",
+    "2114",
+    "2323",
+    "2328",
+    "2406",
+    "77845"
+   ],
+   "body": ""
+  },
+  "b39c3bec-0579-4faf-9743-70f90175713e": {
+   "record_id": "b39c3bec-0579-4faf-9743-70f90175713e",
+   "account_id": "71d59727-3684-4da1-a111-26a31983d200",
+   "first_name": "Kelsie",
+   "job_title": "Leasing Director",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "steelheadmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Benny 1-bed at The Ella",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "71d59727-3684-4da1-a111-26a31983d200",
+     "domain": "steelheadmanagement.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Zumper for The Ella at 3810 W Broad St, Richmond, VA 23230 lists 13 available units across floor plans including The Benny, and names SteelHead Management. The firm's homepage features The Ella. Apartment community, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "71d59727-3684-4da1-a111-26a31983d200",
+     "domain": "steelheadmanagement.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the Benny 1-bed at The Ella",
+     "source_url": "https://www.zumper.com/apartment-buildings/p591679/the-ella-scott's-addition-sauer's-gardens-richmond-va",
+     "evidence": "SteelHead Management's homepage features The Ella Scott's Addition, and theellarva.com says residents of SteelHead communities get the Locals Advantage program. Zumper, updated 2 hours before fetch, names SteelHead Management and shows The Benny 1-bed with 2 units available at $1,896. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "13",
+    "896",
+    "3810",
+    "23230"
+   ],
+   "body": ""
+  },
+  "be807114-e057-49f5-b87e-d1e975e4a991": {
+   "record_id": "be807114-e057-49f5-b87e-d1e975e4a991",
+   "account_id": "61b1fc7f-7850-40d4-8312-774d7a387ac6",
+   "first_name": "Tracy",
+   "job_title": "Director of Multifamily Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "latpurser.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at The Matadora",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "61b1fc7f-7850-40d4-8312-774d7a387ac6",
+     "domain": "latpurser.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The Matadora page says it is now leasing 1- and 2-bedroom apartments in Savannah's Starland District. Lat Purser's own listings page (latpurser.com/listings) is retail, office, industrial, and land, so the residential pick is the MyNiche community. Apartment community, so no days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "61b1fc7f-7850-40d4-8312-774d7a387ac6",
+     "domain": "latpurser.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 1-bed at The Matadora",
+     "source_url": "https://www.mynicheapartments.com/apartment/the-matadora",
+     "evidence": "latpurser.com/about/myniche-apartments presents MyNiche as Lat Purser's apartment brand; Adam Purser, President of MyNiche, uses adam.purser@latpurser.com and the Charlotte office at 4530 Park Road, Suite 410. The Matadora page on mynicheapartments.com says Now Leasing for studio, 1-, and 2-bedroom homes at East 31st and Bull Street, Savannah. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "31",
+    "410",
+    "4530"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "1b448935-4bbe-4708-8e7f-628455811161",
+    "b62ba5fe-9d7b-4e5b-9533-eaecc0efd08e",
+    "57001a91-3f0a-4a2f-a0ba-a5f5a2f66483",
+    "52ae988f-e262-4a7e-95d3-d962a056055e",
+    "4456e7fa-edac-41f6-b871-e97cecf5906c",
+    "9977f811-c4ca-43bf-ae47-d496be8917ae",
+    "33f584c8-5af7-4079-8c91-8488f9b69fb7",
+    "c9b59f34-d0d4-4452-9c50-ab7805aeaef1",
+    "009e70f8-0d77-4581-987a-79c14b391db0",
+    "32177e9a-3a37-439c-8f96-3a3f666ad3b1"
+   ],
+   [
+    "c01d0877-7990-4e58-9531-e71563eb97ca",
+    "00d9344b-1d97-4e79-92f1-0e5cb7973806",
+    "0e821443-8a01-41e8-ac2d-9b7944c63b43",
+    "502ac80c-7fc4-42f4-88be-2133bc0db3ba",
+    "f06b3f97-3032-424c-9aaf-9b11146184c2",
+    "08805c24-eb8a-4f84-b1b4-c049efc23085",
+    "8cc1360b-c8c4-45d5-b3bf-20f8869d477a",
+    "b39c3bec-0579-4faf-9743-70f90175713e",
+    "be807114-e057-49f5-b87e-d1e975e4a991"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "4d5076f5-1834-4a90-9c3e-737927d542ea",
+   "reason": "openers:held",
+   "detail": "row 2 (cspropertymanagement.com): pick is held"
+  },
+  {
+   "id": "7b754ab1-0e75-478b-b3c1-ce311d1d40c3",
+   "reason": "openers:held",
+   "detail": "row 3 (rentwithtitan.com): pick is held"
+  },
+  {
+   "id": "6cbde4e2-8d66-468b-ad76-651b8af2c023",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (nest-dc.com): lane content"
+  },
+  {
+   "id": "7dc57e2f-1c5e-43d3-baa9-ed3f2e6726b4",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (steelheadmanagement.com): lane content"
+  },
+  {
+   "id": "922e3820-6268-49d6-903a-f3b3fb088d27",
+   "reason": "openers:not_sales",
+   "detail": "row 12 (landmarkrgc.com): lane content"
+  },
+  {
+   "id": "b1521c3d-9d99-4e32-b300-60dfb0485438",
+   "reason": "openers:not_sales",
+   "detail": "row 13 (newbymanagement.com): lane content"
+  },
+  {
+   "id": "4ab5cbad-4331-4233-a77f-cda6e6fe75b3",
+   "reason": "openers:not_sales",
+   "detail": "row 17 (latpurser.com): lane content"
+  },
+  {
+   "id": "13410adf-50e1-4537-b93c-8f64d18d25a1",
+   "reason": "openers:held",
+   "detail": "row 18 (whcampbell.com): pick is held"
+  },
+  {
+   "id": "3988fb41-dfea-4082-a0d0-b1212ab963ba",
+   "reason": "openers:held",
+   "detail": "row 19 (carolinamornings.com): pick is held"
+  },
+  {
+   "id": "be83b4d5-947c-4b33-95bd-bda71149a615",
+   "reason": "openers:not_sales",
+   "detail": "row 23 (swamirentals.com): lane content"
+  },
+  {
+   "id": "2a483ff9-06f4-4cc2-b9cc-1a225acadbfe",
+   "reason": "openers:not_sales",
+   "detail": "row 24 (etkinllc.com): lane content"
+  },
+  {
+   "id": "326fe5b3-48d8-4da5-aca9-9e400fca5777",
+   "reason": "openers:held",
+   "detail": "row 25 (steelheadmanagement.com): pick is held"
+  },
+  {
+   "id": "a1f8114c-b6de-45ba-9e02-4ff6389ab1fd",
+   "reason": "openers:held",
+   "detail": "row 26 (donaldsonmgt.com): pick is held"
+  },
+  {
+   "id": "157a3169-bc80-49c9-ab20-9c3e91c49fa2",
+   "reason": "openers:not_sales",
+   "detail": "row 27 (schnitzerwest.com): lane content"
+  },
+  {
+   "id": "584d587d-c146-439c-885b-c42b50d4148f",
+   "reason": "openers:not_sales",
+   "detail": "row 29 (swamirentals.com): lane content"
+  },
+  {
+   "id": "8f7efcdd-b3eb-419f-b168-e8642cdfb6d5",
+   "reason": "openers:not_sales",
+   "detail": "row 30 (watkinsreg.com): lane content"
+  },
+  {
+   "id": "9b22ae5f-c747-46b4-8657-4db064822bdd",
+   "reason": "openers:not_sales",
+   "detail": "row 32 (benjaminapartments.com): lane content"
+  },
+  {
+   "id": "305a743d-5d2f-427c-a9b2-b7564f5fb346",
+   "reason": "openers:held",
+   "detail": "row 34 (westovercompanies.com): pick is held"
+  },
+  {
+   "id": "3be9bba6-28f1-4df1-b8ce-ae7003267785",
+   "reason": "openers:held",
+   "detail": "row 37 (wjdpm.com): pick is held"
+  }
+ ]
+}
