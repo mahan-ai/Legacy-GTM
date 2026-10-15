@@ -560,3 +560,5 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-15T21:16:35Z] wave 8: 2 jobs, 3 prompts
 [2026-10-15T21:24:53Z] b1: launched finish (pid 88638, attempt 1)
 [2026-10-15T21:24:53Z] b3: launched finish (pid 88639, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-15T21:25:43Z]

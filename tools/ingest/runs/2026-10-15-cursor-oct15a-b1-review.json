@@ -1,0 +1,525 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-15-cursor-oct15a-b1-review",
+ "label": "cursor-oct15a-b1-review",
+ "started": "2026-10-15T21:25:26Z",
+ "ended": "2026-10-15T21:26:00Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 52,
+   "passed": 28,
+   "stopped": [
+    {
+     "id": "82eab666-96d1-42c2-9364-f354217af7da",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-no-note"
+    },
+    {
+     "id": "84189d09-8ec8-426c-a308-7a7abe3b5d50",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-note"
+    },
+    {
+     "id": "34ffbf50-7cc5-4ab1-9637-348a2cc99a7f",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-mahan-no-note"
+    },
+    {
+     "id": "638d328f-1333-44bd-8533-75aeef306756",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-luka-no-note"
+    },
+    {
+     "id": "845e142f-5e65-46ab-a2a9-76d9c5b72f5e",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-luka-note"
+    },
+    {
+     "id": "91d1c4ed-66e1-4ad6-9104-7cd1697651f2",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-mahan-no-note"
+    },
+    {
+     "id": "c21f0da2-f9ff-468c-9d66-73bcdb63f188",
+     "reason": "review:not_email",
+     "detail": "li-mentorship-l4-luka-no-note"
+    },
+    {
+     "id": "2099abdf-d400-4f30-94ce-2075f5de959e",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-no-note"
+    },
+    {
+     "id": "c6e0d184-634a-41a8-8045-3474b01fccb7",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-note"
+    },
+    {
+     "id": "8458b0eb-9ac9-44c8-8b69-abbd75d83f50",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-mahan-no-note"
+    },
+    {
+     "id": "4cec0fc1-631e-45cf-a5e6-c12cf4e91f75",
+     "reason": "review:not_email",
+     "detail": "li-mentorship-l4-luka-note"
+    },
+    {
+     "id": "294042ce-425a-4ee3-b7f0-40ccc0f52577",
+     "reason": "review:missing_variable",
+     "detail": "294042ce-425a-4ee3-b7f0-40ccc0f52577 outreach_hook"
+    },
+    {
+     "id": "731e86d1-8370-457d-a3a0-2b4cca9cd48d",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "a170a8f5-32ee-4ee4-863f-12245b3fb4b6",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "32ae9dd0-18e4-45b2-831a-2549da8f525d",
+     "reason": "review:not_personalized",
+     "detail": "4091656"
+    },
+    {
+     "id": "0bbb0e13-604e-4af4-b83b-0ebc309f36fa",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "38146a31-2933-4a53-82e9-5d985824d3fc",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "b6c9b71f-aec7-48ba-971e-db5c146c8ae6",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "21849fe7-0196-44d8-b0ce-4e983abb1fe1",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "46ecc1e7-8dd5-4936-89de-15e25f93ffd8",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "57c7377c-33c3-4b4b-96b6-47060d5dac33",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "8f5a7d9e-514b-41c2-9060-a8b29b2471bd",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "2a157847-1e77-4d77-8de1-4a6342aa6fac",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "9a777934-ef40-45d4-8647-d8f7ac5e26a2",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    }
+   ],
+   "flags": [],
+   "seconds": 34.359
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 34.359,
+  "by_stage": {
+   "review": 34.359
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 52,
+   "rendered": 28,
+   "written": 28,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_email": 11,
+    "review:missing_variable": 1,
+    "review:not_personalized": 12
+   },
+   "renders": [
+    {
+     "record_id": "2092e410-7b51-4ad4-ae77-afb6969a1555",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1141 W Diamondback Dr",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 1141 W Diamondback Dr\n\nHi Dora,\n\n1141 W Diamondback Dr is on the market at $2,499.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 1141 W Diamondback Dr\n\nHi Dora,\n\n1141 W Diamondback Dr is on the market at $2,499.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "3eba97b6-d3ce-4831-a83f-be11d649abc4",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Daniela, i was on chatgpt asking for colorado springs owners who kept sales, management, and relocation in one shop, and a marquis who's who note had you building that since 2006. That's the kind of thinking i want in my corner.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: request for advice\n\nHi Daniela, i was on chatgpt asking for colorado springs owners who kept sales, management, and relocation in one shop, and a marquis who's who note had you building that since 2006. That's the kind of thinking i want in my corner.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "4b25942e-2ad8-4ab3-9a9d-864aaecbb4ca",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1823 Broadway St",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 1823 Broadway St\n\nHi Philip,\n\n1823 Broadway St has been up for rent since early August.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 1823 Broadway St\n\nHi Philip,\n\n1823 Broadway St has been up for rent since early August.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "c5ca8a72-98ec-40eb-81f8-1191fb666401",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "58 S Emerson St",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 58 S Emerson St\n\nHi Brandon,\n\nSince early September, 58 S Emerson St has been listed for rent in Denver.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 58 S Emerson St\n\nHi Brandon,\n\nSince early September, 58 S Emerson St has been listed for rent in Denver.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "d41a47a9-19c9-44fa-9a94-4520932c9bca",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Chip, ended up on your post about landlord mistakes while googling what gets expensive for small philly owners, the part on skipping screening and waiting too long to file. Would you talk about keeping a small book out of that on my podcast?\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: guest on my podcast?\n\nHi Chip, ended up on your post about landlord mistakes while googling what gets expensive for small philly owners, the part on skipping screening and waiting too long to file. Would you talk about keeping a small book out of that on my podcast?\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "6095c7a0-71d5-447b-ac7b-2ca33ce23290",
+     "campaign_id": "4091652",
+     "campaign_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L3/Head/11-250/guest-invite\n\nSubject: one of my first podcast guests?\n\nHi Michael, went down a rabbit hole on operators who came over from corporate facilities, and the team page had you running inspections and renovations after years on newspaper offices and tv stations. Would love to have you unpack that jump on my podcast.\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "084adbd3-059f-406f-bbba-01d3b4c36d51",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bed at The Valley",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: the 1-bed at The Valley\n\nHi Bianca,\n\nThe 1-bed at The Valley is up for rent over in Grand Rapids.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: the 1-bed at The Valley\n\nHi Bianca,\n\nThe 1-bed at The Valley is up for rent over in Grand Rapids.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "44317b8a-61fe-43c7-9693-68647c8d30d6",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "4728 E County Road 40",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: 4728 E County Road 40\n\nHi Marc,\n\n4728 E County Road 40 is available now in Fort Collins.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 4728 E County Road 40\n\nHi Marc,\n\n4728 E County Road 40 is available now in Fort Collins.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "b4fc3433-04e5-4dfb-a0c3-72398be291f9",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "58 S Emerson St",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: 58 S Emerson St\n\nHi Alina,\n\nOn the rental market in Denver is 58 S Emerson St.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 58 S Emerson St\n\nHi Alina,\n\nOn the rental market in Denver is 58 S Emerson St.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "056165a0-c472-4ee1-9666-ad2f2433298f",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bed at The Valley",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: the 1-bed at The Valley\n\nHi Selma,\n\nUp in Grand Rapids, the 1-bed at The Valley is for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: the 1-bed at The Valley\n\nHi Selma,\n\nUp in Grand Rapids, the 1-bed at The Valley is for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "0f199556-1e73-4ba7-9b28-bd2f26dabb80",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "unit 10-527 at Ashbrooke",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: unit 10-527 at Ashbrooke\n\nHi Haley,\n\nUnit 10-527 at Ashbrooke is on the market in Ankeny.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: unit 10-527 at Ashbrooke\n\nHi Haley,\n\nUnit 10-527 at Ashbrooke is on the market in Ankeny.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "589c77ca-a02a-466f-9b17-a21f968ae4f7",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the studio at Baker Flats",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: the studio at Baker Flats\n\nHi Melissa,\n\nThe studio at Baker Flats is listed for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: the studio at Baker Flats\n\nHi Melissa,\n\nThe studio at Baker Flats is listed for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "e0ed6d11-9c6f-45ce-91b5-202bf4811b4c",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Amie, i was reading your about page and it says 20 years of investing on your own is how you see the owner's side and the property. That's the kind of seat i want to learn from.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: request for advice\n\nHi Amie, i was reading your about page and it says 20 years of investing on your own is how you see the owner's side and the property. That's the kind of seat i want to learn from.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "fd0f818d-f080-4bf3-962c-24e29c09d282",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the studio at Tides on East Cactus",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: the studio at Tides on East Cactus\n\nHi Mike,\n\nIn Phoenix, the studio at Tides on East Cactus is for rent.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: the studio at Tides on East Cactus\n\nHi Mike,\n\nIn Phoenix, the studio at Tides on East Cactus is for rent.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "65548e93-88ae-488a-904c-d0147b19e7a4",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "58 S Emerson St",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 58 S Emerson St\n\nHi Misty,\n\n58 S Emerson St is for rent in Denver.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 58 S Emerson St\n\nHi Misty,\n\n58 S Emerson St is for rent in Denver.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "7b05514d-4646-43e8-bb05-260608a50b9b",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1823 Broadway St",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 1823 Broadway St\n\nHi Tiffany,\n\nUp for rent in Decatur, 1823 Broadway St is on the market.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 1823 Broadway St\n\nHi Tiffany,\n\nUp for rent in Decatur, 1823 Broadway St is on the market.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "fb3a4029-6b69-4759-a97a-af40c6dba063",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bed at The Estates at Legends",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: the 1-bed at The Estates at Legends\n\nHi Megan,\n\nCurrently, the 1-bed at The Estates at Legends is up for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: the 1-bed at The Estates at Legends\n\nHi Megan,\n\nCurrently, the 1-bed at The Estates at Legends is up for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "9860517b-6226-4a87-990b-bab44fc44767",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the studio at Baker Flats",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: the studio at Baker Flats\n\nHi Noelle,\n\nListed for rent, the studio at Baker Flats is available.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: the studio at Baker Flats\n\nHi Noelle,\n\nListed for rent, the studio at Baker Flats is available.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "023dcd82-64ec-4d9a-b725-19abd142300d",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Charlie, i was reading up on operators leaving the advisor seat, and an alpine investors profile had you taking charge straight out of school because the responsibility scared you. Would love to have you talk about deciding before the picture is complete on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: guest on my podcast?\n\nHi Charlie, i was reading up on operators leaving the advisor seat, and an alpine investors profile had you taking charge straight out of school because the responsibility scared you. Would love to have you talk about deciding before the picture is complete on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "a8639460-4ae3-4a10-bdf3-0877e1e44202",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "5200 E Main St Lot C06",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 5200 E Main St Lot C06\n\nHi Mark,\n\nOn the market since early September, 5200 E Main St Lot C06 is for rent in Mesa.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 5200 E Main St Lot C06\n\nHi Mark,\n\nOn the market since early September, 5200 E Main St Lot C06 is for rent in Mesa.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "c332238d-fecb-4477-88ac-b9312a23cc82",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi John, i was searching linkedin for property management owners in omaha and found you. That's the kind of operator i want in my corner.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: request for advice\n\nHi John, i was searching linkedin for property management owners in omaha and found you. That's the kind of operator i want in my corner.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "908be26e-4078-437a-94cf-f73cb6c09c39",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1823 Broadway St",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: 1823 Broadway St\n\nHi Lisa,\n\nFrom $1,799 down to $1,699, 1823 Broadway St is listed for rent.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 1823 Broadway St\n\nHi Lisa,\n\nFrom $1,799 down to $1,699, 1823 Broadway St is listed for rent.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "a2500d2d-1131-4520-8cb3-03055d36582c",
+     "campaign_id": "4091652",
+     "campaign_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L3/Head/11-250/guest-invite\n\nSubject: one of my first podcast guests?\n\nHi Eric, was googling how affordable sites get ready for the agencies that fund them, and a management page had you supervising asset managers on training and inspection prep. If you're open to it I'd love to hear how that work goes on my podcast.\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "8ba7d30d-7790-4c12-90db-9ea5334bcf88",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "4728 E County Road 40",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 4728 E County Road 40\n\nHi Kelly,\n\nFor rent in Fort Collins, 4728 E County Road 40 is available.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 4728 E County Road 40\n\nHi Kelly,\n\nFor rent in Fort Collins, 4728 E County Road 40 is available.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "32254527-d0ef-48b9-82ee-8b02cf428a49",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "unit 10-527 at Ashbrooke",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: unit 10-527 at Ashbrooke\n\nHi Troy,\n\nOctober 30 is when unit 10-527 at Ashbrooke is available.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: unit 10-527 at Ashbrooke\n\nHi Troy,\n\nOctober 30 is when unit 10-527 at Ashbrooke is available.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "b479295d-9bb1-4895-b1a5-7b93aa8c3d01",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the Barbaro studio at Pinhook Flats",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: the Barbaro studio at Pinhook Flats\n\nHi Dustin,\n\nThe Barbaro studio at Pinhook Flats is open at Aksarben Village.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: the Barbaro studio at Pinhook Flats\n\nHi Dustin,\n\nThe Barbaro studio at Pinhook Flats is open at Aksarben Village.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "a4e3639f-3abd-416c-b282-3c3439079ab2",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "58 S Emerson St",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-17"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: 58 S Emerson St\n\nHi Phalisia,\n\nListed at $3,831, 58 S Emerson St came down from $3,931.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 58 S Emerson St\n\nHi Phalisia,\n\nListed at $3,831, 58 S Emerson St came down from $3,931.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "306228ce-826d-4c17-9686-fa9d31a8876f",
+     "campaign_id": "4091652",
+     "campaign_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L3/Head/11-250/guest-invite\n\nSubject: one of my first podcast guests?\n\nHi Deborah, found you on linkedin while looking for self storage operators in akron with a story worth a guest spot. Would love to hear what you make of all the AI stuff coming into the industry, maybe even on my podcast.\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    }
+   ]
+  }
+ }
+}

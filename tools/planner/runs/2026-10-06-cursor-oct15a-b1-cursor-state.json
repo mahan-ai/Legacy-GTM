@@ -66,10 +66,11 @@
    "ended": "2026-10-15T21:15:18Z"
   },
   "finish": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-15T21:24:53Z",
    "host": "cursor:bc3193f3-7892-4a26-a8d5-3638f0c03cbf",
-   "pid": 88638
+   "pid": 88638,
+   "ended": "2026-10-15T21:26:23Z"
   }
  },
  "facts": [
@@ -96,8 +97,13 @@
    "ingested": true
   }
  ],
- "tasks": [],
- "next": "finish",
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
  "current": "finish",
  "contact": {
   "rounds": 8,
@@ -228,9 +234,19 @@
   "final_picks": 52,
   "with_email": 42
  },
- "summary": {},
+ "summary": {
+  "final_picks": 52,
+  "with_email": 42,
+  "contact_spend_usd": 1.2438,
+  "contact_rounds": 8,
+  "review_render_tail": "REVIEW   52 picks, 28 personalized rendered, 28 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n             12  review:not_personalized\n             11  review:not_email\n              1  review:missing_variable\n\nrun report: /workspace/tools/ingest/runs/2026-10-15-cursor-oct15a-b1-review.json",
+  "presence": {
+   "ok": true
+  },
+  "linkedin_queue": "approved+queued Jeff Arnold podcast li-podcast-l4-luka-note queued\napproved+queued Brett Porter podcast li-podcast-l4-mahan-no-note queued\napproved+queued Jamie Lubliner mentorship li-mentorship-l4-luka-no-note queued\napproved+queued Tim Ruditys sales li-sales-l4-luka-no-note queued\napproved+queued Jennifer Harley sales li-sales-l4-luka-note queued\napproved+queued Krasimira Mocko sales li-sales-l4-mahan-no-note queued\napproved+queued Bobby Griffith mentorship li-mentorship-l4-luka-note queued\ncursor-oct15a-b1: 10 of 11 LinkedIn picks approved and queued"
+ },
  "created": "2026-10-15T18:36:58Z",
- "updated": "2026-10-15T21:24:53Z",
+ "updated": "2026-10-15T21:26:23Z",
  "p2_picks": 63,
  "presence_facts": "tools/finder/runs/2026-10-15-cursor-oct15a-b1-presence-presence-facts.json",
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct15a-b1-uncovered-facts-needed.json",
@@ -260,5 +276,7 @@
     "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-hooks/prompts/judge-02.md"
    ]
   }
- }
+ },
+ "linkedin_queued": true,
+ "linkedin_queue_tail": "approved+queued Jeff Arnold podcast li-podcast-l4-luka-note queued\napproved+queued Brett Porter podcast li-podcast-l4-mahan-no-note queued\napproved+queued Jamie Lubliner mentorship li-mentorship-l4-luka-no-note queued\napproved+queued Tim Ruditys sales li-sales-l4-luka-no-note queued\napproved+queued Jennifer Harley sales li-sales-l4-luka-note queued\napproved+queued Krasimira Mocko sales li-sales-l4-mahan-no-note queued\napproved+queued Bobby Griffith mentorship li-mentorship-l4-luka-note queued\ncursor-oct15a-b1: 10 of 11 LinkedIn picks approved and queued"
 }
