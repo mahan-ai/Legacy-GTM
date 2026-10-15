@@ -6,3 +6,39 @@ committed and pushed to main
 [plan lock: waited 45s]   [2026-10-15T19:40:56Z]
 
 $ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct15a-b4-cohort.txt --date 2026-10-06 --today 2026-10-15 --label cursor-oct15a-b4-p2   [2026-10-15T19:40:56Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 24  stopped 1  BALANCED
+fill  arrived 206  passed 59  stopped 147  BALANCED
+route  arrived 59  passed 59  stopped 0  BALANCED
+research  arrived 11  passed 0  stopped 11  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (1)  c5e5f706-3daf-49af-a66d-c79125cfcc5d
+-- fill stopped, by reason --
+  fill:level_taken  (133)  25b7bca9-62e2-48b2-a9ab-f7c4627530c8, 6cacd0f6-ef04-454c-bdf2-b0e1d25586e4, e4be3e22-2642-4068-b10a-6a524283e1f2, dd944b96-3fd7-4f54-bac8-85b3b118ebf5, 41b42ca3-9873-476a-85b3-a6a0c28d5af6
+  fill:no_persona  (14)  15d4e6de-1bc6-43aa-81e8-7d839133239b, 9e9833af-bd50-4fc0-b5e1-d541502856bc, 8ecebc75-60a8-43c7-90b2-6010b9105ff5, 65224ce5-f050-4478-b754-8ef72ae82c76, 609bb902-17c6-40e7-87cd-867963d45fb0
+-- research stopped, by reason --
+  research:hook_pending  (11)  122ad45e-32f6-445f-bb71-66df9b86c20e, 15898354-c2a9-4a50-9f67-cd6a1109107d, 7ff11494-eb1b-4595-9d50-1551c5bcbe57, 8a03650d-5747-4967-9384-b2fbba18adcc, 52917c38-a05b-4690-b147-ab11e88dd004
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b4-p2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b4-p2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b4-p2-presence-needed.json (36 to read)
+picks by channel: Email 59, LinkedIn 0
+accounts by size: 11-50 12, 51-250 12
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct15a-b4-p2-facts-needed.json --label cursor-oct15a-b4-listings   [2026-10-15T19:41:10Z]
+run 2026-10-15-cursor-oct15a-b4-listings
+/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-01.md
+/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-02.md
+/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-03.md
+/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b4-listings/prompts/listings-04.md
+listings  arrived 19  passed 19  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b4-listings-listings-prepare.json
+[exit 0]
