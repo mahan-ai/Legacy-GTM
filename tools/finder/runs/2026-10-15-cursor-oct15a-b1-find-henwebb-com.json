@@ -1,0 +1,293 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-henwebb-com",
+ "label": "cursor-oct15a-b1-find-henwebb-com",
+ "started": "2026-10-15T18:49:26Z",
+ "ended": "2026-10-15T18:50:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.136
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 56.149
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:henwebb.com",
+     "reason": "website:unreadable",
+     "detail": "15"
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:henwebb.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:henwebb.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 5.807
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:henwebb.com:ACwAABrzicYBPHi9b4whkTGKQp8HUitecGa4DjY",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "li:henwebb.com:ACwAAA6wgxEB3BlJwUMmsPD8pO-mRpjCarCq1G0",
+     "reason": "label:not_target",
+     "detail": "Marketing Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:henwebb.com:ACwAABOAQR0BfnisP5cwdnRDiea3dQ8HPTHZ6Sk",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 6.553
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:henwebb.com:ACwAAARLp7oB-KhuRdUfgjwPrmwzz6-IZuUULI4",
+     "reason": "merge:duplicate",
+     "detail": "li:henwebb.com:ACwAAASfzY0BRMuZ50bTtCj41OQN1AGio4tdVZo"
+    },
+    {
+     "id": "li:henwebb.com:ACwAAFCNp2MBGFaUwK72qIAbQJFbO64dWt5iUuY",
+     "reason": "merge:duplicate",
+     "detail": "li:henwebb.com:ACwAAEjxcNABjsufjHjg2Cj2qSHHnCiZSfvXUdg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:henwebb.com:ACwAAARLp7oB-KhuRdUfgjwPrmwzz6-IZuUULI4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:henwebb.com:ACwAAASfzY0BRMuZ50bTtCj41OQN1AGio4tdVZo"
+    },
+    {
+     "id": "li:henwebb.com:ACwAAFCNp2MBGFaUwK72qIAbQJFbO64dWt5iUuY",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:henwebb.com:ACwAAEjxcNABjsufjHjg2Cj2qSHHnCiZSfvXUdg"
+    },
+    {
+     "id": "li:henwebb.com:ACwAAAPqkh0BVF8DoOTN2OSZuqmPHmuAslV4zFw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAPqkh0BVF8DoOTN2OSZuqmPHmuAslV4zFw -> https://www.linkedin.com/in/gary-blibaum-5110071a"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:henwebb.com",
+     "reason": "result:source_failed",
+     "detail": "website:unreadable"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0725,
+  "exa_usd": 0.007,
+  "llm_usd": 8.2e-05,
+  "total_usd": 0.0796,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.0796,
+  "usd_per_person": 0.0047
+ },
+ "timings": {
+  "total_seconds": 73.646,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 5.136,
+   "linkedin": 56.149,
+   "website": 5.807,
+   "extract": 0.0,
+   "label": 6.553,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-henwebb-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-henwebb-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0796,
+   "by_kind": {
+    "persona_profile": 0.0725,
+    "exa_search": 0.007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 8.2e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "henwebb.com",
+    "record_id": "72adab02-dac3-4e63-afe7-31f4e2e73e18",
+    "identity": {
+     "attio_name": "Hendersen-Webb, Inc.",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hendersen-webb-inc.",
+     "linkedin": "https://www.linkedin.com/company/hendersen-webb-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 21
+     }
+    },
+    "website": "website:unreadable",
+    "pages": [],
+    "people_found": 17,
+    "people_banked": 17,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 14
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 17,
+   "banked": 17,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 14
+  },
+  "found_via_counts": {
+   "linkedin": 17
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "henwebb.com",
+    "detail": "website:unreadable",
+    "people_found": 17
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-henwebb-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

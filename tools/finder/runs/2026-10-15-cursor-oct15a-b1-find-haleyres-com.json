@@ -1,0 +1,576 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-haleyres-com",
+ "label": "cursor-oct15a-b1-find-haleyres-com",
+ "started": "2026-10-15T18:49:26Z",
+ "ended": "2026-10-15T18:53:19Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.492
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:haleyres.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 155.88
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:haleyres.com",
+     "reason": "website:redirected",
+     "detail": "haleycompanies.com"
+    },
+    {
+     "id": "site:haleyres.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 46.545
+  },
+  {
+   "name": "extract",
+   "arrived": 19,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "xr:haleyres.com:7",
+     "reason": "extract:duplicate",
+     "detail": "Carl Troia III / Associate General Counsel of Haley Real Estate"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.068
+  },
+  {
+   "name": "label",
+   "arrived": 45,
+   "passed": 29,
+   "stopped": [
+    {
+     "id": "li:haleyres.com:ACwAAAD-EGkBKjI2HAyiPfbPAOs-IVTiPHBp7FQ",
+     "reason": "label:not_target",
+     "detail": "Vice President, Marketing & Sales"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAAIW0NcBN4XlLhCaSlhJDCsAOTsvA193XNc",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Accounting"
+    },
+    {
+     "id": "li:haleyres.com:ACwAABdpQcMBQfOShty6U7hb1EZxBjjwkDaa0zs",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAAEsJI8Bp4bEnuRFIB1utmVDe0-0pwMTcYk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAADE-qgBnGOVR9szD0gRO9cu4IQ6gnxH_ZY",
+     "reason": "label:not_target",
+     "detail": "Vice President, Human Resources"
+    },
+    {
+     "id": "li:haleyres.com:ACwAABa_G38BBp3ADkWL0co79W0fLjssOZvoHhc",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent"
+    },
+    {
+     "id": "web:haleyres.com:christy-cohoon",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:haleyres.com:brent-schlotterback",
+     "reason": "label:not_target",
+     "detail": "Senior VP of Acquisitions & Dispositions of Haley Real Estate"
+    },
+    {
+     "id": "web:haleyres.com:jen-allison",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:haleyres.com:ryan-braasch",
+     "reason": "label:not_target",
+     "detail": "VP, Accounting"
+    },
+    {
+     "id": "web:haleyres.com:grant-collins",
+     "reason": "label:not_target",
+     "detail": "Jr. Analyst, Acquisitions"
+    },
+    {
+     "id": "web:haleyres.com:carly-horstman",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:haleyres.com:scott-persinger",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:haleyres.com:suzanne-robinson",
+     "reason": "label:not_target",
+     "detail": "VP, Human Resources"
+    },
+    {
+     "id": "web:haleyres.com:lee-schwendiman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:haleyres.com:brandon-thomsen",
+     "reason": "label:not_target",
+     "detail": "VP, Marketing & Sales"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:haleyres.com:ACwAAADjkckBARc4qxCZ9oNGmfff0lEGp2s2KyE",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Group Investments"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAADjkckBARc4qxCZ9oNGmfff0lEGp2s2KyE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAAGKUF0ByeVYHjH_-pRCQjzYce2J-2S-7-Q",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential (formerly known as DEI Communities)"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAAGKUF0ByeVYHjH_-pRCQjzYce2J-2S-7-Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAACV8-boBHSKR7ncsNYeL_14iavJYQeSJUng",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAACV8-boBHSKR7ncsNYeL_14iavJYQeSJUng",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAAF7nAkBW2aZeMdDQB4hdXoHeTgApwjmNAw",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAAF7nAkBW2aZeMdDQB4hdXoHeTgApwjmNAw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAF3mN-IBbr6edC0XbXfkQJI7uA_-YNeV5GE",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAF3mN-IBbr6edC0XbXfkQJI7uA_-YNeV5GE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAAPqHKEBi0qjj2yaA6o7do-Y95FW7iw3rGw",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAAPqHKEBi0qjj2yaA6o7do-Y95FW7iw3rGw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAERYWRoBl4Gs7rsT6__Jz6nGUJ5QcFUDiAA",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAERYWRoBl4Gs7rsT6__Jz6nGUJ5QcFUDiAA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAFNTy7sBPDOHSFwQZv4r4hABbf707_oWz-4",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAFNTy7sBPDOHSFwQZv4r4hABbf707_oWz-4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAC6sgB8BgobIsTppkO40s_o7HJlJwJYg-HQ",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAC6sgB8BgobIsTppkO40s_o7HJlJwJYg-HQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAADwyOs0BYqCN0l2d7pte-vlYYRsf7iVk9VM",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAADwyOs0BYqCN0l2d7pte-vlYYRsf7iVk9VM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAEYRX3oBLJ3cVADb4TiokLHWFqxUuIHZRdU",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAEYRX3oBLJ3cVADb4TiokLHWFqxUuIHZRdU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAFSW8EkB-xQ5br5lDS8PJt55oQYL1f55JVI",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAFSW8EkB-xQ5br5lDS8PJt55oQYL1f55JVI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAD0IGHcBw3SEtvfFrtJEO5BHHPLwxe4XBeQ",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAD0IGHcBw3SEtvfFrtJEO5BHHPLwxe4XBeQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAEyH9loBeMwkffZ7-h0H8zpyxm6X2dmmB1o",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAEyH9loBeMwkffZ7-h0H8zpyxm6X2dmmB1o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAE24nMABl5gahGUGe8rRRxeJ2Btc7boHm0c",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAE24nMABl5gahGUGe8rRRxeJ2Btc7boHm0c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAENwAMYBaawJpOl16LYF_iaSknrgf6a1gJM",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAENwAMYBaawJpOl16LYF_iaSknrgf6a1gJM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAGlG5dEB2MtDCqcJWaFmkWPni8O8-nDgBkM",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAGlG5dEB2MtDCqcJWaFmkWPni8O8-nDgBkM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAGk4JLkBofQqISdCY2SfIV4Lzf0l33Bn928",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAGk4JLkBofQqISdCY2SfIV4Lzf0l33Bn928",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAFpHecYBsZfG6ocMffjZwi8358MYnyna5LM",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAFpHecYBsZfG6ocMffjZwi8358MYnyna5LM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAFXQrXcBQe-pEbnyecDsBn7FahqJdO0cHhg",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAAFXQrXcBQe-pEbnyecDsBn7FahqJdO0cHhg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:haleyres.com:ACwAADjFUO0BjpFQzbPypsNsIoQ7mFPHC5kTBlI",
+     "reason": "label:company_mismatch",
+     "detail": "Haley Residential"
+    },
+    {
+     "id": "li:haleyres.com:ACwAADjFUO0BjpFQzbPypsNsIoQ7mFPHC5kTBlI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:haleyres.com:jeff-arnold",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:haleyres.com:brian-overly",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 28.154
+  },
+  {
+   "name": "merge",
+   "arrived": 29,
+   "passed": 26,
+   "stopped": [
+    {
+     "id": "web:haleyres.com:dan-clatanoff",
+     "reason": "merge:duplicate",
+     "detail": "li:haleyres.com:ACwAAADjkckBARc4qxCZ9oNGmfff0lEGp2s2KyE"
+    },
+    {
+     "id": "web:haleyres.com:doug-hastings",
+     "reason": "merge:duplicate",
+     "detail": "li:haleyres.com:ACwAAAGKUF0ByeVYHjH_-pRCQjzYce2J-2S-7-Q"
+    },
+    {
+     "id": "web:haleyres.com:jeff-arnold",
+     "reason": "merge:duplicate",
+     "detail": "li:haleyres.com:ACwAAAF7nAkBW2aZeMdDQB4hdXoHeTgApwjmNAw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:haleyres.com:ACwAAAGKUF0ByeVYHjH_-pRCQjzYce2J-2S-7-Q",
+     "reason": "merge:name_variant",
+     "detail": "Doug Hastings (web:haleyres.com:doug-hastings)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 26,
+   "passed": 26,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0875,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00126,
+  "total_usd": 0.0958,
+  "accounts_searched": 1,
+  "people": 26,
+  "usd_per_account": 0.0958,
+  "usd_per_person": 0.0037
+ },
+ "timings": {
+  "total_seconds": 232.14,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.492,
+   "linkedin": 155.88,
+   "website": 46.545,
+   "extract": 0.068,
+   "label": 28.154,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-haleyres-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-haleyres-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0958,
+   "by_kind": {
+    "persona_profile": 0.0875,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 18,
+    "distinct_rows": 18,
+    "batches": 1,
+    "answered": 18,
+    "retried": 0,
+    "usd": 0.000566,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "haleyres.com",
+    "record_id": "9dcd6df6-e4b8-49d7-89c1-762ff0a07a70",
+    "identity": {
+     "attio_name": "Haley Companies",
+     "site_name": "Haley Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/haleyres",
+     "linkedin": "https://www.linkedin.com/company/haleyres",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 27
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://haleycompanies.com/about/"
+    ],
+    "people_found": 26,
+    "people_banked": 26,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing agent": 15
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 26,
+   "banked": 26,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing agent": 15
+  },
+  "found_via_counts": {
+   "linkedin": 18,
+   "linkedin, website": 3,
+   "website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-haleyres-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

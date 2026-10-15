@@ -1,0 +1,391 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-platinumrentalproperty-com",
+ "label": "cursor-oct15a-b1-find-platinumrentalproperty-com",
+ "started": "2026-10-15T18:52:29Z",
+ "ended": "2026-10-15T18:54:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.765
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:platinumrentalproperty.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 57.525
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:platinumrentalproperty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 37.512
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "xr:platinumrentalproperty.com:9",
+     "reason": "extract:duplicate",
+     "detail": "Todd Earley / Owner/Finance"
+    },
+    {
+     "id": "xr:platinumrentalproperty.com:10",
+     "reason": "extract:duplicate",
+     "detail": "Phil Earley / Owner/Broker"
+    },
+    {
+     "id": "xr:platinumrentalproperty.com:11",
+     "reason": "extract:duplicate",
+     "detail": "Lisa Ragsdale / Associate Broker/Operations"
+    },
+    {
+     "id": "xr:platinumrentalproperty.com:13",
+     "reason": "extract:duplicate",
+     "detail": "Jennifer Locklear / Rent Ready Team Leader / Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:platinumrentalproperty.com:0",
+     "reason": "extract:site_email",
+     "detail": "todd@platinumrentalproperty.com"
+    },
+    {
+     "id": "xr:platinumrentalproperty.com:1",
+     "reason": "extract:site_email",
+     "detail": "phil@platinumrentalproperty.com"
+    },
+    {
+     "id": "xr:platinumrentalproperty.com:2",
+     "reason": "extract:site_email",
+     "detail": "lisa@platinumrentalproperty.com"
+    },
+    {
+     "id": "xr:platinumrentalproperty.com:3",
+     "reason": "extract:site_email",
+     "detail": "jennifer@platinumrentalproperty.com"
+    },
+    {
+     "id": "xr:platinumrentalproperty.com:12",
+     "reason": "extract:site_email",
+     "detail": "antony@platinumrentalproperty.com"
+    },
+    {
+     "id": "xr:platinumrentalproperty.com:14",
+     "reason": "extract:site_email",
+     "detail": "tiffany@platinumrentalproperty.com"
+    },
+    {
+     "id": "xr:platinumrentalproperty.com:15",
+     "reason": "extract:site_email",
+     "detail": "amy@platinumrentalproperty.com"
+    }
+   ],
+   "seconds": 0.097
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:platinumrentalproperty.com:ACwAAEg4gUQB-0r1zswzuW1ng8UO6mPT8EKmaE4",
+     "reason": "label:not_target",
+     "detail": "Customer Service Lead / Operations / Licensed Real Estate Agent"
+    },
+    {
+     "id": "web:platinumrentalproperty.com:jennifer-locklear",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:platinumrentalproperty.com:jeni-granade",
+     "reason": "label:not_target",
+     "detail": "Licensed Leasing & Sales Agent"
+    },
+    {
+     "id": "web:platinumrentalproperty.com:dede-skrip",
+     "reason": "label:not_target",
+     "detail": "Licensed Leasing & Sales Agent"
+    },
+    {
+     "id": "web:platinumrentalproperty.com:dan-patton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:platinumrentalproperty.com:tricia-crews",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:platinumrentalproperty.com:gracelyn-blakemore",
+     "reason": "label:not_target",
+     "detail": "Applications/Customer Service Lead/Licensed Agent"
+    },
+    {
+     "id": "web:platinumrentalproperty.com:antony-sistrunk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:platinumrentalproperty.com:amy-robbins",
+     "reason": "label:not_target",
+     "detail": "Maintenance Specialist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:platinumrentalproperty.com:ACwAAAPwi4ABlLMAjt2DmvJPf03zrw5hNTiQFI4",
+     "reason": "label:company_mismatch",
+     "detail": "Platinum Property Management, Atlanta GA"
+    },
+    {
+     "id": "li:platinumrentalproperty.com:ACwAAAPwi4ABlLMAjt2DmvJPf03zrw5hNTiQFI4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:platinumrentalproperty.com:ACwAABMQ-B0BZAs9naGj-1dTrAXVpmiUqlIk9xA",
+     "reason": "label:company_mismatch",
+     "detail": "Platinum Property Management, Atlanta GA"
+    },
+    {
+     "id": "li:platinumrentalproperty.com:ACwAABMQ-B0BZAs9naGj-1dTrAXVpmiUqlIk9xA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:platinumrentalproperty.com:ACwAABUVEUoBK1mctJtK2SCYzuTk8jPr8WHAMd4",
+     "reason": "label:company_mismatch",
+     "detail": "Platinum Property Management, Atlanta GA"
+    },
+    {
+     "id": "li:platinumrentalproperty.com:ACwAABUVEUoBK1mctJtK2SCYzuTk8jPr8WHAMd4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 12.712
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:platinumrentalproperty.com:phil-earley",
+     "reason": "merge:duplicate",
+     "detail": "li:platinumrentalproperty.com:ACwAAAPwi4ABlLMAjt2DmvJPf03zrw5hNTiQFI4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:platinumrentalproperty.com:ACwAAAPwi4ABlLMAjt2DmvJPf03zrw5hNTiQFI4",
+     "reason": "merge:name_variant",
+     "detail": "Phil Earley (web:platinumrentalproperty.com:phil-earley)"
+    },
+    {
+     "id": "li:platinumrentalproperty.com:ACwAAAPwi4ABlLMAjt2DmvJPf03zrw5hNTiQFI4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAPwi4ABlLMAjt2DmvJPf03zrw5hNTiQFI4 -> https://www.linkedin.com/in/philip-earley-0001761a"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000951,
+  "total_usd": 0.038,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.038,
+  "usd_per_person": 0.0063
+ },
+ "timings": {
+  "total_seconds": 108.611,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.765,
+   "linkedin": 57.525,
+   "website": 37.512,
+   "extract": 0.097,
+   "label": 12.712,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-platinumrentalproperty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-platinumrentalproperty-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-platinumrentalproperty-com-site-email-facts.json",
+  "site_emails": 4,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.038,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000249,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "platinumrentalproperty.com",
+    "record_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+    "identity": {
+     "attio_name": "Platinum Property Management",
+     "site_name": "Platinum Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/platinum-property-management",
+     "linkedin": "https://www.linkedin.com/company/platinum-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.platinumrentalproperty.com/about",
+     "https://www.platinumrentalproperty.com/our-team"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 3,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-platinumrentalproperty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

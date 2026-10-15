@@ -1,0 +1,386 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-ampresidential-com",
+ "label": "cursor-oct15a-b1-find-ampresidential-com",
+ "started": "2026-10-15T18:50:42Z",
+ "ended": "2026-10-15T18:53:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.471
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 99.101
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:ampresidential.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 45.146
+  },
+  {
+   "name": "extract",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 43,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:ampresidential.com:ACwAABiM_coBYTbhIHTsMWMWFu61VgVEOawsAQk",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "li:ampresidential.com:ACwAAALpKtgB0_kDR32c_Ro19vJMLNIwJUiMbPA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ampresidential.com:ACwAAAJqHlsBiBz4AmvJkvnF5JNSVmhbVpFd9Ts",
+     "reason": "label:not_target",
+     "detail": "Facilities Operations Manager"
+    },
+    {
+     "id": "li:ampresidential.com:ACwAAD7y9v0BHvlqIaI0T75_FQUM8E42E30L8Og",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:ampresidential.com:ACwAAAVnLtEB7BFEYb9uBKwBXDah4Nu2r5qs8tw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ampresidential.com:ACwAAAIIUq0BMV55U5Zv_kS1xT6ag4v04kaTkvE",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing, Training and Development"
+    },
+    {
+     "id": "li:ampresidential.com:ACwAAFHeBwEBbJU6kHojsIKNrg7fcPlh8QmWW3o",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "web:ampresidential.com:gabriel-cooper",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:ampresidential.com:joanne-giacomantonio",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing, Training and Development"
+    },
+    {
+     "id": "web:ampresidential.com:amy-donker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ampresidential.com:claire-baud",
+     "reason": "label:not_target",
+     "detail": "Marketing & Social Media Manager"
+    },
+    {
+     "id": "web:ampresidential.com:taylor-strong",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ampresidential.com:grace-corbin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ampresidential.com:alicia-dauchy",
+     "reason": "label:not_target",
+     "detail": "Community Accounting Manager"
+    },
+    {
+     "id": "web:ampresidential.com:janelle-dierolf",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ampresidential.com:nikki-gaspar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ampresidential.com:amelia-gomez",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:ampresidential.com:kalyn-johnston",
+     "reason": "label:not_target",
+     "detail": "IT Manager"
+    },
+    {
+     "id": "web:ampresidential.com:page-lovell",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:ampresidential.com:seth-mcdowellcamt",
+     "reason": "label:not_target",
+     "detail": "WM District Maintenance Supervisor"
+    },
+    {
+     "id": "web:ampresidential.com:kaytlin-meadley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ampresidential.com:chad-murray",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:ampresidential.com:kimberly-poughlcam",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Property Manager"
+    },
+    {
+     "id": "web:ampresidential.com:leah-raczka",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ampresidential.com:kelly-scofield",
+     "reason": "label:not_target",
+     "detail": "Human Resources Manager, CAM"
+    },
+    {
+     "id": "web:ampresidential.com:lynn-sorrell",
+     "reason": "label:not_target",
+     "detail": "Marketing & Training Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ampresidential.com:ACwAAALpKtgB0_kDR32c_Ro19vJMLNIwJUiMbPA",
+     "reason": "label:company_mismatch",
+     "detail": "Herron Property Management"
+    },
+    {
+     "id": "li:ampresidential.com:ACwAACdUYb4BRLK0KIKZEjc5iXfbIlOh9bUH69E",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 33.789
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:ampresidential.com:ACwAAEFL1_EB-JdZlClf2UEFQWyASvWCLlAMCEk",
+     "reason": "merge:duplicate",
+     "detail": "li:ampresidential.com:ACwAAFcnkpoB-KBxuVoS5_UC__agx-SzCqwhpHQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ampresidential.com:ACwAAEFL1_EB-JdZlClf2UEFQWyASvWCLlAMCEk",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:ampresidential.com:ACwAAFcnkpoB-KBxuVoS5_UC__agx-SzCqwhpHQ"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.075,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001168,
+  "total_usd": 0.0832,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.0832,
+  "usd_per_person": 0.0052
+ },
+ "timings": {
+  "total_seconds": 178.526,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.471,
+   "linkedin": 99.101,
+   "website": 45.146,
+   "extract": 0.019,
+   "label": 33.789,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-ampresidential-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-ampresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0832,
+   "by_kind": {
+    "persona_profile": 0.075,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000446,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ampresidential.com",
+    "record_id": "2f28696c-8a41-41e1-8eee-1dc8d25f4252",
+    "identity": {
+     "attio_name": "AMP Residential",
+     "site_name": "AMP Residential",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/amp-residential",
+     "linkedin": "https://www.linkedin.com/company/amp-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 22
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.ampresidential.com/our-team"
+    ],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 3,
+     "Leasing agent": 11
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 3,
+   "Leasing agent": 11
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin": 14
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-ampresidential-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

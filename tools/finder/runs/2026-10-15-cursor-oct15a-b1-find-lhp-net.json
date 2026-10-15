@@ -1,0 +1,295 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-lhp-net",
+ "label": "cursor-oct15a-b1-find-lhp-net",
+ "started": "2026-10-15T18:51:16Z",
+ "ended": "2026-10-15T18:53:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.421
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 78.881
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 46.855
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:lhp.net:ACwAAAKcPhABDBTF5XHe28PY9Qjs-YQQAQKsvPg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Technology Innovation"
+    },
+    {
+     "id": "li:lhp.net:ACwAADWgNC8Bi01TbTVonSEUXM5wB4HUZ-YSr5k",
+     "reason": "label:not_target",
+     "detail": "Vice President Finance"
+    },
+    {
+     "id": "li:lhp.net:ACwAAASCqf8BDs15oWPeXshyEDE75um9LiD1Bb0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lhp.net:ACwAAAqjQLEB9ShjDTnBDBgRxZxZH3K13Cb_JoM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lhp.net:ACwAAAD95vYBcUI0Wh6yUQNWxfNlnjqCDyhE9PY",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Human Resources"
+    },
+    {
+     "id": "li:lhp.net:ACwAAANfKLABos94mtMmXiED2k5HyWSercZOEok",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "li:lhp.net:ACwAABSAXDcB6EGLVkijlOmeg4SHEUxOkMlKC00",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:lhp.net:ACwAABZ5pDwBYvE6EOY5scoICZjajl4mRnRuXWk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lhp.net:phil-lawson",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:lhp.net:tracy-smith",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:lhp.net:jamie-mayes",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lhp.net:ACwAACazuTUBkpCHJgnKluVslilEwAQ2-3gVd5c",
+     "reason": "label:company_mismatch",
+     "detail": " LHP Management, LLC "
+    },
+    {
+     "id": "li:lhp.net:ACwAACazuTUBkpCHJgnKluVslilEwAQ2-3gVd5c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lhp.net:ACwAABSAXDcB6EGLVkijlOmeg4SHEUxOkMlKC00",
+     "reason": "label:company_mismatch",
+     "detail": "Lawler Wood Housing, LLC"
+    }
+   ],
+   "seconds": 26.348
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.065,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000756,
+  "total_usd": 0.0658,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0658,
+  "usd_per_person": 0.0066
+ },
+ "timings": {
+  "total_seconds": 153.508,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.421,
+   "linkedin": 78.881,
+   "website": 46.855,
+   "extract": 0.003,
+   "label": 26.348,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-lhp-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-lhp-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0658,
+   "by_kind": {
+    "persona_profile": 0.065,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000327,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lhp.net",
+    "record_id": "5d86e394-637c-4237-949a-bdeb6444aca3",
+    "identity": {
+     "attio_name": "LHP Capital, LLC",
+     "site_name": "LHP Capital, LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lhpcapital",
+     "linkedin": "https://www.linkedin.com/company/lhpcapital",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/2553819",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 18
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lhp.net/about/",
+     "https://www.lhp.net/our-team/employee-spotlight/"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-lhp-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

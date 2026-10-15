@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-jlgray-com",
+ "label": "cursor-oct15a-b1-find-jlgray-com",
+ "started": "2026-10-15T18:49:26Z",
+ "ended": "2026-10-15T18:51:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.796
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.887
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 45.236
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:jlgray.com:ACwAABcUhH0BTO0ZziWWnkxJsfd9ul_9B7Y3-9s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jlgray.com:ACwAABPm9A0BW5gbK1v3qbqjv00RVFx-ZrSApcM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:jlgray.com:ACwAAAYqWAABhz0ViM8GzFQJrq5k8iGrAXAYL0E",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jlgray.com:ACwAABPm9A0BW5gbK1v3qbqjv00RVFx-ZrSApcM",
+     "reason": "label:company_mismatch",
+     "detail": "JLGray & Co."
+    },
+    {
+     "id": "li:jlgray.com:ACwAAAYqWAABhz0ViM8GzFQJrq5k8iGrAXAYL0E",
+     "reason": "label:company_mismatch",
+     "detail": "mjgoodpeopleandmore"
+    },
+    {
+     "id": "web:jlgray.com:jscot-fishburn",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:jlgray.com:bobby-griffith",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 26.413
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:jlgray.com:scot-fishburn",
+     "reason": "merge:duplicate",
+     "detail": "li:jlgray.com:ACwAAAgwYD4BSKDNGQjJ1UAURklahGMZuOPLO2U"
+    },
+    {
+     "id": "web:jlgray.com:bobby-griffith",
+     "reason": "merge:duplicate",
+     "detail": "li:jlgray.com:ACwAAATX18kBJQTuXv09tzTVDY__g5nWCESoXio"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001076,
+  "total_usd": 0.0336,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0336,
+  "usd_per_person": 0.0084
+ },
+ "timings": {
+  "total_seconds": 108.341,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.796,
+   "linkedin": 35.887,
+   "website": 45.236,
+   "extract": 0.009,
+   "label": 26.413,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-jlgray-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-jlgray-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0336,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000396,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jlgray.com",
+    "record_id": "dde5f8f5-7e07-49ec-8144-7baa894a1fe7",
+    "identity": {
+     "attio_name": "JL Gray Company",
+     "site_name": "JL Gray Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/jl-gray",
+     "linkedin": "https://www.linkedin.com/company/jl-gray",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://jlgray.com/about-us",
+     "https://jlgray.com/management-team"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-jlgray-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

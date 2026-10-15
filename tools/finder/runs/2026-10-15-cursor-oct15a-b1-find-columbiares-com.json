@@ -1,0 +1,466 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-columbiares-com",
+ "label": "cursor-oct15a-b1-find-columbiares-com",
+ "started": "2026-10-15T18:49:26Z",
+ "ended": "2026-10-15T18:52:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.29
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 111.802
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.498
+  },
+  {
+   "name": "extract",
+   "arrived": 19,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "xr:columbiares.com:4",
+     "reason": "extract:duplicate",
+     "detail": "Aaron Swain / President of Property Management"
+    },
+    {
+     "id": "xr:columbiares.com:5",
+     "reason": "extract:duplicate",
+     "detail": "Carmen Chubb / President"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.018
+  },
+  {
+   "name": "label",
+   "arrived": 60,
+   "passed": 36,
+   "stopped": [
+    {
+     "id": "li:columbiares.com:ACwAAAMCFisBH9BRb1k1aQ6s5j1jAnOxYUJX-hk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAANpNhkBi1QkZGmy0RANmPeFXangypxRCSg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance and Accounting"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAAE9Y9kBY0Ryu9CA8OXjK-VZ-7NEYevVIjg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Associate Development"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAAcPCNsBriu9kgH2kfgdDsZQHtXJZ_f2VoQ",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Management"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAANhe7ABty-GJMFdDqXElDa1mzT1qyVbPEI",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "li:columbiares.com:ACwAABpajD4Be9NwEvTfTWlabciW4CW7YSueP_M",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAARxXjkBnoEf61YPCGKdBV2MK3sQvX4Fg4A",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAEAGf9MBt-qbBBblE9DTYpcFl5m709SKEqI",
+     "reason": "label:not_target",
+     "detail": "Multisite Operations Manager"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAAxRLbMBa81nZgR4XY8JK6ozhS36Bkn9s5A",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAF0_lZ8BRnSg2ms9JyjtBuwBuLx9CoHk7I4",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "li:columbiares.com:ACwAABybga4BxItaSrMNFAi23P8VpaVX8dMdAVU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:columbiares.com:ACwAABd8qncBhIRMv0KnS9F3_lPsKbxNGp8wmkw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAF1hlQwBTpOVhTLT6hc1pjPvb8OAPHwc2_o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:columbiares.com:ACwAABvsDTUBZVMMqaJLOmWSP-GGk0vscbZhSOY",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAF2cwGwBuwUGfwgMTsGY2bX0eoowQfy8HRg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:columbiares.com:ashleigh-adesanya",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance and Accounting"
+    },
+    {
+     "id": "web:columbiares.com:robert-barfield",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction Services"
+    },
+    {
+     "id": "web:columbiares.com:rhonda-brown",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:columbiares.com:carolyn-carr",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "web:columbiares.com:laurel-hart",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management and Preservation"
+    },
+    {
+     "id": "web:columbiares.com:jennifer-owens",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:columbiares.com:karen-sarvis",
+     "reason": "label:not_target",
+     "detail": "Vice President of Associate Development"
+    },
+    {
+     "id": "web:columbiares.com:yoshonda-stafford",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance Services"
+    },
+    {
+     "id": "web:columbiares.com:malaika-taylor",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:columbiares.com:ACwAAAEQtbMBWSS57ghBAYrAK4Jjpe2AH44WjfU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAAMPzQIBcWGVRc1mChD4y9lF6DPzCarnysg",
+     "reason": "label:company_mismatch",
+     "detail": "Columbia Residential Advisors,Corp."
+    },
+    {
+     "id": "li:columbiares.com:ACwAAAMPzQIBcWGVRc1mChD4y9lF6DPzCarnysg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAANiP8cB25KhorDXtTqMa37QIhOWUTXUtsE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAAMPym8B8Ee7I1ZQIU7XGef_4QC_9o1uGfE",
+     "reason": "label:company_mismatch",
+     "detail": "Columbia Residential Advisors,Corp."
+    },
+    {
+     "id": "li:columbiares.com:ACwAAAMPym8B8Ee7I1ZQIU7XGef_4QC_9o1uGfE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:columbiares.com:james-grauley",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:columbiares.com:aaron-swain",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 26.697
+  },
+  {
+   "name": "merge",
+   "arrived": 36,
+   "passed": 27,
+   "stopped": [
+    {
+     "id": "web:columbiares.com:ken-clark",
+     "reason": "merge:duplicate",
+     "detail": "li:columbiares.com:ACwAAAox-MsBgI0KuTey8sXkvhJdh4wYctu38jk"
+    },
+    {
+     "id": "web:columbiares.com:aaron-swain",
+     "reason": "merge:duplicate",
+     "detail": "li:columbiares.com:ACwAAAEQtbMBWSS57ghBAYrAK4Jjpe2AH44WjfU"
+    },
+    {
+     "id": "web:columbiares.com:carmen-chubb",
+     "reason": "merge:duplicate",
+     "detail": "li:columbiares.com:ACwAAAKPp8oBfwVRCa5qn2b2VhjLQARNJCCXRR8"
+    },
+    {
+     "id": "web:columbiares.com:jennifer-harley",
+     "reason": "merge:duplicate",
+     "detail": "li:columbiares.com:ACwAABCqtiQBG6Qf5BgjfaGWpLO8WaDxNo8dSJ4"
+    },
+    {
+     "id": "web:columbiares.com:clara-trejos",
+     "reason": "merge:duplicate",
+     "detail": "li:columbiares.com:ACwAAAEgGi0BewonWOVdEo8lrQyS4L5ss1mIvYE"
+    },
+    {
+     "id": "li:columbiares.com:ACwAACWp68EBzyFEnEi6mhYm_cc6v9-AHhqBC5g",
+     "reason": "merge:duplicate",
+     "detail": "li:columbiares.com:ACwAAAMuktQBa2UvY2K0N1jNoiRJcfD-XRpwKsg"
+    },
+    {
+     "id": "web:columbiares.com:robert-fink",
+     "reason": "merge:duplicate",
+     "detail": "li:columbiares.com:ACwAAAgF8GIB-EXyqCJ6Oxs4OwitcMB9iN1w6lk"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAAMPym8B8Ee7I1ZQIU7XGef_4QC_9o1uGfE",
+     "reason": "merge:duplicate",
+     "detail": "li:columbiares.com:ACwAAAMPzQIBcWGVRc1mChD4y9lF6DPzCarnysg"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAB7ZzK0BF4__eAJm2PKU_BGzTLei3LZEkT8",
+     "reason": "merge:duplicate",
+     "detail": "li:columbiares.com:ACwAAA2afbUBMc5qoUi-jBBe_yLXJPaLQGd8L0E"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:columbiares.com:ACwAACWp68EBzyFEnEi6mhYm_cc6v9-AHhqBC5g",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:columbiares.com:ACwAAAMuktQBa2UvY2K0N1jNoiRJcfD-XRpwKsg"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAAMPym8B8Ee7I1ZQIU7XGef_4QC_9o1uGfE",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:columbiares.com:ACwAAAMPzQIBcWGVRc1mChD4y9lF6DPzCarnysg"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAB7ZzK0BF4__eAJm2PKU_BGzTLei3LZEkT8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:columbiares.com:ACwAAA2afbUBMc5qoUi-jBBe_yLXJPaLQGd8L0E"
+    },
+    {
+     "id": "li:columbiares.com:ACwAAAox-MsBgI0KuTey8sXkvhJdh4wYctu38jk",
+     "reason": "merge:name_variant",
+     "detail": "Ken Clark (web:columbiares.com:ken-clark)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 27,
+   "passed": 27,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001127,
+  "total_usd": 0.1286,
+  "accounts_searched": 1,
+  "people": 27,
+  "usd_per_account": 0.1286,
+  "usd_per_person": 0.0048
+ },
+ "timings": {
+  "total_seconds": 181.306,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.29,
+   "linkedin": 111.802,
+   "website": 42.498,
+   "extract": 0.018,
+   "label": 26.697,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-columbiares-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-columbiares-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1286,
+   "by_kind": {
+    "persona_profile": 0.1275,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000447,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "columbiares.com",
+    "record_id": "698771ff-0f90-4a32-bb32-b1d5c69c7e76",
+    "identity": {
+     "attio_name": "Columbia Residential",
+     "site_name": "Columbia Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/columbia-residential",
+     "linkedin": "https://www.linkedin.com/company/columbia-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 43
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.columbiares.com/about/leadership/"
+    ],
+    "people_found": 27,
+    "people_banked": 27,
+    "by_persona": {
+     "C-suite": 9,
+     "Head of operations": 2,
+     "Leasing agent": 16
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 27,
+   "banked": 27,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Head of operations": 2,
+   "Leasing agent": 16
+  },
+  "found_via_counts": {
+   "linkedin": 19,
+   "website": 2,
+   "linkedin, website": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-columbiares-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

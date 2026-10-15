@@ -1,0 +1,279 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-westernwealthcommunities-com",
+ "label": "cursor-oct15a-b1-find-westernwealthcommunities-com",
+ "started": "2026-10-15T18:49:26Z",
+ "ended": "2026-10-15T18:50:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.381
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.033
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.732
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:westernwealthcommunities.com:ACwAABRaXiABcmr7zxzJflGuyF7hScuqSszsvUY",
+     "reason": "label:not_target",
+     "detail": "Portfolio Operations Manager"
+    },
+    {
+     "id": "li:westernwealthcommunities.com:ACwAADxxsO4BxqMRvNAUzsfIbYnEsKfclm_X6Qw",
+     "reason": "label:not_target",
+     "detail": "Portfolio Operations Manager"
+    },
+    {
+     "id": "li:westernwealthcommunities.com:ACwAADmqfh8Bgl64yci_WXZfaGirurj9TcNdK3I",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:westernwealthcommunities.com:ACwAADYp14oBKcMXVfwTrOPcFyLwRtmPtGIbfmY",
+     "reason": "label:not_target",
+     "detail": "Leasing Sales Representative"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:westernwealthcommunities.com:ACwAAAgybjwBl_AKGvPLMfTv7JS-QSlzdHL2Smw",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:westernwealthcommunities.com:ACwAAFXyhM0BRMzag_JHnpgD90uBhZXYifaY4_k",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:westernwealthcommunities.com:tim-ruditys",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 15.692
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:westernwealthcommunities.com:ACwAAFXyhM0BRMzag_JHnpgD90uBhZXYifaY4_k",
+     "reason": "merge:duplicate",
+     "detail": "li:westernwealthcommunities.com:ACwAAAgybjwBl_AKGvPLMfTv7JS-QSlzdHL2Smw"
+    },
+    {
+     "id": "web:westernwealthcommunities.com:tim-ruditys",
+     "reason": "merge:duplicate",
+     "detail": "li:westernwealthcommunities.com:ACwAAAgybjwBl_AKGvPLMfTv7JS-QSlzdHL2Smw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:westernwealthcommunities.com:ACwAAFXyhM0BRMzag_JHnpgD90uBhZXYifaY4_k",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:westernwealthcommunities.com:ACwAAAgybjwBl_AKGvPLMfTv7JS-QSlzdHL2Smw"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.075,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000455,
+  "total_usd": 0.0755,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.0755,
+  "usd_per_person": 0.0044
+ },
+ "timings": {
+  "total_seconds": 72.84,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.381,
+   "linkedin": 41.033,
+   "website": 15.732,
+   "extract": 0.002,
+   "label": 15.692,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-westernwealthcommunities-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-westernwealthcommunities-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0755,
+   "by_kind": {
+    "persona_profile": 0.075,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000193,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "westernwealthcommunities.com",
+    "record_id": "e4edeae7-d70b-4882-8f1c-37c1ef9b69f0",
+    "identity": {
+     "attio_name": "Western Wealth Communities",
+     "site_name": "Western Wealth Communities",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/western-wealth-communities",
+     "linkedin": "https://www.linkedin.com/company/western-wealth-communities",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 22
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.westernwealthcommunities.com/people-culture"
+    ],
+    "people_found": 17,
+    "people_banked": 17,
+    "by_persona": {
+     "Head of operations": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 13
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 17,
+   "banked": 17,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of operations": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 13
+  },
+  "found_via_counts": {
+   "linkedin": 16,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-westernwealthcommunities-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

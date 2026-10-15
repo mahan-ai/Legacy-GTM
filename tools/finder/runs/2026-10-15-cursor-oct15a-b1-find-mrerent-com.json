@@ -1,0 +1,442 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-mrerent-com",
+ "label": "cursor-oct15a-b1-find-mrerent-com",
+ "started": "2026-10-15T18:51:45Z",
+ "ended": "2026-10-15T18:54:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.4
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:mrerent.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 82.978
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:mrerent.com",
+     "reason": "website:redirected",
+     "detail": "millenniumrealestate.com"
+    }
+   ],
+   "seconds": 24.57
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "xr:mrerent.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Judy / Maintenance Supervisor/Agent"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.014
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:mrerent.com:ACwAABk4RAkBW64fPXzqM_GhBjYnWDNMU7gCSxc",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent in Training"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAxA5x8BQHNQdrL7bb8fC5DKxisSZ_T_nSg",
+     "reason": "label:not_target",
+     "detail": "Director of Sales Marketing"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAEASEoB682nzhHoNgV084SSYfVCS0DlAkQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mrerent.com:ACwAACnvoMUBelRYG-SBMUhQQv-IcrSAiscz1Dg",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAUILqABLazeq5Ock4_4bd4nikAX09_-VAo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mrerent.com:ACwAADmwPPwBrfb-nUuxcPmpA8KcqbwWlTUroK0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAAaGq8BroXYkM2vLOztxP0yD12im1iRNh8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:mrerent.com:amie-leszczynski",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:mrerent.com:kelly-gott",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mrerent.com:ACwAAAM0gyMBe1bgiXPwS3MLK1eSdLbxgU8RVJY",
+     "reason": "label:company_mismatch",
+     "detail": "Millennium Real Estate and Financial services"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAM0gyMBe1bgiXPwS3MLK1eSdLbxgU8RVJY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAwfn8oBgHAm8_Kh7TFaicXfWgljbA05XYM",
+     "reason": "label:company_mismatch",
+     "detail": "millennium real estate inc"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAwfn8oBgHAm8_Kh7TFaicXfWgljbA05XYM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAACTLCuoBGUYTswRL32jCArbEb8i875eYrng",
+     "reason": "label:company_mismatch",
+     "detail": "Millennium Real Estate, Inc."
+    },
+    {
+     "id": "li:mrerent.com:ACwAACTLCuoBGUYTswRL32jCArbEb8i875eYrng",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAACfX3QBzM4duYFSwK5HIYlD7qfp6pqrCDU",
+     "reason": "label:company_mismatch",
+     "detail": "Millennium Real Estate Company"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAACfX3QBzM4duYFSwK5HIYlD7qfp6pqrCDU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAbU4gUBbgELle9L4VOSOJ_HeUjSZAg5_iY",
+     "reason": "label:company_mismatch",
+     "detail": "Millennium Real Estate"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAbU4gUBbgELle9L4VOSOJ_HeUjSZAg5_iY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAPg1ywBuAPL1sDXXDDAvItBPUZk4MN8hrc",
+     "reason": "label:company_mismatch",
+     "detail": "Millennium Real Estate Inc."
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAPg1ywBuAPL1sDXXDDAvItBPUZk4MN8hrc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAALtXr4Bf4JfBW7wHmKFAPoF5NI3NZ2qY5E",
+     "reason": "label:company_mismatch",
+     "detail": "Millennium Real Estate Group, LLC"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAALtXr4Bf4JfBW7wHmKFAPoF5NI3NZ2qY5E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAABtwmbIB9HZXplK0-QFIjpHUXsST9hCNn0A",
+     "reason": "label:company_mismatch",
+     "detail": "Millennium Real Estate"
+    },
+    {
+     "id": "li:mrerent.com:ACwAABtwmbIB9HZXplK0-QFIjpHUXsST9hCNn0A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAAt2M0BgPOI0Ozi0Ir_bEoTYXC_HTTSzoQ",
+     "reason": "label:company_mismatch",
+     "detail": "Millennium Real Estate Development Inc."
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAAt2M0BgPOI0Ozi0Ir_bEoTYXC_HTTSzoQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAJGLfEBHnmon9cqiROjHUnLrBfhKv5Sk0w",
+     "reason": "label:company_mismatch",
+     "detail": "Millennium Real Estate Holdings"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAJGLfEBHnmon9cqiROjHUnLrBfhKv5Sk0w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAUILqABLazeq5Ock4_4bd4nikAX09_-VAo",
+     "reason": "label:company_mismatch",
+     "detail": "Aweigh Real Estate & Property Management"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAHpX5IB9GkMNlLmWrXEO_69fFG8mOjY0Q4",
+     "reason": "label:company_mismatch",
+     "detail": "Millennium Realestate"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAHpX5IB9GkMNlLmWrXEO_69fFG8mOjY0Q4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAdi4ywBlYxSZw4sTY8UnYQLWAAeXzVS9Ic",
+     "reason": "label:company_mismatch",
+     "detail": "real estate millennium"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAdi4ywBlYxSZw4sTY8UnYQLWAAeXzVS9Ic",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAJwxb8BCWZ3YncCoN5JJ8DPevF8vsqUcCA",
+     "reason": "label:company_mismatch",
+     "detail": "Millennium Real Estate Professionals, Inc."
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAJwxb8BCWZ3YncCoN5JJ8DPevF8vsqUcCA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mrerent.com:ACwAADmwPPwBrfb-nUuxcPmpA8KcqbwWlTUroK0",
+     "reason": "label:company_mismatch",
+     "detail": "Raj 108 investments, LLC."
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAHZZikBfA50S2wX0O085Ve7f-MfG_iUQz4",
+     "reason": "label:company_mismatch",
+     "detail": "Millennium Real Estate Services, Inc."
+    },
+    {
+     "id": "li:mrerent.com:ACwAAAHZZikBfA50S2wX0O085Ve7f-MfG_iUQz4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 37.35
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:mrerent.com:ACwAABtwmbIB9HZXplK0-QFIjpHUXsST9hCNn0A",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABtwmbIB9HZXplK0-QFIjpHUXsST9hCNn0A -> https://www.linkedin.com/in/amie-leszczynski-58221210a"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0725,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000938,
+  "total_usd": 0.0804,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0804,
+  "usd_per_person": 0.0057
+ },
+ "timings": {
+  "total_seconds": 145.313,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.4,
+   "linkedin": 82.978,
+   "website": 24.57,
+   "extract": 0.014,
+   "label": 37.35,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-mrerent-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-mrerent-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0804,
+   "by_kind": {
+    "persona_profile": 0.0725,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 19,
+    "distinct_rows": 19,
+    "batches": 1,
+    "answered": 19,
+    "retried": 0,
+    "usd": 0.000522,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mrerent.com",
+    "record_id": "684e3c42-12a4-4369-83db-958fc09cce7b",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Millennium Realty of Lake Orion Inc",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/millennium-real-estate",
+     "linkedin": "https://www.linkedin.com/company/millennium-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'mrerent'; the company page millennium-real-estate does; repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 21
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "http://www.millenniumrealestate.com/about"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 14
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 14
+  },
+  "found_via_counts": {
+   "linkedin": 14
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-mrerent-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,411 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-dunlap-magee-com",
+ "label": "cursor-oct15a-b1-find-dunlap-magee-com",
+ "started": "2026-10-15T18:49:26Z",
+ "ended": "2026-10-15T18:51:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.066
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 56.075
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:dunlap-magee.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:dunlap-magee.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 54.348
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:dunlap-magee.com:1",
+     "reason": "extract:site_email",
+     "detail": "kristi@dunlap-magee.com"
+    },
+    {
+     "id": "xr:dunlap-magee.com:2",
+     "reason": "extract:site_email",
+     "detail": "peter@dunlap-magee.com"
+    },
+    {
+     "id": "xr:dunlap-magee.com:4",
+     "reason": "extract:site_email",
+     "detail": "brian@dunlap-magee.com"
+    }
+   ],
+   "seconds": 0.028
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:dunlap-magee.com:ACwAAElLxFEBEDvCPSvy0aWZcgA1l0cAXmxmGuE",
+     "reason": "label:not_target",
+     "detail": "Sr. Lease Up Community Manager"
+    },
+    {
+     "id": "li:dunlap-magee.com:ACwAABDjt00BREeINJtYOKfMhMmMDYumsYLphxg",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance Operations"
+    },
+    {
+     "id": "li:dunlap-magee.com:ACwAAChXaU0Bw1Lw8uIs2lV6VDA8xqx1B7NOVWE",
+     "reason": "label:not_target",
+     "detail": "Executive Operations Analyst"
+    },
+    {
+     "id": "li:dunlap-magee.com:ACwAAEFzJG0B_ZhKeg9U7N73_13J5bXOu3X9pjE",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:dunlap-magee.com:brian-eaves",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance Operations"
+    },
+    {
+     "id": "web:dunlap-magee.com:sally-bastin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dunlap-magee.com:veronica-uribe",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dunlap-magee.com:nataly-martinez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dunlap-magee.com:miranda-selph",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dunlap-magee.com:erin-randles",
+     "reason": "label:not_target",
+     "detail": "Assistant District Manager"
+    },
+    {
+     "id": "web:dunlap-magee.com:anna-disabato",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dunlap-magee.com:joanne-lopez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dunlap-magee.com:guillermo-morales",
+     "reason": "label:not_target",
+     "detail": "Director of Technology"
+    },
+    {
+     "id": "web:dunlap-magee.com:kristie-amaya",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dunlap-magee.com:ryan-bosolet",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dunlap-magee.com:erica-almeida",
+     "reason": "label:not_target",
+     "detail": "Compliance Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dunlap-magee.com:ACwAAAouoVMBDdXo5UnEejguPJd8Rked0UOmqbQ",
+     "reason": "label:company_mismatch",
+     "detail": "Dunlap & Magee"
+    },
+    {
+     "id": "li:dunlap-magee.com:ACwAAAouoVMBDdXo5UnEejguPJd8Rked0UOmqbQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dunlap-magee.com:ACwAAApo9_ABRjtIj6-JA4RBnp1q3PiDQxXm4Y8",
+     "reason": "label:company_mismatch",
+     "detail": "Dunlap & Magee"
+    },
+    {
+     "id": "li:dunlap-magee.com:ACwAAApo9_ABRjtIj6-JA4RBnp1q3PiDQxXm4Y8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dunlap-magee.com:ACwAACaxPjoBaEjiX4Z8J-J9jE-st96fAy8dOHw",
+     "reason": "label:company_mismatch",
+     "detail": "Dunlap & Magee"
+    },
+    {
+     "id": "li:dunlap-magee.com:ACwAACaxPjoBaEjiX4Z8J-J9jE-st96fAy8dOHw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:dunlap-magee.com:christine-shipley",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:dunlap-magee.com:kristi-thames",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:dunlap-magee.com:peter-engelbracht",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.559
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:dunlap-magee.com:peter-engelbracht",
+     "reason": "merge:duplicate",
+     "detail": "li:dunlap-magee.com:ACwAAApo9_ABRjtIj6-JA4RBnp1q3PiDQxXm4Y8"
+    },
+    {
+     "id": "web:dunlap-magee.com:christine-shipley",
+     "reason": "merge:duplicate",
+     "detail": "li:dunlap-magee.com:ACwAAAYU-f8B1pJgnJ3WVHEVhNbPtvOc1yelqNQ"
+    },
+    {
+     "id": "web:dunlap-magee.com:kristi-thames",
+     "reason": "merge:duplicate",
+     "detail": "li:dunlap-magee.com:ACwAACl2774BpNAYnFxnsUuHslmVQFc2qxHKw_A"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dunlap-magee.com:ACwAAApo9_ABRjtIj6-JA4RBnp1q3PiDQxXm4Y8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAApo9_ABRjtIj6-JA4RBnp1q3PiDQxXm4Y8 -> https://www.linkedin.com/in/peter-engelbracht-cpa-4945a74a"
+    },
+    {
+     "id": "li:dunlap-magee.com:ACwAACl2774BpNAYnFxnsUuHslmVQFc2qxHKw_A",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACl2774BpNAYnFxnsUuHslmVQFc2qxHKw_A -> https://www.linkedin.com/in/kristi-thames-366b85174"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001102,
+  "total_usd": 0.0581,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0581,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 137.077,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.066,
+   "linkedin": 56.075,
+   "website": 54.348,
+   "extract": 0.028,
+   "label": 25.559,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-dunlap-magee-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-dunlap-magee-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-dunlap-magee-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0581,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000377,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dunlap-magee.com",
+    "record_id": "a115f1e5-0a0b-4f95-acfc-27a4d7badcca",
+    "identity": {
+     "attio_name": "Dunlap & Magee Property Management Inc.",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dunlapmagee",
+     "linkedin": "https://www.linkedin.com/company/dunlapmagee",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.dunlap-magee.com/corporate-directory-and-extensions.aspx",
+     "https://www.dunlap-magee.com/managementteam.aspx"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 2,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-dunlap-magee-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

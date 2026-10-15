@@ -1,0 +1,502 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-fourstarrealty-com",
+ "label": "cursor-oct15a-b1-find-fourstarrealty-com",
+ "started": "2026-10-15T18:50:57Z",
+ "ended": "2026-10-15T18:54:23Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.047
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:fourstarrealty.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/fourstarrealty)"
+    }
+   ],
+   "seconds": 145.605
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:fourstarrealty.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:fourstarrealty.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 32.613
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 30,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "li:fourstarrealty.com:ACwAABWPlKABfaAtNHEp3xNMfNLX3ATHybiQKjo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAClEjzEBz5nimgB9-P96CC1oPxBL0JSZmys",
+     "reason": "label:not_target",
+     "detail": "Multi Site Community Manager"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAD1cRk4BKCyFx5EW-zXksmWyM00MoOcJo9U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAABXcp9oBp9aCWbnpi0YfVWyFbRv-r9px-1c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAqVu0sBgUTnU_xZ0pVc4Zhj6f2ZBMyJLRA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fourstarrealty.com:shaye-bernardy",
+     "reason": "label:not_target",
+     "detail": "Marketing Specialist"
+    },
+    {
+     "id": "web:fourstarrealty.com:john-dreska",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "web:fourstarrealty.com:sam-hickok",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fourstarrealty.com:ACwAABxtrYUBKSB5rH2H_ZuMCExD9Es91-P6ISI",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAABxtrYUBKSB5rH2H_ZuMCExD9Es91-P6ISI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAEn6qUBmVcwKOCjVlgjO0iETRCacEcyxwY",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty & Mini Storage"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAEn6qUBmVcwKOCjVlgjO0iETRCacEcyxwY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAgnN08BZCYtFBsKK1c5kjpjMc2fLlhCtXQ",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAgnN08BZCYtFBsKK1c5kjpjMc2fLlhCtXQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAClYNXEBWzKM2VjCZeWFRBQivW2gJ34C7Js",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAClYNXEBWzKM2VjCZeWFRBQivW2gJ34C7Js",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAGtnwkB3fjb7bmj-2KqvSmeh_08jqYcoH4",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAGtnwkB3fjb7bmj-2KqvSmeh_08jqYcoH4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAU2PAYBPbO7gn77hA20A6t4KzrJMpZMH24",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAU2PAYBPbO7gn77hA20A6t4KzrJMpZMH24",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAFMeDEUBPgl5oHp3FttV50b5oiNg1xGiCOc",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAFMeDEUBPgl5oHp3FttV50b5oiNg1xGiCOc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAELtx58BV4U-vnvRCfr7IbWD3XrtYzAp-ew",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAELtx58BV4U-vnvRCfr7IbWD3XrtYzAp-ew",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAFlAYpABjFHhG5Vzv-asnftevnK7MepiExE",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAFlAYpABjFHhG5Vzv-asnftevnK7MepiExE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAD4uJ3gBZ4Cifv4oD8eS0PrUH9FT2PL-OQg",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAD4uJ3gBZ4Cifv4oD8eS0PrUH9FT2PL-OQg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAqTPGABrcHCx71uleKRhgO3_dKBEr4YVKY",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty and Management"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAqTPGABrcHCx71uleKRhgO3_dKBEr4YVKY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAECtmM0BGVt_PGSbXlSBBXsJq9byA_JUQpg",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAECtmM0BGVt_PGSbXlSBBXsJq9byA_JUQpg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAF0f9EB1rSQuE_oZv50Vu9oI0LZdV1TWx4",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Property Management"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAF0f9EB1rSQuE_oZv50Vu9oI0LZdV1TWx4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAADAPQ54BE-82Hf5wdIv7KSNgPRC6ZewlaQs",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty & Property Management"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAADAPQ54BE-82Hf5wdIv7KSNgPRC6ZewlaQs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAFTm__4Bpx9A23xlz-w0j2W9lG7-PhpK37c",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAFTm__4Bpx9A23xlz-w0j2W9lG7-PhpK37c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAC1MCp0Bny-NQ1HCp5pN7n9CJt2Qcaglpc4",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty & Property Management"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAC1MCp0Bny-NQ1HCp5pN7n9CJt2Qcaglpc4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAB9wN1YB4dsZ2yjJSsHSNip_2R3jeXZEESE",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty & Property Management, Inc."
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAB9wN1YB4dsZ2yjJSsHSNip_2R3jeXZEESE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAADLeOzoBeGUDWO_ys1FL35cMFswOK27Zl-w",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAADLeOzoBeGUDWO_ys1FL35cMFswOK27Zl-w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAExqzHwBuSLPTZ43VGDOb3757iUsaCfdaIU",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAExqzHwBuSLPTZ43VGDOb3757iUsaCfdaIU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAqb1qQBNfoDMoyYxqBbPVJuAFmu7meNnTY",
+     "reason": "label:company_mismatch",
+     "detail": "Four Star Realty & Property Management, Inc."
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAAqb1qQBNfoDMoyYxqBbPVJuAFmu7meNnTY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAEccZ2kBMk-LAkvnPMl11JejyvQWYiGViws",
+     "reason": "label:company_mismatch",
+     "detail": "FOUR STAR PROPERTY MANAGEMENT INC"
+    },
+    {
+     "id": "li:fourstarrealty.com:ACwAAEccZ2kBMk-LAkvnPMl11JejyvQWYiGViws",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.967
+  },
+  {
+   "name": "merge",
+   "arrived": 22,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "web:fourstarrealty.com:jake-bostedt",
+     "reason": "merge:duplicate",
+     "detail": "li:fourstarrealty.com:ACwAAAU2PAYBPbO7gn77hA20A6t4KzrJMpZMH24"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.085,
+  "exa_usd": 0.014,
+  "llm_usd": 0.001097,
+  "total_usd": 0.1001,
+  "accounts_searched": 1,
+  "people": 21,
+  "usd_per_account": 0.1001,
+  "usd_per_person": 0.0048
+ },
+ "timings": {
+  "total_seconds": 204.237,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.047,
+   "linkedin": 145.605,
+   "website": 32.613,
+   "extract": 0.005,
+   "label": 25.967,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-fourstarrealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-fourstarrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1001,
+   "by_kind": {
+    "persona_profile": 0.085,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 21,
+    "distinct_rows": 21,
+    "batches": 1,
+    "answered": 21,
+    "retried": 0,
+    "usd": 0.000545,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fourstarrealty.com",
+    "record_id": "5b813e12-5304-4dfd-b6e9-0c6ddf770cf5",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/fourstarrealty",
+     "linkedin": "https://www.linkedin.com/company/fourstarrealty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'fourstarrealty'; the company page fourstarrealty does (homepage not read: 403); repair: exa names the page already tried (https://www.linkedin.com/company/fourstarrealty)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 26
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://fourstarrealty.com/team/"
+    ],
+    "people_found": 21,
+    "people_banked": 21,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing manager": 3,
+     "Leasing agent": 11
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 21,
+   "banked": 21,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing manager": 3,
+   "Leasing agent": 11
+  },
+  "found_via_counts": {
+   "linkedin": 20,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-fourstarrealty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

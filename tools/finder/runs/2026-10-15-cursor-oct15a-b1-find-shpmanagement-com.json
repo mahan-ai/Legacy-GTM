@@ -1,0 +1,341 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b1-find-shpmanagement-com",
+ "label": "cursor-oct15a-b1-find-shpmanagement-com",
+ "started": "2026-10-15T18:49:26Z",
+ "ended": "2026-10-15T18:50:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.464
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:shpmanagement.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 41.535
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.921
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:shpmanagement.com:ACwAAASM9P4BCYA8dU40dB_fO7KlQW5SxEU4kuE",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAAJ0DkMBVQTKXrBpZ7xbEZWF7Bz_FIf07NM",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Vice President of Property Management "
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAADaREQBjCTOcav-205FcLBxqoZhcQW5KHo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAAKWWdABI3UZZcgncDq5WTEev4VhqVSswF0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAA3ufOcB8avPOjApl-2QhBW3TZqIseqXCuk",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAADgPmMwBf9MixRJd_KxD2Fa_lrL7S2ATW2E",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAA-6AMUBvi-zwITgjs3EoMQpv1VFRWJk5eU",
+     "reason": "label:not_target",
+     "detail": "Regional Vice President of Property Management, Midwest"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAAF0AO8Bnr8YHQF80Pr-r8LHIBtJ5h9__3w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAEXsUKQB0dK9lzLyOW0uIq9mkgOjC9PXiDc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shpmanagement.com:russell-gagne",
+     "reason": "label:not_target",
+     "detail": "CONTROLLER"
+    },
+    {
+     "id": "web:shpmanagement.com:candice-froehlich",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:shpmanagement.com:ranae-bacon",
+     "reason": "label:not_target",
+     "detail": "Regional Vice President of Property Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:shpmanagement.com:ACwAAADSehIBT9BZ_1B3DiZMTOzqwa19-BAEBgI",
+     "reason": "label:company_mismatch",
+     "detail": "SHP Management Corporation"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAADSehIBT9BZ_1B3DiZMTOzqwa19-BAEBgI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAAm6SqIBs_ANAKy7RXT_Zf9fxvujlwGFzss",
+     "reason": "label:company_mismatch",
+     "detail": "SHP Management Corporation"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAAm6SqIBs_ANAKy7RXT_Zf9fxvujlwGFzss",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAFtJrssBLjVkI6Tctq3Viw6kFx5ZfZA7Jss",
+     "reason": "label:company_mismatch",
+     "detail": "SHP Management Corporation"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAFtJrssBLjVkI6Tctq3Viw6kFx5ZfZA7Jss",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAFxfhRYB0_HT1wRmMmKnGHeKS9o1tyA8Xtk",
+     "reason": "label:company_mismatch",
+     "detail": "SHP Management Corporation"
+    },
+    {
+     "id": "li:shpmanagement.com:ACwAAFxfhRYB0_HT1wRmMmKnGHeKS9o1tyA8Xtk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.245
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:shpmanagement.com:matt-brucker",
+     "reason": "merge:duplicate",
+     "detail": "li:shpmanagement.com:ACwAAADSehIBT9BZ_1B3DiZMTOzqwa19-BAEBgI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0525,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000674,
+  "total_usd": 0.0602,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0602,
+  "usd_per_person": 0.012
+ },
+ "timings": {
+  "total_seconds": 89.172,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.464,
+   "linkedin": 41.535,
+   "website": 23.921,
+   "extract": 0.007,
+   "label": 23.245,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-shpmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-shpmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-15",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0602,
+   "by_kind": {
+    "persona_profile": 0.0525,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000321,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "shpmanagement.com",
+    "record_id": "a2db9a31-bfd3-4848-a47b-f7852f456105",
+    "identity": {
+     "attio_name": "SHP Management Corp.",
+     "site_name": "SHP Management Corp.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/shp-management-corporation",
+     "linkedin": "https://www.linkedin.com/company/shp-management-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://shpmanagement.com/our-team/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 3,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-15-cursor-oct15a-b1-find-shpmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
