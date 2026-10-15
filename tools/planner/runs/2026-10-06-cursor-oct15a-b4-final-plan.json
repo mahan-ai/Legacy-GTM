@@ -231,7 +231,7 @@
    "facts": true,
    "fell_back": 2,
    "no_row_fits": 0,
-   "facts_pending": 2,
+   "facts_pending": 0,
    "landed": [
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
@@ -463,7 +463,7 @@
    "benched_emailable": 2,
    "distinct_slices": 0,
    "fillable": 3,
-   "bank_candidates": 19,
+   "bank_candidates": 18,
    "levels_with_candidates": [
     "L1",
     "L3",
@@ -1317,7 +1317,10 @@
    "company_domain": "commercialnw.com",
    "job_title": "Leasing Manager",
    "head_row": 9,
-   "vars": {},
+   "vars": {
+    "listing_name": "569 Furrow Drive"
+   },
+   "vars_expire": "2026-10-17",
    "use_cases": [
     "slow-listing"
    ],
@@ -1794,7 +1797,10 @@
    "company_domain": "commercialnw.com",
    "job_title": "Leasing Agent",
    "head_row": 11,
-   "vars": {},
+   "vars": {
+    "listing_name": "569 Furrow Drive"
+   },
+   "vars_expire": "2026-10-17",
    "use_cases": [
     "intro"
    ],
@@ -2002,9 +2008,9 @@
   },
   {
    "slice_derived": true,
-   "record_id": "7f0a1d0a-a056-43a1-974d-41053ca23ad0",
+   "record_id": "940d5509-3e57-4fff-99bb-7a94ca7364a6",
    "account_id": "fb78a898-1b5b-495b-a938-c05790e05536",
-   "name": "Gianna Ly",
+   "name": "Lauren Wallace",
    "email": "",
    "verification": null,
    "verified_on": null,
@@ -2018,7 +2024,7 @@
    ],
    "lane": "sales",
    "channel": "Email",
-   "linkedin": "https://www.linkedin.com/in/ACwAAFp8Hn0BZ-4fPTDukhrDys0Ua8OCCmAr7QE",
+   "linkedin": "https://www.linkedin.com/in/ACwAAFmVh64BeKpXT2p2dIIkeq81P5WJ0HWAhQE",
    "tried_use_cases": [],
    "campaign_row": 11,
    "campaign_ids": [
@@ -2806,10 +2812,11 @@
  "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
  "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
  "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
- "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b4-final-contact.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b4-final2-contact.json",
  "facts_paths": [
-  "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b4-listings-facts.json"
+  "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b4-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b4-listings2-facts.json"
  ],
- "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b4-final-facts-needed.json",
- "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b4-final-presence-needed.json"
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b4-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b4-final2-presence-needed.json"
 }
