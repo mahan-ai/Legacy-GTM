@@ -1,0 +1,1413 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b4-c2-contact",
+ "label": "cursor-oct15a-b4-c2-contact",
+ "started": "2026-10-15T20:12:21Z",
+ "ended": "2026-10-15T20:18:21Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 18,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "b9cb73da-1a2a-41b4-87c0-9111926ec42f",
+     "reason": "contact:short_last_name",
+     "detail": "last name 'V': no vendor can match it; not looked up, stamped so the slot is refilled"
+    }
+   ],
+   "flags": [
+    {
+     "id": "c2538fa9-6b68-4256-94b3-fda8b8be349d",
+     "reason": "contact:pending_on_file",
+     "detail": "karen.doerbaum@lonestarrealty.net (no grade)"
+    },
+    {
+     "id": "941a53f1-e808-4ae3-9038-94d66a645c90",
+     "reason": "contact:pending_on_file",
+     "detail": "bsilbert@silbertrealestate.com (no grade)"
+    },
+    {
+     "id": "25b7bca9-62e2-48b2-a9ab-f7c4627530c8",
+     "reason": "contact:pending_on_file",
+     "detail": "cburney@raystoneinc.com (no grade)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.054
+  },
+  {
+   "name": "convention",
+   "arrived": 14,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "512ef0a6-d4df-4ffc-a396-83d06ba66bde",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "ef2072fa-354f-4037-bd93-d549d0622347",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "d53f32f6-91f0-4fab-acf1-052ec62c9a29",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "e4be3e22-2642-4068-b10a-6a524283e1f2",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "46a5479e-62c6-4a3f-8bcc-d5bded2cffa3",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "9c4b4785-00b1-48eb-8433-af4b907adb4d",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "a23f01cc-3317-4534-8f95-8f393efb020b",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "a3fbcb93-3a18-460a-8f4f-0262098fa2ef",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "fe7d3b0f-83ad-4071-a206-f61108dc96cb",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 23.239
+  },
+  {
+   "name": "finders",
+   "arrived": 9,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "ef2072fa-354f-4037-bd93-d549d0622347",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "e4be3e22-2642-4068-b10a-6a524283e1f2",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "46a5479e-62c6-4a3f-8bcc-d5bded2cffa3",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "9c4b4785-00b1-48eb-8433-af4b907adb4d",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "512ef0a6-d4df-4ffc-a396-83d06ba66bde",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "ef2072fa-354f-4037-bd93-d549d0622347",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "d53f32f6-91f0-4fab-acf1-052ec62c9a29",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "e4be3e22-2642-4068-b10a-6a524283e1f2",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    },
+    {
+     "id": "46a5479e-62c6-4a3f-8bcc-d5bded2cffa3",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    },
+    {
+     "id": "9c4b4785-00b1-48eb-8433-af4b907adb4d",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    },
+    {
+     "id": "a23f01cc-3317-4534-8f95-8f393efb020b",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    },
+    {
+     "id": "a3fbcb93-3a18-460a-8f4f-0262098fa2ef",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    },
+    {
+     "id": "fe7d3b0f-83ad-4071-a206-f61108dc96cb",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    },
+    {
+     "id": "ef2072fa-354f-4037-bd93-d549d0622347",
+     "reason": "finder:rejected_find",
+     "detail": "anymailfinder ah@bellainvgroup.com: no trace of the name in ah@"
+    }
+   ],
+   "seconds": 199.056
+  },
+  {
+   "name": "verify",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "a3fbcb93-3a18-460a-8f4f-0262098fa2ef",
+     "reason": "verify:invalid",
+     "detail": ""
+    },
+    {
+     "id": "fe7d3b0f-83ad-4071-a206-f61108dc96cb",
+     "reason": "verify:invalid",
+     "detail": ""
+    },
+    {
+     "id": "512ef0a6-d4df-4ffc-a396-83d06ba66bde",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 23.222
+  },
+  {
+   "name": "refind",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "a3fbcb93-3a18-460a-8f4f-0262098fa2ef",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "fe7d3b0f-83ad-4071-a206-f61108dc96cb",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "512ef0a6-d4df-4ffc-a396-83d06ba66bde",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "a3fbcb93-3a18-460a-8f4f-0262098fa2ef",
+     "reason": "finder:rejected_find",
+     "detail": "anymailfinder shironh@indigorealestate.com: the address vulnv just rejected"
+    },
+    {
+     "id": "fe7d3b0f-83ad-4071-a206-f61108dc96cb",
+     "reason": "finder:rejected_find",
+     "detail": "anymailfinder amber.kuchenbrod@gcrealtyinc.com: the address vulnv just rejected"
+    },
+    {
+     "id": "a3fbcb93-3a18-460a-8f4f-0262098fa2ef",
+     "reason": "finder:rejected_find",
+     "detail": "icypeas shironh@indigorealestate.com: the address vulnv just rejected"
+    },
+    {
+     "id": "fe7d3b0f-83ad-4071-a206-f61108dc96cb",
+     "reason": "finder:rejected_find",
+     "detail": "icypeas amber.kuchenbrod@gcrealtyinc.com: the address vulnv just rejected"
+    },
+    {
+     "id": "a3fbcb93-3a18-460a-8f4f-0262098fa2ef",
+     "reason": "finder:rejected_find",
+     "detail": "enrow shironh@indigorealestate.com: the address vulnv just rejected"
+    },
+    {
+     "id": "fe7d3b0f-83ad-4071-a206-f61108dc96cb",
+     "reason": "finder:rejected_find",
+     "detail": "enrow amber.kuchenbrod@gcrealtyinc.com: the address vulnv just rejected"
+    }
+   ],
+   "seconds": 33.019
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 17,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "46a5479e-62c6-4a3f-8bcc-d5bded2cffa3",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "512ef0a6-d4df-4ffc-a396-83d06ba66bde",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid and no later vendor had another"
+    },
+    {
+     "id": "5a64dbb9-fcea-4a11-b166-b9af7a7e047c",
+     "reason": "contact:email_taken",
+     "detail": "natalie@commercialnw.com is on 9f8a768c-0be0-4e28-89ee-0261bb944dd3"
+    },
+    {
+     "id": "9c4b4785-00b1-48eb-8433-af4b907adb4d",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "a3fbcb93-3a18-460a-8f4f-0262098fa2ef",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid and no later vendor had another"
+    },
+    {
+     "id": "ef2072fa-354f-4037-bd93-d549d0622347",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "d53f32f6-91f0-4fab-acf1-052ec62c9a29",
+     "reason": "contact:email_taken",
+     "detail": "balch@balchenterprises.com is on 2d87ffdd-90f2-4888-b708-9bff7dd24868"
+    },
+    {
+     "id": "fe7d3b0f-83ad-4071-a206-f61108dc96cb",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid and no later vendor had another"
+    },
+    {
+     "id": "e4be3e22-2642-4068-b10a-6a524283e1f2",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.778
+  },
+  {
+   "name": "write",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.829
+  },
+  {
+   "name": "queue",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 14.664
+  }
+ ],
+ "cost": {
+  "total_usd": 0.3594,
+  "by_kind": {
+   "catch_all_probe": 0.0901,
+   "verify": 0.0441,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0332,
+   "anymailfinder_find": 0.12,
+   "icypeas_find": 0.038,
+   "enrow_find": 0.034
+  },
+  "found": 5,
+  "usd_per_found": 0.0719
+ },
+ "timings": {
+  "total_seconds": 319.861,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 11.054,
+   "convention": 23.239,
+   "finders": 199.056,
+   "verify": 23.222,
+   "refind": 33.019,
+   "reverify": 0.0,
+   "outcome": 6.778,
+   "write": 8.829,
+   "queue": 14.664
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct15a-b4-c2-input.json",
+  "today": "2026-10-15",
+  "rows": [
+   {
+    "record_id": "46a5479e-62c6-4a3f-8bcc-d5bded2cffa3",
+    "account_id": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25",
+    "domain": "alliancemhk.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "512ef0a6-d4df-4ffc-a396-83d06ba66bde",
+    "account_id": "a9a192d9-eb30-464f-85c2-5c6b4944e4cb",
+    "domain": "bell-realty.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid and no later vendor had another",
+    "email": "bell@bell-realty.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.028,
+    "writes": {
+     "contact_checked_at": "2026-10-15",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "5a64dbb9-fcea-4a11-b166-b9af7a7e047c",
+    "account_id": "43f0cecf-6e9d-4171-9b5c-3b30ed955110",
+    "domain": "commercialnw.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:email_taken",
+    "detail": "natalie@commercialnw.com is on 9f8a768c-0be0-4e28-89ee-0261bb944dd3",
+    "email": "natalie@commercialnw.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "9c4b4785-00b1-48eb-8433-af4b907adb4d",
+    "account_id": "fb78a898-1b5b-495b-a938-c05790e05536",
+    "domain": "vestarealproperty.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "c2538fa9-6b68-4256-94b3-fda8b8be349d",
+    "account_id": "d12bcafc-a7cf-4763-a953-207722b4c849",
+    "domain": "lonestarrealty.net",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "karen.doerbaum@lonestarrealty.net",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "e14b7e19-407c-487c-ade7-688b7507ae27",
+    "account_id": "ca3a4334-10ac-4dad-b527-bd080ee44b99",
+    "domain": "paigeandpetrook.co.uk",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "clive@paigeandpetrook.co.uk",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "clive@paigeandpetrook.co.uk"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "a23f01cc-3317-4534-8f95-8f393efb020b",
+    "account_id": "ad0c7c86-38be-4141-b6ed-b12c8fa58e94",
+    "domain": "ziprent.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "zoha.junaid@ziprent.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.03,
+    "writes": {
+     "email_addresses": [
+      "zoha.junaid@ziprent.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "a3fbcb93-3a18-460a-8f4f-0262098fa2ef",
+    "account_id": "b86e7f16-5ea2-44e1-9811-884678e186cd",
+    "domain": "indigorealestate.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid and no later vendor had another",
+    "email": "shironh@indigorealestate.com",
+    "email_source": "prospeo",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.0266,
+    "writes": {
+     "contact_checked_at": "2026-10-15",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected shironh@indigorealestate.com: the address vulnv just rejected"
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected shironh@indigorealestate.com: the address vulnv just rejected"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected shironh@indigorealestate.com: the address vulnv just rejected"
+     }
+    ]
+   },
+   {
+    "record_id": "b9cb73da-1a2a-41b4-87c0-9111926ec42f",
+    "account_id": "fb78a898-1b5b-495b-a938-c05790e05536",
+    "domain": "vestarealproperty.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:short_last_name",
+    "detail": "last name 'V': no vendor can match it; not looked up, stamped so the slot is refilled",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "ef2072fa-354f-4037-bd93-d549d0622347",
+    "account_id": "adcf4b5c-52cf-4754-bebb-d7af85c332e8",
+    "domain": "bellainvgroup.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected ah@bellainvgroup.com: no trace of the name in ah@"
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "d53f32f6-91f0-4fab-acf1-052ec62c9a29",
+    "account_id": "f4a3a7f7-1f91-48a8-8a22-864dcfa7cdc8",
+    "domain": "balchenterprises.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:email_taken",
+    "detail": "balch@balchenterprises.com is on 2d87ffdd-90f2-4888-b708-9bff7dd24868",
+    "email": "balch@balchenterprises.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.028,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "de573a0c-b7ef-4179-8727-c900e723df95",
+    "account_id": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25",
+    "domain": "alliancemhk.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "hagan@alliancemhk.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "hagan@alliancemhk.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "fc0fade0-f6c8-4d3b-afe4-a2118bb3525f",
+    "account_id": "7bc3df69-38df-4d52-b504-a96d97fdc370",
+    "domain": "jwbcompanies.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "ryley@jwbcompanies.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "ryley@jwbcompanies.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "fe7d3b0f-83ad-4071-a206-f61108dc96cb",
+    "account_id": "66633f73-f973-476f-97b4-0c1c428b0823",
+    "domain": "gcrealtyinc.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid and no later vendor had another",
+    "email": "amber.kuchenbrod@gcrealtyinc.com",
+    "email_source": "prospeo",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.0266,
+    "writes": {
+     "contact_checked_at": "2026-10-15",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected amber.kuchenbrod@gcrealtyinc.com: the address vulnv just rejected"
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected amber.kuchenbrod@gcrealtyinc.com: the address vulnv just rejected"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected amber.kuchenbrod@gcrealtyinc.com: the address vulnv just rejected"
+     }
+    ]
+   },
+   {
+    "record_id": "941a53f1-e808-4ae3-9038-94d66a645c90",
+    "account_id": "c7ad3265-d591-4ed5-a9a4-a8c49ac00890",
+    "domain": "silbertrealestate.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "bsilbert@silbertrealestate.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "e4be3e22-2642-4068-b10a-6a524283e1f2",
+    "account_id": "adcf4b5c-52cf-4754-bebb-d7af85c332e8",
+    "domain": "bellainvgroup.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "7b5bc1ab-2240-480d-a30b-6531b64b50d9",
+    "account_id": "d1ce77bb-87fa-4c05-8cf6-8910189cfa94",
+    "domain": "boydwilson.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "ldelgado@boydwilson.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "ldelgado@boydwilson.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "25b7bca9-62e2-48b2-a9ab-f7c4627530c8",
+    "account_id": "fc5e8bf0-ac49-44b1-9f66-e64e1643fab0",
+    "domain": "raystoneinc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "cburney@raystoneinc.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 8,
+   "found_catch_all": 0,
+   "not_found": 7,
+   "invalid": 3,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "46a5479e-62c6-4a3f-8bcc-d5bded2cffa3",
+   "512ef0a6-d4df-4ffc-a396-83d06ba66bde",
+   "5a64dbb9-fcea-4a11-b166-b9af7a7e047c",
+   "9c4b4785-00b1-48eb-8433-af4b907adb4d",
+   "a3fbcb93-3a18-460a-8f4f-0262098fa2ef",
+   "b9cb73da-1a2a-41b4-87c0-9111926ec42f",
+   "ef2072fa-354f-4037-bd93-d549d0622347",
+   "d53f32f6-91f0-4fab-acf1-052ec62c9a29",
+   "fe7d3b0f-83ad-4071-a206-f61108dc96cb",
+   "e4be3e22-2642-4068-b10a-6a524283e1f2"
+  ],
+  "rechecked": {
+   "picks": 3,
+   "still_sendable": 3,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 3,
+   "used": 3,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 1.14,
+   "spent_usd": 0.3594,
+   "by_kind": {
+    "catch_all_probe": 0.0901,
+    "verify": 0.0441,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0332,
+    "anymailfinder_find": 0.12,
+    "icypeas_find": 0.038,
+    "enrow_find": 0.034
+   }
+  },
+  "catch_all": {
+   "alliancemhk.com": "No",
+   "bell-realty.com": "No",
+   "commercialnw.com": "No",
+   "vestarealproperty.com": "No",
+   "lonestarrealty.net": "No",
+   "paigeandpetrook.co.uk": "No",
+   "ziprent.com": "No",
+   "indigorealestate.com": "No",
+   "bellainvgroup.com": "No",
+   "balchenterprises.com": "No",
+   "jwbcompanies.com": "No",
+   "gcrealtyinc.com": "No",
+   "silbertrealestate.com": "No",
+   "boydwilson.com": "No",
+   "raystoneinc.com": "No"
+  },
+  "catch_all_control": {
+   "alliancemhk.com": {
+    "addresses": [
+     "bikzzwztkjrc@alliancemhk.com",
+     "lcnaduactpyo@alliancemhk.com",
+     "qdxeaimutjvf@alliancemhk.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "bell-realty.com": {
+    "addresses": [
+     "fqjceyvldyyi@bell-realty.com",
+     "efwncreujsgg@bell-realty.com",
+     "yklggqwoeqte@bell-realty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "commercialnw.com": {
+    "addresses": [
+     "bdeducswoolz@commercialnw.com",
+     "lvaurdqtzadc@commercialnw.com",
+     "mvddtotirphv@commercialnw.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "vestarealproperty.com": {
+    "addresses": [
+     "avbvtfxaloyv@vestarealproperty.com",
+     "wrfussptoxka@vestarealproperty.com",
+     "lrlsjsraeqca@vestarealproperty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "lonestarrealty.net": {
+    "addresses": [
+     "ceeqsdqhjsxc@lonestarrealty.net",
+     "xmqsuujsenrs@lonestarrealty.net",
+     "kkrntxeyxhnv@lonestarrealty.net"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "paigeandpetrook.co.uk": {
+    "addresses": [
+     "bxepzeiwwcmp@paigeandpetrook.co.uk",
+     "xsdnbesrwgca@paigeandpetrook.co.uk",
+     "qelqioxlmfbg@paigeandpetrook.co.uk"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "ziprent.com": {
+    "addresses": [
+     "vvqhzxohkgfj@ziprent.com",
+     "arpoyabhzqrg@ziprent.com",
+     "xwwhkduijker@ziprent.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "indigorealestate.com": {
+    "addresses": [
+     "zzmavgfccvpy@indigorealestate.com",
+     "rqrwloqltuxn@indigorealestate.com",
+     "uxhtbmhjldju@indigorealestate.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "bellainvgroup.com": {
+    "addresses": [
+     "seuddxsttdxq@bellainvgroup.com",
+     "omkcykzwsvtw@bellainvgroup.com",
+     "gxoigwnctrzb@bellainvgroup.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "balchenterprises.com": {
+    "addresses": [
+     "etwdwboebwax@balchenterprises.com",
+     "gfiqliaaahcq@balchenterprises.com",
+     "fvpnocqprnic@balchenterprises.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "jwbcompanies.com": {
+    "addresses": [
+     "rzgcpjvqyyiy@jwbcompanies.com",
+     "faufakhyyjrs@jwbcompanies.com",
+     "ropakrskkffc@jwbcompanies.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "gcrealtyinc.com": {
+    "addresses": [
+     "awhntocafxxu@gcrealtyinc.com",
+     "bhjrsoecqiui@gcrealtyinc.com",
+     "wuzssjeuhjls@gcrealtyinc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "silbertrealestate.com": {
+    "addresses": [
+     "njmwvjkhqndi@silbertrealestate.com",
+     "ghxriglayzxc@silbertrealestate.com",
+     "uuauapmxfrwc@silbertrealestate.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "boydwilson.com": {
+    "addresses": [
+     "kwqpdhuraknz@boydwilson.com",
+     "vcseqphtapio@boydwilson.com",
+     "lbaslvlbybyo@boydwilson.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "raystoneinc.com": {
+    "addresses": [
+     "nxdcprvjqvzv@raystoneinc.com",
+     "qyttkpltpizg@raystoneinc.com",
+     "yluvvidyjdkh@raystoneinc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "lonestarrealty.net",
+    "record_id": "d12bcafc-a7cf-4763-a953-207722b4c849",
+    "email_convention": "first.last",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "silbertrealestate.com",
+    "record_id": "c7ad3265-d591-4ed5-a9a4-a8c49ac00890",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "alliancemhk.com": "first",
+   "commercialnw.com": "first",
+   "vestarealproperty.com": "flast",
+   "paigeandpetrook.co.uk": "first",
+   "ziprent.com": "first",
+   "indigorealestate.com": "firstl",
+   "jwbcompanies.com": "first",
+   "gcrealtyinc.com": "first",
+   "boydwilson.com": "flast",
+   "raystoneinc.com": "flast",
+   "lonestarrealty.net": "first.last",
+   "silbertrealestate.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 3,
+    "not_sent refused": 6
+   },
+   "prospeo": {
+    "200 found": 2,
+    "200 not_found": 7
+   },
+   "anymailfinder": {
+    "200 found": 6,
+    "200 not_found": 3
+   },
+   "icypeas": {
+    "200 found": 2,
+    "200 not_found": 5
+   },
+   "enrow": {
+    "200 found": 2,
+    "200 not_found": 5
+   }
+  },
+  "second_pass": {
+   "picks": 3,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

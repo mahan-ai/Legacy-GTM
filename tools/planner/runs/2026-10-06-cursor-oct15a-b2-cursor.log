@@ -214,3 +214,10 @@ accounts by size: 11-50 12, 51-250 12
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-15T20:17:27Z]
+[commit: committed and pushed to main]   [2026-10-15T20:17:27Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct15a-b2-c3-input.json --label cursor-oct15a-b2-c3 --cap-usd 0.80 --apply   [2026-10-15T20:17:27Z]
+batch_log: 54 rows (49 batches, 9 days) written to Batches!A1:Y55
+batch_log: Daily: 15 days; totals People contacted 1362, Emails sent 1305, Accounts used 1014, Accounts selected 897, People found 6103, Contacted at searched accounts 1230, New conversations 7; reached to date 714, In-ICP 1708, never picked 429; written to Daily!A1:M16 + Daily!O1:O2
