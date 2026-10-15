@@ -1,0 +1,482 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-c4-contact",
+ "label": "cursor-oct15a-b2-c4-contact",
+ "started": "2026-10-15T20:20:56Z",
+ "ended": "2026-10-15T20:22:57Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "a30c482a-76d9-4eb2-bf91-079840280144",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "584d587d-c146-439c-885b-c42b50d4148f",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "c4bee3bf-e9c2-43b4-878c-75e78a0cbbb5",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.001
+  },
+  {
+   "name": "finders",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "a30c482a-76d9-4eb2-bf91-079840280144",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "c4bee3bf-e9c2-43b4-878c-75e78a0cbbb5",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "a30c482a-76d9-4eb2-bf91-079840280144",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "584d587d-c146-439c-885b-c42b50d4148f",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "c4bee3bf-e9c2-43b4-878c-75e78a0cbbb5",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    }
+   ],
+   "seconds": 59.412
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.635
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "c4bee3bf-e9c2-43b4-878c-75e78a0cbbb5",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "a30c482a-76d9-4eb2-bf91-079840280144",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.573
+  },
+  {
+   "name": "write",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.54
+  },
+  {
+   "name": "queue",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.925
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0387,
+  "by_kind": {
+   "catch_all_probe": 0.0181,
+   "verify": 0.0041,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0166,
+   "anymailfinder_find": 0.0,
+   "icypeas_find": 0.0,
+   "enrow_find": 0.0
+  },
+  "found": 2,
+  "usd_per_found": 0.0193
+ },
+ "timings": {
+  "total_seconds": 94.086,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 13.001,
+   "finders": 59.412,
+   "verify": 10.635,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 1.573,
+   "write": 1.54,
+   "queue": 7.925
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct15a-b2-c4-input.json",
+  "today": "2026-10-15",
+  "rows": [
+   {
+    "record_id": "4456e7fa-edac-41f6-b871-e97cecf5906c",
+    "account_id": "4dfbae52-cfdc-4d35-b75b-835e45e39a82",
+    "domain": "donaldsonmgt.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jvelasquez@donaldsonmgt.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "jvelasquez@donaldsonmgt.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "c4bee3bf-e9c2-43b4-878c-75e78a0cbbb5",
+    "account_id": "4dfbae52-cfdc-4d35-b75b-835e45e39a82",
+    "domain": "donaldsonmgt.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "a30c482a-76d9-4eb2-bf91-079840280144",
+    "account_id": "ad8e3196-9699-440c-9b5f-0ae2dd87edb7",
+    "domain": "nicolosifitch.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "584d587d-c146-439c-885b-c42b50d4148f",
+    "account_id": "871b1d5e-116f-4680-aa7a-3473facae190",
+    "domain": "swamirentals.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "rmittal@swamirentals.com",
+    "email_source": "prospeo",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "rmittal@swamirentals.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 2,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "c4bee3bf-e9c2-43b4-878c-75e78a0cbbb5",
+   "a30c482a-76d9-4eb2-bf91-079840280144"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.4,
+   "spent_usd": 0.0387,
+   "by_kind": {
+    "catch_all_probe": 0.0181,
+    "verify": 0.0041,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0166,
+    "anymailfinder_find": 0.0,
+    "icypeas_find": 0.0,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "donaldsonmgt.com": "No",
+   "nicolosifitch.com": "No",
+   "swamirentals.com": "No"
+  },
+  "catch_all_control": {
+   "donaldsonmgt.com": {
+    "addresses": [
+     "ryfwxymjuudt@donaldsonmgt.com",
+     "uwiucnqnmhfu@donaldsonmgt.com",
+     "iadfmerfuslp@donaldsonmgt.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "nicolosifitch.com": {
+    "addresses": [
+     "crgmvgfcgeqr@nicolosifitch.com",
+     "utngihxssgqk@nicolosifitch.com",
+     "jhibtdpsakqk@nicolosifitch.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "swamirentals.com": {
+    "addresses": [
+     "slbxzmorcmmz@swamirentals.com",
+     "ofeibvnomjkv@swamirentals.com",
+     "mkswvgqzkjim@swamirentals.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "swamirentals.com",
+    "record_id": "871b1d5e-116f-4680-aa7a-3473facae190",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "donaldsonmgt.com": "flast",
+   "swamirentals.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 3
+   },
+   "prospeo": {
+    "200 found": 1,
+    "200 not_found": 2
+   },
+   "anymailfinder": {
+    "200 not_found": 2
+   },
+   "icypeas": {
+    "200 not_found": 2
+   },
+   "enrow": {
+    "200 not_found": 2
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

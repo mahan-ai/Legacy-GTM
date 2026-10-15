@@ -325,3 +325,30 @@ attio writes skipped: 0
 [plan lock: waited 16s]   [2026-10-15T20:23:25Z]
 
 $ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct15a-b2-cohort.txt --date 2026-10-06 --today 2026-10-15 --label cursor-oct15a-b2-final --facts /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b2-listings-facts.json   [2026-10-15T20:23:25Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 24  stopped 1  BALANCED
+fill  arrived 188  passed 38  stopped 150  BALANCED
+route  arrived 38  passed 38  stopped 0  BALANCED
+research  arrived 8  passed 0  stopped 8  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:unreachable  (1)  68936869-50dc-4941-96b0-084f73862669
+-- fill stopped, by reason --
+  fill:lookup_failed  (39)  97def187-d4b1-463d-abfb-cf9937c2c9ba, eb105128-9c6d-4a22-b8a4-eaf43590f4b3, 8622da04-49cb-4d1b-93b7-261a3c977b48, a30c482a-76d9-4eb2-bf91-079840280144, b1d43138-0806-4bcb-85a5-b3c64b567516
+  fill:level_taken  (98)  37146744-3f17-4179-a125-48345189acb9, 604f09c6-f6db-471b-b153-1cf768a74616, abc72516-84f4-4641-b92d-1e268d0fc44c, dfacb55c-8ec0-44fb-83e8-58a2f1ae6be9, bfac17ab-56b4-4388-a6c8-ce536a6eb66c
+  fill:no_persona  (13)  7d53da69-ed3c-468e-9097-48e103dc2dc2, d1410905-68dd-4d6b-8c02-480b036919ef, c2132c74-2e21-4cac-b590-3d890a258591, bd38f2f9-c12d-45ba-b866-14e95a47639a, a4bf469f-0f3c-424f-b029-33a66b6e6d33
+-- research stopped, by reason --
+  research:hook_pending  (8)  4d5076f5-1834-4a90-9c3e-737927d542ea, 7b754ab1-0e75-478b-b3c1-ce311d1d40c3, 13410adf-50e1-4537-b93c-8f64d18d25a1, 3988fb41-dfea-4082-a0d0-b1212ab963ba, 326fe5b3-48d8-4da5-aca9-9e400fca5777
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b2-final-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b2-final-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct15a-b2-final-presence-needed.json (36 to read)
+picks by channel: Email 38, LinkedIn 0
+accounts by size: 11-50 12, 51-250 12
+applied: False
+attio writes skipped: 0
+[exit 0]
