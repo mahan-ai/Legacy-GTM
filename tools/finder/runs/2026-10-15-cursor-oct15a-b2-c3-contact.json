@@ -1,0 +1,773 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-15-cursor-oct15a-b2-c3-contact",
+ "label": "cursor-oct15a-b2-c3-contact",
+ "started": "2026-10-15T20:17:28Z",
+ "ended": "2026-10-15T20:20:38Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "4d5076f5-1834-4a90-9c3e-737927d542ea",
+     "reason": "contact:pending_on_file",
+     "detail": "connie@cspropertymanagement.com (no grade)"
+    },
+    {
+     "id": "922e3820-6268-49d6-903a-f3b3fb088d27",
+     "reason": "contact:pending_on_file",
+     "detail": "jason@landmarkrgc.com (no grade)"
+    },
+    {
+     "id": "3be9bba6-28f1-4df1-b8ce-ae7003267785",
+     "reason": "contact:pending_on_file",
+     "detail": "david@wjdpm.com (no grade)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.043
+  },
+  {
+   "name": "convention",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "f1c6d084-cca8-49a9-81eb-ade902b55c39",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "b1d43138-0806-4bcb-85a5-b3c64b567516",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "f688b83c-cad2-43ef-a83a-7c5a0c9c6987",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "38b9b6f8-d410-410b-b1d6-e1bef634b259",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "00d9344b-1d97-4e79-92f1-0e5cb7973806",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 15.64
+  },
+  {
+   "name": "finders",
+   "arrived": 5,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "f1c6d084-cca8-49a9-81eb-ade902b55c39",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "b1d43138-0806-4bcb-85a5-b3c64b567516",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "f688b83c-cad2-43ef-a83a-7c5a0c9c6987",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "38b9b6f8-d410-410b-b1d6-e1bef634b259",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "f1c6d084-cca8-49a9-81eb-ade902b55c39",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "b1d43138-0806-4bcb-85a5-b3c64b567516",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "f688b83c-cad2-43ef-a83a-7c5a0c9c6987",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "38b9b6f8-d410-410b-b1d6-e1bef634b259",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    },
+    {
+     "id": "00d9344b-1d97-4e79-92f1-0e5cb7973806",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail not sent: the vendor refused 3 calls in a row"
+    }
+   ],
+   "seconds": 100.848
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.966
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "f1c6d084-cca8-49a9-81eb-ade902b55c39",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "f688b83c-cad2-43ef-a83a-7c5a0c9c6987",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "38b9b6f8-d410-410b-b1d6-e1bef634b259",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "b1d43138-0806-4bcb-85a5-b3c64b567516",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 2.938
+  },
+  {
+   "name": "write",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.65
+  },
+  {
+   "name": "queue",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.45
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0662,
+  "by_kind": {
+   "catch_all_probe": 0.042,
+   "verify": 0.0041,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.02,
+   "icypeas_find": 0.0,
+   "enrow_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0662
+ },
+ "timings": {
+  "total_seconds": 152.535,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 8.043,
+   "convention": 15.64,
+   "finders": 100.848,
+   "verify": 7.966,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 2.938,
+   "write": 4.65,
+   "queue": 12.45
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct15a-b2-c3-input.json",
+  "today": "2026-10-15",
+  "rows": [
+   {
+    "record_id": "4d5076f5-1834-4a90-9c3e-737927d542ea",
+    "account_id": "4894d8ca-5ea1-4058-9f57-dfe03155ac7c",
+    "domain": "cspropertymanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "connie@cspropertymanagement.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "f1c6d084-cca8-49a9-81eb-ade902b55c39",
+    "account_id": "871b1d5e-116f-4680-aa7a-3473facae190",
+    "domain": "swamirentals.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "f688b83c-cad2-43ef-a83a-7c5a0c9c6987",
+    "account_id": "4dfbae52-cfdc-4d35-b75b-835e45e39a82",
+    "domain": "donaldsonmgt.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "38b9b6f8-d410-410b-b1d6-e1bef634b259",
+    "account_id": "4dfbae52-cfdc-4d35-b75b-835e45e39a82",
+    "domain": "donaldsonmgt.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "922e3820-6268-49d6-903a-f3b3fb088d27",
+    "account_id": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9",
+    "domain": "landmarkrgc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jason@landmarkrgc.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "b1d43138-0806-4bcb-85a5-b3c64b567516",
+    "account_id": "ad8e3196-9699-440c-9b5f-0ae2dd87edb7",
+    "domain": "nicolosifitch.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "00d9344b-1d97-4e79-92f1-0e5cb7973806",
+    "account_id": "2e7b0c7d-10e1-493f-a107-4ae9befadf25",
+    "domain": "fowlerpropertymgmt.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "hjordan@fowlerpropertymgmt.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.03,
+    "writes": {
+     "email_addresses": [
+      "hjordan@fowlerpropertymgmt.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": null,
+      "verdict": "refused",
+      "detail": "not sent: the vendor refused 3 calls in a row"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "3be9bba6-28f1-4df1-b8ce-ae7003267785",
+    "account_id": "2e25b03b-b568-4209-9282-d0322cfd9e5c",
+    "domain": "wjdpm.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "david@wjdpm.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-15"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 4,
+   "found_catch_all": 0,
+   "not_found": 4,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "f1c6d084-cca8-49a9-81eb-ade902b55c39",
+   "f688b83c-cad2-43ef-a83a-7c5a0c9c6987",
+   "38b9b6f8-d410-410b-b1d6-e1bef634b259",
+   "b1d43138-0806-4bcb-85a5-b3c64b567516"
+  ],
+  "rechecked": {
+   "picks": 3,
+   "still_sendable": 3,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 3,
+   "used": 3,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.8,
+   "spent_usd": 0.0662,
+   "by_kind": {
+    "catch_all_probe": 0.042,
+    "verify": 0.0041,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.02,
+    "icypeas_find": 0.0,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "cspropertymanagement.com": "No",
+   "swamirentals.com": "No",
+   "donaldsonmgt.com": "No",
+   "landmarkrgc.com": "No",
+   "nicolosifitch.com": "No",
+   "fowlerpropertymgmt.com": "No",
+   "wjdpm.com": "No"
+  },
+  "catch_all_control": {
+   "cspropertymanagement.com": {
+    "addresses": [
+     "ktyqzucuwzac@cspropertymanagement.com",
+     "qtvwufzgvapf@cspropertymanagement.com",
+     "nmwropdptltq@cspropertymanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "swamirentals.com": {
+    "addresses": [
+     "syemkmhvcmny@swamirentals.com",
+     "xzjzbdrmifwc@swamirentals.com",
+     "jsnylvfjpbyy@swamirentals.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "donaldsonmgt.com": {
+    "addresses": [
+     "lhnqwcpneusk@donaldsonmgt.com",
+     "curovvaarqmh@donaldsonmgt.com",
+     "qyuxcvvuxjzr@donaldsonmgt.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "landmarkrgc.com": {
+    "addresses": [
+     "kudgbkvdtpjq@landmarkrgc.com",
+     "jmglvrfmaxen@landmarkrgc.com",
+     "knoxnvckyabv@landmarkrgc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "nicolosifitch.com": {
+    "addresses": [
+     "oxnbgpdtnvtq@nicolosifitch.com",
+     "zwtjgoexyzph@nicolosifitch.com",
+     "sizhvtphhaod@nicolosifitch.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "fowlerpropertymgmt.com": {
+    "addresses": [
+     "jflqvsppoizh@fowlerpropertymgmt.com",
+     "umipbjpqsvvw@fowlerpropertymgmt.com",
+     "ltlotytlfzal@fowlerpropertymgmt.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "wjdpm.com": {
+    "addresses": [
+     "hgasavpovrsu@wjdpm.com",
+     "uvwsxvdsxyxo@wjdpm.com",
+     "foltgkmkcgbh@wjdpm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "cspropertymanagement.com",
+    "record_id": "4894d8ca-5ea1-4058-9f57-dfe03155ac7c",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "wjdpm.com",
+    "record_id": "2e25b03b-b568-4209-9282-d0322cfd9e5c",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "donaldsonmgt.com": "flast",
+   "landmarkrgc.com": "first",
+   "fowlerpropertymgmt.com": "first",
+   "cspropertymanagement.com": "first",
+   "wjdpm.com": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 3,
+    "not_sent refused": 2
+   },
+   "prospeo": {
+    "400 not_found": 5
+   },
+   "anymailfinder": {
+    "200 found": 1,
+    "200 not_found": 4
+   },
+   "icypeas": {
+    "200 not_found": 4
+   },
+   "enrow": {
+    "200 not_found": 4
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}
