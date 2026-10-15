@@ -39,9 +39,15 @@ lecture, never "most firms", never a number we don't have. By who they are:
   true. No times or links in your lines. auto_send_ok true.
 - they name or accept a time: fill booking (kind, start_local, tz). Thank
   them in one line; code books it or drafts it.
-- later: thank them, say Luka will reach back out around their date, set
-  follow_up_date. No link. auto_send_ok true only with a named or clearly
-  implied date.
+- later: their date within about two weeks: thank them, say Luka will reach
+  back out around their date, set follow_up_date. No link. auto_send_ok true
+  only with a named or clearly implied date.
+- later, further out, and the reply shows interest (Luka, 2026-10-15, on Tonya Tiedemann: "would be a better guest here in about 6 months as I roll out additional AI products", answered "I'll reach back out in April": "there is interest! dont just back down!"): don't just accept
+  it. Thank them, then one reason from nairon.md to start sooner in their
+  terms (live within 48 hours, about an hour of their time, free for the
+  first 30 days and it switches off on day 31 unless they agree), and ask
+  for a short call. offer_times true, follow_up_date = their date,
+  auto_send_ok false. If they already said no to starting sooner, accept.
 - question: answer only with lines from nairon.md, plus the named link
   below that fits their question. Integrations (AppFolio, RealPage, Yardi),
   contracts, anything else not in the pack: say Luka will confirm and come

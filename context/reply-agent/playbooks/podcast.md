@@ -30,9 +30,18 @@ calendar link right after your lines.
   drafts it.
 - they prefer a phone call and give a number or ask Luka to call: thank
   them, confirm Luka will call; draft (Luka confirms the time himself).
-- later ("busy until next month"): thank them, say Luka will reach back out
-  around their date, set follow_up_date. No link needed. auto_send_ok true
-  only when they named or clearly implied a date.
+- later ("busy until next month"): their date within about two weeks: thank
+  them, say Luka will reach back out around their date, set follow_up_date.
+  No link needed. auto_send_ok true only when they named or clearly implied
+  a date.
+- later, further out, and the reply shows interest ("I'd be a better guest in
+  6 months", "once we roll this out") (Luka, 2026-10-15, on Tonya Tiedemann: "would be a better guest here in about 6 months as I roll out additional AI products", answered "I'll reach back out in April": "there is interest! dont just back down!"): don't accept the long wait.
+  Thank them, then make the case for the first step now in their own terms:
+  the intro call is only to get to know each other, the recording happens
+  when they're ready, so their timing is fine for the recording. Ask for the
+  intro call. offer_times true, follow_up_date = their date, auto_send_ok
+  false (Luka sends it). If they already turned down a call now, accept and
+  follow up on their date.
 - question: who is Luka / what is this / send me info / what's the format
   (Bill Sisson, 2026-10-09: "Please send me info on who you are?"): one or
   two lines from this pack, then the guest page (the Info page in the user

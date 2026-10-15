@@ -18,6 +18,11 @@ offer to use their calendar link right after your lines.
 - later ("try back next week", "after the 15th"): thank them, say Luka will
   reach back out then, set follow_up_date to that date (resolve "next week"
   to the Monday of next week). No link. auto_send_ok true.
+- later, more than about two weeks out, and the reply shows interest (Luka, 2026-10-15, on Tonya Tiedemann: "would be a better guest here in about 6 months as I roll out additional AI products", answered "I'll reach back out in April": "there is interest! dont just back down!"):
+  don't just accept it. Thank them and ask for the 20 minutes sooner, in
+  their terms (their advice helps most before Luka builds more). offer_times
+  true, follow_up_date = their date, auto_send_ok false. If they already
+  said no to sooner, accept.
 - question (who are you, what's Nairon, why me): one or two plain lines
   from luka.md and nairon.md, then the ask again. Draft.
 - who are you: one line from luka.md + academy_url (the free lessons; no

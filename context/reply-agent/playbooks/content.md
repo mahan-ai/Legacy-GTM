@@ -17,7 +17,10 @@ link and an offer to use their calendar link right after your lines.
   helping; a long or specific answer is a draft.
 - they name or accept a time: fill booking (kind, start_local, tz). Thank
   them in one line; code books it or drafts it.
-- later: thank them, set follow_up_date if they gave a date. Draft.
+- later: thank them, set follow_up_date if they gave a date. Draft. More
+  than about two weeks out and the reply shows interest (Luka, 2026-10-15, on Tonya Tiedemann: "would be a better guest here in about 6 months as I roll out additional AI products", answered "I'll reach back out in April": "there is interest! dont just back down!"): don't just
+  accept it; ask for the short call sooner, in their terms. offer_times
+  true. Draft.
 - question: answer from luka.md in one or two lines. Draft.
 - who are you / what is this: one line from luka.md + academy_url (the free
   lessons; no hour count next to it, the page says 42 lessons). Draft.
