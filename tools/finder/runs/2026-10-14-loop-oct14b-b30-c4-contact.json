@@ -1,0 +1,551 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-c4-contact",
+ "label": "loop-oct14b-b30-c4-contact",
+ "started": "2026-10-14T17:16:34Z",
+ "ended": "2026-10-14T17:20:38Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "eb0d6002-3d4e-402c-8476-6e3d62cb0e98",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "2956590a-ca5c-4a60-ad3f-3b61300306fd",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "69c136b4-7e7d-4dbf-91f6-25ce1bd1c51b",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "a9786dc0-1614-47d9-9f43-e4c846e030cd",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 14.274
+  },
+  {
+   "name": "finders",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "eb0d6002-3d4e-402c-8476-6e3d62cb0e98",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "2956590a-ca5c-4a60-ad3f-3b61300306fd",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "69c136b4-7e7d-4dbf-91f6-25ce1bd1c51b",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 185.245
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "a9786dc0-1614-47d9-9f43-e4c846e030cd",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 9.034
+  },
+  {
+   "name": "refind",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "a9786dc0-1614-47d9-9f43-e4c846e030cd",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "a9786dc0-1614-47d9-9f43-e4c846e030cd",
+     "reason": "finder:rejected_find",
+     "detail": "anymailfinder jreedy@reedyandcompany.net: the address vulnv just rejected"
+    },
+    {
+     "id": "a9786dc0-1614-47d9-9f43-e4c846e030cd",
+     "reason": "finder:rejected_find",
+     "detail": "icypeas jreedy@reedyandcompany.net: the address vulnv just rejected"
+    },
+    {
+     "id": "a9786dc0-1614-47d9-9f43-e4c846e030cd",
+     "reason": "finder:rejected_find",
+     "detail": "enrow jreedy@reedyandcompany.net: the address vulnv just rejected"
+    }
+   ],
+   "seconds": 8.708
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "eb0d6002-3d4e-402c-8476-6e3d62cb0e98",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "2956590a-ca5c-4a60-ad3f-3b61300306fd",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "69c136b4-7e7d-4dbf-91f6-25ce1bd1c51b",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "a9786dc0-1614-47d9-9f43-e4c846e030cd",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid and no later vendor had another"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.177
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0868,
+  "by_kind": {
+   "catch_all_probe": 0.012,
+   "verify": 0.0021,
+   "findymail_find": 0.0166,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.02,
+   "icypeas_find": 0.019,
+   "enrow_find": 0.017
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 219.438,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 14.274,
+   "finders": 185.245,
+   "verify": 9.034,
+   "refind": 8.708,
+   "reverify": 0.0,
+   "outcome": 0.0,
+   "write": 2.177,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct14b-b30-c4-input.json",
+  "today": "2026-10-14",
+  "rows": [
+   {
+    "record_id": "eb0d6002-3d4e-402c-8476-6e3d62cb0e98",
+    "account_id": "44290812-273b-4dcb-ade6-f8de299d54a2",
+    "domain": "stonemarkmanagementllc.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "2956590a-ca5c-4a60-ad3f-3b61300306fd",
+    "account_id": "44290812-273b-4dcb-ade6-f8de299d54a2",
+    "domain": "stonemarkmanagementllc.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "69c136b4-7e7d-4dbf-91f6-25ce1bd1c51b",
+    "account_id": "d2402601-e162-4397-b320-ff6ca94ba182",
+    "domain": "fortispm.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "a9786dc0-1614-47d9-9f43-e4c846e030cd",
+    "account_id": "3f377497-8ff0-47ef-8ff9-707590105a44",
+    "domain": "reedyandcompany.net",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid and no later vendor had another",
+    "email": "jreedy@reedyandcompany.net",
+    "email_source": "findymail",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.0266,
+    "writes": {
+     "contact_checked_at": "2026-10-14",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected jreedy@reedyandcompany.net: the address vulnv just rejected"
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected jreedy@reedyandcompany.net: the address vulnv just rejected"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected jreedy@reedyandcompany.net: the address vulnv just rejected"
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 3,
+   "invalid": 1,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "eb0d6002-3d4e-402c-8476-6e3d62cb0e98",
+   "2956590a-ca5c-4a60-ad3f-3b61300306fd",
+   "69c136b4-7e7d-4dbf-91f6-25ce1bd1c51b",
+   "a9786dc0-1614-47d9-9f43-e4c846e030cd"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.4,
+   "spent_usd": 0.0868,
+   "by_kind": {
+    "catch_all_probe": 0.012,
+    "verify": 0.0021,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.02,
+    "icypeas_find": 0.019,
+    "enrow_find": 0.017
+   }
+  },
+  "catch_all": {
+   "stonemarkmanagementllc.com": "No",
+   "fortispm.com": "No",
+   "reedyandcompany.net": "No"
+  },
+  "catch_all_control": {
+   "stonemarkmanagementllc.com": {
+    "addresses": [
+     "ofdxjodedsux@stonemarkmanagementllc.com",
+     "foatmaibbrwe@stonemarkmanagementllc.com",
+     "lslamggyfzcv@stonemarkmanagementllc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "fortispm.com": {
+    "addresses": [
+     "gwepdvptfftm@fortispm.com",
+     "oaehwfdalqpj@fortispm.com",
+     "ntxohqymfhqv@fortispm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "reedyandcompany.net": {
+    "addresses": [
+     "yplpdczeefdp@reedyandcompany.net",
+     "ymzgnrdrnbpk@reedyandcompany.net",
+     "punkpuvefwxv@reedyandcompany.net"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "stonemarkmanagementllc.com": "flast",
+   "fortispm.com": "flast",
+   "reedyandcompany.net": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 1,
+    "200 not_found": 3
+   },
+   "prospeo": {
+    "400 not_found": 4
+   },
+   "anymailfinder": {
+    "200 found": 1,
+    "200 not_found": 3
+   },
+   "icypeas": {
+    "200 found": 1,
+    "200 not_found": 3
+   },
+   "enrow": {
+    "200 found": 1,
+    "200 not_found": 3
+   }
+  },
+  "second_pass": {
+   "picks": 1,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

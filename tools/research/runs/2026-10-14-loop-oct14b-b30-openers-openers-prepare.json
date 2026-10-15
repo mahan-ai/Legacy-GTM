@@ -1,0 +1,133 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-14-loop-oct14b-b30-openers-openers-prepare",
+ "label": "loop-oct14b-b30-openers-openers-prepare",
+ "started": "2026-10-14T17:37:18Z",
+ "ended": "2026-10-14T17:37:18Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 46,
+   "passed": 27,
+   "stopped": [
+    {
+     "id": "5f5ce70f-e4d6-4c6c-b494-67823a31d1f5",
+     "reason": "openers:held",
+     "detail": "row 2 (costelloco.com): pick is held"
+    },
+    {
+     "id": "a0b1b112-970d-40ae-aa85-cd808022397c",
+     "reason": "openers:held",
+     "detail": "row 3 (solorealty.com): pick is held"
+    },
+    {
+     "id": "1cf92e6c-a341-4243-a865-8e8adb005210",
+     "reason": "openers:not_sales",
+     "detail": "row 7 (allegiant-carter.com): lane content"
+    },
+    {
+     "id": "3b601ab6-3315-4b33-be36-67b7390a0e31",
+     "reason": "openers:not_sales",
+     "detail": "row 12 (samapartments.com): lane content"
+    },
+    {
+     "id": "ab3f6daf-6088-4110-b7dc-35ea2fca7f21",
+     "reason": "openers:not_sales",
+     "detail": "row 16 (pbbell.com): lane content"
+    },
+    {
+     "id": "7e135916-09f6-47e4-a1f2-58be846e806e",
+     "reason": "openers:no_email",
+     "detail": "row 18 (stonemarkmanagementllc.com): no email yet, still needs a contact lookup"
+    },
+    {
+     "id": "a01923a5-5ce7-4d58-a1d3-879f5091a50d",
+     "reason": "openers:not_sales",
+     "detail": "row 19 (tandemprop.com): lane content"
+    },
+    {
+     "id": "f14d4fb6-a984-45bb-a63f-5f39cecef0e4",
+     "reason": "openers:not_sales",
+     "detail": "row 22 (randpropertymanagement.com): lane content"
+    },
+    {
+     "id": "6ad20b25-485c-4fda-b326-d73df0def084",
+     "reason": "openers:not_sales",
+     "detail": "row 24 (lsamgmt.com): lane content"
+    },
+    {
+     "id": "f1fde723-2503-48a3-9977-29e6ae7d9d73",
+     "reason": "openers:no_email",
+     "detail": "row 26 (fortispm.com): no email yet, still needs a contact lookup"
+    },
+    {
+     "id": "11d111d3-f5b6-40ea-b322-c906095bd64e",
+     "reason": "openers:held",
+     "detail": "row 28 (tcsmgt.com): pick is held"
+    },
+    {
+     "id": "43e39041-570b-4e26-97ee-fa85e38625dc",
+     "reason": "openers:held",
+     "detail": "row 29 (allegiant-carter.com): pick is held"
+    },
+    {
+     "id": "5ae7609c-8323-4d41-ba99-fdd35b2b2ff4",
+     "reason": "openers:not_sales",
+     "detail": "row 30 (hmrproperties.com): lane content"
+    },
+    {
+     "id": "e0239044-4175-4524-a9e6-4426c5722f9b",
+     "reason": "openers:not_sales",
+     "detail": "row 35 (solorealty.com): lane content"
+    },
+    {
+     "id": "4b617b90-69ed-4138-8f47-c07227463eb4",
+     "reason": "openers:held",
+     "detail": "row 36 (tandemprop.com): pick is held"
+    },
+    {
+     "id": "2079a3e0-aeb9-4274-9002-3737f1655199",
+     "reason": "openers:held",
+     "detail": "row 37 (randpropertymanagement.com): pick is held"
+    },
+    {
+     "id": "03bb9165-b95d-403e-ab57-ed6bfa87fe29",
+     "reason": "openers:not_sales",
+     "detail": "row 41 (peregrinepm.com): lane content"
+    },
+    {
+     "id": "0ffd8343-9cfb-43e5-a6bb-26c15209e4e7",
+     "reason": "openers:held",
+     "detail": "row 42 (starhousing.org.uk): pick is held"
+    },
+    {
+     "id": "47a217bc-f199-43e4-ba29-541caf9db3c8",
+     "reason": "openers:not_sales",
+     "detail": "row 46 (farnsworthaz.com): lane content"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.015
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.015,
+  "by_stage": {
+   "openers": 0.015
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-14-loop-oct14b-b30-openers",
+  "today": "2026-10-14",
+  "source": "tools/planner/runs/2026-10-06-loop-oct14b-b30-final-plan.json",
+  "prompts": [
+   "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-14-loop-oct14b-b30-openers/prompts/openers-01.md",
+   "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-14-loop-oct14b-b30-openers/prompts/openers-02.md",
+   "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-14-loop-oct14b-b30-openers/prompts/openers-03.md"
+  ]
+ }
+}

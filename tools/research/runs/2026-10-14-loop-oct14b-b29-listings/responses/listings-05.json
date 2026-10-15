@@ -1,0 +1,49 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "57ccca21-b19d-482b-ab45-32528bc904ae",
+      "domain": "hensslerpm.com",
+      "name": "Henssler Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 12,
+      "feed_url": "https://hensslerpm.com/multi-family-homes/",
+      "category": "no_days",
+      "listing": {
+        "name": "Moretti",
+        "address_full": "101 Moretti Cir, Homewood, AL 35209",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://hensslerpm.com/multi-family-homes/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Moretti is listed on Henssler Property Management's own Multi-Family Homes page (hensslerpm.com/multi-family-homes/), which the site says shows 'the multi-family properties we service' with each property's address, phone, and website link on hover."
+      },
+      "evidence": "Henssler Property Management (Kennesaw, GA) services both single-family and multi-family residential properties per its own site, with a dedicated Multi-Family Homes page listing named communities it services, including Moretti (Homewood, AL), Sevilla Place (Foley, AL), Legends Townhomes (Opelika, AL), and Palladian (Daphne, AL). Apartments.com independently lists Henssler as managing 12 communities / 2,035 units across AL and GA. This is an apartment-community/multi-family operator with no per-unit days-on-market data.",
+      "unknowns": "No explicit days-on-market figure exists for a multi-family community operator; the Single-Family Homes page (hensslerpm.com/single-family/) listed no specific addresses within the call budget, so single-family inventory could not be checked for a per-address days signal."
+    },
+    {
+      "account_id": "84995359-5e3c-4ee0-a47f-4f28aff0489c",
+      "domain": "evergreenapartments.com",
+      "name": "Evergreen Apartment Group",
+      "listing_model": "apartment-community",
+      "live_listings": 8,
+      "feed_url": "https://www.evergreenapartments.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "Christiana Reserve",
+        "address_full": "104 Sandburg Place, Newark, DE 19702",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.christianareserve.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Christiana Reserve's own community site (christianareserve.com) identifies itself as an 'Evergreen Apartment Group Community' and is reachable from evergreenapartments.com's location dropdown for Newark, DE; the page states 1, 2 and 3 bedroom apartments are currently available."
+      },
+      "evidence": "Evergreen Apartment Group (Wilmington, DE) owns/manages 8 apartment communities across Delaware and Maryland per its own About page and LinkedIn profile. Christiana Reserve's own site, branded as an Evergreen Apartment Group community, explicitly advertises available 1-, 2-, and 3-bedroom apartments today. Evergreenapartments.com's own 'Properties' search module returned '0 Properties' (likely a broken/JS-dependent widget), so the community-level site was used instead. This is an apartment-community operator with no per-unit days-on-market data.",
+      "unknowns": "evergreenapartments.com's own Properties search tool returned 0 results (appears broken or JS-rendered); could not verify unit-level availability counts at Christiana Reserve beyond the bedroom types advertised."
+    }
+  ]
+}

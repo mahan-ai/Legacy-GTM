@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "97ab0ebc-aa39-4543-a521-3ad80eb556d7",
+      "domain": "lsamgmt.com",
+      "name": "LSA Management",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://lsamgmt.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "Lancaster",
+        "address_full": "3641 Castlerock Drive, Charlotte, NC",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://lsamgmt.com/communities/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on LSA Management's own /communities/ directory page, tagged \"NOW LEASING\", with LSA's community page at /community/lancaster/ confirming the same address/unit mix."
+      },
+      "evidence": "LSA Management's own communities directory (lsamgmt.com/communities/) lists Lancaster (3641 Castlerock Drive, Charlotte, NC, Active Adult 55+) with a \"NOW LEASING\" tag; Springhouse Square carries the same tag. No per-unit days-on-market figure exists for either because LSA leases through on-site community offices, not a dated per-address feed.",
+      "unknowns": "No explicit days-on-market number for Lancaster; LSA is a pure apartment-community (affordable/workforce multifamily) operator so no per-address Zillow/MLS/Zumper/HotPads days signal applies."
+    },
+    {
+      "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+      "domain": "irondoormanagement.com",
+      "name": "IronDoor Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.irondoormanagement.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Lane Way Apartments",
+        "address_full": "8614 Lane Ave, Raytown, MO 64138",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.irondoormanagement.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on IronDoor Management's own /listings page (\"Now Leasing 1 bedroom units\"), matching the same address/unit mix shown on their synced RENTCafe search page at properties.irondoormanagement.com/searchlisting."
+      },
+      "evidence": "IronDoor Management's own /listings page shows ~16 of its own communities (Blacklark, Hillside, Beverly Place, Chelsea, Cimarron, University Digs, The Kapital, Woodlark, Meadowbrook, Skylark Point, Red Point, Notting Hill, Melrose Place, Lane Way, Brentwood, etc.), most marked \"currently LEASING\"; Lane Way Apartments is explicitly \"Now Leasing 1 bedroom units.\" No per-unit days-on-market exists on this page or the RENTCafe feed.",
+      "unknowns": "No dated days-on-market figure for any IronDoor community; excluded two listings on their RENTCafe search page (Serenity Place Central, The Sanctuary, Tallahassee FL) that carry a different phone number (448-432-9067) and are not on IronDoor's own /listings page, so attribution to IronDoor is not confirmed for those."
+    },
+    {
+      "account_id": "8814ecab-077d-4b98-bd5b-dacea7d0347e",
+      "domain": "peregrinepm.com",
+      "name": "Peregrine Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Checked peregrinepm.com homepage, /property-management-services/, /property-management-clients/, and /property-management-team/ (full site nav): the firm manages commercial, retail, residential, HOA, industrial and institutional properties in Rhode Island and Massachusetts but publishes no public availability/vacancy/listings page or tenant portal link to one.",
+      "unknowns": "Could not find any live rental listing attributable to Peregrine Property Management (RI/MA). A same-named \"Peregrine Valley Duplexes\" AppFolio listing found via search belongs to an unrelated Independence, MO landlord (different company, different market) and was excluded as a name collision, not an attribution match."
+    },
+    {
+      "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+      "domain": "peak-management.com",
+      "name": "Peak Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.apartments.com/pmc/peak-management/yreplpv/",
+      "category": "no_days",
+      "listing": {
+        "name": "Solstice Morningside Apartments",
+        "address_full": "1989 Cheshire Bridge Rd NE, Atlanta, GA 30324",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/peak-management/yreplpv/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Peak Management's official Apartments.com property-management-company portfolio page, which attributes the community and its current Studio-2BR pricing ($1,245-$2,435) directly to Peak Management."
+      },
+      "evidence": "peak-management.com itself (homepage, about-us, careers) has no public \"find an apartment\"/availability page; its official Apartments.com PMC portfolio page (26 communities, 6,956 units across GA/IL/KS/KY/MI) lists Solstice Morningside Apartments with current pricing, confirming an open apartment-community operation with no per-unit days data.",
+      "unknowns": "No dated days-on-market signal for any Peak Management community; Peak is a pure apartment-community operator so per-address days (Zillow/MLS/Zumper/HotPads) do not apply."
+    },
+    {
+      "account_id": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0",
+      "domain": "kmbmanagement.com",
+      "name": "KMB Property Management",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://kmbmanagement.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "619 S Johnson St",
+        "address_full": "619 S Johnson St, Iowa City, IA 52240",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://kmbmanagement.com/properties/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on KMB Property Management's own /properties/ page with rent and bed/bath details; AffordableHousing.com units at the same address are explicitly \"Listed by KMB Property Management\" with KMB's phone number (319) 463-3468."
+      },
+      "evidence": "KMB's own /properties/ page lists 619 S Johnson St as an active rental ($1,400/mo, 2-3 bed/2 bath). Mirrors (AffordableHousing.com, Rent., Rentable, HotPads) confirm it is live and attribute it to KMB, but give conflicting/unusable dates: HotPads shows \"Listed Oct 31\" (no year) against an \"updated 19 days ago\" tag, Rent.com shows \"Available Aug 1\" with no year, and two attempted Zillow rental-page fetches for this address both failed to resolve to the correct city (one returned La Grange, NC results; the other timed out), so no verified listed-date or days-on-market figure could be computed.",
+      "unknowns": "Days on market could not be verified: Zillow rental page did not resolve to Iowa City (tried both \"St\" and \"Street\" variants), and HotPads/Rent.com dates are undated or internally inconsistent, so the figure is left out per the no-speculation rule. Other KMB properties on the /properties/ page (1409 Bever Ave SE, 2999 1st St, 34 Lincoln Ave, 617 S Clinton St, 831 College St) show no rent/availability and could not be confirmed as currently open."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+ "run_id": "2026-10-14-loop-oct14b-b30-listings2",
+ "generated_at": "2026-10-14T17:33:12Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "97ab0ebc-aa39-4543-a521-3ad80eb556d7",
+   "domain": "lsamgmt.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; LSA Management's own communities directory (lsamgmt.com/communities/) lists Lancaster (3641 Castlerock Drive, Charlotte, NC, Active Adult 55+) with a \"NOW LEASING\" tag; Springhouse Square carries the same tag. No per-unit days-on-market figure exists for either because LSA leases through on-site community offices, not a dated per-address feed."
+  },
+  {
+   "scope": "account",
+   "account_id": "97ab0ebc-aa39-4543-a521-3ad80eb556d7",
+   "domain": "lsamgmt.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_name",
+   "value": "Lancaster",
+   "source_url": "https://lsamgmt.com/communities/",
+   "evidence": "Listed on LSA Management's own /communities/ directory page, tagged \"NOW LEASING\", with LSA's community page at /community/lancaster/ confirming the same address/unit mix. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+   "domain": "irondoormanagement.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; IronDoor Management's own /listings page shows ~16 of its own communities (Blacklark, Hillside, Beverly Place, Chelsea, Cimarron, University Digs, The Kapital, Woodlark, Meadowbrook, Skylark Point, Red Point, Notting Hill, Melrose Place, Lane Way, Brentwood, etc.), most marked \"currently LEASING\"; Lane Way Apartments is explicitly \"Now Leasing 1 bedroom units.\" No per-unit days-on-market exists on this page or the RENTCafe feed."
+  },
+  {
+   "scope": "account",
+   "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+   "domain": "irondoormanagement.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_name",
+   "value": "the 1-bed at Lane Way Apartments",
+   "source_url": "https://www.irondoormanagement.com/listings",
+   "evidence": "Listed on IronDoor Management's own /listings page (\"Now Leasing 1 bedroom units\"), matching the same address/unit mix shown on their synced RENTCafe search page at properties.irondoormanagement.com/searchlisting. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "8814ecab-077d-4b98-bd5b-dacea7d0347e",
+   "domain": "peregrinepm.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Checked peregrinepm.com homepage, /property-management-services/, /property-management-clients/, and /property-management-team/ (full site nav): the firm manages commercial, retail, residential, HOA, industrial and institutional properties in Rhode Island and Massachusetts but publishes no public availability/vacancy/listings page or tenant portal link to one."
+  },
+  {
+   "scope": "account",
+   "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+   "domain": "peak-management.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; peak-management.com itself (homepage, about-us, careers) has no public \"find an apartment\"/availability page; its official Apartments.com PMC portfolio page (26 communities, 6,956 units across GA/IL/KS/KY/MI) lists Solstice Morningside Apartments with current pricing, confirming an open apartment-community operation with no per-unit days data."
+  },
+  {
+   "scope": "account",
+   "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+   "domain": "peak-management.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_name",
+   "value": "Solstice Morningside Apartments",
+   "source_url": "https://www.apartments.com/pmc/peak-management/yreplpv/",
+   "evidence": "Listed on Peak Management's official Apartments.com property-management-company portfolio page, which attributes the community and its current Studio-2BR pricing ($1,245-$2,435) directly to Peak Management. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0",
+   "domain": "kmbmanagement.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; KMB's own /properties/ page lists 619 S Johnson St as an active rental ($1,400/mo, 2-3 bed/2 bath). Mirrors (AffordableHousing.com, Rent., Rentable, HotPads) confirm it is live and attribute it to KMB, but give conflicting/unusable dates: HotPads shows \"Listed Oct 31\" (no year) against an \"updated 19 days ago\" tag, Rent.com shows \"Available Aug 1\" with no year, and two attempted Zillow rental-page fetches for this address both failed to resolve to the correct city (one returned La Grange, NC results; the other timed out), so no verified listed-date or days-on-market figure could be computed."
+  },
+  {
+   "scope": "account",
+   "account_id": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0",
+   "domain": "kmbmanagement.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_name",
+   "value": "619 S Johnson St",
+   "source_url": "https://kmbmanagement.com/properties/",
+   "evidence": "Listed on KMB Property Management's own /properties/ page with rent and bed/bath details; AffordableHousing.com units at the same address are explicitly \"Listed by KMB Property Management\" with KMB's phone number (319) 463-3468. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "4f6ce70c-e4f7-4eee-8af4-2f9108c4cdab",
+   "domain": "solorealty.com",
+   "found_at": "2026-10-14",
+   "expires_at": "2026-10-16",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model per-address; Solo Real Estate's own feed at solorealty.com/rent/ (as of 2026-10-14) lists exactly 3 live residential rentals, each individually attributed to Solo via its /property/ page (agent Alejandro 'Alex' Franqui, Solo Real Estate, Inc.). All three are 70+ days old: 1911 S Lambert St, Philadelphia, PA 19145 - Zillow price history (https://www.zillow.com/homes/1911-S-Lambert-St-Philadelphia,-PA-19145_rb/) shows latest 'Listed for rent' 7/29/2026 = 77 days. 2427 E Allegheny Ave #2, Philadelphia, PA 19134 - Zillow (https://www.zillow.com/homes/2427-E-Allegheny-Ave-APT-2-Philadelphia,-PA-19134_rb/) shows latest 'Listed for rent' 7/27/2026 = 79 days. 1920 N 7th St #2, Philadelphia, PA 19122 - Zillow's price history (https://www.zillow.com/homes/1920-N-7th-St-APT-2-Philadelphia,-PA-19122_rb/) was truncated behind a 'Show more' and did not surface a 'Listed for rent' row within the fetch, but Compass's MLS mirror (https://www.compass.com/homedetails/1920-N-7th-St-Unit-2-Philadelphia-PA-19122/1O7BX0_pid/) and HotPads (https://hotpads.com/1920-n-7th-st-philadelphia-pa-19122-snrf3a/2/pad) both state it 'was listed on June 10, 2026 by Solo Real Estate, Inc.' = 126 days. No other listing (per-address or otherwise) of Solo's own was found live; their site has no separate apartment-community or commercial feed."
+  }
+ ]
+}

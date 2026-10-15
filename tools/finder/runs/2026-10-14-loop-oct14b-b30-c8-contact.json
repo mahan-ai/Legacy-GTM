@@ -1,0 +1,311 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-c8-contact",
+ "label": "loop-oct14b-b30-c8-contact",
+ "started": "2026-10-14T17:34:11Z",
+ "ended": "2026-10-14T17:36:14Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "f1fde723-2503-48a3-9977-29e6ae7d9d73",
+     "reason": "contact:short_last_name",
+     "detail": "last name 'M': no vendor can match it; not looked up, stamped so the slot is refilled"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "7e135916-09f6-47e4-a1f2-58be846e806e",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.89
+  },
+  {
+   "name": "finders",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "7e135916-09f6-47e4-a1f2-58be846e806e",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 81.174
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "7e135916-09f6-47e4-a1f2-58be846e806e",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.988
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0081,
+  "by_kind": {
+   "catch_all_probe": 0.006,
+   "verify": 0.0021,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0,
+   "icypeas_find": 0.0,
+   "enrow_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 94.052,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 11.89,
+   "finders": 81.174,
+   "verify": 0.0,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.0,
+   "write": 0.988,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct14b-b30-c8-input.json",
+  "today": "2026-10-14",
+  "rows": [
+   {
+    "record_id": "7e135916-09f6-47e4-a1f2-58be846e806e",
+    "account_id": "44290812-273b-4dcb-ade6-f8de299d54a2",
+    "domain": "stonemarkmanagementllc.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "f1fde723-2503-48a3-9977-29e6ae7d9d73",
+    "account_id": "d2402601-e162-4397-b320-ff6ca94ba182",
+    "domain": "fortispm.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:short_last_name",
+    "detail": "last name 'M': no vendor can match it; not looked up, stamped so the slot is refilled",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "7e135916-09f6-47e4-a1f2-58be846e806e",
+   "f1fde723-2503-48a3-9977-29e6ae7d9d73"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0081,
+   "by_kind": {
+    "catch_all_probe": 0.006,
+    "verify": 0.0021,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "icypeas_find": 0.0,
+    "enrow_find": 0.0
+   }
+  },
+  "catch_all": {
+   "stonemarkmanagementllc.com": "No"
+  },
+  "catch_all_control": {
+   "stonemarkmanagementllc.com": {
+    "addresses": [
+     "tljmbjoksvwa@stonemarkmanagementllc.com",
+     "vvpmwvitkrca@stonemarkmanagementllc.com",
+     "ioofsmpychlv@stonemarkmanagementllc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "stonemarkmanagementllc.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 1
+   },
+   "prospeo": {
+    "400 not_found": 1
+   },
+   "anymailfinder": {
+    "200 not_found": 1
+   },
+   "icypeas": {
+    "200 not_found": 1
+   },
+   "enrow": {
+    "200 not_found": 1
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

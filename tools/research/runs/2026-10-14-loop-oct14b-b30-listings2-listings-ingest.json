@@ -1,0 +1,97 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-14-loop-oct14b-b30-listings2-listings-ingest",
+ "label": "loop-oct14b-b30-listings2-listings-ingest",
+ "started": "2026-10-14T17:33:12Z",
+ "ended": "2026-10-14T17:33:12Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.002,
+  "by_stage": {
+   "listings": 0.002
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-14-loop-oct14b-b30-listings2",
+  "today": "2026-10-14",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-14-loop-oct14b-b30-listings2-facts.json",
+  "facts_written": 10,
+  "by_category": {
+   "with_days": 0,
+   "no_days": 4,
+   "none": 2
+  },
+  "accounts": [
+   {
+    "account_id": "97ab0ebc-aa39-4543-a521-3ad80eb556d7",
+    "domain": "lsamgmt.com",
+    "name": "LSA Management",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+    "domain": "irondoormanagement.com",
+    "name": "IronDoor Management",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "8814ecab-077d-4b98-bd5b-dacea7d0347e",
+    "domain": "peregrinepm.com",
+    "name": "Peregrine Property Management",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+    "domain": "peak-management.com",
+    "name": "Peak Management",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0",
+    "domain": "kmbmanagement.com",
+    "name": "KMB Property Management",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "4f6ce70c-e4f7-4eee-8af4-2f9108c4cdab",
+    "domain": "solorealty.com",
+    "name": "Solo Real Estate",
+    "listing_model": "per-address",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

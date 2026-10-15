@@ -1,0 +1,930 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-14-loop-oct14b-b30-c3-contact",
+ "label": "loop-oct14b-b30-c3-contact",
+ "started": "2026-10-14T17:09:55Z",
+ "ended": "2026-10-14T17:16:11Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "5f5ce70f-e4d6-4c6c-b494-67823a31d1f5",
+     "reason": "contact:pending_on_file",
+     "detail": "jfranken@costelloco.com (Unknown)"
+    },
+    {
+     "id": "5ae7609c-8323-4d41-ba99-fdd35b2b2ff4",
+     "reason": "contact:pending_on_file",
+     "detail": "tleonard@hmrproperties.com (no grade)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 9.024
+  },
+  {
+   "name": "convention",
+   "arrived": 9,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "6bc750c6-70fc-42ae-ac10-d41a67469927",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "a2e30f86-1c75-4a9d-a534-ce52e0a40098",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "ac1beeb0-ca30-431a-b400-9b4a915413ac",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "21059246-dca3-44b9-9842-c45ece19d467",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "4847fa6b-ae76-452f-b7ce-2018e5c194f5",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "a01923a5-5ce7-4d58-a1d3-879f5091a50d",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "5fb4d6e5-5b82-412a-8981-6274fd2f8c08",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 25.055
+  },
+  {
+   "name": "finders",
+   "arrived": 7,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "a2e30f86-1c75-4a9d-a534-ce52e0a40098",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "ac1beeb0-ca30-431a-b400-9b4a915413ac",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "21059246-dca3-44b9-9842-c45ece19d467",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "4847fa6b-ae76-452f-b7ce-2018e5c194f5",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "6bc750c6-70fc-42ae-ac10-d41a67469927",
+     "reason": "finder:off_domain",
+     "detail": ""
+    }
+   ],
+   "seconds": 261.157
+  },
+  {
+   "name": "verify",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "5fb4d6e5-5b82-412a-8981-6274fd2f8c08",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 14.37
+  },
+  {
+   "name": "refind",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "5fb4d6e5-5b82-412a-8981-6274fd2f8c08",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "5fb4d6e5-5b82-412a-8981-6274fd2f8c08",
+     "reason": "finder:rejected_find",
+     "detail": "icypeas tjohnson@reedyandcompany.net: the address vulnv just rejected"
+    },
+    {
+     "id": "5fb4d6e5-5b82-412a-8981-6274fd2f8c08",
+     "reason": "finder:rejected_find",
+     "detail": "enrow tjohnson@reedyandcompany.net: the address vulnv just rejected"
+    }
+   ],
+   "seconds": 6.704
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "a2e30f86-1c75-4a9d-a534-ce52e0a40098",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "ac1beeb0-ca30-431a-b400-9b4a915413ac",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "21059246-dca3-44b9-9842-c45ece19d467",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "4847fa6b-ae76-452f-b7ce-2018e5c194f5",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "5fb4d6e5-5b82-412a-8981-6274fd2f8c08",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid and no later vendor had another"
+    }
+   ],
+   "flags": [],
+   "seconds": 4.71
+  },
+  {
+   "name": "write",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.668
+  },
+  {
+   "name": "queue",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.396
+  }
+ ],
+ "cost": {
+  "total_usd": 0.1528,
+  "by_kind": {
+   "catch_all_probe": 0.044,
+   "verify": 0.0162,
+   "findymail_find": 0.0166,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.04,
+   "icypeas_find": 0.019,
+   "enrow_find": 0.017
+  },
+  "found": 4,
+  "usd_per_found": 0.0382
+ },
+ "timings": {
+  "total_seconds": 340.084,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 9.024,
+   "convention": 25.055,
+   "finders": 261.157,
+   "verify": 14.37,
+   "refind": 6.704,
+   "reverify": 0.0,
+   "outcome": 4.71,
+   "write": 6.668,
+   "queue": 12.396
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct14b-b30-c3-input.json",
+  "today": "2026-10-14",
+  "rows": [
+   {
+    "record_id": "5f5ce70f-e4d6-4c6c-b494-67823a31d1f5",
+    "account_id": "5e26c3e3-2038-493c-b788-c893db2fe3fc",
+    "domain": "costelloco.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jfranken@costelloco.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "a0b1b112-970d-40ae-aa85-cd808022397c",
+    "account_id": "4f6ce70c-e4f7-4eee-8af4-2f9108c4cdab",
+    "domain": "solorealty.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "alejandro@solorealty.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "alejandro@solorealty.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "6bc750c6-70fc-42ae-ac10-d41a67469927",
+    "account_id": "d2402601-e162-4397-b320-ff6ca94ba182",
+    "domain": "fortispm.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "sjohnson@betternoi.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0266,
+    "writes": {
+     "email_addresses": [
+      "sjohnson@betternoi.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "a2e30f86-1c75-4a9d-a534-ce52e0a40098",
+    "account_id": "5b7c9546-2ebb-433a-b3bb-a4e2bb2e13b9",
+    "domain": "tandemprop.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "ac1beeb0-ca30-431a-b400-9b4a915413ac",
+    "account_id": "44290812-273b-4dcb-ade6-f8de299d54a2",
+    "domain": "stonemarkmanagementllc.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "21059246-dca3-44b9-9842-c45ece19d467",
+    "account_id": "44290812-273b-4dcb-ade6-f8de299d54a2",
+    "domain": "stonemarkmanagementllc.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "4847fa6b-ae76-452f-b7ce-2018e5c194f5",
+    "account_id": "d2402601-e162-4397-b320-ff6ca94ba182",
+    "domain": "fortispm.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "NOT_FOUND"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": "invalid"
+     }
+    ]
+   },
+   {
+    "record_id": "a01923a5-5ce7-4d58-a1d3-879f5091a50d",
+    "account_id": "5b7c9546-2ebb-433a-b3bb-a4e2bb2e13b9",
+    "domain": "tandemprop.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "chrisb@tandemprop.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.024,
+    "writes": {
+     "email_addresses": [
+      "chrisb@tandemprop.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "5ae7609c-8323-4d41-ba99-fdd35b2b2ff4",
+    "account_id": "61ca9776-d7b7-4d41-9d16-f37da78d1ade",
+    "domain": "hmrproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "tleonard@hmrproperties.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "5fb4d6e5-5b82-412a-8981-6274fd2f8c08",
+    "account_id": "3f377497-8ff0-47ef-8ff9-707590105a44",
+    "domain": "reedyandcompany.net",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid and no later vendor had another",
+    "email": "tjohnson@reedyandcompany.net",
+    "email_source": "anymailfinder",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.03,
+    "writes": {
+     "contact_checked_at": "2026-10-14",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     },
+     {
+      "vendor": "icypeas",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected tjohnson@reedyandcompany.net: the address vulnv just rejected"
+     },
+     {
+      "vendor": "enrow",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected tjohnson@reedyandcompany.net: the address vulnv just rejected"
+     }
+    ]
+   },
+   {
+    "record_id": "05371d18-0e0b-4614-99ae-7db7f7751f4b",
+    "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+    "domain": "irondoormanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "cbowersox@irondoormanagement.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "cbowersox@irondoormanagement.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-14"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 6,
+   "found_catch_all": 0,
+   "not_found": 4,
+   "invalid": 1,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "a2e30f86-1c75-4a9d-a534-ce52e0a40098",
+   "ac1beeb0-ca30-431a-b400-9b4a915413ac",
+   "21059246-dca3-44b9-9842-c45ece19d467",
+   "4847fa6b-ae76-452f-b7ce-2018e5c194f5",
+   "5fb4d6e5-5b82-412a-8981-6274fd2f8c08"
+  ],
+  "rechecked": {
+   "picks": 2,
+   "still_sendable": 2,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 2,
+   "used": 2,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.94,
+   "spent_usd": 0.1528,
+   "by_kind": {
+    "catch_all_probe": 0.044,
+    "verify": 0.0162,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.04,
+    "icypeas_find": 0.019,
+    "enrow_find": 0.017
+   }
+  },
+  "catch_all": {
+   "costelloco.com": "No",
+   "solorealty.com": "No",
+   "fortispm.com": "No",
+   "tandemprop.com": "No",
+   "stonemarkmanagementllc.com": "No",
+   "hmrproperties.com": "No",
+   "reedyandcompany.net": "No",
+   "irondoormanagement.com": "No"
+  },
+  "catch_all_control": {
+   "costelloco.com": {
+    "addresses": [
+     "wunrmmotturi@costelloco.com",
+     "ohzxotshjsqc@costelloco.com",
+     "tqazrfyneimt@costelloco.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "solorealty.com": {
+    "addresses": [
+     "resahfxybwai@solorealty.com",
+     "fxzowwqkyopy@solorealty.com",
+     "oezfjbktzheb@solorealty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "fortispm.com": {
+    "addresses": [
+     "vwhbnflninlm@fortispm.com",
+     "ajjpwxiinnfm@fortispm.com",
+     "mrfrptnzshwe@fortispm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "tandemprop.com": {
+    "addresses": [
+     "hykrkrufgngm@tandemprop.com",
+     "uglwiwvvjdoy@tandemprop.com",
+     "cipbigmydiqi@tandemprop.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "stonemarkmanagementllc.com": {
+    "addresses": [
+     "wxhehbudxowm@stonemarkmanagementllc.com",
+     "hxsspceotkkg@stonemarkmanagementllc.com",
+     "bivrvhosndcu@stonemarkmanagementllc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "hmrproperties.com": {
+    "addresses": [
+     "vweilimiaqqu@hmrproperties.com",
+     "vbizbozxjgsg@hmrproperties.com",
+     "budcaxzcrmro@hmrproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "reedyandcompany.net": {
+    "addresses": [
+     "rmxbkzltkilv@reedyandcompany.net",
+     "auyvaomvzcem@reedyandcompany.net",
+     "emuzjozigogq@reedyandcompany.net"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "irondoormanagement.com": {
+    "addresses": [
+     "ucjecazaojtu@irondoormanagement.com",
+     "fdwfugcfgqtj@irondoormanagement.com",
+     "vzrcspljnpnj@irondoormanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "costelloco.com",
+    "record_id": "5e26c3e3-2038-493c-b788-c893db2fe3fc",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "hmrproperties.com",
+    "record_id": "61ca9776-d7b7-4d41-9d16-f37da78d1ade",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "solorealty.com": "first",
+   "fortispm.com": "flast",
+   "tandemprop.com": "flast",
+   "stonemarkmanagementllc.com": "flast",
+   "reedyandcompany.net": "flast",
+   "irondoormanagement.com": "flast",
+   "costelloco.com": "flast",
+   "hmrproperties.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 1,
+    "200 not_found": 6
+   },
+   "prospeo": {
+    "400 not_found": 6
+   },
+   "anymailfinder": {
+    "200 found": 2,
+    "200 not_found": 4
+   },
+   "icypeas": {
+    "200 found": 1,
+    "200 not_found": 4
+   },
+   "enrow": {
+    "200 found": 1,
+    "200 not_found": 4
+   }
+  },
+  "second_pass": {
+   "picks": 1,
+   "found": 0
+  },
+  "reused_finds": 0
+ }
+}

@@ -1,0 +1,105 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "fbd935da-5eae-452d-be83-783cddf9bf53",
+      "domain": "bfpminc.com",
+      "name": "Beach Front Property Management Inc.",
+      "listing_model": "mixed",
+      "live_listings": 232,
+      "feed_url": "https://availablerentals.bfpminc.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "2230 W. Lincoln Ave.",
+        "address_full": "2230 W. Lincoln Ave., Anaheim, CA 92801",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://availablerentals.bfpminc.com/searchlisting",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Beach Front Property Management's own RENTCafe feed (availablerentals.bfpminc.com) with a direct Apply/Call link for this address."
+      },
+      "evidence": "BFPM's own RENTCafe feed lists 232 properties, a mix of single addresses (e.g. 2230 W. Lincoln Ave., Anaheim, CA 92801) and named apartment communities (e.g. Anna Apartments, Pinecrest Apartments, Carson Palms Apartments), all residential. Tried Zillow for two of the oldest-looking single addresses (2230 W. Lincoln Ave. and 1626 W. Catalpa Dr., both Anaheim, CA 92801); both resolved to the wrong city/state (Bellefonte, PA and West Des Moines, IA respectively) despite including the ZIP, so no dated days signal could be confirmed within the call budget.",
+      "unknowns": "No explicit days-on-market figure verified for any BFPM listing; Zillow did not resolve rental pages for the two addresses attempted, and MLS mirrors/Zumper/HotPads were not checked for this firm within the call budget."
+    },
+    {
+      "account_id": "fdfdff43-6665-4ba4-9df0-cced96509aa5",
+      "domain": "arcancapital.com",
+      "name": "Arcan Capital",
+      "listing_model": "apartment-community",
+      "live_listings": 14,
+      "feed_url": "https://www.arcancapital.com/communities-1",
+      "category": "no_days",
+      "listing": {
+        "name": "Colony Woods",
+        "address_full": "",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.arcancapital.com/communities-1",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed as one of Arcan Capital's own apartment communities on its Communities page (arcancapital.com/communities-1); Arcan Capital 'owns and operates' these communities directly."
+      },
+      "evidence": "Arcan Capital's own Communities page lists 14 apartment communities it owns and operates across the Southeastern U.S. (e.g. Colony Woods, Perry Heights, The Haven, 55 Pharr, Georgetown Apartments). This is an apartment-community operator with no per-unit days-on-market data; no street address or unit-level listing was surfaced for Colony Woods specifically within the call budget.",
+      "unknowns": "No per-unit floor plan or address-level detail retrieved for Colony Woods; could not confirm current unit-level availability vs. full occupancy for any single community within the call budget."
+    },
+    {
+      "account_id": "fe5d724c-539e-4dbd-930c-374c6b9fc117",
+      "domain": "pedcorhomes.com",
+      "name": "Pedcor Homes",
+      "listing_model": "apartment-community",
+      "live_listings": 53,
+      "feed_url": "https://www.pedcorliving.com/apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "City Heights Apartment Homes",
+        "address_full": "Indianapolis, IN",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.pedcorliving.com/apartments/city-heights-apartment-homes",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "City Heights Apartment Homes is listed on pedcorliving.com, the leasing site for Pedcor Homes Corporation's apartment portfolio (linked from pedcorhomes.com's own 'Apartments' nav item), and its page explicitly says 'NOW OPEN! now leasing in Indianapolis, Indiana' and is soliciting applications."
+      },
+      "evidence": "Pedcor Homes Corporation (a wholly-owned subsidiary of United Fidelity Bank) manages 53 apartment properties / 9,400+ units per its own About page. City Heights Apartment Homes, one of its pedcorliving.com communities, is explicitly marked as newly leasing/open with one-, two-, and three-bedroom units available. No per-unit days-on-market figure exists for this apartment-community operator.",
+      "unknowns": "No explicit days-on-market figure exists for an apartment-community operator; could not verify how long City Heights specifically has been actively leasing."
+    },
+    {
+      "account_id": "fe7f8e97-afcd-4cf9-950a-30c0d22d5317",
+      "domain": "hendersonproperties.com",
+      "name": "Henderson Properties",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://www.hendersonproperties.com/rentals/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Henderson Properties (Charlotte, NC) runs its own single-family/home rental search tool at hendersonproperties.com/rentals/ and a sister site stanly4rent.com (acquired Stanly4Rent, Albemarle NC), both describing a current rental-home listing search. However, the listing widget on both sites is a JavaScript-rendered search tool (no server-rendered addresses, rents, or dates), so no specific address, price, or availability date could be extracted via Exa search or fetch within the call budget.",
+      "unknowns": "Could not confirm whether Henderson Properties currently has any live residential listings, nor identify a specific address, because the rental search widget on hendersonproperties.com/rentals/ and stanly4rent.com renders client-side and returned no listing data to Exa fetch or search."
+    },
+    {
+      "account_id": "93fbbd62-177e-461e-afee-86ab76415a83",
+      "domain": "lrmanagement.com",
+      "name": "LR Management Services Corporation",
+      "listing_model": "apartment-community",
+      "live_listings": 62,
+      "feed_url": "https://www.lrmanagement.com/apartments/mi/southfield/legacy-place0/default",
+      "category": "no_days",
+      "listing": {
+        "name": "The Legend floor plan at Legacy Place Apartments",
+        "address_full": "22490 Saratoga St, Southfield, MI 48075",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.lrmanagement.com/apartments/mi/southfield/legacy-place0/default",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Legacy Place Apartments is one of LR Management's own communities on its RENTCafe feed (lrmanagement.com); the 'The Legend' floor plan shows a 'View Availability' link and listed rent on that page today."
+      },
+      "evidence": "LR Management's own RENTCafe feed (lrmanagement.com) lists 62+ Michigan apartment communities it manages, including Legacy Place Apartments in Southfield, MI, whose page shows three open floor plans ('The Legend', 'The Pinnacle', 'The Townhouse') with current pricing and 'View Availability' calls to action. No per-unit days-on-market figure exists for an apartment-community operator on RENTCafe.",
+      "unknowns": "No explicit days-on-market figure exists for floor-plan-level apartment-community listings; exact unit count currently open at Legacy Place was not itemized beyond the three floor plans shown."
+    }
+  ]
+}

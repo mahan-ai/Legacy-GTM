@@ -1,0 +1,105 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "4eb23a4a-b925-4f67-ae3d-53b90ab72007",
+      "domain": "allegiant-carter.com",
+      "name": "Allegiant-Carter Management",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://www.allegiant-carter.com/apartments/fl/orlando/eos",
+      "category": "no_days",
+      "listing": {
+        "name": "EOS",
+        "address_full": "Orlando, FL",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.allegiant-carter.com/apartments/fl/orlando/eos/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "EOS is listed on allegiant-carter.com's own apartments directory (one of 4 communities: EOS Orlando FL, Foundry Yards Birmingham AL, Liberty Mill Germantown MD, Cypress at McKinney Falls Austin TX); its floor-plans page is live with sortable availability"
+      },
+      "evidence": "allegiant-carter.com is a G5-powered apartment-community operator site (Tampa, FL based, per site's G5_STORE_ID). It lists 4 communities, each with its own floor-plans/availability page. EOS (Orlando, FL) floor-plans page at /apartments/fl/orlando/eos/floorplans is live. No per-unit days-on-market figures exist for apartment communities, so category is no_days per the method's apartment-community rule.",
+      "unknowns": "Could not confirm a specific unit/floor plan number or price for EOS beyond the page being live; did not check the other 3 communities' pages in detail given the apartment-community no_days rule makes a per-unit check unnecessary."
+    },
+    {
+      "account_id": "591217aa-bcce-4a9e-858a-47ac45abc7d3",
+      "domain": "tcsmgt.com",
+      "name": "TCS Property Management",
+      "listing_model": "per-address",
+      "live_listings": 158,
+      "feed_url": "https://tcsmgt.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "216 Magill Rd",
+        "address_full": "216 Magill Rd, Zelienople, PA 16063",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homes/216-Magill-Road-Zelienople,-PA-16063_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address appears as a listing-item on tcsmgt.appfolio.com/listings, which is linked directly from tcsmgt.com (rental application and tenant/owner portal links point to tcsmgt.appfolio.com)"
+      },
+      "evidence": "tcsmgt.com (TCS Property Management, Philadelphia, PA, founded there per site) links directly to tcsmgt.appfolio.com, a 158-listing AppFolio feed spanning PA/NC/AR/GA/MI/AZ single-family rentals. Checked ~18 of the oldest-looking/available-now addresses on Zillow via Exa (budget capped at 6 Exa calls): all had explicit 'Listed for rent' dates of 5-20 days as of 2026-10-14, except several with no Zillow rental page (off-market/for-sale records) or no price history. The oldest dated one found, 216 Magill Rd, Zelienople PA, was listed for rent 2026-09-24 (20 days) per Zillow price history -- under the 30-day with_days threshold, so recorded as no_days (a live, attributed listing with no qualifying days signal).",
+      "unknowns": "Only ~18 of 158 feed addresses were checked against Zillow/MLS given the 6-Exa-call budget; a listing in the 30-69 day with_days range may exist among the remaining ~140 addresses but was not found in the sample checked."
+    },
+    {
+      "account_id": "5b7c9546-2ebb-433a-b3bb-a4e2bb2e13b9",
+      "domain": "tandemprop.com",
+      "name": "Tandem Property Management, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 10,
+      "feed_url": "https://www.tandemprop.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "Commons at Sylvan Canyon Apartments",
+        "address_full": "6331 SW Canyon Court, Portland, OR 97221",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.tandemprop.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed as one of Tandem Property Management, Inc.'s 10 'Commons at...' communities on its own RentCafe-powered homepage and searchlisting.aspx page, with live pricing shown ($1,199-$1,649)"
+      },
+      "evidence": "tandemprop.com is Tandem Property Management, Inc. (family-owned, Portland OR), an apartment-community operator running 10 'Commons at...' communities across Portland/Hillsboro/Beaverton/Tigard/Cedar Mill via a RentCafe (Yardi) site. Commons at Sylvan Canyon Apartments shows live availability and pricing on the homepage and search listing page. No per-unit days-on-market figures apply to apartment communities, so category is no_days.",
+      "unknowns": "Did not check each of the 10 communities' individual floor-plan pages for specific unit numbers; homepage/search-listing confirms at least this one community is live with pricing."
+    },
+    {
+      "account_id": "61ca9776-d7b7-4d41-9d16-f37da78d1ade",
+      "domain": "hmrproperties.com",
+      "name": "Housing Management Resources, Inc. (HMR)",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "hmrproperties.com's own homepage states: 'Housing Management Resources, Inc. (HMR) has thoughtfully completed the transition of its managed portfolio to new ownership and management partners, with the exception of two remaining properties currently in final transition' (Penns Grove Apartments, Penns Grove NJ and Silver Leaf Apartments, Leominster MA, both also shown as mid-transition). The site's community pages (property-city archives for VA, MD, NC, MA, NJ, NY, ME, NH) returned no live listing grids, and every community brochure found (Cambridge Oaks, Carmel Ridge, Orchard Mews, Whitehall Crossing, Glenwood Hills, Silver Park West) is a static legacy leasing PDF for a property no longer confirmed under HMR's own active management.",
+      "unknowns": "Did not separately check whether Penns Grove Apartments or Silver Leaf Apartments (the two properties 'currently in final transition') have any live availability page of their own, since the site frames both as being handed off rather than actively marketed by HMR."
+    },
+    {
+      "account_id": "61e4c0bf-5848-4170-84fc-88f31f82d71c",
+      "domain": "pbbell.com",
+      "name": "P.B. Bell",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://adelinedowntown.com/floor-plans/",
+      "category": "no_days",
+      "listing": {
+        "name": "Adeline Luxury Living",
+        "address_full": "Phoenix, AZ",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://adelinedowntown.com/floor-plans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Adeline (adelinedowntown.com) is linked from pbbell.com/communities/ as one of P.B. Bell's managed communities; its floor-plans page is live with sortable 'Available' pricing"
+      },
+      "evidence": "pbbell.com is P.B. Bell, an Arizona multifamily developer/manager. Its communities page links to community-specific sites; adelinedowntown.com (Adeline Luxury Living) was checked and its /floor-plans/ page is live with units sortable by 'Available (Low to High / High to Low)'. No per-unit days-on-market figures exist for apartment communities, so category is no_days.",
+      "unknowns": "pbbell.com/communities/ lists additional communities beyond Adeline that were not individually checked; Adeline was the one confirmed live with availability sorting."
+    }
+  ]
+}

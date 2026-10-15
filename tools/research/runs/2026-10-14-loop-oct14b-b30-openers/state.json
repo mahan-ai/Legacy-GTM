@@ -1,0 +1,1569 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-14-loop-oct14b-b30-openers",
+ "label": "loop-oct14b-b30-openers",
+ "started": "2026-10-14T17:37:18Z",
+ "today": "2026-10-14",
+ "source": "tools/planner/runs/2026-10-06-loop-oct14b-b30-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-14-loop-oct14b-b30-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "387602fa-2c8f-41ba-b1dd-e3d90807f20c": {
+   "record_id": "387602fa-2c8f-41ba-b1dd-e3d90807f20c",
+   "account_id": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0",
+   "first_name": "Griffin",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "kmbmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "619 S Johnson St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0",
+     "domain": "kmbmanagement.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; KMB's own /properties/ page lists 619 S Johnson St as an active rental ($1,400/mo, 2-3 bed/2 bath). Mirrors (AffordableHousing.com, Rent., Rentable, HotPads) confirm it is live and attribute it to KMB, but give conflicting/unusable dates: HotPads shows \"Listed Oct 31\" (no year) against an \"updated 19 days ago\" tag, Rent.com shows \"Available Aug 1\" with no year, and two attempted Zillow rental-page fetches for this address both failed to resolve to the correct city (one returned La Grange, NC results; the other timed out), so no verified listed-date or days-on-market figure could be computed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0",
+     "domain": "kmbmanagement.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "619 S Johnson St",
+     "source_url": "https://kmbmanagement.com/properties/",
+     "evidence": "Listed on KMB Property Management's own /properties/ page with rent and bed/bath details; AffordableHousing.com units at the same address are explicitly \"Listed by KMB Property Management\" with KMB's phone number (319) 463-3468. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "19",
+    "31",
+    "319",
+    "400",
+    "463",
+    "619",
+    "3468"
+   ],
+   "body": ""
+  },
+  "c2d6c78a-0bc3-46d4-8ef6-655c2da89399": {
+   "record_id": "c2d6c78a-0bc3-46d4-8ef6-655c2da89399",
+   "account_id": "4f1f2ad7-49bc-46d4-b4d4-bded719ea5df",
+   "first_name": "Dan",
+   "job_title": "Owner/CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rentbottomline.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1840 J Julian Ln A",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4f1f2ad7-49bc-46d4-b4d4-bded719ea5df",
+     "domain": "rentbottomline.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; rentbottomline.com/_system/listings/727/1840-J-Julian-Ln-A-Charlotte-NC-28208-US is Bottom Line's own listing page for a 2bd/2ba condo, confirmed live (\"For Rent\", \"Date Available\" fields present). Zillow's page for this address is \"Off market\" with no rental price history. Two other candidates were checked and excluded for being 70+ days: 528 Billingsley Rd, Charlotte NC 28211 (latest Zillow \"Listed for rent\" 6/15/2026 = 121 days) and 517 Hanover Shore Ln, Raleigh NC 27610 (Zillow fetch timed out twice, could not verify)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4f1f2ad7-49bc-46d4-b4d4-bded719ea5df",
+     "domain": "rentbottomline.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "1840 J Julian Ln A",
+     "source_url": "https://www.rentbottomline.com/_system/listings/727/1840-J-Julian-Ln-A-Charlotte-NC-28208-US",
+     "evidence": "Listing page is on rentbottomline.com's own listings system (_system/listings), branded Bottom Line Property Management, with the firm's own address/phone footer; re-checked live and still showing \"For Rent\" / \"Date Available\". Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "6",
+    "15",
+    "70",
+    "121",
+    "517",
+    "528",
+    "727",
+    "1840",
+    "2026",
+    "27610",
+    "28208",
+    "28211"
+   ],
+   "body": ""
+  },
+  "0c9781cc-64f6-4a6b-81ea-6729d5f090ec": {
+   "record_id": "0c9781cc-64f6-4a6b-81ea-6729d5f090ec",
+   "account_id": "4eb23a4a-b925-4f67-ae3d-53b90ab72007",
+   "first_name": "Angie",
+   "job_title": "Senior Vice President Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "allegiant-carter.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "EOS",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4eb23a4a-b925-4f67-ae3d-53b90ab72007",
+     "domain": "allegiant-carter.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; allegiant-carter.com is a G5-powered apartment-community operator site (Tampa, FL based, per site's G5_STORE_ID). It lists 4 communities, each with its own floor-plans/availability page. EOS (Orlando, FL) floor-plans page at /apartments/fl/orlando/eos/floorplans is live. No per-unit days-on-market figures exist for apartment communities, so category is no_days per the method's apartment-community rule."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4eb23a4a-b925-4f67-ae3d-53b90ab72007",
+     "domain": "allegiant-carter.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "EOS",
+     "source_url": "https://www.allegiant-carter.com/apartments/fl/orlando/eos/floorplans",
+     "evidence": "EOS is listed on allegiant-carter.com's own apartments directory (one of 4 communities: EOS Orlando FL, Foundry Yards Birmingham AL, Liberty Mill Germantown MD, Cypress at McKinney Falls Austin TX); its floor-plans page is live with sortable availability Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "5"
+   ],
+   "body": ""
+  },
+  "0d1c9487-9c1f-43c9-9a33-4556d64eac39": {
+   "record_id": "0d1c9487-9c1f-43c9-9a33-4556d64eac39",
+   "account_id": "2f1d61e7-ad35-4944-b875-a40df295fabb",
+   "first_name": "Colton",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "simplyrent.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "19018 Moynihan Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2f1d61e7-ad35-4944-b875-a40df295fabb",
+     "domain": "simplyrent.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; simplyrent.com/lp-now-leasing lists 19018 Moynihan Drive, Katy, TX 77449 (3 bed/2.5 bath, 1777 sqft, starting $1,950/mo) as a current home on special; Zillow's page for this address (zillow.com/homes/19018-Moynihan-Drive-Katy,-TX-77449_rb/) shows it as \"Off market\" with no rental price-history row, so no Zillow days signal exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2f1d61e7-ad35-4944-b875-a40df295fabb",
+     "domain": "simplyrent.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "19018 Moynihan Drive",
+     "source_url": "https://www.simplyrent.com/lp-now-leasing",
+     "evidence": "Listed on SimplyHome's own \"Homes on Special\" leasing page (simplyrent.com/lp-now-leasing) under its Katy, TX inventory with rent price and specs. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "950",
+    "1777",
+    "19018",
+    "77449"
+   ],
+   "body": ""
+  },
+  "5ee55afb-e80b-4084-a76e-918c8cb74de7": {
+   "record_id": "5ee55afb-e80b-4084-a76e-918c8cb74de7",
+   "account_id": "4f1f2ad7-49bc-46d4-b4d4-bded719ea5df",
+   "first_name": "Jasmine",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "rentbottomline.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1840 J Julian Ln A",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4f1f2ad7-49bc-46d4-b4d4-bded719ea5df",
+     "domain": "rentbottomline.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; rentbottomline.com/_system/listings/727/1840-J-Julian-Ln-A-Charlotte-NC-28208-US is Bottom Line's own listing page for a 2bd/2ba condo, confirmed live (\"For Rent\", \"Date Available\" fields present). Zillow's page for this address is \"Off market\" with no rental price history. Two other candidates were checked and excluded for being 70+ days: 528 Billingsley Rd, Charlotte NC 28211 (latest Zillow \"Listed for rent\" 6/15/2026 = 121 days) and 517 Hanover Shore Ln, Raleigh NC 27610 (Zillow fetch timed out twice, could not verify)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4f1f2ad7-49bc-46d4-b4d4-bded719ea5df",
+     "domain": "rentbottomline.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "1840 J Julian Ln A",
+     "source_url": "https://www.rentbottomline.com/_system/listings/727/1840-J-Julian-Ln-A-Charlotte-NC-28208-US",
+     "evidence": "Listing page is on rentbottomline.com's own listings system (_system/listings), branded Bottom Line Property Management, with the firm's own address/phone footer; re-checked live and still showing \"For Rent\" / \"Date Available\". Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "6",
+    "15",
+    "70",
+    "121",
+    "517",
+    "528",
+    "727",
+    "1840",
+    "2026",
+    "27610",
+    "28208",
+    "28211"
+   ],
+   "body": ""
+  },
+  "6bc750c6-70fc-42ae-ac10-d41a67469927": {
+   "record_id": "6bc750c6-70fc-42ae-ac10-d41a67469927",
+   "account_id": "d2402601-e162-4397-b320-ff6ca94ba182",
+   "first_name": "Sierra",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "fortispm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Eddy at Riverview Landing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d2402601-e162-4397-b320-ff6ca94ba182",
+     "domain": "fortispm.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; fortispm.com/en/communities/ states Fortis \"currently manages over 70 apartment communities... throughout North Carolina, South Carolina, Georgia, Tennessee, Florida, Maryland, Texas, Kentucky, and Alabama\" and lists \"The Eddy at Riverview Landing, Austin, TX\" among them; Fortis is a pure apartment-community operator so no per-unit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d2402601-e162-4397-b320-ff6ca94ba182",
+     "domain": "fortispm.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "The Eddy at Riverview Landing",
+     "source_url": "https://www.fortispm.com/en/communities/",
+     "evidence": "Listed directly on fortispm.com's own communities page under Texas, as a community Fortis manages. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "70"
+   ],
+   "body": ""
+  },
+  "f632a297-2eee-442b-8139-f7f4a9231a0e": {
+   "record_id": "f632a297-2eee-442b-8139-f7f4a9231a0e",
+   "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+   "first_name": "Krystin",
+   "job_title": "Property Manager/Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "irondoormanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Lane Way Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+     "domain": "irondoormanagement.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; IronDoor Management's own /listings page shows ~16 of its own communities (Blacklark, Hillside, Beverly Place, Chelsea, Cimarron, University Digs, The Kapital, Woodlark, Meadowbrook, Skylark Point, Red Point, Notting Hill, Melrose Place, Lane Way, Brentwood, etc.), most marked \"currently LEASING\"; Lane Way Apartments is explicitly \"Now Leasing 1 bedroom units.\" No per-unit days-on-market exists on this page or the RENTCafe feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+     "domain": "irondoormanagement.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "the 1-bed at Lane Way Apartments",
+     "source_url": "https://www.irondoormanagement.com/listings",
+     "evidence": "Listed on IronDoor Management's own /listings page (\"Now Leasing 1 bedroom units\"), matching the same address/unit mix shown on their synced RENTCafe search page at properties.irondoormanagement.com/searchlisting. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "16"
+   ],
+   "body": ""
+  },
+  "1890ad58-d427-4562-8099-4a0d3838c9ee": {
+   "record_id": "1890ad58-d427-4562-8099-4a0d3838c9ee",
+   "account_id": "97ab0ebc-aa39-4543-a521-3ad80eb556d7",
+   "first_name": "Carlissa",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "lsamgmt.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Lancaster",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "97ab0ebc-aa39-4543-a521-3ad80eb556d7",
+     "domain": "lsamgmt.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; LSA Management's own communities directory (lsamgmt.com/communities/) lists Lancaster (3641 Castlerock Drive, Charlotte, NC, Active Adult 55+) with a \"NOW LEASING\" tag; Springhouse Square carries the same tag. No per-unit days-on-market figure exists for either because LSA leases through on-site community offices, not a dated per-address feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "97ab0ebc-aa39-4543-a521-3ad80eb556d7",
+     "domain": "lsamgmt.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Lancaster",
+     "source_url": "https://lsamgmt.com/communities/",
+     "evidence": "Listed on LSA Management's own /communities/ directory page, tagged \"NOW LEASING\", with LSA's community page at /community/lancaster/ confirming the same address/unit mix. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "55",
+    "3641"
+   ],
+   "body": ""
+  },
+  "3c3d148e-295b-4024-b9f0-41c9b125ea68": {
+   "record_id": "3c3d148e-295b-4024-b9f0-41c9b125ea68",
+   "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+   "first_name": "Joshua",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "irondoormanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Lane Way Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+     "domain": "irondoormanagement.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; IronDoor Management's own /listings page shows ~16 of its own communities (Blacklark, Hillside, Beverly Place, Chelsea, Cimarron, University Digs, The Kapital, Woodlark, Meadowbrook, Skylark Point, Red Point, Notting Hill, Melrose Place, Lane Way, Brentwood, etc.), most marked \"currently LEASING\"; Lane Way Apartments is explicitly \"Now Leasing 1 bedroom units.\" No per-unit days-on-market exists on this page or the RENTCafe feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+     "domain": "irondoormanagement.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "the 1-bed at Lane Way Apartments",
+     "source_url": "https://www.irondoormanagement.com/listings",
+     "evidence": "Listed on IronDoor Management's own /listings page (\"Now Leasing 1 bedroom units\"), matching the same address/unit mix shown on their synced RENTCafe search page at properties.irondoormanagement.com/searchlisting. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "16"
+   ],
+   "body": ""
+  },
+  "59d650c9-4f04-42bd-b7e6-baeb92b2ac5b": {
+   "record_id": "59d650c9-4f04-42bd-b7e6-baeb92b2ac5b",
+   "account_id": "4eb23a4a-b925-4f67-ae3d-53b90ab72007",
+   "first_name": "Caitlin",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "allegiant-carter.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "EOS",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4eb23a4a-b925-4f67-ae3d-53b90ab72007",
+     "domain": "allegiant-carter.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; allegiant-carter.com is a G5-powered apartment-community operator site (Tampa, FL based, per site's G5_STORE_ID). It lists 4 communities, each with its own floor-plans/availability page. EOS (Orlando, FL) floor-plans page at /apartments/fl/orlando/eos/floorplans is live. No per-unit days-on-market figures exist for apartment communities, so category is no_days per the method's apartment-community rule."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4eb23a4a-b925-4f67-ae3d-53b90ab72007",
+     "domain": "allegiant-carter.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "EOS",
+     "source_url": "https://www.allegiant-carter.com/apartments/fl/orlando/eos/floorplans",
+     "evidence": "EOS is listed on allegiant-carter.com's own apartments directory (one of 4 communities: EOS Orlando FL, Foundry Yards Birmingham AL, Liberty Mill Germantown MD, Cypress at McKinney Falls Austin TX); its floor-plans page is live with sortable availability Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "5"
+   ],
+   "body": ""
+  },
+  "6026bb38-eec0-4ac4-a766-9c71345cc004": {
+   "record_id": "6026bb38-eec0-4ac4-a766-9c71345cc004",
+   "account_id": "3f377497-8ff0-47ef-8ff9-707590105a44",
+   "first_name": "Beverli",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "reedyandcompany.net",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "5870 Jackson Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3f377497-8ff0-47ef-8ff9-707590105a44",
+     "domain": "reedyandcompany.net",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; reedyandcompany.appfolio.com/listings (Reedy's own feed) lists 5870 Jackson Dr, Horn Lake, MS 38637 as available; Zillow's price history shows the latest \"Listed for rent\" row at 10/13/2026, i.e. 1 day old, which is under the 30-69 day with_days window, so this is reported as no_days per the under-30 rule. Two other checked candidates on the same feed (8310 Craven Rd Bartlett TN, 2910 Elbert Dr Memphis TN, 1331 Appling Rd Cordova TN) were either off-market or also freshly relisted 10/13/2026 (1 day), indicating the firm appears to have done a portfolio-wide relist that day."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3f377497-8ff0-47ef-8ff9-707590105a44",
+     "domain": "reedyandcompany.net",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "5870 Jackson Dr",
+     "source_url": "https://www.zillow.com/homes/5870-Jackson-Dr-Horn-Lake,-MS-38637_rb/",
+     "evidence": "Listed on Reedy & Company's own AppFolio feed (reedyandcompany.appfolio.com/listings), which the firm's rental-properties page and portal links point to. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "13",
+    "30",
+    "69",
+    "1331",
+    "2026",
+    "2910",
+    "5870",
+    "8310",
+    "38637"
+   ],
+   "body": ""
+  },
+  "dd2742c2-ca1a-4c88-a0e9-0243c7941355": {
+   "record_id": "dd2742c2-ca1a-4c88-a0e9-0243c7941355",
+   "account_id": "2f1d61e7-ad35-4944-b875-a40df295fabb",
+   "first_name": "Raquel",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "simplyrent.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "19018 Moynihan Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2f1d61e7-ad35-4944-b875-a40df295fabb",
+     "domain": "simplyrent.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; simplyrent.com/lp-now-leasing lists 19018 Moynihan Drive, Katy, TX 77449 (3 bed/2.5 bath, 1777 sqft, starting $1,950/mo) as a current home on special; Zillow's page for this address (zillow.com/homes/19018-Moynihan-Drive-Katy,-TX-77449_rb/) shows it as \"Off market\" with no rental price-history row, so no Zillow days signal exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2f1d61e7-ad35-4944-b875-a40df295fabb",
+     "domain": "simplyrent.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "19018 Moynihan Drive",
+     "source_url": "https://www.simplyrent.com/lp-now-leasing",
+     "evidence": "Listed on SimplyHome's own \"Homes on Special\" leasing page (simplyrent.com/lp-now-leasing) under its Katy, TX inventory with rent price and specs. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "950",
+    "1777",
+    "19018",
+    "77449"
+   ],
+   "body": ""
+  },
+  "ab938a40-4e02-4f7e-85a6-11d3aa670877": {
+   "record_id": "ab938a40-4e02-4f7e-85a6-11d3aa670877",
+   "account_id": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0",
+   "first_name": "Colten",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "kmbmanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "619 S Johnson St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0",
+     "domain": "kmbmanagement.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; KMB's own /properties/ page lists 619 S Johnson St as an active rental ($1,400/mo, 2-3 bed/2 bath). Mirrors (AffordableHousing.com, Rent., Rentable, HotPads) confirm it is live and attribute it to KMB, but give conflicting/unusable dates: HotPads shows \"Listed Oct 31\" (no year) against an \"updated 19 days ago\" tag, Rent.com shows \"Available Aug 1\" with no year, and two attempted Zillow rental-page fetches for this address both failed to resolve to the correct city (one returned La Grange, NC results; the other timed out), so no verified listed-date or days-on-market figure could be computed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c4ed7ad6-0407-4eb2-8c88-f261bb9309f0",
+     "domain": "kmbmanagement.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "619 S Johnson St",
+     "source_url": "https://kmbmanagement.com/properties/",
+     "evidence": "Listed on KMB Property Management's own /properties/ page with rent and bed/bath details; AffordableHousing.com units at the same address are explicitly \"Listed by KMB Property Management\" with KMB's phone number (319) 463-3468. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "19",
+    "31",
+    "319",
+    "400",
+    "463",
+    "619",
+    "3468"
+   ],
+   "body": ""
+  },
+  "ae0d791c-4bd8-4fcd-8b57-985ab105da62": {
+   "record_id": "ae0d791c-4bd8-4fcd-8b57-985ab105da62",
+   "account_id": "591217aa-bcce-4a9e-858a-47ac45abc7d3",
+   "first_name": "Jenna",
+   "job_title": "Leasing Agent Pittsburgh",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "tcsmgt.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "216 Magill Rd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "591217aa-bcce-4a9e-858a-47ac45abc7d3",
+     "domain": "tcsmgt.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; tcsmgt.com (TCS Property Management, Philadelphia, PA, founded there per site) links directly to tcsmgt.appfolio.com, a 158-listing AppFolio feed spanning PA/NC/AR/GA/MI/AZ single-family rentals. Checked ~18 of the oldest-looking/available-now addresses on Zillow via Exa (budget capped at 6 Exa calls): all had explicit 'Listed for rent' dates of 5-20 days as of 2026-10-14, except several with no Zillow rental page (off-market/for-sale records) or no price history. The oldest dated one found, 216 Magill Rd, Zelienople PA, was listed for rent 2026-09-24 (20 days) per Zillow price history -- under the 30-day with_days threshold, so recorded as no_days (a live, attributed listing with no qualifying days signal)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "591217aa-bcce-4a9e-858a-47ac45abc7d3",
+     "domain": "tcsmgt.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "216 Magill Rd",
+     "source_url": "https://www.zillow.com/homes/216-Magill-Road-Zelienople,-PA-16063_rb/",
+     "evidence": "Address appears as a listing-item on tcsmgt.appfolio.com/listings, which is linked directly from tcsmgt.com (rental application and tenant/owner portal links point to tcsmgt.appfolio.com) Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "5",
+    "6",
+    "09",
+    "10",
+    "14",
+    "18",
+    "20",
+    "24",
+    "30",
+    "158",
+    "216",
+    "2026"
+   ],
+   "body": ""
+  },
+  "16e57b85-4bf6-4fba-a984-d57ab91b9d86": {
+   "record_id": "16e57b85-4bf6-4fba-a984-d57ab91b9d86",
+   "account_id": "61e4c0bf-5848-4170-84fc-88f31f82d71c",
+   "first_name": "Phil",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "pbbell.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Adeline Luxury Living",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "61e4c0bf-5848-4170-84fc-88f31f82d71c",
+     "domain": "pbbell.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; pbbell.com is P.B. Bell, an Arizona multifamily developer/manager. Its communities page links to community-specific sites; adelinedowntown.com (Adeline Luxury Living) was checked and its /floor-plans/ page is live with units sortable by 'Available (Low to High / High to Low)'. No per-unit days-on-market figures exist for apartment communities, so category is no_days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "61e4c0bf-5848-4170-84fc-88f31f82d71c",
+     "domain": "pbbell.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Adeline Luxury Living",
+     "source_url": "https://adelinedowntown.com/floor-plans/",
+     "evidence": "Adeline (adelinedowntown.com) is linked from pbbell.com/communities/ as one of P.B. Bell's managed communities; its floor-plans page is live with sortable 'Available' pricing Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [],
+   "body": ""
+  },
+  "0a8e7269-7fff-4565-9261-f5867646f56b": {
+   "record_id": "0a8e7269-7fff-4565-9261-f5867646f56b",
+   "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+   "first_name": "Jessica",
+   "job_title": "Regional Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "peak-management.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Solstice Morningside Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+     "domain": "peak-management.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; peak-management.com itself (homepage, about-us, careers) has no public \"find an apartment\"/availability page; its official Apartments.com PMC portfolio page (26 communities, 6,956 units across GA/IL/KS/KY/MI) lists Solstice Morningside Apartments with current pricing, confirming an open apartment-community operation with no per-unit days data."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+     "domain": "peak-management.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Solstice Morningside Apartments",
+     "source_url": "https://www.apartments.com/pmc/peak-management/yreplpv/",
+     "evidence": "Listed on Peak Management's official Apartments.com property-management-company portfolio page, which attributes the community and its current Studio-2BR pricing ($1,245-$2,435) directly to Peak Management. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "26",
+    "245",
+    "435",
+    "956"
+   ],
+   "body": ""
+  },
+  "530a6cbc-2c4b-47ae-a816-0999deb694ac": {
+   "record_id": "530a6cbc-2c4b-47ae-a816-0999deb694ac",
+   "account_id": "44290812-273b-4dcb-ade6-f8de299d54a2",
+   "first_name": "Michael",
+   "job_title": "Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "stonemarkmanagementllc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Rey on Reynolds",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "44290812-273b-4dcb-ade6-f8de299d54a2",
+     "domain": "stonemarkmanagementllc.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Stonemark's homepage links to The Rey on Reynolds (thereyapartments.com), titled \"Duluth, GA Luxury Apartments in Gwinnett County | The Rey on Reynolds\"; Stonemark is an apartment-community operator, so no per-unit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "44290812-273b-4dcb-ade6-f8de299d54a2",
+     "domain": "stonemarkmanagementllc.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "The Rey on Reynolds",
+     "source_url": "https://www.thereyapartments.com/the-rey-on-reynolds-duluth-ga/",
+     "evidence": "stonemarkmanagementllc.com's own homepage links directly to thereyapartments.com/the-rey-on-reynolds-duluth-ga/ as one of its managed properties. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [],
+   "body": ""
+  },
+  "dbd09414-96ec-467a-ab43-ff684c5423fe": {
+   "record_id": "dbd09414-96ec-467a-ab43-ff684c5423fe",
+   "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+   "first_name": "Bob",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "peak-management.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Solstice Morningside Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+     "domain": "peak-management.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; peak-management.com itself (homepage, about-us, careers) has no public \"find an apartment\"/availability page; its official Apartments.com PMC portfolio page (26 communities, 6,956 units across GA/IL/KS/KY/MI) lists Solstice Morningside Apartments with current pricing, confirming an open apartment-community operation with no per-unit days data."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+     "domain": "peak-management.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Solstice Morningside Apartments",
+     "source_url": "https://www.apartments.com/pmc/peak-management/yreplpv/",
+     "evidence": "Listed on Peak Management's official Apartments.com property-management-company portfolio page, which attributes the community and its current Studio-2BR pricing ($1,245-$2,435) directly to Peak Management. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "26",
+    "245",
+    "435",
+    "956"
+   ],
+   "body": ""
+  },
+  "08fdfa67-7bc0-4e17-b357-8685e1838fb9": {
+   "record_id": "08fdfa67-7bc0-4e17-b357-8685e1838fb9",
+   "account_id": "d2402601-e162-4397-b320-ff6ca94ba182",
+   "first_name": "Chris",
+   "job_title": "VICE PRESIDENT OF MULTIFAMILY OPERATIONS",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "fortispm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Eddy at Riverview Landing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d2402601-e162-4397-b320-ff6ca94ba182",
+     "domain": "fortispm.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; fortispm.com/en/communities/ states Fortis \"currently manages over 70 apartment communities... throughout North Carolina, South Carolina, Georgia, Tennessee, Florida, Maryland, Texas, Kentucky, and Alabama\" and lists \"The Eddy at Riverview Landing, Austin, TX\" among them; Fortis is a pure apartment-community operator so no per-unit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d2402601-e162-4397-b320-ff6ca94ba182",
+     "domain": "fortispm.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "The Eddy at Riverview Landing",
+     "source_url": "https://www.fortispm.com/en/communities/",
+     "evidence": "Listed directly on fortispm.com's own communities page under Texas, as a community Fortis manages. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "70"
+   ],
+   "body": ""
+  },
+  "1638a981-92ee-456c-8363-f767af8ece49": {
+   "record_id": "1638a981-92ee-456c-8363-f767af8ece49",
+   "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+   "first_name": "Erin",
+   "job_title": "Vice President Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "peak-management.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Solstice Morningside Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+     "domain": "peak-management.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; peak-management.com itself (homepage, about-us, careers) has no public \"find an apartment\"/availability page; its official Apartments.com PMC portfolio page (26 communities, 6,956 units across GA/IL/KS/KY/MI) lists Solstice Morningside Apartments with current pricing, confirming an open apartment-community operation with no per-unit days data."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c0851902-3be1-4d17-97fb-3ce892bb53a3",
+     "domain": "peak-management.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Solstice Morningside Apartments",
+     "source_url": "https://www.apartments.com/pmc/peak-management/yreplpv/",
+     "evidence": "Listed on Peak Management's official Apartments.com property-management-company portfolio page, which attributes the community and its current Studio-2BR pricing ($1,245-$2,435) directly to Peak Management. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "26",
+    "245",
+    "435",
+    "956"
+   ],
+   "body": ""
+  },
+  "5cea158a-f656-4729-ba85-83b235c51ea1": {
+   "record_id": "5cea158a-f656-4729-ba85-83b235c51ea1",
+   "account_id": "44290812-273b-4dcb-ade6-f8de299d54a2",
+   "first_name": "Carolina",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "stonemarkmanagementllc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "The Rey on Reynolds",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "44290812-273b-4dcb-ade6-f8de299d54a2",
+     "domain": "stonemarkmanagementllc.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Stonemark's homepage links to The Rey on Reynolds (thereyapartments.com), titled \"Duluth, GA Luxury Apartments in Gwinnett County | The Rey on Reynolds\"; Stonemark is an apartment-community operator, so no per-unit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "44290812-273b-4dcb-ade6-f8de299d54a2",
+     "domain": "stonemarkmanagementllc.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "The Rey on Reynolds",
+     "source_url": "https://www.thereyapartments.com/the-rey-on-reynolds-duluth-ga/",
+     "evidence": "stonemarkmanagementllc.com's own homepage links directly to thereyapartments.com/the-rey-on-reynolds-duluth-ga/ as one of its managed properties. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [],
+   "body": ""
+  },
+  "08ead29e-bcf0-47dc-ba32-71ef61e23bc2": {
+   "record_id": "08ead29e-bcf0-47dc-ba32-71ef61e23bc2",
+   "account_id": "2f1d61e7-ad35-4944-b875-a40df295fabb",
+   "first_name": "Sam",
+   "job_title": "Director of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "simplyrent.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "19018 Moynihan Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2f1d61e7-ad35-4944-b875-a40df295fabb",
+     "domain": "simplyrent.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; simplyrent.com/lp-now-leasing lists 19018 Moynihan Drive, Katy, TX 77449 (3 bed/2.5 bath, 1777 sqft, starting $1,950/mo) as a current home on special; Zillow's page for this address (zillow.com/homes/19018-Moynihan-Drive-Katy,-TX-77449_rb/) shows it as \"Off market\" with no rental price-history row, so no Zillow days signal exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2f1d61e7-ad35-4944-b875-a40df295fabb",
+     "domain": "simplyrent.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "19018 Moynihan Drive",
+     "source_url": "https://www.simplyrent.com/lp-now-leasing",
+     "evidence": "Listed on SimplyHome's own \"Homes on Special\" leasing page (simplyrent.com/lp-now-leasing) under its Katy, TX inventory with rent price and specs. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "950",
+    "1777",
+    "19018",
+    "77449"
+   ],
+   "body": ""
+  },
+  "8200a15e-b02c-42bc-a0de-321724006d72": {
+   "record_id": "8200a15e-b02c-42bc-a0de-321724006d72",
+   "account_id": "591217aa-bcce-4a9e-858a-47ac45abc7d3",
+   "first_name": "Alex",
+   "job_title": "Director of Leasing and Sales",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "tcsmgt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "216 Magill Rd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "591217aa-bcce-4a9e-858a-47ac45abc7d3",
+     "domain": "tcsmgt.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; tcsmgt.com (TCS Property Management, Philadelphia, PA, founded there per site) links directly to tcsmgt.appfolio.com, a 158-listing AppFolio feed spanning PA/NC/AR/GA/MI/AZ single-family rentals. Checked ~18 of the oldest-looking/available-now addresses on Zillow via Exa (budget capped at 6 Exa calls): all had explicit 'Listed for rent' dates of 5-20 days as of 2026-10-14, except several with no Zillow rental page (off-market/for-sale records) or no price history. The oldest dated one found, 216 Magill Rd, Zelienople PA, was listed for rent 2026-09-24 (20 days) per Zillow price history -- under the 30-day with_days threshold, so recorded as no_days (a live, attributed listing with no qualifying days signal)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "591217aa-bcce-4a9e-858a-47ac45abc7d3",
+     "domain": "tcsmgt.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "216 Magill Rd",
+     "source_url": "https://www.zillow.com/homes/216-Magill-Road-Zelienople,-PA-16063_rb/",
+     "evidence": "Address appears as a listing-item on tcsmgt.appfolio.com/listings, which is linked directly from tcsmgt.com (rental application and tenant/owner portal links point to tcsmgt.appfolio.com) Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "5",
+    "6",
+    "09",
+    "10",
+    "14",
+    "18",
+    "20",
+    "24",
+    "30",
+    "158",
+    "216",
+    "2026"
+   ],
+   "body": ""
+  },
+  "6751fb0a-28f8-48e6-9a02-67453fd11947": {
+   "record_id": "6751fb0a-28f8-48e6-9a02-67453fd11947",
+   "account_id": "97ab0ebc-aa39-4543-a521-3ad80eb556d7",
+   "first_name": "Beverly",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "lsamgmt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Lancaster",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "97ab0ebc-aa39-4543-a521-3ad80eb556d7",
+     "domain": "lsamgmt.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; LSA Management's own communities directory (lsamgmt.com/communities/) lists Lancaster (3641 Castlerock Drive, Charlotte, NC, Active Adult 55+) with a \"NOW LEASING\" tag; Springhouse Square carries the same tag. No per-unit days-on-market figure exists for either because LSA leases through on-site community offices, not a dated per-address feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "97ab0ebc-aa39-4543-a521-3ad80eb556d7",
+     "domain": "lsamgmt.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Lancaster",
+     "source_url": "https://lsamgmt.com/communities/",
+     "evidence": "Listed on LSA Management's own /communities/ directory page, tagged \"NOW LEASING\", with LSA's community page at /community/lancaster/ confirming the same address/unit mix. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "55",
+    "3641"
+   ],
+   "body": ""
+  },
+  "6c7fd824-4dc1-4cf5-9f68-b3fac55ed177": {
+   "record_id": "6c7fd824-4dc1-4cf5-9f68-b3fac55ed177",
+   "account_id": "d47ebbbb-489a-44b7-8cf9-676ac0101abb",
+   "first_name": "Samuel",
+   "job_title": "Director of Internal Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "nestpm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "2724 Wayne Ave - 2724-2",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d47ebbbb-489a-44b7-8cf9-676ac0101abb",
+     "domain": "nestpm.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; nestmanagement.appfolio.com/listings/listings (Nest's own AppFolio feed, confirmed live) shows a 1-bedroom apartment at 2724 Wayne Ave - 2724-2, Iowa City, IA 52240, Available Now; Zillow's page for this address (zillow.com/homes/2724-Wayne-Ave-Iowa-City,-IA-52240_rb/) shows it as \"Off market\" with no rental price-history row, so no dated days signal exists. A second candidate, 5 Buena Dr, Iowa City IA 52245, was checked on Zillow and found to be at 82 days (latest \"Listed for rent\" 7/24/2026), over the 70-day cutoff, so it was excluded."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d47ebbbb-489a-44b7-8cf9-676ac0101abb",
+     "domain": "nestpm.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "2724 Wayne Ave - 2724-2",
+     "source_url": "https://nestmanagement.appfolio.com/listings/listings",
+     "evidence": "Listed on Nest Property Management's own AppFolio feed (nestmanagement.appfolio.com/listings/listings), the same tenant the nestpm.com site links to for rentals. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "7",
+    "24",
+    "70",
+    "82",
+    "2026",
+    "2724",
+    "52240",
+    "52245"
+   ],
+   "body": ""
+  },
+  "5198f415-8b88-4b69-9fea-8448e3dd9aa3": {
+   "record_id": "5198f415-8b88-4b69-9fea-8448e3dd9aa3",
+   "account_id": "2f5559c0-4400-430d-ba3f-04bd2f06e65e",
+   "first_name": "Miki",
+   "job_title": "CFO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "samapartments.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Turnberry Place",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2f5559c0-4400-430d-ba3f-04bd2f06e65e",
+     "domain": "samapartments.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; samapartments.com homepage lists Turnberry Place among its managed communities (resident-portal link), and turnberryplaceapartments.com confirms it as \"Turnberry Place - Apartments in Baton Rouge, LA 70810\" with floor plans shown; SAM is a pure apartment-community operator so no per-unit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2f5559c0-4400-430d-ba3f-04bd2f06e65e",
+     "domain": "samapartments.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "Turnberry Place",
+     "source_url": "https://www.turnberryplaceapartments.com",
+     "evidence": "samapartments.com's own homepage links to turnberryplaceapartments.com's resident portal as one of SAM's managed communities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "70810"
+   ],
+   "body": ""
+  },
+  "05371d18-0e0b-4614-99ae-7db7f7751f4b": {
+   "record_id": "05371d18-0e0b-4614-99ae-7db7f7751f4b",
+   "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+   "first_name": "Chandara",
+   "job_title": "Chief Administrative Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "irondoormanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Lane Way Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+     "domain": "irondoormanagement.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; IronDoor Management's own /listings page shows ~16 of its own communities (Blacklark, Hillside, Beverly Place, Chelsea, Cimarron, University Digs, The Kapital, Woodlark, Meadowbrook, Skylark Point, Red Point, Notting Hill, Melrose Place, Lane Way, Brentwood, etc.), most marked \"currently LEASING\"; Lane Way Apartments is explicitly \"Now Leasing 1 bedroom units.\" No per-unit days-on-market exists on this page or the RENTCafe feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "5ed28f72-8bda-4980-a4bf-e595757b9b2b",
+     "domain": "irondoormanagement.com",
+     "found_at": "2026-10-14",
+     "expires_at": "2026-10-16",
+     "name": "listing_name",
+     "value": "the 1-bed at Lane Way Apartments",
+     "source_url": "https://www.irondoormanagement.com/listings",
+     "evidence": "Listed on IronDoor Management's own /listings page (\"Now Leasing 1 bedroom units\"), matching the same address/unit mix shown on their synced RENTCafe search page at properties.irondoormanagement.com/searchlisting. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "16"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "387602fa-2c8f-41ba-b1dd-e3d90807f20c",
+    "c2d6c78a-0bc3-46d4-8ef6-655c2da89399",
+    "0c9781cc-64f6-4a6b-81ea-6729d5f090ec",
+    "0d1c9487-9c1f-43c9-9a33-4556d64eac39",
+    "5ee55afb-e80b-4084-a76e-918c8cb74de7",
+    "6bc750c6-70fc-42ae-ac10-d41a67469927",
+    "f632a297-2eee-442b-8139-f7f4a9231a0e",
+    "1890ad58-d427-4562-8099-4a0d3838c9ee",
+    "3c3d148e-295b-4024-b9f0-41c9b125ea68",
+    "59d650c9-4f04-42bd-b7e6-baeb92b2ac5b"
+   ],
+   [
+    "6026bb38-eec0-4ac4-a766-9c71345cc004",
+    "dd2742c2-ca1a-4c88-a0e9-0243c7941355",
+    "ab938a40-4e02-4f7e-85a6-11d3aa670877",
+    "ae0d791c-4bd8-4fcd-8b57-985ab105da62",
+    "16e57b85-4bf6-4fba-a984-d57ab91b9d86",
+    "0a8e7269-7fff-4565-9261-f5867646f56b",
+    "530a6cbc-2c4b-47ae-a816-0999deb694ac",
+    "dbd09414-96ec-467a-ab43-ff684c5423fe",
+    "08fdfa67-7bc0-4e17-b357-8685e1838fb9",
+    "1638a981-92ee-456c-8363-f767af8ece49"
+   ],
+   [
+    "5cea158a-f656-4729-ba85-83b235c51ea1",
+    "08ead29e-bcf0-47dc-ba32-71ef61e23bc2",
+    "8200a15e-b02c-42bc-a0de-321724006d72",
+    "6751fb0a-28f8-48e6-9a02-67453fd11947",
+    "6c7fd824-4dc1-4cf5-9f68-b3fac55ed177",
+    "5198f415-8b88-4b69-9fea-8448e3dd9aa3",
+    "05371d18-0e0b-4614-99ae-7db7f7751f4b"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "5f5ce70f-e4d6-4c6c-b494-67823a31d1f5",
+   "reason": "openers:held",
+   "detail": "row 2 (costelloco.com): pick is held"
+  },
+  {
+   "id": "a0b1b112-970d-40ae-aa85-cd808022397c",
+   "reason": "openers:held",
+   "detail": "row 3 (solorealty.com): pick is held"
+  },
+  {
+   "id": "1cf92e6c-a341-4243-a865-8e8adb005210",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (allegiant-carter.com): lane content"
+  },
+  {
+   "id": "3b601ab6-3315-4b33-be36-67b7390a0e31",
+   "reason": "openers:not_sales",
+   "detail": "row 12 (samapartments.com): lane content"
+  },
+  {
+   "id": "ab3f6daf-6088-4110-b7dc-35ea2fca7f21",
+   "reason": "openers:not_sales",
+   "detail": "row 16 (pbbell.com): lane content"
+  },
+  {
+   "id": "7e135916-09f6-47e4-a1f2-58be846e806e",
+   "reason": "openers:no_email",
+   "detail": "row 18 (stonemarkmanagementllc.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "a01923a5-5ce7-4d58-a1d3-879f5091a50d",
+   "reason": "openers:not_sales",
+   "detail": "row 19 (tandemprop.com): lane content"
+  },
+  {
+   "id": "f14d4fb6-a984-45bb-a63f-5f39cecef0e4",
+   "reason": "openers:not_sales",
+   "detail": "row 22 (randpropertymanagement.com): lane content"
+  },
+  {
+   "id": "6ad20b25-485c-4fda-b326-d73df0def084",
+   "reason": "openers:not_sales",
+   "detail": "row 24 (lsamgmt.com): lane content"
+  },
+  {
+   "id": "f1fde723-2503-48a3-9977-29e6ae7d9d73",
+   "reason": "openers:no_email",
+   "detail": "row 26 (fortispm.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "11d111d3-f5b6-40ea-b322-c906095bd64e",
+   "reason": "openers:held",
+   "detail": "row 28 (tcsmgt.com): pick is held"
+  },
+  {
+   "id": "43e39041-570b-4e26-97ee-fa85e38625dc",
+   "reason": "openers:held",
+   "detail": "row 29 (allegiant-carter.com): pick is held"
+  },
+  {
+   "id": "5ae7609c-8323-4d41-ba99-fdd35b2b2ff4",
+   "reason": "openers:not_sales",
+   "detail": "row 30 (hmrproperties.com): lane content"
+  },
+  {
+   "id": "e0239044-4175-4524-a9e6-4426c5722f9b",
+   "reason": "openers:not_sales",
+   "detail": "row 35 (solorealty.com): lane content"
+  },
+  {
+   "id": "4b617b90-69ed-4138-8f47-c07227463eb4",
+   "reason": "openers:held",
+   "detail": "row 36 (tandemprop.com): pick is held"
+  },
+  {
+   "id": "2079a3e0-aeb9-4274-9002-3737f1655199",
+   "reason": "openers:held",
+   "detail": "row 37 (randpropertymanagement.com): pick is held"
+  },
+  {
+   "id": "03bb9165-b95d-403e-ab57-ed6bfa87fe29",
+   "reason": "openers:not_sales",
+   "detail": "row 41 (peregrinepm.com): lane content"
+  },
+  {
+   "id": "0ffd8343-9cfb-43e5-a6bb-26c15209e4e7",
+   "reason": "openers:held",
+   "detail": "row 42 (starhousing.org.uk): pick is held"
+  },
+  {
+   "id": "47a217bc-f199-43e4-ba29-541caf9db3c8",
+   "reason": "openers:not_sales",
+   "detail": "row 46 (farnsworthaz.com): lane content"
+  }
+ ],
+ "ingested_at": "2026-10-14T17:51:23Z"
+}

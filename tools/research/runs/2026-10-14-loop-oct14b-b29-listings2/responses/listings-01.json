@@ -1,0 +1,27 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "ffd8cda4-e0d7-4a74-b955-b6a6b9655b1a",
+      "domain": "summitapm.com",
+      "name": "Summit Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://sentinelpeakcp.com/portfolio/",
+      "category": "no_days",
+      "listing": {
+        "name": "Carrara at Cypress Creek",
+        "address_full": "4603 Cypresswood Dr, Spring, TX 77379",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/sentinel-peak-capital-partners/qyfh91w/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Carrara at Cypress Creek appears on Sentinel Peak Capital Partners' own portfolio page (sentinelpeakcp.com/portfolio/) — Sentinel Peak is Summit Property Management's parent/owner-operator per summitapm.com's team page and the 2025-06-03 PR Newswire release (\"Summit operates as the management division of Sentinel Peak Capital Partners\") — and is confirmed currently leasing (1-2 Beds, $944-$1,460) on the Sentinel Peak Capital Partners PMC page on Apartments.com."
+      },
+      "evidence": "summitapm.com is a G5-built corporate site for Summit Property Management, an apartment-community operator (nearly 45 properties, ~11,000 units across Dallas/Arlington/Fort Worth/Houston/San Antonio per summitapm.com homepage and /find-a-home); it is the management arm of Sentinel Peak Capital Partners. No per-unit address listings exist on summitapm.com itself (it is a marketing site, not a per-address feed), consistent with an apartment-community operator. Carrara at Cypress Creek is named on Sentinel Peak's own portfolio page and shows live 1-2 bed availability at $944-$1,460/mo on the Sentinel Peak Capital Partners PMC aggregation page on Apartments.com, which sources directly from the company's active listings.",
+      "unknowns": "summitapm.com's own /find-a-home page is JS-rendered (G5 CMS) and did not return individual property names or availability through a text fetch, so feed_url points to the Sentinel Peak Capital Partners portfolio page (same ownership group) and the Apartments.com PMC aggregation page instead of a per-community page directly on summitapm.com. No specific unit/floor-plan or days-on-market figure was found for Carrara at Cypress Creek or any other Summit/Sentinel Peak community; per apartment-community rules, no per-unit days signal is expected."
+    }
+  ]
+}

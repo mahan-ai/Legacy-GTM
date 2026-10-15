@@ -1,0 +1,95 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "f7fc3106-3bcf-4bd2-91c8-cf9865c2500b",
+      "domain": "parmco.com",
+      "name": "Parmenter Realty Partners",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "parmco.com/about-us and /asset-management describe Parmenter Realty Partners as an institutional investment, management and development firm that owns and operates high-quality OFFICE properties only (e.g. The Tower at Cityplace in Dallas, Rocky Point Centre in Tampa) across major U.S. markets. No residential rental listings of any kind were found on the firm's own site.",
+      "unknowns": "Did not check every regional office page; firm is explicitly commercial-office-only so a residential rental feed is very unlikely to exist."
+    },
+    {
+      "account_id": "f84afa48-78e1-4bfd-bb80-4f0908b85d95",
+      "domain": "htgf.com",
+      "name": "Housing Trust Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "htgf.com describes HTG as 'a national developer of luxury market-rate, workforce, and affordable multifamily housing' with 70+ communities. Each community (e.g. Princeton Grove, Normandy Cove) leases through its own separate community-branded domain (e.g. princetongrovehtgm.com) or local operating partner, not through htgf.com itself, and several are still under construction. apartments.com lists 10 HTG-portfolio communities with pricing, but that is a third-party aggregator, not HTG's own feed, so it cannot be used for attribution.",
+      "unknowns": "Could not find a live-availability feed published directly on htgf.com; HTG functions as a developer/owner whose communities are leased via separate branded sites, which is the home-builder/developer exclusion case."
+    },
+    {
+      "account_id": "f93718e3-0b7d-4e70-b51b-63deb14dab44",
+      "domain": "groupfox.com",
+      "name": "Group Fox Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://axis.groupfox.com/floorplans/one-bedroom-loft",
+      "category": "no_days",
+      "listing": {
+        "name": "the one-bedroom loft at Axis Apartments and Lofts",
+        "address_full": "Axis Apartments and Lofts, Chicago, IL",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://axis.groupfox.com/floorplans/one-bedroom-loft",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "axis.groupfox.com is a subdomain of groupfox.com, Group Fox Management's own site (groupfox.com lists Chicago apartment communities it manages); the floorplan page shows apartment #4480702 as currently 'Available' for rent."
+      },
+      "evidence": "groupfox.com's homepage and /chicago-homes-for-rent describe Group Fox as a Chicago apartment property manager. axis.groupfox.com/floorplans/one-bedroom-loft lists apartment #4480702 at $2,875/mo marked 'Available' today (checked 2026-10-14).",
+      "unknowns": "No per-unit listed/days-on-market data exists for apartment-community leasing (units are leased via the community's own floorplan pages, not Zillow/MLS), so no days figure applies per the apartment-community rule."
+    },
+    {
+      "account_id": "f9f1114c-4f11-4816-9b67-4c44022b167a",
+      "domain": "denizenmanagement.com",
+      "name": "Denizen Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://cincinnati580.com/browse-floor-plans/",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at AT580 Apartments",
+        "address_full": "580 Walnut St, Cincinnati, OH 45202",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/cincinnati-oh/at580-apartments/5Yy5KX/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "AT580 (580 Walnut St, Cincinnati, OH) is listed as a Denizen Management property on denizenmanagement.com/properties ('At580, 580 Walnut St. Cincinnati, OH 45202, (513) 233-0580'); its own leasing site cincinnati580.com and a Zillow apartments page both show currently available studio/1BR/2BR units."
+      },
+      "evidence": "denizenmanagement.com/properties lists 'At580 - 580 Walnut St. Cincinnati, OH 45202' among its Ohio/Indiana/Nebraska multifamily portfolio. cincinnati580.com/browse-floor-plans shows live floor plans (e.g. Cava I studio, 671 sqft) and Zillow's AT580 apartments page shows 11+ units available now, including a Cava-size studio Unit 719 available now.",
+      "unknowns": "No per-unit listed-date/days-on-market signal exists for this apartment-community operator, consistent with the apartment-community no_days rule; did not verify every one of Denizen's ~14 communities, used the first one with a confirmed live availability page."
+    },
+    {
+      "account_id": "fb1e8772-acdb-4b31-8062-0fa1a3d496cb",
+      "domain": "bridgetowergp.com",
+      "name": "Bridge Tower Properties",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://bridgetowergp.com/home-search/central-tx/",
+      "category": "no_days",
+      "listing": {
+        "name": "622 Iron Forge Lane",
+        "address_full": "622 Iron Forge Lane, Temple, TX 76502",
+        "days": 18,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-26",
+        "source_url": "https://www.zillow.com/homes/622-Iron-Forge-Lane-Temple,-TX-76502_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "622 Iron Forge Lane, Temple TX is on bridgetowergp.com's own Central Texas home-search page ($2,130 rent, Available NOW) and the Zillow rental listing's description matches Bridge Tower's exact boilerplate ('Monthly Lifestyle Fee... Bridge Tower Properties does not lease homes through Craigslist...')."
+      },
+      "evidence": "bridgetowergp.com/home-search/central-tx/ lists single-family build-to-rent homes managed by Bridge Tower Properties in Temple, TX. Zillow's rental listing for 622 Iron Forge Ln shows Price history: '9/26/2026 Listed for rent $2,130' (checked 2026-10-14), giving 18 days on market, which is under the 30-69 day window so no days figure is usable.",
+      "unknowns": "Checked 4 of Bridge Tower's ~12+ Central TX/McKinney addresses on Zillow; 7421 Escarpment Dr and 503 Hayfield Ln resolved to for-sale/off-market Zillow pages (no rental listing), and 301 E Lamar St Unit 9/18 (McKinney) and 529 Thistle Brook Dr timed out, so an older (30-69 day) listing may exist among the unchecked addresses but was not found within budget."
+    }
+  ]
+}

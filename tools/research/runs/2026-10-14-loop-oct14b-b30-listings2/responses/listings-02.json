@@ -1,0 +1,17 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "4f6ce70c-e4f7-4eee-8af4-2f9108c4cdab",
+      "domain": "solorealty.com",
+      "name": "Solo Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://www.solorealty.com/rent/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Solo Real Estate's own feed at solorealty.com/rent/ (as of 2026-10-14) lists exactly 3 live residential rentals, each individually attributed to Solo via its /property/ page (agent Alejandro 'Alex' Franqui, Solo Real Estate, Inc.). All three are 70+ days old: 1911 S Lambert St, Philadelphia, PA 19145 - Zillow price history (https://www.zillow.com/homes/1911-S-Lambert-St-Philadelphia,-PA-19145_rb/) shows latest 'Listed for rent' 7/29/2026 = 77 days. 2427 E Allegheny Ave #2, Philadelphia, PA 19134 - Zillow (https://www.zillow.com/homes/2427-E-Allegheny-Ave-APT-2-Philadelphia,-PA-19134_rb/) shows latest 'Listed for rent' 7/27/2026 = 79 days. 1920 N 7th St #2, Philadelphia, PA 19122 - Zillow's price history (https://www.zillow.com/homes/1920-N-7th-St-APT-2-Philadelphia,-PA-19122_rb/) was truncated behind a 'Show more' and did not surface a 'Listed for rent' row within the fetch, but Compass's MLS mirror (https://www.compass.com/homedetails/1920-N-7th-St-Unit-2-Philadelphia-PA-19122/1O7BX0_pid/) and HotPads (https://hotpads.com/1920-n-7th-st-philadelphia-pa-19122-snrf3a/2/pad) both state it 'was listed on June 10, 2026 by Solo Real Estate, Inc.' = 126 days. No other listing (per-address or otherwise) of Solo's own was found live; their site has no separate apartment-community or commercial feed.",
+      "unknowns": "Zillow's own price-history table for 1920 N 7th St #2 was cut off by a client-side 'Show more' control before reaching its own 'Listed for rent' row, so that address's days figure (126) rests on the Compass/HotPads list-date corroboration rather than a direct Zillow row; the underlying MLS # (PAPH2624840) and address match confirm it is the same listing. All three addresses are well past the 70-day cutoff, so none qualifies regardless of the small residual uncertainty on the exact day count for the third."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "2e1625e9-41bd-4b8e-a689-d3d7cc955007",
+      "domain": "atcdevelopment.com",
+      "name": "ATC Development",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.liveattheaugustan.com/floorplans",
+      "category": "no_days",
+      "listing": {
+        "name": "the Soul Studio floor plan at The Augustan",
+        "address_full": "1150 Greene St, Augusta, GA 30901",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.liveattheaugustan.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Augustan is ATC Development's own community in Augusta, GA (ATC built and hosts its grand opening per theaugustapress.com, and ATC's atcdevelopment.com lists it among its featured properties); liveattheaugustan.com is the community's own leasing site showing live floor plan availability."
+      },
+      "evidence": "atcdevelopment.com is an apartment-community operator (multifamily housing in the Augusta, GA / CSRA area) whose own community sites, e.g. liveattheaugustan.com/floorplans for The Augustan (1150 Greene St), show live studio/1BR/2BR floor plans with availability dates today (2026-10-14); no per-unit days-on-market figure exists for a community operator.",
+      "unknowns": "Could not confirm which exact unit within the Soul Studio floor plan is open today versus other floor plans (River Roost, Riverwalk Retreat, etc.) also shown as available on the same page; no per-unit days signal exists for apartment communities."
+    },
+    {
+      "account_id": "fbdda566-a237-46c5-adda-f0d0b2464e26",
+      "domain": "richfieldcorp.com",
+      "name": "Richfield Real Estate Corporation",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.porticoatwest8.com/apartments/tx/houston/floor-plans",
+      "category": "no_days",
+      "listing": {
+        "name": "the Lisbon studio at Portico at West 8",
+        "address_full": "3003 Seagler Rd, Houston, TX 77042",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.porticoatwest8.com/apartments/tx/houston/floor-plans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Portico at West 8's own site lists its leasing contact as porticoatwest8@richfieldcorp.com, and har.com's listing for the community directs inquiries to 'Richfield Real Estate' at the same phone number given on porticoatwest8.com; the floor-plans page is the community's own feed."
+      },
+      "evidence": "Richfield Real Estate Corporation is a Houston multifamily investment/management company; its community Portico at West 8 (3003 Seagler Rd) runs its own leasing site porticoatwest8.com, whose floor-plans page shows live studio/1BR/2BR availability today; Richfield itself (richfieldcorp.com) does not run a per-unit rental search of its own.",
+      "unknowns": "Richfield's portfolio also spans Utah, California and Wyoming per richfieldcorp.com, but no other community site beyond Portico at West 8 was confirmed as Richfield's own live feed within the call budget; no per-unit days signal exists for apartment communities."
+    },
+    {
+      "account_id": "fc4e8e9c-bfd4-409f-b701-86503a0b203b",
+      "domain": "impactpropertymgmt.com",
+      "name": "Impact Property Management",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://impactpropertymgmt.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "415 1st St #101",
+        "address_full": "415 1st St Apt 101, Snohomish, WA 98290",
+        "days": 51,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-24",
+        "source_url": "https://www.zillow.com/homes/415-First-St-Unit-101-Snohomish,-WA-98290_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Impact Property Management's own Buildium feed (impactpropertymgmt.managebuilding.com/Resident/public/rentals) with the same address, bed/bath count ('TWO WEEK FREE RENT!! 2 Bed / 1 Bath Ground Floor Unit') and rent/utility terms ('Impact can help you obtain a policy...') as the Zillow listing."
+      },
+      "evidence": "Impact Property Management (Lake Stevens, WA) runs its own per-address rental feed on Buildium. Of the addresses checked, 415 1st St #101, Snohomish was 'Listed for rent' on Zillow 2026-08-24 (one price-history row, no relist), giving 51 days as of 2026-10-14 -- under the 70-day cap. Two older candidates on the same feed, 611 W Casino Rd Unit 3A (listed 6/16/2026, 120 days) and Unit 2A (listed 4/28/2026, 169 days), were excluded as 70+ days; 1619 127th Ave NE #A2 is now 'Off market' on Zillow.",
+      "unknowns": "Did not check all ~20 listings on the feed (budget-limited to 6 Exa calls); a few other addresses with light move-in incentives (e.g. 34825 Sultan Startup Rd) were not dated due to a fetch timeout, so an older-but-under-70-days listing may exist that was not found."
+    },
+    {
+      "account_id": "fe4d15f9-6100-44d2-8775-15be46dc7d25",
+      "domain": "powerpropertymanagement.com",
+      "name": "Power Property Management",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://powerpropertymanagement.com/search",
+      "category": "no_days",
+      "listing": {
+        "name": "5805 W 8th St #217",
+        "address_full": "5805 W 8th St #217, Los Angeles, CA 90036",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://powerpropertymanagement.com/unit/5805-w-8th-st/65bd460157259c11b29ff984",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Power Property Management's own site (powerpropertymanagement.com/unit/...) under its 'Power Property Management Gallery', with its own leasing phone number and 'net effective of the current lease special' boilerplate."
+      },
+      "evidence": "Checked several of Power Property Management's own /unit/ listing pages: 1036 N. Genesee Ave #9, 1703 Armacost Ave #14 and 2905 W Bellevue Ave are all marked 'RENTED!' and 3408 W Sunset Blvd states 'All of our apartments are currently rented'. 5805 W 8th St #217 is the one still marked 'Available Now' on their own site today. A same-address MLS listing (Compass/eXp, 42-63 days on market) exists for this building but is listed by Keller Williams Realty Los Feliz at a different price/terms, not Power -- a separate unit in the same 57-unit building, so that days figure is not attributable to Power's listing. An avail.co listing for 3524 Chesapeake Ave names 'Power Property Mgmt.' but directs viewers to bfpminc.com, a different, likely name-colliding company, and was excluded.",
+      "unknowns": "No sourced days figure for Power's own 5805 W 8th St #217 listing was found (it has no page of its own on Zillow/Zumper/Hotpads distinct from the other agent's unit in the same building); could not confirm whether an older, still-live, dateable listing exists elsewhere on their feed within the 6-call budget."
+    },
+    {
+      "account_id": "fed5ba8a-6810-4c09-825b-711377f9bca8",
+      "domain": "mmhoaservices.com",
+      "name": "M&M Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "M&M Property Management (mmhoaservices.com) is an HOA/condo-association management company serving the Denver metro area -- its site covers community governance, dues, maintenance coordination and developer transition support, with no page for leasing or renting homes/units of its own.",
+      "unknowns": "Did not check every subpage of the site, but the services page, contact page and homeowner-resources page show only HOA administrative services, no rental listings or leasing function."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "d47ebbbb-489a-44b7-8cf9-676ac0101abb",
+      "domain": "nestpm.com",
+      "name": "Nest Property Management",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://nestmanagement.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "2724 Wayne Ave - 2724-2",
+        "address_full": "2724 Wayne Ave, Iowa City, IA 52240",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://nestmanagement.appfolio.com/listings/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Nest Property Management's own AppFolio feed (nestmanagement.appfolio.com/listings/listings), the same tenant the nestpm.com site links to for rentals."
+      },
+      "evidence": "nestmanagement.appfolio.com/listings/listings (Nest's own AppFolio feed, confirmed live) shows a 1-bedroom apartment at 2724 Wayne Ave - 2724-2, Iowa City, IA 52240, Available Now; Zillow's page for this address (zillow.com/homes/2724-Wayne-Ave-Iowa-City,-IA-52240_rb/) shows it as \"Off market\" with no rental price-history row, so no dated days signal exists. A second candidate, 5 Buena Dr, Iowa City IA 52245, was checked on Zillow and found to be at 82 days (latest \"Listed for rent\" 7/24/2026), over the 70-day cutoff, so it was excluded.",
+      "unknowns": "No dated days-on-market signal found for 2724 Wayne Ave; a third candidate (119 River St) resolved to the wrong city on Zillow (Raleigh, NC instead of Iowa City, IA) and was excluded per the city-match rule, so it could not be checked."
+    },
+    {
+      "account_id": "4f1f2ad7-49bc-46d4-b4d4-bded719ea5df",
+      "domain": "rentbottomline.com",
+      "name": "Bottom Line Property Management",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://www.rentbottomline.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "1840 J Julian Ln A",
+        "address_full": "1840 J Julian Ln A, Charlotte, NC 28208",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentbottomline.com/_system/listings/727/1840-J-Julian-Ln-A-Charlotte-NC-28208-US",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listing page is on rentbottomline.com's own listings system (_system/listings), branded Bottom Line Property Management, with the firm's own address/phone footer; re-checked live and still showing \"For Rent\" / \"Date Available\"."
+      },
+      "evidence": "rentbottomline.com/_system/listings/727/1840-J-Julian-Ln-A-Charlotte-NC-28208-US is Bottom Line's own listing page for a 2bd/2ba condo, confirmed live (\"For Rent\", \"Date Available\" fields present). Zillow's page for this address is \"Off market\" with no rental price history. Two other candidates were checked and excluded for being 70+ days: 528 Billingsley Rd, Charlotte NC 28211 (latest Zillow \"Listed for rent\" 6/15/2026 = 121 days) and 517 Hanover Shore Ln, Raleigh NC 27610 (Zillow fetch timed out twice, could not verify).",
+      "unknowns": "No dated days-on-market signal found for 1840 J Julian Ln A; 517 Hanover Shore Ln's days could not be verified (Zillow fetch timeout) despite appearing live on Bottom Line's own site."
+    },
+    {
+      "account_id": "5d901c0a-df53-491e-9169-fd50a2f3d760",
+      "domain": "randpropertymanagement.com",
+      "name": "Rand Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.randpropertymanagement.com/community-directory",
+      "category": "no_days",
+      "listing": {
+        "name": "Rand at Green Meadows",
+        "address_full": "1636 Louisville Rd., Alcoa, TN 37701",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.randpropertymanagement.com/community-directory",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on randpropertymanagement.com's own Community Directory page as one of Rand's managed communities, with its own address and leasing phone number."
+      },
+      "evidence": "randpropertymanagement.com/community-directory lists Rand at Green Meadows, 1636 Louisville Rd., Alcoa, TN 37701, under Rand's \"Maryville 1 Community\" group; Rand is an apartment-community operator (its listings/detail pages are floorplan pages, e.g. the Rand Powell listing was explicitly marked \"NOT AVAILABLE AT THIS TIME\" and excluded), so no per-unit days-on-market figure exists.",
+      "unknowns": "No specific unit/floor-plan availability or days-on-market figure confirmed for Rand at Green Meadows or any of Rand's other directory communities within the call budget."
+    },
+    {
+      "account_id": "3f377497-8ff0-47ef-8ff9-707590105a44",
+      "domain": "reedyandcompany.net",
+      "name": "Reedy & Company",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://reedyandcompany.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "5870 Jackson Dr",
+        "address_full": "5870 Jackson Dr, Horn Lake, MS 38637",
+        "days": 1,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-13",
+        "source_url": "https://www.zillow.com/homes/5870-Jackson-Dr-Horn-Lake,-MS-38637_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on Reedy & Company's own AppFolio feed (reedyandcompany.appfolio.com/listings), which the firm's rental-properties page and portal links point to."
+      },
+      "evidence": "reedyandcompany.appfolio.com/listings (Reedy's own feed) lists 5870 Jackson Dr, Horn Lake, MS 38637 as available; Zillow's price history shows the latest \"Listed for rent\" row at 10/13/2026, i.e. 1 day old, which is under the 30-69 day with_days window, so this is reported as no_days per the under-30 rule. Two other checked candidates on the same feed (8310 Craven Rd Bartlett TN, 2910 Elbert Dr Memphis TN, 1331 Appling Rd Cordova TN) were either off-market or also freshly relisted 10/13/2026 (1 day), indicating the firm appears to have done a portfolio-wide relist that day.",
+      "unknowns": "Could not find any Reedy & Company listing with a 30-69 day Zillow signal; the portfolio appears to have been bulk-relisted on 2026-10-13, so an older attributable listing may not currently exist on Zillow."
+    }
+  ]
+}

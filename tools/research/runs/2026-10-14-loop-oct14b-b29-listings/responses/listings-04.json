@@ -1,0 +1,95 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "ffde13e0-b706-400a-8d2a-f14138bb252f",
+      "domain": "firstchoiceri.com",
+      "name": "First Choice Property Management",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://firstchoiceri.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "firstchoiceri.com (First Choice Property Management, 48 Hamlet Ave, Woonsocket, RI, est. 1985) offers apartment rentals and home leasing, but its own 'Available Units' page renders no visible listings and the one unit confirmed attributed to it on an MLS mirror (41 Hebert Avenue #1, Woonsocket RI 02895, 'Listed by: First Choice Property Mgmt, Victoria Furlan') is marked Closed/Rented on Keller Williams, not live.",
+      "unknowns": "Could not find any currently live, attributable rental listing within the 6-Exa-call budget; firstchoiceri.com's own listings widget did not render static content, and a similarly-named 'First Choice Property Management' at firstchoicepropmgt.com appears to be a different, unrelated company so was not used (name-collision risk, not checked further)."
+    },
+    {
+      "account_id": "fffd7c80-5fbe-447d-98b6-32e7114fc7f7",
+      "domain": "verandahproperties.com",
+      "name": "Verandah Properties, LLC",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://www.verandahproperties.com/orlando-homes-for-rent",
+      "category": "no_days",
+      "listing": {
+        "name": "6665 Bridgman St",
+        "address_full": "6665 Bridgman St, Orlando, FL 32827",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zumper.com/address/6665-bridgman-st-orlando-fl-32827-usa",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Zumper listing's 'Contact' section names 'Verandah Properties, LLC (407) 855-0331' as the manager; it is marked 'Available Now' and matches Verandah's 'Resident Benefits Package' / 'NO SIGHT UNSEEN APPLICATIONS' boilerplate used on its own site."
+      },
+      "evidence": "Verandah Properties, LLC (Orlando/Lake Nona, FL) manages single-family and small multi-family long-term rentals. 6665 Bridgman St, a 5-bed/4.5-bath home in Lake Nona, is listed on Zumper as 'Available Now' with Verandah Properties, LLC as the named property manager, last 'Updated 3 Days Ago' (checked 2026-10-14) -- that is an update timestamp, not a days-on-market figure.",
+      "unknowns": "Did not find an explicit listed-date/days-on-market signal for a Verandah-attributed address on Zillow or an MLS mirror within budget (checked 6665 Bridgman St and 1459 Lake Baldwin Ln #B, the latter of which was already Closed on an MLS mirror); a 30-69 day listing may exist among Verandah's other addresses but was not found."
+    },
+    {
+      "account_id": "3ff64e4a-02e4-4d54-a41a-37fc9103766f",
+      "domain": "occupancyheroes.com",
+      "name": "Occupancy Heroes Incorporated",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "occupancyheroes.com describes Occupancy Heroes as a leasing-agent staffing/outsourcing firm ('the nation's first full service apartment leasing firm') that provides temporary/permanent leasing agents, marketing and training services to OTHER property owners and management firms (e.g. Bromley Village Apartments, Birch Townhomes, Andover Woods). It does not itself manage or list any properties under its own name.",
+      "unknowns": "Did not check every community Occupancy Heroes staffs, since by its business model (a leasing-staffing agency, not a property manager/owner) none of those listings would be 'the firm's own' listing — this is the 'service provider with no properties of its own' none case."
+    },
+    {
+      "account_id": "4906a42f-8eb1-43da-97cc-af15d0e74d28",
+      "domain": "stonelinkpm.com",
+      "name": "Stonelink Property Management",
+      "listing_model": "mixed",
+      "live_listings": 2,
+      "feed_url": "https://www.stonelinkpm.com/rhode-island-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "104 Sisson Street",
+        "address_full": "104 Sisson St, Providence, RI 02909",
+        "days": 37,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-07",
+        "source_url": "https://www.zillow.com/homes/104-Sisson-Street-Providence,-RI-02909_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Zillow rental listing's description and application instructions ('RENTAL APPLICATION REQUIREMENTS... all Stonelink Property Management residents are enrolled in the Resident Benefits Package') name Stonelink Property Management explicitly, and 104 Sisson Street appears in Stonelink's own listed portfolio on ShowMeTheRent.com."
+      },
+      "evidence": "Stonelink Property Management (15 Circle St., Rumford, RI) manages 2-50 unit multifamily plus select single-family portfolios across RI/SE Massachusetts. Zillow's rental listing for 104 Sisson St, Providence shows Price history: '9/7/2026 Listed for rent $2,000' then a price drop on 10/8/2026 (checked 2026-10-14), giving 37 days on market -- within the 30-69 day window.",
+      "unknowns": "Did not check every address on Stonelink's portfolio (showmetherent.com lists at least 8 more, e.g. 266 Lonsdale Ave, 3 Sumner Ave, 654 Elmwood Ave); 104 Sisson St may not be the single oldest, but it is confirmed live, attributed, and dated within the 30-69 day window inside the call budget."
+    },
+    {
+      "account_id": "b2d13bff-1051-43f5-8f70-f7cb99864d4d",
+      "domain": "rentylapartments.com",
+      "name": "Rentyl Apartments & Homes",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://rentylhomes.com/find-your-home/riverview-fl/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 3-bedroom townhome at L'Attitude27° Riverview",
+        "address_full": "L'Attitude27° Riverview, Riverview, FL",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://rentylhomes.com/find-your-home/riverview-fl/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "rentylhomes.com and rentylapartments.com are Rentyl Apartments & Homes' own domains; the Riverview, FL page lists L'Attitude27° Riverview as a 'Rentyl Homes Community' with a current move-in special and 'Show Availability' / 'Find Your Floorplan' live leasing widget (checked 2026-10-14)."
+      },
+      "evidence": "Rentyl Apartments & Homes (launched 2022 by the Falcone family) manages multi-family and built-to-rent home communities in FL/NC/SC (90-400+ units each), leased exclusively through each community's own floorplan/availability page (e.g. L'Attitude27° Riverview's 3BR/2.5BA townhomes, L'Attitude34° Greenville's 3-5BR homes), never as individually listed street addresses on Zillow/MLS.",
+      "unknowns": "The floorplan availability widget on rentylhomes.com is JS-rendered and did not return specific unit numbers/rents in the fetched markdown, so no per-unit days signal could be captured even if one existed; consistent with the apartment-community/build-to-rent no_days rule regardless."
+    }
+  ]
+}
