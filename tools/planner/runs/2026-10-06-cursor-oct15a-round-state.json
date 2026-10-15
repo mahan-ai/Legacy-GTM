@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-15T18:36:57Z",
- "updated": "2026-10-15T21:34:43Z",
+ "updated": "2026-10-15T21:38:04Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct15a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct15a-b2-cursor-state.json",
@@ -544,7 +544,69 @@
    "b4"
   ]
  },
- "dispatch": {},
+ "dispatch": {
+  "b1": {
+   "status": "dry",
+   "gate": {
+    "ok": true,
+    "checks": [
+     {
+      "check": "balanced",
+      "ok": true,
+      "detail": "balanced True"
+     },
+     {
+      "check": "provider smartlead",
+      "ok": true,
+      "detail": "provider 'smartlead'"
+     },
+     {
+      "check": "every routed campaign active",
+      "ok": true,
+      "detail": "18 campaigns, all active or Draft awaiting activation"
+     },
+     {
+      "check": "routing bounded to this batch",
+      "ok": true,
+      "detail": "52 people on the allowlist"
+     },
+     {
+      "check": "one campaign per person",
+      "ok": true,
+      "detail": "52 people, each pinned to one campaign"
+     },
+     {
+      "check": "at most 4 people per company",
+      "ok": true,
+      "detail": "max 4 at one company"
+     },
+     {
+      "check": "no unexpected holds",
+      "ok": true,
+      "detail": "none unexpected (2 held as the review already stopped them, 0 rejected by Luka, 28 drafts awaiting approval)"
+     },
+     {
+      "check": "push count = approved + content picks",
+      "ok": true,
+      "detail": "would push 22: email 12 vs approved 0 + content 12, LinkedIn 10"
+     }
+    ],
+    "would_push": 22,
+    "manual": [
+     "10 of 11 LinkedIn picks go to the engine: confirm they are the ones linkedin_approve_queue.py queued (the judge passed them)",
+     "12 content picks go out with this push: if Luka said to hold the content lane, stop"
+    ],
+    "holds": {
+     "gate:hook_not_approved": 28,
+     "preflight:hook": 1,
+     "dispatch:not_in_queue": 1
+    },
+    "drafts": []
+   },
+   "report": "tools/ingest/runs/2026-10-15-cursor-oct15a-b1-dispatch-dry-check.json",
+   "at": "2026-10-15T21:38:04Z"
+  }
+ },
  "writeback": null,
  "updated_by": "cursor:bc3193f3-7892-4a26-a8d5-3638f0c03cbf",
  "batch_log": {
