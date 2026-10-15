@@ -1,0 +1,63 @@
+{
+ "at": "2026-10-15T18:37:05Z",
+ "plan_today": "2026-10-15",
+ "linkedin": true,
+ "demand": {
+  "plan_today": "2026-10-15",
+  "tab": "Oct 2026",
+  "no_day_column": false,
+  "missing": [],
+  "planned": {
+   "Email": {
+    "Podcast": 81,
+    "Mentorship": 72,
+    "Sales": 243,
+    "Content": 54
+   },
+   "LinkedIn": {
+    "Podcast LinkedIn": 4,
+    "Mentorship LinkedIn": 4,
+    "Sales LinkedIn": 4
+   }
+  }
+ },
+ "linkedin_engine": {
+  "campaigns": 16,
+  "live": 8,
+  "seats_sending": [
+   "luka-main",
+   "mahan-main"
+  ],
+  "blocked": [],
+  "dry_run": "not readable from the facade",
+  "problems": []
+ },
+ "vendor_health": {
+  "as_of": "2026-10-15 18:37 UTC",
+  "flags": [
+   "Prospeo: 71 errors in the last 7d (400 error \u00d771)",
+   "Icypeas: 1 errors in the last 7d (200 error \u00d71)",
+   "Findymail: balance -8,822 credits is under the 500 floor",
+   "InboxKit: renewal 2026-10-17 in 2 days (143 mailboxes prepaid to 2026-10-17 17:28Z; 429 credits needed, auto top-up off; Luka funds it on Oct 16)"
+  ],
+  "table": [
+   "```",
+   "                                       \u2014 last 24h \u2014                  |              \u2014 last 7 days \u2014              ",
+   "Vendor                    calls  finds  refus errors       $  |  calls  finds  refus errors       $  balance",
+   "Findymail                     0      0      0      0    0.00  |   1543    526      0      0    7.35  -8,822 credits",
+   "Prospeo                       0      0      0      0    0.00  |   1046     54      0     71    0.78  1,920 credits (STARTER)",
+   "Anymailfinder                 0      0      0      0    0.00  |   1009     83      0      0    1.56  9,886 credits",
+   "Icypeas                       0      0      0      0    0.00  |    959     29      0      1    0.55  no free balance read wired",
+   "Enrow                         0      0      0      0    0.00  |    957     49      0      0    0.80  917 credits",
+   "vulnv (Apify verifier)        0      0      0      0    0.00  |   1204   1102      0      0   16.75  \u2013",
+   "Apify (LinkedIn pulls)        0      0      0      0    0.00  |   4273   7434      0      0  121.74  $43.55",
+   "Exa                           0      \u2013      0      0    0.00  |    649      \u2013      0      0    6.72  no balance API",
+   "OpenRouter                    \u2013      \u2013      0      0    0.00  |      \u2013      \u2013      0      0    0.68  $5.55",
+   "InboxKit (mailboxes)                                          |                                      430 credits, auto top-up off",
+   "```"
+  ],
+  "notes": []
+ },
+ "bad": [],
+ "ready": true
+}
