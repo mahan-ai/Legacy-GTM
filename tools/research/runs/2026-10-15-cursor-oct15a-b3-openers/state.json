@@ -1,0 +1,1061 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-15-cursor-oct15a-b3-openers",
+ "label": "cursor-oct15a-b3-openers",
+ "started": "2026-10-15T20:51:16Z",
+ "today": "2026-10-15",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct15a-b3-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-15-cursor-oct15a-b3-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "0c2e7af2-61a7-4c9b-8fa2-68265835ef6e": {
+   "record_id": "0c2e7af2-61a7-4c9b-8fa2-68265835ef6e",
+   "account_id": "31347044-ccf8-4008-ab93-70339bb49059",
+   "first_name": "Sandy",
+   "job_title": "Broker/Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "tsbrealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "204 Brandywine Rd #A",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "31347044-ccf8-4008-ab93-70339bb49059",
+     "domain": "tsbrealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; tsbrentals.com/pensacola-homes-for-rent showed 8 residential rentals on 2026-10-15. Zillow price history for 204 Brandywine Rd #A, Pensacola, FL 32507 lists the latest Listed for rent row on 2026-08-14 ($1,300, then $1,250 on 2026-09-25), which is 62 days before 2026-10-15. Unit B has the same listed date; the other six are newer (0 to 44 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "31347044-ccf8-4008-ab93-70339bb49059",
+     "domain": "tsbrealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "204 Brandywine Rd #A",
+     "source_url": "https://www.zillow.com/homes/204-Brandywine-Rd-A-Pensacola,-FL-32507_rb/",
+     "evidence": "The Zillow rental description and $1,250 rent match Team Sandy Blanton Property Management's live listing at tsbrentals.com for 204 Brandywine Road - A. The rentals site uses propertymanagement@tsbrealestate.com. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "31347044-ccf8-4008-ab93-70339bb49059",
+     "domain": "tsbrealestate.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "62",
+     "source_url": "https://www.zillow.com/homes/204-Brandywine-Rd-A-Pensacola,-FL-32507_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-14"
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "1",
+    "8",
+    "08",
+    "09",
+    "10",
+    "14",
+    "15",
+    "25",
+    "44",
+    "62",
+    "204",
+    "250",
+    "300",
+    "2026",
+    "32507"
+   ],
+   "body": ""
+  },
+  "84d31061-dc58-4fee-8da0-d0095325caef": {
+   "record_id": "84d31061-dc58-4fee-8da0-d0095325caef",
+   "account_id": "9a2b394f-79fa-4665-8617-9e4c59599914",
+   "first_name": "Johanna",
+   "job_title": "Business Development & Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "zenithpro.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "186 N 44th Place",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9a2b394f-79fa-4665-8617-9e4c59599914",
+     "domain": "zenithpro.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zenith Properties NW's AppFolio feed has 13 homes. Zillow for 186 N 44th Pl, Ridgefield, WA 98642 shows the latest Listed for rent on 2026-08-13, 63 days before 2026-10-15. Younger dated homes include 984 W Y St (2026-09-03) and 3802 U St (2026-09-11)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9a2b394f-79fa-4665-8617-9e4c59599914",
+     "domain": "zenithpro.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "186 N 44th Place",
+     "source_url": "https://www.zillow.com/homes/186-N-44th-Pl-Ridgefield,-WA-98642_rb/",
+     "evidence": "zenithpro.com points at zenithproperties.appfolio.com, which lists 186 N 44th Place, Ridgefield, WA 98642 at $2,420 available now, and the Zillow description names Zenith. Latest Listed for rent is 2026-08-13; the 2026-09-25 price is $2,420. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "9a2b394f-79fa-4665-8617-9e4c59599914",
+     "domain": "zenithpro.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "63",
+     "source_url": "https://www.zillow.com/homes/186-N-44th-Pl-Ridgefield,-WA-98642_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-13"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "03",
+    "08",
+    "09",
+    "10",
+    "11",
+    "13",
+    "15",
+    "25",
+    "44",
+    "63",
+    "186",
+    "420",
+    "984",
+    "2026",
+    "3802",
+    "98642"
+   ],
+   "body": ""
+  },
+  "ca37524f-0ca2-4f29-85f8-411035439d5b": {
+   "record_id": "ca37524f-0ca2-4f29-85f8-411035439d5b",
+   "account_id": "8c6f124f-7534-4790-b0e6-b9eb30fb2f54",
+   "first_name": "Jennifer",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "foxpropertymgmt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2261 Buttercup Lane",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8c6f124f-7534-4790-b0e6-b9eb30fb2f54",
+     "domain": "foxpropertymgmt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Fox Management's AppFolio feed has 40 rows (one is an RV space). Among dated homes, 2261 Buttercup Lane's latest Listed for rent is 2026-08-24, 52 days before 2026-10-15. 1505 Findlay Way was listed 2026-07-21 (86 days) and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8c6f124f-7534-4790-b0e6-b9eb30fb2f54",
+     "domain": "foxpropertymgmt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "2261 Buttercup Lane",
+     "source_url": "https://www.zillow.com/homes/2261-Buttercup-Ln-Superior,-CO-80027_rb/",
+     "evidence": "foxpropertymgmt.com's listings widget uses AppFolio database foxmgmtservices. That feed lists 2261 Buttercup Lane, Superior, CO 80027 at $3,300 available now. Zillow's latest Listed for rent is 2026-08-24, and the 2026-09-17 price is $3,300. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "8c6f124f-7534-4790-b0e6-b9eb30fb2f54",
+     "domain": "foxpropertymgmt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "52",
+     "source_url": "https://www.zillow.com/homes/2261-Buttercup-Ln-Superior,-CO-80027_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-24"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "07",
+    "08",
+    "09",
+    "10",
+    "15",
+    "17",
+    "21",
+    "24",
+    "40",
+    "52",
+    "86",
+    "300",
+    "1505",
+    "2026",
+    "2261",
+    "80027"
+   ],
+   "body": ""
+  },
+  "28f57f7e-26ef-4454-97fc-41fbd044f0f4": {
+   "record_id": "28f57f7e-26ef-4454-97fc-41fbd044f0f4",
+   "account_id": "6a69c5b8-eb74-4ca1-8c95-bbc490d34e9c",
+   "first_name": "Delight",
+   "job_title": "Senior Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "jvmrealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at Trillium at Oswego",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6a69c5b8-eb74-4ca1-8c95-bbc490d34e9c",
+     "domain": "jvmrealty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; jvmrealty.com is JVM Realty Corporation, an Oak Brook multifamily owner-operator. Trillium at Oswego is on https://www.jvmrealty.com/properties/trillium-at-oswego. Trulia lists 15 available units there, including studio unit 206 available now."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6a69c5b8-eb74-4ca1-8c95-bbc490d34e9c",
+     "domain": "jvmrealty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the studio at Trillium at Oswego",
+     "source_url": "https://www.trulia.com/building/trillium-at-oswego-801-5th-st-oswego-il-60543-2757890756",
+     "evidence": "JVM Realty's properties page lists Trillium at Oswego, 801 Fifth Street, Oswego, IL, as its community. Trulia shows studio floor plan S1, unit 206, available now at $1,490."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "15",
+    "206",
+    "490",
+    "801"
+   ],
+   "body": ""
+  },
+  "02d9d2a5-aced-4f63-aada-42827c387279": {
+   "record_id": "02d9d2a5-aced-4f63-aada-42827c387279",
+   "account_id": "55062db2-a145-46db-a8c9-dc8e7f2c57f6",
+   "first_name": "Evelyn",
+   "job_title": "Business Development and Leasing Manager, Realtor",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "richeypm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "21028 Coach House Square",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "55062db2-a145-46db-a8c9-dc8e7f2c57f6",
+     "domain": "richeypm.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; richeypm.com shows 30 Northern Virginia rentals. Zillow for 21028 Coach House Sq, Ashburn, VA 20147 shows the latest Listed for rent on 2026-08-28, 48 days before 2026-10-15. 13868 Piedmont Vista Dr was listed 2026-08-02 (74 days) and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "55062db2-a145-46db-a8c9-dc8e7f2c57f6",
+     "domain": "richeypm.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "21028 Coach House Square",
+     "source_url": "https://www.zillow.com/homes/21028-Coach-House-Sq-Ashburn,-VA-20147_rb/",
+     "evidence": "Richey Property Management's homes-for-rent page lists 21028 Coach House Square, Ashburn, 20147 at $2,975. Zillow's latest Listed for rent is 2026-08-28, and the 2026-09-30 price is $2,975. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "55062db2-a145-46db-a8c9-dc8e7f2c57f6",
+     "domain": "richeypm.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "48",
+     "source_url": "https://www.zillow.com/homes/21028-Coach-House-Sq-Ashburn,-VA-20147_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-28"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "02",
+    "08",
+    "09",
+    "10",
+    "15",
+    "28",
+    "30",
+    "48",
+    "74",
+    "975",
+    "2026",
+    "13868",
+    "20147",
+    "21028"
+   ],
+   "body": ""
+  },
+  "37748935-c65c-441a-9de7-fc5c14fac263": {
+   "record_id": "37748935-c65c-441a-9de7-fc5c14fac263",
+   "account_id": "6a69c5b8-eb74-4ca1-8c95-bbc490d34e9c",
+   "first_name": "Alexis",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "jvmrealty.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at Trillium at Oswego",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6a69c5b8-eb74-4ca1-8c95-bbc490d34e9c",
+     "domain": "jvmrealty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; jvmrealty.com is JVM Realty Corporation, an Oak Brook multifamily owner-operator. Trillium at Oswego is on https://www.jvmrealty.com/properties/trillium-at-oswego. Trulia lists 15 available units there, including studio unit 206 available now."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6a69c5b8-eb74-4ca1-8c95-bbc490d34e9c",
+     "domain": "jvmrealty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the studio at Trillium at Oswego",
+     "source_url": "https://www.trulia.com/building/trillium-at-oswego-801-5th-st-oswego-il-60543-2757890756",
+     "evidence": "JVM Realty's properties page lists Trillium at Oswego, 801 Fifth Street, Oswego, IL, as its community. Trulia shows studio floor plan S1, unit 206, available now at $1,490."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "15",
+    "206",
+    "490",
+    "801"
+   ],
+   "body": ""
+  },
+  "1f947bd6-20ba-4376-98c4-580bde87e914": {
+   "record_id": "1f947bd6-20ba-4376-98c4-580bde87e914",
+   "account_id": "50dad8c8-d245-456a-82a8-55e61763d891",
+   "first_name": "Akshay",
+   "job_title": "Sales & Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "redtreeboston.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1616 Beacon St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "50dad8c8-d245-456a-82a8-55e61763d891",
+     "domain": "redtreeboston.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; redtreeboston.com is Red Tree Real Estate in Brookline. The residential rental listings page did not render addresses. A live YGL listing at 1616 Beacon St #1 is branded to a Red Tree agent. The available date is not a list date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "50dad8c8-d245-456a-82a8-55e61763d891",
+     "domain": "redtreeboston.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "1616 Beacon St",
+     "source_url": "https://ygl.is/2lbu/210285052",
+     "evidence": "The YGL listing for 1616 Beacon St #1, Brookline names agent Isabelle Rosenblatt at isabelle@redtreeboston.com, rent $4,500, available 09/01/2026. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "01",
+    "09",
+    "500",
+    "1616",
+    "2026"
+   ],
+   "body": ""
+  },
+  "700408a4-2563-41d4-86ab-9bc4dc7bbedd": {
+   "record_id": "700408a4-2563-41d4-86ab-9bc4dc7bbedd",
+   "account_id": "a0a43f50-dbab-4239-9afe-b73a9f703cee",
+   "first_name": "Sara",
+   "job_title": "Lead Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "conceptproperty.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "863 W Chiva Court",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a0a43f50-dbab-4239-9afe-b73a9f703cee",
+     "domain": "conceptproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Concept Property Management's AppFolio feed has 178 addressed listings. Zillow for 863 W Chiva Ct, Midvale, UT 84047 shows the latest Listed for rent on 2026-09-28, which is 17 days before 2026-10-15, under the 30-day floor."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a0a43f50-dbab-4239-9afe-b73a9f703cee",
+     "domain": "conceptproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "863 W Chiva Court",
+     "source_url": "https://www.zillow.com/homes/863-W-Chiva-Ct-Midvale,-UT-84047_rb/",
+     "evidence": "Concept's AppFolio feed cpm.appfolio.com (linked from conceptproperty.com) lists 863 W. Chiva Court, Midvale, UT 84047 at $2,199 available now. Zillow's latest Listed for rent row is 2026-09-28 at $2,599, with the current price $2,199. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "09",
+    "10",
+    "15",
+    "17",
+    "28",
+    "30",
+    "178",
+    "199",
+    "599",
+    "863",
+    "2026",
+    "84047"
+   ],
+   "body": ""
+  },
+  "95c6b2f9-4717-4eeb-bb72-b7b354731baf": {
+   "record_id": "95c6b2f9-4717-4eeb-bb72-b7b354731baf",
+   "account_id": "395513ac-3b72-49ee-90fe-3c9e91337904",
+   "first_name": "Kimberly",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "mancoabbott.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Berkshire Crossing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "395513ac-3b72-49ee-90fe-3c9e91337904",
+     "domain": "mancoabbott.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; mancoabbott.com is Manco Abbott, Inc., a Central California apartment and commercial manager. https://search.mancoabbott.com/searchlisting.aspx includes Berkshire Crossing, and https://www.berkshirecrossing.com/floorplans marks the 1-bedroom available now."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "395513ac-3b72-49ee-90fe-3c9e91337904",
+     "domain": "mancoabbott.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 1-bed at Berkshire Crossing",
+     "source_url": "https://www.berkshirecrossing.com/floorplans",
+     "evidence": "Manco Abbott's apartment search lists Berkshire Crossing at 1850 Centennial Drive, Hanford, CA. That community's floor-plan page shows the 1-bedroom (781 sq ft) available now from $2,065. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "065",
+    "781",
+    "1850"
+   ],
+   "body": ""
+  },
+  "a425d861-ed95-443c-9cff-18a4657d6400": {
+   "record_id": "a425d861-ed95-443c-9cff-18a4657d6400",
+   "account_id": "84832ce3-ffbf-4417-9a1a-9e05a6b08586",
+   "first_name": "Chris",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "remmgroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Citron Apartment Homes",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "84832ce3-ffbf-4417-9a1a-9e05a6b08586",
+     "domain": "remmgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The REMM Group (remmgroup.com) publishes a directory of apartment communities it manages. Citron Apartment Homes, 3661 Merrill Ave, Riverside, CA 92506, is on that directory, and Rent.com shows a 1-bedroom (A1) available now."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "84832ce3-ffbf-4417-9a1a-9e05a6b08586",
+     "domain": "remmgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 1-bed at Citron Apartment Homes",
+     "source_url": "https://www.rent.com/apartment/citron-apartment-homes-riverside-ca-lc5925061",
+     "evidence": "REMM's apartments directory links Citron Apartment Homes to citronriverside.com. Rent.com shows the A1 1-bed floor plan available now at that Riverside community. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3661",
+    "92506"
+   ],
+   "body": ""
+  },
+  "3241b41d-92f0-4329-881e-9ed175d6881f": {
+   "record_id": "3241b41d-92f0-4329-881e-9ed175d6881f",
+   "account_id": "6cff869e-09d5-43c2-a879-7344e4b0c828",
+   "first_name": "Peter",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "barkermgt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Alabama Court",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6cff869e-09d5-43c2-a879-7344e4b0c828",
+     "domain": "barkermgt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; barkermgt.com's Units Available index lists 21 affordable communities (Alabama Court through Rosamel) with phones and emails, not rents or unit numbers. Alabama Court's page says Status: Units Available and was last post-updated 2026-01-26. No AppFolio listings host was found."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6cff869e-09d5-43c2-a879-7344e4b0c828",
+     "domain": "barkermgt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "Alabama Court",
+     "source_url": "https://www.barkermgt.com/property/alabama-court/",
+     "evidence": "Barker Management, Inc.'s own Units Available index and the Alabama Court property page, which lists alabama@barkermgt.com and status Units Available. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "01",
+    "21",
+    "26",
+    "2026"
+   ],
+   "body": ""
+  },
+  "7b95a816-d5f5-4102-ac55-bd046375c22f": {
+   "record_id": "7b95a816-d5f5-4102-ac55-bd046375c22f",
+   "account_id": "84832ce3-ffbf-4417-9a1a-9e05a6b08586",
+   "first_name": "Jeanette",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "remmgroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Citron Apartment Homes",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "84832ce3-ffbf-4417-9a1a-9e05a6b08586",
+     "domain": "remmgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The REMM Group (remmgroup.com) publishes a directory of apartment communities it manages. Citron Apartment Homes, 3661 Merrill Ave, Riverside, CA 92506, is on that directory, and Rent.com shows a 1-bedroom (A1) available now."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "84832ce3-ffbf-4417-9a1a-9e05a6b08586",
+     "domain": "remmgroup.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 1-bed at Citron Apartment Homes",
+     "source_url": "https://www.rent.com/apartment/citron-apartment-homes-riverside-ca-lc5925061",
+     "evidence": "REMM's apartments directory links Citron Apartment Homes to citronriverside.com. Rent.com shows the A1 1-bed floor plan available now at that Riverside community. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3661",
+    "92506"
+   ],
+   "body": ""
+  },
+  "9ea02eee-a075-4d66-affe-4a2d539fa45e": {
+   "record_id": "9ea02eee-a075-4d66-affe-4a2d539fa45e",
+   "account_id": "8c6f124f-7534-4790-b0e6-b9eb30fb2f54",
+   "first_name": "Tiffany",
+   "job_title": "Head of Operations, Airbnb/Mid-Term Rentals",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "foxpropertymgmt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2261 Buttercup Lane",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8c6f124f-7534-4790-b0e6-b9eb30fb2f54",
+     "domain": "foxpropertymgmt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Fox Management's AppFolio feed has 40 rows (one is an RV space). Among dated homes, 2261 Buttercup Lane's latest Listed for rent is 2026-08-24, 52 days before 2026-10-15. 1505 Findlay Way was listed 2026-07-21 (86 days) and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8c6f124f-7534-4790-b0e6-b9eb30fb2f54",
+     "domain": "foxpropertymgmt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "2261 Buttercup Lane",
+     "source_url": "https://www.zillow.com/homes/2261-Buttercup-Ln-Superior,-CO-80027_rb/",
+     "evidence": "foxpropertymgmt.com's listings widget uses AppFolio database foxmgmtservices. That feed lists 2261 Buttercup Lane, Superior, CO 80027 at $3,300 available now. Zillow's latest Listed for rent is 2026-08-24, and the 2026-09-17 price is $3,300. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "8c6f124f-7534-4790-b0e6-b9eb30fb2f54",
+     "domain": "foxpropertymgmt.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "52",
+     "source_url": "https://www.zillow.com/homes/2261-Buttercup-Ln-Superior,-CO-80027_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-24"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "07",
+    "08",
+    "09",
+    "10",
+    "15",
+    "17",
+    "21",
+    "24",
+    "40",
+    "52",
+    "86",
+    "300",
+    "1505",
+    "2026",
+    "2261",
+    "80027"
+   ],
+   "body": ""
+  },
+  "a938f57e-a9d7-49d0-a88c-9ea1f47bb860": {
+   "record_id": "a938f57e-a9d7-49d0-a88c-9ea1f47bb860",
+   "account_id": "50dad8c8-d245-456a-82a8-55e61763d891",
+   "first_name": "Lena",
+   "job_title": "Operations Director / Sales & Leasing Agent",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "redtreeboston.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1616 Beacon St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "50dad8c8-d245-456a-82a8-55e61763d891",
+     "domain": "redtreeboston.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; redtreeboston.com is Red Tree Real Estate in Brookline. The residential rental listings page did not render addresses. A live YGL listing at 1616 Beacon St #1 is branded to a Red Tree agent. The available date is not a list date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "50dad8c8-d245-456a-82a8-55e61763d891",
+     "domain": "redtreeboston.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "1616 Beacon St",
+     "source_url": "https://ygl.is/2lbu/210285052",
+     "evidence": "The YGL listing for 1616 Beacon St #1, Brookline names agent Isabelle Rosenblatt at isabelle@redtreeboston.com, rent $4,500, available 09/01/2026. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "01",
+    "09",
+    "500",
+    "1616",
+    "2026"
+   ],
+   "body": ""
+  },
+  "c4e66310-169e-400f-88b1-fa8c850545a0": {
+   "record_id": "c4e66310-169e-400f-88b1-fa8c850545a0",
+   "account_id": "9a2b394f-79fa-4665-8617-9e4c59599914",
+   "first_name": "Roch",
+   "job_title": "Leasing Processing Director",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "zenithpro.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "186 N 44th Place",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9a2b394f-79fa-4665-8617-9e4c59599914",
+     "domain": "zenithpro.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zenith Properties NW's AppFolio feed has 13 homes. Zillow for 186 N 44th Pl, Ridgefield, WA 98642 shows the latest Listed for rent on 2026-08-13, 63 days before 2026-10-15. Younger dated homes include 984 W Y St (2026-09-03) and 3802 U St (2026-09-11)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9a2b394f-79fa-4665-8617-9e4c59599914",
+     "domain": "zenithpro.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "186 N 44th Place",
+     "source_url": "https://www.zillow.com/homes/186-N-44th-Pl-Ridgefield,-WA-98642_rb/",
+     "evidence": "zenithpro.com points at zenithproperties.appfolio.com, which lists 186 N 44th Place, Ridgefield, WA 98642 at $2,420 available now, and the Zillow description names Zenith. Latest Listed for rent is 2026-08-13; the 2026-09-25 price is $2,420. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "9a2b394f-79fa-4665-8617-9e4c59599914",
+     "domain": "zenithpro.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "63",
+     "source_url": "https://www.zillow.com/homes/186-N-44th-Pl-Ridgefield,-WA-98642_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-13"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "03",
+    "08",
+    "09",
+    "10",
+    "11",
+    "13",
+    "15",
+    "25",
+    "44",
+    "63",
+    "186",
+    "420",
+    "984",
+    "2026",
+    "3802",
+    "98642"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "0c2e7af2-61a7-4c9b-8fa2-68265835ef6e",
+    "84d31061-dc58-4fee-8da0-d0095325caef",
+    "ca37524f-0ca2-4f29-85f8-411035439d5b",
+    "28f57f7e-26ef-4454-97fc-41fbd044f0f4",
+    "02d9d2a5-aced-4f63-aada-42827c387279",
+    "37748935-c65c-441a-9de7-fc5c14fac263",
+    "1f947bd6-20ba-4376-98c4-580bde87e914",
+    "700408a4-2563-41d4-86ab-9bc4dc7bbedd",
+    "95c6b2f9-4717-4eeb-bb72-b7b354731baf",
+    "a425d861-ed95-443c-9cff-18a4657d6400"
+   ],
+   [
+    "3241b41d-92f0-4329-881e-9ed175d6881f",
+    "7b95a816-d5f5-4102-ac55-bd046375c22f",
+    "9ea02eee-a075-4d66-affe-4a2d539fa45e",
+    "a938f57e-a9d7-49d0-a88c-9ea1f47bb860",
+    "c4e66310-169e-400f-88b1-fa8c850545a0"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "4445fc7c-d934-430f-a723-8d47d3ce1edc",
+   "reason": "openers:held",
+   "detail": "row 2 (richeypm.com): pick is held"
+  },
+  {
+   "id": "46e97342-669f-4009-be7f-4386be8cef9d",
+   "reason": "openers:held",
+   "detail": "row 3 (redtreeboston.com): pick is held"
+  },
+  {
+   "id": "83c92203-97c2-4bbd-8772-c28e019ad917",
+   "reason": "openers:not_sales",
+   "detail": "row 4 (uhmproperties.com): lane content"
+  },
+  {
+   "id": "b4c7e6ed-d072-4a3d-ba7e-f2af4da31915",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (conceptproperty.com): lane content"
+  },
+  {
+   "id": "2e1f5c18-ea05-44d8-99b9-8e21f2a03aac",
+   "reason": "openers:not_sales",
+   "detail": "row 10 (jvmrealty.com): lane content"
+  },
+  {
+   "id": "47a1bf1f-ec33-4c7e-a182-e9fe8d7aa98d",
+   "reason": "openers:held",
+   "detail": "row 12 (athomeboston.com): pick is held"
+  },
+  {
+   "id": "980f01a3-4442-43b2-af88-c01e7d581516",
+   "reason": "openers:held",
+   "detail": "row 13 (arrowcos.com): pick is held"
+  },
+  {
+   "id": "197075c5-79eb-4398-b0ec-853fcd390aef",
+   "reason": "openers:not_sales",
+   "detail": "row 14 (foxpropertymgmt.com): lane content"
+  },
+  {
+   "id": "ad361fdc-6b08-4124-ae85-f2238d04ce04",
+   "reason": "openers:not_sales",
+   "detail": "row 19 (cmamanagement.com): lane content"
+  },
+  {
+   "id": "c4b2bbab-8f32-4435-86ae-a840b3158328",
+   "reason": "openers:held",
+   "detail": "row 20 (sterlingpropertiesmgmt.com): pick is held"
+  },
+  {
+   "id": "6a0b7c9c-663b-4cf6-bd52-c3842bb9954f",
+   "reason": "openers:not_sales",
+   "detail": "row 21 (zenithpro.com): lane content"
+  },
+  {
+   "id": "04dd5094-339d-4cb1-95d9-0e53291b8d38",
+   "reason": "openers:held",
+   "detail": "row 22 (wardrealty.net): pick is held"
+  },
+  {
+   "id": "2774bd49-e31e-4281-8ab0-15fd3f0115a8",
+   "reason": "openers:not_sales",
+   "detail": "row 23 (hcollc.com): lane content"
+  },
+  {
+   "id": "448934f8-335e-4954-9160-33222bf0412e",
+   "reason": "openers:not_sales",
+   "detail": "row 25 (jvmrealty.com): lane content"
+  },
+  {
+   "id": "246d6bf0-ecc2-455b-899b-08f8bc5fa35a",
+   "reason": "openers:held",
+   "detail": "row 28 (uhmproperties.com): pick is held"
+  },
+  {
+   "id": "b2dbf1d2-e82d-4ebc-b241-6a3fd1326cc5",
+   "reason": "openers:held",
+   "detail": "row 29 (cmamanagement.com): pick is held"
+  },
+  {
+   "id": "feb75837-a38d-46eb-8063-2b7e1a146805",
+   "reason": "openers:not_sales",
+   "detail": "row 30 (bemny.com): lane content"
+  },
+  {
+   "id": "d83b0da4-3b91-41e3-b87e-279f01fb2692",
+   "reason": "openers:held",
+   "detail": "row 33 (athomeboston.com): pick is held"
+  },
+  {
+   "id": "13ea72f1-e5ff-4cfd-862d-13adbce60859",
+   "reason": "openers:held",
+   "detail": "row 34 (excelsiorllc.com): pick is held"
+  },
+  {
+   "id": "647e9584-415b-43cb-bf7a-f3ce6c14db6a",
+   "reason": "openers:held",
+   "detail": "row 35 (gocentury.com): pick is held"
+  }
+ ]
+}

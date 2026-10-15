@@ -1,0 +1,1462 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-15-cursor-oct15a-b1-openers",
+ "label": "cursor-oct15a-b1-openers",
+ "started": "2026-10-15T20:50:24Z",
+ "today": "2026-10-15",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct15a-b1-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-15-cursor-oct15a-b1-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "2092e410-7b51-4ad4-ae77-afb6969a1555": {
+   "record_id": "2092e410-7b51-4ad4-ae77-afb6969a1555",
+   "account_id": "dcc0d435-e719-4c39-8b2e-2edfc88cd7dd",
+   "first_name": "Dora",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "leaseaz.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1141 W Diamondback Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "dcc0d435-e719-4c39-8b2e-2edfc88cd7dd",
+     "domain": "leaseaz.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; The homes-for-rent index has 68 address lines across four pages. Zillow's latest Listed for rent for 1141 W Diamondback Dr is 2026-10-09, 6 days before 2026-10-15, under the 30-day floor. Two other feed homes were newer: 2514 E Pebble Beach Dr listed 2026-10-13 and 3834 S 84th Ln listed 2026-10-14."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "dcc0d435-e719-4c39-8b2e-2edfc88cd7dd",
+     "domain": "leaseaz.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "1141 W Diamondback Dr",
+     "source_url": "https://www.zillow.com/homes/1141-W-Diamondback-Dr-Chandler,-AZ-85286_rb/",
+     "evidence": "leaseaz.com lists 1141 W Diamondback Dr at $2,499 under Service Star Realty, and the Zillow rental repeats that Service Star description, including property manager Michele Filener at LeaseAZ.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "6",
+    "09",
+    "10",
+    "13",
+    "14",
+    "15",
+    "30",
+    "68",
+    "84",
+    "499",
+    "1141",
+    "2026",
+    "2514",
+    "3834"
+   ],
+   "body": ""
+  },
+  "4b25942e-2ad8-4ab3-9a9d-864aaecbb4ca": {
+   "record_id": "4b25942e-2ad8-4ab3-9a9d-864aaecbb4ca",
+   "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+   "first_name": "Philip",
+   "job_title": "Owner/Broker",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "platinumrentalproperty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1823 Broadway St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+     "domain": "platinumrentalproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 1823 Broadway St, Decatur, GA 30035 shows the latest Listed for rent on 8/8/2026 at $1,799, then a price change to $1,699 on 10/12/2026. Today 2026-10-15 minus 2026-08-08 is 68 days. The address is one of 44 listings on platinumpmsvcs.appfolio.com/listings. Older feed listings such as 4730 Parks Rd (listed 6/11/2026) and 5687 Windfall Ln (listed 2/26/2026) are past 70 days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+     "domain": "platinumrentalproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "1823 Broadway St",
+     "source_url": "https://www.zillow.com/homes/1823-Broadway-St-Decatur,-GA-30035_rb/",
+     "evidence": "1823 Broadway St, Decatur, GA 30035 is on the Platinum AppFolio feed, and the firm's site lists it at $1,699, matching Zillow's latest rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+     "domain": "platinumrentalproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "68",
+     "source_url": "https://www.zillow.com/homes/1823-Broadway-St-Decatur,-GA-30035_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-08"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "8",
+    "08",
+    "10",
+    "11",
+    "12",
+    "15",
+    "26",
+    "44",
+    "68",
+    "70",
+    "699",
+    "799",
+    "1823",
+    "2026",
+    "4730",
+    "5687",
+    "30035"
+   ],
+   "body": ""
+  },
+  "c5ca8a72-98ec-40eb-81f8-1191fb666401": {
+   "record_id": "c5ca8a72-98ec-40eb-81f8-1191fb666401",
+   "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+   "first_name": "Brandon",
+   "job_title": "Owner, CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "keyrenterdenver.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "58 S Emerson St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+     "domain": "keyrenterdenver.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Zillow price history for 58 S Emerson St, Denver, CO 80209, a 3-bed house for rent, shows the latest Listed for rent on 9/3/2026 at $3,931, then a price change to $3,831 on 9/14/2026. Today 2026-10-15 minus 2026-09-03 is 42 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+     "domain": "keyrenterdenver.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "58 S Emerson St",
+     "source_url": "https://www.zillow.com/homedetails/58-S-Emerson-St-Denver-CO-80209/13347188_zpid/",
+     "evidence": "The Zillow rental description says Keyrenter Denver processes applications and refers to Keyrenter's application criteria. The page city is Denver, CO 80209."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+     "domain": "keyrenterdenver.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "42",
+     "source_url": "https://www.zillow.com/homedetails/58-S-Emerson-St-Denver-CO-80209/13347188_zpid/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-09-03"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "9",
+    "03",
+    "09",
+    "10",
+    "14",
+    "15",
+    "42",
+    "58",
+    "831",
+    "931",
+    "2026",
+    "80209"
+   ],
+   "body": ""
+  },
+  "084adbd3-059f-406f-bbba-01d3b4c36d51": {
+   "record_id": "084adbd3-059f-406f-bbba-01d3b4c36d51",
+   "account_id": "2f28696c-8a41-41e1-8eee-1dc8d25f4252",
+   "first_name": "Bianca",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "ampresidential.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at The Valley",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2f28696c-8a41-41e1-8eee-1dc8d25f4252",
+     "domain": "ampresidential.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; AMP Residential's page for The Valley advertises 1-, 2-, 3-, and 4-bedroom apartments and townhomes and asks prospects to choose a floor plan and contact leasing."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2f28696c-8a41-41e1-8eee-1dc8d25f4252",
+     "domain": "ampresidential.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 1-bed at The Valley",
+     "source_url": "https://www.ampresidential.com/apartments/mi/grand-rapids/the-valley/floor-plans",
+     "evidence": "The Valley floor-plan page is on ampresidential.com and names the community The Valley at 4100 Whispering Ln NE, Grand Rapids, MI 49525. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "4100",
+    "49525"
+   ],
+   "body": ""
+  },
+  "44317b8a-61fe-43c7-9693-68647c8d30d6": {
+   "record_id": "44317b8a-61fe-43c7-9693-68647c8d30d6",
+   "account_id": "f2db1aee-5bf2-4efb-84e6-8047d0bdf795",
+   "first_name": "Marc",
+   "job_title": "Assistant Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "evergreenproperty.net",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "4728 E County Road 40",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f2db1aee-5bf2-4efb-84e6-8047d0bdf795",
+     "domain": "evergreenproperty.net",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's latest Listed for rent is 2026-09-18, 27 days before 2026-10-15, under the 30-day floor. AppFolio shows 24 cards; 22 are residential after excluding the Cargill-only and roommate-reassignment cards. 1912 W Elizabeth St listed 2026-07-16 (91 days) and 1912 W Plum St listed 2026-06-29 (108 days) are still on the feed and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f2db1aee-5bf2-4efb-84e6-8047d0bdf795",
+     "domain": "evergreenproperty.net",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "4728 E County Road 40",
+     "source_url": "https://www.zillow.com/homes/4728-E-County-Road-40-Fort-Collins,-CO-80525_rb/",
+     "evidence": "The AppFolio feed at evergreen.appfolio.com, linked from ftcrent.com (info@evergreenproperty.net), lists 4728 E County Road 40 as available now, and the Zillow rental names Evergreen Property Management, Inc. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "06",
+    "07",
+    "09",
+    "10",
+    "15",
+    "16",
+    "18",
+    "22",
+    "24",
+    "27",
+    "29",
+    "30",
+    "40",
+    "91",
+    "108",
+    "1912",
+    "2026",
+    "4728"
+   ],
+   "body": ""
+  },
+  "b4fc3433-04e5-4dfb-a0c3-72398be291f9": {
+   "record_id": "b4fc3433-04e5-4dfb-a0c3-72398be291f9",
+   "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+   "first_name": "Alina",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "keyrenterdenver.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "58 S Emerson St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+     "domain": "keyrenterdenver.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Zillow price history for 58 S Emerson St, Denver, CO 80209, a 3-bed house for rent, shows the latest Listed for rent on 9/3/2026 at $3,931, then a price change to $3,831 on 9/14/2026. Today 2026-10-15 minus 2026-09-03 is 42 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+     "domain": "keyrenterdenver.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "58 S Emerson St",
+     "source_url": "https://www.zillow.com/homedetails/58-S-Emerson-St-Denver-CO-80209/13347188_zpid/",
+     "evidence": "The Zillow rental description says Keyrenter Denver processes applications and refers to Keyrenter's application criteria. The page city is Denver, CO 80209."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+     "domain": "keyrenterdenver.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "42",
+     "source_url": "https://www.zillow.com/homedetails/58-S-Emerson-St-Denver-CO-80209/13347188_zpid/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-09-03"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "9",
+    "03",
+    "09",
+    "10",
+    "14",
+    "15",
+    "42",
+    "58",
+    "831",
+    "931",
+    "2026",
+    "80209"
+   ],
+   "body": ""
+  },
+  "056165a0-c472-4ee1-9666-ad2f2433298f": {
+   "record_id": "056165a0-c472-4ee1-9666-ad2f2433298f",
+   "account_id": "2f28696c-8a41-41e1-8eee-1dc8d25f4252",
+   "first_name": "Selma",
+   "job_title": "Sales And Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "ampresidential.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at The Valley",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2f28696c-8a41-41e1-8eee-1dc8d25f4252",
+     "domain": "ampresidential.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; AMP Residential's page for The Valley advertises 1-, 2-, 3-, and 4-bedroom apartments and townhomes and asks prospects to choose a floor plan and contact leasing."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2f28696c-8a41-41e1-8eee-1dc8d25f4252",
+     "domain": "ampresidential.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 1-bed at The Valley",
+     "source_url": "https://www.ampresidential.com/apartments/mi/grand-rapids/the-valley/floor-plans",
+     "evidence": "The Valley floor-plan page is on ampresidential.com and names the community The Valley at 4100 Whispering Ln NE, Grand Rapids, MI 49525. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "4100",
+    "49525"
+   ],
+   "body": ""
+  },
+  "0f199556-1e73-4ba7-9b28-bd2f26dabb80": {
+   "record_id": "0f199556-1e73-4ba7-9b28-bd2f26dabb80",
+   "account_id": "9dcd6df6-e4b8-49d7-89c1-762ff0a07a70",
+   "first_name": "Haley",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "haleyres.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 10-527 at Ashbrooke",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9dcd6df6-e4b8-49d7-89c1-762ff0a07a70",
+     "domain": "haleyres.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Realtor.com shows Ashbrooke at 415 NE Delaware Ave, Ankeny, IA, managed by Haley Residential, with unit 10-527 (Magnolia 2-bed) available on Oct 30, plus other floor plans with units available. haleyres.com did not load from this network."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9dcd6df6-e4b8-49d7-89c1-762ff0a07a70",
+     "domain": "haleyres.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "unit 10-527 at Ashbrooke",
+     "source_url": "https://www.realtor.com/rentals/details/415-NE-Delaware-Ave_Ankeny_IA_50021_M77085-03618",
+     "evidence": "Realtor.com listing for Ashbrooke says Managed By Haley Residential and was last verified today. Haley Residential is the firm behind haleyres.com."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "10",
+    "30",
+    "415",
+    "527"
+   ],
+   "body": ""
+  },
+  "589c77ca-a02a-466f-9b17-a21f968ae4f7": {
+   "record_id": "589c77ca-a02a-466f-9b17-a21f968ae4f7",
+   "account_id": "5b813e12-5304-4dfd-b6e9-0c6ddf770cf5",
+   "first_name": "Melissa",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "fourstarrealty.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at Baker Flats",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "5b813e12-5304-4dfd-b6e9-0c6ddf770cf5",
+     "domain": "fourstarrealty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Baker Flats floor plans show a studio, 1 bath, 350 sq ft, rent $875 to $995, with Availability 4 Available. The community page is branded Four Star Realty."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "5b813e12-5304-4dfd-b6e9-0c6ddf770cf5",
+     "domain": "fourstarrealty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the studio at Baker Flats",
+     "source_url": "https://bakerflats.fourstardenver.com/floorplans.aspx",
+     "evidence": "The Baker Flats floor-plan page is on fourstardenver.com and the footer names Four Star Realty & Property Management. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "350",
+    "875",
+    "995"
+   ],
+   "body": ""
+  },
+  "fd0f818d-f080-4bf3-962c-24e29c09d282": {
+   "record_id": "fd0f818d-f080-4bf3-962c-24e29c09d282",
+   "account_id": "fa587e12-4224-4439-88cd-59a7d48d4e9b",
+   "first_name": "Mike",
+   "job_title": "Founder, CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "camproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at Tides on East Cactus",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "fa587e12-4224-4439-88cd-59a7d48d4e9b",
+     "domain": "camproperties.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The community floor-plan page offers studio and 1-bedroom apartments at 2645 East Cactus Road, Phoenix, AZ 85032, with 1-bedrooms starting at $1,035. camproperties.com/communities/ describes the portfolio but does not name individual communities in the page text."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "fa587e12-4224-4439-88cd-59a7d48d4e9b",
+     "domain": "camproperties.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the studio at Tides on East Cactus",
+     "source_url": "https://www.tidesoneastcactus.com/floorplans",
+     "evidence": "The Tides on East Cactus privacy policy names the company as CAM Properties, and Apartments.com lists the community under the CAM Properties Phoenix portfolio. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "035",
+    "2645",
+    "85032"
+   ],
+   "body": ""
+  },
+  "65548e93-88ae-488a-904c-d0147b19e7a4": {
+   "record_id": "65548e93-88ae-488a-904c-d0147b19e7a4",
+   "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+   "first_name": "Misty",
+   "job_title": "Leasing Agent & Midterm Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "keyrenterdenver.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "58 S Emerson St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+     "domain": "keyrenterdenver.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Zillow price history for 58 S Emerson St, Denver, CO 80209, a 3-bed house for rent, shows the latest Listed for rent on 9/3/2026 at $3,931, then a price change to $3,831 on 9/14/2026. Today 2026-10-15 minus 2026-09-03 is 42 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+     "domain": "keyrenterdenver.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "58 S Emerson St",
+     "source_url": "https://www.zillow.com/homedetails/58-S-Emerson-St-Denver-CO-80209/13347188_zpid/",
+     "evidence": "The Zillow rental description says Keyrenter Denver processes applications and refers to Keyrenter's application criteria. The page city is Denver, CO 80209."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+     "domain": "keyrenterdenver.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "42",
+     "source_url": "https://www.zillow.com/homedetails/58-S-Emerson-St-Denver-CO-80209/13347188_zpid/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-09-03"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "9",
+    "03",
+    "09",
+    "10",
+    "14",
+    "15",
+    "42",
+    "58",
+    "831",
+    "931",
+    "2026",
+    "80209"
+   ],
+   "body": ""
+  },
+  "7b05514d-4646-43e8-bb05-260608a50b9b": {
+   "record_id": "7b05514d-4646-43e8-bb05-260608a50b9b",
+   "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+   "first_name": "Tiffany",
+   "job_title": "Leasing Agent & Associate Broker",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "platinumrentalproperty.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1823 Broadway St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+     "domain": "platinumrentalproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 1823 Broadway St, Decatur, GA 30035 shows the latest Listed for rent on 8/8/2026 at $1,799, then a price change to $1,699 on 10/12/2026. Today 2026-10-15 minus 2026-08-08 is 68 days. The address is one of 44 listings on platinumpmsvcs.appfolio.com/listings. Older feed listings such as 4730 Parks Rd (listed 6/11/2026) and 5687 Windfall Ln (listed 2/26/2026) are past 70 days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+     "domain": "platinumrentalproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "1823 Broadway St",
+     "source_url": "https://www.zillow.com/homes/1823-Broadway-St-Decatur,-GA-30035_rb/",
+     "evidence": "1823 Broadway St, Decatur, GA 30035 is on the Platinum AppFolio feed, and the firm's site lists it at $1,699, matching Zillow's latest rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+     "domain": "platinumrentalproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "68",
+     "source_url": "https://www.zillow.com/homes/1823-Broadway-St-Decatur,-GA-30035_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-08"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "8",
+    "08",
+    "10",
+    "11",
+    "12",
+    "15",
+    "26",
+    "44",
+    "68",
+    "70",
+    "699",
+    "799",
+    "1823",
+    "2026",
+    "4730",
+    "5687",
+    "30035"
+   ],
+   "body": ""
+  },
+  "fb3a4029-6b69-4759-a97a-af40c6dba063": {
+   "record_id": "fb3a4029-6b69-4759-a97a-af40c6dba063",
+   "account_id": "9322d0c1-6fb3-462c-85a6-70433306e2b7",
+   "first_name": "Megan",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "smsiliving.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at The Estates at Legends",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9322d0c1-6fb3-462c-85a6-70433306e2b7",
+     "domain": "smsiliving.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; smsiliving.com did not load; the firm site is summitmanagementliving.com. The Estates at Legends floor-plan page offers 1-, 2-, and 3-bedroom apartments, and the 2026 RentCafe leasing page is branded Summit Management Services, Inc."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9322d0c1-6fb3-462c-85a6-70433306e2b7",
+     "domain": "smsiliving.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the 1-bed at The Estates at Legends",
+     "source_url": "https://www.estatesatlegends.com/floor-plans/",
+     "evidence": "The Estates at Legends contact page uses estates@smsiliving.com, and its RentCafe floor-plan page footer reads Summit Management Services, Inc. The community is listed on summitmanagementliving.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "2026"
+   ],
+   "body": ""
+  },
+  "9860517b-6226-4a87-990b-bab44fc44767": {
+   "record_id": "9860517b-6226-4a87-990b-bab44fc44767",
+   "account_id": "5b813e12-5304-4dfd-b6e9-0c6ddf770cf5",
+   "first_name": "Noelle",
+   "job_title": "Portfolio Leasing & Marketing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "fourstarrealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at Baker Flats",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "5b813e12-5304-4dfd-b6e9-0c6ddf770cf5",
+     "domain": "fourstarrealty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Baker Flats floor plans show a studio, 1 bath, 350 sq ft, rent $875 to $995, with Availability 4 Available. The community page is branded Four Star Realty."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "5b813e12-5304-4dfd-b6e9-0c6ddf770cf5",
+     "domain": "fourstarrealty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the studio at Baker Flats",
+     "source_url": "https://bakerflats.fourstardenver.com/floorplans.aspx",
+     "evidence": "The Baker Flats floor-plan page is on fourstardenver.com and the footer names Four Star Realty & Property Management. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "350",
+    "875",
+    "995"
+   ],
+   "body": ""
+  },
+  "a8639460-4ae3-4a10-bdf3-0877e1e44202": {
+   "record_id": "a8639460-4ae3-4a10-bdf3-0877e1e44202",
+   "account_id": "c4b4dd39-e30d-4d4c-b3e4-406e396c70c9",
+   "first_name": "Mark",
+   "job_title": "president",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "marcompanies.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "5200 E Main St Lot C06",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c4b4dd39-e30d-4d4c-b3e4-406e396c70c9",
+     "domain": "marcompanies.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's latest Listed for rent for 5200 E Main St Lot C06 is 2026-09-04, 41 days before 2026-10-15. The availability page has 35 listing headings; 14 are manufactured-home rentals, and the rest are for-sale homes, RV lots, or a storage lot. 4555 W Tonto Rd Lot 167 listed 2026-03-19 (210 days) and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c4b4dd39-e30d-4d4c-b3e4-406e396c70c9",
+     "domain": "marcompanies.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "5200 E Main St Lot C06",
+     "source_url": "https://www.zillow.com/homes/5200-E-Main-St-Mesa,-AZ-85205_rb/",
+     "evidence": "MAR Communities availability (same Scottsdale address and 480-282-6014 as marcompanies.com) lists X-B Ranch Lot C06 as a manufactured-home rental at $1,030, with a ShowMojo link for 5200 E Main Street Lot C06; Zillow's 2026-10-02 price is $1,030. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "c4b4dd39-e30d-4d4c-b3e4-406e396c70c9",
+     "domain": "marcompanies.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "41",
+     "source_url": "https://www.zillow.com/homes/5200-E-Main-St-Mesa,-AZ-85205_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-09-04"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "02",
+    "03",
+    "04",
+    "06",
+    "09",
+    "10",
+    "14",
+    "15",
+    "19",
+    "35",
+    "41",
+    "030",
+    "167",
+    "210",
+    "282",
+    "480",
+    "2026",
+    "4555",
+    "5200",
+    "6014"
+   ],
+   "body": ""
+  },
+  "908be26e-4078-437a-94cf-f73cb6c09c39": {
+   "record_id": "908be26e-4078-437a-94cf-f73cb6c09c39",
+   "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+   "first_name": "Lisa",
+   "job_title": "Vice President Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "platinumrentalproperty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1823 Broadway St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+     "domain": "platinumrentalproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 1823 Broadway St, Decatur, GA 30035 shows the latest Listed for rent on 8/8/2026 at $1,799, then a price change to $1,699 on 10/12/2026. Today 2026-10-15 minus 2026-08-08 is 68 days. The address is one of 44 listings on platinumpmsvcs.appfolio.com/listings. Older feed listings such as 4730 Parks Rd (listed 6/11/2026) and 5687 Windfall Ln (listed 2/26/2026) are past 70 days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+     "domain": "platinumrentalproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "1823 Broadway St",
+     "source_url": "https://www.zillow.com/homes/1823-Broadway-St-Decatur,-GA-30035_rb/",
+     "evidence": "1823 Broadway St, Decatur, GA 30035 is on the Platinum AppFolio feed, and the firm's site lists it at $1,699, matching Zillow's latest rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "787df0bc-a976-4913-9a8e-79d5eb596edd",
+     "domain": "platinumrentalproperty.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "68",
+     "source_url": "https://www.zillow.com/homes/1823-Broadway-St-Decatur,-GA-30035_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-08-08"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "8",
+    "08",
+    "10",
+    "11",
+    "12",
+    "15",
+    "26",
+    "44",
+    "68",
+    "70",
+    "699",
+    "799",
+    "1823",
+    "2026",
+    "4730",
+    "5687",
+    "30035"
+   ],
+   "body": ""
+  },
+  "8ba7d30d-7790-4c12-90db-9ea5334bcf88": {
+   "record_id": "8ba7d30d-7790-4c12-90db-9ea5334bcf88",
+   "account_id": "f2db1aee-5bf2-4efb-84e6-8047d0bdf795",
+   "first_name": "Kelly",
+   "job_title": "Leasing Associate",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "evergreenproperty.net",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "4728 E County Road 40",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f2db1aee-5bf2-4efb-84e6-8047d0bdf795",
+     "domain": "evergreenproperty.net",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's latest Listed for rent is 2026-09-18, 27 days before 2026-10-15, under the 30-day floor. AppFolio shows 24 cards; 22 are residential after excluding the Cargill-only and roommate-reassignment cards. 1912 W Elizabeth St listed 2026-07-16 (91 days) and 1912 W Plum St listed 2026-06-29 (108 days) are still on the feed and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f2db1aee-5bf2-4efb-84e6-8047d0bdf795",
+     "domain": "evergreenproperty.net",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "4728 E County Road 40",
+     "source_url": "https://www.zillow.com/homes/4728-E-County-Road-40-Fort-Collins,-CO-80525_rb/",
+     "evidence": "The AppFolio feed at evergreen.appfolio.com, linked from ftcrent.com (info@evergreenproperty.net), lists 4728 E County Road 40 as available now, and the Zillow rental names Evergreen Property Management, Inc. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "06",
+    "07",
+    "09",
+    "10",
+    "15",
+    "16",
+    "18",
+    "22",
+    "24",
+    "27",
+    "29",
+    "30",
+    "40",
+    "91",
+    "108",
+    "1912",
+    "2026",
+    "4728"
+   ],
+   "body": ""
+  },
+  "32254527-d0ef-48b9-82ee-8b02cf428a49": {
+   "record_id": "32254527-d0ef-48b9-82ee-8b02cf428a49",
+   "account_id": "9dcd6df6-e4b8-49d7-89c1-762ff0a07a70",
+   "first_name": "Troy",
+   "job_title": "Regional VP, Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "haleyres.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 10-527 at Ashbrooke",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "9dcd6df6-e4b8-49d7-89c1-762ff0a07a70",
+     "domain": "haleyres.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Realtor.com shows Ashbrooke at 415 NE Delaware Ave, Ankeny, IA, managed by Haley Residential, with unit 10-527 (Magnolia 2-bed) available on Oct 30, plus other floor plans with units available. haleyres.com did not load from this network."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "9dcd6df6-e4b8-49d7-89c1-762ff0a07a70",
+     "domain": "haleyres.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "unit 10-527 at Ashbrooke",
+     "source_url": "https://www.realtor.com/rentals/details/415-NE-Delaware-Ave_Ankeny_IA_50021_M77085-03618",
+     "evidence": "Realtor.com listing for Ashbrooke says Managed By Haley Residential and was last verified today. Haley Residential is the firm behind haleyres.com."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "10",
+    "30",
+    "415",
+    "527"
+   ],
+   "body": ""
+  },
+  "b479295d-9bb1-4895-b1a5-7b93aa8c3d01": {
+   "record_id": "b479295d-9bb1-4895-b1a5-7b93aa8c3d01",
+   "account_id": "c8e958cf-5cbe-48d5-abe1-1364dc756ad8",
+   "first_name": "Dustin",
+   "job_title": "VP of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "roberthancockco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Barbaro studio at Pinhook Flats",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c8e958cf-5cbe-48d5-abe1-1364dc756ad8",
+     "domain": "roberthancockco.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Pinhook Flats at Aksarben Village shows one Barbaro studio (#6349307, 481 sq ft) and two Sea Biscuit 2-bed units open today. South Park's 2-bed/1.5-bath plan is also marked Available. This is an apartment-community operator, so there is no per-unit days figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c8e958cf-5cbe-48d5-abe1-1364dc756ad8",
+     "domain": "roberthancockco.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "the Barbaro studio at Pinhook Flats",
+     "source_url": "https://pinhookflats.roberthancockco.com/availableunits.aspx",
+     "evidence": "Pinhook Flats is on Robert Hancock & Co's communities page, and its RentCafe subdomain lists the Barbaro 0-bed/1-bath floor plan with apartment #6349307 open to select. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "0",
+    "1",
+    "2",
+    "5",
+    "481",
+    "6349307"
+   ],
+   "body": ""
+  },
+  "a4e3639f-3abd-416c-b282-3c3439079ab2": {
+   "record_id": "a4e3639f-3abd-416c-b282-3c3439079ab2",
+   "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+   "first_name": "Phalisia",
+   "job_title": "Head of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "keyrenterdenver.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "58 S Emerson St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+     "domain": "keyrenterdenver.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Zillow price history for 58 S Emerson St, Denver, CO 80209, a 3-bed house for rent, shows the latest Listed for rent on 9/3/2026 at $3,931, then a price change to $3,831 on 9/14/2026. Today 2026-10-15 minus 2026-09-03 is 42 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+     "domain": "keyrenterdenver.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_name",
+     "value": "58 S Emerson St",
+     "source_url": "https://www.zillow.com/homedetails/58-S-Emerson-St-Denver-CO-80209/13347188_zpid/",
+     "evidence": "The Zillow rental description says Keyrenter Denver processes applications and refers to Keyrenter's application criteria. The page city is Denver, CO 80209."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "8ec8f558-cfaf-4041-9247-ebfe21b17386",
+     "domain": "keyrenterdenver.com",
+     "found_at": "2026-10-15",
+     "expires_at": "2026-10-17",
+     "name": "listing_days",
+     "value": "42",
+     "source_url": "https://www.zillow.com/homedetails/58-S-Emerson-St-Denver-CO-80209/13347188_zpid/",
+     "evidence": "zillow_listed_for_rent; 2026-10-15 minus listed 2026-09-03"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "9",
+    "03",
+    "09",
+    "10",
+    "14",
+    "15",
+    "42",
+    "58",
+    "831",
+    "931",
+    "2026",
+    "80209"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "2092e410-7b51-4ad4-ae77-afb6969a1555",
+    "4b25942e-2ad8-4ab3-9a9d-864aaecbb4ca",
+    "c5ca8a72-98ec-40eb-81f8-1191fb666401",
+    "084adbd3-059f-406f-bbba-01d3b4c36d51",
+    "44317b8a-61fe-43c7-9693-68647c8d30d6",
+    "b4fc3433-04e5-4dfb-a0c3-72398be291f9",
+    "056165a0-c472-4ee1-9666-ad2f2433298f",
+    "0f199556-1e73-4ba7-9b28-bd2f26dabb80",
+    "589c77ca-a02a-466f-9b17-a21f968ae4f7",
+    "fd0f818d-f080-4bf3-962c-24e29c09d282"
+   ],
+   [
+    "65548e93-88ae-488a-904c-d0147b19e7a4",
+    "7b05514d-4646-43e8-bb05-260608a50b9b",
+    "fb3a4029-6b69-4759-a97a-af40c6dba063",
+    "9860517b-6226-4a87-990b-bab44fc44767",
+    "a8639460-4ae3-4a10-bdf3-0877e1e44202",
+    "908be26e-4078-437a-94cf-f73cb6c09c39",
+    "8ba7d30d-7790-4c12-90db-9ea5334bcf88",
+    "32254527-d0ef-48b9-82ee-8b02cf428a49",
+    "b479295d-9bb1-4895-b1a5-7b93aa8c3d01",
+    "a4e3639f-3abd-416c-b282-3c3439079ab2"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "294042ce-425a-4ee3-b7f0-40ccc0f52577",
+   "reason": "openers:held",
+   "detail": "row 2 (evergreenproperty.net): pick is held"
+  },
+  {
+   "id": "3eba97b6-d3ce-4831-a83f-be11d649abc4",
+   "reason": "openers:held",
+   "detail": "row 3 (galvanandgardner.com): pick is held"
+  },
+  {
+   "id": "731e86d1-8370-457d-a3a0-2b4cca9cd48d",
+   "reason": "openers:not_sales",
+   "detail": "row 5 (corridormn.com): lane content"
+  },
+  {
+   "id": "a170a8f5-32ee-4ee4-863f-12245b3fb4b6",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (renturhome.com): lane content"
+  },
+  {
+   "id": "d41a47a9-19c9-44fa-9a94-4520932c9bca",
+   "reason": "openers:held",
+   "detail": "row 8 (phillyskylinepm.com): pick is held"
+  },
+  {
+   "id": "6095c7a0-71d5-447b-ac7b-2ca33ce23290",
+   "reason": "openers:held",
+   "detail": "row 9 (shpmanagement.com): pick is held"
+  },
+  {
+   "id": "32ae9dd0-18e4-45b2-831a-2549da8f525d",
+   "reason": "openers:not_sales",
+   "detail": "row 11 (corridormn.com): lane content"
+  },
+  {
+   "id": "0bbb0e13-604e-4af4-b83b-0ebc309f36fa",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (henwebb.com): lane content"
+  },
+  {
+   "id": "38146a31-2933-4a53-82e9-5d985824d3fc",
+   "reason": "openers:not_sales",
+   "detail": "row 17 (columbiares.com): lane content"
+  },
+  {
+   "id": "b6c9b71f-aec7-48ba-971e-db5c146c8ae6",
+   "reason": "openers:not_sales",
+   "detail": "row 19 (galvanandgardner.com): lane content"
+  },
+  {
+   "id": "e0ed6d11-9c6f-45ce-91b5-202bf4811b4c",
+   "reason": "openers:held",
+   "detail": "row 20 (mrerent.com): pick is held"
+  },
+  {
+   "id": "21849fe7-0196-44d8-b0ce-4e983abb1fe1",
+   "reason": "openers:not_sales",
+   "detail": "row 22 (corridormn.com): lane content"
+  },
+  {
+   "id": "46ecc1e7-8dd5-4936-89de-15e25f93ffd8",
+   "reason": "openers:not_sales",
+   "detail": "row 23 (lhp.net): lane content"
+  },
+  {
+   "id": "57c7377c-33c3-4b4b-96b6-47060d5dac33",
+   "reason": "openers:not_sales",
+   "detail": "row 24 (westernwealthcommunities.com): lane content"
+  },
+  {
+   "id": "8f5a7d9e-514b-41c2-9060-a8b29b2471bd",
+   "reason": "openers:not_sales",
+   "detail": "row 27 (renturhome.com): lane content"
+  },
+  {
+   "id": "82eab666-96d1-42c2-9364-f354217af7da",
+   "reason": "openers:not_email",
+   "detail": "row 29 (columbiares.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "2a157847-1e77-4d77-8de1-4a6342aa6fac",
+   "reason": "openers:not_sales",
+   "detail": "row 30 (lhp.net): lane content"
+  },
+  {
+   "id": "84189d09-8ec8-426c-a308-7a7abe3b5d50",
+   "reason": "openers:not_email",
+   "detail": "row 32 (dunlap-magee.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "023dcd82-64ec-4d9a-b725-19abd142300d",
+   "reason": "openers:held",
+   "detail": "row 33 (fourstarrealty.com): pick is held"
+  },
+  {
+   "id": "c332238d-fecb-4477-88ac-b9312a23cc82",
+   "reason": "openers:held",
+   "detail": "row 35 (roberthancockco.com): pick is held"
+  },
+  {
+   "id": "a2500d2d-1131-4520-8cb3-03055d36582c",
+   "reason": "openers:held",
+   "detail": "row 37 (jlgray.com): pick is held"
+  },
+  {
+   "id": "34ffbf50-7cc5-4ab1-9637-348a2cc99a7f",
+   "reason": "openers:not_email",
+   "detail": "row 39 (ampresidential.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "638d328f-1333-44bd-8533-75aeef306756",
+   "reason": "openers:held",
+   "detail": "row 40 (shpmanagement.com): pick is held"
+  },
+  {
+   "id": "845e142f-5e65-46ab-a2a9-76d9c5b72f5e",
+   "reason": "openers:held",
+   "detail": "row 41 (haleyres.com): pick is held"
+  },
+  {
+   "id": "91d1c4ed-66e1-4ad6-9104-7cd1697651f2",
+   "reason": "openers:held",
+   "detail": "row 42 (smsiliving.com): pick is held"
+  },
+  {
+   "id": "c21f0da2-f9ff-468c-9d66-73bcdb63f188",
+   "reason": "openers:held",
+   "detail": "row 43 (henwebb.com): pick is held"
+  },
+  {
+   "id": "2099abdf-d400-4f30-94ce-2075f5de959e",
+   "reason": "openers:not_email",
+   "detail": "row 44 (westernwealthcommunities.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "c6e0d184-634a-41a8-8045-3474b01fccb7",
+   "reason": "openers:not_email",
+   "detail": "row 45 (columbiares.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "306228ce-826d-4c17-9686-fa9d31a8876f",
+   "reason": "openers:held",
+   "detail": "row 49 (smsiliving.com): pick is held"
+  },
+  {
+   "id": "8458b0eb-9ac9-44c8-8b69-abbd75d83f50",
+   "reason": "openers:not_email",
+   "detail": "row 50 (camproperties.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "4cec0fc1-631e-45cf-a5e6-c12cf4e91f75",
+   "reason": "openers:held",
+   "detail": "row 51 (jlgray.com): pick is held"
+  },
+  {
+   "id": "9a777934-ef40-45d4-8647-d8f7ac5e26a2",
+   "reason": "openers:not_sales",
+   "detail": "row 52 (blueridgerentals.com): lane content"
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-15-cursor-oct15a-b3-openers-openers-prepare",
+ "label": "cursor-oct15a-b3-openers-openers-prepare",
+ "started": "2026-10-15T20:51:16Z",
+ "ended": "2026-10-15T20:51:16Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 35,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "4445fc7c-d934-430f-a723-8d47d3ce1edc",
+     "reason": "openers:held",
+     "detail": "row 2 (richeypm.com): pick is held"
+    },
+    {
+     "id": "46e97342-669f-4009-be7f-4386be8cef9d",
+     "reason": "openers:held",
+     "detail": "row 3 (redtreeboston.com): pick is held"
+    },
+    {
+     "id": "83c92203-97c2-4bbd-8772-c28e019ad917",
+     "reason": "openers:not_sales",
+     "detail": "row 4 (uhmproperties.com): lane content"
+    },
+    {
+     "id": "b4c7e6ed-d072-4a3d-ba7e-f2af4da31915",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (conceptproperty.com): lane content"
+    },
+    {
+     "id": "2e1f5c18-ea05-44d8-99b9-8e21f2a03aac",
+     "reason": "openers:not_sales",
+     "detail": "row 10 (jvmrealty.com): lane content"
+    },
+    {
+     "id": "47a1bf1f-ec33-4c7e-a182-e9fe8d7aa98d",
+     "reason": "openers:held",
+     "detail": "row 12 (athomeboston.com): pick is held"
+    },
+    {
+     "id": "980f01a3-4442-43b2-af88-c01e7d581516",
+     "reason": "openers:held",
+     "detail": "row 13 (arrowcos.com): pick is held"
+    },
+    {
+     "id": "197075c5-79eb-4398-b0ec-853fcd390aef",
+     "reason": "openers:not_sales",
+     "detail": "row 14 (foxpropertymgmt.com): lane content"
+    },
+    {
+     "id": "ad361fdc-6b08-4124-ae85-f2238d04ce04",
+     "reason": "openers:not_sales",
+     "detail": "row 19 (cmamanagement.com): lane content"
+    },
+    {
+     "id": "c4b2bbab-8f32-4435-86ae-a840b3158328",
+     "reason": "openers:held",
+     "detail": "row 20 (sterlingpropertiesmgmt.com): pick is held"
+    },
+    {
+     "id": "6a0b7c9c-663b-4cf6-bd52-c3842bb9954f",
+     "reason": "openers:not_sales",
+     "detail": "row 21 (zenithpro.com): lane content"
+    },
+    {
+     "id": "04dd5094-339d-4cb1-95d9-0e53291b8d38",
+     "reason": "openers:held",
+     "detail": "row 22 (wardrealty.net): pick is held"
+    },
+    {
+     "id": "2774bd49-e31e-4281-8ab0-15fd3f0115a8",
+     "reason": "openers:not_sales",
+     "detail": "row 23 (hcollc.com): lane content"
+    },
+    {
+     "id": "448934f8-335e-4954-9160-33222bf0412e",
+     "reason": "openers:not_sales",
+     "detail": "row 25 (jvmrealty.com): lane content"
+    },
+    {
+     "id": "246d6bf0-ecc2-455b-899b-08f8bc5fa35a",
+     "reason": "openers:held",
+     "detail": "row 28 (uhmproperties.com): pick is held"
+    },
+    {
+     "id": "b2dbf1d2-e82d-4ebc-b241-6a3fd1326cc5",
+     "reason": "openers:held",
+     "detail": "row 29 (cmamanagement.com): pick is held"
+    },
+    {
+     "id": "feb75837-a38d-46eb-8063-2b7e1a146805",
+     "reason": "openers:not_sales",
+     "detail": "row 30 (bemny.com): lane content"
+    },
+    {
+     "id": "d83b0da4-3b91-41e3-b87e-279f01fb2692",
+     "reason": "openers:held",
+     "detail": "row 33 (athomeboston.com): pick is held"
+    },
+    {
+     "id": "13ea72f1-e5ff-4cfd-862d-13adbce60859",
+     "reason": "openers:held",
+     "detail": "row 34 (excelsiorllc.com): pick is held"
+    },
+    {
+     "id": "647e9584-415b-43cb-bf7a-f3ce6c14db6a",
+     "reason": "openers:held",
+     "detail": "row 35 (gocentury.com): pick is held"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.003,
+  "by_stage": {
+   "openers": 0.003
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-15-cursor-oct15a-b3-openers",
+  "today": "2026-10-15",
+  "source": "tools/planner/runs/2026-10-06-cursor-oct15a-b3-final-plan.json",
+  "prompts": [
+   "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b3-openers/prompts/openers-01.md",
+   "/workspace/tools/research/runs/2026-10-15-cursor-oct15a-b3-openers/prompts/openers-02.md"
+  ]
+ }
+}
