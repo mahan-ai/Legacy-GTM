@@ -596,3 +596,8 @@ TASK identify: 4 prompt file(s)
   tools/research/runs/2026-10-15-cursor-oct15a-b1-hooks/prompts/identify-04.md
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run hooks-write   [2026-10-15T21:05:25Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-15T21:05:27Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research ingest identify /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-hooks/responses/identify-01.json /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-hooks/responses/identify-02.json /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-hooks/responses/identify-03.json /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b1-hooks/responses/identify-04.json --run 2026-10-15-cursor-oct15a-b1-hooks   [2026-10-15T21:05:27Z]
