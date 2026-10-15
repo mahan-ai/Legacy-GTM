@@ -59,3 +59,7 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research listings ingest /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/responses/listings-01.json /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/responses/listings-02.json /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/responses/listings-03.json /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b2-listings/responses/listings-04.json --run 2026-10-15-cursor-oct15a-b2-listings   [2026-10-15T19:57:32Z]
+facts /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b2-listings-facts.json  (33 facts: with_days 4, no_days 8, none 5)
+listings  arrived 17  passed 17  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-15-cursor-oct15a-b2-listings-listings-ingest.json
+[exit 0]
