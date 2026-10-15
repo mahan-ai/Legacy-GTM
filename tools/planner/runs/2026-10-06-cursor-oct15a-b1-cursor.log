@@ -1,2 +1,7 @@
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run prepare   [2026-10-15T19:40:04Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-15T19:40:06Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct15a-b1-cohort.txt --date 2026-10-06 --today 2026-10-15 --label cursor-oct15a-b1-p2   [2026-10-15T19:40:06Z]
