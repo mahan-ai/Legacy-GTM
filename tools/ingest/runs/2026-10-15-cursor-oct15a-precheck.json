@@ -1,0 +1,1124 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-15-cursor-oct15a-precheck",
+ "label": "cursor-oct15a-precheck",
+ "started": "2026-10-15T18:48:14Z",
+ "ended": "2026-10-15T18:49:04Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "identity",
+   "input": "identity",
+   "arrived": 128,
+   "passed": 100,
+   "stopped": [
+    {
+     "id": "acct:0",
+     "reason": "identity:nothing_to_write",
+     "detail": "698771ff-0f90-4a32-bb32-b1d5c69c7e76 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:1",
+     "reason": "identity:nothing_to_write",
+     "detail": "72adab02-dac3-4e63-afe7-31f4e2e73e18 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:2",
+     "reason": "identity:nothing_to_write",
+     "detail": "9322d0c1-6fb3-462c-85a6-70433306e2b7 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:4",
+     "reason": "identity:nothing_to_write",
+     "detail": "a115f1e5-0a0b-4f95-acfc-27a4d7badcca name keep, linkedin keep"
+    },
+    {
+     "id": "acct:11",
+     "reason": "identity:nothing_to_write",
+     "detail": "5b813e12-5304-4dfd-b6e9-0c6ddf770cf5 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:15",
+     "reason": "identity:nothing_to_write",
+     "detail": "ad8e3196-9699-440c-9b5f-0ae2dd87edb7 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:24",
+     "reason": "identity:nothing_to_write",
+     "detail": "2acbbe95-d8fc-4c7a-9e44-c2cc04abbc66 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:31",
+     "reason": "identity:nothing_to_write",
+     "detail": "9caa66f0-7c8b-4f30-8bc3-2e70fe54a5c2 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:37",
+     "reason": "identity:nothing_to_write",
+     "detail": "c907d78f-976a-4f5e-aa05-7499ac7b1136 name retry, linkedin keep"
+    },
+    {
+     "id": "acct:41",
+     "reason": "identity:nothing_to_write",
+     "detail": "a2136af0-cfed-4eea-b12d-0254303824cb name keep, linkedin keep"
+    },
+    {
+     "id": "acct:43",
+     "reason": "identity:nothing_to_write",
+     "detail": "395513ac-3b72-49ee-90fe-3c9e91337904 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:44",
+     "reason": "identity:nothing_to_write",
+     "detail": "571c0924-9949-455d-ae5e-7c6d2aed0d50 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:53",
+     "reason": "identity:nothing_to_write",
+     "detail": "7bc3df69-38df-4d52-b504-a96d97fdc370 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:61",
+     "reason": "identity:nothing_to_write",
+     "detail": "64426936-4d93-4c28-b1eb-e076b164c7a9 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:62",
+     "reason": "identity:nothing_to_write",
+     "detail": "684e3c42-12a4-4369-83db-958fc09cce7b name keep, linkedin keep"
+    },
+    {
+     "id": "acct:63",
+     "reason": "identity:nothing_to_write",
+     "detail": "787df0bc-a976-4913-9a8e-79d5eb596edd name keep, linkedin keep"
+    },
+    {
+     "id": "acct:64",
+     "reason": "identity:nothing_to_write",
+     "detail": "7b5f32d6-2953-4ef6-93b2-22ea3cfd9cb4 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:65",
+     "reason": "identity:nothing_to_write",
+     "detail": "8ec8f558-cfaf-4041-9247-ebfe21b17386 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:66",
+     "reason": "identity:nothing_to_write",
+     "detail": "b1b76258-f6e7-4fd3-9947-669b1f9fe52c name retry, linkedin keep"
+    },
+    {
+     "id": "acct:67",
+     "reason": "identity:nothing_to_write",
+     "detail": "c4b4dd39-e30d-4d4c-b3e4-406e396c70c9 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:75",
+     "reason": "identity:nothing_to_write",
+     "detail": "68936869-50dc-4941-96b0-084f73862669 name retry, linkedin keep"
+    },
+    {
+     "id": "acct:78",
+     "reason": "identity:nothing_to_write",
+     "detail": "fafd53af-6fca-4a7d-a110-9e4086364a61 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:83",
+     "reason": "identity:nothing_to_write",
+     "detail": "6a4e5bad-31a0-4f35-969e-9ca46230930c name retry, linkedin keep"
+    },
+    {
+     "id": "acct:116",
+     "reason": "identity:nothing_to_write",
+     "detail": "f4a3a7f7-1f91-48a8-8a22-864dcfa7cdc8 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:117",
+     "reason": "identity:nothing_to_write",
+     "detail": "f63a4fbb-e351-4269-a0bd-949744446be4 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:118",
+     "reason": "identity:nothing_to_write",
+     "detail": "1b5af473-36a7-47fd-8012-e27d6804f18a name retry, linkedin none"
+    },
+    {
+     "id": "acct:120",
+     "reason": "identity:nothing_to_write",
+     "detail": "27ae0e47-4fdb-4cc8-ac4e-e00529df5c83 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:123",
+     "reason": "identity:nothing_to_write",
+     "detail": "b2b2f2ba-9b40-48da-9d48-7b8c5e0bb75a name keep, linkedin keep"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:3",
+     "reason": "identity:name_fixed",
+     "detail": "9dcd6df6-e4b8-49d7-89c1-762ff0a07a70 haleyres.com -> Haley Companies"
+    },
+    {
+     "id": "acct:3",
+     "reason": "identity:icp_set",
+     "detail": "9dcd6df6-e4b8-49d7-89c1-762ff0a07a70 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:5",
+     "reason": "identity:name_fixed",
+     "detail": "a2db9a31-bfd3-4848-a47b-f7852f456105 shpmanagement.com -> SHP Management Corp."
+    },
+    {
+     "id": "acct:5",
+     "reason": "identity:icp_set",
+     "detail": "a2db9a31-bfd3-4848-a47b-f7852f456105 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:6",
+     "reason": "identity:name_fixed",
+     "detail": "dde5f8f5-7e07-49ec-8144-7baa894a1fe7 jlgray.com -> JL Gray Company"
+    },
+    {
+     "id": "acct:6",
+     "reason": "identity:icp_set",
+     "detail": "dde5f8f5-7e07-49ec-8144-7baa894a1fe7 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:7",
+     "reason": "identity:name_fixed",
+     "detail": "e4edeae7-d70b-4882-8f1c-37c1ef9b69f0 westernwealthcommunities.com -> Western Wealth Communities"
+    },
+    {
+     "id": "acct:7",
+     "reason": "identity:icp_set",
+     "detail": "e4edeae7-d70b-4882-8f1c-37c1ef9b69f0 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:8",
+     "reason": "identity:name_fixed",
+     "detail": "e545a6e5-4184-40f1-a542-7a9a750cfe45 avestahousing.org -> Avesta Housing"
+    },
+    {
+     "id": "acct:8",
+     "reason": "identity:icp_set",
+     "detail": "e545a6e5-4184-40f1-a542-7a9a750cfe45 icp_status - -> Out - Not PM (out_not_pm)"
+    },
+    {
+     "id": "acct:9",
+     "reason": "identity:name_fixed",
+     "detail": "fa587e12-4224-4439-88cd-59a7d48d4e9b camproperties.com -> CAM Properties"
+    },
+    {
+     "id": "acct:9",
+     "reason": "identity:icp_set",
+     "detail": "fa587e12-4224-4439-88cd-59a7d48d4e9b icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:10",
+     "reason": "identity:name_fixed",
+     "detail": "2f28696c-8a41-41e1-8eee-1dc8d25f4252 ampresidential.com -> AMP Residential"
+    },
+    {
+     "id": "acct:10",
+     "reason": "identity:icp_set",
+     "detail": "2f28696c-8a41-41e1-8eee-1dc8d25f4252 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:12",
+     "reason": "identity:name_fixed",
+     "detail": "5d86e394-637c-4237-949a-bdeb6444aca3 lhp.net -> LHP Capital, LLC"
+    },
+    {
+     "id": "acct:12",
+     "reason": "identity:icp_set",
+     "detail": "5d86e394-637c-4237-949a-bdeb6444aca3 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:13",
+     "reason": "identity:binned",
+     "detail": "ad8119fd-8a59-4085-902f-4a8786c85e5e icp_status - -> Unreachable"
+    },
+    {
+     "id": "acct:14",
+     "reason": "identity:name_fixed",
+     "detail": "d78d3094-0a75-4c0c-a1d8-e292cca1b274 hayden-properties.com -> HAYDEN PROPERTIES"
+    },
+    {
+     "id": "acct:14",
+     "reason": "identity:icp_set",
+     "detail": "d78d3094-0a75-4c0c-a1d8-e292cca1b274 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:16",
+     "reason": "identity:name_fixed",
+     "detail": "29fa0c2c-9d33-437d-9180-e5cb6169f633 schnitzerwest.com -> Schnitzer West"
+    },
+    {
+     "id": "acct:16",
+     "reason": "identity:icp_set",
+     "detail": "29fa0c2c-9d33-437d-9180-e5cb6169f633 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:17",
+     "reason": "identity:name_fixed",
+     "detail": "62e978c8-41fb-4003-9379-253ac1beed15 whcampbell.com -> Wallace H. Campbell & Co."
+    },
+    {
+     "id": "acct:17",
+     "reason": "identity:icp_set",
+     "detail": "62e978c8-41fb-4003-9379-253ac1beed15 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:18",
+     "reason": "identity:name_fixed",
+     "detail": "4e452228-3271-4f93-9778-596ae65ec0dc themullercompany.com -> The Muller Company"
+    },
+    {
+     "id": "acct:18",
+     "reason": "identity:icp_set",
+     "detail": "4e452228-3271-4f93-9778-596ae65ec0dc icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:19",
+     "reason": "identity:name_fixed",
+     "detail": "548169c9-f5df-4c26-8026-5873bdbde4e1 cressy.com -> Cressy"
+    },
+    {
+     "id": "acct:19",
+     "reason": "identity:icp_set",
+     "detail": "548169c9-f5df-4c26-8026-5873bdbde4e1 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:20",
+     "reason": "identity:name_fixed",
+     "detail": "709acd21-76ce-4b70-b056-31d43ad0e1ab viawestgroup.com -> Viawest Group"
+    },
+    {
+     "id": "acct:20",
+     "reason": "identity:icp_set",
+     "detail": "709acd21-76ce-4b70-b056-31d43ad0e1ab icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:21",
+     "reason": "identity:name_fixed",
+     "detail": "71d59727-3684-4da1-a111-26a31983d200 steelheadmanagement.com -> SteelHead Management"
+    },
+    {
+     "id": "acct:21",
+     "reason": "identity:icp_set",
+     "detail": "71d59727-3684-4da1-a111-26a31983d200 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:22",
+     "reason": "identity:name_fixed",
+     "detail": "84bf37e7-758d-462e-8e68-f836e6024e22 thefinchgroup.com -> The Finch Group"
+    },
+    {
+     "id": "acct:22",
+     "reason": "identity:icp_set",
+     "detail": "84bf37e7-758d-462e-8e68-f836e6024e22 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:23",
+     "reason": "identity:name_fixed",
+     "detail": "fe4e1baa-bdc7-4cf7-977b-d86eebde9525 jshproperties.com -> JSH Properties"
+    },
+    {
+     "id": "acct:23",
+     "reason": "identity:icp_set",
+     "detail": "fe4e1baa-bdc7-4cf7-977b-d86eebde9525 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:25",
+     "reason": "identity:name_fixed",
+     "detail": "94209a21-695e-4857-ad0a-62777558e7f7 westovercompanies.com -> Westover Companies"
+    },
+    {
+     "id": "acct:25",
+     "reason": "identity:icp_set",
+     "detail": "94209a21-695e-4857-ad0a-62777558e7f7 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:26",
+     "reason": "identity:name_fixed",
+     "detail": "2e202453-6d3f-416a-adac-4189af415198 newbymanagement.com -> Newby Management"
+    },
+    {
+     "id": "acct:27",
+     "reason": "identity:name_fixed",
+     "detail": "4dfbae52-cfdc-4d35-b75b-835e45e39a82 donaldsonmgt.com -> Donaldson"
+    },
+    {
+     "id": "acct:27",
+     "reason": "identity:icp_set",
+     "detail": "4dfbae52-cfdc-4d35-b75b-835e45e39a82 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:28",
+     "reason": "identity:name_fixed",
+     "detail": "61b1fc7f-7850-40d4-8312-774d7a387ac6 latpurser.com -> Lat Purser & Associates"
+    },
+    {
+     "id": "acct:28",
+     "reason": "identity:icp_set",
+     "detail": "61b1fc7f-7850-40d4-8312-774d7a387ac6 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:29",
+     "reason": "identity:icp_set",
+     "detail": "a2be0fd9-346f-460f-80c7-5e92020125c2 icp_status - -> Out - Not PM (out_not_pm)"
+    },
+    {
+     "id": "acct:30",
+     "reason": "identity:name_fixed",
+     "detail": "871b1d5e-116f-4680-aa7a-3473facae190 swamirentals.com -> Swami International Property Management"
+    },
+    {
+     "id": "acct:30",
+     "reason": "identity:icp_set",
+     "detail": "871b1d5e-116f-4680-aa7a-3473facae190 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:32",
+     "reason": "identity:name_fixed",
+     "detail": "d48137ee-739d-4d01-84ca-4f773237369d excelsiorllc.com -> The Excelsior Group"
+    },
+    {
+     "id": "acct:32",
+     "reason": "identity:icp_set",
+     "detail": "d48137ee-739d-4d01-84ca-4f773237369d icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:33",
+     "reason": "identity:name_fixed",
+     "detail": "5ee16802-136a-4198-bbf7-c1d757fdc9d2 tnrg.net -> The National Realty Group, Inc."
+    },
+    {
+     "id": "acct:33",
+     "reason": "identity:icp_set",
+     "detail": "5ee16802-136a-4198-bbf7-c1d757fdc9d2 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:34",
+     "reason": "identity:name_fixed",
+     "detail": "6cff869e-09d5-43c2-a879-7344e4b0c828 barkermgt.com -> Barker Management, Inc."
+    },
+    {
+     "id": "acct:34",
+     "reason": "identity:icp_set",
+     "detail": "6cff869e-09d5-43c2-a879-7344e4b0c828 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:35",
+     "reason": "identity:name_fixed",
+     "detail": "27d3ef2e-3f3b-4618-836e-b8c04801b563 athomeboston.com -> Dorchester and great Boston real estate"
+    },
+    {
+     "id": "acct:35",
+     "reason": "identity:icp_set",
+     "detail": "27d3ef2e-3f3b-4618-836e-b8c04801b563 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:36",
+     "reason": "identity:name_fixed",
+     "detail": "754f5f1b-a373-42b7-afcf-6f8394785a86 holtlunsford.com -> Holt Lunsford Commercial"
+    },
+    {
+     "id": "acct:36",
+     "reason": "identity:icp_set",
+     "detail": "754f5f1b-a373-42b7-afcf-6f8394785a86 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:38",
+     "reason": "identity:name_fixed",
+     "detail": "ab593f66-1094-4af1-90cf-05316ead4a66 unihomes.co.uk -> UniHomes"
+    },
+    {
+     "id": "acct:38",
+     "reason": "identity:icp_set",
+     "detail": "ab593f66-1094-4af1-90cf-05316ead4a66 icp_status - -> Out - Not PM (out_not_pm)"
+    },
+    {
+     "id": "acct:39",
+     "reason": "identity:name_fixed",
+     "detail": "706b3a3e-961a-4546-b252-dc156afefe53 hcollc.com -> Hawkins Companies"
+    },
+    {
+     "id": "acct:39",
+     "reason": "identity:icp_set",
+     "detail": "706b3a3e-961a-4546-b252-dc156afefe53 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:40",
+     "reason": "identity:name_fixed",
+     "detail": "84832ce3-ffbf-4417-9a1a-9e05a6b08586 remmgroup.com -> The REMM Group"
+    },
+    {
+     "id": "acct:40",
+     "reason": "identity:icp_set",
+     "detail": "84832ce3-ffbf-4417-9a1a-9e05a6b08586 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:42",
+     "reason": "identity:name_fixed",
+     "detail": "6a69c5b8-eb74-4ca1-8c95-bbc490d34e9c jvmrealty.com -> JVM Realty"
+    },
+    {
+     "id": "acct:42",
+     "reason": "identity:icp_set",
+     "detail": "6a69c5b8-eb74-4ca1-8c95-bbc490d34e9c icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:45",
+     "reason": "identity:name_fixed",
+     "detail": "6b75a591-a630-4255-a4c3-e564c4da75d6 uhmproperties.com -> UHM Properties"
+    },
+    {
+     "id": "acct:45",
+     "reason": "identity:icp_set",
+     "detail": "6b75a591-a630-4255-a4c3-e564c4da75d6 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:46",
+     "reason": "identity:name_fixed",
+     "detail": "fc5e8bf0-ac49-44b1-9f66-e64e1643fab0 raystoneinc.com -> Ray Stone Inc."
+    },
+    {
+     "id": "acct:46",
+     "reason": "identity:icp_set",
+     "detail": "fc5e8bf0-ac49-44b1-9f66-e64e1643fab0 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:47",
+     "reason": "identity:name_fixed",
+     "detail": "adcf4b5c-52cf-4754-bebb-d7af85c332e8 bellainvgroup.com -> The Bella Group"
+    },
+    {
+     "id": "acct:47",
+     "reason": "identity:icp_set",
+     "detail": "adcf4b5c-52cf-4754-bebb-d7af85c332e8 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:48",
+     "reason": "identity:icp_set",
+     "detail": "fb78a898-1b5b-495b-a938-c05790e05536 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:49",
+     "reason": "identity:name_fixed",
+     "detail": "5a182993-9dad-4343-ac14-c6a78ac47679 tmgnorthwest.com -> TMG Property Management Services NW"
+    },
+    {
+     "id": "acct:49",
+     "reason": "identity:icp_set",
+     "detail": "5a182993-9dad-4343-ac14-c6a78ac47679 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:50",
+     "reason": "identity:name_fixed",
+     "detail": "66633f73-f973-476f-97b4-0c1c428b0823 gcrealtyinc.com -> GC Realty Inc."
+    },
+    {
+     "id": "acct:50",
+     "reason": "identity:icp_set",
+     "detail": "66633f73-f973-476f-97b4-0c1c428b0823 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:51",
+     "reason": "identity:name_fixed",
+     "detail": "d1ce77bb-87fa-4c05-8cf6-8910189cfa94 boydwilson.com -> Boyd Wilson"
+    },
+    {
+     "id": "acct:51",
+     "reason": "identity:icp_set",
+     "detail": "d1ce77bb-87fa-4c05-8cf6-8910189cfa94 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:52",
+     "reason": "identity:icp_set",
+     "detail": "c5683728-f630-4094-a4e4-c9b1b59c7503 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:54",
+     "reason": "identity:name_fixed",
+     "detail": "b86e7f16-5ea2-44e1-9811-884678e186cd indigorealestate.com -> Indigo Real Estate"
+    },
+    {
+     "id": "acct:54",
+     "reason": "identity:icp_set",
+     "detail": "b86e7f16-5ea2-44e1-9811-884678e186cd icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:55",
+     "reason": "identity:name_fixed",
+     "detail": "a9a192d9-eb30-464f-85c2-5c6b4944e4cb bell-realty.com -> Bell Real Estate Inc."
+    },
+    {
+     "id": "acct:55",
+     "reason": "identity:icp_set",
+     "detail": "a9a192d9-eb30-464f-85c2-5c6b4944e4cb icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:56",
+     "reason": "identity:name_fixed",
+     "detail": "80b2f32a-26db-4e25-97b0-2cf0b6dce5b3 woodburycorp.com -> Woodbury"
+    },
+    {
+     "id": "acct:56",
+     "reason": "identity:icp_set",
+     "detail": "80b2f32a-26db-4e25-97b0-2cf0b6dce5b3 icp_status - -> Out - Not PM (out_not_pm)"
+    },
+    {
+     "id": "acct:57",
+     "reason": "identity:name_fixed",
+     "detail": "befd6d99-9da2-485c-950d-6d56749f9bad vicinialiving.com -> Vicinia Property Management"
+    },
+    {
+     "id": "acct:57",
+     "reason": "identity:icp_set",
+     "detail": "befd6d99-9da2-485c-950d-6d56749f9bad icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:58",
+     "reason": "identity:name_fixed",
+     "detail": "8f05545c-75cf-4fac-a9f6-5bf525b7798f ramshaw.com -> Ramshaw Real Estate"
+    },
+    {
+     "id": "acct:58",
+     "reason": "identity:icp_set",
+     "detail": "8f05545c-75cf-4fac-a9f6-5bf525b7798f icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:59",
+     "reason": "identity:name_fixed",
+     "detail": "94669327-6b26-4680-9465-387276644406 cymliving.com -> CYM Living"
+    },
+    {
+     "id": "acct:59",
+     "reason": "identity:icp_set",
+     "detail": "94669327-6b26-4680-9465-387276644406 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:60",
+     "reason": "identity:name_fixed",
+     "detail": "beacff14-400f-45fe-a2c3-4986f7994f88 nxtmgt.com -> Nxt Property Management"
+    },
+    {
+     "id": "acct:60",
+     "reason": "identity:icp_set",
+     "detail": "beacff14-400f-45fe-a2c3-4986f7994f88 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:68",
+     "reason": "identity:name_fixed",
+     "detail": "c7a12d4e-7beb-4556-87c0-152ef20a0a58 galvanandgardner.com -> Galvan & Gardner"
+    },
+    {
+     "id": "acct:68",
+     "reason": "identity:icp_set",
+     "detail": "c7a12d4e-7beb-4556-87c0-152ef20a0a58 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:69",
+     "reason": "identity:name_fixed",
+     "detail": "c8e958cf-5cbe-48d5-abe1-1364dc756ad8 roberthancockco.com -> Robert Hancock & Co"
+    },
+    {
+     "id": "acct:69",
+     "reason": "identity:icp_set",
+     "detail": "c8e958cf-5cbe-48d5-abe1-1364dc756ad8 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:70",
+     "reason": "identity:name_fixed",
+     "detail": "dcc0d435-e719-4c39-8b2e-2edfc88cd7dd leaseaz.com -> Service Star Realty"
+    },
+    {
+     "id": "acct:70",
+     "reason": "identity:icp_set",
+     "detail": "dcc0d435-e719-4c39-8b2e-2edfc88cd7dd icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:71",
+     "reason": "identity:name_fixed",
+     "detail": "f2db1aee-5bf2-4efb-84e6-8047d0bdf795 evergreenproperty.net -> Evergreen Property Management, Inc."
+    },
+    {
+     "id": "acct:71",
+     "reason": "identity:icp_set",
+     "detail": "f2db1aee-5bf2-4efb-84e6-8047d0bdf795 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:72",
+     "reason": "identity:name_fixed",
+     "detail": "2a2e77ab-8d1f-4ba3-8ebe-d97c898ff6e9 corridormn.com -> Corridor"
+    },
+    {
+     "id": "acct:72",
+     "reason": "identity:icp_set",
+     "detail": "2a2e77ab-8d1f-4ba3-8ebe-d97c898ff6e9 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:73",
+     "reason": "identity:name_fixed",
+     "detail": "2cff4e7e-9950-4e5c-bb0c-eb0148e2087a rentalsatthebeach.com -> Oak Island Vacation Rentals & Beach Homes"
+    },
+    {
+     "id": "acct:73",
+     "reason": "identity:icp_set",
+     "detail": "2cff4e7e-9950-4e5c-bb0c-eb0148e2087a icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:74",
+     "reason": "identity:name_fixed",
+     "detail": "64b631b5-acc7-4e34-b120-ffe2e8444e7a rentwithtitan.com -> Titan Property Management"
+    },
+    {
+     "id": "acct:76",
+     "reason": "identity:name_fixed",
+     "detail": "93f89f9f-de4f-4d79-bc08-6125f6356098 benjaminapartments.com -> BENJAMIN Apartments + Cityside Homes"
+    },
+    {
+     "id": "acct:76",
+     "reason": "identity:icp_set",
+     "detail": "93f89f9f-de4f-4d79-bc08-6125f6356098 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:77",
+     "reason": "identity:name_fixed",
+     "detail": "95ffc708-fba9-4b50-adcf-04edb8b36ddd onestoppm.com -> One Stop Property Management"
+    },
+    {
+     "id": "acct:77",
+     "reason": "identity:icp_set",
+     "detail": "95ffc708-fba9-4b50-adcf-04edb8b36ddd icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:79",
+     "reason": "identity:name_fixed",
+     "detail": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba nest-dc.com -> Nest"
+    },
+    {
+     "id": "acct:79",
+     "reason": "identity:icp_set",
+     "detail": "ff2309cc-7ee8-47e9-bec4-97d28ae42fba icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:80",
+     "reason": "identity:name_fixed",
+     "detail": "59300242-36a7-4b15-904f-c90523e262b1 watkinsreg.com -> Watkins Real Estate Group"
+    },
+    {
+     "id": "acct:80",
+     "reason": "identity:icp_set",
+     "detail": "59300242-36a7-4b15-904f-c90523e262b1 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:81",
+     "reason": "identity:name_fixed",
+     "detail": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9 landmarkrgc.com -> Landmark Property Management"
+    },
+    {
+     "id": "acct:81",
+     "reason": "identity:icp_set",
+     "detail": "90ca6fcb-ccc9-4b69-bcb8-dc5d2b09d2b9 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:82",
+     "reason": "identity:name_fixed",
+     "detail": "2e7b0c7d-10e1-493f-a107-4ae9befadf25 fowlerpropertymgmt.com -> Fowler Property Management"
+    },
+    {
+     "id": "acct:82",
+     "reason": "identity:icp_set",
+     "detail": "2e7b0c7d-10e1-493f-a107-4ae9befadf25 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:84",
+     "reason": "identity:name_fixed",
+     "detail": "75127ab2-f571-40d7-a03a-5cdf677c93d4 cspmanagement.com -> C.S.P. Management"
+    },
+    {
+     "id": "acct:84",
+     "reason": "identity:icp_set",
+     "detail": "75127ab2-f571-40d7-a03a-5cdf677c93d4 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:85",
+     "reason": "identity:name_fixed",
+     "detail": "774bec6e-ae3a-4690-9dd4-d9932e883fd3 solutions4buildings.com -> Olivieri Real Estate"
+    },
+    {
+     "id": "acct:85",
+     "reason": "identity:icp_set",
+     "detail": "774bec6e-ae3a-4690-9dd4-d9932e883fd3 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:86",
+     "reason": "identity:name_fixed",
+     "detail": "b63ba60d-12b7-473c-ba8c-0e6636ce5bd7 icpllc.com -> ICP"
+    },
+    {
+     "id": "acct:86",
+     "reason": "identity:icp_set",
+     "detail": "b63ba60d-12b7-473c-ba8c-0e6636ce5bd7 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:87",
+     "reason": "identity:name_fixed",
+     "detail": "c7c4f0e9-9754-464b-8064-a18e0f8e5f63 navpointre.com -> NavPoint Real Estate"
+    },
+    {
+     "id": "acct:87",
+     "reason": "identity:icp_set",
+     "detail": "c7c4f0e9-9754-464b-8064-a18e0f8e5f63 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:88",
+     "reason": "identity:name_fixed",
+     "detail": "dbf03c97-b3e1-4f91-aabf-f21c99ca3b84 stcom.us -> Southtree Commercial"
+    },
+    {
+     "id": "acct:88",
+     "reason": "identity:icp_set",
+     "detail": "dbf03c97-b3e1-4f91-aabf-f21c99ca3b84 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:89",
+     "reason": "identity:name_fixed",
+     "detail": "2e25b03b-b568-4209-9282-d0322cfd9e5c wjdpm.com -> WJD Management"
+    },
+    {
+     "id": "acct:89",
+     "reason": "identity:icp_set",
+     "detail": "2e25b03b-b568-4209-9282-d0322cfd9e5c icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:90",
+     "reason": "identity:binned",
+     "detail": "6d7c495a-793b-486e-a050-72d3b97b8f3f icp_status - -> Unreachable"
+    },
+    {
+     "id": "acct:91",
+     "reason": "identity:name_fixed",
+     "detail": "393137df-9277-49a1-93b0-4157e676049b nyecommercial.com -> A Full Service Commercial Real Estate Brokerage Firm"
+    },
+    {
+     "id": "acct:91",
+     "reason": "identity:icp_set",
+     "detail": "393137df-9277-49a1-93b0-4157e676049b icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:92",
+     "reason": "identity:name_fixed",
+     "detail": "4266d3c5-0461-42c4-8670-885ee238742d rafcoprop.com -> Rafco Properties"
+    },
+    {
+     "id": "acct:92",
+     "reason": "identity:icp_set",
+     "detail": "4266d3c5-0461-42c4-8670-885ee238742d icp_status - -> Out - Not PM (out_not_pm)"
+    },
+    {
+     "id": "acct:93",
+     "reason": "identity:icp_set",
+     "detail": "4894d8ca-5ea1-4058-9f57-dfe03155ac7c icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:94",
+     "reason": "identity:name_fixed",
+     "detail": "a0a43f50-dbab-4239-9afe-b73a9f703cee conceptproperty.com -> Concept Property Management"
+    },
+    {
+     "id": "acct:94",
+     "reason": "identity:icp_set",
+     "detail": "a0a43f50-dbab-4239-9afe-b73a9f703cee icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:95",
+     "reason": "identity:name_fixed",
+     "detail": "da4d99dd-c175-4ea8-b17b-c69520a280d0 sterlingpropertiesmgmt.com -> Sterling Properties Real Estate Services"
+    },
+    {
+     "id": "acct:95",
+     "reason": "identity:icp_set",
+     "detail": "da4d99dd-c175-4ea8-b17b-c69520a280d0 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:96",
+     "reason": "identity:binned",
+     "detail": "e9dc47c9-2fc5-4b93-8de0-dca1f0c70817 icp_status - -> Unreachable"
+    },
+    {
+     "id": "acct:97",
+     "reason": "identity:icp_set",
+     "detail": "37234f0a-477e-4295-913a-8549ecc944c4 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:98",
+     "reason": "identity:name_fixed",
+     "detail": "8c6f124f-7534-4790-b0e6-b9eb30fb2f54 foxpropertymgmt.com -> Fox Property Management"
+    },
+    {
+     "id": "acct:98",
+     "reason": "identity:icp_set",
+     "detail": "8c6f124f-7534-4790-b0e6-b9eb30fb2f54 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:99",
+     "reason": "identity:name_fixed",
+     "detail": "9a2b394f-79fa-4665-8617-9e4c59599914 zenithpro.com -> Zenith Properties NW, LLC."
+    },
+    {
+     "id": "acct:99",
+     "reason": "identity:icp_set",
+     "detail": "9a2b394f-79fa-4665-8617-9e4c59599914 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:100",
+     "reason": "identity:name_fixed",
+     "detail": "9cc5c089-c005-448f-8f1b-1faa5fcde097 bemny.com -> Building Equity Management"
+    },
+    {
+     "id": "acct:100",
+     "reason": "identity:icp_set",
+     "detail": "9cc5c089-c005-448f-8f1b-1faa5fcde097 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:101",
+     "reason": "identity:name_fixed",
+     "detail": "c9074a8c-6d3c-49fc-80c0-9ff3891a2015 landlord.net -> LandLord"
+    },
+    {
+     "id": "acct:101",
+     "reason": "identity:icp_set",
+     "detail": "c9074a8c-6d3c-49fc-80c0-9ff3891a2015 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:102",
+     "reason": "identity:name_fixed",
+     "detail": "ecbdf74d-72cf-4e19-970a-2465847bfe7e wardrealty.net -> Ray Ward Realty & Property Management"
+    },
+    {
+     "id": "acct:103",
+     "reason": "identity:name_fixed",
+     "detail": "d87c8704-2968-4888-beea-076514e4a563 sundanceco.com -> Sundance Co"
+    },
+    {
+     "id": "acct:103",
+     "reason": "identity:icp_set",
+     "detail": "d87c8704-2968-4888-beea-076514e4a563 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:104",
+     "reason": "identity:name_fixed",
+     "detail": "31347044-ccf8-4008-ab93-70339bb49059 tsbrealestate.com -> Team Sandy Blanton Realty, Inc"
+    },
+    {
+     "id": "acct:104",
+     "reason": "identity:icp_set",
+     "detail": "31347044-ccf8-4008-ab93-70339bb49059 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:105",
+     "reason": "identity:icp_set",
+     "detail": "43702fe7-8e32-44bb-82bb-d0667f680705 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:106",
+     "reason": "identity:name_fixed",
+     "detail": "50dad8c8-d245-456a-82a8-55e61763d891 redtreeboston.com -> Red Tree Real Estate"
+    },
+    {
+     "id": "acct:106",
+     "reason": "identity:icp_set",
+     "detail": "50dad8c8-d245-456a-82a8-55e61763d891 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:107",
+     "reason": "identity:name_fixed",
+     "detail": "55062db2-a145-46db-a8c9-dc8e7f2c57f6 richeypm.com -> Richey Property Management"
+    },
+    {
+     "id": "acct:107",
+     "reason": "identity:icp_set",
+     "detail": "55062db2-a145-46db-a8c9-dc8e7f2c57f6 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:108",
+     "reason": "identity:name_fixed",
+     "detail": "58635268-4fa9-48c7-b878-0214689037c9 wwreynolds.com -> WW Reynolds Companies"
+    },
+    {
+     "id": "acct:108",
+     "reason": "identity:icp_set",
+     "detail": "58635268-4fa9-48c7-b878-0214689037c9 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:109",
+     "reason": "identity:name_fixed",
+     "detail": "862f4cd8-bd7b-45fc-b22b-844a29cd5cba booerealty.net -> Booe Realty"
+    },
+    {
+     "id": "acct:109",
+     "reason": "identity:icp_set",
+     "detail": "862f4cd8-bd7b-45fc-b22b-844a29cd5cba icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:110",
+     "reason": "identity:name_fixed",
+     "detail": "90fbfed4-ba14-41bb-a446-6a937855a026 nomadicrealestate.com -> Nomadic Real Estate"
+    },
+    {
+     "id": "acct:110",
+     "reason": "identity:icp_set",
+     "detail": "90fbfed4-ba14-41bb-a446-6a937855a026 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:111",
+     "reason": "identity:name_fixed",
+     "detail": "ad0c7c86-38be-4141-b6ed-b12c8fa58e94 ziprent.com -> Ziprent"
+    },
+    {
+     "id": "acct:111",
+     "reason": "identity:icp_set",
+     "detail": "ad0c7c86-38be-4141-b6ed-b12c8fa58e94 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:112",
+     "reason": "identity:name_fixed",
+     "detail": "c5e5f706-3daf-49af-a66d-c79125cfcc5d aplacelikehome.com -> A Place Like Home"
+    },
+    {
+     "id": "acct:112",
+     "reason": "identity:icp_set",
+     "detail": "c5e5f706-3daf-49af-a66d-c79125cfcc5d icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:113",
+     "reason": "identity:name_fixed",
+     "detail": "c7ad3265-d591-4ed5-a9a4-a8c49ac00890 silbertrealestate.com -> Silbert Realty"
+    },
+    {
+     "id": "acct:113",
+     "reason": "identity:icp_set",
+     "detail": "c7ad3265-d591-4ed5-a9a4-a8c49ac00890 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:114",
+     "reason": "identity:name_fixed",
+     "detail": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25 alliancemhk.com -> Alliance Property Management"
+    },
+    {
+     "id": "acct:114",
+     "reason": "identity:icp_set",
+     "detail": "c99f9aca-e2a3-4841-83aa-a92aac2d9b25 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:115",
+     "reason": "identity:name_fixed",
+     "detail": "d12bcafc-a7cf-4763-a953-207722b4c849 lonestarrealty.net -> Lone Star Realty & Property Management Inc."
+    },
+    {
+     "id": "acct:115",
+     "reason": "identity:icp_set",
+     "detail": "d12bcafc-a7cf-4763-a953-207722b4c849 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:119",
+     "reason": "identity:name_fixed",
+     "detail": "43f0cecf-6e9d-4171-9b5c-3b30ed955110 commercialnw.com -> Commercial Northwest Property Management"
+    },
+    {
+     "id": "acct:119",
+     "reason": "identity:icp_set",
+     "detail": "43f0cecf-6e9d-4171-9b5c-3b30ed955110 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:121",
+     "reason": "identity:name_fixed",
+     "detail": "404a29a7-ce51-40b5-aae8-2cc210621b28 forthelandlords.com -> ForTheLandlords"
+    },
+    {
+     "id": "acct:121",
+     "reason": "identity:icp_set",
+     "detail": "404a29a7-ce51-40b5-aae8-2cc210621b28 icp_status - -> Out - Not PM (out_not_pm)"
+    },
+    {
+     "id": "acct:122",
+     "reason": "identity:name_fixed",
+     "detail": "9a1fd1ac-252f-4e2b-95fa-415ad42f1e33 stanfordestates.london -> Stanford"
+    },
+    {
+     "id": "acct:122",
+     "reason": "identity:icp_set",
+     "detail": "9a1fd1ac-252f-4e2b-95fa-415ad42f1e33 icp_status - -> Out - Not PM (out_not_pm)"
+    },
+    {
+     "id": "acct:124",
+     "reason": "identity:name_fixed",
+     "detail": "f360f1e4-4d5b-4983-96a4-0ac0df5fbb2b creativespaceman.com -> Creative Space Management"
+    },
+    {
+     "id": "acct:124",
+     "reason": "identity:icp_set",
+     "detail": "f360f1e4-4d5b-4983-96a4-0ac0df5fbb2b icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:125",
+     "reason": "identity:name_fixed",
+     "detail": "ca3a4334-10ac-4dad-b527-bd080ee44b99 paigeandpetrook.co.uk -> Paige & Petrook"
+    },
+    {
+     "id": "acct:125",
+     "reason": "identity:icp_set",
+     "detail": "ca3a4334-10ac-4dad-b527-bd080ee44b99 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:126",
+     "reason": "identity:name_fixed",
+     "detail": "5246d105-ad1a-4397-bb94-81afd0102974 bristolreslet.com -> The Bristol Residential Letting Co"
+    },
+    {
+     "id": "acct:126",
+     "reason": "identity:icp_set",
+     "detail": "5246d105-ad1a-4397-bb94-81afd0102974 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:127",
+     "reason": "identity:name_fixed",
+     "detail": "b25cd8e6-b97b-4a97-8401-92a153eb4de7 charlton.co.nz -> Charlton Property Management"
+    },
+    {
+     "id": "acct:127",
+     "reason": "identity:icp_set",
+     "detail": "b25cd8e6-b97b-4a97-8401-92a153eb4de7 icp_status - -> Out - Not PM (out_not_pm)"
+    }
+   ],
+   "seconds": 49.794
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 49.794,
+  "by_stage": {
+   "identity": 49.794
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity": {
+   "accounts": 128,
+   "written": 100,
+   "names_fixed": 91,
+   "linkedins_fixed": 0,
+   "binned": 3,
+   "icp_set": 94,
+   "stale": 0,
+   "by_reason": {
+    "identity:nothing_to_write": 28
+   }
+  }
+ }
+}
