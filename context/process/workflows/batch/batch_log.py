@@ -52,7 +52,7 @@ from tools.planner import sheet as sh  # noqa: E402
 from tools.planner.models import SHEET_CHANNEL_ROWS, SHEET_LANE_ROWS  # noqa: E402
 
 TAB = sh.BATCHES_TAB
-TAB_RANGE = f'{TAB}!A1:V5000'
+TAB_RANGE = f'{TAB}!A1:W5000'
 MONTHS = ['Oct 2026', 'Nov 2026', 'Dec 2026']
 MONTH_RANGE = "'{tab}'!A1:BM20"
 LANE_SCAN_ROWS = range(3, 21)                # lane rows found by label; totals are not lanes
@@ -80,19 +80,20 @@ OTHER_NOTE = 'referrals, chase, pre-batch sends'
 # Lane columns stay L..S so the month-tab E formulas never move.
 HEADER = ['Date sent', 'Batch', 'System', 'Status', 'Updated', 'Accounts', 'People found', 'Picks',
           'With email', 'Drafts written', 'Sent', 'Podcast', 'Mentorship', 'Sales', 'Content (template)',
-          'LI Podcast', 'LI Mentorship', 'LI Sales', 'LI Content', 'Not sent', 'Spend $', 'Note']
-WIDTH = len(HEADER)                           # 22: A..V
+          'LI Podcast', 'LI Mentorship', 'LI Sales', 'LI Content', 'Not sent', 'Bench', 'Spend $', 'Note']
+WIDTH = len(HEADER)                           # 23: A..W
 LEGEND = [['How to read a row'],
           ['Drafts written = personalised emails that went to your Attio review'],
           ['Sent = approved drafts (Podcast + Mentorship + Sales) + Content (template, no review) + LinkedIn'],
           ['Not sent = picks that did not go out: held at review or by the rules, or no email (see Note)'],
+          ['Bench = target-role people found at these accounts but not picked this time (one per level per account per 21-day cycle); later sweeps pick them'],
           ['Executed (E) on the month tabs = these lane columns summed per day']]
 # lane key (writeback's models.lane_key form) -> Batches column letter
 LANE_COL = {'Email:podcast': 'L', 'Email:mentorship': 'M', 'Email:sales': 'N', 'Email:content': 'O',
             'LinkedIn:podcast': 'P', 'LinkedIn:mentorship': 'Q', 'LinkedIn:sales': 'R',
             'LinkedIn:content': 'S'}
 LANES = list(LANE_COL)
-COL_IDX = {c: ord(c) - 65 for c in 'ABCDEFGHIJKLMNOPQRSTUV'}
+COL_IDX = {c: ord(c) - 65 for c in 'ABCDEFGHIJKLMNOPQRSTUVW'}
 STAGES = ['Picked', 'Searching', 'Researching', 'In review']
 REVIEW_SENT_ANYWAY = ('not_personalized', 'not_email')   # template + LinkedIn picks: they go out
 HOLD_LABEL = {'no_email': 'no email', 'missing_variable': 'missing personal line'}
@@ -397,6 +398,18 @@ def batch_numbers(root: str, b: dict) -> dict:
         people = idx['finder']['people_found']
 
     plan = j[sorted(plans)[-1]] if plans else None
+    # Bench: the final plan's fill stage stops a target-role person at an
+    # account whose level is already taken this cycle as fill:level_taken;
+    # later sweeps pick them (lookup_failed and no_persona are not bench).
+    finals = load([f for f in files if f.startswith('tools/planner/runs/') and re.search(
+        rf'\d{{4}}-\d\d-\d\d-{re.escape(name)}-final2?\.json$', f)])
+    bench = None
+    if finals:
+        fin = j[sorted(finals, key=lambda f: ('final2' in f, f))[-1]]
+        for st in fin.get('stages') or []:
+            if isinstance(st, dict) and st.get('name') == 'fill':
+                bench = sum(1 for x in st.get('stopped') or [] if isinstance(x, dict)
+                            and x.get('reason') == 'fill:level_taken')
     picks = with_email = None
     if plan and isinstance(plan.get('picks'), list):
         picks = len(plan['picks'])
@@ -463,7 +476,7 @@ def batch_numbers(root: str, b: dict) -> dict:
               for t in (_epoch(doc.get('ended')), _epoch(doc.get('started'))) if t is not None]
     stamps += [b['files'][f] for f in b.get('local', b['files'])]
     newest = max(stamps) if stamps else max(b['files'].values()) if b['files'] else b['start']
-    return {'accounts': accounts, 'people': people, 'picks': picks, 'with_email': with_email,
+    return {'accounts': accounts, 'people': people, 'picks': picks, 'with_email': with_email, 'bench': bench,
             'in_review': in_review, 'spend': spend, 'stage': stage, 'notes': notes, 'failure': fail,
             'review_holds': review_holds,
             'has_dispatch_report': bool(applied), 'allow': allow,
@@ -651,7 +664,7 @@ def build_rows(batches, numbers, attributed, first_at, truth, adjustments, now: 
         days = sorted(d for (name, d) in attributed if name == b['batch'])
         base = {'system': b['system'], 'updated': _updated(n['newest'], now) if n['has_files'] else '',
                 'accounts': n['accounts'],
-                'people': n['people'], 'picks': n['picks'], 'with_email': n['with_email'],
+                'people': n['people'], 'picks': n['picks'], 'with_email': n['with_email'], 'bench': n.get('bench'),
                 'in_review': n['in_review'], 'spend': n['spend']}
         notes = list(n['notes'])
         if days:
@@ -708,7 +721,7 @@ def _not_sent(r) -> int | str:
 
 
 def render(rows) -> list[list]:
-    """Header + one list per row, exactly A..V. Dates go out as ISO strings
+    """Header + one list per row, exactly A..W. Dates go out as ISO strings
     (USER_ENTERED turns them into real dates, so SUMIFS on DATE() matches);
     Updated is forced to text ("'18:20") so the sheet never re-reads it as a time."""
     out = [list(HEADER)]
@@ -721,20 +734,20 @@ def render(rows) -> list[list]:
             _cell(r.get('with_email')), _cell(r.get('in_review')),
             sum(lanes.values()) if lanes is not None else '',
             *[(lanes[k] or '') if lanes is not None else '' for k in LANES],
-            _not_sent(r), _cell(r.get('spend')), r.get('note') or '',
+            _not_sent(r), _cell(r.get('bench')), _cell(r.get('spend')), r.get('note') or '',
         ])
     return out
 
 
 def write_tab(client, values, existing_rows: int, apply: bool) -> str:
-    """One update of A1:V<n>, padded with blank rows down to the old length
+    """One update of A1:W<n>, padded with blank rows down to the old length
     so a row that disappeared never lingers below the new ones."""
     n = max(len(values), existing_rows)
     padded = values + [[''] * WIDTH for _ in range(n - len(values))]
-    a1 = f'{TAB}!A1:V{n}'
+    a1 = f'{TAB}!A1:W{n}'
     if apply:
         client.update(a1, padded)
-        client.update(f'{TAB}!X1:X{len(LEGEND)}', LEGEND)   # the how-to-read note beside the table
+        client.update(f'{TAB}!Y1:Y{len(LEGEND)}', LEGEND)   # the how-to-read note beside the table
     return a1
 
 
