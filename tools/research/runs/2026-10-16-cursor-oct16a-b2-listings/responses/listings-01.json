@@ -1,0 +1,115 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "e034e364-1d71-4c56-8613-40523f21abae",
+      "domain": "goldberg-realty.com",
+      "name": "Goldberg Realty Associates",
+      "listing_model": "apartment-community",
+      "live_listings": 26,
+      "feed_url": "https://www.goldberg-realty.com/searchlisting.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Haddon Hills Apartments",
+        "address_full": "210 W. Crystal Lake Avenue, Haddonfield, NJ 08033",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.goldberg-realty.com/haddon-hills-apts/default.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The floor-plan page is on goldberg-realty.com and shows the One Bedroom plan with 15 available at Haddon Hills Apartments & Townhomes."
+      },
+      "evidence": "Goldberg Realty Associates' Haddon Hills RentCafe page lists a One Bedroom plan (625 sq ft, $1,550 to $1,825) as 15 Available, plus 6 two-bedrooms, 1 two-bedroom with porch, and 4 two-bedroom duplexes. No per-unit listed date.",
+      "unknowns": "The count 26 is only the available floor plans shown at Haddon Hills. The about page says the firm manages 84 communities; a portfolio-wide vacancy total was not captured. The three-bedroom duplex had no availability count."
+    },
+    {
+      "account_id": "e7b36677-161f-40c0-8457-502ab77287d7",
+      "domain": "ca-mgmt.com",
+      "name": "Chamberlin & Associates, LLC",
+      "listing_model": "mixed",
+      "live_listings": 300,
+      "feed_url": "https://chamberlin.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 2007 at 2343 W. Main St",
+        "address_full": "2343 W. Main St., Unit 2007, Mesa, AZ 85201",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://chamberlin.appfolio.com/listings/detail/deb87d80-eb5c-4614-8014-c97c04a07741",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The unit is on chamberlin.appfolio.com, the listings feed linked from ca-mgmt.com's resident portal, and the same address appears in the live listings index."
+      },
+      "evidence": "ca-mgmt.com is Chamberlin & Associates (Phoenix). Their AppFolio index loaded 300 rental units today, including 2343 W. Main St., Unit 2007, Mesa, a 2-bed available now at $1,349. No Zillow listed-for-rent date was pulled for these apartment units.",
+      "unknowns": "AppFolio is sorted most-recent first, so older units sit at the end of the 300. Those were not dated on Zillow, so this unit is a confirmed open home, not proven to be the oldest under 70 days."
+    },
+    {
+      "account_id": "ec194d1e-0b33-43f5-850e-f92bd75c9fd6",
+      "domain": "cpm-apts.com",
+      "name": "Community Property Management",
+      "listing_model": "mixed",
+      "live_listings": 33,
+      "feed_url": "https://campuspm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "700 Dover Pl",
+        "address_full": "700 Dover PL, Champaign, IL 61820",
+        "days": 52,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-25",
+        "source_url": "https://www.zillow.com/homes/700-Dover-Pl-Champaign,-IL-61820_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "cpm-apts.com availability embeds campuspm.appfolio.com. That feed lists 700 Dover PL at $2,100 as a 4-bed house, and the Zillow rental description matches the AppFolio description word for word."
+      },
+      "evidence": "Zillow's price history for 700 Dover Pl, Champaign, IL 61820 shows the latest Listed for rent on 8/25/2026 at $2,100. Today 2026-10-16 minus that date is 52 days. The house is still on the AppFolio index embedded on the firm's availability page.",
+      "unknowns": "The other 32 AppFolio rows are apartment floor plans at community addresses and were not individually dated on Zillow."
+    },
+    {
+      "account_id": "625a581c-8459-4461-a39e-d169ff41d202",
+      "domain": "davlyninvestments.com",
+      "name": "Davlyn Investments",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://www.davlyninvestments.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "Scripps Poway Villas",
+        "address_full": "12425 Oak Knoll Road, Poway, CA 92064",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.davlyninvestments.com/searchlisting",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Scripps Poway Villas is the first community on Davlyn Investments' own RentCafe search listing, with a published rent range of $2,730 to $3,165."
+      },
+      "evidence": "Davlyn's searchlisting page (RentCafe) advertises Scripps Poway Villas, 1-2 beds, 600-975 sq ft, at 12425 Oak Knoll Road, Poway, CA 92064. The community floor-plan page exists at scrippspowayvillas.com but the extract did not show a unit-level availability count.",
+      "unknowns": "The search page is truncated in the extract, so 11 is the number of distinct communities named across the pages fetched, not a full portfolio count. No floor plan was marked with an available-unit count."
+    },
+    {
+      "account_id": "71e0f31a-d7fe-4403-adde-3420aad6b736",
+      "domain": "epicasset.com",
+      "name": "Epic Asset Management",
+      "listing_model": "apartment-community",
+      "live_listings": 15,
+      "feed_url": "https://properties.epicasset.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "Arabella Apartment Homes",
+        "address_full": "17763 15th Ave NE, Shoreline, WA 98155",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://properties.epicasset.com/searchlisting",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Arabella Apartment Homes is the first community on Epic Asset Management's RentCafe search at properties.epicasset.com."
+      },
+      "evidence": "Epic's search listing shows Arabella Apartment Homes, studios to 3-beds, $1,633 to $2,900, at 17763 15th Ave NE, Shoreline, WA 98155. The page is a community directory, so there is no per-unit listed date.",
+      "unknowns": "The extract cut off after Pinewood Square, so 15 is the communities named on that page, not the full total. Apartments.com lists 27 Epic communities. No individual floor plan was opened."
+    }
+  ]
+}

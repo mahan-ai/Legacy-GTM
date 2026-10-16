@@ -1,0 +1,95 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "95b1dff4-43b4-44e6-96e3-0d24d804484d",
+      "domain": "westhomepmc.com",
+      "name": "Westhome Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://www.westhomepmc.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "studio E1, unit 183 at Deco Apartments",
+        "address_full": "Deco Apartments, University Hills, Denver, CO",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.livedecodenver.com/floor-plans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Westhome's communities page lists Deco Apartments in Denver as Status: Managed, and the Deco leasing floor-plan table shows studio E1 unit 183 available now."
+      },
+      "evidence": "livedecodenver.com lists Studio E1 unit 183, 601 sq ft, $1,495 to $1,860, Available Now, and unit 147 also Available Now. Westhome's own page for Deco Apartments says Status: Managed, 350 units, Denver, CO.",
+      "unknowns": "The street address was not in the floor-plan extract. The table continued past the rows captured, so 2 is only the Available Now studios seen, not the full Deco vacancy count. Other Westhome communities were not checked for older vacancies."
+    },
+    {
+      "account_id": "1f1a01e8-8b04-4000-a114-c6248b685938",
+      "domain": "eenhoorn.com",
+      "name": "Eenhoorn",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://www.emapartments.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at The Lofts Apartments",
+        "address_full": "26 Sheldon Ave SE, Grand Rapids, MI 49503",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.loftsapartments.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "eenhoorn.com links to emapartments.com and uses info@eenhoorn.com. The Lofts floor-plan page is titled The Lofts Apartments by Eenhoorn and shows 2 one-bedrooms available."
+      },
+      "evidence": "The Lofts floor plans page lists a 1 Bedroom plan, 580-620 sq ft, 2 Available, starting at $1,423, and a 2 Bedroom-2 Bath plan, 2 Available, starting at $1,668, at 26 Sheldon Ave SE, Grand Rapids, MI 49503. No listed date.",
+      "unknowns": "Apartments.com shows Eenhoorn, LLC with 29 communities. Only The Lofts availability was opened, so 4 is that page's available count, not the portfolio."
+    },
+    {
+      "account_id": "2a2fb263-8daa-4c08-ad72-f60dfd666f43",
+      "domain": "zeller.us",
+      "name": "Zeller",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://zeller.us/property/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Zeller's property portfolio and property-management page are commercial office and industrial space. The two multifamily entries, EMMI and Evo Union Park, are development case studies (Evo co-developed, first occupied February 2022), not a live residential rental feed.",
+      "unknowns": "Whether a third party is currently leasing Evo Union Park or EMMI was not checked, because those pages are not Zeller rental listings."
+    },
+    {
+      "account_id": "2ad941b9-8916-4290-8a6c-d16eb6aa6d20",
+      "domain": "thiestalle.com",
+      "name": "Thies & Talle Management",
+      "listing_model": "apartment-community",
+      "live_listings": 91,
+      "feed_url": "https://www.thiestalle.com/properties.html",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at 708 Building",
+        "address_full": "708 W 2nd St, Duluth, MN",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.thiestalle.com/properties/708building-duluth.html",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "708 Building is a property card on thiestalle.com/properties.html and its property page lists a market-rate 1-bedroom floor plan with Apply Now."
+      },
+      "evidence": "The 708 Building page lists a 1 Bedroom, 560 sq ft, $1,235 to $1,360, marked Market Rate, plus a studio loft at $1,535, with Apply Now. The properties index has 91 community cards. No unit listed date.",
+      "unknowns": "A ZIP was not printed on the property page (the leasing office at 715 W 2nd St is 55806). Many other Thies & Talle communities are income-restricted; their vacancy counts were not opened."
+    },
+    {
+      "account_id": "2bf43b78-5c79-4c1f-8f5e-7de063336fac",
+      "domain": "rivstone.com",
+      "name": "Riverstone Communities",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.rivstone.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "rivstone.com describes manufactured-housing communities and a portfolio for owners and brokers. It has no resident rental listings. MHVillage shows homes listed by Riverstone Communities, including a 1-bed at 3502 Darlinghurst, Houston, TX 77045, but that page has no list date and the home is not on the firm's site.",
+      "unknowns": "Zillow for 3502 Darlinghurst, Houston, TX 77045 resolved to a different for-sale manufactured home, not the MHVillage rental. No Riverstone home was dated."
+    }
+  ]
+}

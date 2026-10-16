@@ -1,0 +1,105 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "7cfc456f-f40a-4150-89df-6de8610fc476",
+      "domain": "amcpropertyservices.com",
+      "name": "AMC Property Services, LLC",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://amcpropertyservices.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "AMC Property Services, LLC (Boston) has an AppFolio vacancies page and https://amcpropertyservices.appfolio.com/listings; both showed no available rentals on 2026-10-16. The site sitemap has no other listings URL.",
+      "unknowns": "Did not find a second public feed (Buildium, ShowMojo, or a property page) with a live rental."
+    },
+    {
+      "account_id": "9938d35b-a7a5-486b-a5e3-89cff7708271",
+      "domain": "mesaproperties.net",
+      "name": "Mesa Properties, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 21,
+      "feed_url": "https://www.mesaproperties.net/homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "1749 E Fairfield Ct Unit 1",
+        "address_full": "1749 E Fairfield Ct Unit 1, Ontario, CA 91761",
+        "days": 44,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/1749-E-Fairfield-Ct-1-Ontario,-CA-91761_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The unit is on Mesa Properties' homes-for-rent page and on laverne.appfolio.com/listings (the portal linked from mesaproperties.net) at $2,775, matching Zillow's 10/7/2026 rent."
+      },
+      "evidence": "Zillow price history for 1749 E Fairfield Ct APT 1, Ontario, CA 91761 shows the latest Listed for rent on 9/2/2026; 2026-10-16 minus that date is 44 days. Among the 12 oldest AppFolio listing ids still on the feed, this was the earliest current list date still under 70 days.",
+      "unknowns": "Did not pull Zillow price history for every newer AppFolio id above the oldest 12. 21480 Laguna Rd and 316 W Arrow Hwy did not return a unit-level rental history."
+    },
+    {
+      "account_id": "aa310ce0-0ed4-42ba-915b-560e54ae0cda",
+      "domain": "odurent.com",
+      "name": "ODUrent",
+      "listing_model": "mixed",
+      "live_listings": 2,
+      "feed_url": "https://www.odurent.com/all-properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "1322 42nd St",
+        "address_full": "1322 42nd St, Norfolk, VA 23508",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.odurent.com/property/1322-42nd-st-2-2/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The property post on odurent.com is marked AVAILABLE for the downstairs 4-bed duplex, ZIP 23508, and the firm is ODUrent."
+      },
+      "evidence": "Of 212 published ODUrent property posts, two were marked AVAILABLE on 2026-10-16: 1322 42nd St and 1434 39th St Unit A. Zillow had no rental price history for 1322 W 42nd St, Norfolk, VA 23508.",
+      "unknowns": "No listed-for-rent date on Zillow, and no Zumper or HotPads days figure for 1322 42nd St. Lease dates on the property page are the lease term, not a list date. Hanover and Hoopes pages say they are managed by Abbitt Property Management, so they were not counted."
+    },
+    {
+      "account_id": "bd1044b4-5352-4c99-97f6-84508ea084f6",
+      "domain": "patriot-properties.com",
+      "name": "Patriot Properties",
+      "listing_model": "mixed",
+      "live_listings": 159,
+      "feed_url": "https://gantzgroupllc.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "209 E Veterans St Apt A",
+        "address_full": "209 E Veterans St Apt A, Tomah, WI 54660",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://gantzgroupllc.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Apt A is on the AppFolio listings feed linked from patriot-properties.com, and Rentler titles the same unit as a Patriot Properties rental at Northtowne Apartments."
+      },
+      "evidence": "Patriot Properties (Waunakee, WI) publishes 159 unit listings on gantzgroupllc.appfolio.com/listings, including 209 E Veterans St Apt A, Tomah, at $1,200. Zillow's Northtowne Apartments page lists available 2-beds and has no per-unit Listed for rent date.",
+      "unknowns": "Street-level Zillow URLs for the oldest Tomah and Baraboo units resolved to the wrong city or to a building page without a rental price history. A Rentler counter of 3 days did not match the feed rent ($1,300 vs $1,200) and was not used."
+    },
+    {
+      "account_id": "ce600b16-f015-4dd2-b422-6bf46059ea30",
+      "domain": "wrightdavis.com",
+      "name": "WrightDavis",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://wrightdavis.com/listings/",
+      "category": "with_days",
+      "listing": {
+        "name": "1918 E Shadowlawn Ave",
+        "address_full": "1918 E Shadowlawn Ave, Tampa, FL 33610",
+        "days": 66,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-11",
+        "source_url": "https://www.zillow.com/homes/1918-E-Shadowlawn-Ave-Tampa,-FL-33610_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "ShowMojo on wrightdavis.com/listings lists this house at $2,400, available now, and says applications go through the WrightDavis site. Zillow's current rent is $2,400."
+      },
+      "evidence": "Zillow price history for 1918 E Shadowlawn Ave, Tampa, FL 33610 shows the latest Listed for rent on 8/11/2026; 2026-10-16 minus that date is 66 days. Older current list dates on the same feed were 70 or more days (19237 Falcon Crest Blvd on 8/3, 827 Winterside Dr on 8/6) and were not used.",
+      "unknowns": "3904 Wild Senna Blvd had no Zillow price history in fetch; Zumper said listed 1 hour ago and Coldwell Banker said just listed, with no list date. 2121 2nd Ave S is a commercial warehouse and was excluded."
+    }
+  ]
+}

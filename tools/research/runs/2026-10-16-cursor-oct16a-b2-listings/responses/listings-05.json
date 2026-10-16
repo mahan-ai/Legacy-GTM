@@ -1,0 +1,49 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "d3af7178-35f0-46a8-9c95-76950f81095d",
+      "domain": "midsouthhomebuyers.com",
+      "name": "Mid South Home Buyers",
+      "listing_model": "per-address",
+      "live_listings": 248,
+      "feed_url": "https://www.midsouthbestrentals.com/properties?city=all",
+      "category": "with_days",
+      "listing": {
+        "name": "8408 Oxford Valley Dr",
+        "address_full": "8408 Oxford Valley Dr, Little Rock, AR 72103",
+        "days": 65,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-12",
+        "source_url": "https://www.zillow.com/homes/8408-Oxford-Valley-Dr-Little-Rock,-AR-72103_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "midsouthbestrentals.com, linked from midsouthhomebuyers.com as its residential leasing side, lists 8408 Oxford Valley Dr, Little Rock, AR 72103 at $1,875. Zillow shows the same street, ZIP, and $1,875 rent."
+      },
+      "evidence": "Zillow titles the house 8408 Oxford Valley Dr, Mabelvale, AR 72103 and its latest Listed for rent row is 8/12/2026; 2026-10-16 minus that date is 65 days. Earlier current list dates on the same feed, including 402 Redbud Ct on 8/6/2026 (71 days), were 70 or more days and were not used.",
+      "unknowns": "Zillow labels the city Mabelvale rather than Little Rock; street, ZIP 72103, and rent match the firm feed. Did not date every one of the 248 rental-site homes. 33 Purdue Cir and 4204 W 24th St A had no Zillow rental price history."
+    },
+    {
+      "account_id": "d3b0d2d2-0f8e-42ed-8d83-e823b4777bda",
+      "domain": "tindellco.com",
+      "name": "Tindell & Co.",
+      "listing_model": "per-address",
+      "live_listings": 6,
+      "feed_url": "https://tindell.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "5211 SW Shattuck Rd",
+        "address_full": "5211 SW Shattuck Rd, Portland, OR 97221",
+        "days": 32,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-14",
+        "source_url": "https://www.zillow.com/homes/5211-SW-Shattuck-Rd-Portland,-OR-97221_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The house is on tindell.appfolio.com/listings, the portal linked from tindellco.com, at $2,895. Zillow's prior rental row is sourced to Tindell & Co and the current rent is $2,895."
+      },
+      "evidence": "Zillow price history for 5211 SW Shattuck Rd, Portland, OR 97221 shows the latest Listed for rent on 9/14/2026; 2026-10-16 minus that date is 32 days. The other dated homes on the same feed were newer (13738 NE Glisan St APT 5 on 9/21, 8223 N Foss Ave on 10/5, 16938 SE Hemrich Rd on 10/6).",
+      "unknowns": "19849 NE Halsey St APT 111 and 6030 N Lombard St had no Zillow Listed for rent row. A Rentler '12 days' line for Halsey did not match the feed rent and was not used."
+    }
+  ]
+}
