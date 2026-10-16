@@ -375,3 +375,24 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-16T17:15:40Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct16a-b1-c6-input.json --label cursor-oct16a-b1-c6 --cap-usd 0.40 --apply   [2026-10-16T17:15:40Z]
+[contact] WARNING: findymail did not answer 3 lookup(s) (3 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 4  passed 3  stopped 1  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 3  passed 0  stopped 3  BALANCED
+finders  arrived 3  passed 0  stopped 3  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 3  passed 0  stopped 3  BALANCED
+write  arrived 4  passed 4  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (1)  4cc6634f-6452-4828-a88f-972adddf403c
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  d02c389a-0cd8-43bd-9d75-4d06aebce1f9
+  convention:not_verified  (2)  a52f80c5-346f-48c2-b777-b801293a6662, 26798a67-8dd6-4e3d-9091-a4b4dc8b460a
+-- finders stopped, by reason --
+  finder:not_found  (3)  d02c389a-0cd8-43bd-9d75-4d06aebce1f9, a52f80c5-346f-48c2-b777-b801293a6662, 26798a67-8dd6-4e3d-9091-a4b4dc8b460a
+-- outcome stopped, by reason --
+  contact:not_found  (3)  a52f80c5-346f-48c2-b777-b801293a6662, 26798a67-8dd6-4e3d-9091-a4b4dc8b460a, d02c389a-0cd8-43bd-9d75-4d06aebce1f9
+[exit 0]
