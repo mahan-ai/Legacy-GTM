@@ -226,9 +226,12 @@ def vendor_usage(reports: dict, *, since: datetime, apify_runs: list | None = No
     `cost.by_kind['<vendor>_find']`. vulnv and Apify: runs, failed runs and
     $ from the live Apify run list when given, else the reports' own
     numbers; vulnv finds = addresses the verify stage passed, Apify finds =
-    people the find runs found. Exa: searches and $ from hooks state plus
-    find runs' `exa_usd`. OpenRouter: the find runs' `llm_usd`."""
+    people the find runs found, and `paid_find_runs` = the find runs whose
+    `apify_usd` > 0, the calls the zero-finds alarm weighs those finds
+    against (same reports, see red_flags). Exa: searches and $ from hooks
+    state plus find runs' `exa_usd`. OpenRouter: the find runs' `llm_usd`."""
     use = {v: _blank_usage() for v in VENDORS}
+    use['apify']['paid_find_runs'] = 0
     untracked = 0
 
     def at(doc):
@@ -274,6 +277,7 @@ def vendor_usage(reports: dict, *, since: datetime, apify_runs: list | None = No
     for doc in [d for d in reports.get('find', []) if at(d)]:
         cost = doc.get('cost') or {}
         use['apify']['finds'] += _num(cost.get('people'))
+        use['apify']['paid_find_runs'] += int(_num(cost.get('apify_usd')) > 0)
         use['exa']['usd'] += _num(cost.get('exa_usd'))
         use['openrouter']['usd'] += _num(cost.get('llm_usd'))
         if apify_runs is None:
@@ -462,8 +466,17 @@ def red_flags(usage: dict, balances: dict, watchlist: dict, today: date) -> list
                 continue
             # Any find in the window (telemetry or not) means the vendor works:
             # a re-run of its own misses can rightly find nothing.
-            if vendor in FINDING_VENDORS and u['calls_known'] and u['calls'] > 0 and u['finds'] == 0:
-                flags.append(f"{LABEL[vendor]}: {u['calls']} calls and 0 finds in the last {window}")
+            # Calls and finds must come from the same evidence. Apify's run
+            # list is account-wide (every machine), its finds only the finder
+            # reports in this checkout: on 10-16 a laptop not yet pulled saw
+            # 102 runs and 0 finds. So Apify weighs the finder runs that paid
+            # it against those same runs' people, run list or not.
+            if vendor == 'apify':
+                calls, unit = u.get('paid_find_runs', 0), 'paid finder runs'
+            else:
+                calls, unit = (u['calls'] if u['calls_known'] else 0), 'calls'
+            if vendor in FINDING_VENDORS and calls > 0 and u['finds'] == 0:
+                flags.append(f"{LABEL[vendor]}: {calls} {unit} and 0 finds in the last {window}")
                 done = True
             if u['refusals']:
                 flags.append(f"{LABEL[vendor]}: {u['refusals']} refusals in the last {window} "
@@ -502,6 +515,19 @@ def red_flags(usage: dict, balances: dict, watchlist: dict, today: date) -> list
             flags.append(f"{LABEL.get(r['vendor'], r['vendor'])}: renewal date {r['date']} has passed; "
                          f"update the watchlist once it is paid")
     return flags
+
+
+def apify_unreported_note(usage: dict) -> str | None:
+    """What the 10-16 false alarm really was, as a note, never a flag: the
+    run list shows Apify runs in a window that has no paid finder report
+    in this checkout, so its finds read 0 here (not pulled yet, or runs
+    that are no finder run, e.g. presence). Pure."""
+    for window, _ in WINDOWS:
+        u = (usage.get(window) or {}).get('apify') or {}
+        if u.get('calls_known') and u.get('calls', 0) > 0 and not u.get('paid_find_runs'):
+            return (f"Apify: {u['calls']} runs in the last {window} and no finder report for them in this "
+                    f"checkout, so finds read 0 here (git pull, then re-run; presence runs write none)")
+    return None
 
 
 BATCH_LOG_PATH = 'context/process/workflows/batch/batch_log.py'
@@ -1247,6 +1273,9 @@ def build(day: date, *, root: str, env: dict, now: datetime, live: bool = True, 
         notes.append(f'{untracked} contact report(s) in the 7-day window predate per-vendor telemetry '
                      f'(1600692): their finder calls, refusals and errors are not counted ("+" on calls); '
                      f'finds and $ are')
+    hint = apify_unreported_note(usage)
+    if hint:
+        notes.append(hint)
     notes.append('Icypeas and Enrow show calls only once they are rungs in finder_order; '
                  'OpenRouter $ is the .env key\'s spend for the UTC day / week')
 

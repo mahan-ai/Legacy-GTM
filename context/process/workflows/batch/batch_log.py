@@ -53,10 +53,24 @@ reports' own timestamps, and times print in Europe/London.
 The "Daily" tab (2026-10-15, the Prospecting dashboard's only source; Luka:
 built from sheet data only): one row per day from TRUTH_START, rebuilt by the
 same sync from the same rows, plus the pool json files pick.py writes
-(tools/planner/runs/<date>-<label>-pool.json) and the reply sheet (first
-yes/later/question reply per person, counts only). Columns are found by their
-header names (DAILY_HEADER), so the dashboard never reads a letter. A missing
-pool json or an unreadable reply sheet leaves its columns blank, never fails.
+(tools/planner/runs/<date>-<label>-pool.json) and Attio's conversations
+(counts only). Columns are found by their header names (DAILY_HEADER), so the
+dashboard never reads a letter. A missing pool json or an unreadable Attio
+leaves its columns blank, never fails.
+
+New conversations = the north star's own definition (tools/planner/
+daily_review.py north_star, 2026-10-16): a person with a positive Attio
+enrollment (interest Interested / Meeting booked, or outcome Replied -
+positive / Meeting booked) or a positive contact_status, on an account that
+is not Out / Unreachable / Borderline (blank ICP counts), on their first such
+day from the watchlist's count_from (09-01). It used to be the fast-reply
+sheet's Type column (yes/later/question) and said 7 when the north star said
+9: the sheet starts 10-06, so a September reply never reaches it, and the
+reply agent writes its own action over Type ("pointer ask"), hiding a
+positive reply. Attio is what every webhook updates, so both now read it.
+Conversations dated before the Daily tab's first day (09-01..09-30) are
+counted on that first day, so the dashboard's all-days total equals the
+north star's to-date. Dates are Attio's (the UTC day the webhook landed).
 
     python3 context/process/workflows/batch/batch_log.py sync [--apply] [--quiet] [--min-interval-s N] [--strict]
     python3 context/process/workflows/batch/batch_log.py setup [--apply] [--month 'Oct 2026' ...] [--seed-adjustments] [--seed-through 2026-10-14]
@@ -101,9 +115,8 @@ SEED_THROUGH = date(2026, 10, 14)
 try:
     from zoneinfo import ZoneInfo
     TZ = ZoneInfo('Europe/London')          # the laptop's zone; one zone on every machine
-    ET = ZoneInfo('America/New_York')       # the reply sheet's dates
 except Exception:  # noqa: BLE001 - no tz database: local time
-    TZ = ET = None
+    TZ = None
 LAST_PATH = 'tools/planner/runs/batch-log-last.json'
 RUN_DIRS = ('tools/planner/runs', 'tools/finder/runs', 'tools/research/runs', 'tools/ingest/runs')
 INDEX_PATH = 'context/history/batch-index.jsonl'
@@ -173,12 +186,10 @@ SYNCED_RANGE = f'{DAILY_TAB}!O1:O2'             # "Synced" / "15 Oct 2026, 14:02
 POOL_DIR = 'tools/planner/runs'
 POOL_RE = re.compile(r'^\d{4}-\d{2}-\d{2}-.+-pool\.json$')
 BANDS = ('51-250', '11-50')
-# The fast-reply sheet (tools/ingest/lead_lists.py SHEET_ID): A Date (ET text
-# "YYYY-MM-DD HH:MM"), D Email, H Type. A conversation = a person's first reply
-# of one of these types; only counts ever reach the planner sheet.
-REPLY_SHEET_ID = '1lmqrTyC8lY5zuK_Le3rF7MsioZdEZ6jtYEtHe_fH8fU'
-REPLY_RANGE = 'Replies!A1:H5000'
-CONVERSATION_TYPES = ('yes', 'later', 'question')
+# New conversations: the north star's count_from lives in the review watchlist
+# (daily_review reads the same key), so the two can never start on different days.
+WATCHLIST_PATH = 'context/history/review-watchlist.json'
+COUNT_FROM = '2026-09-01'                     # the watchlist's value, used when it cannot be read
 
 
 def header_index(header_row) -> dict[str, int]:
@@ -1803,48 +1814,80 @@ def read_pools(root: str, listing, times=None) -> list[dict]:
     return sorted(out, key=lambda p: (p['at'], p['file']))
 
 
-def _reply_day(text) -> date | None:
-    """The reply sheet's 'YYYY-MM-DD HH:MM' (ET) as a Europe/London day, the
-    Daily tab's days (10-13 20:12 ET is 10-14 in London). No zone database:
-    the date as written."""
-    s = str(text or '').strip()
-    try:
-        t = datetime.strptime(s[:16], '%Y-%m-%d %H:%M')
-    except ValueError:
-        return _day(s[:10])
-    if ET is None or TZ is None:
-        return t.date()
-    return t.replace(tzinfo=ET).astimezone(TZ).date()
+def count_from(root: str = REPO) -> str:
+    """The north star's first counted day: the review watchlist's
+    north_star.count_from (daily_review reads the same key), else COUNT_FROM."""
+    doc = _read_json(os.path.join(root, WATCHLIST_PATH))
+    v = ((doc.get('north_star') or {}).get('count_from') if isinstance(doc, dict) else None)
+    return str(v) if v and _day(str(v)) else COUNT_FROM
 
 
-def conversations(rows) -> collections.Counter:
-    """{day: people whose FIRST qualifying reply (Type in CONVERSATION_TYPES)
-    is that day}, one per unique lower(Email). Columns found by header name
-    (Date / Email / Type), else A / D / H."""
-    head = [str(x).strip().lower() for x in ((rows or [[]])[0] if rows else [])]
+class _DateFloor:
+    """An Attio client whose query() on the named objects also requires a
+    date floor ({object: extra filter}); everything else goes straight to the
+    real client (its by_ids pages through its own query, unfloored)."""
 
-    def col(name, default):
-        return next((i for i, h in enumerate(head) if h.startswith(name)), default)
-    di, ei, ti = col('date', 0), col('email', 3), col('type', 7)
+    def __init__(self, attio, floors: dict):
+        self._attio, self._floors = attio, floors
+
+    def query(self, obj, filter=None, *a, **k):
+        floor = self._floors.get(obj)
+        return self._attio.query(obj, {'$and': [filter, floor]} if floor and filter else (filter or floor),
+                                 *a, **k)
+
+    def by_ids(self, obj, ids):
+        return self._attio.by_ids(obj, ids)
+
+
+def attio_conversations(attio, since: str) -> list[dict]:
+    """The north star's own Attio read (daily_review.attio_conversations, so
+    the definition lives in one place) with a date floor on its two queries:
+    a positive enrollment replied (else ended) on or after `since`, a
+    positive person last replied on or after it. The floor only drops rows
+    north_star drops anyway (an enrollment replied before `since` but ended
+    after it still comes back, and conversation_days drops it), so the count
+    is the north star's. Measured 2026-10-16: 9 + 9 rows and 8 companies in
+    3 requests (2.7-4.8 s), instead of 308 + 290 rows (mostly the Close-era
+    import) and 308 companies in 6 requests (7.5-12.4 s); same counts."""
+    from tools.planner import daily_review as dr
+    from tools.planner.accounts import ENROLLMENTS, PEOPLE
+    floors = {ENROLLMENTS: {'$or': [{'replied_date': {'$gte': since}}, {'ended_date': {'$gte': since}}]},
+              PEOPLE: {'last_replied': {'$gte': since}}}
+    return dr.attio_conversations(_DateFloor(attio, floors))
+
+
+def conversation_days(rows, today: date, since: str = COUNT_FROM) -> collections.Counter:
+    """{day: people whose first conversation is that day}, by north_star's own
+    rule: a date from `since` to today, the account not Out / Unreachable /
+    Borderline (blank counts), one per person on their earliest day. So the
+    days always sum to the north star's to-date (test_conversations_match_
+    north_star)."""
+    from tools.planner.daily_review import is_bad
     first = {}
-    for r in (rows or [])[1:]:
-        r = list(r) + [''] * (max(di, ei, ti) + 1 - len(r))
-        email, typ = str(r[ei]).strip().lower(), str(r[ti]).strip().lower()
-        d = _reply_day(r[di])
-        if typ in CONVERSATION_TYPES and email and d is not None and (email not in first or d < first[email]):
-            first[email] = d
-    return collections.Counter(first.values())
+    for r in rows or ():
+        d = r.get('date')
+        if not d or d < since or d > today.isoformat() or is_bad(r.get('icp')):
+            continue
+        pid = r['person_id']
+        if pid not in first or d < first[pid]:
+            first[pid] = d
+    return collections.Counter(day for day in (_day(str(d)[:10]) for d in first.values()) if day)
 
 
-def read_conversations(client) -> tuple[collections.Counter | None, str | None]:
-    """(conversations per day, None), or (None, why) when the reply sheet
-    cannot be read: the sync then leaves New conversations blank."""
-    if client is None:
-        return None, 'no reply-sheet client'
-    try:
-        return conversations(client.get(REPLY_RANGE)), None
-    except Exception as e:  # noqa: BLE001 - a read failure must not fail the sync
-        return None, (str(e).splitlines()[0][:120] if str(e) else type(e).__name__)
+def read_conversations(attio, today: date, root: str = REPO, rows=None
+                       ) -> tuple[collections.Counter | None, str | None]:
+    """(conversations per day, None), or (None, why) when Attio cannot be
+    read: the sync then leaves New conversations blank. `rows`: the
+    attio_conversations rows, already read (tests)."""
+    since = count_from(root)
+    if rows is None:
+        if attio is None:
+            return None, 'no Attio client'
+        try:
+            rows = attio_conversations(attio, since)
+        except Exception as e:  # noqa: BLE001 - a read failure must not fail the sync
+            return None, f'{type(e).__name__}: {_short(e)}'
+    return conversation_days(rows, today, since), None
 
 
 def daily_rows(today: date, rows, batches, numbers, attributed, who, pools, convs, root: str = REPO) -> list[dict]:
@@ -1861,7 +1904,10 @@ def daily_rows(today: date, rows, batches, numbers, attributed, who, pools, conv
     picked: the newest pool json on or before the day; before the first one,
     In-ICP carries the first value back and Never picked adds back the
     accounts first used after the day by batches that started no later than
-    that file (backfill by identity); the bands stay blank there."""
+    that file (backfill by identity); the bands stay blank there. New
+    conversations: `convs` per day (read_conversations); those before the
+    first day (count_from 09-01 .. 09-30) are counted on the first day, so
+    the column's total is the north star's to-date."""
     days = [TRUTH_START + timedelta(days=i) for i in range((today - TRUTH_START).days + 1)]
     out = {d: dict.fromkeys(DAILY_HEADER[1:]) for d in days}
     for d in days:
@@ -1912,6 +1958,8 @@ def daily_rows(today: date, rows, batches, numbers, attributed, who, pools, conv
                        if d < _local(t).date() <= first['day'] and t <= first['ftime'])
             out[d].update({'In-ICP accounts': first['in_icp'], 'Accounts never picked': first['never_picked'] + back})
         out[d]['New conversations'] = convs.get(d, 0) if convs is not None else None
+    if convs is not None and days:
+        out[days[0]]['New conversations'] += sum(n for d, n in convs.items() if d < days[0])
     return [{'Date': d, **out[d]} for d in days]
 
 
@@ -2006,12 +2054,14 @@ def stage_now(numbers: dict, sent, last: dict, now: datetime) -> None:
         n['status'], n['progress'], n['newest'] = stage_of(ev, now.timestamp())
 
 
-def _daily(root, client, reply_client, c, rows, now, apply, quiet) -> dict:
-    """Build (and with apply write) the Daily tab. A reply sheet that does not
-    read leaves New conversations blank and says so; it never fails the sync."""
-    convs, why = read_conversations(reply_client)
+def _daily(root, client, attio, c, rows, now, apply, quiet, conversation_rows=None) -> dict:
+    """Build (and with apply write) the Daily tab. An Attio conversations read
+    that fails leaves New conversations blank and says so; it never fails the
+    sync. `conversation_rows`: attio_conversations rows already read (tests)."""
+    convs, why = read_conversations(attio, _today(now), root, conversation_rows)
     if why:
-        _say(f'reply sheet not read ({why}): New conversations left blank')
+        _say(f'Attio conversations not read ({why}): New conversations left blank')
+    early = sum(n for d, n in (convs or {}).items() if d < TRUTH_START)
     drows = daily_rows(_today(now), rows, c['batches'], c['numbers'], c['attributed'], c['who'], c['pools'],
                        convs, root)
     values = render_daily(drows)
@@ -2031,16 +2081,9 @@ def _daily(root, client, reply_client, c, rows, now, apply, quiet) -> dict:
     _say(f'{DAILY_TAB}: {len(drows)} days; totals ' + ', '.join(f'{k} {v}' for k, v in tot.items())
          + f"; reached to date {last.get('Accounts reached to date')}, In-ICP {last.get('In-ICP accounts')}, "
          f"never picked {last.get('Accounts never picked')}"
+         + (f'; {early} conversation(s) before {TRUTH_START:%m-%d} counted on {TRUTH_START:%m-%d}' if early else '')
          + (f'; written to {a1} + {SYNCED_RANGE}' if apply else '; dry run, nothing written'))
     return {'values': values, 'rows': drows, 'range': a1, 'conversations_error': why}
-
-
-def _reply_client(client):
-    """The reply sheet through the same helper as the planner sheet
-    (~/bin/gsheets, or $GSHEETS_BIN = gsheets_oauth.py on the Cursor VM),
-    read-only. A test fake has no helper: None (New conversations blank)."""
-    binary = getattr(client, 'binary', None)
-    return sh.GsheetsCLI(sheet_id=REPLY_SHEET_ID, binary=binary, dry_run=True) if binary else None
 
 
 # ------------------------------------------------------------ trailing sync
@@ -2237,7 +2280,7 @@ def _record_success(root: str, now: datetime, rows: int, batches: int) -> None:
 
 def sync(apply: bool = False, quiet: bool = False, min_interval_s: int = 0, strict: bool = False, *,
          root: str = REPO, client=None, attio=None, now: datetime | None = None,
-         extra_adjustments=None, enrollments=None, reply_client=None, spawn=None,
+         extra_adjustments=None, enrollments=None, conversations=None, spawn=None,
          force_layout: bool = False) -> dict:
     """Rebuild every row and (with apply) write the Batches tab, then the
     Daily tab. Never raises unless strict: a caller step must never fail
@@ -2248,7 +2291,10 @@ def sync(apply: bool = False, quiet: bool = False, min_interval_s: int = 0, stri
     in tests). Rows of a batch this machine does not know, or knows less
     recently than the tab, are kept from the tab (kept_rows). `force_layout`
     is setup's: write this layout although layout_ok() says the E formulas
-    may still be letters."""
+    may still be letters. New conversations come from the same Attio
+    client as the enrollments: a real one only when the enrollments are
+    read for real (a test that injects `enrollments` and no `attio` or
+    `conversations` gets a blank column, never a live read)."""
     now = now or datetime.now()
     try:
         skip = claim_sync(root, now.timestamp(), min_interval_s, apply)
@@ -2269,6 +2315,9 @@ def sync(apply: bool = False, quiet: bool = False, min_interval_s: int = 0, stri
                      + (f'; trailing sync {trail}' if trail else ''))
             return {'ok': True, 'skipped': True, 'applied': False, 'trailing': trail}
         _load_env(root)
+        if attio is None and enrollments is None:
+            from tools.ingest.attio import Attio
+            attio = Attio(dry_run=True)        # one client for the enrollments and the conversations
         client = client or _client(apply)
         existing = read_tab(client)
         if existing is None and apply:
@@ -2319,8 +2368,7 @@ def sync(apply: bool = False, quiet: bool = False, min_interval_s: int = 0, stri
                'adjustments': adjustments, 'batches': len(batches), 'range': a1, 'kept': sorted(kept),
                'overlaid': sorted(overlay)}
         try:
-            rc = reply_client if reply_client is not None else _reply_client(client)
-            out['daily'] = _daily(root, client, rc, c, rows, now, apply, quiet)
+            out['daily'] = _daily(root, client, attio, c, rows, now, apply, quiet, conversations)
         except Exception as e:  # noqa: BLE001 - the Batches tab is already written
             # Never raised, even under strict: `adjust` (strict) must return
             # once its row is on the Batches tab, or writeback.py adds it twice.

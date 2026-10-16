@@ -46,7 +46,7 @@ month, All time, or Custom, which uses From/To date cells.
 
 | Card | Big number | Comparison rows | Chart | Status |
 |---|---|---|---|---|
-| Conversations · goal 100 by 31 Dec | Unique people whose reply type is yes, later or question (7 today) | vs the pace line today, 100 × days since 10-07 ÷ 85 · conversations in your dates | Cumulative conversations | Red "behind pace" below the line |
+| Conversations · goal 100 by 31 Dec | In-ICP (or unclassified) people replying with interest since 09-01, from Attio, the north star's definition (9 on 10-16) | vs the pace line today, 100 × days since 10-07 ÷ 85 · conversations in your dates | Cumulative conversations | Red "behind pace" below the line |
 | Days of accounts left | Accounts never picked ÷ new accounts used per day (7-day average) | vs 7 days ago · accounts used per day | Accounts never picked | Red under 7 days, amber under 21 |
 | People contacted · your dates | Sends across every lane in the range (equals the month-tab E total) | vs the previous period · people contacted per account selected | Sends per day | Amber when down more than 25% |
 | Accounts reached · % of In-ICP | Distinct accounts with at least one person contacted ÷ In-ICP accounts | vs 7 days ago · "N of M" | The % over time | — |
@@ -61,7 +61,7 @@ both batch systems. That keeps the tab live with no job of its own.
 | Batches tab | One row per batch per send day |
 | **Daily** tab (new, hidden) | One row per day from 10-01, columns by name: People contacted, Emails sent, Accounts used, Accounts selected, People found, Contacted at searched accounts, Accounts reached to date, In-ICP accounts, Accounts never picked (plus one per size band), New conversations. Also a Synced time |
 | **Pool json** (new) | `tools/planner/runs/<date>-<label>-pool.json`, written by the pick step on every pick (and by `pick.py --pool-only`). It holds the uncapped In-ICP count and the never-picked count, using the pick's own definition. round.py commits it with the pick files |
-| Conversations | batch_log reads the reply sheet (Date, Email, Type) and writes only the daily counts of new conversation people to Daily |
+| Conversations | batch_log reads Attio with the north star's own definition (`daily_review.attio_conversations`: in-ICP or unclassified people replying with interest, from 09-01) and writes only daily counts to Daily. Since 2026-10-16; the reply sheet missed pre-10-06 replies and the reply agent overwrites its Type column (e.g. "pointer ask") |
 
 **Why conversations are counted by batch_log, not IMPORTRANGE:**
 - **Lead data stays out:** no emails or reply text enter the planner sheet.

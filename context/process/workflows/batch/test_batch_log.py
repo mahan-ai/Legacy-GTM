@@ -940,22 +940,16 @@ def daily_enrollments():
     ]
 
 
-def replies_tab(rows):
-    g = {}
-    for r, row in enumerate([['Date (ET)', 'Lead', 'Company', 'Email', 'Campaign', 'Lane', 'Their reply', 'Type']]
-                            + rows, start=1):
-        for c, v in enumerate(row, start=1):
-            if v != '':
-                g[(r, c)] = v
-    return FakeSheet({'Replies': g})
-
-
-REPLIES = [
-    ['2026-10-13 10:00', 'Ann', 'Co', 'a@x.com', '', '', '', 'question'],
-    ['2026-10-14 09:00', 'Ann', 'Co', 'A@X.com', '', '', '', 'yes'],          # same person: counted once
-    ['2026-10-14 11:00', 'Bob', 'Co', 'b@x.com', '', '', '', 'Later'],
-    ['2026-10-14 12:00', 'Cy', 'Co', 'c@x.com', '', '', '', 'out of office'],  # not a conversation
-    ['2026-10-15 01:00', 'Di', 'Co', '', '', '', '', 'yes'],                  # no email: nobody to count
+# attio_conversations rows ({person_id, date, icp}), as daily_review reads them for the north star
+CONVERSATIONS = [
+    {'person_id': 'pa', 'date': '2026-10-13', 'icp': 'In ICP'},
+    {'person_id': 'pa', 'date': '2026-10-14', 'icp': 'In ICP'},         # same person (enrollment + person): once
+    {'person_id': 'pb', 'date': '2026-10-14', 'icp': None},             # account not classified yet: counts
+    {'person_id': 'pc', 'date': '2026-10-14', 'icp': 'Out - not PM'},   # out of ICP: never
+    {'person_id': 'pd', 'date': '2026-09-08', 'icp': 'In ICP'},         # before the Daily tab: on its first day
+    {'person_id': 'pe', 'date': '2026-08-20', 'icp': 'In ICP'},         # before count_from: never
+    {'person_id': 'pf', 'date': None, 'icp': 'In ICP'},                 # undated: never
+    {'person_id': 'pg', 'date': '2026-10-16', 'icp': 'Borderline'},     # bad ICP (and after today)
 ]
 
 
@@ -1029,7 +1023,7 @@ def test_daily_tab():
                (2, 1): date(2026, 10, 14), (2, 2): 'Adjustment', (2, LI['Email:content'] + 1): -1,
                (2, NOTE + 1): 'paused'}
         sheet = FakeSheet({'Batches': adj, 'Oct 2026': month_tab()})
-        res, out = quiet(bl.sync, apply=True, reply_client=replies_tab(REPLIES),
+        res, out = quiet(bl.sync, apply=True, conversations=CONVERSATIONS,
                          **kw(root, sheet, daily_enrollments()))
         check('sync ok', res['ok'], True)
         check('Daily created right after Batches', list(sheet.tabs)[:3], ['Batches', 'Daily', 'Oct 2026'])
@@ -1054,8 +1048,10 @@ def test_daily_tab():
         check('Accounts reached to date: cumulative distinct accounts (A1; then A2 twice + A3)',
               col['Accounts reached to date'], ['0', '1', '3', '3'])
         check('no pool json: In-ICP / never picked blank', {d[k][h] for k in d for h in head[8:12]}, {''})
-        check('New conversations: first qualifying reply per person', col['New conversations'],
+        check('New conversations: first positive day per person, in-ICP or unclassified', col['New conversations'],
               ['0', '1', '1', '0'])
+        check('a September conversation is counted on the first day (10-01)', d['2026-10-01']['New conversations'], '1')
+        check('the column sums to the north star (3)', sum(int(d[k]['New conversations']) for k in d), 3)
         check('People contacted equals the month-tab E total of the day (SUMIFS over Batches)',
               int(col['People contacted'][2]),
               sum(bl.tab_totals(sheet.get(bl.TAB_RANGE), adjustments=True)[date(2026, 10, 14)].values()))
@@ -1075,7 +1071,7 @@ def test_daily_tab():
         w(root, f'{P}/2026-10-15-loop-d2-pool.json', {'at': '2026-10-15T09:00:00Z', 'label': 'loop-d2', 'in_icp': 99,
           'never_picked': 47, 'never_picked_by_band': {'51-250': 28, '11-50': 19}}, mtime=datetime(2026, 10, 15, 9))
         w(root, f'{P}/2026-10-15-broken-pool.json', text='{not json')
-        quiet(bl.sync, apply=True, reply_client=replies_tab(REPLIES), **kw(root, sheet, daily_enrollments()))
+        quiet(bl.sync, apply=True, conversations=CONVERSATIONS, **kw(root, sheet, daily_enrollments()))
         _, d = daily(sheet)
 
         def pool(k):
@@ -1088,19 +1084,22 @@ def test_daily_tab():
         check('10-12: + A1, A2 first used 10-13', pool('2026-10-12'), ['100', '53', '', ''])
         check('10-01 same as 10-12', pool('2026-10-01'), pool('2026-10-12'))
 
-        # the reply sheet does not read: blank column, the sync still succeeds
-        class Down(FakeSheet):
-            def get(self, a1):
-                raise SheetError('403 forbidden')
-        res, out = quiet(bl.sync, apply=True, reply_client=Down(), **kw(root, sheet, daily_enrollments()))
+        # Attio does not read: blank column, the sync still succeeds
+        class Down:
+            def query(self, *a, **k):
+                raise RuntimeError('AttioError POST https://api.attio.com/v2 -> 429 for x@y.com')
+        res, out = quiet(bl.sync, apply=True, attio=Down(), **kw(root, sheet, daily_enrollments()))
         _, d = daily(sheet)
-        check('reply sheet down: ok, New conversations blank, said', (res['ok'], {d[k]['New conversations'] for k in d},
+        check('Attio down: ok, New conversations blank, said', (res['ok'], {d[k]['New conversations'] for k in d},
               'New conversations left blank' in out), (True, {''}, True))
-        res, out = quiet(bl.sync, reply_client=replies_tab(REPLIES), **kw(root, FakeSheet({'Batches': {}}),
-                                                                          daily_enrollments()))
+        check('...and the error line carries no email or URL', ('@' in out, 'https://' in out), (False, False))
+        res, out = quiet(bl.sync, conversations=CONVERSATIONS, **kw(root, FakeSheet({'Batches': {}}),
+                                                                    daily_enrollments()))
         check('dry run prints the Daily totals and writes nothing',
-              ('New conversations 2' in out and 'would create the Daily tab' in out, res['daily']['range']),
+              ('New conversations 3' in out and 'would create the Daily tab' in out, res['daily']['range']),
               (True, 'Daily!A1:M16'))
+        check('...and says the September one sits on 10-01',
+              '1 conversation(s) before 10-01 counted on 10-01' in out, True)
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
@@ -1110,17 +1109,93 @@ def test_daily_never_breaks_batches():
     root = make_daily_repo()
     try:
         sheet = FakeSheet({'Batches': {}}, can_add=False)
-        res, out = quiet(bl.sync, apply=True, strict=True, reply_client=replies_tab(REPLIES),
+        res, out = quiet(bl.sync, apply=True, strict=True, conversations=CONVERSATIONS,
                          **kw(root, sheet, daily_enrollments()))
         check('ok, Batches written, Daily not', (res['ok'], 'Daily' in sheet.tabs,
                                                  any(a.startswith('Batches!A1') for a, _ in sheet.updates)),
               (True, False, True))
         check('...and it says so', 'Daily not written' in out, True)
         res, _ = quiet(bl.sync, apply=True, **kw(root, FakeSheet({'Batches': {}}), daily_enrollments()))
-        check('a fake sheet with no helper: New conversations blank, no real read', res['daily']['conversations_error'],
-              'no reply-sheet client')
+        check('injected enrollments and no Attio: New conversations blank, no real read',
+              res['daily']['conversations_error'], 'no Attio client')
     finally:
         shutil.rmtree(root, ignore_errors=True)
+
+
+def test_conversations_match_north_star():
+    print("New conversations: the north star's own Attio read and rule, a date floor, the watchlist's count_from")
+    from tools.planner import daily_review as dr
+    from tools.planner.accounts import COMPANIES, ENROLLMENTS, PEOPLE
+    today = date(2026, 10, 15)
+    days = bl.conversation_days(CONVERSATIONS, today, '2026-09-01')
+    check('per day: 09-08, 10-13, 10-14 (pa once, on 10-13)', dict(days),
+          {date(2026, 9, 8): 1, date(2026, 10, 13): 1, date(2026, 10, 14): 1})
+    # parity with north_star itself over many shapes: dates, ICP values, repeats, today
+    icps = ['In ICP', None, '', 'Out - not PM', 'Unreachable', 'Borderline', 'Pending']
+    rows = [{'person_id': f'p{i % 23}', 'icp': icps[i % len(icps)],
+             'date': None if i % 11 == 0 else (date(2026, 8, 25) + timedelta(days=(i * 7) % 60)).isoformat()}
+            for i in range(200)]
+    for t in (date(2026, 9, 1), date(2026, 9, 20), date(2026, 10, 15), date(2026, 10, 30)):
+        for since in ('2026-09-01', '2026-09-10'):
+            ns = dr.north_star(rows, [], t, {'count_from': since})
+            got = bl.conversation_days(rows, t, since)
+            check(f'sum of days = north star to-date ({t}, from {since})', sum(got.values()), ns['to_date'])
+    week = sum(n for d, n in bl.conversation_days(rows, today).items() if d > today - timedelta(days=7))
+    check('the last 7 days = north star new_7d', week, dr.north_star(rows, [], today, {})['new_7d'])
+
+    root = tempfile.mkdtemp()
+    try:
+        check('no watchlist: count_from 09-01', bl.count_from(root), '2026-09-01')
+        w(root, bl.WATCHLIST_PATH, {'north_star': {'count_from': '2026-09-10'}})
+        check("the watchlist's count_from", bl.count_from(root), '2026-09-10')
+        _, why = bl.read_conversations(None, today, root)
+        check('no Attio client: blank', why, 'no Attio client')
+        got, _ = bl.read_conversations(None, today, root, CONVERSATIONS)
+        check('a later count_from drops the 09-08 one', sum(got.values()), 2)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    real = json.load(open(os.path.join(bl.REPO, bl.WATCHLIST_PATH)))['north_star']['count_from']
+    check("the repo's watchlist is read (the north star's own key)", bl.count_from(bl.REPO), real)
+
+    def rec(rid, **vals):
+        out = {}
+        for k, v in vals.items():
+            if k in ('person', 'company'):
+                out[k] = [{'target_record_id': v}]
+            elif k in ('interest_status', 'outcome', 'contact_status', 'icp_status'):
+                out[k] = [{'option': {'title': v}}]
+            else:
+                out[k] = [{'value': v}]
+        return {'id': {'record_id': rid}, 'values': out}
+
+    class FakeAttio:
+        """Ignores every filter (returns all records of the object) and records it."""
+        def __init__(self):
+            self.calls = []
+            self.data = {ENROLLMENTS: [rec('e1', person='pa', company='ca', interest_status='Interested',
+                                           replied_date='2026-10-13'),
+                                       rec('e2', person='pb', company='cb', outcome='Replied - positive',
+                                           ended_date='2026-10-14')],
+                         PEOPLE: [rec('pa', company='ca', contact_status='Replied - positive',
+                                      last_replied='2026-10-14')],
+                         COMPANIES: [rec('ca', icp_status='In ICP'), rec('cb', icp_status='Out - not PM')]}
+
+        def query(self, obj, filter=None, limit=500):
+            self.calls.append((obj, filter))
+            return list(self.data[obj])
+
+        def by_ids(self, obj, ids):
+            self.calls.append((obj, ('by_ids', sorted(ids))))
+            return {r['id']['record_id']: r for r in self.data[obj] if r['id']['record_id'] in ids}
+
+    a, b = FakeAttio(), FakeAttio()
+    check("the same rows as daily_review's own read", bl.attio_conversations(a, '2026-09-01'),
+          dr.attio_conversations(b))
+    floor_e = {'$or': [{'replied_date': {'$gte': '2026-09-01'}}, {'ended_date': {'$gte': '2026-09-01'}}]}
+    floor_p = {'last_replied': {'$gte': '2026-09-01'}}
+    check("daily_review's filters, each with its date floor; companies unfloored",
+          a.calls, [(ENROLLMENTS, {'$and': [b.calls[0][1], floor_e]}), (PEOPLE, {'$and': [b.calls[1][1], floor_p]}),
+                    b.calls[2]])
 
 
 def test_fixed_zone():
@@ -1134,9 +1209,6 @@ def test_fixed_zone():
         now = datetime.fromisoformat('2026-10-15T09:00:00+00:00')
         check("17:20Z on 10-14 is 'Oct 14 18:20' (BST)", bl._updated(t, now), 'Oct 14 18:20')
         check('23:30Z on 10-14 is 10-15 in London', bl._local(t + 6 * 3600 + 600).date(), date(2026, 10, 15))
-        check('a reply at 10-13 20:12 ET is a 10-14 conversation (London day)',
-              bl._reply_day('2026-10-13 20:12'), date(2026, 10, 14))
-        check('a reply at 10-14 14:53 ET stays 10-14', bl._reply_day('2026-10-14 14:53'), date(2026, 10, 14))
         check("Synced prints London time", bl.synced_text(now), '15 Oct 2026, 10:00')
     finally:
         bl.TZ = None
@@ -1887,7 +1959,8 @@ if __name__ == '__main__':
               test_dry_dispatch_note, test_future_day_kept, test_adjustments_never_lost,
               test_verify_never_silently_ok, test_lane_rows_by_label, test_seed_through,
               test_people_found_by_membership, test_not_sent_and_spend_fixes, test_daily_tab,
-              test_daily_never_breaks_batches, test_fixed_zone, test_claude_code_lifecycle, test_cursor_lifecycle,
+              test_daily_never_breaks_batches, test_conversations_match_north_star, test_fixed_zone,
+              test_claude_code_lifecycle, test_cursor_lifecycle,
               test_stage_of_pure, test_trailing_sync, test_throttle_on_attempt, test_merge_across_machines,
               test_archived_batches, test_merge_keeps_tab_status_over_fallback_sent, test_nits, test_e_formulas_by_header]:
         t()

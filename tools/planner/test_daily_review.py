@@ -90,6 +90,7 @@ def test_vendor_usage_from_reports() -> None:
           == (5, 4) and week['vulnv']['usd'] == 0.004)
     check('Apify: people found, $ from reports, calls unknown without the run list',
           (day['apify']['finds'], day['apify']['usd'], day['apify']['calls_known']) == (12, 0.5, False))
+    check('Apify: a find run with apify_usd > 0 is a paid finder run', day['apify']['paid_find_runs'] == 1)
     check('Exa: hooks searches + $ from hooks and find runs', (day['exa']['calls'], day['exa']['usd']) == (10, 0.09))
     check('OpenRouter: $ from llm_usd', day['openrouter']['usd'] == 0.001)
 
@@ -152,6 +153,69 @@ def test_red_flags() -> None:
     check('vendor failures come before balances and renewals',
           flags.index(next(f for f in flags if 'refusals' in f)) < flags.index(
               next(f for f in flags if 'renewal' in f)))
+
+
+def test_apify_zero_finds_like_with_like() -> None:
+    """The 10-16 false alarm: batch.py check on a laptop not yet pulled saw
+    cursor-oct15a's 102 Apify runs in the account-wide run list but none of
+    its 100 finder reports (891 people), so '102 calls and 0 finds'. Calls
+    and finds now come from the same finder reports; the run list only adds
+    a note. The real alarm (finder runs paid Apify, found nobody) stays."""
+    clock = datetime(2026, 10, 16, 9, 53, tzinfo=timezone.utc)
+    runs = [{'actId': 'H', 'startedAt': f'2026-10-15T18:{m:02d}:00Z', 'status': 'SUCCEEDED',
+             'usageTotalUsd': 0.05} for m in range(51)] + \
+           [{'actId': 'H', 'startedAt': f'2026-10-15T19:{m:02d}:00Z', 'status': 'SUCCEEDED',
+             'usageTotalUsd': 0.05} for m in range(51)]
+    paid = {'started': '2026-10-15T18:50:42Z', 'cost': {'apify_usd': 0.075, 'exa_usd': 0.007, 'people': 16}}
+    empty = dict(paid, cost={'apify_usd': 0.075, 'exa_usd': 0.007, 'people': 0})
+    exa_only = dict(paid, cost={'apify_usd': 0.0, 'exa_usd': 0.007, 'people': 0})
+
+    def usage(find, apify_runs):
+        return {w: dr.vendor_usage({'contact': [], 'find': find, 'hooks': []}, since=clock - d,
+                                   apify_runs=apify_runs, vulnv_actor_id='V') for w, d in dr.WINDOWS}
+
+    def apify_flags(u):
+        return [f for f in dr.red_flags(u, {}, {}, date(2026, 10, 16)) if f.startswith('Apify')]
+    stale = usage([], runs)
+    check('stale checkout: 102 runs, no finder report: no red flag',
+          stale['24h']['apify']['calls'] == 102 and apify_flags(stale) == [])
+    check('stale checkout: the note says why finds read 0',
+          dr.apify_unreported_note(stale) == 'Apify: 102 runs in the last 24h and no finder report for them in '
+          'this checkout, so finds read 0 here (git pull, then re-run; presence runs write none)')
+    pulled = usage([paid] * 100, runs)
+    check('pulled: 102 runs, 1,600 finds, no flag, no note', pulled['24h']['apify']['finds'] == 1600
+          and apify_flags(pulled) == [] and dr.apify_unreported_note(pulled) is None)
+    broken = usage([empty, empty], runs)
+    check('real alarm: finder runs paid Apify and found nobody',
+          apify_flags(broken) == ['Apify (LinkedIn pulls): 2 paid finder runs and 0 finds in the last 24h'])
+    check('real alarm works without the run list too (offline, reports only)',
+          apify_flags(usage([empty, empty], None)) == ['Apify (LinkedIn pulls): 2 paid finder runs and 0 finds '
+                                                       'in the last 24h'])
+    check('a find run that paid Apify nothing is no Apify call', apify_flags(usage([exa_only], runs)) == [])
+    failed = usage([paid], [dict(runs[0], status='FAILED')])
+    check('a FAILED run is still an error flag from the run list',
+          apify_flags(failed) == ['Apify (LinkedIn pulls): 1 errors in the last 24h (FAILED ×1)'])
+    root = _fixture_root()
+
+    def http(method, url, headers, body=None):
+        if 'actor-runs' in url:
+            return 200, {'data': {'items': runs}}, None
+        return _fake_http(method, url, headers, body)
+    try:
+        at = datetime(2026, 10, 16, 9, 53, 26, tzinfo=timezone.utc)
+        rv = dr.build(date(2026, 10, 16), root=root, env={'APIFY_TOKEN': 'k'}, now=at, http=http, attio=None,
+                      batch_verify=lambda days: [])
+        check('build, stale: no Apify red flag, the note instead', not any(
+            f.startswith('Apify') for f in rv['red_flags']) and any(
+            n.startswith('Apify: 102 runs in the last 24h') for n in rv['vendor_notes']))
+        _write(os.path.join(root, 'tools/finder/runs/2026-10-15-cursor-fx-b1-find-a-com.json'), paid)
+        rv = dr.build(date(2026, 10, 16), root=root, env={'APIFY_TOKEN': 'k'}, now=at, http=http, attio=None,
+                      batch_verify=lambda days: [])
+        check('build, pulled: finds from the committed report, no flag, no note',
+              rv['usage']['24h']['apify']['finds'] == 16 and not any(f.startswith('Apify') for f in rv['red_flags'])
+              and not any(n.startswith('Apify: 102') for n in rv['vendor_notes']))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
 
 
 def test_parse_balance() -> None:
