@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-16T15:57:47Z",
- "updated": "2026-10-16T17:44:01Z",
+ "updated": "2026-10-16T17:44:11Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct16a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct16a-b2-cursor-state.json",
@@ -392,8 +392,8 @@
   "sig": [
    [
     "b1",
-    "contact2",
     "hooks-write",
+    "hooks-judge",
     [
      [
       "contact",
@@ -404,6 +404,11 @@
       "contact2",
       "done",
       "2026-10-16T17:34:57Z"
+     ],
+     [
+      "hooks-write",
+      "done",
+      "2026-10-16T17:44:01Z"
      ],
      [
       "prepare",
@@ -416,13 +421,18 @@
    ],
    [
     "b2",
-    "contact",
+    "contact2",
     "contact2",
     [
      [
       "contact",
       "done",
       "2026-10-16T17:02:20Z"
+     ],
+     [
+      "contact2",
+      "running",
+      "2026-10-16T17:44:01Z"
      ],
      [
       "prepare",
@@ -435,8 +445,8 @@
    ],
    [
     "b3",
-    "contact2",
     "hooks-write",
+    "hooks-judge",
     [
      [
       "contact",
@@ -449,6 +459,11 @@
       "2026-10-16T17:34:57Z"
      ],
      [
+      "hooks-write",
+      "done",
+      "2026-10-16T17:44:01Z"
+     ],
+     [
       "prepare",
       "done",
       "2026-10-16T16:46:48Z"
@@ -459,8 +474,8 @@
    ],
    [
     "b4",
-    "hooks-write",
     "hooks-judge",
+    "finish",
     [
      [
       "contact",
@@ -471,6 +486,11 @@
       "contact2",
       "done",
       "2026-10-16T17:24:10Z"
+     ],
+     [
+      "hooks-judge",
+      "done",
+      "2026-10-16T17:44:01Z"
      ],
      [
       "hooks-write",
@@ -487,8 +507,8 @@
     8
    ]
   ],
-  "changes": 53,
-  "at": "2026-10-16T17:37:07Z",
-  "stages_done": 12
+  "changes": 54,
+  "at": "2026-10-16T17:44:11Z",
+  "stages_done": 15
  }
 }
