@@ -619,3 +619,20 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-hooks/responses/judge-01.json --run 2026-10-16-cursor-oct16a-b4-hooks   [2026-10-16T17:54:21Z]
+judge  arrived 10  passed 8  stopped 2  BALANCED
+-- judge stopped, by reason --
+  judge:hold  (2)  46a14222-362b-46df-baef-fe3a0dee23d7, 9866fa56-049f-451c-8d7c-15c3d140d07b
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/responses/openers-01.json /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/responses/openers-02.json /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/responses/openers-03.json --run 2026-10-16-cursor-oct16a-b4-openers   [2026-10-16T17:54:22Z]
+run 2026-10-16-cursor-oct16a-b4-openers
+openers /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-openers-openers.json  (17 passed)
+openers  arrived 41  passed 17  stopped 24  BALANCED
+-- openers stopped, by reason --
+  openers:held  (10)  4b57c4b5-969d-4474-9a56-41a25252529f, 7d9c1152-1456-45d9-bb99-80e8d976495c, 2924d72b-d806-4877-a12f-bb07555e41db, 7f25a040-285f-4856-acaf-a1bb640f9e5f, 9866fa56-049f-451c-8d7c-15c3d140d07b
+  openers:not_sales  (10)  fba2022f-3c59-4159-908c-bf5d4adf0db7, 8433bca1-a197-477a-93fa-8418342487b7, cae6ffcb-6867-47d4-920c-71b1ad4ef528, 23b5dd71-e426-4fff-a13b-76c3334a1880, da0ce0d2-237e-429f-96c4-65129c569071
+  openers:held_by_writer  (4)  031bf753-5eee-47fe-8879-d71ac7f32add, 36976204-942c-4384-b530-e17a0d37fe16, 8754154b-c628-4eb5-9143-0bca29706f48, b0531cf4-6613-4dbd-9579-7b466a3d46fa
+report /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-16-cursor-oct16a-b4-openers --apply   [2026-10-16T17:54:22Z]
