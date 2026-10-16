@@ -1,0 +1,422 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-surewaypm-com",
+ "label": "loop-oct16-b32-find-surewaypm-com",
+ "started": "2026-10-16T14:30:10Z",
+ "ended": "2026-10-16T14:32:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.719
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:surewaypm.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 35.012
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:surewaypm.com",
+     "reason": "website:redirected",
+     "detail": "surewaypropertymanagement.com"
+    },
+    {
+     "id": "site:surewaypm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 65.466
+  },
+  {
+   "name": "extract",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.118
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:surewaypm.com:ACwAAC-SQhQBldVwHAorG5WDl9JnbDPbSkvYOgw",
+     "reason": "label:not_target",
+     "detail": "Field Operations Manager"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAAAdXLzMBirQLgy86arOt9mPSCfTaONvv138",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Operations"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAAF3yqSEBzYpalpqWhOU4n0AvquLKue59i8I",
+     "reason": "label:not_target",
+     "detail": "Field Operations Manager"
+    },
+    {
+     "id": "web:surewaypm.com:lisa-tucker",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting / Human Resources"
+    },
+    {
+     "id": "web:surewaypm.com:seth-ratajski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypm.com:ken-wolson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypm.com:branden-harris",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager / Field Operations Manager"
+    },
+    {
+     "id": "web:surewaypm.com:tausha-magrum",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:surewaypm.com:renee-nichols",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypm.com:jeanette-foelster",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypm.com:walt-stawaris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypm.com:colleen-stawaris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypm.com:amanda-misnik",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:surewaypm.com:katie-mastrangelo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypm.com:joseph-wright",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:surewaypm.com:tara-frontino",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:surewaypm.com:danielle-saunders",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:surewaypm.com:ACwAAEiXkzkBbjDwzUCoBHzrZiSVD8votnrbFsY",
+     "reason": "label:company_mismatch",
+     "detail": "SureWay Property Management"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAAEiXkzkBbjDwzUCoBHzrZiSVD8votnrbFsY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAACIfTHoBlkwG8MESp_FGftC4rzzcjzDrD50",
+     "reason": "label:company_mismatch",
+     "detail": "SureWay  Property Management- PA"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAACIfTHoBlkwG8MESp_FGftC4rzzcjzDrD50",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0",
+     "reason": "label:company_mismatch",
+     "detail": "SureWay Property Management"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAAAsPsp0Be9a-Xq4aP3kHmB4hNfexr9CNKfc",
+     "reason": "label:company_mismatch",
+     "detail": "SureWay Property Management"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAAAsPsp0Be9a-Xq4aP3kHmB4hNfexr9CNKfc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAAAqPYjUBTmvid_feMbZo4WxR3eYHzRzaxRI",
+     "reason": "label:company_mismatch",
+     "detail": "SureWay Property Management"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAAAqPYjUBTmvid_feMbZo4WxR3eYHzRzaxRI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:surewaypm.com:devon-eckman",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 33.214
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:surewaypm.com:justin-dupont",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypm.com:ACwAAEiXkzkBbjDwzUCoBHzrZiSVD8votnrbFsY"
+    },
+    {
+     "id": "web:surewaypm.com:devon-eckman",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypm.com:ACwAACIfTHoBlkwG8MESp_FGftC4rzzcjzDrD50"
+    },
+    {
+     "id": "web:surewaypm.com:michael-williams",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypm.com:ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0"
+    },
+    {
+     "id": "web:surewaypm.com:mike-didomenico",
+     "reason": "merge:duplicate",
+     "detail": "li:surewaypm.com:ACwAAAsPsp0Be9a-Xq4aP3kHmB4hNfexr9CNKfc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:surewaypm.com:ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0",
+     "reason": "merge:name_variant",
+     "detail": "Michael Williams (web:surewaypm.com:michael-williams)"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAAAsPsp0Be9a-Xq4aP3kHmB4hNfexr9CNKfc",
+     "reason": "merge:name_variant",
+     "detail": "Mike DiDomenico (web:surewaypm.com:mike-didomenico)"
+    },
+    {
+     "id": "li:surewaypm.com:ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAIhFpcBoVhEn8QGLWDz9y9cXTfX_ZiPAY0 -> https://www.linkedin.com/in/mike-williams-b87b68b"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001116,
+  "total_usd": 0.0481,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0481,
+  "usd_per_person": 0.008
+ },
+ "timings": {
+  "total_seconds": 135.53,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.719,
+   "linkedin": 35.012,
+   "website": 65.466,
+   "extract": 0.118,
+   "label": 33.214,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-surewaypm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-surewaypm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0481,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000473,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "surewaypm.com",
+    "record_id": "af442cb8-ac7a-4cfa-92a6-1e6e8733142a",
+    "identity": {
+     "attio_name": "SureWay Property Management and Realty",
+     "site_name": "SureWay Property Management and Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sureway-property-management",
+     "linkedin": "https://www.linkedin.com/company/sureway-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.surewaypropertymanagement.com/about"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "linkedin": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-surewaypm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

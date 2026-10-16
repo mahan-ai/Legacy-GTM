@@ -1,0 +1,387 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-nxtmgt-com",
+ "label": "loop-oct16-b32-find-nxtmgt-com",
+ "started": "2026-10-16T14:28:42Z",
+ "ended": "2026-10-16T14:29:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.639
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 21.199
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.437
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 40,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:nxtmgt.com:ACwAABjEMaEBgapBqA5VykC-bJTnLPTkwg2RlaU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:nxtmgt.com:ACwAABa6hkYBYH0uJU-nC_F5rVtZZTXOiL_B5sQ",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:nxtmgt.com:ACwAAEx8ClUBNiXLENxmzZihsN97d3lkWmQw4e4",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:nxtmgt.com:ACwAADNrsdEBksfJN78shMUzobN2TFahN9Y1jlI",
+     "reason": "label:not_target",
+     "detail": "Marketing and Graphic Design Specialist"
+    },
+    {
+     "id": "li:nxtmgt.com:ACwAADPNsYsBLRCKff2kBC3NQXjf555CBcFrYo0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:nxtmgt.com:ACwAADipy_sBQEOGAJtlBTuXMhFamLhqe4ACKRw",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:nxtmgt.com:tori-casero",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nxtmgt.com:candice-salazar",
+     "reason": "label:not_target",
+     "detail": "REGIONAL PROPERTY MANAGER"
+    },
+    {
+     "id": "web:nxtmgt.com:natalie-ward",
+     "reason": "label:not_target",
+     "detail": "REGIONAL PROPERTY MANAGER"
+    },
+    {
+     "id": "web:nxtmgt.com:nik-putnam",
+     "reason": "label:not_target",
+     "detail": "REGIONAL PROPERTY MANAGER"
+    },
+    {
+     "id": "web:nxtmgt.com:sydnee-burns",
+     "reason": "label:not_target",
+     "detail": "REGIONAL PROPERTY MANAGER"
+    },
+    {
+     "id": "web:nxtmgt.com:chris-mcdonald",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF FACILITIES"
+    },
+    {
+     "id": "web:nxtmgt.com:lehi-ariceaga",
+     "reason": "label:not_target",
+     "detail": "SALES & ANALYTICS"
+    },
+    {
+     "id": "web:nxtmgt.com:heather-hattaway",
+     "reason": "label:not_target",
+     "detail": "SYSTEMS ADMINISTRATOR"
+    },
+    {
+     "id": "web:nxtmgt.com:emily-vance",
+     "reason": "label:not_target",
+     "detail": "JUNIOR SYSTEMS ADMINISTRATOR"
+    },
+    {
+     "id": "web:nxtmgt.com:natalie-zimmerman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nxtmgt.com:josh-pereira",
+     "reason": "label:not_target",
+     "detail": "MARKETING AND GRAPHIC DESIGN SPECIALIST"
+    },
+    {
+     "id": "web:nxtmgt.com:josean-acevedo",
+     "reason": "label:not_target",
+     "detail": "REGIONAL CONTROLLER"
+    },
+    {
+     "id": "web:nxtmgt.com:jessica-filsaime",
+     "reason": "label:not_target",
+     "detail": "ACCOUNTANT"
+    },
+    {
+     "id": "web:nxtmgt.com:marisa-calistro",
+     "reason": "label:not_target",
+     "detail": "ACCOUNTANT"
+    },
+    {
+     "id": "web:nxtmgt.com:brittney-sorenson",
+     "reason": "label:not_target",
+     "detail": "ACCOUNTANT"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nxtmgt.com:ACwAADPNsYsBLRCKff2kBC3NQXjf555CBcFrYo0",
+     "reason": "label:company_mismatch",
+     "detail": "Origin 8 Capital"
+    }
+   ],
+   "seconds": 18.572
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:nxtmgt.com:bryson-miles",
+     "reason": "merge:duplicate",
+     "detail": "li:nxtmgt.com:ACwAAAtoAL0BuxI_LxJtSEboi4Jk_WMWfd88wW8"
+    },
+    {
+     "id": "li:nxtmgt.com:ACwAAAjsgnYBSYFsOYzvJG53c0gwNT1AduNVrkE",
+     "reason": "merge:duplicate",
+     "detail": "li:nxtmgt.com:ACwAADtI09QB6QKUjiRurkdRSVefP8rNbB9GzUQ"
+    },
+    {
+     "id": "li:nxtmgt.com:ACwAADZjKO0B_Av-MJoluwwUiXTes4QHwKaHl3o",
+     "reason": "merge:duplicate",
+     "detail": "li:nxtmgt.com:ACwAADG0_t8BZWJuEF-YjHQwWzwiLw_mXGYXABY"
+    },
+    {
+     "id": "li:nxtmgt.com:ACwAAFZGQtYBTHLmtAdO77RooTdz5xXf-53tD6E",
+     "reason": "merge:duplicate",
+     "detail": "li:nxtmgt.com:ACwAAF-6jEQB7S_fuOTP878ACzPA_7OM7MIEcmw"
+    },
+    {
+     "id": "li:nxtmgt.com:ACwAAENlKK0Bv9Hs1frQ1yh9fS4xOoskOrDwbO4",
+     "reason": "merge:duplicate",
+     "detail": "li:nxtmgt.com:ACwAAEBOhioBQ0324vH75U0nmTtQtEpKULHaDrk"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nxtmgt.com:ACwAAAjsgnYBSYFsOYzvJG53c0gwNT1AduNVrkE",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:nxtmgt.com:ACwAADtI09QB6QKUjiRurkdRSVefP8rNbB9GzUQ"
+    },
+    {
+     "id": "li:nxtmgt.com:ACwAADZjKO0B_Av-MJoluwwUiXTes4QHwKaHl3o",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:nxtmgt.com:ACwAADG0_t8BZWJuEF-YjHQwWzwiLw_mXGYXABY"
+    },
+    {
+     "id": "li:nxtmgt.com:ACwAAFZGQtYBTHLmtAdO77RooTdz5xXf-53tD6E",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:nxtmgt.com:ACwAAF-6jEQB7S_fuOTP878ACzPA_7OM7MIEcmw"
+    },
+    {
+     "id": "li:nxtmgt.com:ACwAAENlKK0Bv9Hs1frQ1yh9fS4xOoskOrDwbO4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:nxtmgt.com:ACwAAEBOhioBQ0324vH75U0nmTtQtEpKULHaDrk"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.08,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000673,
+  "total_usd": 0.0807,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0807,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 73.857,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.639,
+   "linkedin": 21.199,
+   "website": 33.437,
+   "extract": 0.009,
+   "label": 18.572,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-nxtmgt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-nxtmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0807,
+   "by_kind": {
+    "persona_profile": 0.08,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000251,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nxtmgt.com",
+    "record_id": "beacff14-400f-45fe-a2c3-4986f7994f88",
+    "identity": {
+     "attio_name": "Nxt Property Management",
+     "site_name": "Nxt Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nxt-property-management",
+     "linkedin": "https://www.linkedin.com/company/nxt-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 24
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.nxtmgt.com/our-team"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin": 13,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-nxtmgt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

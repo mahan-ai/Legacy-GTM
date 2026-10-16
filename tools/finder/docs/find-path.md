@@ -489,10 +489,10 @@ Two free balance reads before a round spends anything:
   reports. One account (vastland.com) failed on the "row arrived twice"
   bug, not a vendor error. Fixed the same day (gotchas, below).
 
-MEASURED RESULTS (to be filled after loop-oct16-b32 dispatches):
-- contact rounds: lookup seconds per person, finds by vendor, `throttled`, final 429s:
-- sequenced per account vs cursor-oct15a:
-- full 4-batch Cursor round time vs 3h56 (target about 2h15, pass 2h40 or less):
+MEASURED RESULTS (loop-oct16-b32, 2026-10-16):
+- contact rounds: 8 rounds, 6.7 min in total; round 1's lookup step 55 s for 26 people (2.1 s per person, vs about 13 s on cursor-oct15a); finds Prospeo 10, Anymailfinder 7 (Findymail unfunded, 402); `throttled` 0; final 429s 0
+- sequenced per account: 1.04 (26 sent / 25 accounts) vs oct15a's 1.65: below the bar on this sample. Cause: these 25 accounts had 6.8 banked target-role people each vs 9.4; every conversion step matched oct15a (picks/banked 17.6% vs 18.2%, benched level_taken 51% vs 52%, lookups failed 20% vs 22.5%), so not the speed-up. Test 3 (100 accounts) is the comparison
+- full 4-batch Cursor round time vs 3h56 (target about 2h15, pass 2h40 or less): not run yet
 
 
 ### Gotchas (find path)

@@ -1,0 +1,347 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-bella-llc",
+ "label": "loop-oct16-b32-find-bella-llc",
+ "started": "2026-10-16T14:28:42Z",
+ "ended": "2026-10-16T14:29:49Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.263
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:bella.llc:M",
+     "reason": "linkedin:cached",
+     "detail": "run FNbhaUxS1PbdUB57X fetched 2026-10-15T19:08:40Z, $0.0700 billed on 2026-10-15-cursor-oct15a-b4-find-bellainvgroup-com, $0 here"
+    }
+   ],
+   "seconds": 0.028
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.33
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.012
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:bella.llc:ACwAAAGOyZ8BGix393AjHzmROtjGW7lvQ8pCZCs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bella.llc:ACwAADp6nDIBaO9fBkH8x-3DKYnhD_cAn3171Ds",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bella.llc:ACwAAAJPAJoBNZKJ6v9fak4V789UMdtKK0gMewo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bella.llc:ACwAAALobYoB_Blt7B-TsviocolzjFUL0Utesnw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bella.llc:ACwAAEhuSSUB5sCVnNUHywztjFbx6b7Pfol_mbU",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:bella.llc:ACwAACte-AsBap6uGZmn4Q3_Dsy0R-RRTl9zVII",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bella.llc:ACwAABa1XAYBhq-oIo6lByUOqsv4oTkTeu3tslU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bella.llc:ACwAAA3tmtoB51leS1WFweA2CSn5rJUtGBnTqgQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:bella.llc:jill-anderson",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:bella.llc:tim-els",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bella.llc:ACwAAAFVBeoBSbsjZunY0YQTU8pLkNWZK9LG8Gw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bella.llc:ACwAAAmVdcQBJCqzBMlzlLPGQTK4t9keKCHk9cY",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:bella.llc:ACwAAAGOyZ8BGix393AjHzmROtjGW7lvQ8pCZCs",
+     "reason": "label:company_mismatch",
+     "detail": "Bella Investment Group, LLC"
+    },
+    {
+     "id": "li:bella.llc:ACwAADp6nDIBaO9fBkH8x-3DKYnhD_cAn3171Ds",
+     "reason": "label:company_mismatch",
+     "detail": "Bella Investment Group, LLC"
+    },
+    {
+     "id": "li:bella.llc:ACwAAAJPAJoBNZKJ6v9fak4V789UMdtKK0gMewo",
+     "reason": "label:company_mismatch",
+     "detail": "Bella Investment Group, LLC"
+    },
+    {
+     "id": "li:bella.llc:ACwAAALobYoB_Blt7B-TsviocolzjFUL0Utesnw",
+     "reason": "label:company_mismatch",
+     "detail": "Bella Investment Group, LLC"
+    },
+    {
+     "id": "li:bella.llc:ACwAACte-AsBap6uGZmn4Q3_Dsy0R-RRTl9zVII",
+     "reason": "label:company_mismatch",
+     "detail": "Bella Investment Group, LLC"
+    },
+    {
+     "id": "li:bella.llc:ACwAABa1XAYBhq-oIo6lByUOqsv4oTkTeu3tslU",
+     "reason": "label:company_mismatch",
+     "detail": "Bella Investment Group, LLC"
+    },
+    {
+     "id": "li:bella.llc:ACwAAA3tmtoB51leS1WFweA2CSn5rJUtGBnTqgQ",
+     "reason": "label:company_mismatch",
+     "detail": "Bella Investment Group, LLC"
+    }
+   ],
+   "seconds": 28.287
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:bella.llc:amy-wise",
+     "reason": "merge:duplicate",
+     "detail": "li:bella.llc:ACwAAAFVBeoBSbsjZunY0YQTU8pLkNWZK9LG8Gw"
+    },
+    {
+     "id": "web:bella.llc:shelley-boucher",
+     "reason": "merge:duplicate",
+     "detail": "li:bella.llc:ACwAAAGC9mEBXCumPxJrmjeN-lbvbZKTLxsMc54"
+    },
+    {
+     "id": "web:bella.llc:crystal-dehoag",
+     "reason": "merge:duplicate",
+     "detail": "li:bella.llc:ACwAACFme_UBy9DA1wgudHbrPT1Ra0VkLxst-tk"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000749,
+  "total_usd": 0.0007,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0007,
+  "usd_per_person": 0.0001
+ },
+ "timings": {
+  "total_seconds": 63.921,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.263,
+   "linkedin": 0.028,
+   "website": 35.33,
+   "extract": 0.012,
+   "label": 28.287,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-bella-llc-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-bella-llc-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0007,
+   "by_kind": {
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.00037,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bella.llc",
+    "record_id": "2a2239bd-28a0-4299-93e9-ad29e3bfd3ae",
+    "identity": {
+     "attio_name": "The Bella Group",
+     "site_name": "The Bella Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/thebellagroup",
+     "linkedin": "https://www.linkedin.com/company/thebellagroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 20
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://bella.llc/who-we-are/"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 9,
+   "linkedin, website": 3,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

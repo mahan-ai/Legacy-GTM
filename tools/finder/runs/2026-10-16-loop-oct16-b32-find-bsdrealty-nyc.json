@@ -1,0 +1,358 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-bsdrealty-nyc",
+ "label": "loop-oct16-b32-find-bsdrealty-nyc",
+ "started": "2026-10-16T14:29:39Z",
+ "ended": "2026-10-16T14:30:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.013
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:bsdrealty.nyc:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/bsd-equities-real-estate)"
+    }
+   ],
+   "seconds": 21.668
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:bsdrealty.nyc",
+     "reason": "website:unreadable",
+     "detail": "15"
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:bsdrealty.nyc",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:bsdrealty.nyc",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 12.91
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAu2fa0BrXLf9Wup-k7YpxGIF11SAKmL1qY",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAMlCMoBeTXefT-VvEOK6CyYKajnEu9tk64",
+     "reason": "label:company_mismatch",
+     "detail": "BSD Realty Worldwide"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAMlCMoBeTXefT-VvEOK6CyYKajnEu9tk64",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAACN5iKQBuTB9NTOX1bMYqvgYRyv05bEQfdk",
+     "reason": "label:company_mismatch",
+     "detail": "BSD Realty Worldwide"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAACN5iKQBuTB9NTOX1bMYqvgYRyv05bEQfdk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAABte3scBbs8i9j5V76E4OqvRe1N_pgokAYs",
+     "reason": "label:company_mismatch",
+     "detail": "BSD Equities Real Estate"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAABte3scBbs8i9j5V76E4OqvRe1N_pgokAYs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAACrwsBPpVq--SuSwbHuQ7bANSsFOQh79k",
+     "reason": "label:company_mismatch",
+     "detail": "BSD Realty Worldwide"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAACrwsBPpVq--SuSwbHuQ7bANSsFOQh79k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAFw5ysB6XUve3YOkCzRHMXxygRXKjqfpiM",
+     "reason": "label:company_mismatch",
+     "detail": "bsd realty world wide"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAFw5ysB6XUve3YOkCzRHMXxygRXKjqfpiM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAe0HoEBluYWkUPbK3CBXnHgXryvdfY7eDQ",
+     "reason": "label:company_mismatch",
+     "detail": "BSD Realty Group"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAe0HoEBluYWkUPbK3CBXnHgXryvdfY7eDQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.211
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAACrwsBPpVq--SuSwbHuQ7bANSsFOQh79k",
+     "reason": "merge:duplicate",
+     "detail": "li:bsdrealty.nyc:ACwAAAMlCMoBeTXefT-VvEOK6CyYKajnEu9tk64"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAFw5ysB6XUve3YOkCzRHMXxygRXKjqfpiM",
+     "reason": "merge:duplicate",
+     "detail": "li:bsdrealty.nyc:ACwAABte3scBbs8i9j5V76E4OqvRe1N_pgokAYs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAACrwsBPpVq--SuSwbHuQ7bANSsFOQh79k",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:bsdrealty.nyc:ACwAAAMlCMoBeTXefT-VvEOK6CyYKajnEu9tk64"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAAAFw5ysB6XUve3YOkCzRHMXxygRXKjqfpiM",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:bsdrealty.nyc:ACwAABte3scBbs8i9j5V76E4OqvRe1N_pgokAYs"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAACN5iKQBuTB9NTOX1bMYqvgYRyv05bEQfdk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACN5iKQBuTB9NTOX1bMYqvgYRyv05bEQfdk -> https://www.linkedin.com/in/adriana-lopez-salazar-493493105"
+    },
+    {
+     "id": "li:bsdrealty.nyc:ACwAABte3scBbs8i9j5V76E4OqvRe1N_pgokAYs",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABte3scBbs8i9j5V76E4OqvRe1N_pgokAYs -> https://www.linkedin.com/in/charles-glatter-05b952109"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:bsdrealty.nyc",
+     "reason": "result:source_failed",
+     "detail": "website:unreadable"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000218,
+  "total_usd": 0.0447,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0447,
+  "usd_per_person": 0.0112
+ },
+ "timings": {
+  "total_seconds": 51.803,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.013,
+   "linkedin": 21.668,
+   "website": 12.91,
+   "extract": 0.0,
+   "label": 16.211,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-bsdrealty-nyc-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-bsdrealty-nyc-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0447,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "exa_company": 0.007,
+    "exa_search": 0.0,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000218,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "bsdrealty.nyc",
+    "record_id": "6ae35248-40e1-4d64-81a4-669fab9bc5da",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bsd-equities-real-estate",
+     "linkedin": "https://www.linkedin.com/company/bsd-equities-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'bsdrealty'; the company page bsd-equities-real-estate does (homepage not read: 0); repair: exa names the page already tried (https://www.linkedin.com/company/bsd-equities-real-estate)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "website:unreadable",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [
+   {
+    "domain": "bsdrealty.nyc",
+    "detail": "website:unreadable",
+    "people_found": 4
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-bsdrealty-nyc-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

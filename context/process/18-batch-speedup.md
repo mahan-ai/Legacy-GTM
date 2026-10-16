@@ -168,21 +168,24 @@ a refuse.
 - One batch's bank time isn't like-for-like with a 4-batch bank. Most of it is the one CRM load,
   and test 3 is the real comparison.
 
-## 6 · MEASURED RESULTS (to be filled after loop-oct16-b32 dispatches)
+## 6 · MEASURED RESULTS (loop-oct16-b32, dispatched 2026-10-16)
 
-The plan's test 2 bars are in the "Pass" column. Fill in from the batch's run reports.
+The plan's test 2 bars are in the "Pass" column. Source: the batch's run reports (find, bank, contact c1–c8,
+research, dispatch-dry-check, dispatch) and `batch_log.py verify` (0 mismatches against Attio).
 
 | Measure | Pass | loop-oct16-b32 |
 |---|---|---|
-| Apify runs at once / all succeeded | ≤ 16 / yes | _to fill_ |
-| Bank company updates = companies | equal | _to fill_ |
-| Attio 429s (bank + dispatch `throttled`) | 0 | _to fill_ |
-| Email rounds: time and finds per vendor | — | _to fill_ |
-| Dispatch runs (dry + real) | 1 + 1 | _to fill_ |
-| Smartlead `ratelimit_min_remaining` | ≥ 80 | _to fill_ |
-| Sequenced per account | ≥ oct15a's | _to fill_ |
-| Batch time, pick → dispatched | — | _to fill_ |
-| Vendor spend | ≤ $4.50 (runbook bar) | _to fill_ |
+| Apify runs at once / all succeeded | ≤ 16 / yes | 16 at once (25 find reports, peak overlap 16); 24 of 25 ok, the 1 failure was the "row arrived twice" bug (fixed the same day); 0 throttled |
+| Bank company updates = companies | equal | 24 updated for 24 companies; 207 repeat saves skipped (cursor-oct15a: 872 for 94) |
+| Attio 429s (bank + dispatch `throttled`) | 0 | 0 |
+| Email rounds: time and finds per vendor | — | 8 rounds, 6.7 min in total (lookup step 15–55 s per round, vs 682 s for one oct15a round); 0 throttled; finds Prospeo 10, Anymailfinder 7; Findymail answered 402 every round (unfunded) |
+| Dispatch runs (dry + real) | 1 + 1 | 1 + 1: gate 1.8 min, push 2.9 min, `scope: batch` (oct15a: 12 + 4, 52.8 min for 4 batches) |
+| Smartlead `ratelimit_min_remaining` | ≥ 80 | 133 of 200 |
+| Sequenced per account | ≥ oct15a's | 1.04 (26 sent / 25 accounts) vs oct15a's 1.65: below the bar on this sample. Cause: these 25 accounts had 6.8 banked target-role people each vs 9.4; every conversion step matched oct15a (picks/banked 17.6% vs 18.2%, benched level_taken 51% vs 52%, lookups failed 20% vs 22.5%), so not the speed-up. Test 3 (100 accounts) is the comparison |
+| Batch time, pick → dispatched | — | pick → Attio review 66.5 min (pick 2.2, find 4.6, bank 10.2, listings + lookups + writing + render 49); then Luka's review; dispatch 4.7 min. Sent 26 of 30 picks (1 held: listing gone; 1 no email; 2 LinkedIn without a stamped hook) |
+| Vendor spend | ≤ $4.50 (runbook bar) | $2.16 (find $1.39, email lookups $0.59, Exa $0.18) |
+
+**Verdict:** every speed and safety bar passed; the sequenced-per-account bar missed on account mix, not process.
 
 Test 3, a full 4-batch Cursor round: pass at 2h40 or less (target about 2h15, against 3h56), the
 same yield per account, and no credit alarms. _Not run yet._

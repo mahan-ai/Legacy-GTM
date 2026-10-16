@@ -77,7 +77,7 @@ Companions:
   line.
 
 **Agents:**
-- Finish loop-oct16-b32 and fill `18-batch-speedup.md` §6 (MEASURED RESULTS).
+- Done 10-16: loop-oct16-b32 dispatched (26 sent, 0 mismatches); results in `18-batch-speedup.md` §6. Next: test 3, a full 4-batch Cursor round.
 - Live test 3: a full 4-batch Cursor round. It passes at ≤ 2h40, against 3h56.
 - Money and Deliverability dashboards (`17-gtm-health-dashboard.md`).
 

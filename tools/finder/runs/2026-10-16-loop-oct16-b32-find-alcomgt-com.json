@@ -1,0 +1,575 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-alcomgt-com",
+ "label": "loop-oct16-b32-find-alcomgt-com",
+ "started": "2026-10-16T14:28:42Z",
+ "ended": "2026-10-16T14:31:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.017
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:alcomgt.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/alco-management-inc-)"
+    }
+   ],
+   "seconds": 44.036
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:alcomgt.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:alcomgt.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 61.495
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "xr:alcomgt.com:11",
+     "reason": "extract:duplicate",
+     "detail": "ROBERT HYDE / President"
+    },
+    {
+     "id": "xr:alcomgt.com:12",
+     "reason": "extract:duplicate",
+     "detail": "THOMAS ROBINSON / VP of Acquisitions & Development"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:alcomgt.com:14",
+     "reason": "extract:site_email",
+     "detail": "cmartin1@alcomgt.com"
+    },
+    {
+     "id": "xr:alcomgt.com:15",
+     "reason": "extract:site_email",
+     "detail": "swalker1@alcomgt.com"
+    }
+   ],
+   "seconds": 0.017
+  },
+  {
+   "name": "label",
+   "arrived": 42,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:alcomgt.com:ACwAAANM01ABdRr7ydrix-GpaBDM0-BXIHZqOME",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources & Administration"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAADEp1MBT2zXq9k5R5zPsreiAqm40i10C-0",
+     "reason": "label:not_target",
+     "detail": "VP of Asset Management"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAAIGcZAB4xra8FRgvs3UBUjc3bxT2Z3zXK4",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAABR9HT0BtI3UT6Nmt_38LJI3Gpi-RFuvH4M",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAAHxvlkBW6PlGh-tExCVWhMUwzkuSexJ0Gk",
+     "reason": "label:not_target",
+     "detail": "Vice President of Acquisitions & Development"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAAW3l_EBvGA9NBwcTWgH7m9Y-AY2jjALYSU",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAA-ZJ_QBOH-Xri24oilNby2RADA3imPYTtQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAACyYdegBxk-rCrFXRpvsqlPFaAJOnm8KKYA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAABgPjv0B-D53oJ-kzOV8S_YDyzD1t1VSppg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAACuA9UcB5Q_8KhzU3IWZ_KKLuW8Lc0mqEug",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAC_MlVkBsQlGhyFb5bXjIaywlJxVSogkXMM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAACybvoEB2r0QAJjeuhGBawhM2EXcAknDN-E",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:alcomgt.com:thomas-robinson",
+     "reason": "label:not_target",
+     "detail": "VICE PRESIDENT, ACQUISITIONS AND DEVELOPMENT"
+    },
+    {
+     "id": "web:alcomgt.com:whitney-foster",
+     "reason": "label:not_target",
+     "detail": "VICE PRESIDENT, PROPERTY MANAGEMENT"
+    },
+    {
+     "id": "web:alcomgt.com:brooke-molpuscortez",
+     "reason": "label:not_target",
+     "detail": "VICE PRESIDENT, TALENT"
+    },
+    {
+     "id": "web:alcomgt.com:leanne-polettimurray",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR, COMPLIANCE"
+    },
+    {
+     "id": "web:alcomgt.com:tanner-swafford",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR, INFORMATION TECHNOLOGY"
+    },
+    {
+     "id": "web:alcomgt.com:tracy-mason",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR, ACCOUNTING"
+    },
+    {
+     "id": "web:alcomgt.com:frank-jemison",
+     "reason": "label:not_current",
+     "detail": "FOUNDER, CHAIRMAN EMERITUS"
+    },
+    {
+     "id": "web:alcomgt.com:mallory-key",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alcomgt.com:chamberly-martin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:alcomgt.com:shaun-walker",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:alcomgt.com:ACwAABTBth4B74xdi3IeNVUR6UQMWrNhzg_H-g8",
+     "reason": "label:company_mismatch",
+     "detail": "ALCO Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAABTBth4B74xdi3IeNVUR6UQMWrNhzg_H-g8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAAFiY_QBTcn9sFVvyZwWHx9IEXuYouYJ9XQ",
+     "reason": "label:company_mismatch",
+     "detail": "ALCO Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAAFiY_QBTcn9sFVvyZwWHx9IEXuYouYJ9XQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAAH9dA0BA6BMEceJkJTBYmLgEiyJ-czCe3I",
+     "reason": "label:company_mismatch",
+     "detail": "ALCO Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAAH9dA0BA6BMEceJkJTBYmLgEiyJ-czCe3I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAAUsr1MBWq6Xkpbps4z7FBedgAHfhHlFblk",
+     "reason": "label:company_mismatch",
+     "detail": "ALCO Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAAUsr1MBWq6Xkpbps4z7FBedgAHfhHlFblk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAGAyEQgBbgdavpoBC9fmdzBhJ2GNegGJ6UE",
+     "reason": "label:company_mismatch",
+     "detail": "ALCO Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAGAyEQgBbgdavpoBC9fmdzBhJ2GNegGJ6UE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAFxSg_YBtuBaV8lKQjpXnsTCZVr0PURw-qU",
+     "reason": "label:company_mismatch",
+     "detail": "ALCO Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAFxSg_YBtuBaV8lKQjpXnsTCZVr0PURw-qU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAABVPxooBrtwTKzSbXwwh83U0NRiNl79Q9F4",
+     "reason": "label:company_mismatch",
+     "detail": "Alco Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAABVPxooBrtwTKzSbXwwh83U0NRiNl79Q9F4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAADa9CdEBSjfYVHAPog1yz8ygWwzsRertfyY",
+     "reason": "label:company_mismatch",
+     "detail": "ALCO Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAADa9CdEBSjfYVHAPog1yz8ygWwzsRertfyY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAB42FGQBglx_xuVwtpHpGSJj0gOOYN7KVjM",
+     "reason": "label:company_mismatch",
+     "detail": "Alco Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAB42FGQBglx_xuVwtpHpGSJj0gOOYN7KVjM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAACybvoEB2r0QAJjeuhGBawhM2EXcAknDN-E",
+     "reason": "label:company_mismatch",
+     "detail": "Alco water "
+    },
+    {
+     "id": "li:alcomgt.com:ACwAACBstC8BQB-8jjcPpdDVX4KN3TucVTKuOVU",
+     "reason": "label:company_mismatch",
+     "detail": "Alco Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAACBstC8BQB-8jjcPpdDVX4KN3TucVTKuOVU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAACNMzxkBGBMsuF04k-FjgyO6kQ_7PUxEv10",
+     "reason": "label:company_mismatch",
+     "detail": "Alco Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAACNMzxkBGBMsuF04k-FjgyO6kQ_7PUxEv10",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAADBEgH0B9ygaNzzAbl-N9c4gQ1n73dt4hjg",
+     "reason": "label:company_mismatch",
+     "detail": "Alco Management Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAADBEgH0B9ygaNzzAbl-N9c4gQ1n73dt4hjg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAABMEcCQBSkBAS_r5gctVze6IZEYxYIya-8E",
+     "reason": "label:company_mismatch",
+     "detail": "Alco Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAABMEcCQBSkBAS_r5gctVze6IZEYxYIya-8E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAE89ErIBkCv7LWF8t9Kv_8GurfbaBOW5bvs",
+     "reason": "label:company_mismatch",
+     "detail": "ALCO Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAAE89ErIBkCv7LWF8t9Kv_8GurfbaBOW5bvs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAABG-6rkB_LCtC_1k6-GcyK_dkUpXJtAxQ8E",
+     "reason": "label:company_mismatch",
+     "detail": "Alco Management"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAABG-6rkB_LCtC_1k6-GcyK_dkUpXJtAxQ8E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alcomgt.com:ACwAACWTtnQB-xqoEwyi2JOP9kI2-5VORf6CzaY",
+     "reason": "label:company_mismatch",
+     "detail": "ALCO Management, Inc."
+    },
+    {
+     "id": "li:alcomgt.com:ACwAACWTtnQB-xqoEwyi2JOP9kI2-5VORf6CzaY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:alcomgt.com:robert-hyde",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 34.223
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "web:alcomgt.com:sarah-jemison",
+     "reason": "merge:duplicate",
+     "detail": "li:alcomgt.com:ACwAABTBth4B74xdi3IeNVUR6UQMWrNhzg_H-g8"
+    },
+    {
+     "id": "web:alcomgt.com:nancy-russell",
+     "reason": "merge:duplicate",
+     "detail": "li:alcomgt.com:ACwAAAFiY_QBTcn9sFVvyZwWHx9IEXuYouYJ9XQ"
+    },
+    {
+     "id": "web:alcomgt.com:berkeley-burbank",
+     "reason": "merge:duplicate",
+     "detail": "li:alcomgt.com:ACwAAAH9dA0BA6BMEceJkJTBYmLgEiyJ-czCe3I"
+    },
+    {
+     "id": "web:alcomgt.com:robert-hyde",
+     "reason": "merge:duplicate",
+     "detail": "li:alcomgt.com:ACwAAAUsr1MBWq6Xkpbps4z7FBedgAHfhHlFblk"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:alcomgt.com:ACwAABTBth4B74xdi3IeNVUR6UQMWrNhzg_H-g8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABTBth4B74xdi3IeNVUR6UQMWrNhzg_H-g8 -> https://www.linkedin.com/in/sarahjemison"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.09,
+  "exa_usd": 0.014,
+  "llm_usd": 0.001278,
+  "total_usd": 0.1053,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.1053,
+  "usd_per_person": 0.0066
+ },
+ "timings": {
+  "total_seconds": 140.79,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.017,
+   "linkedin": 44.036,
+   "website": 61.495,
+   "extract": 0.017,
+   "label": 34.223,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-alcomgt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-alcomgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1053,
+   "by_kind": {
+    "persona_profile": 0.09,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 19,
+    "distinct_rows": 19,
+    "batches": 1,
+    "answered": 19,
+    "retried": 0,
+    "usd": 0.000505,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "alcomgt.com",
+    "record_id": "a4b4d18c-2f8a-41a4-8e9e-7c722b813c38",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/alco-management-inc-",
+     "linkedin": "https://www.linkedin.com/company/alco-management-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'alcomgt'; the company page alco-management-inc does (homepage not read: 0); repair: exa names the page already tried (https://www.linkedin.com/company/alco-management-inc-)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 28
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.alcomgt.com/development.aspx",
+     "https://www.alcomgt.com/rcloadcontent.ashx?MemberID=&contentclass=managementteamsingleperson"
+    ],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 11
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 11
+  },
+  "found_via_counts": {
+   "linkedin": 12,
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-alcomgt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

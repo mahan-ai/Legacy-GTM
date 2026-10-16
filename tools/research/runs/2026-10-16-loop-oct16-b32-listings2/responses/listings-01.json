@@ -1,0 +1,27 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "fda56f53-60b3-41fd-bd8d-c5af80055aa6",
+      "domain": "propertymoves.co.uk",
+      "name": "Property Moves",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://www.propertymoves.co.uk/search-for-a-property/",
+      "category": "with_days",
+      "listing": {
+        "name": "44 North Road",
+        "address_full": "44 North Road, Brighton, BN1",
+        "days": 35,
+        "days_signal": "other",
+        "listed_date": "2026-09-11",
+        "source_url": "https://www.onedome.com/property/rent/VE_34926936/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Property Moves' own search-for-a-property page shows this exact unit (Ref: 34926936, £2,750 pcm, 2-bed flat, North Road, Brighton, 'To Let') at https://www.propertymoves.co.uk/property/north-road-brighton/; OneDome's mirror of the same ref (VE_34926936) explicitly states 'Property listed by: Property Moves' and 'Details are provided and maintained by Property Moves', with schema.org datePosted 2026-09-11."
+      },
+      "evidence": "Firm's own site (propertymoves.co.uk/property/north-road-brighton/) shows 44 North Road, Brighton as 'To Let', Available Now, Ref 34926936, as of 2026-10-16. OneDome's mirror of the same listing (ref VE_34926936), attributed in its own disclaimer to 'Property listed by: Property Moves', gives datePosted 2026-09-11, so days = Oct 16 minus Sep 11 = 35 days (within 30-69 range). A separate Rightmove listing for the same address (Tower Point, North Road) with 'Added on 07/08/2026' was excluded because its disclaimer names a landlord connection to a different agency, Stanfords Estates, not Property Moves.",
+      "unknowns": "No UK MLS-style 'List Date' field exists on Property Moves' own page or on Zoopla/Rightmove under Property Moves' own name for this address, so the days figure relies on OneDome's datePosted rather than one of the five named US-style signals (used days_signal='other'). The firm's search listings run 26 pages deep; only page 1 (sorted by price descending) was checked within the Exa call budget, so live_listings=1 reflects only the one 'To Let' item found there, not a full count of the feed — other live listings may exist on later pages that weren't checked."
+    }
+  ]
+}

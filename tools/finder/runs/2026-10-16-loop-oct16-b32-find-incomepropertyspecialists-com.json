@@ -1,0 +1,297 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-incomepropertyspecialists-com",
+ "label": "loop-oct16-b32-find-incomepropertyspecialists-com",
+ "started": "2026-10-16T14:29:58Z",
+ "ended": "2026-10-16T14:31:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.483
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.643
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 58.733
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.022
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:incomepropertyspecialists.com:ACwAABCkrlsBtwVsBi50plPr1r6nGrrN-3NBBsI",
+     "reason": "label:title_noise",
+     "detail": "Executive Administrative Assistant"
+    },
+    {
+     "id": "web:incomepropertyspecialists.com:tina-michael",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:incomepropertyspecialists.com:brandon-silversprings",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:incomepropertyspecialists.com:shawn-hansen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:incomepropertyspecialists.com:mellody-rucker",
+     "reason": "label:title_noise",
+     "detail": "Executive Administrative Assistant for Robert Salwasser & Clay Llewellyn"
+    },
+    {
+     "id": "web:incomepropertyspecialists.com:tatiana-martinez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:incomepropertyspecialists.com:jorge-rosales",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:incomepropertyspecialists.com:vicky-lewis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:incomepropertyspecialists.com:yasmeen-quraishi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:incomepropertyspecialists.com:laura-foote",
+     "reason": "label:not_target",
+     "detail": "Director of Payroll & HR Benefits"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:incomepropertyspecialists.com:ACwAAAIfDZsBQWnDnxvQHoOqBagUoNU_A2k2r14",
+     "reason": "label:company_mismatch",
+     "detail": "Income Property Specialist"
+    },
+    {
+     "id": "li:incomepropertyspecialists.com:ACwAAAIfDZsBQWnDnxvQHoOqBagUoNU_A2k2r14",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.678
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:incomepropertyspecialists.com:clay-llewellyn",
+     "reason": "merge:duplicate",
+     "detail": "li:incomepropertyspecialists.com:ACwAABVf4q4BM5bDQlYyEwwhz16st3dFpSMpT78"
+    },
+    {
+     "id": "web:incomepropertyspecialists.com:robert-salwasser",
+     "reason": "merge:duplicate",
+     "detail": "li:incomepropertyspecialists.com:ACwAAAHV_rEBmCQMqqUqZKTm_vN0IQVppAahwCU"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000586,
+  "total_usd": 0.0331,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0331,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 92.559,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.483,
+   "linkedin": 20.643,
+   "website": 58.733,
+   "extract": 0.022,
+   "label": 10.678,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-incomepropertyspecialists-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-incomepropertyspecialists-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0331,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000156,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "incomepropertyspecialists.com",
+    "record_id": "3b165fd1-b1a5-4e96-baa9-d69f3ac3ec42",
+    "identity": {
+     "attio_name": "Income Property Specialists",
+     "site_name": "Income Property Specialists",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/income-property-specialists",
+     "linkedin": "https://www.linkedin.com/company/income-property-specialists",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.incomepropertyspecialists.com/about-us/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-incomepropertyspecialists-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-cymliving-com",
+ "label": "loop-oct16-b32-find-cymliving-com",
+ "started": "2026-10-16T14:28:42Z",
+ "ended": "2026-10-16T14:31:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.72
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.496
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:cymliving.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 90.448
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:cymliving.com:ACwAAAGc5RQB_267JngBmm1LwcHzB0zAQgcNn3A",
+     "reason": "label:not_target",
+     "detail": "Head of Human Resources"
+    },
+    {
+     "id": "li:cymliving.com:ACwAAC2N7h0Bzi4i1RwuivZ5-PJF5qUXKX17JIg",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:cymliving.com:ACwAAAYKdQ0B6F4JYi35aIRMo2NXYsSB2YTv4_4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cymliving.com:ACwAACDvYUsBfjo5kbtKrEIRyV2BlQV8AogGN68",
+     "reason": "label:not_target",
+     "detail": "Director of Legal Operations"
+    },
+    {
+     "id": "li:cymliving.com:ACwAACHND-kBG6zkFINMZFu6-Ve3q_cod6qQFzI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cymliving.com:ACwAABqJhEYBJA85wzzyCrA_93Sxdm38V1jok0k",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:cymliving.com:ACwAAGHSvcYBHPscqAgA9O6-IE8IvWHoKEfsSG0",
+     "reason": "label:not_target",
+     "detail": "Senior maintenance supervisor"
+    },
+    {
+     "id": "li:cymliving.com:ACwAAEyXKzQBQ64qofZk3oVN6JBtGzKVTkzCuSA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cymliving.com:ACwAADuvBrMBLUXgFMzQzJZBghBLG7i9VYaxPWU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cymliving.com:ACwAACsD1ZMBN7VeTFq-rID-WG1Zt8jg0yCqPYA",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:cymliving.com:jonathan-ross",
+     "reason": "label:not_target",
+     "detail": "Senior Director, Accounting"
+    },
+    {
+     "id": "web:cymliving.com:arun-das",
+     "reason": "label:not_target",
+     "detail": "Director, Marketing & IT"
+    },
+    {
+     "id": "web:cymliving.com:mary-fitzpatrick",
+     "reason": "label:not_target",
+     "detail": "Director, HR"
+    },
+    {
+     "id": "web:cymliving.com:ashley-wikle",
+     "reason": "label:not_target",
+     "detail": "Director, Accounting"
+    },
+    {
+     "id": "web:cymliving.com:brian-pawl",
+     "reason": "label:not_target",
+     "detail": "Director, Asset Management"
+    },
+    {
+     "id": "web:cymliving.com:shlomo-yablonsky",
+     "reason": "label:not_target",
+     "detail": "Director, Asset Management"
+    },
+    {
+     "id": "web:cymliving.com:aaron-hujarski",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 18.242
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.09,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000813,
+  "total_usd": 0.0978,
+  "accounts_searched": 1,
+  "people": 19,
+  "usd_per_account": 0.0978,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 153.915,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.72,
+   "linkedin": 43.496,
+   "website": 90.448,
+   "extract": 0.008,
+   "label": 18.242,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-cymliving-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-cymliving-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0978,
+   "by_kind": {
+    "persona_profile": 0.09,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000228,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cymliving.com",
+    "record_id": "94669327-6b26-4680-9465-387276644406",
+    "identity": {
+     "attio_name": "CYM Living",
+     "site_name": "CYM Living",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cym-living",
+     "linkedin": "https://www.linkedin.com/company/cym-living",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 28
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.cymliving.com/team/yehuda-ebstein/",
+     "https://www.test.cymliving.com/our-team/"
+    ],
+    "people_found": 19,
+    "people_banked": 19,
+    "by_persona": {
+     "Head of leasing": 1,
+     "Head of operations": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 14
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 19,
+   "banked": 19,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of leasing": 1,
+   "Head of operations": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 14
+  },
+  "found_via_counts": {
+   "linkedin": 18,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-cymliving-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

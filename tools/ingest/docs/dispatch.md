@@ -522,10 +522,10 @@ the second scan.
 
 **Measured.** cursor-oct15a (before): 16 dispatch runs, 52.8 min, push 279 s.
 
-MEASURED RESULTS (to be filled after loop-oct16-b32 dispatches):
-- dispatch runs per batch (dry + apply), minutes, push seconds:
-- `scope`, `not_in_batch`, `throttled`, `ratelimit_min_remaining.smartlead`:
-- enrollments vs pushes (Attio), any `AttioCreateUnconfirmed`:
+MEASURED RESULTS (loop-oct16-b32, 2026-10-16):
+- dispatch runs per batch (dry + apply), minutes: 1 + 1; gate 1.8 min, apply 2.9 min (cursor-oct15a: 52.8 min for 4 batches)
+- `scope: batch`; `not_in_batch` 3,333 of 3,360 queue rows stopped without per-person work; `throttled` {smartlead: 0}; `ratelimit_min_remaining.smartlead` 133
+- pushed 26 (20 email + 6 LinkedIn), held 1 (preflight:hook, listing gone); enrollments vs Attio: `batch_log.py verify` 0 mismatches; no `AttioCreateUnconfirmed`
 
 **Pre-flight runs inside every execute**, dry run and apply alike. Campaign
 checks (exists, Active/Paused, step delays, BCC, named senders, copy) and lead

@@ -1,0 +1,2708 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-16-loop-oct16-bank",
+ "label": "loop-oct16-bank",
+ "started": "2026-10-16T14:35:15Z",
+ "ended": "2026-10-16T14:45:27Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "clean",
+   "input": "csv",
+   "arrived": 232,
+   "passed": 231,
+   "stopped": [
+    {
+     "id": "row:43",
+     "reason": "clean:not_a_person",
+     "detail": "Katherine undefined"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "match",
+   "input": "clean",
+   "arrived": 231,
+   "passed": 231,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "row:33",
+     "reason": "match:needs_review",
+     "detail": "name+domain only; no linkedin/email match on 70d7f53b-166f-4e9e-b66c-4e38f8729c2c"
+    },
+    {
+     "id": "row:36",
+     "reason": "match:needs_review",
+     "detail": "name+domain only; no linkedin/email match on 2af492e0-4a07-4e53-90e6-005f08e942d7"
+    },
+    {
+     "id": "row:108",
+     "reason": "match:needs_review",
+     "detail": "name+domain only; no linkedin/email match on 5ccfdba8-9866-43e7-b4cb-412f88b3aab4"
+    },
+    {
+     "id": "row:112",
+     "reason": "match:needs_review",
+     "detail": "name+domain only; no linkedin/email match on 34d43f29-a7a9-4b9c-a38e-09e19f0e67e5"
+    },
+    {
+     "id": "row:196",
+     "reason": "match:needs_review",
+     "detail": "name+domain only; no linkedin/email match on de693f59-ca51-4839-8dd1-cb6715d13a54"
+    },
+    {
+     "id": "row:198",
+     "reason": "match:needs_review",
+     "detail": "name+domain only; no linkedin/email match on 3f2af4c4-c5e6-4922-a06b-fd99d7cedc53"
+    },
+    {
+     "id": "row:199",
+     "reason": "match:needs_review",
+     "detail": "name+domain only; no linkedin/email match on cc0954bc-6edf-4448-a5c5-acd929cee21d"
+    },
+    {
+     "id": "row:217",
+     "reason": "match:needs_review",
+     "detail": "name+domain only; no linkedin/email match on c7d2c412-c97a-4092-922c-cbb5ffb79118"
+    },
+    {
+     "id": "row:225",
+     "reason": "match:needs_review",
+     "detail": "name+domain only; no linkedin/email match on 19cb6201-7fc8-4e44-991a-72bf6fe8de4b"
+    },
+    {
+     "id": "row:226",
+     "reason": "match:needs_review",
+     "detail": "name+domain only; no linkedin/email match on 95e428d4-74be-469c-b0d2-a2ce0c8e4512"
+    },
+    {
+     "id": "row:228",
+     "reason": "match:needs_review",
+     "detail": "name+domain only; no linkedin/email match on 0d12c58e-b925-458d-bd9c-5db6ed30c4c6"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "enrich",
+   "input": "match",
+   "arrived": 231,
+   "passed": 231,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "row:0",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:1",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:2",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:3",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:4",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:5",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:6",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:7",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:8",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:9",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:10",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:11",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:12",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:13",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:14",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:15",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:16",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:17",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:18",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:19",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:20",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:21",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:22",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:23",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:24",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:25",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:26",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:27",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:28",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:29",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:30",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:31",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:32",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:33",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:34",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:35",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:36",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:37",
+     "reason": "enrich:slice_no_function",
+     "detail": ""
+    },
+    {
+     "id": "row:38",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:39",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:40",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:41",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:42",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:44",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:45",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:46",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:47",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:48",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:49",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:50",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:51",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:52",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:53",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:54",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:55",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:56",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:57",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:58",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:59",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:60",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:61",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:62",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:63",
+     "reason": "enrich:slice_no_function",
+     "detail": ""
+    },
+    {
+     "id": "row:64",
+     "reason": "enrich:slice_no_function",
+     "detail": ""
+    },
+    {
+     "id": "row:65",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:66",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:67",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:68",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:69",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:70",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:71",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:72",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:73",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:74",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:75",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:76",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:77",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:78",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:79",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:80",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:81",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:82",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:83",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:84",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:85",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:86",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:87",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:88",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:89",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:90",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:91",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:92",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:93",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:94",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:95",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:96",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:97",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:98",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:99",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:100",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:101",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:102",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:103",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:104",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:105",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:106",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:107",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:108",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:109",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:110",
+     "reason": "enrich:slice_no_function",
+     "detail": ""
+    },
+    {
+     "id": "row:111",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:112",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:113",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:114",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:115",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:116",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:117",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:118",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:119",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:120",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:121",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:122",
+     "reason": "enrich:slice_no_function",
+     "detail": ""
+    },
+    {
+     "id": "row:123",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:124",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:125",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:126",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:127",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:128",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:129",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:130",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:131",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:132",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:133",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:134",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:135",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:136",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:137",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:138",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:139",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:140",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:141",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:142",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:143",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:144",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:145",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:146",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:147",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:148",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:149",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:150",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:151",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:152",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:153",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:154",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:155",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:156",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:157",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:158",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:159",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:160",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:161",
+     "reason": "enrich:slice_no_function",
+     "detail": ""
+    },
+    {
+     "id": "row:162",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:163",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:164",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:165",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:166",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:167",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:168",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:169",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:170",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:171",
+     "reason": "enrich:slice_no_function",
+     "detail": ""
+    },
+    {
+     "id": "row:172",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:173",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:174",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:175",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:176",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:177",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:178",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:179",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:180",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:181",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:182",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:183",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:184",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:185",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:186",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:187",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:188",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:189",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:190",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:191",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:192",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:193",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:194",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:195",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:196",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:197",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:198",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:199",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:200",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:201",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:202",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:203",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:204",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:205",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:206",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:207",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:208",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:209",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:210",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:211",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:212",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:213",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:214",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:215",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:216",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:217",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:218",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:219",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:220",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:221",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:222",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:223",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:224",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:225",
+     "reason": "enrich:slice_no_function",
+     "detail": ""
+    },
+    {
+     "id": "row:226",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:227",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:228",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:229",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:230",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:231",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.009
+  },
+  {
+   "name": "screen",
+   "input": "enrich",
+   "arrived": 231,
+   "passed": 231,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "row:33",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-13"
+    },
+    {
+     "id": "row:33",
+     "reason": "screen:running_campaign",
+     "detail": "enrollment contacted 1d ago"
+    },
+    {
+     "id": "row:36",
+     "reason": "screen:no_channel",
+     "detail": "no reachable channel"
+    },
+    {
+     "id": "row:39",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-13"
+    },
+    {
+     "id": "row:39",
+     "reason": "screen:running_campaign",
+     "detail": "enrollment contacted 1d ago"
+    },
+    {
+     "id": "row:41",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-13"
+    },
+    {
+     "id": "row:41",
+     "reason": "screen:running_campaign",
+     "detail": "enrollment contacted 1d ago"
+    },
+    {
+     "id": "row:106",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-14"
+    },
+    {
+     "id": "row:106",
+     "reason": "screen:running_campaign",
+     "detail": "enrollment contacted 0d ago"
+    },
+    {
+     "id": "row:112",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-14"
+    },
+    {
+     "id": "row:112",
+     "reason": "screen:running_campaign",
+     "detail": "enrollment contacted 0d ago"
+    },
+    {
+     "id": "row:113",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-14"
+    },
+    {
+     "id": "row:113",
+     "reason": "screen:running_campaign",
+     "detail": "enrollment contacted 0d ago"
+    },
+    {
+     "id": "row:133",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-11"
+    },
+    {
+     "id": "row:133",
+     "reason": "screen:running_campaign",
+     "detail": "enrollment contacted 3d ago"
+    },
+    {
+     "id": "row:136",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-12"
+    },
+    {
+     "id": "row:136",
+     "reason": "screen:running_campaign",
+     "detail": "enrollment contacted 2d ago"
+    },
+    {
+     "id": "row:138",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-11"
+    },
+    {
+     "id": "row:138",
+     "reason": "screen:running_campaign",
+     "detail": "enrollment contacted 3d ago"
+    },
+    {
+     "id": "row:196",
+     "reason": "screen:no_channel",
+     "detail": "no reachable channel"
+    },
+    {
+     "id": "row:197",
+     "reason": "screen:do_not_contact",
+     "detail": "do_not_contact"
+    },
+    {
+     "id": "row:197",
+     "reason": "screen:contact_status",
+     "detail": "contact_status=Replied - negative"
+    },
+    {
+     "id": "row:197",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-11"
+    },
+    {
+     "id": "row:198",
+     "reason": "screen:no_channel",
+     "detail": "no reachable channel"
+    },
+    {
+     "id": "row:199",
+     "reason": "screen:no_channel",
+     "detail": "no reachable channel"
+    },
+    {
+     "id": "row:217",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-10"
+    },
+    {
+     "id": "row:225",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-11"
+    },
+    {
+     "id": "row:225",
+     "reason": "screen:running_campaign",
+     "detail": "enrollment contacted 3d ago"
+    },
+    {
+     "id": "row:226",
+     "reason": "screen:no_channel",
+     "detail": "no reachable channel"
+    },
+    {
+     "id": "row:228",
+     "reason": "screen:no_channel",
+     "detail": "no reachable channel"
+    }
+   ],
+   "seconds": 188.011
+  },
+  {
+   "name": "write",
+   "input": "enrich",
+   "arrived": 231,
+   "passed": 220,
+   "stopped": [
+    {
+     "id": "row:33",
+     "reason": "write:conflicting_identity",
+     "detail": "name+domain only; no linkedin/email match on 70d7f53b-166f-4e9e-b66c-4e38f8729c2c"
+    },
+    {
+     "id": "row:36",
+     "reason": "write:conflicting_identity",
+     "detail": "name+domain only; no linkedin/email match on 2af492e0-4a07-4e53-90e6-005f08e942d7"
+    },
+    {
+     "id": "row:108",
+     "reason": "write:conflicting_identity",
+     "detail": "name+domain only; no linkedin/email match on 5ccfdba8-9866-43e7-b4cb-412f88b3aab4"
+    },
+    {
+     "id": "row:112",
+     "reason": "write:conflicting_identity",
+     "detail": "name+domain only; no linkedin/email match on 34d43f29-a7a9-4b9c-a38e-09e19f0e67e5"
+    },
+    {
+     "id": "row:196",
+     "reason": "write:conflicting_identity",
+     "detail": "name+domain only; no linkedin/email match on de693f59-ca51-4839-8dd1-cb6715d13a54"
+    },
+    {
+     "id": "row:198",
+     "reason": "write:conflicting_identity",
+     "detail": "name+domain only; no linkedin/email match on 3f2af4c4-c5e6-4922-a06b-fd99d7cedc53"
+    },
+    {
+     "id": "row:199",
+     "reason": "write:conflicting_identity",
+     "detail": "name+domain only; no linkedin/email match on cc0954bc-6edf-4448-a5c5-acd929cee21d"
+    },
+    {
+     "id": "row:217",
+     "reason": "write:conflicting_identity",
+     "detail": "name+domain only; no linkedin/email match on c7d2c412-c97a-4092-922c-cbb5ffb79118"
+    },
+    {
+     "id": "row:225",
+     "reason": "write:conflicting_identity",
+     "detail": "name+domain only; no linkedin/email match on 19cb6201-7fc8-4e44-991a-72bf6fe8de4b"
+    },
+    {
+     "id": "row:226",
+     "reason": "write:conflicting_identity",
+     "detail": "name+domain only; no linkedin/email match on 95e428d4-74be-469c-b0d2-a2ce0c8e4512"
+    },
+    {
+     "id": "row:228",
+     "reason": "write:conflicting_identity",
+     "detail": "name+domain only; no linkedin/email match on 0d12c58e-b925-458d-bd9c-5db6ed30c4c6"
+    }
+   ],
+   "flags": [],
+   "seconds": 188.011
+  },
+  {
+   "name": "queue",
+   "input": "screen",
+   "arrived": 231,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "row:0",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:1",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:2",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:3",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:4",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:5",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:6",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:7",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:8",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:9",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:10",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:11",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:12",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:13",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:14",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:15",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:16",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:17",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:18",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:19",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:20",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:21",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:22",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:23",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:24",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:25",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:26",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:27",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:28",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:29",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:30",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:31",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:32",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:33",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-13, enrollment contacted 1d ago"
+    },
+    {
+     "id": "row:34",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:35",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:36",
+     "reason": "screen:no_channel",
+     "detail": "no reachable channel"
+    },
+    {
+     "id": "row:37",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:38",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:39",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-13, enrollment contacted 1d ago"
+    },
+    {
+     "id": "row:40",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:41",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-13, enrollment contacted 1d ago"
+    },
+    {
+     "id": "row:42",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:44",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:45",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:46",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:47",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:48",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:49",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:50",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:51",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:52",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:53",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:54",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:55",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:56",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:57",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:58",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:59",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:60",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:61",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:62",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:63",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:64",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:65",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:66",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:67",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:68",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:69",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:70",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:71",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:72",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:73",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:74",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:75",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:76",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:77",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:78",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:79",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:80",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:81",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:82",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:83",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:84",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:85",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:86",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:87",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:88",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:89",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:90",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:91",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:92",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:93",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:94",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:95",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:96",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:97",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:98",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:99",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:100",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:101",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:102",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:103",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:104",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:105",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:106",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-14, enrollment contacted 0d ago"
+    },
+    {
+     "id": "row:107",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:108",
+     "reason": "queue:no_person_record",
+     "detail": ""
+    },
+    {
+     "id": "row:109",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:110",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:111",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:112",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-14, enrollment contacted 0d ago"
+    },
+    {
+     "id": "row:113",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-14, enrollment contacted 0d ago"
+    },
+    {
+     "id": "row:114",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:115",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:116",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:117",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:118",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:119",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:120",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:121",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:122",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:123",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:124",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:125",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:126",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:127",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:128",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:129",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:130",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:131",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:132",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:133",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-11, enrollment contacted 3d ago"
+    },
+    {
+     "id": "row:134",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:135",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:136",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-12, enrollment contacted 2d ago"
+    },
+    {
+     "id": "row:137",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:138",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-11, enrollment contacted 3d ago"
+    },
+    {
+     "id": "row:139",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:140",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:141",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:142",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:143",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:144",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:145",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:146",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:147",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:148",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:149",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:150",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:151",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:152",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:153",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:154",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:155",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:156",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:157",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:158",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:159",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:160",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:161",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:162",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:163",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:164",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:165",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:166",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:167",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:168",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:169",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:170",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:171",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:172",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:173",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:174",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:175",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:176",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:177",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:178",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:179",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:180",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:181",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:182",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:183",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:184",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:185",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:186",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:187",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:188",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:189",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:190",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:191",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:192",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:193",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:194",
+     "reason": "queue:already_present",
+     "detail": ""
+    },
+    {
+     "id": "row:195",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:196",
+     "reason": "screen:no_channel",
+     "detail": "no reachable channel"
+    },
+    {
+     "id": "row:197",
+     "reason": "screen:do_not_contact",
+     "detail": "do_not_contact, contact_status=Replied - negative, next_eligible 2027-01-11"
+    },
+    {
+     "id": "row:198",
+     "reason": "screen:no_channel",
+     "detail": "no reachable channel"
+    },
+    {
+     "id": "row:199",
+     "reason": "screen:no_channel",
+     "detail": "no reachable channel"
+    },
+    {
+     "id": "row:200",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:201",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:202",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:203",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:204",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:205",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:206",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:207",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:208",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:209",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:210",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:211",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:212",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:213",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:214",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:215",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:216",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:217",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-10"
+    },
+    {
+     "id": "row:218",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:219",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:220",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:221",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:222",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:223",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:224",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:225",
+     "reason": "screen:cooling_off",
+     "detail": "next_eligible 2027-01-11, enrollment contacted 3d ago"
+    },
+    {
+     "id": "row:226",
+     "reason": "screen:no_channel",
+     "detail": "no reachable channel"
+    },
+    {
+     "id": "row:227",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:228",
+     "reason": "screen:no_channel",
+     "detail": "no reachable channel"
+    },
+    {
+     "id": "row:229",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:230",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:231",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    }
+   ],
+   "flags": [],
+   "seconds": 188.011
+  },
+  {
+   "name": "stamp",
+   "input": "accounts",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:7",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "31874e1e-c40a-4453-8b0f-6fff446317f4 - -> https://www.linkedin.com/company/prodesse-property-group"
+    }
+   ],
+   "seconds": 18.253
+  }
+ ],
+ "cost": {
+  "model_rows_sent": 55
+ },
+ "timings": {
+  "total_seconds": 582.297,
+  "by_stage": {
+   "clean": 0.0,
+   "match": 0.002,
+   "enrich": 0.009,
+   "screen": 188.011,
+   "write": 188.011,
+   "queue": 188.011,
+   "stamp": 18.253
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "stamp": {
+   "accounts": 23,
+   "stamped": 23,
+   "date": "2026-10-16",
+   "names_fixed": 0,
+   "linkedins_fixed": 1,
+   "binned": 0,
+   "icp_set": 0,
+   "stale": 0,
+   "by_reason": {}
+  },
+  "site_emails": {
+   "file": "2026-10-16-loop-oct16-site-email-facts.json",
+   "facts": 2,
+   "expired": 0,
+   "matched": 2,
+   "written": 2,
+   "skipped": {}
+  },
+  "company_writes": {
+   "created": 0,
+   "updated": 24,
+   "unchanged": 0,
+   "repeated": 207,
+   "once_per_run": true
+  },
+  "throttled": {
+   "attio": 0
+  }
+ }
+}

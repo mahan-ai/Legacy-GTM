@@ -1,0 +1,298 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-hometeampm-com",
+ "label": "loop-oct16-b32-find-hometeampm-com",
+ "started": "2026-10-16T14:30:33Z",
+ "ended": "2026-10-16T14:31:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.582
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:hometeampm.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 20.733
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:hometeampm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 36.37
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.046
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:hometeampm.com:ACwAAAIsiGIBO727JrJZvxLKBwY-xaIY5QN14Ws",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:hometeampm.com:carmen-jimenez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:hometeampm.com:carolina-gusman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hometeampm.com:jerome-watson",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:hometeampm.com:mary-ilustre",
+     "reason": "label:not_target",
+     "detail": "Property Management Assistant"
+    },
+    {
+     "id": "web:hometeampm.com:michael-jeromedeguzman",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hometeampm.com:ACwAAAIsiGIBO727JrJZvxLKBwY-xaIY5QN14Ws",
+     "reason": "label:company_mismatch",
+     "detail": "TOWAS LLC"
+    },
+    {
+     "id": "li:hometeampm.com:ACwAAAYbLYYBFe9DaHl95_4ZxFvxI7UfOQm9Gfo",
+     "reason": "label:company_mismatch",
+     "detail": "HomeTeam Property Management"
+    },
+    {
+     "id": "li:hometeampm.com:ACwAAAYbLYYBFe9DaHl95_4ZxFvxI7UfOQm9Gfo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hometeampm.com:ACwAAAOuIHIB-1wMsnkz8Xn83UUOgQJj-DmSmYY",
+     "reason": "label:company_mismatch",
+     "detail": "HomeTeam Property Management"
+    },
+    {
+     "id": "li:hometeampm.com:ACwAAAOuIHIB-1wMsnkz8Xn83UUOgQJj-DmSmYY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.819
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:hometeampm.com:shun-wakita",
+     "reason": "merge:duplicate",
+     "detail": "li:hometeampm.com:ACwAAAOuIHIB-1wMsnkz8Xn83UUOgQJj-DmSmYY"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000756,
+  "total_usd": 0.0353,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0353,
+  "usd_per_person": 0.0176
+ },
+ "timings": {
+  "total_seconds": 68.55,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.582,
+   "linkedin": 20.733,
+   "website": 36.37,
+   "extract": 0.046,
+   "label": 10.819,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-hometeampm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-hometeampm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0353,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000171,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hometeampm.com",
+    "record_id": "29c8d4ab-1d6f-4274-9d05-54158ef1d56d",
+    "identity": {
+     "attio_name": null,
+     "site_name": "San Diego Real Estate Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hometeam-property-management",
+     "linkedin": "https://www.linkedin.com/company/hometeam-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'hometeampm'; the company page hometeam-property-management does; repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.hometeampm.com/our-team"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-hometeampm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

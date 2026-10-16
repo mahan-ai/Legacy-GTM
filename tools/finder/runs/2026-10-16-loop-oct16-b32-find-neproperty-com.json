@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-neproperty-com",
+ "label": "loop-oct16-b32-find-neproperty-com",
+ "started": "2026-10-16T14:30:10Z",
+ "ended": "2026-10-16T14:31:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.351
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.667
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:neproperty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 64.885
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "xr:neproperty.com:4",
+     "reason": "extract:duplicate",
+     "detail": "George Myers / Founder"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.037
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:neproperty.com:ACwAAAFQyKwBvbQIfCKC1e5gjjl5iGPQK-cvNh8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:neproperty.com:ACwAABOY7E0B0APjY0bO8iQO_-8uFutUeeeZjsw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:neproperty.com:daniel-barber",
+     "reason": "label:board_or_advisor",
+     "detail": "Director of Transaction Advisory and Consulting Services - Northeast Property Group, Inc."
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:neproperty.com:ACwAABOY7E0B0APjY0bO8iQO_-8uFutUeeeZjsw",
+     "reason": "label:company_mismatch",
+     "detail": "Moonlit Chalets "
+    }
+   ],
+   "seconds": 12.39
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:neproperty.com:george-myers",
+     "reason": "merge:duplicate",
+     "detail": "li:neproperty.com:ACwAAAKZHVIBXOR5LkaVJsOZfuUd5lFROvluFPw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:neproperty.com:ACwAAAKZHVIBXOR5LkaVJsOZfuUd5lFROvluFPw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAKZHVIBXOR5LkaVJsOZfuUd5lFROvluFPw -> https://www.linkedin.com/in/george-myers-10272112"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000983,
+  "total_usd": 0.0335,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0335,
+  "usd_per_person": 0.0056
+ },
+ "timings": {
+  "total_seconds": 99.331,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.351,
+   "linkedin": 20.667,
+   "website": 64.885,
+   "extract": 0.037,
+   "label": 12.39,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-neproperty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-neproperty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0335,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000178,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "neproperty.com",
+    "record_id": "b455a0c5-3998-44d1-aa59-fcc1a2627a5a",
+    "identity": {
+     "attio_name": "Northeast Property Group",
+     "site_name": "Northeast Property Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/northeast-property-group-inc.",
+     "linkedin": "https://www.linkedin.com/company/northeast-property-group-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'neproperty'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.neproperty.com/company/",
+     "https://www.neproperty.com/company/about/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 3,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-neproperty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

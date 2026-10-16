@@ -1,0 +1,52 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-16-loop-oct16-b32-listings2-listings-ingest",
+ "label": "loop-oct16-b32-listings2-listings-ingest",
+ "started": "2026-10-16T15:14:25Z",
+ "ended": "2026-10-16T15:14:25Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-16-loop-oct16-b32-listings2",
+  "today": "2026-10-16",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-16-loop-oct16-b32-listings2-facts.json",
+  "facts_written": 3,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 0,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "fda56f53-60b3-41fd-bd8d-c5af80055aa6",
+    "domain": "propertymoves.co.uk",
+    "name": "Property Moves",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

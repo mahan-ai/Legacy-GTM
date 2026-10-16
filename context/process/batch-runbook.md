@@ -673,19 +673,19 @@ batch report and `context/history/outbound-kpis.md`.
      14:35:15Z → 14:45:27Z); company writes 24 updated, 207 repeat saves
      skipped; Attio 0 throttled.
 
-**MEASURED RESULTS (to be filled after loop-oct16-b32 dispatches)**
+**MEASURED RESULTS (loop-oct16-b32, dispatched 2026-10-16; full table in `context/process/18-batch-speedup.md` §6)**
 
 | Measure | loop-oct16-b32 |
 |---|---|
-| Contact rounds: count, minutes each, finds per vendor | _to be filled_ |
-| Listings, openers, hooks (minutes) | _to be filled_ |
-| Gate + dispatch: runs, minutes, `scope` | _to be filled_ |
-| `throttled` per vendor (contact, dispatch) | _to be filled_ |
-| Smartlead `ratelimit_min_remaining` | _to be filled_ |
-| Picks, with email, rendered, pushed | _to be filled_ |
-| Sequenced per account | _to be filled_ |
-| Spend (finder / contact / Exa) | _to be filled_ |
-| Clock, pick to dispatched | _to be filled_ |
+| Contact rounds: count, minutes each, finds per vendor | 8 rounds, 6.7 min in total (2.9, 1.3, then 0.3–0.7 each); Prospeo 10, Anymailfinder 7; Findymail 402 (unfunded) |
+| Listings, openers, hooks (minutes) | listings 28, openers 15, hooks 15 (partly in parallel) |
+| Gate + dispatch: runs, minutes, `scope` | 1 dry (gate) 1.8 min + 1 apply 2.9 min, `scope: batch` |
+| `throttled` per vendor (contact, dispatch) | 0 everywhere (find, bank, contact, dispatch) |
+| Smartlead `ratelimit_min_remaining` | 133 of 200 |
+| Picks, with email, rendered, pushed | 30 picks, 23 with email, 16 rendered, 26 pushed (20 email + 6 LinkedIn), 1 held |
+| Sequenced per account | 1.04 (26 sent / 25 accounts) vs oct15a's 1.65: below the bar on this sample. Cause: these 25 accounts had 6.8 banked target-role people each vs 9.4; every conversion step matched oct15a (picks/banked 17.6% vs 18.2%, benched level_taken 51% vs 52%, lookups failed 20% vs 22.5%), so not the speed-up. Test 3 (100 accounts) is the comparison |
+| Spend (finder / contact / Exa) | $1.39 / $0.59 / $0.18 = $2.16 |
+| Clock, pick to dispatched | 66.5 min pick → review, then Luka's review, then 4.7 min dispatch; `verify` 0 mismatches |
 
 ## Gotchas that cost hours (2026-10-08 to 10-16)
 

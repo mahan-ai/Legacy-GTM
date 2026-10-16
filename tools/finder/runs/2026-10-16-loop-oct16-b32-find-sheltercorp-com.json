@@ -1,0 +1,415 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-sheltercorp-com",
+ "label": "loop-oct16-b32-find-sheltercorp-com",
+ "started": "2026-10-16T14:28:42Z",
+ "ended": "2026-10-16T14:30:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.853
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:sheltercorp.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 21.695
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:sheltercorp.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:sheltercorp.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 60.274
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:sheltercorp.com:ACwAAAXlBCIB-_IiPzzwYYgkPS4Spjv4XHXT8fs",
+     "reason": "label:not_target",
+     "detail": "Real Estate Property Manager"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAGryOXYBKWaJ7pSTM-OXTj9B3G4emKcofNU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Maintenance"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAADGr8_8BxG3s-G2J-YGjzVDbNTUlGZh29fc",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sheltercorp.com:ACwAAAGpPhUB6jdaXO4wpL2Zm4SFL6Q0jbWCT_8",
+     "reason": "label:company_mismatch",
+     "detail": "Shelter Corporation"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAAGpPhUB6jdaXO4wpL2Zm4SFL6Q0jbWCT_8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAALQSm4BiUv3AEcrkMuxzmBbVSsMWgMIZTY",
+     "reason": "label:company_mismatch",
+     "detail": "Shelter Corporation"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAALQSm4BiUv3AEcrkMuxzmBbVSsMWgMIZTY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAAHYPHkBf1XjwnQNxUvMLpFR4v1clrlHZM4",
+     "reason": "label:company_mismatch",
+     "detail": "Shelter Corp"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAAHYPHkBf1XjwnQNxUvMLpFR4v1clrlHZM4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAA60K08Bs4NcEIB-134JwAZWHkmmDGDybsg",
+     "reason": "label:company_mismatch",
+     "detail": "Shelter Corporation"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAA60K08Bs4NcEIB-134JwAZWHkmmDGDybsg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAAK9JkYBOFbChvxbTovOs8xwVzTiR2Znh8o",
+     "reason": "label:company_mismatch",
+     "detail": "Shelter Corporation"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAAK9JkYBOFbChvxbTovOs8xwVzTiR2Znh8o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAABpVCDsBf5HVUsbznbOzPC42gTRhJscUacY",
+     "reason": "label:company_mismatch",
+     "detail": "shelter corporation"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAABpVCDsBf5HVUsbznbOzPC42gTRhJscUacY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAEBF3_cB3D-elbAlMVA1Hh5wEFk_zf9FgI4",
+     "reason": "label:company_mismatch",
+     "detail": "Shelter Corporation"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAEBF3_cB3D-elbAlMVA1Hh5wEFk_zf9FgI4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAAahYdUB_eL9x9E7-bDEWODT6QQVX0wuM5k",
+     "reason": "label:company_mismatch",
+     "detail": "Shelter Corporation"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAAahYdUB_eL9x9E7-bDEWODT6QQVX0wuM5k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAA6cmGMBNXub8-_kzOQUQy8bWHJiFvo9wbo",
+     "reason": "label:company_mismatch",
+     "detail": "Shelter Corporation"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAA6cmGMBNXub8-_kzOQUQy8bWHJiFvo9wbo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAC1LlDQB69_u_LyJ768OWjYMgYCWAs_lX3I",
+     "reason": "label:company_mismatch",
+     "detail": "Shelter Corporation"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAC1LlDQB69_u_LyJ768OWjYMgYCWAs_lX3I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAGP400gBtoNtcrTaW_2n81rLcmET2-7difk",
+     "reason": "label:company_mismatch",
+     "detail": "Shelter corporation "
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAAGP400gBtoNtcrTaW_2n81rLcmET2-7difk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAADlQoAUBmEPhOaYpUVRTlI0dh7-hOq38MZs",
+     "reason": "label:company_mismatch",
+     "detail": "Shelter Corporation"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAADlQoAUBmEPhOaYpUVRTlI0dh7-hOq38MZs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAACHp17QBsQ3IwtR3MVBjg7TuvbZ4M64iVh0",
+     "reason": "label:company_mismatch",
+     "detail": "Shelter Corporation"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAACHp17QBsQ3IwtR3MVBjg7TuvbZ4M64iVh0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.762
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:sheltercorp.com:randy-lund",
+     "reason": "merge:duplicate",
+     "detail": "li:sheltercorp.com:ACwAAAGpPhUB6jdaXO4wpL2Zm4SFL6Q0jbWCT_8"
+    },
+    {
+     "id": "li:sheltercorp.com:ACwAADlQoAUBmEPhOaYpUVRTlI0dh7-hOq38MZs",
+     "reason": "merge:duplicate",
+     "detail": "li:sheltercorp.com:ACwAAALQSm4BiUv3AEcrkMuxzmBbVSsMWgMIZTY"
+    },
+    {
+     "id": "web:sheltercorp.com:dana-lorentson",
+     "reason": "merge:duplicate",
+     "detail": "li:sheltercorp.com:ACwAAA6cmGMBNXub8-_kzOQUQy8bWHJiFvo9wbo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sheltercorp.com:ACwAADlQoAUBmEPhOaYpUVRTlI0dh7-hOq38MZs",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:sheltercorp.com:ACwAAALQSm4BiUv3AEcrkMuxzmBbVSsMWgMIZTY"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000608,
+  "total_usd": 0.0746,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0746,
+  "usd_per_person": 0.0053
+ },
+ "timings": {
+  "total_seconds": 119.598,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 20.853,
+   "linkedin": 21.695,
+   "website": 60.274,
+   "extract": 0.013,
+   "label": 16.762,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-sheltercorp-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-sheltercorp-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0746,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000236,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sheltercorp.com",
+    "record_id": "690463e5-f671-4447-b613-316f44b4d4fb",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/shelter-corporation",
+     "linkedin": "https://www.linkedin.com/company/shelter-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'sheltercorp'; the company page shelter-corporation does; repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.sheltercorp.com/about-us"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of operations": 2,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of operations": 2,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 10,
+   "website": 2,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-sheltercorp-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

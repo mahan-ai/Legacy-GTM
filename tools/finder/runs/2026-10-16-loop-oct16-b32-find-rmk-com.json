@@ -1,0 +1,766 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-rmk-com",
+ "label": "loop-oct16-b32-find-rmk-com",
+ "started": "2026-10-16T14:28:42Z",
+ "ended": "2026-10-16T14:31:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.521
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:rmk.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/rmk-management-corporation)"
+    }
+   ],
+   "seconds": 60.643
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rmk.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:rmk.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 52.364
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "xr:rmk.com:1",
+     "reason": "extract:duplicate",
+     "detail": "Anthony Rossi Jr. / President"
+    },
+    {
+     "id": "xr:rmk.com:12",
+     "reason": "extract:duplicate",
+     "detail": "Anthony R Rossi Jr / Executive Vice President"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.042
+  },
+  {
+   "name": "label",
+   "arrived": 64,
+   "passed": 38,
+   "stopped": [
+    {
+     "id": "li:rmk.com:ACwAADIl3T8Bua4tHsdKBvNw7Dqae7UdxTIOxvI",
+     "reason": "label:not_target",
+     "detail": "Assistant Operations Manager"
+    },
+    {
+     "id": "li:rmk.com:ACwAACeREHgB9Nlq5MOHSvkRipYuHUKBDVFj2Oc",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAHYxKUBMzqKRtyv1MppaFUjfqbSuLaLmFI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rmk.com:ACwAAA5pqwMBqWFxu0WDIfSJKoa5kme4zvyge0Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAUAOEcBm1VxqjJd-l5zlAYupuZfj7OeWPk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAL9dAMBUQrQse2_bryUmDeCDhrh6lHL6Jc",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:rmk.com:ACwAAEwvMBwBHcJOxdJgEkB6EzcRRWXKnDUw6jc",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:rmk.com:ACwAAC36xdUBDcdl6jNQcwxaP4hlQn7P3Tq_KbI",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager "
+    },
+    {
+     "id": "li:rmk.com:ACwAADmx2TQBfiHBjgtrMKMbPrpPbSz2w2U3NL0",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAAKiH0BctaRFXglU5iWrS4008LODfXKAvM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rmk.com:ACwAAFJ3kvMB3I6rkmL8ikq8DfNViqcs6btpQaE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAAbdS4B9fMJT_G2v8OMgouwK1TkOQ7KbCc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rmk.com:ACwAAE0IaoQBm9d1dVPgYD6gtcAjyFmep4n-i2w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAAH9jsBXmPSq1XuUCP7cX49mbZITLbYzvg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rmk.com:ACwAAABHHBoBCC0s-FSu5VQrNQTLTGMKk7-9GCA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAAe5AsBQ-SCwvVBLfKBVCaRuHVeY6xIA8Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rmk.com:ACwAABdQUh0BfaN48aK4VS8W08hHmfZ23jNec-Q",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:rmk.com:anthony-rossi",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman of the Board"
+    },
+    {
+     "id": "web:rmk.com:deanna-johnson",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:rmk.com:debra-roeder",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:rmk.com:brian-delaney",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:rmk.com:iris-olson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rmk.com:peter-davis",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:rmk.com:sarah-kolkman",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:rmk.com:linda-rossi",
+     "reason": "label:not_target",
+     "detail": "Regional Marketing Manager"
+    },
+    {
+     "id": "web:rmk.com:mike-rossi",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Finance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rmk.com:ACwAAAEi_5QBqR1YOUVyu4mrLAHxypBQa5eKfPg",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAkZb68BNsCaeWXjr_NC6i_7FeAQy6pdf_8",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAkZb68BNsCaeWXjr_NC6i_7FeAQy6pdf_8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAABmPFMcBthecRQz53hdpa1nIMB8OVHN9LY8",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAABmPFMcBthecRQz53hdpa1nIMB8OVHN9LY8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAFEE2UgB1kg8UzjIZSNUuMmRBJ3O7mMZjTM",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAFEE2UgB1kg8UzjIZSNUuMmRBJ3O7mMZjTM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAJ420ABkNh8bLiOMTLJ0eJlHqqH2dwk33c",
+     "reason": "label:company_mismatch",
+     "detail": "M&R Development/RMK Management/RMK Restoration"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAJ420ABkNh8bLiOMTLJ0eJlHqqH2dwk33c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAEmuPwcB7ZIoRUFX0xF8vExCF3T23F4k8ds",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAEmuPwcB7ZIoRUFX0xF8vExCF3T23F4k8ds",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAD1HQF4BT7TweNbbos3whUWY3XcbS5KV3MA",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAD1HQF4BT7TweNbbos3whUWY3XcbS5KV3MA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAACRka5UBbNDBkNRzPb5ixC42bkVyBOML5XY",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAACRka5UBbNDBkNRzPb5ixC42bkVyBOML5XY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAASb3n4BuajTu_kb8EGZ7zOGoBkRhCwLFzo",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAASb3n4BuajTu_kb8EGZ7zOGoBkRhCwLFzo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAYvuJ8BOhxG7gk4LSkjB6n8XBS22Iwerxg",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAYvuJ8BOhxG7gk4LSkjB6n8XBS22Iwerxg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAXYiL4Bjms7NbF3WjIfjOX0ciZWAVVDsFM",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAXYiL4Bjms7NbF3WjIfjOX0ciZWAVVDsFM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAChEpIBzL535XmelXH_U3JpbYega2AnZu8",
+     "reason": "label:company_mismatch",
+     "detail": "rmk management inc"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAChEpIBzL535XmelXH_U3JpbYega2AnZu8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAD0TgucBykiv-F9JqFWmlzWPhLzF26feC3Q",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAD0TgucBykiv-F9JqFWmlzWPhLzF26feC3Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAD1V8fsBBaEXyJ6pj7OaWAadJd91Raw0AcU",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAD1V8fsBBaEXyJ6pj7OaWAadJd91Raw0AcU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAB2599IBScwqmgXFUYjD_3rtnI-qxJfCa2w",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAFNVvsBEV3v7p8AKmiBNYF2CKhKgQgFBeY",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAFNVvsBEV3v7p8AKmiBNYF2CKhKgQgFBeY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAVkPXIBvdVR8IjId_vmWbqzMi1qKE60XOA",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAVkPXIBvdVR8IjId_vmWbqzMi1qKE60XOA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAABjVxQBJJ4-aZI8BbvK0l4izbjuUj3-png",
+     "reason": "label:company_mismatch",
+     "detail": "RMK"
+    },
+    {
+     "id": "li:rmk.com:ACwAAABjVxQBJJ4-aZI8BbvK0l4izbjuUj3-png",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAAKiH0BctaRFXglU5iWrS4008LODfXKAvM",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Associates"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAXNqsIBIw8lh7rFam8Awpe0fuTs1rSvquw",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAXNqsIBIw8lh7rFam8Awpe0fuTs1rSvquw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAB-7ewIBq7f88c1ua9N8UEWmRTMD78vVs3k",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAB-7ewIBq7f88c1ua9N8UEWmRTMD78vVs3k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAAbdS4B9fMJT_G2v8OMgouwK1TkOQ7KbCc",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Tax Preparation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAB9QErUBig5Xt6xTqqti9A41wsVk5PEhENI",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAB9QErUBig5Xt6xTqqti9A41wsVk5PEhENI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAwQq0gBY_BFbIGJEoQN4-1goDo1J3J3-kc",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAwQq0gBY_BFbIGJEoQN4-1goDo1J3J3-kc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAgmql4BJC42_ss2ofh85y6CqvhBzLAq8ao",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAgmql4BJC42_ss2ofh85y6CqvhBzLAq8ao",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAAH9jsBXmPSq1XuUCP7cX49mbZITLbYzvg",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Direct Results, Inc."
+    },
+    {
+     "id": "li:rmk.com:ACwAAABHHBoBCC0s-FSu5VQrNQTLTGMKk7-9GCA",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Consultancy"
+    },
+    {
+     "id": "li:rmk.com:ACwAAA2g580BasxPdV6f5g611DDEYESjX3ZF9Vk",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAA2g580BasxPdV6f5g611DDEYESjX3ZF9Vk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAB9qSkBbB83Ihz2YOvZrv34BRQrmlnmVx8",
+     "reason": "label:company_mismatch",
+     "detail": "RMK"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAB9qSkBbB83Ihz2YOvZrv34BRQrmlnmVx8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAAe5AsBQ-SCwvVBLfKBVCaRuHVeY6xIA8Y",
+     "reason": "label:company_mismatch",
+     "detail": "RMK-The Experts"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAPTQz4BDAY4y_7tcBszQ90F2ZVPKvMmGt0",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAPTQz4BDAY4y_7tcBszQ90F2ZVPKvMmGt0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAATZN9EBfquwmVW2ZkL--E4RXgmCa81HhGg",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAATZN9EBfquwmVW2ZkL--E4RXgmCa81HhGg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAfB7DUB9q0g0ThM0QuDZLVMcfV6a12y1Yo",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAfB7DUB9q0g0ThM0QuDZLVMcfV6a12y1Yo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAdFsb4B_5fyySazWsLoQ2_nhov1wFo3INw",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAdFsb4B_5fyySazWsLoQ2_nhov1wFo3INw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAABFHohUBmWbIs5Kx6HHZmzK0opVtvQLGvpU",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAABFHohUBmWbIs5Kx6HHZmzK0opVtvQLGvpU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAQsdaABEGJQJusN_KkIoECi-E4YV3d4PBM",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:rmk.com:ACwAAEAwoxoB46J1rds-RClBls4sfCjN_yRoLVw",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAEAwoxoB46J1rds-RClBls4sfCjN_yRoLVw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAG86QygBZhvypmrIfKWsSd-Fep-eko8xIy4",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management Corporation"
+    },
+    {
+     "id": "li:rmk.com:ACwAAG86QygBZhvypmrIfKWsSd-Fep-eko8xIy4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAKytnEBLkFFFnWgiamlZKbOOT9DpwVWfA0",
+     "reason": "label:company_mismatch",
+     "detail": "RMK Management"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAKytnEBLkFFFnWgiamlZKbOOT9DpwVWfA0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:rmk.com:diana-pittro",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:rmk.com:gary-thalheimer",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 30.177
+  },
+  {
+   "name": "merge",
+   "arrived": 38,
+   "passed": 36,
+   "stopped": [
+    {
+     "id": "web:rmk.com:diana-pittro",
+     "reason": "merge:duplicate",
+     "detail": "li:rmk.com:ACwAAAEi_5QBqR1YOUVyu4mrLAHxypBQa5eKfPg"
+    },
+    {
+     "id": "li:rmk.com:ACwAAAXNqsIBIw8lh7rFam8Awpe0fuTs1rSvquw",
+     "reason": "merge:duplicate",
+     "detail": "li:rmk.com:ACwAAAJ420ABkNh8bLiOMTLJ0eJlHqqH2dwk33c"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rmk.com:ACwAAAXNqsIBIw8lh7rFam8Awpe0fuTs1rSvquw",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rmk.com:ACwAAAJ420ABkNh8bLiOMTLJ0eJlHqqH2dwk33c"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 36,
+   "passed": 36,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1475,
+  "exa_usd": 0.014,
+  "llm_usd": 0.001257,
+  "total_usd": 0.1628,
+  "accounts_searched": 1,
+  "people": 36,
+  "usd_per_account": 0.1628,
+  "usd_per_person": 0.0045
+ },
+ "timings": {
+  "total_seconds": 144.749,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.521,
+   "linkedin": 60.643,
+   "website": 52.364,
+   "extract": 0.042,
+   "label": 30.177,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-rmk-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-rmk-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1628,
+   "by_kind": {
+    "persona_profile": 0.1475,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 31,
+    "distinct_rows": 31,
+    "batches": 1,
+    "answered": 31,
+    "retried": 0,
+    "usd": 0.000569,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rmk.com",
+    "record_id": "a80e6f97-f650-4489-8886-5d556955919b",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rmk-management-corporation",
+     "linkedin": "https://www.linkedin.com/company/rmk-management-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'rmk'; the company page rmk-management-corporation does (homepage not read: 403); repair: exa names the page already tried (https://www.linkedin.com/company/rmk-management-corporation)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 51
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rmk.com/rcloadcontent.ashx?MemberID=&contentclass=managementteamsingleperson"
+    ],
+    "people_found": 36,
+    "people_banked": 36,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing manager": 1,
+     "Leasing agent": 28
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 36,
+   "banked": 36,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing manager": 1,
+   "Leasing agent": 28
+  },
+  "found_via_counts": {
+   "linkedin": 32,
+   "linkedin, website": 1,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-rmk-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

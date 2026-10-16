@@ -1,0 +1,352 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-bristolreslet-com",
+ "label": "loop-oct16-b32-find-bristolreslet-com",
+ "started": "2026-10-16T14:28:42Z",
+ "ended": "2026-10-16T14:30:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.514
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.048
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 40.465
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:bristolreslet.com:0",
+     "reason": "extract:site_email",
+     "detail": "amy@bristolreslet.com"
+    },
+    {
+     "id": "xr:bristolreslet.com:1",
+     "reason": "extract:site_email",
+     "detail": "ryan@bristolreslet.com"
+    },
+    {
+     "id": "xr:bristolreslet.com:2",
+     "reason": "extract:site_email",
+     "detail": "katherine@bristolreslet.com"
+    },
+    {
+     "id": "xr:bristolreslet.com:3",
+     "reason": "extract:site_email",
+     "detail": "edmund@bristolreslet.com"
+    },
+    {
+     "id": "xr:bristolreslet.com:4",
+     "reason": "extract:site_email",
+     "detail": "charlie@bristolreslet.com"
+    },
+    {
+     "id": "xr:bristolreslet.com:5",
+     "reason": "extract:site_email",
+     "detail": "amygarrod@bristolreslet.com"
+    },
+    {
+     "id": "xr:bristolreslet.com:6",
+     "reason": "extract:site_email",
+     "detail": "joe@bristolreslet.com"
+    },
+    {
+     "id": "xr:bristolreslet.com:7",
+     "reason": "extract:site_email",
+     "detail": "don@bristolreslet.com"
+    },
+    {
+     "id": "xr:bristolreslet.com:8",
+     "reason": "extract:site_email",
+     "detail": "danny@bristolreslet.com"
+    },
+    {
+     "id": "xr:bristolreslet.com:9",
+     "reason": "extract:site_email",
+     "detail": "james@bristolreslet.com"
+    },
+    {
+     "id": "xr:bristolreslet.com:10",
+     "reason": "extract:site_email",
+     "detail": "angela@bristolreslet.com"
+    },
+    {
+     "id": "xr:bristolreslet.com:11",
+     "reason": "extract:site_email",
+     "detail": "emma@bristolreslet.com"
+    }
+   ],
+   "seconds": 0.037
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:bristolreslet.com:amy-sheppard",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bristolreslet.com:edmund-forsyth",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:bristolreslet.com:charlie-locke",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:bristolreslet.com:amy-garrod",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:bristolreslet.com:joe-lomax",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:bristolreslet.com:don-mckeever",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:bristolreslet.com:danny-dean",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bristolreslet.com:james-boyack",
+     "reason": "label:not_target",
+     "detail": "Head of Property Management"
+    },
+    {
+     "id": "web:bristolreslet.com:angela-bromfield",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bristolreslet.com:emma-osborn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bristolreslet.com:ed-osborn",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:bristolreslet.com:ryan-maby",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:bristolreslet.com:kat-beck",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 24.602
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00082,
+  "total_usd": 0.0258,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0258,
+  "usd_per_person": 0.0065
+ },
+ "timings": {
+  "total_seconds": 80.667,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.514,
+   "linkedin": 15.048,
+   "website": 40.465,
+   "extract": 0.037,
+   "label": 24.602,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-bristolreslet-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-bristolreslet-com-accounts.csv",
+  "site_email_facts": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-bristolreslet-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0258,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000303,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bristolreslet.com",
+    "record_id": "5246d105-ad1a-4397-bb94-81afd0102974",
+    "identity": {
+     "attio_name": "The Bristol Residential Letting Co",
+     "site_name": "The Bristol Residential Letting Co",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-bristol-residential-letting-co",
+     "linkedin": "https://www.linkedin.com/company/the-bristol-residential-letting-co",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://bristolreslet.com/clifton"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-bristolreslet-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

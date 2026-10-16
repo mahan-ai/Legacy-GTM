@@ -1,0 +1,317 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-charlestonpc-com",
+ "label": "loop-oct16-b32-find-charlestonpc-com",
+ "started": "2026-10-16T14:29:49Z",
+ "ended": "2026-10-16T14:31:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.374
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.356
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:charlestonpc.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 43.296
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.038
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:charlestonpc.com:ACwAACMEo_EBCIwIw4eODtj5jfBvs7TJTdnJsoA",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:charlestonpc.com:ACwAADc2OAMBEUD8i7DjHd_iBx9ScfEejPvp7Bk",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:charlestonpc.com:ACwAACUGgCcBfcahHU8QXdAcrALQqbX1JUStzRY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:charlestonpc.com:ACwAAAY27zgBI9K5QRnIl8IVEjVqrGf_7IF_zKI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:charlestonpc.com:ACwAAAZQ2kkBL0nvLm7RmRe3FU2XxLaKIghSDZQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:charlestonpc.com:penny-premak",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:charlestonpc.com:ally-curiel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:charlestonpc.com:maria-suarez",
+     "reason": "label:not_target",
+     "detail": "Residential Operations Manager"
+    },
+    {
+     "id": "web:charlestonpc.com:paloma-valadez",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:charlestonpc.com:karin-velarde",
+     "reason": "label:not_target",
+     "detail": "Client Services Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:charlestonpc.com:ACwAACUGgCcBfcahHU8QXdAcrALQqbX1JUStzRY",
+     "reason": "label:company_mismatch",
+     "detail": "The Charleston Company, Inc."
+    },
+    {
+     "id": "li:charlestonpc.com:ACwAAAY27zgBI9K5QRnIl8IVEjVqrGf_7IF_zKI",
+     "reason": "label:company_mismatch",
+     "detail": "Charleston Property Solutions, LLC"
+    },
+    {
+     "id": "web:charlestonpc.com:ashley-tellez",
+     "reason": "label:model",
+     "detail": "Head of leasing"
+    }
+   ],
+   "seconds": 22.006
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:charlestonpc.com:krisztina-cole",
+     "reason": "merge:duplicate",
+     "detail": "li:charlestonpc.com:ACwAABDEXCEBRSWIYBgxqN7-a16x1VSqhZ77CcE"
+    },
+    {
+     "id": "web:charlestonpc.com:amy-carroccia",
+     "reason": "merge:duplicate",
+     "detail": "li:charlestonpc.com:ACwAAAfyEN0ByWd0aRw8dkqYl0SKkdxNPo9gFS0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:charlestonpc.com:ACwAABDEXCEBRSWIYBgxqN7-a16x1VSqhZ77CcE",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABDEXCEBRSWIYBgxqN7-a16x1VSqhZ77CcE -> https://www.linkedin.com/in/krisztina-cole-88125b7a"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000876,
+  "total_usd": 0.0409,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0409,
+  "usd_per_person": 0.0082
+ },
+ "timings": {
+  "total_seconds": 81.071,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.374,
+   "linkedin": 15.356,
+   "website": 43.296,
+   "extract": 0.038,
+   "label": 22.006,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-charlestonpc-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-charlestonpc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0409,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000285,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "charlestonpc.com",
+    "record_id": "37c7b254-57c4-43e4-9dc9-32b48498481e",
+    "identity": {
+     "attio_name": "Charleston Property Company",
+     "site_name": "Charleston Property Company",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-charleston-property-company",
+     "linkedin": "https://www.linkedin.com/company/the-charleston-property-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.charlestonpc.com/about-us"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 2,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 2,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "linkedin, website": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-charlestonpc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

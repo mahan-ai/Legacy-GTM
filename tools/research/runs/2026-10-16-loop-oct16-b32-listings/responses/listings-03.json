@@ -1,0 +1,95 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "a8916d8c-120b-4639-8eaf-88faff2cbdd6",
+      "domain": "hoffmanncre.com",
+      "name": "Hoffmann Commercial Real Estate",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://hoffmanncre.com/properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Checked the firm's full /properties/ feed (190+ listings): every entry is commercial/corporate (retail, office, industrial, wineries, a golf course, a sports arena, corporate HQs) or a labeled 'personal residence' (owned, not for rent). No residential rental listing of any kind on the feed.",
+      "unknowns": "Did not check every single one of the 190+ property pages individually, but the naming pattern and business description (commercial real estate brokerage/management) make a hidden residential rental on this feed very unlikely."
+    },
+    {
+      "account_id": "37c7b254-57c4-43e4-9dc9-32b48498481e",
+      "domain": "charlestonpc.com",
+      "name": "The Charleston Property Company",
+      "listing_model": "per-address",
+      "live_listings": 6,
+      "feed_url": "https://www.charlestonpc.com/charleston-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "1833 Orangeburg St Unit B",
+        "address_full": "1833 Orangeburg St Unit B, North Charleston, SC 29405",
+        "days": 51,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-26",
+        "source_url": "https://www.zillow.com/homes/1833-Orangeburg-St-Unit-B-North-Charleston,-SC-29405_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed as 'Active' on charlestonpc.com's own homes-for-rent feed (property id 388, images served from cdn.rentvine.com/charlestonpc/); the address, layout and template language on Zillow match the Charleston Property Company's listing description exactly."
+      },
+      "evidence": "Firm's own feed (charlestonpc.com/charleston-homes-for-rent) lists 6 Active and several Pending single-family/condo units via Rentvine. Checked all 6 Active addresses on Zillow; 'Listed for rent' dates ranged 8/26/2026 (51 days, oldest under 70) to 10/8/2026 (8 days). 1833 Orangeburg St Unit B is the oldest Active listing under 70 days.",
+      "unknowns": "Did not check the 5 'Pending' listings (117/137/179/1718/414/38 of them) since Pending generally means under application, not available; did not verify every address resolves to the correct Zillow page beyond the ZIP/city check already applied."
+    },
+    {
+      "account_id": "3b165fd1-b1a5-4e96-baa9-d69f3ac3ec42",
+      "domain": "incomepropertyspecialists.com",
+      "name": "Income Property Specialists",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.bluehillswest.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "Blue Hills West Apartments",
+        "address_full": "1111 Weyburn Ln, San Jose, CA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/san-jose-ca/blue-hills-west-apartments/5XjRrr/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Blue Hills West Apartments' own site (bluehillswest.com) and its Zillow community page both state it is 'a charming 60-unit apartment complex managed by the experts at Income Property Specialists'; the Zillow page shows 1 unit currently available."
+      },
+      "evidence": "IPS's own site (incomepropertyspecialists.com) has no public listing feed, only a RentCafe/SecureCafe tenant login (Cloudflare-blocked) and an 'IPS Community' page about a charity partnership. apartments.com's PMC page confirms IPS runs 22 apartment communities, 3,119 units across 12 CA cities; individually, community sites (bluehillswest.com, and RentCafe's Siena Apartment Homes page) explicitly attribute to IPS and show current availability (Blue Hills West: 1 unit; Siena: 2 units, 2BR from $3,150).",
+      "unknowns": "IPS is an apartment-community operator with no per-unit days-on-market data available anywhere (no_days per the apartment-community rule); did not enumerate all 22 communities' current availability, just confirmed at least one (Blue Hills West) is live today."
+    },
+    {
+      "account_id": "a1acc19f-923a-44bb-a426-f8790c381f66",
+      "domain": "lapmg.com",
+      "name": "Los Angeles Property Management Group",
+      "listing_model": "per-address",
+      "live_listings": 75,
+      "feed_url": "https://lapmg.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1443 N. Fuller Avenue",
+        "address_full": "1443 N Fuller Ave APT 210, Los Angeles, CA 90046",
+        "days": 43,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-03",
+        "source_url": "https://www.zillow.com/homes/1443-N-Fuller-Avenue-Los-Angeles,-CA-90046_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Unit 210 at 1443 N. Fuller Avenue appears live today on LAPMG's own AppFolio feed (lapmg.appfolio.com/listings); the Zillow listing text explicitly mentions 'All Los Angeles Property Management Group residents are enrolled in the Resident Benefits Package (RBP)...'."
+      },
+      "evidence": "LAPMG's AppFolio feed (lapmg.appfolio.com/listings) shows 75 distinct multi-unit buildings (150 individual unit listings) across LA/SFV/Pasadena/Burbank/Castaic. Checked 18 of the oldest-looking addresses on Zillow across 5 fetch calls: 753 Worcester Ave (150 days) and 7259 Baird Ave (168 days) were both 70+ days and excluded; 10839 Fellows Ave was only 2 days; several others resolved to the wrong city or showed only a Zestimate with no active listing. 1443 N. Fuller Ave APT 210, listed for rent 9/3/2026 (43 days), was the oldest address found under 70 days with an explicit, attributed days signal.",
+      "unknowns": "Did not check all 75 buildings (used the full 6-call budget); it is possible an older-but-under-70-days listing exists among the ~57 addresses not checked. live_listings (75) counts distinct buildings/detail pages on the feed, not individual units (there are more individual unit listings than buildings)."
+    },
+    {
+      "account_id": "b455a0c5-3998-44d1-aa59-fcc1a2627a5a",
+      "domain": "neproperty.com",
+      "name": "Northeast Property Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.neproperty.com/brokerage-home/residential-real-estate/residential-rentals/",
+      "category": "none",
+      "listing": null,
+      "evidence": "NPG's 'Residential Rentals' and 'Leasing & Rentals' pages are both contact-form/referral pages with no listing widget, iframe, or address data (checked both page sources directly for RentLinx/RentCafe/AppFolio/Zillow embeds; none found). The only specific property example on the site is a 2010 blog post about Crocker House apartments, which states the building 'operates at near 100% occupancy' and gives no current open unit -- not a live listing.",
+      "unknowns": "Could not check NPG's tenant portal (login-gated) for any internal listing; it is possible they have live vacancies advertised only through a syndicated feed (e.g. Zillow/Apartments.com under their own name) that a direct search did not surface within the call budget used on the other 4 firms."
+    }
+  ]
+}

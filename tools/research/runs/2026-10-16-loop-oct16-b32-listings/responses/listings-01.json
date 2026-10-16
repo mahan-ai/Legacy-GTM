@@ -1,0 +1,115 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "94669327-6b26-4680-9465-387276644406",
+      "domain": "cymliving.com",
+      "name": "CYM Living",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://www.liveatcym.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "7800 S South Shore Dr",
+        "address_full": "7800 S South Shore Dr, Chicago, IL 60649",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.realtor.com/rentals/details/7800-S-South-Shore-Dr_Chicago_IL_60649_M70127-43122",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Realtor.com labels the listing \"Managed By CYM Living LLC\" with CYM's Chicago contact info, matching the firm."
+      },
+      "evidence": "CYM Living's own site (liveatcym.com) lists its Chicago-area rental portfolio by address, with a 'Newest Listings' section. A parallel listing for 7800 S South Shore Dr, Chicago, IL 60649 explicitly shows 'Managed By CYM Living LLC' on Realtor.com and was verified live today, but no listed-for-rent date was given, so no days figure applies.",
+      "unknowns": "Could not source an explicit listed-for-rent date for this unit: the Zillow rental URL for this address/ZIP resolved to an unrelated city on both of two attempts (Orland Park, IL and South Kingstown, RI), and MLS/Zumper/HotPads had no page for it. A separate CYM-attributed address, 7751-57 S Loomis Blvd, was found but a third-party aggregator (RentalSource, not an allowed source) states it was advertised '6+ months ago', putting it well past the 70-day cutoff, so it was excluded rather than used."
+    },
+    {
+      "account_id": "beacff14-400f-45fe-a2c3-4986f7994f88",
+      "domain": "nxtmgt.com",
+      "name": "Nxt Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 30,
+      "feed_url": "https://www.nxtmgt.com/portfolio",
+      "category": "no_days",
+      "listing": {
+        "name": "a unit at The Arlo",
+        "address_full": "1699 W 1700 S, Syracuse, UT 84075",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.realtor.com/rentals/details/1699-W-1700-S_Syracuse_UT_84075_M91839-51835",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Realtor.com labels the community 'Managed By Nxt Property Management'; The Arlo is also listed by name on NXT's own portfolio page at nxtmgt.com/portfolio."
+      },
+      "evidence": "Nxt Property Management is a third-party multifamily (apartment-community) operator managing 5,000+ units across Utah and Idaho (nxtmgt.com). The Arlo in Syracuse, UT, one of the ~30 communities on its own 'Portfolio' page, shows 5 units available today per Realtor.com, which labels the community as managed by Nxt Property Management. As an apartment-community operator, no per-unit days-on-market figure exists.",
+      "unknowns": "No per-unit listed date exists for apartment-community operators like NXT; could not determine which specific unit at The Arlo (or across the 30-community portfolio) is the oldest open unit."
+    },
+    {
+      "account_id": "a3b75f0e-1de3-436d-83d8-0b6952bec177",
+      "domain": "urbanresource.com",
+      "name": "Urban Resource",
+      "listing_model": "per-address",
+      "live_listings": 24,
+      "feed_url": "https://rentals.urbanresource.com/",
+      "category": "with_days",
+      "listing": {
+        "name": "2416 Flamingo Dr Apt 15",
+        "address_full": "2416 Flamingo Dr, Apt 15, Miami Beach, FL 33140",
+        "days": 57,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-20",
+        "source_url": "https://www.zillow.com/homes/2416-Flamingo-Dr-APT-15-Miami-Beach,-FL-33140_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address, unit number, and square footage (630 sqft, 1bd/1ba) match exactly between Urban Resource's own rentals.urbanresource.com feed and the Zillow listing. The advertised rent differs ($1,950 on Urban Resource's table vs. $2,300 on Zillow after a listed move-in special), so attribution carries some uncertainty despite the address/unit/sqft match."
+      },
+      "evidence": "rentals.urbanresource.com (Urban Resource's own feed, 24 rows at the time of check) lists 2416 Flamingo Drive, Unit 15, Miami Beach, FL 33140, 1bd/1ba, 630 sqft, as currently available. The matching Zillow rental page for the identical address/unit/sqft shows a 'Listed for rent' price-history entry on 8/20/2026, which is 57 days before today (2026-10-16).",
+      "unknowns": "The advertised rent differs between Urban Resource's table ($1,950) and the Zillow listing ($2,300, cut from $2,400) for what otherwise looks like the identical unit (same address, unit number, beds/baths, and exact 630 sqft); this may reflect a lease-concession-adjusted rate or a coincidentally identical neighboring unit."
+    },
+    {
+      "account_id": "a80e6f97-f650-4489-8886-5d556955919b",
+      "domain": "rmk.com",
+      "name": "RMK Management",
+      "listing_model": "apartment-community",
+      "live_listings": 29,
+      "feed_url": "https://www.rmk.com/ourproperties.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "a 1-bedroom at Residences at Addison Clark",
+        "address_full": "1025 W Addison St, Chicago, IL 60613",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rmk.com/residences-at-addison-clark/availableunits.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on RMK's own RentCafe-powered availableunits.aspx page, under the rmk.com domain, for a community on RMK's own 'Our Properties' list."
+      },
+      "evidence": "RMK Management Corp. (rmk.com) is a 29-community, roughly 7,200-to-8,800-unit Chicago-area apartment operator (per apartments.com's PMC page and RMK's own 'Let's Get Acquainted' page). Its own site lists live floor plans with specific available apartments (e.g. units #527, #805, #832, #625, #720, #520) at Residences at Addison Clark, one of the communities on RMK's own 'Our Properties' page. As an apartment-community operator, no per-unit days-on-market figure exists.",
+      "unknowns": "No per-unit listed date exists for this apartment-community operator; rmk.com itself returned a Cloudflare bot challenge on direct curl access, so this was confirmed via Exa search/fetch of its RentCafe-powered pages instead."
+    },
+    {
+      "account_id": "d78a6c69-254b-4a87-91d4-d6cd45e5beed",
+      "domain": "wpdmanagement.com",
+      "name": "WPD Management",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://wpd.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "7436 S Kingston Ave, Unit 1S",
+        "address_full": "7436 S Kingston Ave, Unit 1S, Chicago, IL 60649",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://wpd.appfolio.com/listings/detail/f95e8b4f-704d-4786-aa16-60439b6ec777",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on WPD Management's own AppFolio feed (wpd.appfolio.com/listings), the firm's own listing portal; the listing's footer shows 'WPD Management LLC'."
+      },
+      "evidence": "WPD Management's own AppFolio feed (wpd.appfolio.com/listings/listings) lists roughly 20 live apartment units across Chicago's South Side. Zillow, Zumper, and MLS-mirror checks for six of the feed's addresses (7436 S Kingston Ave, 7752 S Essex Ave, 1962 E 71st Pl, 6748 S Crandon Ave, 7030 S Cregier Ave, 309 E 69th St) either returned no matching rental listing, an 'Off market' status, a for-sale-only record, or resolved to an unrelated city, so no explicit days-on-market figure could be sourced for any WPD address. 7436 S Kingston Ave, Unit 1S is used as a confirmed-live no_days pick straight from WPD's own feed.",
+      "unknowns": "No explicit days-on-market number could be sourced for any of 6 candidate WPD addresses checked across Zillow, Zumper, and Realtor.com; all either lacked a rental listing, showed 'Off market', or showed only sale-value data."
+    }
+  ]
+}

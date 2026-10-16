@@ -1,0 +1,49 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "af442cb8-ac7a-4cfa-92a6-1e6e8733142a",
+      "domain": "surewaypm.com",
+      "name": "SureWay Property Management and Realty",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://www.surewaypropertymanagement.com/new-jersey-and-pennsylvania-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "6 Regency Ct",
+        "address_full": "6 Regency Ct, Cherry Hill, NJ 08002",
+        "days": 58,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-19",
+        "source_url": "https://www.zillow.com/homes/6-Regency-Ct-Cherry-Hill,-NJ-08002_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address and original asking rent ($3,100/mo) match exactly between SureWay's own rentals page and Zillow's 'Listed for rent' price-history entry for the same address."
+      },
+      "evidence": "SureWay Property Management's own rentals page (surewaypropertymanagement.com/new-jersey-and-pennsylvania-homes-for-rent, ~20 live listings) lists 6 Regency Ct, Cherry Hill, NJ 08002 at $3,100/mo. The matching Zillow rental listing shows 'Listed for rent' on 8/19/2026 at $3,100, then a price cut to $2,975 on 10/5/2026 — 58 days before today (2026-10-16).",
+      "unknowns": "None of substance. A second SureWay address (142 Kenwood Dr, Sicklerville, NJ 08081) was checked and found to have been listed 7/22/2026, which is 86 days ago, over the 70-day cutoff, so it was excluded in favor of the Cherry Hill listing."
+    },
+    {
+      "account_id": "29c8d4ab-1d6f-4274-9d05-54158ef1d56d",
+      "domain": "hometeampm.com",
+      "name": "HomeTeam Property Management",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://www.hometeampm.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "1549 Barberry Place",
+        "address_full": "1549 Barberry Place, Chula Vista, CA 91915",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.showmetherent.com/company/details/HomeTeam-Property-Management/0901afa2-3b0f-11e9-a70c-1866da728de3",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "ShowMeTheRent's listing for 1549 Barberry Place, Chula Vista, CA 91915 is explicitly tagged to 'HomeTeam Property Management'; the address, bed count, and 964 sqft size match Zillow's record for the same single-family home exactly."
+      },
+      "evidence": "HomeTeam Property Management's own site (hometeampm.com) returned 'Sorry, no listings found for that Search' when its rental search page was fetched, so live availability could not be directly confirmed there. The rental-listing aggregator ShowMeTheRent lists 5 current HomeTeam units, including 1549 Barberry Place, Chula Vista, CA 91915 (2bd/2.5ba, 964 sqft), which matches Zillow's property record for that address exactly (964 sqft single-family residence). Zillow shows this address only as an owned home (no active rental price history), so no explicit days figure could be sourced.",
+      "unknowns": "HomeTeam's own site did not return a working, directly-fetchable live rentals feed (the search returned no results), so feed confirmation relies on the ShowMeTheRent aggregator. No explicit days-on-market figure exists for this or any of the other 4 checked HomeTeam addresses: Zillow showed one (1704 Cal Orchid Pl Unit 3) as a for-sale/assessed-value record only, and two others (3030 Suncrest Dr #117, 1337 Serena Circle #1) timed out on fetch."
+    }
+  ]
+}

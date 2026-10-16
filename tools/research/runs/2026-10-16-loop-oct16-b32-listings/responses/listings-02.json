@@ -1,0 +1,115 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "31874e1e-c40a-4453-8b0f-6fff446317f4",
+      "domain": "eprodesse.com",
+      "name": "Prodesse Property Group",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://colonialhouse.eprodesse.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "Colonial House Apartments",
+        "address_full": "1560 San Tomas Aquino Road, San Jose, CA 95130",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://colonialhouse.eprodesse.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The community's own subdomain site (part of the eprodesse.com domain family) states the 95-unit complex is professionally managed by Prodesse Property Group, with Prodesse's standard site template and contact language."
+      },
+      "evidence": "colonialhouse.eprodesse.com and miramar.eprodesse.com are live apartment-community sites under the eprodesse.com family naming Prodesse Property Group as manager (both show an 'Apartment Search'/floor-plan tool but no per-unit listing in the fetched content). eprodesse.com's own 'San Jose' and 'Commercial' pages list 3535 Ross Ave, 1347-1373 Taylor St, and 1264-1276 Lincoln Ave, but LoopNet confirms 3535 Ross Ave is the 'Rose-Sartorette Office Property' (commercial/office) and the identical address set appears on eprodesse.com's own Commercial page, so these were excluded as non-residential rather than used as per-address residential listings.",
+      "unknowns": "No per-unit floor plan, vacancy count, or explicit days-on-market figure was visible on the community pages fetched; apartment-community operators have no per-unit days signal under the method rules. A 2025-06-18 Craigslist ad for a Miramar Plaza unit was found but is far over 70 days old, so it was not used."
+    },
+    {
+      "account_id": "690463e5-f671-4447-b613-316f44b4d4fb",
+      "domain": "sheltercorp.com",
+      "name": "Shelter Corporation",
+      "listing_model": "apartment-community",
+      "live_listings": 20,
+      "feed_url": "https://www.sheltercorp.com/minnesota",
+      "category": "no_days",
+      "listing": {
+        "name": "Miro Apartments",
+        "address_full": "1207 Glenwood Ave, Minneapolis, MN 55405",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/shelter-corporation/ge1xhlw/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "apartments.com's official Shelter Corporation property-management-company page names Shelter Corporation as manager of Miro Apartments and shows live unit pricing (Studio-2 Beds, $1,035-$2,199); Shelter Corporation's own sheltercorp.com/minnesota page also lists Miro Apartments among its communities."
+      },
+      "evidence": "sheltercorp.com's own Minnesota and Texas pages list only community names with no per-unit detail or listing dates (e.g. Austin Point Apartments, Doral Club, Palisades Park, Sutton House, Westchester Woods in TX). apartments.com's PMC page for Shelter Corporation confirms '20 Communities, 3,152 Units, 17 Cities' and shows live pricing for Miro Apartments and several Texas communities (Doral Club, Palisades Park).",
+      "unknowns": "No per-unit floor-plan page or vacancy date was found directly on sheltercorp.com; as a pure apartment-community operator there is no per-unit days-on-market figure under the method rules."
+    },
+    {
+      "account_id": "a4b4d18c-2f8a-41a4-8e9e-7c722b813c38",
+      "domain": "alcomgt.com",
+      "name": "ALCO Management, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 51,
+      "feed_url": "https://www.alcomgt.com/apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "Alco Apartments",
+        "address_full": "110 East Moncrief Street, Scottsville, KY 42164-1667",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.alcomgt.com/apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on ALCO Management's own RentCafe-powered feed at alcomgt.com/apartments, whose footer shows ALCO Management, Inc.'s own Memphis office address and phone as the feed's contact."
+      },
+      "evidence": "alcomgt.com/apartments is ALCO's own live RentCafe feed of 51 properties (footer: 'ALCO Management, Inc. 35 Union Avenue Suite 200 Memphis, TN 38103'). As an apartment-community operator there is no per-unit days signal. A third-party aggregator (rentable.co) separately shows another ALCO-managed community, Ocoee Village Apartments in Cleveland, TN, with 3 available units, corroborating that ALCO's communities carry live availability.",
+      "unknowns": "The feed shows 'Call for pricing' with no per-unit vacancy count or listing date for Alco Apartments itself; no explicit days-on-market figure exists for apartment-community operators under the method rules."
+    },
+    {
+      "account_id": "5246d105-ad1a-4397-bb94-81afd0102974",
+      "domain": "bristolreslet.com",
+      "name": "The Bristol Residential Letting Co",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://bristolreslet.com/available-properties",
+      "category": "no_days",
+      "listing": {
+        "name": "The Eye, Temple Quay",
+        "address_full": "Temple Quay, The Eye, BS2 0DW, Bristol, UK",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.bristolreslet.com/property/temple-quay-the-eye-bs2-0dw-10/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Own property page at bristolreslet.com, contact listed as the firm's own bishopston@bristolreslet.com branch email, with no 'Let Agreed' tag (unlike other properties checked on the same site)."
+      },
+      "evidence": "bristolreslet.com/property/temple-quay-the-eye-bs2-0dw-10/ shows a live 1-bedroom flat at £1,100pcm with no 'Let Agreed' tag, contact bishopston@bristolreslet.com. By contrast, two other bristolreslet.com listings checked on the same site (Filton Avenue BS34 7HD, Dean Lane BS3) are explicitly tagged 'Let Agreed' and were excluded as not live.",
+      "unknowns": "This is a UK letting agency; none of the permitted days-on-market sources (Zillow, US MLS mirrors, Zumper, HotPads) cover the UK market, so no days-on-market figure could be sourced for any Bristol listing. The firm's own /available-properties listing grid did not render listable content via fetch (likely JS-rendered), so this was sourced via search results of individual property pages instead."
+    },
+    {
+      "account_id": "6ae35248-40e1-4d64-81a4-669fab9bc5da",
+      "domain": "bsdrealty.nyc",
+      "name": "BSD Realty",
+      "listing_model": "per-address",
+      "live_listings": 4,
+      "feed_url": "https://bsd.realtymx.com/index.cfm?cat=118&page=searchArea",
+      "category": "no_days",
+      "listing": {
+        "name": "259 Kosciuszko St #1",
+        "address_full": "259 Kosciuszko St #1, Brooklyn, NY 11221",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://bsd.realtymx.com/index.cfm?id=1&page=agents",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Listed on BSD Realty's own listing platform (bsd.realtymx.com) as ID #1009, agent Charles Glatter with contact email charles@bsdrealty.nyc, matching the firm's own bsdrealty.nyc domain."
+      },
+      "evidence": "bsd.realtymx.com (BSD Realty's own listing site) shows ID #1009, 259 Kosciuszko Street #1, Bedford-Stuyvesant/Brooklyn, $2,900/mo, 1BD/1BT, agent charles@bsdrealty.nyc. A Zillow fetch for this address (https://www.zillow.com/homes/259-Kosciuszko-St-Brooklyn,-NY-11216_rb/, which Zillow resolved to 259 Kosciuszko St Apt 1, Brooklyn, NY 11221) returned only a Rent Zestimate ($3,219/mo) with no price-history or 'Listed for rent' date in the fetched content.",
+      "unknowns": "No explicit days-on-market figure was found for this or any other BSD Realty listing. MLS mirrors, Zumper, and HotPads were not separately checked for this address within the call budget."
+    }
+  ]
+}

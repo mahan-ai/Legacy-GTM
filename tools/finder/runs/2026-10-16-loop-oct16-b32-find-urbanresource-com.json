@@ -1,0 +1,402 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-urbanresource-com",
+ "label": "loop-oct16-b32-find-urbanresource-com",
+ "started": "2026-10-16T14:28:42Z",
+ "ended": "2026-10-16T14:30:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.828
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.182
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 45.238
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:urbanresource.com:0",
+     "reason": "extract:site_email",
+     "detail": "laura@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:1",
+     "reason": "extract:site_email",
+     "detail": "ivy@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:2",
+     "reason": "extract:site_email",
+     "detail": "omar.ariza@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:3",
+     "reason": "extract:site_email",
+     "detail": "kiki.toledo@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:4",
+     "reason": "extract:site_email",
+     "detail": "lisa@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:5",
+     "reason": "extract:site_email",
+     "detail": "veronique.gillet@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:6",
+     "reason": "extract:site_email",
+     "detail": "luis.daza@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:7",
+     "reason": "extract:site_email",
+     "detail": "jackie.cairasco@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:8",
+     "reason": "extract:site_email",
+     "detail": "hernando.cairasco@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:9",
+     "reason": "extract:site_email",
+     "detail": "mauricio.salem@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:10",
+     "reason": "extract:site_email",
+     "detail": "luisa.leal@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:11",
+     "reason": "extract:site_email",
+     "detail": "kevin@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:12",
+     "reason": "extract:site_email",
+     "detail": "lorena.cabrera@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:13",
+     "reason": "extract:site_email",
+     "detail": "joey@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:14",
+     "reason": "extract:site_email",
+     "detail": "luz.montanez@urbanresource.com"
+    },
+    {
+     "id": "xr:urbanresource.com:15",
+     "reason": "extract:site_email",
+     "detail": "sabrina.rivera@urbanresource.com"
+    }
+   ],
+   "seconds": 0.034
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:urbanresource.com:ACwAAAA7VegBvjNEu8yNoGUbaLq7KjZU-uKoxbk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:urbanresource.com:ACwAABPkEsYBvh-y4-YSx2CWk0LGWzxnzV5MuwU",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor"
+    },
+    {
+     "id": "li:urbanresource.com:ACwAACge_f4Bb1iNcaLB-_tqtIpoMGxwRVpqGhQ",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "web:urbanresource.com:laura-veitia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:urbanresource.com:ivy-soteldoariza",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:omar-ariza",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:kiki-toledo",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:lisa-martin",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:veronique-gillet",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:luis-daza",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:jackie-cairasco",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:hernando-cairasco",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:mauricio-salem",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:luisa-leal",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:kevin-mijares",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:lorena-cabrera",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:joey-sciortino",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:luz-montaez",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:urbanresource.com:sabrina-rivera",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    }
+   ],
+   "flags": [],
+   "seconds": 25.257
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000964,
+  "total_usd": 0.036,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.036,
+  "usd_per_person": 0.012
+ },
+ "timings": {
+  "total_seconds": 86.539,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.828,
+   "linkedin": 15.182,
+   "website": 45.238,
+   "extract": 0.034,
+   "label": 25.257,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-urbanresource-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-urbanresource-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.036,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000342,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "urbanresource.com",
+    "record_id": "a3b75f0e-1de3-436d-83d8-0b6952bec177",
+    "identity": {
+     "attio_name": "Urban Resource",
+     "site_name": "Urban Resource",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/urbanresource",
+     "linkedin": "https://www.linkedin.com/company/urbanresource",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.urbanresource.com/our-team-page"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-urbanresource-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

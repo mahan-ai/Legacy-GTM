@@ -293,12 +293,12 @@ How the switches reach the code:
     and flagged `linkedin:duplicate_profile`); vastland.com now finds cleanly. A failed
     account is still retried once under `-r2`.
 
-> **MEASURED RESULTS (to be filled after loop-oct16-b32 dispatches)**
-> - email lookup stage, per round and in total: ___
-> - dispatch: dry runs per batch, minutes per batch, `throttled`, Smartlead `ratelimit_min_remaining`: ___
-> - Attio 429s across the batch: ___
-> - sequenced per account, against oct15a: ___
-> - verdict against the plan's canary 2 pass marks (`parallelization-plan-2026-10-16.md` §3): ___
+> **MEASURED RESULTS (loop-oct16-b32, Claude Code path, dispatched 2026-10-16)**
+> - email lookup stage: 8 rounds, 6.7 min in total (lookup step 15–55 s per round, vs 682 s for one oct15a round), 0 throttled
+> - dispatch: 1 dry run (gate, 1.8 min) + 1 apply (2.9 min), `scope: batch`, 0 throttled, Smartlead `ratelimit_min_remaining` 133 of 200
+> - Attio 429s across the batch: 0
+> - sequenced per account: 1.04 (26 sent / 25 accounts) vs oct15a's 1.65: below the bar on this sample. Cause: these 25 accounts had 6.8 banked target-role people each vs 9.4; every conversion step matched oct15a (picks/banked 17.6% vs 18.2%, benched level_taken 51% vs 52%, lookups failed 20% vs 22.5%), so not the speed-up. Test 3 (100 accounts) is the comparison
+> - verdict: every speed and safety mark of canary 2 passed. Test 3, a full 4-batch Cursor round, is next (pass: 2h40 or less vs 3h56)
 
 **Still to measure:** a full 4-batch Cursor round (the plan's canary 3). Its pass mark is
 2 h 40 or less (target about 2 h 15, against 3 h 56), with the same yields per account and

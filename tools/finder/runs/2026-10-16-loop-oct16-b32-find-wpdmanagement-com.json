@@ -1,0 +1,254 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find-wpdmanagement-com",
+ "label": "loop-oct16-b32-find-wpdmanagement-com",
+ "started": "2026-10-16T14:28:42Z",
+ "ended": "2026-10-16T14:30:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.405
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.472
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:wpdmanagement.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 77.159
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:wpdmanagement.com:ACwAACEFxxUByf0FcEDAgru_PQlMXV_fcaJ1wV0",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:wpdmanagement.com:ACwAAEVocXUBsZb2sqfV3XDV80YA_kd4HkNlivQ",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:wpdmanagement.com:ACwAAAysyLEB7o2eGTC2aCKlkY02HhsVIUsZPGw",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wpdmanagement.com:ACwAACm3LxoBJOceqODe4bPeZbA5GM7clvQzfZ4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:wpdmanagement.com:ACwAAAysyLEB7o2eGTC2aCKlkY02HhsVIUsZPGw",
+     "reason": "label:company_mismatch",
+     "detail": "Olde Red General Contracting"
+    }
+   ],
+   "seconds": 20.967
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.055,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000391,
+  "total_usd": 0.0554,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0554,
+  "usd_per_person": 0.005
+ },
+ "timings": {
+  "total_seconds": 119.003,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 5.405,
+   "linkedin": 15.472,
+   "website": 77.159,
+   "extract": 0.0,
+   "label": 20.967,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-wpdmanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-wpdmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0554,
+   "by_kind": {
+    "persona_profile": 0.055,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000215,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "wpdmanagement.com",
+    "record_id": "d78a6c69-254b-4a87-91d4-d6cd45e5beed",
+    "identity": {
+     "attio_name": "WPD Management",
+     "site_name": "WPD Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/wpd-management",
+     "linkedin": "https://www.linkedin.com/company/wpd-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 11
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-b32-find-wpdmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

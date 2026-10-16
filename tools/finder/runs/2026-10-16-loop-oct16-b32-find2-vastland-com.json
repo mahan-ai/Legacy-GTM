@@ -1,0 +1,235 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-b32-find2-vastland-com",
+ "label": "loop-oct16-b32-find2-vastland-com",
+ "started": "2026-10-16T14:34:18Z",
+ "ended": "2026-10-16T14:35:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.154
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:vastland.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run xxwS01deQCRVoVC2g fetched 2026-10-16T14:30:40Z, $0.0275 billed on 2026-10-16-loop-oct16-b32-find-vastland-com, $0 here"
+    },
+    {
+     "id": "pull:vastland.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/vastland-realty-group -> https://www.linkedin.com/company/vastland-companies"
+    },
+    {
+     "id": "pull:vastland.com:M:r",
+     "reason": "linkedin:cached",
+     "detail": "run aqbY40CXUCa6vegQE fetched 2026-10-16T14:31:02Z, $0.0275 billed on 2026-10-16-loop-oct16-b32-find-vastland-com, $0 here"
+    }
+   ],
+   "seconds": 0.431
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:vastland.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 43.344
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001172,
+  "total_usd": 0.0082,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0082,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 43.929,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.154,
+   "linkedin": 0.431,
+   "website": 43.344,
+   "extract": 0.0,
+   "label": 0.0,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": false,
+ "unbalanced": [
+  "label: arrived 3 != passed 0 + stopped 0; unaccounted (3) ['li:vastland.com:ACwAAGmqASgB6pNGz9X9_4ou5yn5-e1iyvLKcsQ', 'li:vastland.com:ACwAAAOodvsBZOne-2zkTXrv04bA04nvsNthPkY', 'li:vastland.com:ACwAAAOtUh0BhvIgP-DtC0Z3DOJcyK_Ns3xCgzo']; phantom (0) []",
+  "label: row li:vastland.com:ACwAAAOtUh0BhvIgP-DtC0Z3DOJcyK_Ns3xCgzo arrived twice"
+ ],
+ "report": {
+  "people_csv": null,
+  "accounts_csv": null,
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0082,
+   "by_kind": {
+    "exa_company": 0.007,
+    "llm_extract": 0.0012
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {},
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "vastland.com",
+    "record_id": "e089df1a-a498-4d4c-b574-065b0f1af659",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/vastland-realty-group",
+     "linkedin": "https://www.linkedin.com/company/vastland-companies",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'vastland'; the company page vastland-realty-group does; repair: exa https://www.linkedin.com/company/vastland-realty-group -> https://www.linkedin.com/company/vastland-companies",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "vastland.com",
+     "old": "https://www.linkedin.com/company/vastland-realty-group",
+     "new": "https://www.linkedin.com/company/vastland-companies",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}
