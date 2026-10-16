@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-16T15:57:47Z",
- "updated": "2026-10-16T17:37:07Z",
+ "updated": "2026-10-16T17:44:01Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct16a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct16a-b2-cursor-state.json",
@@ -32,53 +32,57 @@
  },
  "runs": {
   "b1": {
-   "stage": "contact2",
-   "pid": 60429,
-   "host": "cursor:b3c59cb5-41ad-46d4-9be4-104e857380a6",
-   "started": "2026-10-16T17:34:57Z",
-   "attempts": {
-    "prepare": 1,
-    "contact": 1,
-    "contact2": 1
-   },
-   "failed": false,
-   "error": null
-  },
-  "b2": {
-   "stage": "contact",
-   "pid": 25741,
-   "host": "cursor:b3c59cb5-41ad-46d4-9be4-104e857380a6",
-   "started": "2026-10-16T17:02:20Z",
-   "attempts": {
-    "prepare": 1,
-    "contact": 1
-   },
-   "failed": false,
-   "error": null
-  },
-  "b3": {
-   "stage": "contact2",
-   "pid": 60430,
-   "host": "cursor:b3c59cb5-41ad-46d4-9be4-104e857380a6",
-   "started": "2026-10-16T17:34:57Z",
-   "attempts": {
-    "prepare": 1,
-    "contact": 1,
-    "contact2": 1
-   },
-   "failed": false,
-   "error": null
-  },
-  "b4": {
    "stage": "hooks-write",
-   "pid": 60431,
+   "pid": 68828,
    "host": "cursor:b3c59cb5-41ad-46d4-9be4-104e857380a6",
-   "started": "2026-10-16T17:34:57Z",
+   "started": "2026-10-16T17:44:01Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
     "contact2": 1,
     "hooks-write": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b2": {
+   "stage": "contact2",
+   "pid": 68829,
+   "host": "cursor:b3c59cb5-41ad-46d4-9be4-104e857380a6",
+   "started": "2026-10-16T17:44:01Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b3": {
+   "stage": "hooks-write",
+   "pid": 68830,
+   "host": "cursor:b3c59cb5-41ad-46d4-9be4-104e857380a6",
+   "started": "2026-10-16T17:44:01Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b4": {
+   "stage": "hooks-judge",
+   "pid": 68831,
+   "host": "cursor:b3c59cb5-41ad-46d4-9be4-104e857380a6",
+   "started": "2026-10-16T17:44:01Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1
    },
    "failed": false,
    "error": null
