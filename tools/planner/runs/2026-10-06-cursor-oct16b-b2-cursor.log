@@ -474,3 +474,33 @@ attio writes skipped: 0
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T20:35:49Z]
 [commit: committed and pushed to main]   [2026-10-16T20:35:49Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T20:35:51Z]
+[commit: committed and pushed to main]   [2026-10-16T20:35:51Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct16b-b2-c7-input.json --label cursor-oct16b-b2-c7 --cap-usd 0.30 --apply   [2026-10-16T20:35:51Z]
+[contact] WARNING: findymail did not answer 3 lookup(s) (3 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 3  passed 3  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 3  passed 0  stopped 3  BALANCED
+finders  arrived 3  passed 1  stopped 2  BALANCED
+verify  arrived 1  passed 1  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 3  passed 1  stopped 2  BALANCED
+write  arrived 3  passed 3  stopped 0  BALANCED
+queue  arrived 1  passed 1  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (3)  2ed21778-abd2-4ad2-8ae4-a758a4e8a9cc, bc8c23a7-8eb5-48be-a7c2-a1cb99ab6f04, 6636379d-afbe-4f1a-a17e-b4d635f38ae7
+-- finders stopped, by reason --
+  finder:not_found  (2)  2ed21778-abd2-4ad2-8ae4-a758a4e8a9cc, bc8c23a7-8eb5-48be-a7c2-a1cb99ab6f04
+-- outcome stopped, by reason --
+  contact:not_found  (2)  2ed21778-abd2-4ad2-8ae4-a758a4e8a9cc, bc8c23a7-8eb5-48be-a7c2-a1cb99ab6f04
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct16b-b2-uncovered-facts-needed.json --label cursor-oct16b-b2-listings2   [2026-10-16T20:37:10Z]
+run 2026-10-16-cursor-oct16b-b2-listings2
+/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-listings2/prompts/listings-01.md
+listings  arrived 1  passed 1  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-listings2-listings-prepare.json
+[exit 0]
