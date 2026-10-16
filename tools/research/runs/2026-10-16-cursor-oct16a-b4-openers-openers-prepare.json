@@ -1,0 +1,138 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-16-cursor-oct16a-b4-openers-openers-prepare",
+ "label": "cursor-oct16a-b4-openers-openers-prepare",
+ "started": "2026-10-16T17:25:09Z",
+ "ended": "2026-10-16T17:25:09Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 41,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "4b57c4b5-969d-4474-9a56-41a25252529f",
+     "reason": "openers:held",
+     "detail": "row 2 (cowgill.com): pick is held"
+    },
+    {
+     "id": "7d9c1152-1456-45d9-bb99-80e8d976495c",
+     "reason": "openers:held",
+     "detail": "row 3 (wsr.net): pick is held"
+    },
+    {
+     "id": "fba2022f-3c59-4159-908c-bf5d4adf0db7",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (core3pm.com): lane content"
+    },
+    {
+     "id": "8433bca1-a197-477a-93fa-8418342487b7",
+     "reason": "openers:not_sales",
+     "detail": "row 8 (richmarkproperties.com): lane content"
+    },
+    {
+     "id": "cae6ffcb-6867-47d4-920c-71b1ad4ef528",
+     "reason": "openers:not_sales",
+     "detail": "row 10 (hh-fund.com): lane content"
+    },
+    {
+     "id": "23b5dd71-e426-4fff-a13b-76c3334a1880",
+     "reason": "openers:not_sales",
+     "detail": "row 12 (habitatamerica.com): lane content"
+    },
+    {
+     "id": "da0ce0d2-237e-429f-96c4-65129c569071",
+     "reason": "openers:not_sales",
+     "detail": "row 16 (mozartrents.com): lane content"
+    },
+    {
+     "id": "fd48ec70-c97f-474d-a509-88ba59974cb2",
+     "reason": "openers:not_sales",
+     "detail": "row 17 (ppm-inc.com): lane content"
+    },
+    {
+     "id": "2924d72b-d806-4877-a12f-bb07555e41db",
+     "reason": "openers:held",
+     "detail": "row 18 (hh-fund.com): pick is held"
+    },
+    {
+     "id": "7f25a040-285f-4856-acaf-a1bb640f9e5f",
+     "reason": "openers:held",
+     "detail": "row 19 (bluefrogpm.com): pick is held"
+    },
+    {
+     "id": "976d90ec-7170-49c2-a3a4-5cb7c90849a5",
+     "reason": "openers:not_sales",
+     "detail": "row 23 (ewingandclark.com): lane content"
+    },
+    {
+     "id": "9866fa56-049f-451c-8d7c-15c3d140d07b",
+     "reason": "openers:held",
+     "detail": "row 24 (housingcatalyst.com): pick is held"
+    },
+    {
+     "id": "c73940da-2f9b-494d-8b96-7b6f28cb3114",
+     "reason": "openers:held",
+     "detail": "row 25 (ewingandclark.com): pick is held"
+    },
+    {
+     "id": "087a5a1f-6099-437d-8458-3c63d6c2ff75",
+     "reason": "openers:not_sales",
+     "detail": "row 28 (tnwlc.com): lane content"
+    },
+    {
+     "id": "8ed64d03-a994-47fd-a3e3-d32a6a78cf55",
+     "reason": "openers:held",
+     "detail": "row 30 (habitatamerica.com): pick is held"
+    },
+    {
+     "id": "d9a177ac-8dd7-41de-9075-fbb8bca3f6e7",
+     "reason": "openers:held",
+     "detail": "row 31 (levinegroups.com): pick is held"
+    },
+    {
+     "id": "09787819-fda4-4db4-862a-bd6d154e57c5",
+     "reason": "openers:not_sales",
+     "detail": "row 33 (core3pm.com): lane content"
+    },
+    {
+     "id": "46a14222-362b-46df-baef-fe3a0dee23d7",
+     "reason": "openers:held",
+     "detail": "row 36 (tnwlc.com): pick is held"
+    },
+    {
+     "id": "e7de41c1-983b-41d9-8605-a6323ed37339",
+     "reason": "openers:held",
+     "detail": "row 39 (neiders.com): pick is held"
+    },
+    {
+     "id": "9f00c739-d36e-4ff6-911d-705c307303ba",
+     "reason": "openers:not_sales",
+     "detail": "row 41 (metmgmt.net): lane content"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.005
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.005,
+  "by_stage": {
+   "openers": 0.005
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-16-cursor-oct16a-b4-openers",
+  "today": "2026-10-16",
+  "source": "tools/planner/runs/2026-10-06-cursor-oct16a-b4-final-plan.json",
+  "prompts": [
+   "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-01.md",
+   "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-02.md",
+   "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-03.md"
+  ]
+ }
+}
