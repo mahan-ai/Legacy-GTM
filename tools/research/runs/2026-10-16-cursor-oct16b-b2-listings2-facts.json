@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-16-cursor-oct16b-b2-listings2",
+ "generated_at": "2026-10-16T20:48:35Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "a726c802-83ed-421c-b33c-0b995f0f69e9",
+   "domain": "guidepm.com",
+   "found_at": "2026-10-16",
+   "expires_at": "2026-10-18",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model mixed; Zillow price history for 10226 SE 6th St APT 10, Bellevue, WA 98004 has a single Listed for rent row on 8/12/2026 at $1,945. 2026-10-16 minus 2026-08-12 is 65 days. The same unit is listing 3726 on the AppFolio feed at $1,945."
+  },
+  {
+   "scope": "account",
+   "account_id": "a726c802-83ed-421c-b33c-0b995f0f69e9",
+   "domain": "guidepm.com",
+   "found_at": "2026-10-16",
+   "expires_at": "2026-10-18",
+   "name": "listing_name",
+   "value": "10226 SE 6th St APT 10",
+   "source_url": "https://www.zillow.com/homes/10226-SE-6th-St-10-Bellevue,-WA-98004_rb/",
+   "evidence": "On guidemanagement.appfolio.com/listings today as 10226 SE 6th St. - 10, Bellevue, WA 98004, $1,945, 2 bd / 1 ba, available now. Zillow shows the same unit at La Fountaine, $1,945, 2 bed / 1 bath / 900 sqft, and the description uses Guide's screening and application template. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "a726c802-83ed-421c-b33c-0b995f0f69e9",
+   "domain": "guidepm.com",
+   "found_at": "2026-10-16",
+   "expires_at": "2026-10-18",
+   "name": "listing_days",
+   "value": "65",
+   "source_url": "https://www.zillow.com/homes/10226-SE-6th-St-10-Bellevue,-WA-98004_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-16 minus listed 2026-08-12"
+  }
+ ]
+}
