@@ -65,3 +65,27 @@ report /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b3-listings-listi
 [plan lock: waited 21s]   [2026-10-16T17:02:45Z]
 
 $ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct16a-b3-cohort.txt --date 2026-10-06 --today 2026-10-16 --label cursor-oct16a-b3-f1 --facts /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b3-listings-facts.json   [2026-10-16T17:02:45Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 25  stopped 0  BALANCED
+fill  arrived 323  passed 65  stopped 258  BALANCED
+route  arrived 65  passed 65  stopped 0  BALANCED
+research  arrived 13  passed 0  stopped 13  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:no_persona  (25)  589bc516-e452-4b1d-a48f-5e69effa6b1d, b8f92cbf-944e-4c2a-bdc2-c3db9c09d7b2, 191e33c2-634b-4de7-b6ea-1e743c6c5674, ea59647e-d666-484c-ac25-ee16dd2e3942, 72565945-7e19-4b8f-9e79-4b75927fa71f
+  fill:level_taken  (233)  67b469c3-39b1-4041-85bf-18e586b9d450, f0f23455-2714-4d5d-acb4-801fb47430db, a0adf38b-dade-48d9-8919-12593b861509, ae345924-c0b2-4dda-b848-73c6b4c47eb0, c6625b7b-b842-4ab6-8f6c-8627dec44129
+-- research stopped, by reason --
+  research:hook_pending  (13)  158c247d-0882-464e-8207-909189077e4d, 220e3280-b86c-4740-a211-5810614702a1, abd6f663-304f-4354-871a-4889d4acdfa8, bef4b21a-345d-4e7d-bc12-992c2996083e, 942fb149-b7fa-4206-8e6a-9f552fd4e7c1
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b3-f1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b3-f1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b3-f1-presence-needed.json (18 to read)
+picks by channel: Email 65, LinkedIn 0
+accounts by size: 11-50 13, 51-250 12
+applied: False
+attio writes skipped: 0
+[exit 0]
