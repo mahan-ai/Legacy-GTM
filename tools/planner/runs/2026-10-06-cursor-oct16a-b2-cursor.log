@@ -600,3 +600,11 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research ingest write /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b2-hooks/responses/write-01.json /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b2-hooks/responses/write-02.json --run 2026-10-16-cursor-oct16a-b2-hooks   [2026-10-16T18:03:45Z]
+write  arrived 11  passed 11  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare judge --run 2026-10-16-cursor-oct16a-b2-hooks   [2026-10-16T18:03:46Z]
+/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b2-hooks/prompts/judge-01.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b2-hooks/prompts/judge-02.md
+exa: $0.17 total, $0.016/person (target $0.20), not adapted
+[exit 0]
