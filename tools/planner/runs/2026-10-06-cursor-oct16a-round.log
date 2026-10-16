@@ -550,3 +550,8 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-16T17:54:13Z] b3: launched hooks-judge (pid 76756, attempt 1)
 [2026-10-16T17:54:13Z] b4: launched finish (pid 76757, attempt 1)
 [2026-10-16T17:54:23Z] wave 6: 3 jobs, 5 prompts
+[2026-10-16T18:03:41Z] b1: launched finish (pid 83397, attempt 1)
+[2026-10-16T18:03:41Z] b2: launched hooks-judge (pid 83398, attempt 1)
+[2026-10-16T18:03:41Z] b3: launched finish (pid 83399, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T18:03:41Z]
