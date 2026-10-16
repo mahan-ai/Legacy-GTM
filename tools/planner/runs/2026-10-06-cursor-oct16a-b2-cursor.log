@@ -214,3 +214,25 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-16T17:13:31Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct16a-b2-c3-input.json --label cursor-oct16a-b2-c3 --cap-usd 1.00 --apply   [2026-10-16T17:13:31Z]
+[contact] WARNING: findymail did not answer 8 lookup(s) (8 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 10  passed 10  stopped 0  BALANCED
+recheck  arrived 2  passed 2  stopped 0  BALANCED
+convention  arrived 8  passed 0  stopped 8  BALANCED
+finders  arrived 8  passed 2  stopped 6  BALANCED
+verify  arrived 2  passed 2  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 10  passed 4  stopped 6  BALANCED
+write  arrived 10  passed 10  stopped 0  BALANCED
+queue  arrived 4  passed 4  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (2)  25a3728e-dfb6-457f-9861-b71ab9c1da4b, 3d9e7b94-a2df-4b2d-9889-8bdd84aa924e
+  convention:not_verified  (6)  fa2761af-3a47-4bdf-8e20-f9336d0356f0, 4e2868fb-1083-449b-b0c7-7fc5d2bee0d3, b46a6315-e397-4c4a-a150-5a6c3f53792e, 1e95780a-6647-437e-bc37-e818e67dfd87, 243daa96-d850-4d18-8c20-4a382912627d
+-- finders stopped, by reason --
+  finder:not_found  (6)  25a3728e-dfb6-457f-9861-b71ab9c1da4b, fa2761af-3a47-4bdf-8e20-f9336d0356f0, b46a6315-e397-4c4a-a150-5a6c3f53792e, 1e95780a-6647-437e-bc37-e818e67dfd87, 243daa96-d850-4d18-8c20-4a382912627d
+-- outcome stopped, by reason --
+  contact:not_found  (6)  fa2761af-3a47-4bdf-8e20-f9336d0356f0, 25a3728e-dfb6-457f-9861-b71ab9c1da4b, b46a6315-e397-4c4a-a150-5a6c3f53792e, 1e95780a-6647-437e-bc37-e818e67dfd87, 243daa96-d850-4d18-8c20-4a382912627d
+[exit 0]
+[plan lock: waited 5s]   [2026-10-16T17:16:16Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct16a-b2-cohort.txt --date 2026-10-06 --today 2026-10-16 --label cursor-oct16a-b2-r3 --facts /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b2-listings-facts.json   [2026-10-16T17:16:16Z]
