@@ -1,0 +1,131 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-16-cursor-oct16b-b2-openers-openers-ingest",
+ "label": "cursor-oct16b-b2-openers-openers-ingest",
+ "started": "2026-10-16T21:13:10Z",
+ "ended": "2026-10-16T21:13:10Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 48,
+   "passed": 29,
+   "stopped": [
+    {
+     "id": "441d7f5d-3bdd-4021-89d9-61c903866c96",
+     "reason": "openers:not_sales",
+     "detail": "row 5 (mccawpm.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "1a31a149-d28b-47ad-a685-b29b7c0b1026",
+     "reason": "openers:not_sales",
+     "detail": "row 8 (rhoresidential.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "2edd00be-2512-414e-85cf-5d0ac9da0a37",
+     "reason": "openers:not_sales",
+     "detail": "row 12 (universitypartners.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "d1c1e361-d187-4ebe-9ff2-a5a590410cc0",
+     "reason": "openers:no_email",
+     "detail": "row 13 (abbeyresidential.com): no email yet, still needs a contact lookup (carried from prepare)"
+    },
+    {
+     "id": "243228e1-972e-4090-abd3-1da7695de818",
+     "reason": "openers:held",
+     "detail": "row 14 (preferredmgt.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "3e51bbde-30a0-4416-9a63-c609b9989109",
+     "reason": "openers:held",
+     "detail": "row 15 (thepivotalcompanies.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "fc6e9e6e-1af9-4a58-bced-e872607d32a8",
+     "reason": "openers:not_sales",
+     "detail": "row 19 (roysebrinkmeyer.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "2de6f208-3103-4273-a51f-5d7c1200cd0a",
+     "reason": "openers:not_sales",
+     "detail": "row 20 (roysebrinkmeyer.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "6e5ea4cf-6d3e-4670-b2e6-6b02d5efbc49",
+     "reason": "openers:held",
+     "detail": "row 22 (mccawpm.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "d2aa0e90-e04f-4bde-bddc-e67437ad83a1",
+     "reason": "openers:held",
+     "detail": "row 23 (altmancos.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "8c773cbe-e6b0-472f-ae26-27f8a9513521",
+     "reason": "openers:not_sales",
+     "detail": "row 25 (thepivotalcompanies.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "6c8cb5d1-01fd-42ac-ae6b-6dbb2c3c5eae",
+     "reason": "openers:held",
+     "detail": "row 28 (topangamanagement.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "eeab314a-9f8f-4671-9aef-504bccdb90ce",
+     "reason": "openers:held",
+     "detail": "row 29 (wcpm.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "07c7c793-ef79-4690-998e-b68d1c1e0696",
+     "reason": "openers:not_sales",
+     "detail": "row 32 (guidepm.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "8efd0340-9204-482e-b5ce-09c266556057",
+     "reason": "openers:not_sales",
+     "detail": "row 33 (terrus.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "c445c3c0-6c55-4b0f-a376-283c4814ac31",
+     "reason": "openers:held",
+     "detail": "row 35 (abbeyresidential.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "3eeebc95-e28e-477f-b578-673bd5b8c85f",
+     "reason": "openers:held",
+     "detail": "row 39 (abbeyresidential.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "1b6335b2-1e91-4ded-a941-a16e4002ec46",
+     "reason": "openers:held",
+     "detail": "row 42 (cwdrealestate.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "61695ab7-064e-41ee-ac90-7168490fcd90",
+     "reason": "openers:held",
+     "detail": "row 48 (carydale.com): pick is held (carried from prepare)"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-16-cursor-oct16b-b2-openers",
+  "today": "2026-10-16",
+  "openers_path": "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-openers-openers.json",
+  "openers_written": 29,
+  "file_errors": [],
+  "unknown_record_ids": []
+ }
+}
