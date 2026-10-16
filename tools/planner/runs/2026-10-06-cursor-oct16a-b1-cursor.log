@@ -677,3 +677,39 @@ report /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b1-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-16-cursor-oct16a-b1-openers --apply   [2026-10-16T18:03:44Z]
+run 2026-10-16-cursor-oct16a-b1-openers
+  38d7580c-a332-4a91-91f3-c682e178a272  hook_status=draft  outreach_hook='5404 S 207th Court has been listed for rent in Elkhorn since mid August.'
+  bbecf841-950c-4c45-93fd-210f2ce69d34  hook_status=draft  outreach_hook='115 E 100 N is an Orem rental listed in late August.'
+  2c8492bf-99af-4114-b1c4-4c16c0f7eac4  hook_status=draft  outreach_hook='150 West 56th Street, Apt 6204 is up for rent.'
+  f32c65f4-cbcc-43f9-95ca-f8d0030ec876  hook_status=draft  outreach_hook='Over in Manhattan, KS, 900 Davis Dr is listed for rent.'
+  c4059e7a-4891-4c32-a220-50f1363dee45  hook_status=draft  outreach_hook='Rent on 150 West 56th Street, Apt 6204 is $19,950 a month.'
+  b897604b-1674-41ac-b288-b2fba6616a1d  hook_status=draft  outreach_hook='1112 Larkin St #103 is a 1-bedroom at $2,095.'
+  3589c2d2-8df7-4f0f-951f-38fe85c279e3  hook_status=draft  outreach_hook='1500 Dustin Drive, Unit 4 is available for rent in Normal.'
+  7d3b2bdc-7327-4de7-a55e-361a410e26ff  hook_status=draft  outreach_hook='Out for rent in Elkhorn is 5404 S 207th Court.'
+  a08bf164-4218-4fd4-b48c-b31bf24ffb22  hook_status=draft  outreach_hook="Novato's 110 Kaden Drive is for rent."
+  beae7e3a-6007-44b1-8029-f464a4a9ab8a  hook_status=draft  outreach_hook='8025 W Belmont Ave, Unit 103 is a rental in River Grove.'
+  a64a7c51-e3ae-4aa5-be7b-1602f6bcbb62  hook_status=draft  outreach_hook='Since early September, 110 Kaden Drive has been up for rent in Novato.'
+  30da7810-823d-43e3-9f4c-807d31a23474  hook_status=draft  outreach_hook='The 2-bed at Baldwin Woods Apartments is out for rent.'
+  033e867e-bb8c-4e00-a067-07ba8b143f46  hook_status=draft  outreach_hook='110 Kaden Drive was listed for rent in Novato in early September.'
+  f5caebbd-231e-482a-bb75-c44056bd0030  hook_status=draft  outreach_hook='Back in mid August, 5404 S 207th Court went up for rent in Elkhorn.'
+  c266c025-09ef-495b-a558-2fddce8da90a  hook_status=draft  outreach_hook='Listed in late August, 1500 Dustin Drive, Unit 4 is for rent in Normal.'
+  94e5ca88-3ca9-4451-96a6-a55211850ebd  hook_status=draft  outreach_hook='From $755, the studio at Fairmont is available now.'
+stamp  arrived 16  passed 16  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b1-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-16-cursor-oct16a-b1-hooks --apply   [2026-10-16T18:03:53Z]
+stamp  arrived 13  passed 13  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct16a-b1-final-routing.json --label cursor-oct16a-b1-review --apply   [2026-10-16T18:03:59Z]
+REVIEW   44 picks, 24 personalized rendered, 24 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft
+             11  review:not_personalized
+              5  review:not_email
+              3  review:no_email
+              1  review:missing_variable
+
+run report: /workspace/tools/ingest/runs/2026-10-16-cursor-oct16a-b1-review.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/linkedin_approve_queue.py 2026-10-06 cursor-oct16a-b1 --apply   [2026-10-16T18:04:22Z]
