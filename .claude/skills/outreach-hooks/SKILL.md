@@ -32,7 +32,7 @@ different lane. Never fake intimacy on thin data.
 No artifact → tier down. A blank hook beats a fake one.
 
 **Business-only sources (Luka, 2026-10-10).** Never build a hook or opener on
-religion, family or age. The artifact is about their work; a hook already
+religion, family, health or age. The artifact is about their work; a hook already
 built on one of these gets redone from a business source (or the no-artifact
 form), never sent. Two LinkedIn openers were redone this way on 10-10.
 

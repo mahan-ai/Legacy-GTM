@@ -17,9 +17,9 @@ messages and from files on `main` — never from memory.
   - Stalled: tell Luka; don't launch.
 
   Also never launch while a Cursor round agent you started has not yet ended on
-  `WAITING FOR APPROVAL`, `DISPATCHED` or `STOPPED`. Older rows that never reached Sent
-  or Failed are leftover test batches, not open rounds (on 10-15: `loop-oct10t-b1`,
-  `cursor-oct13r-b1`, `cursor-oct13r3-b3`). The full rule is
+  `WAITING FOR APPROVAL`, `DISPATCHED` or `STOPPED`. Dead batches that never sent are retired in
+  `context/process/workflows/batch/archived-batches.json` and leave the tab (the 10-13/10-15
+  leftover test batches are there). The full rule is
   `context/process/batch-runbook.md`, "Before the round" step 2.
 - **No second round the same day without Luka's explicit go.** Real email sending
   capacity is the ceiling, and follow-ups use it too: read it in the newest dispatch

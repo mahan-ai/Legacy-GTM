@@ -737,7 +737,7 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - Luka, 2026-10-10, on the LinkedIn queue: sensitive openers (religious, family, age) get redone,
   not used. Jeanne Stosser's and Jeremy's (KC) were redone on business-only sources (entry of
   2026-10-10 above). The rule lived only in Claude memory.
-- Rule: never build a hook or opener on religion, family or age; business-only sources. The
+- Rule: never build a hook or opener on religion, family, health or age (health added 2026-10-16, Luka: "fix all small open items"); business-only sources. The
   judge gives such a hook the verdict "rewrite" (a business source or the no-artifact form).
 - Written into `.claude/skills/outreach-hooks/SKILL.md` (the one copy both systems read, now that
   the research prompts point at the repo skills, not `~/.claude/skills`), v5's `HOOK_RULES`, and

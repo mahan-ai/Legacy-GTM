@@ -24,7 +24,7 @@ Rules (they win over any tier in the prompt):
   management owners in <city> to learn from, and found you on linkedin."
 - Never name their company; never a chatgpt angle for a no-artifact person; 30-45 words
   (no-artifact may be shorter); first word lowercase; no em or en dashes.
-- Never build a hook on religion, family or age, business-only sources (Luka 2026-10-10):
+- Never build a hook on religion, family, health or age, business-only sources (Luka 2026-10-10):
   the judge gives such a hook the verdict "rewrite", from a business source or the
   no-artifact form.
 - Flag anyone deceased, gone from the company, retired/emeritus, whose identity doesn't hold,

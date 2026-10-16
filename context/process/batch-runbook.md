@@ -54,9 +54,11 @@ batches" to dispatched, of which Luka's review is the only human step.
      explicit go (the second-round rule above).
    - Stalled: tell Luka, never pick past it.
 
-   Older rows that never reached Sent or Failed are leftover test batches,
-   not open rounds (on 10-15: `loop-oct10t-b1`, `cursor-oct13r-b1`,
-   `cursor-oct13r3-b3`). A Cursor round's own state is
+   A dead batch that never sent is retired by adding it to
+   `context/process/workflows/batch/archived-batches.json` (batch → why) and
+   committing: the next sync drops it from the tab, on every machine (deleting
+   its files never would; the merge keeps rows a machine doesn't know). A
+   Cursor round's own state is
    `tools/planner/runs/<PD>-<label>-round-state.json` on main.
 3. **Daily review** — `python3 -m tools.planner.daily_review`. Read vendor health
    first. A paid vendor with zero finds or any errors goes to the top of your
