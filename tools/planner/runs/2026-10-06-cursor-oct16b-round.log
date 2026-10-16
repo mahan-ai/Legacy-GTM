@@ -251,3 +251,9 @@ cursor-oct16b-b2 guidepm.com exit 0
 cursor-oct16b-b2 rhoresidential.com exit 0
 finder: 50 ok / 0 failed
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T19:51:18Z]
+[exit 0]
+[2026-10-16T19:51:18Z] find done; commit: committed and pushed to main
+
+$ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct16b-find.txt --apply   [2026-10-16T19:51:18Z]
