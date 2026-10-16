@@ -1,0 +1,298 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-baypropertygroup-com",
+ "label": "cursor-oct16b-b1-find-baypropertygroup-com",
+ "started": "2026-10-16T19:46:34Z",
+ "ended": "2026-10-16T19:47:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.108
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.112
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.014
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:baypropertygroup.com:0",
+     "reason": "extract:site_email",
+     "detail": "daniel@baypropertygroup.com"
+    },
+    {
+     "id": "xr:baypropertygroup.com:1",
+     "reason": "extract:site_email",
+     "detail": "ethan@baypropertygroup.com"
+    },
+    {
+     "id": "xr:baypropertygroup.com:6",
+     "reason": "extract:site_email",
+     "detail": "lewis@baypropertygroup.com"
+    }
+   ],
+   "seconds": 0.012
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:baypropertygroup.com:ACwAAAB07JMBf5m6SkQ0WA7xK24_P1wsogJbJMA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:baypropertygroup.com:ACwAADnbRDsBz6oBT61d_W51Hd3TTT8TZUW6HBI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:baypropertygroup.com:ethan-brown",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:baypropertygroup.com:jonas-judd",
+     "reason": "label:board_or_advisor",
+     "detail": "Global Income Property Advisor, CIPS, TRC"
+    },
+    {
+     "id": "web:baypropertygroup.com:angela-sackett",
+     "reason": "label:not_target",
+     "detail": "Director of Portfolio Maintenance"
+    },
+    {
+     "id": "web:baypropertygroup.com:lori-may",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:baypropertygroup.com:kirsa-arellano",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:baypropertygroup.com:lewis-canyon",
+     "reason": "label:not_target",
+     "detail": "Real Estate Sales Agent"
+    },
+    {
+     "id": "web:baypropertygroup.com:shihli-lu",
+     "reason": "label:not_target",
+     "detail": "Real Estate Sales Agent"
+    },
+    {
+     "id": "web:baypropertygroup.com:bharat-sahgal",
+     "reason": "label:not_target",
+     "detail": "East and South Bay Portfolio Manager"
+    },
+    {
+     "id": "web:baypropertygroup.com:zahylis-zalyferro",
+     "reason": "label:not_target",
+     "detail": "San Francisco Portfolio Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.501
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000717,
+  "total_usd": 0.0282,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0282,
+  "usd_per_person": 0.0094
+ },
+ "timings": {
+  "total_seconds": 54.747,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.108,
+   "linkedin": 13.112,
+   "website": 30.014,
+   "extract": 0.012,
+   "label": 11.501,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-baypropertygroup-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-baypropertygroup-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-baypropertygroup-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0282,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000222,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "baypropertygroup.com",
+    "record_id": "6e939831-07a2-4362-9382-164d9d3d513f",
+    "identity": {
+     "attio_name": "Bay Property Group",
+     "site_name": "Bay Property Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/baypropertygroup",
+     "linkedin": "https://www.linkedin.com/company/baypropertygroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/bay-property-group",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.baypropertygroup.com/our-team"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-baypropertygroup-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
