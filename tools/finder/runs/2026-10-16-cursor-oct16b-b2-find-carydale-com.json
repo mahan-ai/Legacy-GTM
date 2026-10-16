@@ -1,0 +1,273 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-carydale-com",
+ "label": "cursor-oct16b-b2-find-carydale-com",
+ "started": "2026-10-16T19:49:25Z",
+ "ended": "2026-10-16T19:50:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.13
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:carydale.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/carydale-enterprises -> https://www.linkedin.com/company/carydale-apartments"
+    },
+    {
+     "id": "pull:carydale.com:M",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by the first pull"
+    }
+   ],
+   "seconds": 26.831
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:carydale.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:carydale.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 11.919
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:carydale.com:ACwAABMvnQQBhZyN95uJzscIN9X4r_ui-NkXkMk",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:carydale.com:ACwAAA6X-xwBxQ7cV8elPm0njS7oRoxrKOuzUTo",
+     "reason": "label:company_mismatch",
+     "detail": "Carydale Apartments"
+    },
+    {
+     "id": "li:carydale.com:ACwAAA6X-xwBxQ7cV8elPm0njS7oRoxrKOuzUTo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 8.773
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:carydale.com:ACwAAA6X-xwBxQ7cV8elPm0njS7oRoxrKOuzUTo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAA6X-xwBxQ7cV8elPm0njS7oRoxrKOuzUTo -> https://www.linkedin.com/in/silas-pace-650bb669"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000159,
+  "total_usd": 0.0642,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0642,
+  "usd_per_person": 0.0642
+ },
+ "timings": {
+  "total_seconds": 47.653,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.13,
+   "linkedin": 26.831,
+   "website": 11.919,
+   "extract": 0.0,
+   "label": 8.773,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-carydale-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-carydale-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0642,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000159,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "carydale.com",
+    "record_id": "5c4273e7-da49-4111-beb2-298c3062a968",
+    "identity": {
+     "attio_name": "Carydale",
+     "site_name": "Carydale",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/carydale-enterprises",
+     "linkedin": "https://www.linkedin.com/company/carydale-apartments",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/carydale-enterprises -> https://www.linkedin.com/company/carydale-apartments",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "carydale.com",
+     "old": "https://www.linkedin.com/company/carydale-enterprises",
+     "new": "https://www.linkedin.com/company/carydale-apartments",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-carydale-com-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}

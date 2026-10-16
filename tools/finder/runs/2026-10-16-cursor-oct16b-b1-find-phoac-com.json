@@ -1,0 +1,420 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-phoac-com",
+ "label": "cursor-oct16b-b1-find-phoac-com",
+ "started": "2026-10-16T19:47:50Z",
+ "ended": "2026-10-16T19:49:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.472
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.011
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:phoac.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:phoac.com",
+     "reason": "website:redirected",
+     "detail": "propertyadvantage.com"
+    },
+    {
+     "id": "site:phoac.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 24.104
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 28,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:phoac.com:ACwAAAvK3Z8BFJPcgts_EFtAsnq6FAbJk5Ly7bI",
+     "reason": "label:not_target",
+     "detail": "Regional Operations Manager - San Diego"
+    },
+    {
+     "id": "li:phoac.com:ACwAAARfSCABnOjeMcVncgaBmwtjqJYqi2EifVA",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAgp-z0BOwL50I6Yq_AJD-kNO-v8DPo99L8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAABKIjkEB6uqD-zGuqFRRsumdpVOKV85cITg",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAOjLbwBmmkf8zwpbutqtRjXbD99lTSQpW4",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAYcoy4BA5M9ZCfNeqSaPgwv1vN46casn98",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAAANhrG4BL6j6ts4rVynFtb2u1k2k_kLFyno",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAHancoBhFLq3xXYn8FiSJ1rSkS-p2NBe7A",
+     "reason": "label:not_target",
+     "detail": "Office / Property Manager"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAS3FWkB6fRxXjbu_-lEjCYSldg4ZuzqFPU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAJHGmQB9IdQtvoW2uaV7js5c5qxKAgu2Xg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAGPZzEB0VUUDo5_7xc_s6G4maO7LVsIFeU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAABPAM7QB5bhUY2NiW7Ai2ZhgwsLfpxG0v4Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAABPkr3UBxajkhldoFt6Hd6xia6ECWGF4nEk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAPO4MIB34L5n5kYEkxkIphL4NZr6FMK_As",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAK4X-UBosHjWMW8BUAJfWDoraAlKUKDoVI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAGAhbsB4mlqvFxxY2P2WPgzSXXa5HhnUcU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAAEAMPi4BWtt8KpdlzOUwcQ5Akq6P1b-UmKc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAADi0tskBEewyu4d3a7W7Fl4v_-4XLsmQK_g",
+     "reason": "label:not_target",
+     "detail": "Administrative Operations Coordinator"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAOiQLcBj0ZfOUZldtbEsA9wqpT5ETr51ts",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAAA6siIUB5Z7sHkoymhCNG9apXJcn1fCJ4Lc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAr2bEEBKDcd7YsK-oMZDAmqDLumbqc0UZE",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "li:phoac.com:ACwAADyjB1cBDq-3j0rlDt9nKAxiFat6uqtx7j4",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:phoac.com:ACwAAADTOBAB-_sKohbH6J7p_ZtMznAuVIx4_ns",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAgp-z0BOwL50I6Yq_AJD-kNO-v8DPo99L8",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management Inc."
+    },
+    {
+     "id": "li:phoac.com:ACwAAAYcoy4BA5M9ZCfNeqSaPgwv1vN46casn98",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management, Inc."
+    },
+    {
+     "id": "li:phoac.com:ACwAAANhrG4BL6j6ts4rVynFtb2u1k2k_kLFyno",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAS3FWkB6fRxXjbu_-lEjCYSldg4ZuzqFPU",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management Inc."
+    },
+    {
+     "id": "li:phoac.com:ACwAAAC0te0BlSBa1s4txC4jDtMygVKNSMYz26s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAGPZzEB0VUUDo5_7xc_s6G4maO7LVsIFeU",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management"
+    },
+    {
+     "id": "li:phoac.com:ACwAABPAM7QB5bhUY2NiW7Ai2ZhgwsLfpxG0v4Y",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management Inc."
+    },
+    {
+     "id": "li:phoac.com:ACwAABPkr3UBxajkhldoFt6Hd6xia6ECWGF4nEk",
+     "reason": "label:company_mismatch",
+     "detail": "Home Advantage Property Group"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAPO4MIB34L5n5kYEkxkIphL4NZr6FMK_As",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Partners"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAK4X-UBosHjWMW8BUAJfWDoraAlKUKDoVI",
+     "reason": "label:company_mismatch",
+     "detail": "Global Advantage Property"
+    },
+    {
+     "id": "li:phoac.com:ACwAAAGAhbsB4mlqvFxxY2P2WPgzSXXa5HhnUcU",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Mgt"
+    },
+    {
+     "id": "li:phoac.com:ACwAAEAMPi4BWtt8KpdlzOUwcQ5Akq6P1b-UmKc",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Services L.L.C."
+    },
+    {
+     "id": "li:phoac.com:ACwAAAOiQLcBj0ZfOUZldtbEsA9wqpT5ETr51ts",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Partners"
+    }
+   ],
+   "seconds": 27.756
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.09,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000688,
+  "total_usd": 0.0907,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0907,
+  "usd_per_person": 0.0151
+ },
+ "timings": {
+  "total_seconds": 85.343,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.472,
+   "linkedin": 33.011,
+   "website": 24.104,
+   "extract": 0.0,
+   "label": 27.756,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-phoac-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-phoac-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0907,
+   "by_kind": {
+    "persona_profile": 0.09,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 16,
+    "distinct_rows": 16,
+    "batches": 1,
+    "answered": 16,
+    "retried": 0,
+    "usd": 0.000421,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "phoac.com",
+    "record_id": "f42fcff6-974a-402f-8807-6c295a7aef3a",
+    "identity": {
+     "attio_name": "Property Advantage",
+     "site_name": "Property Advantage",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/property-advantage",
+     "linkedin": "https://www.linkedin.com/company/property-advantage",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'phoac'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 28
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-phoac-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

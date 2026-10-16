@@ -1,0 +1,467 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-unitedpropertymgt-com",
+ "label": "cursor-oct16b-b2-find-unitedpropertymgt-com",
+ "started": "2026-10-16T19:48:17Z",
+ "ended": "2026-10-16T19:49:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.156
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:unitedpropertymgt.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 37.594
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:unitedpropertymgt.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:unitedpropertymgt.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 19.711
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAAdtOcYB1rURv7s6Y64_WWMghbPHZypXCFs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAACS5OlQBgAegOwgJJRfM9HH6OKf9rXa2Qlk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAAOfDEUB8Tqv1Ew7LmpmOdghIpra6xbVMPE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAB80fQIB4bUeo2B2mx8fDsTULw8-Bu1NkTY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAACqCKu0BRnEkbwfk1TTnWWmXCLawqQIdixY",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant, Property Management Operations"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAABPV8AsBgj8CAPC1m88JoEOp0e9Undc8nOU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAGZ5HPcBudEZ-L4WMpPlKbron14C32PUnQQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAACSVJg4BW-FqmkqS4bgfH5XSYuMbQ7am1qo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAADJPJ-QBAVUvi-TNSc36Tk8waGG7OfLj5S4",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAA3F6NQB3EpcHl7gUpEX2q0zfKp_QH230Tk",
+     "reason": "label:not_target",
+     "detail": "Community Manager "
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAABsMxpUBwjk7c1Opqf3V1KVgKWrDDZOfTts",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAADzCrhYBmGhDbGvXyUibryrzTIwNvE7cpaU",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAC-fiBYBHfRHF1kEgmzqKpk3UJyOtB7vBIs",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAC-fiBYBHfRHF1kEgmzqKpk3UJyOtB7vBIs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAFMHFiQBahhSsY9mP32hT6S8VdAjjr-TbCs",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAFMHFiQBahhSsY9mP32hT6S8VdAjjr-TbCs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAAGKDk4BuHDsxG7y-uUId0YFLqzcjXsPBMo",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management Group"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAAGKDk4BuHDsxG7y-uUId0YFLqzcjXsPBMo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAA7XV2EBUnfXd3eRN9_mv5Bl9DYjsnzkrUo",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAA7XV2EBUnfXd3eRN9_mv5Bl9DYjsnzkrUo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAACpY2QIB3rTf_FQW-ftqPzuaLCxWUoOusiI",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAACpY2QIB3rTf_FQW-ftqPzuaLCxWUoOusiI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAAH8-P4Bq3ktMqnsfYIgJ8yqD5VQiCV66hA",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAAH8-P4Bq3ktMqnsfYIgJ8yqD5VQiCV66hA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAAHwCzwBPUp2geNRyTWlGPuwGGxV3msqlTo",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAAHwCzwBPUp2geNRyTWlGPuwGGxV3msqlTo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAABWASs0BO8YaqA0mhX7QA4hZZOrocpmAkdQ",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAABWASs0BO8YaqA0mhX7QA4hZZOrocpmAkdQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAABsMxpUBwjk7c1Opqf3V1KVgKWrDDZOfTts",
+     "reason": "label:company_mismatch",
+     "detail": "Top Pro Cleaning Services LLC"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAE4RPjgBtMvJ6H9RbTxwJWV26-Q4H_yhIMQ",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management Services"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAE4RPjgBtMvJ6H9RbTxwJWV26-Q4H_yhIMQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAEQeKUEB4cNruYWpmrAxBhEaZQn8jamBt1Q",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAEQeKUEB4cNruYWpmrAxBhEaZQn8jamBt1Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAADIrlnsBuxvDLvPLAuwIE5U9I4vnBtj--Ts",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAADIrlnsBuxvDLvPLAuwIE5U9I4vnBtj--Ts",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAAK80l8Bn0jnrsQwOwllAYN3dBdBZ7iGJTk",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management Co."
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAAK80l8Bn0jnrsQwOwllAYN3dBdBZ7iGJTk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAACib30oBMBTDHc5Wd1Aqdy5WlYAxUxSWVj4",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAACib30oBMBTDHc5Wd1Aqdy5WlYAxUxSWVj4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAFZeg9gBOollKGTAaFbatygkhvz9oudGGRE",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAFZeg9gBOollKGTAaFbatygkhvz9oudGGRE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAADUdfXkBV53yNbsaujsoYm87SeSZuC4q-HE",
+     "reason": "label:company_mismatch",
+     "detail": "United Property Management"
+    },
+    {
+     "id": "li:unitedpropertymgt.com:ACwAADUdfXkBV53yNbsaujsoYm87SeSZuC4q-HE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.486
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:unitedpropertymgt.com:ACwAAA7XV2EBUnfXd3eRN9_mv5Bl9DYjsnzkrUo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAA7XV2EBUnfXd3eRN9_mv5Bl9DYjsnzkrUo -> https://www.linkedin.com/in/eric-milton-6554796b"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0875,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00132,
+  "total_usd": 0.0958,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.0958,
+  "usd_per_person": 0.0064
+ },
+ "timings": {
+  "total_seconds": 78.948,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.156,
+   "linkedin": 37.594,
+   "website": 19.711,
+   "extract": 0.0,
+   "label": 21.486,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-unitedpropertymgt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-unitedpropertymgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0958,
+   "by_kind": {
+    "persona_profile": 0.0875,
+    "exa_company": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 18,
+    "distinct_rows": 18,
+    "batches": 1,
+    "answered": 18,
+    "retried": 0,
+    "usd": 0.000489,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "unitedpropertymgt.com",
+    "record_id": "9dcb501c-0c4f-4814-a3be-142b1a6ea9cd",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/united-property-management-linkedin",
+     "linkedin": "https://www.linkedin.com/company/united-property-management-linkedin",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'unitedpropertymgt'; the company page united-property-management-linkedin does; repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 27
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 15,
+    "people_banked": 15,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 15,
+   "banked": 15,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin": 15
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-unitedpropertymgt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

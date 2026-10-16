@@ -1,0 +1,368 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-argo-com",
+ "label": "cursor-oct16b-b1-find-argo-com",
+ "started": "2026-10-16T19:46:34Z",
+ "ended": "2026-10-16T19:47:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.297
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.404
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 29.121
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.012
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:argo.com:ACwAAAo9GN0BjYux4x8NiONK4opGYjnWgSq9e7M",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:argo.com:ACwAAEcWzbIB07leWi7zEhM7qzPybOUqukQKgqM",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the COO & SVP"
+    },
+    {
+     "id": "li:argo.com:ACwAAAE98SYBZSNlwaUNKdDI3JQ1y09ZVt_fZD8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:argo.com:ACwAAARKYagBzmWIjvyPsU6oLYLGZfr66T-b__M",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "li:argo.com:ACwAAATuJiUBt8q2lfng33oOYqvczVMVjC6IRLw",
+     "reason": "label:not_target",
+     "detail": "Leasing Associate/Property Manager"
+    },
+    {
+     "id": "li:argo.com:ACwAAADOVNUBGZ_9qcKVDNTAqiV19nw_BI1uZCA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:argo.com:ACwAAAL9Hw8BK32uHJ_LSSLlIbH-KFNrlIMGSLI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:argo.com:ACwAAAzGJBIB-5sYGFyrQ8I3O8zbg113z0SjzgI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:argo.com:ACwAAFqwb6kBxRUxbL9oMVHeQDlw9esLrFU5f-U",
+     "reason": "label:not_target",
+     "detail": "Vice President Finance"
+    },
+    {
+     "id": "li:argo.com:ACwAAAPnixkBADpaE7zKQNN__CJSO_yNcYJqoqA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:argo.com:ACwAAFaJHm4B14I3p7asaRttIUYVj9fc7JRYOkk",
+     "reason": "label:not_target",
+     "detail": "Sales Manager"
+    },
+    {
+     "id": "li:argo.com:ACwAAAByjD8BKTb8XT3h-O2OpxbFzTY3Rdiz81w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:argo.com:ACwAAAFjuroB43qvC59jxHV6ouGGLmEZX5D5qkE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:argo.com:jessica-tusing",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:argo.com:stuart-orenstein",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:argo.com:lorraine-garry",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "web:argo.com:mark-feinberg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:argo.com:wendy-moskowitz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:argo.com:richard-apell",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:argo.com:vara-walton",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:argo.com:chris-connor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:argo.com:darren-johnson",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:argo.com:ACwAAAPnixkBADpaE7zKQNN__CJSO_yNcYJqoqA",
+     "reason": "label:company_mismatch",
+     "detail": "University Place Asset Management"
+    },
+    {
+     "id": "li:argo.com:ACwAAB50IKQBFh38tzFvyX00RhbK_JN0GeoQy94",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:argo.com:ACwAAAMTEVUBr96Sr1yJHscpIpdepCr8_u7RBXI",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:argo.com:ACwAAAByjD8BKTb8XT3h-O2OpxbFzTY3Rdiz81w",
+     "reason": "label:company_mismatch",
+     "detail": "Ocean Investments"
+    }
+   ],
+   "seconds": 32.738
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:argo.com:ACwAAApEAdYBmesunVFuYfA_pCwK4KHB-O6C40U",
+     "reason": "merge:duplicate",
+     "detail": "li:argo.com:ACwAAFRdy6wBkgqGnM2d_Tox0VKsHAsaBtQKKmY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:argo.com:ACwAAApEAdYBmesunVFuYfA_pCwK4KHB-O6C40U",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:argo.com:ACwAAFRdy6wBkgqGnM2d_Tox0VKsHAsaBtQKKmY"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0675,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000931,
+  "total_usd": 0.0684,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0684,
+  "usd_per_person": 0.0114
+ },
+ "timings": {
+  "total_seconds": 72.572,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.297,
+   "linkedin": 10.404,
+   "website": 29.121,
+   "extract": 0.012,
+   "label": 32.738,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-argo-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-argo-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0684,
+   "by_kind": {
+    "persona_profile": 0.0675,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000497,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "argo.com",
+    "record_id": "507b0313-8c7a-4c33-9eb3-6652915775c5",
+    "identity": {
+     "attio_name": "Argo Real Estate",
+     "site_name": "Argo Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/argo-real-estate",
+     "linkedin": "https://www.linkedin.com/company/argo-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.argo.com/about-us"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-argo-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

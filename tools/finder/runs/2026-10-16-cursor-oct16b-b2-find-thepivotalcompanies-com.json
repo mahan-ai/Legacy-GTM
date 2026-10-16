@@ -1,0 +1,379 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-thepivotalcompanies-com",
+ "label": "cursor-oct16b-b2-find-thepivotalcompanies-com",
+ "started": "2026-10-16T19:49:18Z",
+ "ended": "2026-10-16T19:50:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.228
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:thepivotalcompanies.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/pivotal-property-solution -> https://www.linkedin.com/company/thepivotalcompanies"
+    },
+    {
+     "id": "pull:thepivotalcompanies.com:M",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "11 already returned by the first pull"
+    }
+   ],
+   "seconds": 28.356
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.4
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:thepivotalcompanies.com:ACwAADB74eQB1MlCcRBjJ0kBEcjYAavMQsdVxdA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAAD7u-PcBfUC_fXr4BgCVKCmuVqbmRBLYYQs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thepivotalcompanies.com:ashley-meador",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thepivotalcompanies.com:ACwAADj1WJYB0ZNSLrGn-od3CuMqW0PemjQeL-E",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAAAFJ5ZUB8gPUZ3KQE0WqPIR6Z71Do8DTQWY",
+     "reason": "label:company_mismatch",
+     "detail": "The Pivotal Companies"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAAAFJ5ZUB8gPUZ3KQE0WqPIR6Z71Do8DTQWY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAABmN0lYBduNyK-ORidQJarjzGEJwDu0To68",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAAA-Li2oBpYxOd5aN0EqO_F1RhA2qCsIkVyY",
+     "reason": "label:company_mismatch",
+     "detail": "The Pivotal Companies"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAAA-Li2oBpYxOd5aN0EqO_F1RhA2qCsIkVyY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAAADgIRsBzKnXA_EZTmBPJr6uuuspbPuOQOE",
+     "reason": "label:company_mismatch",
+     "detail": "Pivotal Companies"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAAADgIRsBzKnXA_EZTmBPJr6uuuspbPuOQOE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAACtqcDsBt3IEabFSqrbgRTBBIbnuEeUWYyE",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAADB2EWQBeJXM9dpbA59MR6AiM5EfThayjOc",
+     "reason": "label:company_mismatch",
+     "detail": "The Pivotal Companies"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAADB2EWQBeJXM9dpbA59MR6AiM5EfThayjOc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAABN1vFUBj6mTDrNeVEi_S94pjRIhz1aP4no",
+     "reason": "label:company_mismatch",
+     "detail": "The Pivotal Companies"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAABN1vFUBj6mTDrNeVEi_S94pjRIhz1aP4no",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAAC4Bm2ABHrs2ZpFGg2TRe1_VRGoS2s9HZIY",
+     "reason": "label:company_mismatch",
+     "detail": "The Pivotal Companies"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAAC4Bm2ABHrs2ZpFGg2TRe1_VRGoS2s9HZIY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:thepivotalcompanies.com:samantha-hampton",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.778
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:thepivotalcompanies.com:donna-davidson",
+     "reason": "merge:duplicate",
+     "detail": "li:thepivotalcompanies.com:ACwAAAFJ5ZUB8gPUZ3KQE0WqPIR6Z71Do8DTQWY"
+    },
+    {
+     "id": "web:thepivotalcompanies.com:kristal-veal",
+     "reason": "merge:duplicate",
+     "detail": "li:thepivotalcompanies.com:ACwAAA-Li2oBpYxOd5aN0EqO_F1RhA2qCsIkVyY"
+    },
+    {
+     "id": "web:thepivotalcompanies.com:monica-morgan",
+     "reason": "merge:duplicate",
+     "detail": "li:thepivotalcompanies.com:ACwAADB2EWQBeJXM9dpbA59MR6AiM5EfThayjOc"
+    },
+    {
+     "id": "web:thepivotalcompanies.com:tanner-simmons",
+     "reason": "merge:duplicate",
+     "detail": "li:thepivotalcompanies.com:ACwAAC4Bm2ABHrs2ZpFGg2TRe1_VRGoS2s9HZIY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thepivotalcompanies.com:ACwAAAFJ5ZUB8gPUZ3KQE0WqPIR6Z71Do8DTQWY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAFJ5ZUB8gPUZ3KQE0WqPIR6Z71Do8DTQWY -> https://www.linkedin.com/in/calldonnadavidson"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAAA-Li2oBpYxOd5aN0EqO_F1RhA2qCsIkVyY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAA-Li2oBpYxOd5aN0EqO_F1RhA2qCsIkVyY -> https://www.linkedin.com/in/kristal-veal-ab641373"
+    },
+    {
+     "id": "li:thepivotalcompanies.com:ACwAADB2EWQBeJXM9dpbA59MR6AiM5EfThayjOc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAADB2EWQBeJXM9dpbA59MR6AiM5EfThayjOc -> https://www.linkedin.com/in/themonicamorgan"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.095,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00072,
+  "total_usd": 0.0957,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0957,
+  "usd_per_person": 0.0096
+ },
+ "timings": {
+  "total_seconds": 70.771,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.228,
+   "linkedin": 28.356,
+   "website": 17.4,
+   "extract": 0.008,
+   "label": 24.778,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-thepivotalcompanies-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-thepivotalcompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0957,
+   "by_kind": {
+    "persona_profile": 0.095,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.00044,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "thepivotalcompanies.com",
+    "record_id": "ab61c04c-b85a-439e-bfb6-79fbb7f8bd99",
+    "identity": {
+     "attio_name": "Pivotal",
+     "site_name": "Pivotal",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pivotal-property-solution",
+     "linkedin": "https://www.linkedin.com/company/thepivotalcompanies",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/thepivotalcompanies; repair: homepage https://www.linkedin.com/company/pivotal-property-solution -> https://www.linkedin.com/company/thepivotalcompanies",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.thepivotalcompanies.com/about-your-property-gurus"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "thepivotalcompanies.com",
+     "old": "https://www.linkedin.com/company/pivotal-property-solution",
+     "new": "https://www.linkedin.com/company/thepivotalcompanies",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "linkedin, website": 4,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-thepivotalcompanies-com-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}

@@ -1,0 +1,301 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-novapn-com",
+ "label": "cursor-oct16b-b1-find-novapn-com",
+ "started": "2026-10-16T19:47:30Z",
+ "ended": "2026-10-16T19:48:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.142
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:novapn.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/novapn)"
+    }
+   ],
+   "seconds": 15.811
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:novapn.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:novapn.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:novapn.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 19.611
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:novapn.com:ACwAAC0n_KsBBL0Oy0JnzX9Ec6td11022mqBFqk",
+     "reason": "label:not_target",
+     "detail": "Brand Marketing Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:novapn.com:ACwAABAbrmoBdhMdQVoDJPLRzjS6InCaMEVdy2c",
+     "reason": "label:company_mismatch",
+     "detail": "Nova Property Network"
+    },
+    {
+     "id": "li:novapn.com:ACwAABAbrmoBdhMdQVoDJPLRzjS6InCaMEVdy2c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:novapn.com:ACwAAC4HtbABUwIPE_aJ2yTgRO26CweVgtTYXd0",
+     "reason": "label:company_mismatch",
+     "detail": "Nova Property Network"
+    },
+    {
+     "id": "li:novapn.com:ACwAAC4HtbABUwIPE_aJ2yTgRO26CweVgtTYXd0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:novapn.com:ACwAACk-ER0BTB62sIk09Z0MFUvQfdT_kZb4dXk",
+     "reason": "label:company_mismatch",
+     "detail": "Nova Property Network"
+    },
+    {
+     "id": "li:novapn.com:ACwAACk-ER0BTB62sIk09Z0MFUvQfdT_kZb4dXk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:novapn.com:ACwAACLzdksBN77Hnl_eJayKkIvBPhbLkb6cdqg",
+     "reason": "label:company_mismatch",
+     "detail": "Nova Property Network"
+    },
+    {
+     "id": "li:novapn.com:ACwAACLzdksBN77Hnl_eJayKkIvBPhbLkb6cdqg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 3.186
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:novapn.com:ACwAABAbrmoBdhMdQVoDJPLRzjS6InCaMEVdy2c",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABAbrmoBdhMdQVoDJPLRzjS6InCaMEVdy2c -> https://www.linkedin.com/in/jason-thompson-52260a76"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000216,
+  "total_usd": 0.0467,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0467,
+  "usd_per_person": 0.0117
+ },
+ "timings": {
+  "total_seconds": 39.75,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.142,
+   "linkedin": 15.811,
+   "website": 19.611,
+   "extract": 0.0,
+   "label": 3.186,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-novapn-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-novapn-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0467,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 7.6e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "novapn.com",
+    "record_id": "ac650df6-911e-4de1-8a3d-7f282e9e7bc0",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/novapn",
+     "linkedin": "https://www.linkedin.com/company/novapn",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'novapn'; the company page novapn does (homepage not read: 0); repair: exa names the page already tried (https://www.linkedin.com/company/novapn)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-novapn-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

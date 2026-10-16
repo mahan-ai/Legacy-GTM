@@ -1,0 +1,276 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-titanrei-com",
+ "label": "cursor-oct16b-b2-find-titanrei-com",
+ "started": "2026-10-16T19:49:41Z",
+ "ended": "2026-10-16T19:50:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.1
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.447
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:titanrei.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 43.099
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.041
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:titanrei.com:ACwAABlyRCwBhJm_lyCCh14Akd-lfb3uKqmwbbs",
+     "reason": "label:not_target",
+     "detail": "Sales Specialist"
+    },
+    {
+     "id": "li:titanrei.com:ACwAAAeKLiIBjqo70YBBG50tn6BQxsA3k4yLlMI",
+     "reason": "label:not_target",
+     "detail": "Sales & Operations Manager"
+    },
+    {
+     "id": "web:titanrei.com:mike-rich",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:titanrei.com:jenny-smith",
+     "reason": "label:not_target",
+     "detail": "Head Engineer (US)"
+    },
+    {
+     "id": "web:titanrei.com:george-doe",
+     "reason": "label:not_target",
+     "detail": "Head Engineer (CN)"
+    },
+    {
+     "id": "web:titanrei.com:maria-jay",
+     "reason": "label:not_target",
+     "detail": "Head Engineer (AU)"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:titanrei.com:ACwAABhCoxIB6lJGLrlLOFZZmLJAzuCvA5i6ZNE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 5.761
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:titanrei.com:ACwAAANuCQQBM7yFywK664lq49VvbNtFvkXHO2U",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAANuCQQBM7yFywK664lq49VvbNtFvkXHO2U -> https://www.linkedin.com/in/ryanmiller14"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000823,
+  "total_usd": 0.0383,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0383,
+  "usd_per_person": 0.0048
+ },
+ "timings": {
+  "total_seconds": 59.448,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.1,
+   "linkedin": 10.447,
+   "website": 43.099,
+   "extract": 0.041,
+   "label": 5.761,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-titanrei-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-titanrei-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0383,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 8.3e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "titanrei.com",
+    "record_id": "a4540365-f8cd-4e6f-ae17-fecda6d8a3b8",
+    "identity": {
+     "attio_name": "Titan Property Management",
+     "site_name": "Titan Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/titan-property-management",
+     "linkedin": "https://www.linkedin.com/company/titan-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/3056167",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://titanrei.com/",
+     "https://titanrei.com/about-property-management-company-sacramento/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-titanrei-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

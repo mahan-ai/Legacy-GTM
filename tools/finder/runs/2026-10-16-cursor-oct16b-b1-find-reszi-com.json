@@ -1,0 +1,354 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-reszi-com",
+ "label": "cursor-oct16b-b1-find-reszi-com",
+ "started": "2026-10-16T19:47:39Z",
+ "ended": "2026-10-16T19:48:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.66
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:reszi.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/reszi)"
+    }
+   ],
+   "seconds": 13.688
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 46.602
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.012
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:reszi.com:ACwAAFvVgqsBIEp28M0qn7fbfjn5nLVwTHIxMZQ",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "li:reszi.com:ACwAAD7AoWABJW1z4ahxOphKEJJcAmvPNYj0tcs",
+     "reason": "label:not_target",
+     "detail": "Operations Administrator"
+    },
+    {
+     "id": "li:reszi.com:ACwAACdY38wBJkGj0p_Xty8QACTdfXYg9ZiIOZw",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:reszi.com:ACwAADZyL-0BUZPbluxrbqJCR1cNUTkF3O-5WVk",
+     "reason": "label:not_target",
+     "detail": "Reszi Operations Assistant"
+    },
+    {
+     "id": "web:reszi.com:morgan-evans",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:reszi.com:lee-froschheiser",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:reszi.com:michael-caito",
+     "reason": "label:board_or_advisor",
+     "detail": "Advisor"
+    },
+    {
+     "id": "web:reszi.com:jeff-staubach",
+     "reason": "label:board_or_advisor",
+     "detail": "Advisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:reszi.com:ACwAAAlKOMwBAzaJ77Efs4BstAOwHcw5lLN6xp8",
+     "reason": "label:company_mismatch",
+     "detail": "Reszi"
+    },
+    {
+     "id": "li:reszi.com:ACwAAAlKOMwBAzaJ77Efs4BstAOwHcw5lLN6xp8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reszi.com:ACwAADQObJ0B1AY10TB8smo64C7PRWKPFMLiZvw",
+     "reason": "label:company_mismatch",
+     "detail": "Reszi"
+    },
+    {
+     "id": "li:reszi.com:ACwAADQObJ0B1AY10TB8smo64C7PRWKPFMLiZvw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reszi.com:ACwAADSpCV4Br0BtaR8oCz50XMdZU_owccBursw",
+     "reason": "label:company_mismatch",
+     "detail": "Reszi"
+    },
+    {
+     "id": "li:reszi.com:ACwAADSpCV4Br0BtaR8oCz50XMdZU_owccBursw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reszi.com:ACwAAAQ-SDcBHtsiWQQg7QIYPnkYxEMi0CVlCFM",
+     "reason": "label:company_mismatch",
+     "detail": "Reszi"
+    },
+    {
+     "id": "li:reszi.com:ACwAAAQ-SDcBHtsiWQQg7QIYPnkYxEMi0CVlCFM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reszi.com:ACwAABMo6JgB07JHz9tBq9ou95ChOrrUcQtBovQ",
+     "reason": "label:company_mismatch",
+     "detail": "Reszi"
+    },
+    {
+     "id": "li:reszi.com:ACwAABMo6JgB07JHz9tBq9ou95ChOrrUcQtBovQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reszi.com:ACwAADJXQDkB_woWPLUCzW5znUZi5mNszNhMmPk",
+     "reason": "label:company_mismatch",
+     "detail": "Reszi"
+    },
+    {
+     "id": "li:reszi.com:ACwAADJXQDkB_woWPLUCzW5znUZi5mNszNhMmPk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reszi.com:ACwAADIvIBcB--L78XOazJDOodJmUbznLwsYnCM",
+     "reason": "label:company_mismatch",
+     "detail": "Reszi"
+    },
+    {
+     "id": "li:reszi.com:ACwAADIvIBcB--L78XOazJDOodJmUbznLwsYnCM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 12.173
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:reszi.com:tyler-arrington",
+     "reason": "merge:duplicate",
+     "detail": "li:reszi.com:ACwAAAlKOMwBAzaJ77Efs4BstAOwHcw5lLN6xp8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0475,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000662,
+  "total_usd": 0.0552,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0552,
+  "usd_per_person": 0.0055
+ },
+ "timings": {
+  "total_seconds": 73.136,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.66,
+   "linkedin": 13.688,
+   "website": 46.602,
+   "extract": 0.012,
+   "label": 12.173,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-reszi-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-reszi-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0552,
+   "by_kind": {
+    "persona_profile": 0.0475,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000202,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "reszi.com",
+    "record_id": "c2fa4c11-c497-4369-82fe-600f71af6154",
+    "identity": {
+     "attio_name": "Live Reszi",
+     "site_name": "Live Reszi",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/reszi",
+     "linkedin": "https://www.linkedin.com/company/reszi",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/reszi)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.reszi.com/executive-team/"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 6,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-reszi-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

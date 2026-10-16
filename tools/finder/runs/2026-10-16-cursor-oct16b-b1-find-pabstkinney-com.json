@@ -1,0 +1,448 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-pabstkinney-com",
+ "label": "cursor-oct16b-b1-find-pabstkinney-com",
+ "started": "2026-10-16T19:46:34Z",
+ "ended": "2026-10-16T19:48:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.182
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:pabstkinney.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/pabst-kinney-)"
+    }
+   ],
+   "seconds": 19.113
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:pabstkinney.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 54.458
+  },
+  {
+   "name": "extract",
+   "arrived": 20,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "xr:pabstkinney.com:19",
+     "reason": "extract:duplicate",
+     "detail": "Sharon Coughlin / Director of Operations & Property Supervisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:pabstkinney.com:0",
+     "reason": "extract:site_email",
+     "detail": "kristiepabst@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:1",
+     "reason": "extract:site_email",
+     "detail": "itzel.gonzalez@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:2",
+     "reason": "extract:site_email",
+     "detail": "timothy.wittman@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:3",
+     "reason": "extract:site_email",
+     "detail": "alan.nunez@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:4",
+     "reason": "extract:site_email",
+     "detail": "christopher.martinez@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:5",
+     "reason": "extract:site_email",
+     "detail": "sal.chan@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:6",
+     "reason": "extract:site_email",
+     "detail": "ricardo.martinez@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:7",
+     "reason": "extract:site_email",
+     "detail": "kolby.pabst@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:8",
+     "reason": "extract:site_email",
+     "detail": "claudia.gomez@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:9",
+     "reason": "extract:site_email",
+     "detail": "keegan.pabst@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:10",
+     "reason": "extract:site_email",
+     "detail": "veronica.esparza@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:11",
+     "reason": "extract:site_email",
+     "detail": "corrie.brashars@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:12",
+     "reason": "extract:site_email",
+     "detail": "ralph.lopez@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:13",
+     "reason": "extract:site_email",
+     "detail": "terry.goggins@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:14",
+     "reason": "extract:site_email",
+     "detail": "jasmine.carrillo@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:15",
+     "reason": "extract:site_email",
+     "detail": "charlotte.alonzo@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:16",
+     "reason": "extract:site_email",
+     "detail": "yarimar.rivera@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:17",
+     "reason": "extract:site_email",
+     "detail": "greg.kamerer@pabstkinney.com"
+    },
+    {
+     "id": "xr:pabstkinney.com:18",
+     "reason": "extract:site_email",
+     "detail": "sharon.coughlin@pabstkinney.com"
+    }
+   ],
+   "seconds": 0.015
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:pabstkinney.com:ACwAAFh0yZQBKwhK3MFcWmEhC8i1naLLZmG5MAQ",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "web:pabstkinney.com:itzel-gonzalez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pabstkinney.com:tim-wittman",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:pabstkinney.com:alan-nunez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:pabstkinney.com:christopher-martinez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pabstkinney.com:sal-chan",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:pabstkinney.com:ricardo-martinez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:pabstkinney.com:kolby-pabst",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pabstkinney.com:claudia-gomez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pabstkinney.com:keegan-pabst",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pabstkinney.com:veronica-esparza",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:pabstkinney.com:corrie-brashars",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pabstkinney.com:ralph-lopez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pabstkinney.com:terry-goggins",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:pabstkinney.com:jasmine-carrillo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pabstkinney.com:charlotte-alonzo",
+     "reason": "label:title_noise",
+     "detail": "Assistant to the Director of Operations"
+    },
+    {
+     "id": "web:pabstkinney.com:yarimar-rivera",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:pabstkinney.com:greg-kamerer",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pabstkinney.com:ACwAAAatpQ4BvsdtI4mNZYzQuq-6ZI-AXoyOJ7E",
+     "reason": "label:company_mismatch",
+     "detail": "Pabst, Kinney & Associates, Inc."
+    },
+    {
+     "id": "li:pabstkinney.com:ACwAAAatpQ4BvsdtI4mNZYzQuq-6ZI-AXoyOJ7E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:pabstkinney.com:kristie-kinneypabst",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 15.9
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.014,
+  "llm_usd": 0.001076,
+  "total_usd": 0.0401,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0401,
+  "usd_per_person": 0.0134
+ },
+ "timings": {
+  "total_seconds": 89.668,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.182,
+   "linkedin": 19.113,
+   "website": 54.458,
+   "extract": 0.015,
+   "label": 15.9,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-pabstkinney-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-pabstkinney-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-pabstkinney-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0401,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.00028,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pabstkinney.com",
+    "record_id": "f44803a3-e4a2-42e5-84a7-8650c5b7b825",
+    "identity": {
+     "attio_name": "Pabst Kinney and Associates, Inc.",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pabst-kinney-&-associates-inc.",
+     "linkedin": "https://www.linkedin.com/company/pabst-kinney-&-associates-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/pabst-kinney-)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://pabstkinney.com/our-supervisors/",
+     "https://pabstkinney.com/owner-bios/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-pabstkinney-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

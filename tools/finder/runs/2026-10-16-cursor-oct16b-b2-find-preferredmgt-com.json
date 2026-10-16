@@ -1,0 +1,291 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-preferredmgt-com",
+ "label": "cursor-oct16b-b2-find-preferredmgt-com",
+ "started": "2026-10-16T19:49:44Z",
+ "ended": "2026-10-16T19:50:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.833
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:preferredmgt.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/preferred-management-services-aamc)"
+    }
+   ],
+   "seconds": 18.583
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:preferredmgt.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:preferredmgt.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 30.162
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:preferredmgt.com:mark-moody",
+     "reason": "label:not_current",
+     "detail": "In Memoriam / 1964-2023CMCA\u00ae, AMS\u00ae, PCAM\u00ae | Co-Founder"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:preferredmgt.com:ACwAAD6BVDwBrGszYkVPqro2ri52T3yYIqFv25U",
+     "reason": "label:company_mismatch",
+     "detail": "Preferred Management Services AAMC"
+    },
+    {
+     "id": "li:preferredmgt.com:ACwAAD6BVDwBrGszYkVPqro2ri52T3yYIqFv25U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:preferredmgt.com:ACwAAArJys4BPpkvt9-Gfj3Ll4mhVkOT6ed_xgE",
+     "reason": "label:company_mismatch",
+     "detail": "Preferred Management Services, AAMC"
+    },
+    {
+     "id": "li:preferredmgt.com:ACwAAArJys4BPpkvt9-Gfj3Ll4mhVkOT6ed_xgE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:preferredmgt.com:ACwAAAybUVsBvEx9Aw7IgNqcHL9WG0VBVkKpcdQ",
+     "reason": "label:company_mismatch",
+     "detail": "Preferred Management Services AAMC"
+    },
+    {
+     "id": "li:preferredmgt.com:ACwAAAybUVsBvEx9Aw7IgNqcHL9WG0VBVkKpcdQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:preferredmgt.com:patti-tinemoody",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.384
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:preferredmgt.com:patti-tinemoody",
+     "reason": "merge:duplicate",
+     "detail": "li:preferredmgt.com:ACwAAAybUVsBvEx9Aw7IgNqcHL9WG0VBVkKpcdQ"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000635,
+  "total_usd": 0.0421,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0421,
+  "usd_per_person": 0.014
+ },
+ "timings": {
+  "total_seconds": 59.968,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.833,
+   "linkedin": 18.583,
+   "website": 30.162,
+   "extract": 0.006,
+   "label": 10.384,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-preferredmgt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-preferredmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0421,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000208,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "preferredmgt.com",
+    "record_id": "c8e37f08-3bc1-43db-95d9-9457d558cfb0",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Account Inactive",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/preferred-management-services-aamc",
+     "linkedin": "https://www.linkedin.com/company/preferred-management-services-aamc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'preferredmgt'; the company page preferred-management-services-aamc does; repair: exa names the page already tried (https://www.linkedin.com/company/preferred-management-services-aamc)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.preferredmgt.com/about-us"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-preferredmgt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

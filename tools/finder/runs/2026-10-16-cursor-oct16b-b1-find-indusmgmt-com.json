@@ -1,0 +1,385 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-indusmgmt-com",
+ "label": "cursor-oct16b-b1-find-indusmgmt-com",
+ "started": "2026-10-16T19:46:34Z",
+ "ended": "2026-10-16T19:47:49Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.381
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.506
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:indusmgmt.com",
+     "reason": "website:redirected",
+     "detail": "induscommunities.com"
+    }
+   ],
+   "seconds": 37.471
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:indusmgmt.com:ACwAACytR1gBeBok-lbQruWFHwelO0fgaShJQLo",
+     "reason": "label:not_target",
+     "detail": "Area Training & Marketing Manager"
+    },
+    {
+     "id": "li:indusmgmt.com:ACwAADIUejcB9SGMeK_kkduNXeAjaYSRvUHgM3E",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:indusmgmt.com:ACwAAEcPn5EBsuQADTruaHGottEBYq-9P7-Dxx8",
+     "reason": "label:not_target",
+     "detail": "Data & Operations Analyst"
+    },
+    {
+     "id": "li:indusmgmt.com:ACwAACWHiGcBtIdU_sr2MKb-gQETzrfX2kQ3SVw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:indusmgmt.com:ACwAACW4zYQB0y-81q8dEGSi8eQEPLCwxQVjlbc",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:indusmgmt.com:sweta-parikh",
+     "reason": "label:not_target",
+     "detail": "Director of Finance and Investor Management"
+    },
+    {
+     "id": "web:indusmgmt.com:michael-harger",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing & Digital Communications"
+    },
+    {
+     "id": "web:indusmgmt.com:hiral-roypatel",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:indusmgmt.com:ajay-gupta",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:indusmgmt.com:ginia-warren",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "web:indusmgmt.com:matt-leblanc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:indusmgmt.com:john-ritz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:indusmgmt.com:shail-shah",
+     "reason": "label:not_target",
+     "detail": "Director of Technology"
+    },
+    {
+     "id": "web:indusmgmt.com:shilpa-shah",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:indusmgmt.com:tanner-nguyen",
+     "reason": "label:not_target",
+     "detail": "Data & Operations Analyst"
+    },
+    {
+     "id": "web:indusmgmt.com:andres-morenoortiz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:indusmgmt.com:karla-flores",
+     "reason": "label:not_target",
+     "detail": "Human Resources Generalist"
+    },
+    {
+     "id": "web:indusmgmt.com:maritza-chevez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:indusmgmt.com:tanya-thornton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:indusmgmt.com:vandana-mahale",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:indusmgmt.com:ACwAAAH2jPEBoZd1Q39nqjk3xMwK6Qdhv0x9kR0",
+     "reason": "label:company_mismatch",
+     "detail": "Indus Management Group"
+    },
+    {
+     "id": "li:indusmgmt.com:ACwAAAH2jPEBoZd1Q39nqjk3xMwK6Qdhv0x9kR0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:indusmgmt.com:ACwAAAAZxKkBmJrFMyc0NnrMT8rk5X9kYincxJk",
+     "reason": "label:company_mismatch",
+     "detail": "Indus Management Group"
+    },
+    {
+     "id": "li:indusmgmt.com:ACwAAAAZxKkBmJrFMyc0NnrMT8rk5X9kYincxJk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:indusmgmt.com:ACwAACWHiGcBtIdU_sr2MKb-gQETzrfX2kQ3SVw",
+     "reason": "label:company_mismatch",
+     "detail": "eDesi.com"
+    },
+    {
+     "id": "li:indusmgmt.com:ACwAADJ2magBO1teND--STR4NZorcsZUzvQRpAE",
+     "reason": "label:company_mismatch",
+     "detail": "Indus Management"
+    },
+    {
+     "id": "li:indusmgmt.com:ACwAADJ2magBO1teND--STR4NZorcsZUzvQRpAE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:indusmgmt.com:ACwAAAEZFHQB2CF4POdJIqsZOgB_cTV2QVNjd6s",
+     "reason": "label:company_mismatch",
+     "detail": "Indus Management Group"
+    },
+    {
+     "id": "li:indusmgmt.com:ACwAAAEZFHQB2CF4POdJIqsZOgB_cTV2QVNjd6s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.673
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:indusmgmt.com:manu-gupta",
+     "reason": "merge:duplicate",
+     "detail": "li:indusmgmt.com:ACwAAAL7u1MB7q0ucSWaIkE-CIsTcrJzdwPq6Gk"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000887,
+  "total_usd": 0.0709,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.0709,
+  "usd_per_person": 0.0047
+ },
+ "timings": {
+  "total_seconds": 71.038,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.381,
+   "linkedin": 10.506,
+   "website": 37.471,
+   "extract": 0.007,
+   "label": 22.673,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-indusmgmt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-indusmgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0709,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000353,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "indusmgmt.com",
+    "record_id": "2ac62e06-a60d-4958-8317-11fa172482c5",
+    "identity": {
+     "attio_name": "Indus Communities",
+     "site_name": "Indus Communities",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/indus-management-group",
+     "linkedin": "https://www.linkedin.com/company/indus-management-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 20
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.induscommunities.com/management"
+    ],
+    "people_found": 15,
+    "people_banked": 15,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 3,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 15,
+   "banked": 15,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 3,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 14
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-indusmgmt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

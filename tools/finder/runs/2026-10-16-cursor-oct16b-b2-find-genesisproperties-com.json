@@ -1,0 +1,333 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-genesisproperties-com",
+ "label": "cursor-oct16b-b2-find-genesisproperties-com",
+ "started": "2026-10-16T19:48:41Z",
+ "ended": "2026-10-16T19:49:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.364
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.435
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.239
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.02
+  },
+  {
+   "name": "label",
+   "arrived": 30,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:genesisproperties.com:ACwAAC7oUcsB74L3EBIX6bDqlqOTP2azuBUPSS4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:genesisproperties.com:ACwAAD0i8f8BNe4eE6XHuLpS1dbUcAHp6aGIwuA",
+     "reason": "label:not_target",
+     "detail": "Marketing Strategy & Community Engagement Manager"
+    },
+    {
+     "id": "li:genesisproperties.com:ACwAAAmBv3UBG4pkVgrbIrdqaatEWBIG7lFR-oU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:genesisproperties.com:ACwAAAdc9o0B0Bzf5wR2M1XWX1CkGsN8iDCOa7s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:genesisproperties.com:ACwAAARrG9ABFQx2auMQtZoWx6bulC8592QzB2g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:genesisproperties.com:melissa-meloni",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:genesisproperties.com:jessica-stevenson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:genesisproperties.com:dwayne-coates",
+     "reason": "label:not_target",
+     "detail": "Head of Facilities & Capital"
+    },
+    {
+     "id": "web:genesisproperties.com:monica-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:genesisproperties.com:revia-lopez",
+     "reason": "label:not_target",
+     "detail": "Sr. Property Manager"
+    },
+    {
+     "id": "web:genesisproperties.com:michele-burroughs",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:genesisproperties.com:ACwAAAmBv3UBG4pkVgrbIrdqaatEWBIG7lFR-oU",
+     "reason": "label:company_mismatch",
+     "detail": "Genesis 360 LLC"
+    },
+    {
+     "id": "li:genesisproperties.com:ACwAAAD3LAgBSz2FvHuZFm8GfiEygLr5O-w2NCU",
+     "reason": "label:company_mismatch",
+     "detail": "Genesis Properties of N FL Inc."
+    },
+    {
+     "id": "li:genesisproperties.com:ACwAAAD3LAgBSz2FvHuZFm8GfiEygLr5O-w2NCU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:genesisproperties.com:ACwAAAEqYL4BgHfteLM-eTg5BTuU9QLEmdYsEC0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:genesisproperties.com:ACwAABGP30MBWMfnJ6hteRo_6sDbIuMbYuHV8GA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:genesisproperties.com:ACwAAARrG9ABFQx2auMQtZoWx6bulC8592QzB2g",
+     "reason": "label:company_mismatch",
+     "detail": "Genesis Properties Group, Inc."
+    },
+    {
+     "id": "li:genesisproperties.com:ACwAAAfb5p4BmXUFPVS1XqArpKkxs9C-If02CZ4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 30.233
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "web:genesisproperties.com:ed-solarz",
+     "reason": "merge:duplicate",
+     "detail": "li:genesisproperties.com:ACwAAAfWNcQBF-g1IsWuUEFRUN6w9R7vtrPF29k"
+    },
+    {
+     "id": "web:genesisproperties.com:laura-hopson",
+     "reason": "merge:duplicate",
+     "detail": "li:genesisproperties.com:ACwAAAImgjgBfRpzhDSoSJ0W-oaSfcEiO0-UcWc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:genesisproperties.com:ACwAAAfWNcQBF-g1IsWuUEFRUN6w9R7vtrPF29k",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAfWNcQBF-g1IsWuUEFRUN6w9R7vtrPF29k -> https://www.linkedin.com/in/ed-solarz-45804738"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.075,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000881,
+  "total_usd": 0.0759,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.0759,
+  "usd_per_person": 0.0045
+ },
+ "timings": {
+  "total_seconds": 71.292,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.364,
+   "linkedin": 15.435,
+   "website": 25.239,
+   "extract": 0.02,
+   "label": 30.233,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-genesisproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-genesisproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0759,
+   "by_kind": {
+    "persona_profile": 0.075,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000456,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "genesisproperties.com",
+    "record_id": "ba523267-f3f6-459b-b400-dc43a696fb3d",
+    "identity": {
+     "attio_name": "Genesis Properties",
+     "site_name": "Genesis Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/genesis-properties",
+     "linkedin": "https://www.linkedin.com/company/genesis-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 22
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.genesisproperties.com/about"
+    ],
+    "people_found": 17,
+    "people_banked": 17,
+    "by_persona": {
+     "C-suite": 10,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 17,
+   "banked": 17,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 10,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 15,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-genesisproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

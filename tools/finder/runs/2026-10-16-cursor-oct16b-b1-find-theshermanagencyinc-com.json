@@ -1,0 +1,297 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-theshermanagencyinc-com",
+ "label": "cursor-oct16b-b1-find-theshermanagencyinc-com",
+ "started": "2026-10-16T19:47:46Z",
+ "ended": "2026-10-16T19:48:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.333
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.885
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:theshermanagencyinc.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 26.611
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:theshermanagencyinc.com:0",
+     "reason": "extract:site_email",
+     "detail": "hal@theshermanagencyinc.com"
+    },
+    {
+     "id": "xr:theshermanagencyinc.com:1",
+     "reason": "extract:site_email",
+     "detail": "laurie@theshermanagencyinc.com"
+    },
+    {
+     "id": "xr:theshermanagencyinc.com:2",
+     "reason": "extract:site_email",
+     "detail": "josh@theshermanagencyinc.com"
+    },
+    {
+     "id": "xr:theshermanagencyinc.com:3",
+     "reason": "extract:site_email",
+     "detail": "jeremy@theshermanagencyinc.com"
+    }
+   ],
+   "seconds": 0.029
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:theshermanagencyinc.com:ACwAAAbEzbQB4jl0kA7u462wmfTsXC7m6wI-grI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:theshermanagencyinc.com:ACwAAAUAiwYBhWUyqFt1FqclF9eRP7XdsTbS4mM",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "li:theshermanagencyinc.com:ACwAAAOL90sBTBS9UoTmAy7qTOt1PsNCnZ7LwBc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:theshermanagencyinc.com:ACwAAASAqAABFYNkMDHKdLRJqrhDZ2HoLXNxRfA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theshermanagencyinc.com:josh-snyder",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theshermanagencyinc.com:jeremy-naiman",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 18.316
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:theshermanagencyinc.com:hal-naiman",
+     "reason": "merge:duplicate",
+     "detail": "li:theshermanagencyinc.com:ACwAAAIjb1YBvR2KwRXEVVFHCx-pePwe8RPGafE"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:theshermanagencyinc.com:laurie-hodges",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/laurie-hodges-94613124"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000782,
+  "total_usd": 0.0383,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0383,
+  "usd_per_person": 0.0096
+ },
+ "timings": {
+  "total_seconds": 53.174,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.333,
+   "linkedin": 7.885,
+   "website": 26.611,
+   "extract": 0.029,
+   "label": 18.316,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-theshermanagencyinc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-theshermanagencyinc-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-theshermanagencyinc-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0383,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000248,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "theshermanagencyinc.com",
+    "record_id": "d89a60ac-b2cc-43b5-b297-a3d74b94c7cb",
+    "identity": {
+     "attio_name": "The Sherman Agency",
+     "site_name": "The Sherman Agency",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-sherman-agency-inc.",
+     "linkedin": "https://www.linkedin.com/company/the-sherman-agency-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/the-sherman-agency-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.theshermanagencyinc.com/about-us/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-theshermanagencyinc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,680 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-rentpure-com",
+ "label": "cursor-oct16b-b1-find-rentpure-com",
+ "started": "2026-10-16T19:46:34Z",
+ "ended": "2026-10-16T19:49:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.182
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 75.774
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rentpure.com",
+     "reason": "website:redirected",
+     "detail": "purepm.co"
+    },
+    {
+     "id": "site:rentpure.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 36.566
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.051
+  },
+  {
+   "name": "label",
+   "arrived": 89,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:rentpure.com:ACwAAAABSCcBLzszYgf_ty4ptURWHZv8O5mrsIY",
+     "reason": "label:not_target",
+     "detail": "Vice President Marketing"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAziNzkByoicpqqYLUOxcxsvCJy_qGYo3bU",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing Operations"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAJEZ_cBGZVvinydw2JykcE1rmRmSGvI3kg",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAp5WW4BootmThG55rpkI0r-NhaYb43sQK0",
+     "reason": "label:title_noise",
+     "detail": "VP Acquisitions & Partner Relations"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABL3PQ8BoJytETFizvRa0aOAF8OHA6xx1aQ",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAA2zG5gBhxBjuyHJUk7ag6x62rg3Cy4hK5w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAB6_1qwBWOei1J_C5MBLNZzFgqqOAbJElWc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAJ0FI8BXlaG31WPLXqSn3yd7mvFHD7vP4w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAFcu2k0Baskoz9F7SjlTzixBABgGVdHEjfI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAA52_sEBSNU-F4VhfwxzoUt5MnYV7sP0dXU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAD3UjkBcY0hxUPKeDnl7xTMz2eyoYXNkuU",
+     "reason": "label:not_target",
+     "detail": "Director Acquisitions and Operations PURE Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAWtNswBLiYC8hyr48pop82SN9pTZN-ybSA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABNUmAUBC4ctXVRK9TDFIzIMwPg6ieqxJOg",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAGasQ4BkSlBj0G8FWxoYqHtkUPnuzauvyw",
+     "reason": "label:not_target",
+     "detail": "Vice President Corporate Development"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAC6HfckBiIBNljsW3dT8MT_nD1EhK9Wti_w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAACZBHoBU7hFuqjCQD_R2x0fsbUYdlwNWH4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABs5-rwBmNKClI6TKLfhh9U-QPRjigxdQ1M",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAN_XxcBwPM6paW1fbzzIPBLg7BHcdJ_WkE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAADFSck4BHF4qQ2bHoSLcTDMMMj6QAN4_y5s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAKvECoBGMJPyHHtlfpeyyrgj0UOMO7Q2EA",
+     "reason": "label:not_target",
+     "detail": "Vice President Information Technology"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAACcGUB0liypt8ESte24fD_D1qTNPsnpQA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAB6Gw_kBkZfoP_72paVXD7Gy9thTs59eCDg",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAQyJTABOhxPodUSbgcuh_FAQzBfWUvib5U",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAQADy4BKzSTaNI_CZZAMKK4heTx1_U774I",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAGPv9kBmspefFfbxMDiXgchty05URMoS1Q",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAdrVM4BBeUHxS103SP-U87gE8gpOQLekzo",
+     "reason": "label:not_target",
+     "detail": "Information Technology Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAArRZmEB3VwFzNJzVrga6sJa4obXMEDWoPU",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAbO_6QBocKNETpm3mAtIXxohctgg66n6ZM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAN2gecB1aFxUbq0omddzHBFv-xo5W0aALQ",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Client Advisor - Residential Investments & Property Management at PURE Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAACaIOc0Bcztvi8fzwNB7jEFgCuCmni7w9qg",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAACAEl0UB9KnOJphgc_dIUqT6dY1CBVmFM30",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAGIa1QBX4gksOMlAVMDBlXfGCD7gLmFn5E",
+     "reason": "label:not_target",
+     "detail": "Brokerage & Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAnakXEBoyGhtgIMLa46peOmrwtO_o1KWG8",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAD7CNfkB2BZkzUix0Ir5fk9dIv_Pl7_8lRE",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABcODmYBuAWvTYYSrlzEeRjVSEzkyQKb-qc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAA_LNwkBEUDhr1ZMQc-D7b0068ndiTVSK2g",
+     "reason": "label:not_target",
+     "detail": "Principal Engineer"
+    },
+    {
+     "id": "li:rentpure.com:ACwAACjubWQBcPZjXRZPgkkt2HoqZaLcgxCIPow",
+     "reason": "label:not_target",
+     "detail": "Operations Manager with PURE HomeRiver Group Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAADwlsrcBZIzzX5YS1uypKtipwOpT7FfPduY",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAL0eTYBrjdZ8UbHuCPlqnVnyoPjgMimevE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABW3SsEBnQA0sk9SfBen8oLltypI5M0atTk",
+     "reason": "label:not_target",
+     "detail": "Propety Management Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABqlrwEBcJ0xCzN-AGllpoSweLm4Gbv4zmo",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABUD9c4BnPaQ1J38nld_ECRAAEi94toOdHU",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAA8w5C8BFcegWJU2nogcRYV8Ftkyg6R0QPs",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABNqQOsBSMEJEHhsarxfJ_eP_XVaJ-S2hdY",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAABmz1kBrcMuauk7HICJHjQuP5-9NYIg8Is",
+     "reason": "label:not_target",
+     "detail": "Regional Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAClJwdABYmHbnBJSahq-RE7OCboxTe_FWhw",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAADqQWxEBcDYFvv5bzuZjIsNFnXLdtYfnLQc",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAC1kbsoBLVK6Z8XrpzNpumkvxPfN-T0i_js",
+     "reason": "label:not_target",
+     "detail": "Twin Cities Operations Manager - PURE Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAADD2vCQBMK-PtLTFprfEHCiVJcymOeAMDQg",
+     "reason": "label:not_target",
+     "detail": "Marketing Content Manager with PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABKDxWoBtbX82xZ_j3ALwYgQFNWS-NhjEAY",
+     "reason": "label:not_target",
+     "detail": "Portfolio Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAABs2J8BUxhllhrTvMXpy7rIr_oBMR0u-LY",
+     "reason": "label:not_target",
+     "detail": "Real Estate Portfolio Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAEXgTlkBoOz1Gdth2D9byHTnoDBy3GYKoMI",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABozm6gBodUtF44FVRlpJO3Ts99sVyrAB60",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABJCalsBUvKL0zBGpf8maR-AQ2vQLb2v1CA",
+     "reason": "label:not_target",
+     "detail": "Sales Consultant"
+    },
+    {
+     "id": "li:rentpure.com:ACwAACSumT0B3bqO6P42V-qqAVWQ3RVNUNNWh9M",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator "
+    },
+    {
+     "id": "li:rentpure.com:ACwAAEHljiwBRFEcGVBrfNYjLtx2_lG300BGKGw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAADg4Sf0BntJeBHzGOY6COWSMTXrWTNoxQOg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABzgypABflUdpMgacaSX0MpT6f7jfMiWfIg",
+     "reason": "label:not_target",
+     "detail": "Operations Staff Accountant"
+    },
+    {
+     "id": "li:rentpure.com:ACwAADzXV-UB0aFw31P2MMvFMt3W1_bQxLf33n0",
+     "reason": "label:not_target",
+     "detail": "Sales Operations Analyst"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAEDnPG8BFGk3PMI8dLevEock5j_GYPMWcUk",
+     "reason": "label:title_noise",
+     "detail": "Partner Relations Coordinator"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAG0qr68BgygBhz1xBDlN8Ewl0VaBgzCAUQ8",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAC6zP-gB6DryHEVldSWsEW4loS20N0WGYfA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAEv0BGIBmhEvr-DCwLDL5CapxwpgUGeVJcM",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAE5d5usBJBBcVO4qEGFwMzWmZjuzEgeryZA",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAASb0LEBDcDGoVc0AvWi_Wb_OiTaBzZ7LZY",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAESOaLoBtD4y2dZJnCApA9TN32kVYf-qaAM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAADydD70BSAI4EAfrh4jqYZax0tt5E1ABJgk",
+     "reason": "label:not_target",
+     "detail": "Directo of Operations Accounting"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAEdz3pgBLzbynQgwEXJm6hTB8HqdRK2MU1I",
+     "reason": "label:not_target",
+     "detail": "Marketing Intern, Data & Sales Operations"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAGrY82QBEQTtZp2DP412uwP5IV6rIBbz6mQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAaY2fsBppjKQPnakzHR6z9H-DBSx7hQWr4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpure.com:ACwAADiPhfsBMzmN27rDCU0uFlwADLH0GJf1jSA",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAFiXuDgBRva9YBbiyygjCcErFbhv7hTB21k",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAFmtwBkBcMpymcbNZdJntJjT_rDJ18PYP9A",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:rentpure.com:ACwAACiFYdgBAQU0nCYKaLcLre0Dc_2NOi2bsuY",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentpure.com:ACwAAACbAUoB4MMBMNEDCs23-yKSi-Dta1xrggA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAA2zG5gBhxBjuyHJUk7ag6x62rg3Cy4hK5w",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAB6_1qwBWOei1J_C5MBLNZzFgqqOAbJElWc",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAJ0FI8BXlaG31WPLXqSn3yd7mvFHD7vP4w",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAFcu2k0Baskoz9F7SjlTzixBABgGVdHEjfI",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAWtNswBLiYC8hyr48pop82SN9pTZN-ybSA",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAADFSck4BHF4qQ2bHoSLcTDMMMj6QAN4_y5s",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAACcGUB0liypt8ESte24fD_D1qTNPsnpQA",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAAJpdn4Bm5vOCjN2UBITdqLsyiPrQ2AOihI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentpure.com:ACwAABozm6gBodUtF44FVRlpJO3Ts99sVyrAB60",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "li:rentpure.com:ACwAAC6zP-gB6DryHEVldSWsEW4loS20N0WGYfA",
+     "reason": "label:company_mismatch",
+     "detail": "PURE HomeRiver Property Management"
+    },
+    {
+     "id": "web:rentpure.com:doug-dale",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 33.914
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:rentpure.com:michael-catalano",
+     "reason": "merge:duplicate",
+     "detail": "li:rentpure.com:ACwAAACbAUoB4MMBMNEDCs23-yKSi-Dta1xrggA"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.2325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001218,
+  "total_usd": 0.2337,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.2337,
+  "usd_per_person": 0.0167
+ },
+ "timings": {
+  "total_seconds": 146.488,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.182,
+   "linkedin": 75.774,
+   "website": 36.566,
+   "extract": 0.051,
+   "label": 33.914,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-rentpure-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-rentpure-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.2337,
+   "by_kind": {
+    "persona_profile": 0.2325,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 25,
+    "distinct_rows": 25,
+    "batches": 1,
+    "answered": 25,
+    "retried": 0,
+    "usd": 0.000543,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rentpure.com",
+    "record_id": "8ee342f4-edbd-478a-8229-9082f2bf6b7c",
+    "identity": {
+     "attio_name": "PURE Property Management Company",
+     "site_name": "PURE Property Management Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/purepropertymanagement",
+     "linkedin": "https://www.linkedin.com/company/purepropertymanagement",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 85
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://purepm.co/"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 1,
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-rentpure-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

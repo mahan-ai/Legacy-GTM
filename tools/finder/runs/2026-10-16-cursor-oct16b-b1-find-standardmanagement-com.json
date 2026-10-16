@@ -1,0 +1,399 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-standardmanagement-com",
+ "label": "cursor-oct16b-b1-find-standardmanagement-com",
+ "started": "2026-10-16T19:46:34Z",
+ "ended": "2026-10-16T19:47:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.61
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.445
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.511
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.017
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:standardmanagement.com:ACwAAATPgjEBKIupgihvIXhxlpFCtTpoEghGz4I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAABx4B8BAcnp7QZmAvXjHdKbmdVzXIbAYmY",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Investments"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAADAWXXwBAJCWqxIZD3nfs5T07M7IbGl_vEE",
+     "reason": "label:not_target",
+     "detail": "Property Manager | Residential Operations & P&L Leader"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAAgRROcBN-WlMp-hsuzY9CV08kT_TJhj2FQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAFntlv0B7THict5RXyJb0k4wL2KVZMbH56k",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "web:standardmanagement.com:samuel-freshman",
+     "reason": "label:not_current",
+     "detail": "Founder, In Memoriam 1932\u20132026"
+    },
+    {
+     "id": "web:standardmanagement.com:sabina-mulla",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:standardmanagement.com:sandy-schmid",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Investments and Commercial Operations"
+    },
+    {
+     "id": "web:standardmanagement.com:bill-schumann",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:standardmanagement.com:ted-soo",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:standardmanagement.com:ACwAAAFVt7EB5jBYmIs550u3y0d0yoILxLq4Im4",
+     "reason": "label:company_mismatch",
+     "detail": "Standard Management Company"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAAFVt7EB5jBYmIs550u3y0d0yoILxLq4Im4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAAzTeJMBUgVUj3BsKNXODf9pUy5bBU9CaKg",
+     "reason": "label:company_mismatch",
+     "detail": "Standard Management Company"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAAzTeJMBUgVUj3BsKNXODf9pUy5bBU9CaKg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAAkgJOIBnkMbjtYjQa4r21JH3Rf3kQxGhcI",
+     "reason": "label:company_mismatch",
+     "detail": "Standard Management Company"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAAkgJOIBnkMbjtYjQa4r21JH3Rf3kQxGhcI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAADyJGh0BAwx8hbPTtWvMDfvaHDw6w-rdVsc",
+     "reason": "label:company_mismatch",
+     "detail": "Standard Management Company"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAADyJGh0BAwx8hbPTtWvMDfvaHDw6w-rdVsc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAADmXbJ4Bh0YOabLU-a_XoNwUS6hquJwQLwY",
+     "reason": "label:company_mismatch",
+     "detail": "Standard Management Company"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAADmXbJ4Bh0YOabLU-a_XoNwUS6hquJwQLwY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAAgRROcBN-WlMp-hsuzY9CV08kT_TJhj2FQ",
+     "reason": "label:company_mismatch",
+     "detail": "Central Maine Redevelopment Company"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAADoYfwB9QSyhJZkVMTUd1QlnQrL_6Bbx7E",
+     "reason": "label:company_mismatch",
+     "detail": "Standard Management Company"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAADoYfwB9QSyhJZkVMTUd1QlnQrL_6Bbx7E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAA6YSm4BlqUdbtHXsnPLtS3DpNlrwGyBnCU",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAEZ-cUQBI42SaQzrFGZe84pddsm0woqLPHI",
+     "reason": "label:company_mismatch",
+     "detail": "Standard Management Company"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAAEZ-cUQBI42SaQzrFGZe84pddsm0woqLPHI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAACqaCmkBSBilwi-RJNE4OJqtKMe4sL-vb-I",
+     "reason": "label:company_mismatch",
+     "detail": "Standard Management Company"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAACqaCmkBSBilwi-RJNE4OJqtKMe4sL-vb-I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAADiIH_4BHTuSMVa-MuRFrNO3jat5vd1LLSk",
+     "reason": "label:company_mismatch",
+     "detail": "Standard Management Company"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAADiIH_4BHTuSMVa-MuRFrNO3jat5vd1LLSk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAABNe35QBr0SyLOlJgm6jKi2ei0ewyclvcEE",
+     "reason": "label:company_mismatch",
+     "detail": "Standard Company."
+    },
+    {
+     "id": "li:standardmanagement.com:ACwAABNe35QBr0SyLOlJgm6jKi2ei0ewyclvcEE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.332
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:standardmanagement.com:michael-treiman",
+     "reason": "merge:duplicate",
+     "detail": "li:standardmanagement.com:ACwAAAFVt7EB5jBYmIs550u3y0d0yoILxLq4Im4"
+    },
+    {
+     "id": "web:standardmanagement.com:brandon-taga",
+     "reason": "merge:duplicate",
+     "detail": "li:standardmanagement.com:ACwAAABBPb4Bg8wTGyDxLqFgkrWw2cxbrN5QUsQ"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0625,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000936,
+  "total_usd": 0.0634,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0634,
+  "usd_per_person": 0.0053
+ },
+ "timings": {
+  "total_seconds": 67.915,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.61,
+   "linkedin": 10.445,
+   "website": 36.511,
+   "extract": 0.017,
+   "label": 20.332,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-standardmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-standardmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0634,
+   "by_kind": {
+    "persona_profile": 0.0625,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000413,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "standardmanagement.com",
+    "record_id": "e3b88278-31d3-49c8-95f3-e69a6dbcbb77",
+    "identity": {
+     "attio_name": "Standard Asset Management & Investments",
+     "site_name": "Standard Asset Management & Investments",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/standard-management-company",
+     "linkedin": "https://www.linkedin.com/company/standard-management-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "http://www.standardmanagement.com/about/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 1,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 1,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 10,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-standardmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

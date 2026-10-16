@@ -1,0 +1,414 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-rhmrealestategroup-com",
+ "label": "cursor-oct16b-b1-find-rhmrealestategroup-com",
+ "started": "2026-10-16T19:46:34Z",
+ "ended": "2026-10-16T19:48:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.37
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.068
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 63.709
+  },
+  {
+   "name": "extract",
+   "arrived": 27,
+   "passed": 26,
+   "stopped": [
+    {
+     "id": "xr:rhmrealestategroup.com:25",
+     "reason": "extract:duplicate",
+     "detail": "Andrew Iarussi / President, Noble General Contractors"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.058
+  },
+  {
+   "name": "label",
+   "arrived": 40,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:rhmrealestategroup.com:ACwAAAVJLhIBBaQdWrTVzTxYvF83x3jHGDSsc6M",
+     "reason": "label:not_target",
+     "detail": "Vice President, Head of Acquisitions & Development"
+    },
+    {
+     "id": "li:rhmrealestategroup.com:ACwAABIKo08BkIkwuU8jnipl-fExI5O-jgdmi-o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rhmrealestategroup.com:ACwAAAoyRsQBlO225KenrzugCpvoqZWBiUY_uVk",
+     "reason": "label:not_target",
+     "detail": "Service Coordinator"
+    },
+    {
+     "id": "li:rhmrealestategroup.com:ACwAAAA1gN4BnNFhavA_XYKxw0S-PA6LZmMzPdM",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:andrew-iarussi",
+     "reason": "label:not_target",
+     "detail": "VP, Head of Acquisitions & Development"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:rick-shultz",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:colleen-stasik",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:dave-konopka",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:freda-buzogany",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:zach-service",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:julie-downey",
+     "reason": "label:not_target",
+     "detail": "Commercial Regional Manager"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:nichole-goscinski",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:anna-miller",
+     "reason": "label:not_target",
+     "detail": "Marketing Coordinator"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:ginny-brickner",
+     "reason": "label:not_target",
+     "detail": "Strategy & Operations Manager, Affordable"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:mary-ellengardner",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:tiffany-alexander",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:kim-thomas",
+     "reason": "label:not_target",
+     "detail": "Compliance Director"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:steve-freireich",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:debbie-greig",
+     "reason": "label:not_target",
+     "detail": "Finance Director"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:amy-gasper",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:tyler-higham",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:patti-lucia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:ed-zirzow",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:mark-peters",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:patrick-hanke",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:thomas-petitt",
+     "reason": "label:not_target",
+     "detail": "Director of Construction Services"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rhmrealestategroup.com:ACwAAAGYyZMB878v-uUGqbdx9MFOughir8xnbj0",
+     "reason": "label:company_mismatch",
+     "detail": "RHM Real Estate"
+    },
+    {
+     "id": "li:rhmrealestategroup.com:ACwAAAGYyZMB878v-uUGqbdx9MFOughir8xnbj0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rhmrealestategroup.com:ACwAABJl2oIBhjYCBIq9P8uWiJM4oNPKkVGGsps",
+     "reason": "label:company_mismatch",
+     "detail": "RHM Real Estate LLC"
+    },
+    {
+     "id": "li:rhmrealestategroup.com:ACwAABJl2oIBhjYCBIq9P8uWiJM4oNPKkVGGsps",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.208
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:rhmrealestategroup.com:john-joyce",
+     "reason": "merge:duplicate",
+     "detail": "li:rhmrealestategroup.com:ACwAAACzprAB23adyDmoKpFAMgRfPxpfLjE5XCM"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:erica-thornton",
+     "reason": "merge:duplicate",
+     "detail": "li:rhmrealestategroup.com:ACwAAAiodU8BGjnyUuPSRZj1K1Z1RLu0HRTHEkg"
+    },
+    {
+     "id": "web:rhmrealestategroup.com:jessica-zargari",
+     "reason": "merge:duplicate",
+     "detail": "li:rhmrealestategroup.com:ACwAABeqK0oBv95tbC2MsO2mgbDOOV1Xo-Z1A6g"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rhmrealestategroup.com:ACwAAACzprAB23adyDmoKpFAMgRfPxpfLjE5XCM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAACzprAB23adyDmoKpFAMgRfPxpfLjE5XCM -> https://www.linkedin.com/in/john-joyce-528b393"
+    },
+    {
+     "id": "li:rhmrealestategroup.com:ACwAAAiodU8BGjnyUuPSRZj1K1Z1RLu0HRTHEkg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAiodU8BGjnyUuPSRZj1K1Z1RLu0HRTHEkg -> https://www.linkedin.com/in/erica-thornton-29379140"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.055,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001022,
+  "total_usd": 0.056,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.056,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 97.414,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.37,
+   "linkedin": 13.068,
+   "website": 63.709,
+   "extract": 0.058,
+   "label": 19.208,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-rhmrealestategroup-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-rhmrealestategroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.056,
+   "by_kind": {
+    "persona_profile": 0.055,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000382,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rhmrealestategroup.com",
+    "record_id": "7ff7f199-25d6-45d4-ad87-7897cda7f175",
+    "identity": {
+     "attio_name": "RHM Real Estate Group",
+     "site_name": "RHM Real Estate Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rhmrealestategroup",
+     "linkedin": "https://www.linkedin.com/company/rhmrealestategroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rhmrealestategroup.com/about-us/our-team/"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 3,
+     "Leasing manager": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 3,
+   "Leasing manager": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 7,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-rhmrealestategroup-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

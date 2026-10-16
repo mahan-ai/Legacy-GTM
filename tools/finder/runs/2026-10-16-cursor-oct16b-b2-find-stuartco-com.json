@@ -1,0 +1,570 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-stuartco-com",
+ "label": "cursor-oct16b-b2-find-stuartco-com",
+ "started": "2026-10-16T19:47:53Z",
+ "ended": "2026-10-16T19:49:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.246
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:stuartco.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 38.389
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:stuartco.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:stuartco.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 26.414
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 43,
+   "passed": 27,
+   "stopped": [
+    {
+     "id": "li:stuartco.com:ACwAACAdooMBs2Nsdwz-_hZXgoSMRLrFuzWxhUg",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAiS9gwBrksLiYzqcvslFTyLtgnG5khuyjU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAD_nEkAB1YL_oeN2yXKiVj-zWIXOJtaEbMQ",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAC1FbsQB7uQjHxhUTc6RVQQ1qGkcBiTRI-4",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAo5BsABey8rrQHVm3JSYASEvthnMQMuMR4",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAANs8rcBK4Ydco_5fuRmfUOyUD0ftsoEK-c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAOYHJMBRvsu_uwdsQH1-aZ0XD8gwz70B6o",
+     "reason": "label:not_target",
+     "detail": "construction/building operations"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAANqCrgBsvOYyfDO4tSLU5dTFiGUtH1UUjA",
+     "reason": "label:not_target",
+     "detail": "Activities Assistant"
+    },
+    {
+     "id": "li:stuartco.com:ACwAABN84X0BI8j2kidan6MqZcaEYQzoOXgwTng",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stuartco.com:andrew-shoaf",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management"
+    },
+    {
+     "id": "web:stuartco.com:travis-guza",
+     "reason": "label:not_target",
+     "detail": "Director of IT"
+    },
+    {
+     "id": "web:stuartco.com:teresa-weiss",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:stuartco.com:rosanne-wolfe",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:stuartco.com:courtney-buse",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stuartco.com:patrick-novosel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stuartco.com:kim-west",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stuartco.com:ACwAAAFDyREB1QTL3hNPxbp09myVLZdrPoz_tTQ",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAFDyREB1QTL3hNPxbp09myVLZdrPoz_tTQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAABjibgBUCoSRQyJmiosdSOhdmWhbqldcIw",
+     "reason": "label:company_mismatch",
+     "detail": "Stuartco"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAABjibgBUCoSRQyJmiosdSOhdmWhbqldcIw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAACvHQZABDSdpXiqIYwIsgwMX8qTDALRLQaI",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAACvHQZABDSdpXiqIYwIsgwMX8qTDALRLQaI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAA21UmkBXe7MHx2qFowaAW7KslMM0Mg6H6k",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAB2_lwgBDs4yrcIob2H5WumpNawg8RDjNUc",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAB2_lwgBDs4yrcIob2H5WumpNawg8RDjNUc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAyWwC8Bk5KP7rolf7AMZT3FdE04EbNGv2E",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAyWwC8Bk5KP7rolf7AMZT3FdE04EbNGv2E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAB1NhjoB0UQMPKGe2_xZHQPpKtxOQToaM2I",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAB1NhjoB0UQMPKGe2_xZHQPpKtxOQToaM2I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAdMjPIBvVfrp6S63znoSNiq3cBVi5MP4Ms",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAdMjPIBvVfrp6S63znoSNiq3cBVi5MP4Ms",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAGQCvkB_KTrmNeN4LN_D84fuH-Rrs5nMzM",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAGQCvkB_KTrmNeN4LN_D84fuH-Rrs5nMzM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAB8R0tkB0LDHxHwxrEPginpMhcZ_phXODzg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:stuartco.com:ACwAADJkCwIB3r-19m9CfiE_r1nwYx4ry7GGYgw",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAADJkCwIB3r-19m9CfiE_r1nwYx4ry7GGYgw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAD2B9aQBiwTtt-V4BnoOKN97viyoBTdRW_Y",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAD2B9aQBiwTtt-V4BnoOKN97viyoBTdRW_Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAANa3xIBP1Wj1q36AIhXZPwF_P6jK05uK2M",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAANa3xIBP1Wj1q36AIhXZPwF_P6jK05uK2M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAB5SYtUBhMpu1JKzUo4Ezq6w9O6rZf5WK8g",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAB5SYtUBhMpu1JKzUo4Ezq6w9O6rZf5WK8g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAA1BT1IBzZOr0VE7DhK1z8l6AFUNJrWOSMw",
+     "reason": "label:company_mismatch",
+     "detail": "Stuartco"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAA1BT1IBzZOr0VE7DhK1z8l6AFUNJrWOSMw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAue9ZsBwyzgGqlv5Po9TE431txJagDGS7g",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAue9ZsBwyzgGqlv5Po9TE431txJagDGS7g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAABXruFYBf9kUP5-sPmnbYTpd46n7NfG0gkc",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAABXruFYBf9kUP5-sPmnbYTpd46n7NfG0gkc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAABB-N-MB9m9CsexTcXdtN6ZcGVTRddPLblY",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAABB-N-MB9m9CsexTcXdtN6ZcGVTRddPLblY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAFQ96CoBGLEMbJ0OspPXj9DwpB_ozh0PZ8M",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAFQ96CoBGLEMbJ0OspPXj9DwpB_ozh0PZ8M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAb5HT8BYsKij3Ow3ZGVTQaFMwT2YeqIIwg",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAAb5HT8BYsKij3Ow3ZGVTQaFMwT2YeqIIwg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:stuartco.com:ACwAADYHq8wBhnTBRJpjUrWpxz8kkMesXu7iF6s",
+     "reason": "label:company_mismatch",
+     "detail": "StuartCo"
+    },
+    {
+     "id": "li:stuartco.com:ACwAADYHq8wBhnTBRJpjUrWpxz8kkMesXu7iF6s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:stuartco.com:ryan-dunlay",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.826
+  },
+  {
+   "name": "merge",
+   "arrived": 27,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "web:stuartco.com:jennifer-jacox",
+     "reason": "merge:duplicate",
+     "detail": "li:stuartco.com:ACwAAAFDyREB1QTL3hNPxbp09myVLZdrPoz_tTQ"
+    },
+    {
+     "id": "web:stuartco.com:darren-jakel",
+     "reason": "merge:duplicate",
+     "detail": "li:stuartco.com:ACwAAABjibgBUCoSRQyJmiosdSOhdmWhbqldcIw"
+    },
+    {
+     "id": "li:stuartco.com:ACwAADYHq8wBhnTBRJpjUrWpxz8kkMesXu7iF6s",
+     "reason": "merge:duplicate",
+     "detail": "li:stuartco.com:ACwAAAyWwC8Bk5KP7rolf7AMZT3FdE04EbNGv2E"
+    },
+    {
+     "id": "web:stuartco.com:terry-steffen",
+     "reason": "merge:duplicate",
+     "detail": "li:stuartco.com:ACwAAAGQCvkB_KTrmNeN4LN_D84fuH-Rrs5nMzM"
+    },
+    {
+     "id": "web:stuartco.com:stuart-nolan",
+     "reason": "merge:duplicate",
+     "detail": "li:stuartco.com:ACwAAA1BT1IBzZOr0VE7DhK1z8l6AFUNJrWOSMw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stuartco.com:ACwAADYHq8wBhnTBRJpjUrWpxz8kkMesXu7iF6s",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:stuartco.com:ACwAAAyWwC8Bk5KP7rolf7AMZT3FdE04EbNGv2E"
+    },
+    {
+     "id": "li:stuartco.com:ACwAAA1BT1IBzZOr0VE7DhK1z8l6AFUNJrWOSMw",
+     "reason": "merge:name_variant",
+     "detail": "Stuart Nolan (web:stuartco.com:stuart-nolan)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.095,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000887,
+  "total_usd": 0.1099,
+  "accounts_searched": 1,
+  "people": 22,
+  "usd_per_account": 0.1099,
+  "usd_per_person": 0.005
+ },
+ "timings": {
+  "total_seconds": 89.903,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.246,
+   "linkedin": 38.389,
+   "website": 26.414,
+   "extract": 0.027,
+   "label": 24.826,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-stuartco-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-stuartco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1099,
+   "by_kind": {
+    "persona_profile": 0.095,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 16,
+    "distinct_rows": 16,
+    "batches": 1,
+    "answered": 16,
+    "retried": 0,
+    "usd": 0.000497,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "stuartco.com",
+    "record_id": "39a1d053-291c-44c5-a299-c8ee265477e8",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/stuartco",
+     "linkedin": "https://www.linkedin.com/company/stuartco",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'stuartco'; the company page stuartco does (homepage not read: 403); repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 30
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.stuartco.com/managementteam"
+    ],
+    "people_found": 22,
+    "people_banked": 22,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 2,
+     "Leasing agent": 14
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 22,
+   "banked": 22,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of operations": 2,
+   "Leasing agent": 14
+  },
+  "found_via_counts": {
+   "linkedin": 16,
+   "linkedin, website": 4,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-stuartco-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

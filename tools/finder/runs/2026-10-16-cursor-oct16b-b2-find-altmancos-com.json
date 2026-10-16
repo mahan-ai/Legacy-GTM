@@ -1,0 +1,401 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-altmancos-com",
+ "label": "cursor-oct16b-b2-find-altmancos-com",
+ "started": "2026-10-16T19:48:33Z",
+ "ended": "2026-10-16T19:49:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.125
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.979
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.648
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.017
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:altmancos.com:ACwAAAwRurUBO5UenkVnFoYCmKRLY1MRadUtjvQ",
+     "reason": "label:not_target",
+     "detail": "Managing Director | Senior Vice President"
+    },
+    {
+     "id": "li:altmancos.com:ACwAAAGw1uQBfo7NLVojv4C7RqLGh6khyYjg0Vw",
+     "reason": "label:not_target",
+     "detail": "Vice President/Director of Asset Management"
+    },
+    {
+     "id": "li:altmancos.com:ACwAAAKUvlwBwdpbQ_CYIlnNu3isNje8D01dNC0",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "li:altmancos.com:ACwAABPWWTEB-qTpZrHSUdQ8yaGRzk-IK0wVumQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:altmancos.com:ACwAAAube2kBmsvgT79xGHIJn4epMElkYg8RkL0",
+     "reason": "label:not_target",
+     "detail": "Director of Information Technology"
+    },
+    {
+     "id": "li:altmancos.com:ACwAACc2HEoBRsvXbb6GUXacAlRjiQw-U7Fr1Ow",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "li:altmancos.com:ACwAABjIxSIB6xoIH-E1Mcc65Ti52MiclGPzfDc",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Chief Operating/Financial Officer and Chief Strategy Officer"
+    },
+    {
+     "id": "li:altmancos.com:ACwAACJlNz0BrgVEuzTolXgunzcn06cbZ7hl2uE",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Chairman & CEO"
+    },
+    {
+     "id": "li:altmancos.com:ACwAABXIykQBcKH-rXkJJrbLIpp_9cmNiuOnXEs",
+     "reason": "label:not_target",
+     "detail": "Corporate Finance Analyst"
+    },
+    {
+     "id": "web:altmancos.com:alex-gorenstein",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Investments"
+    },
+    {
+     "id": "web:altmancos.com:derek-lubsen",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Asset Management"
+    },
+    {
+     "id": "web:altmancos.com:sulay-nunez",
+     "reason": "label:not_target",
+     "detail": "Director, Human Resources"
+    },
+    {
+     "id": "web:altmancos.com:dustin-woods",
+     "reason": "label:not_target",
+     "detail": "Director of IT"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:altmancos.com:ACwAABtS5_4BpJBTCtYRPsRVnCIS1GG-dgKToQo",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:altmancos.com:ACwAAAGXYc0BJ-t4pEzXeb187EfZPCRDR_p468c",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:altmancos.com:ACwAAAKUvlwBwdpbQ_CYIlnNu3isNje8D01dNC0",
+     "reason": "label:company_mismatch",
+     "detail": "Altman Living"
+    },
+    {
+     "id": "li:altmancos.com:ACwAABPWWTEB-qTpZrHSUdQ8yaGRzk-IK0wVumQ",
+     "reason": "label:company_mismatch",
+     "detail": "RPM Living"
+    },
+    {
+     "id": "li:altmancos.com:ACwAAAGpEkoBkT0XgUmDq7-W7mEmv2Ms5M2DzH8",
+     "reason": "label:company_mismatch",
+     "detail": "Altman Management Company"
+    },
+    {
+     "id": "li:altmancos.com:ACwAAAGpEkoBkT0XgUmDq7-W7mEmv2Ms5M2DzH8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:altmancos.com:ACwAABEmsFcBa0ehiaZPC2m04WJPhZwo5pfZPuM",
+     "reason": "label:company_mismatch",
+     "detail": "The Altman Companies"
+    },
+    {
+     "id": "li:altmancos.com:ACwAABEmsFcBa0ehiaZPC2m04WJPhZwo5pfZPuM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:altmancos.com:ACwAAAGRC8YBvHtpbWpkxsorqQAT50SSERKg8lY",
+     "reason": "label:company_mismatch",
+     "detail": "Altman Companies / Altman Builders "
+    },
+    {
+     "id": "li:altmancos.com:ACwAAAGRC8YBvHtpbWpkxsorqQAT50SSERKg8lY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:altmancos.com:ACwAAAvpZc8BpgxGYeM7yUmIHbkr6A4xtobB1HA",
+     "reason": "label:company_mismatch",
+     "detail": "The Altman Companies"
+    },
+    {
+     "id": "li:altmancos.com:ACwAAAvpZc8BpgxGYeM7yUmIHbkr6A4xtobB1HA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:altmancos.com:ACwAADt6AJwBtezsdfslk-u3prglcukPaIjZPr8",
+     "reason": "label:company_mismatch",
+     "detail": "The Altman Companies"
+    },
+    {
+     "id": "li:altmancos.com:ACwAADt6AJwBtezsdfslk-u3prglcukPaIjZPr8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:altmancos.com:ACwAACzKyRMBzSkZlUALGRvFUAUFCyWWbrWOu6U",
+     "reason": "label:company_mismatch",
+     "detail": "The Altman Companies"
+    },
+    {
+     "id": "li:altmancos.com:ACwAACzKyRMBzSkZlUALGRvFUAUFCyWWbrWOu6U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.326
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "web:altmancos.com:conor-tamms",
+     "reason": "merge:duplicate",
+     "detail": "li:altmancos.com:ACwAAAw7s0kBI9OmP8oTbON5XnJ-b8Iu-1xRK5o"
+    },
+    {
+     "id": "web:altmancos.com:andrew-meran",
+     "reason": "merge:duplicate",
+     "detail": "li:altmancos.com:ACwAAAJuC7MBZ6B-pqqfwa5tvwVBHis9JcVad08"
+    },
+    {
+     "id": "web:altmancos.com:seth-wise",
+     "reason": "merge:duplicate",
+     "detail": "li:altmancos.com:ACwAAATDYSUBp6i30CmV-0NQH5I4THavloN6z7w"
+    },
+    {
+     "id": "web:altmancos.com:jeff-roberts",
+     "reason": "merge:duplicate",
+     "detail": "li:altmancos.com:ACwAABja7dYBbeThzJgb-o1EfMY3caj-I-dXzpg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:altmancos.com:ACwAABja7dYBbeThzJgb-o1EfMY3caj-I-dXzpg",
+     "reason": "merge:name_variant",
+     "detail": "Jeff Roberts (web:altmancos.com:jeff-roberts)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0775,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000862,
+  "total_usd": 0.0784,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.0784,
+  "usd_per_person": 0.0049
+ },
+ "timings": {
+  "total_seconds": 65.096,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.125,
+   "linkedin": 12.979,
+   "website": 32.648,
+   "extract": 0.017,
+   "label": 19.326,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-altmancos-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-altmancos-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0784,
+   "by_kind": {
+    "persona_profile": 0.0775,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000399,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "altmancos.com",
+    "record_id": "8d3343dd-c7ec-40c2-b62a-de4646f7a561",
+    "identity": {
+     "attio_name": "Altman",
+     "site_name": "Altman",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-altman-companies",
+     "linkedin": "https://www.linkedin.com/company/the-altman-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/altmancos",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 23
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://altmancos.com/about/"
+    ],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "C-suite": 9,
+     "Head of operations": 5,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Head of operations": 5,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 10,
+   "linkedin, website": 4,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-altmancos-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

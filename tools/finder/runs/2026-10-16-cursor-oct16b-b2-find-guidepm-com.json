@@ -1,0 +1,663 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-guidepm-com",
+ "label": "cursor-oct16b-b2-find-guidepm-com",
+ "started": "2026-10-16T19:49:44Z",
+ "ended": "2026-10-16T19:50:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.119
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:guidepm.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:guidepm.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/guide-property-services -> https://www.linkedin.com/company/guide-pm"
+    }
+   ],
+   "seconds": 32.062
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.933
+  },
+  {
+   "name": "extract",
+   "arrived": 86,
+   "passed": 86,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.099
+  },
+  {
+   "name": "label",
+   "arrived": 90,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:guidepm.com:alycia-miller",
+     "reason": "label:not_target",
+     "detail": "Senior Portfolio Manager"
+    },
+    {
+     "id": "web:guidepm.com:adi-alfaro",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:guidepm.com:ashleigh-groen",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:guidepm.com:colin-ward",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:guidepm.com:emily-clifton",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:guidepm.com:jodie-yost",
+     "reason": "label:not_target",
+     "detail": "Senior Portfolio Manager"
+    },
+    {
+     "id": "web:guidepm.com:laprecia-george",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:guidepm.com:ryan-horn",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:guidepm.com:sophia-hunt",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:guidepm.com:abbey-schaan",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:dri-amaris",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:alec-johnson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:alena-fletcher",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:alexus-malina",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:alice-hazelton",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:autumn-rooks",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:arianna-allen",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:destiny-howe",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:dion-salinas",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:dominic-montello",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:dotty-nuetzmann",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:emma-ottey",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:gerald-yang",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:isabel-tamayo",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:jesse-tavenner",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:italia-juarezlopez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:joe-herauf",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:julia-carbine",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:julian-mora",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:leona-bautista",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:lj-burns",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:makalah-abel",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:megan-griggs",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:nikki-ewingerdman",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:patrick-hash",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:shane-warren",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:shyanne-shoffner",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:vanessa-reed",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:guidepm.com:paige-coca",
+     "reason": "label:not_target",
+     "detail": "People & Operations Manager"
+    },
+    {
+     "id": "web:guidepm.com:kim-seng",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:guidepm.com:anna-hang",
+     "reason": "label:not_target",
+     "detail": "Portfolio Accountant"
+    },
+    {
+     "id": "web:guidepm.com:sarah-phan",
+     "reason": "label:not_target",
+     "detail": "Portfolio Accountant"
+    },
+    {
+     "id": "web:guidepm.com:desaree-huynh",
+     "reason": "label:not_target",
+     "detail": "Junior Portfolio Accountant"
+    },
+    {
+     "id": "web:guidepm.com:dustin-hampton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:guidepm.com:morgan-mckean",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:guidepm.com:jeremy-hove",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:guidepm.com:john-finlay",
+     "reason": "label:not_target",
+     "detail": "Maintanince Coordinator"
+    },
+    {
+     "id": "web:guidepm.com:brian-edenfield",
+     "reason": "label:not_target",
+     "detail": "Property Maintenance Supervisor"
+    },
+    {
+     "id": "web:guidepm.com:ben-fox",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:brian-vignjevic",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:can-guner",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:carah-champagne",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:christopher-chamberlain",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:claudio-romero",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:dale-ackley",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:dean-atksinson",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:deshonte-bates",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:devin-christianson",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:ittikorn-hunsagul",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:ivan-kharik",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:jay-brunson",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:jaymyn-griggs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:guidepm.com:john-cann",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:jordan-teofilo",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:joseph-chereji",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:luis-roldan",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:magnat-kahenga",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:olarn-intrachupongse",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:guidepm.com:peter-anderson",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:rich-lane",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:robert-jordan",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:ryan-elison",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:sam-molina",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:seth-wonner",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:shanqin-duan",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:sky-painter",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:vincent-kingsbury",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:vladimir-gorbunov",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    },
+    {
+     "id": "web:guidepm.com:zackary-isbell",
+     "reason": "label:not_target",
+     "detail": "Maintenance Tech"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:guidepm.com:ACwAACnJSW8B-Dbtb1vOLCroAecu1YoRR1CXIRc",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 5.09
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:guidepm.com:scott-kim",
+     "reason": "merge:duplicate",
+     "detail": "li:guidepm.com:ACwAABbNY6cBVPn--vN8esbLCME40YrhNGMKPtg"
+    },
+    {
+     "id": "web:guidepm.com:john-garvin",
+     "reason": "merge:duplicate",
+     "detail": "li:guidepm.com:ACwAAAGibDABBdSRnpBTTjvVud7IxbqfH4varno"
+    },
+    {
+     "id": "web:guidepm.com:hope-schneider",
+     "reason": "merge:duplicate",
+     "detail": "li:guidepm.com:ACwAACnJSW8B-Dbtb1vOLCroAecu1YoRR1CXIRc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000967,
+  "total_usd": 0.0405,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0405,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 74.303,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.119,
+   "linkedin": 32.062,
+   "website": 36.933,
+   "extract": 0.099,
+   "label": 5.09,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-guidepm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-guidepm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0405,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "exa_company": 0.007,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000113,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "guidepm.com",
+    "record_id": "a726c802-83ed-421c-b33c-0b995f0f69e9",
+    "identity": {
+     "attio_name": "Guide Property Services",
+     "site_name": "Guide Property Services",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/guide-property-services",
+     "linkedin": "https://www.linkedin.com/company/guide-pm",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/guide-property-services -> https://www.linkedin.com/company/guide-pm",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.guidepm.com/about-us"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "guidepm.com",
+     "old": "https://www.linkedin.com/company/guide-property-services",
+     "new": "https://www.linkedin.com/company/guide-pm",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 1,
+   "website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-guidepm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

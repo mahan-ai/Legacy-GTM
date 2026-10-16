@@ -1,0 +1,602 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-sinatraandcompany-com",
+ "label": "cursor-oct16b-b1-find-sinatraandcompany-com",
+ "started": "2026-10-16T19:46:34Z",
+ "ended": "2026-10-16T19:48:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.289
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.56
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:sinatraandcompany.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 57.303
+  },
+  {
+   "name": "extract",
+   "arrived": 26,
+   "passed": 26,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:sinatraandcompany.com:1",
+     "reason": "extract:site_email",
+     "detail": "ananula@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:2",
+     "reason": "extract:site_email",
+     "detail": "mikel@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:3",
+     "reason": "extract:site_email",
+     "detail": "ebaker@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:5",
+     "reason": "extract:site_email",
+     "detail": "cnanula@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:6",
+     "reason": "extract:site_email",
+     "detail": "crose@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:7",
+     "reason": "extract:site_email",
+     "detail": "amandal@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:8",
+     "reason": "extract:site_email",
+     "detail": "kperez@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:9",
+     "reason": "extract:site_email",
+     "detail": "joep@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:10",
+     "reason": "extract:site_email",
+     "detail": "tom@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:11",
+     "reason": "extract:site_email",
+     "detail": "jeremyc@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:12",
+     "reason": "extract:site_email",
+     "detail": "tpatel@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:13",
+     "reason": "extract:site_email",
+     "detail": "rcarbone@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:14",
+     "reason": "extract:site_email",
+     "detail": "jackd@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:15",
+     "reason": "extract:site_email",
+     "detail": "joef@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:16",
+     "reason": "extract:site_email",
+     "detail": "jbartolucci@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:17",
+     "reason": "extract:site_email",
+     "detail": "dgunning@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:18",
+     "reason": "extract:site_email",
+     "detail": "linda@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:19",
+     "reason": "extract:site_email",
+     "detail": "chatley@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:20",
+     "reason": "extract:site_email",
+     "detail": "matt@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:21",
+     "reason": "extract:site_email",
+     "detail": "willbecker@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:22",
+     "reason": "extract:site_email",
+     "detail": "tzawilski@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:23",
+     "reason": "extract:site_email",
+     "detail": "ldirienzo@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:24",
+     "reason": "extract:site_email",
+     "detail": "drogalski@sinatraandcompany.com"
+    },
+    {
+     "id": "xr:sinatraandcompany.com:25",
+     "reason": "extract:site_email",
+     "detail": "asass@sinatraandcompany.com"
+    }
+   ],
+   "seconds": 0.171
+  },
+  {
+   "name": "label",
+   "arrived": 57,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "li:sinatraandcompany.com:ACwAAE5h0CkBoiQuIqfd7K6tgxKAf2n-bh05-Cs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAABNQvqIBbTWIRN_z7VQrCRP4f8GhnI2wDIY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAAR1rrIBu1-QgRg8l0lSpK8IVZTwpDK-_q4",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager (Operations & Financial Focus)"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAD-kI7UBuuZ-GWboEbwG1N0VknRBBby3byU",
+     "reason": "label:board_or_advisor",
+     "detail": "Legal and Strategic Advisory to Family Office Principals"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAAlttugBM-6XTVu2Ps0fqT8zLIHW_3F6Few",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAAKQ6msBH1JQGQEs8FeWIJUqqt-T-gw4v34",
+     "reason": "label:not_target",
+     "detail": "Vice President of Residential Operations & Asset Management"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAEBxYrsB96mrEt4sawCjCn9fCnP7vy5jjto",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAACaEiLABQ0tHxoCksKm2AZ6Rph1b7ta3AGQ",
+     "reason": "label:not_target",
+     "detail": "Vice President of Learning and Development (Property Operations)"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAAFAGIkB0WhQwVuXLzewkGv8AL51PmyW0CQ",
+     "reason": "label:not_target",
+     "detail": "Investor, Acquisitions & Investor Relations - Licensed FL Agent"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAA1YAK4BpfE7PrRf94JHBj0bX9D1H26rKCI",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAABsWXK0B4y63tsRfN9fQVd7_fhYK52WmCx4",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager & Leasing Executive"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAAGdk08Barad3EPWJeN6IHnZ6EAsM55pEjk",
+     "reason": "label:no_title",
+     "detail": ""
+    },
+    {
+     "id": "web:sinatraandcompany.com:mike-lamonte",
+     "reason": "label:not_target",
+     "detail": "Vice President - Residential Operations & Asset Management"
+    },
+    {
+     "id": "web:sinatraandcompany.com:erin-baker",
+     "reason": "label:not_target",
+     "detail": "Vice President - Learning & Development"
+    },
+    {
+     "id": "web:sinatraandcompany.com:jenny-ricebielewicz",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:sinatraandcompany.com:christopher-nanula",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:sinatraandcompany.com:christine-rose",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sinatraandcompany.com:kevin-perez",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Director - Florida"
+    },
+    {
+     "id": "web:sinatraandcompany.com:joe-parisi",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Director - Western New York"
+    },
+    {
+     "id": "web:sinatraandcompany.com:tom-connolly",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sinatraandcompany.com:jeremy-chopra",
+     "reason": "label:not_target",
+     "detail": "Director - Acquisitions & Finance"
+    },
+    {
+     "id": "web:sinatraandcompany.com:tirth-patel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sinatraandcompany.com:robert-carbone",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:sinatraandcompany.com:jack-depasquale",
+     "reason": "label:not_target",
+     "detail": "Vice President - Accounting"
+    },
+    {
+     "id": "web:sinatraandcompany.com:joe-farrell",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:sinatraandcompany.com:joseph-bartolucci",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:sinatraandcompany.com:daniel-gunning",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:sinatraandcompany.com:linda-nguyen",
+     "reason": "label:not_target",
+     "detail": "Senior AP & AR Analyst"
+    },
+    {
+     "id": "web:sinatraandcompany.com:cole-hatley",
+     "reason": "label:not_target",
+     "detail": "Vice President - Construction"
+    },
+    {
+     "id": "web:sinatraandcompany.com:matt-connors",
+     "reason": "label:not_target",
+     "detail": "Vice President - Development"
+    },
+    {
+     "id": "web:sinatraandcompany.com:will-becker",
+     "reason": "label:not_target",
+     "detail": "Project Manager & Contract Administrator"
+    },
+    {
+     "id": "web:sinatraandcompany.com:tim-zawilski",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:sinatraandcompany.com:lynn-dirienzo",
+     "reason": "label:not_target",
+     "detail": "Construction Administrator"
+    },
+    {
+     "id": "web:sinatraandcompany.com:darryl-rogalski",
+     "reason": "label:not_target",
+     "detail": "Project Superintendent"
+    },
+    {
+     "id": "web:sinatraandcompany.com:alexa-sass",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sinatraandcompany.com:ACwAAEQEimMBdBx1MNyhDWntoAG1iuq78H23ojs",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAArVMgcBI_MuOKl26Ft_yV_GQ3DFFjgttIw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAABGQ_RoBfXFuhbWt6r4Mp3bsUrX2DHdB7do",
+     "reason": "label:company_mismatch",
+     "detail": "Sinatra & Company Real Estate"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAABGQ_RoBfXFuhbWt6r4Mp3bsUrX2DHdB7do",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAAs8QysBORXOC0T148WM90cBgjTYD4WJ9Fs",
+     "reason": "label:company_mismatch",
+     "detail": "Sinatra and Company Real Estate"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAAs8QysBORXOC0T148WM90cBgjTYD4WJ9Fs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAC36xdUBDcdl6jNQcwxaP4hlQn7P3Tq_KbI",
+     "reason": "label:company_mismatch",
+     "detail": "Sinatra & Company Real Estate"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAC36xdUBDcdl6jNQcwxaP4hlQn7P3Tq_KbI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAFjebLYBrJBBDOJdE0eJp4j4Qr4cmU-qcrw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 31.846
+  },
+  {
+   "name": "merge",
+   "arrived": 22,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "web:sinatraandcompany.com:anthony-nanula",
+     "reason": "merge:duplicate",
+     "detail": "li:sinatraandcompany.com:ACwAAADRUosBTbtl9QXpZhtC8dc3Saei6842Zes"
+    },
+    {
+     "id": "li:sinatraandcompany.com:ACwAAGHaduUBEfDljhl7AJRO38o1ZUBgKWZrv0s",
+     "reason": "merge:duplicate",
+     "detail": "li:sinatraandcompany.com:ACwAAAs8QysBORXOC0T148WM90cBgjTYD4WJ9Fs"
+    },
+    {
+     "id": "web:sinatraandcompany.com:nick-sinatra",
+     "reason": "merge:duplicate",
+     "detail": "li:sinatraandcompany.com:ACwAAAs8QysBORXOC0T148WM90cBgjTYD4WJ9Fs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sinatraandcompany.com:ACwAAGHaduUBEfDljhl7AJRO38o1ZUBgKWZrv0s",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:sinatraandcompany.com:ACwAAAs8QysBORXOC0T148WM90cBgjTYD4WJ9Fs"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0975,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001331,
+  "total_usd": 0.0988,
+  "accounts_searched": 1,
+  "people": 19,
+  "usd_per_account": 0.0988,
+  "usd_per_person": 0.0052
+ },
+ "timings": {
+  "total_seconds": 125.17,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.289,
+   "linkedin": 35.56,
+   "website": 57.303,
+   "extract": 0.171,
+   "label": 31.846,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-sinatraandcompany-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-sinatraandcompany-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-sinatraandcompany-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0988,
+   "by_kind": {
+    "persona_profile": 0.0975,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000462,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sinatraandcompany.com",
+    "record_id": "8bf7ed31-de31-4a3f-a8a5-e46417a14334",
+    "identity": {
+     "attio_name": "Sinatra & Co.",
+     "site_name": "Sinatra & Co.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sinatra-and-company",
+     "linkedin": "https://www.linkedin.com/company/sinatra-and-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 31
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://sinatraandcompany.com/leadership/"
+    ],
+    "people_found": 19,
+    "people_banked": 19,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 3,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 19,
+   "banked": 19,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 3,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin": 16,
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-sinatraandcompany-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

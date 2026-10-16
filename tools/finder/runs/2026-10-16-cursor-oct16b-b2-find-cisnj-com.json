@@ -1,0 +1,287 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-cisnj-com",
+ "label": "cursor-oct16b-b2-find-cisnj-com",
+ "started": "2026-10-16T19:48:28Z",
+ "ended": "2026-10-16T19:49:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.037
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.468
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:cisnj.com",
+     "reason": "website:redirected",
+     "detail": "communityinvestmentstrategies.com"
+    },
+    {
+     "id": "site:cisnj.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    }
+   ],
+   "seconds": 21.787
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:cisnj.com:ACwAAADfOtEBJ0Dvt9pEZHyWNmGTvtPO9N4VyaA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cisnj.com:ACwAAAFFBWkBrrYP-sarnVpDMBIP63yz3Y7kaUs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cisnj.com:ACwAAAAblAUBRF8NpmZALsgY-fc2tqzwaTQVevY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cisnj.com:ACwAAAO7AEEBtrShahgqN6fTrwHiYrcfC75SsxE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cisnj.com:ACwAAAbzYWoBpCQi_tLlyJFB7MTMAYsXUgYQUJs",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:cisnj.com:ACwAAAKJU4MBuTrsMOCffASWs8o7VqOsYDWgur0",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cisnj.com:ACwAAADfOtEBJ0Dvt9pEZHyWNmGTvtPO9N4VyaA",
+     "reason": "label:company_mismatch",
+     "detail": "CIS Construction, LLC"
+    },
+    {
+     "id": "li:cisnj.com:ACwAAAB38i0BiH9sjv0alTkFZFHTUz0n2mSDZqE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.444
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:cisnj.com:christiana-foglio",
+     "reason": "merge:duplicate",
+     "detail": "li:cisnj.com:ACwAAAiLJfsBo6rKN3gIUtPtp2CSi2iCdkWJ94c"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cisnj.com:ACwAAAiLJfsBo6rKN3gIUtPtp2CSi2iCdkWJ94c",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAiLJfsBo6rKN3gIUtPtp2CSi2iCdkWJ94c -> https://www.linkedin.com/in/christiana-foglio-76300540"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000625,
+  "total_usd": 0.0431,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0431,
+  "usd_per_person": 0.0144
+ },
+ "timings": {
+  "total_seconds": 61.738,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 5.037,
+   "linkedin": 15.468,
+   "website": 21.787,
+   "extract": 0.002,
+   "label": 19.444,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-cisnj-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-cisnj-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0431,
+   "by_kind": {
+    "persona_profile": 0.0425,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.00037,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cisnj.com",
+    "record_id": "58a47b2a-be2a-41ac-9a97-44bd7b23a4a1",
+    "identity": {
+     "attio_name": "Community Investment Strategies, Inc",
+     "site_name": "CIS Inc.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/community-investment-strategies-inc",
+     "linkedin": "https://www.linkedin.com/company/community-investment-strategies-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.communityinvestmentstrategies.com/about"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-cisnj-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

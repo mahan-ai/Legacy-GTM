@@ -1,0 +1,290 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-abbeyresidential-com",
+ "label": "cursor-oct16b-b2-find-abbeyresidential-com",
+ "started": "2026-10-16T19:48:35Z",
+ "ended": "2026-10-16T19:49:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.14
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.073
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:abbeyresidential.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 14.955
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 31,
+   "stopped": [
+    {
+     "id": "li:abbeyresidential.com:ACwAADJ2f2EBZDiqUmONs0tcYKvcDnfI-Ay_aeM",
+     "reason": "label:not_target",
+     "detail": "Financial Operations Analyst"
+    },
+    {
+     "id": "li:abbeyresidential.com:ACwAAD0fYY4BkTgh7vX2-moCkqZJFr4mjnBm6hI",
+     "reason": "label:not_target",
+     "detail": "Property Manager-Leasing Services"
+    },
+    {
+     "id": "li:abbeyresidential.com:ACwAACici5gBX1SgNW6cMhe33LpSKwmweEFT0R0",
+     "reason": "label:not_target",
+     "detail": "Vice President / Acquisitions and Development"
+    },
+    {
+     "id": "li:abbeyresidential.com:ACwAACB3OLcBrkKqinr4B44_VIWAvD-pWDPW9qY",
+     "reason": "label:not_target",
+     "detail": "Operations Analyst"
+    },
+    {
+     "id": "li:abbeyresidential.com:ACwAAD5baPsBngKbGtBB0Caqk88_ZY6zAjkyeo4",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:abbeyresidential.com:ACwAAAI8RKEBgqDFIzPDe0ieewL-zDizBOXeZM8",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:abbeyresidential.com:ACwAAAs1mjoBVN3e2_aMk7HZW-6sEwDdTwTVlg0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:abbeyresidential.com:ACwAABfN7BoBOvXMCFu0JS9DnpdV4lRrzgG6eyw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 13.573
+  },
+  {
+   "name": "merge",
+   "arrived": 31,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "li:abbeyresidential.com:ACwAAAfoDvkBFj-TRouoY2VWNPWVe7pWuVYjNqU",
+     "reason": "merge:duplicate",
+     "detail": "li:abbeyresidential.com:ACwAAELAW68Ba71A8AoOrRGfEpYf_1oFLcA2Dv4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:abbeyresidential.com:ACwAAAfoDvkBFj-TRouoY2VWNPWVe7pWuVYjNqU",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:abbeyresidential.com:ACwAAELAW68Ba71A8AoOrRGfEpYf_1oFLcA2Dv4"
+    },
+    {
+     "id": "li:abbeyresidential.com:ACwAAAGO-aMBwoAuqDswu3V8ziYdJJdyAlTndeA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAGO-aMBwoAuqDswu3V8ziYdJJdyAlTndeA -> https://www.linkedin.com/in/frank-barefield-60390b8"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.11,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000442,
+  "total_usd": 0.1104,
+  "accounts_searched": 1,
+  "people": 30,
+  "usd_per_account": 0.1104,
+  "usd_per_person": 0.0037
+ },
+ "timings": {
+  "total_seconds": 66.742,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.14,
+   "linkedin": 38.073,
+   "website": 14.955,
+   "extract": 0.0,
+   "label": 13.573,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-abbeyresidential-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-abbeyresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1104,
+   "by_kind": {
+    "persona_profile": 0.11,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000254,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "abbeyresidential.com",
+    "record_id": "a9143e42-d3d7-4c5e-a965-fc83f2bf1cb0",
+    "identity": {
+     "attio_name": "Abbey Residential",
+     "site_name": "Abbey Residential",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/abbey-residential",
+     "linkedin": "https://www.linkedin.com/company/abbey-residential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 36
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 30,
+    "people_banked": 30,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing manager": 4,
+     "Leasing agent": 23
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 30,
+   "banked": 30,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing manager": 4,
+   "Leasing agent": 23
+  },
+  "found_via_counts": {
+   "linkedin": 30
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-abbeyresidential-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

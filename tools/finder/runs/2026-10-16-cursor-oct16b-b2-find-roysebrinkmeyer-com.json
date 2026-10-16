@@ -1,0 +1,317 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-roysebrinkmeyer-com",
+ "label": "cursor-oct16b-b2-find-roysebrinkmeyer-com",
+ "started": "2026-10-16T19:49:23Z",
+ "ended": "2026-10-16T19:50:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.122
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.94
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.735
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:roysebrinkmeyer.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Collin / CEO"
+    },
+    {
+     "id": "xr:roysebrinkmeyer.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Debbie / COO"
+    },
+    {
+     "id": "xr:roysebrinkmeyer.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Kaitie / Director of Leasing"
+    },
+    {
+     "id": "xr:roysebrinkmeyer.com:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Lesa / Director of Customer Experience"
+    },
+    {
+     "id": "xr:roysebrinkmeyer.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Maureen / Tenant Accounts Manager"
+    },
+    {
+     "id": "xr:roysebrinkmeyer.com:5",
+     "reason": "extract:incomplete_name",
+     "detail": "Melissa / Office Manager"
+    },
+    {
+     "id": "xr:roysebrinkmeyer.com:6",
+     "reason": "extract:incomplete_name",
+     "detail": "Keith / Director of Facilities"
+    },
+    {
+     "id": "xr:roysebrinkmeyer.com:7",
+     "reason": "extract:incomplete_name",
+     "detail": "Neal / Maintenance Operations Manager"
+    },
+    {
+     "id": "xr:roysebrinkmeyer.com:8",
+     "reason": "extract:incomplete_name",
+     "detail": "Beth / Maintenance Services + Billing Coordinator"
+    },
+    {
+     "id": "xr:roysebrinkmeyer.com:9",
+     "reason": "extract:incomplete_name",
+     "detail": "Kara / Quality Assurance Coordinator"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:roysebrinkmeyer.com:ACwAAAKeyIMBCgo3HborYUJAb81xMqS0BoHxyXI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:roysebrinkmeyer.com:ACwAABJ61ccBCh4_wNEJBFyOhQ3bBeYONd3QtzA",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:roysebrinkmeyer.com:ACwAAACiQRUBZuiVnXBA72rjYVpeMBopxcqB3yc",
+     "reason": "label:company_mismatch",
+     "detail": "Royse & Brinkmeyer Apartments"
+    },
+    {
+     "id": "li:roysebrinkmeyer.com:ACwAAACiQRUBZuiVnXBA72rjYVpeMBopxcqB3yc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:roysebrinkmeyer.com:ACwAAB3KheEB8TlzWmxC_nA3E0MxuHo0cdx7w38",
+     "reason": "label:company_mismatch",
+     "detail": "Royse & Brinkmeyer Apartments"
+    },
+    {
+     "id": "li:roysebrinkmeyer.com:ACwAAB3KheEB8TlzWmxC_nA3E0MxuHo0cdx7w38",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:roysebrinkmeyer.com:ACwAAEgivCEBBY_6f6kZ6vDXlIwVz4ogn86uWEA",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    }
+   ],
+   "seconds": 15.528
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:roysebrinkmeyer.com:ACwAAACiQRUBZuiVnXBA72rjYVpeMBopxcqB3yc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAACiQRUBZuiVnXBA72rjYVpeMBopxcqB3yc -> https://www.linkedin.com/in/collincarlier"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000803,
+  "total_usd": 0.0358,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0358,
+  "usd_per_person": 0.0089
+ },
+ "timings": {
+  "total_seconds": 55.327,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.122,
+   "linkedin": 12.94,
+   "website": 26.735,
+   "extract": 0.002,
+   "label": 15.528,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-roysebrinkmeyer-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-roysebrinkmeyer-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0358,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000215,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "roysebrinkmeyer.com",
+    "record_id": "53bfe5dc-95bb-46df-9be4-c59beee327b8",
+    "identity": {
+     "attio_name": "Royse + Brinkmeyer",
+     "site_name": "Royse + Brinkmeyer",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/roysebrinkmeyer",
+     "linkedin": "https://www.linkedin.com/company/roysebrinkmeyer",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-roysebrinkmeyer-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

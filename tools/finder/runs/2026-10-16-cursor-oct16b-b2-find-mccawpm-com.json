@@ -1,0 +1,412 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-mccawpm-com",
+ "label": "cursor-oct16b-b2-find-mccawpm-com",
+ "started": "2026-10-16T19:49:38Z",
+ "ended": "2026-10-16T19:50:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:mccawpm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> McCaw Property Management"
+    }
+   ],
+   "seconds": 0.849
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:mccawpm.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 16.562
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:mccawpm.com",
+     "reason": "website:redirected",
+     "detail": "mccawpropertymanagement.com"
+    },
+    {
+     "id": "site:mccawpm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 30.403
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:mccawpm.com:0",
+     "reason": "extract:site_email",
+     "detail": "kyle@mccawpm.com"
+    },
+    {
+     "id": "xr:mccawpm.com:1",
+     "reason": "extract:site_email",
+     "detail": "jeff@mccawpm.com"
+    },
+    {
+     "id": "xr:mccawpm.com:2",
+     "reason": "extract:site_email",
+     "detail": "noelle@mccawpm.com"
+    },
+    {
+     "id": "xr:mccawpm.com:3",
+     "reason": "extract:site_email",
+     "detail": "ricardo@mccawpm.com"
+    },
+    {
+     "id": "xr:mccawpm.com:5",
+     "reason": "extract:site_email",
+     "detail": "darlal@mccawpm.com"
+    },
+    {
+     "id": "xr:mccawpm.com:6",
+     "reason": "extract:site_email",
+     "detail": "oscar@mccawpm.com"
+    },
+    {
+     "id": "xr:mccawpm.com:7",
+     "reason": "extract:site_email",
+     "detail": "daniel.ledesma@mccawpm.com"
+    },
+    {
+     "id": "xr:mccawpm.com:8",
+     "reason": "extract:site_email",
+     "detail": "diana@mccawpm.com"
+    },
+    {
+     "id": "xr:mccawpm.com:9",
+     "reason": "extract:site_email",
+     "detail": "naomi@mccawpm.com"
+    },
+    {
+     "id": "xr:mccawpm.com:10",
+     "reason": "extract:site_email",
+     "detail": "whitney@mccawpm.com"
+    }
+   ],
+   "seconds": 0.068
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:mccawpm.com:ricardo-pino",
+     "reason": "label:not_target",
+     "detail": "Finance & Executive Operations Manager"
+    },
+    {
+     "id": "web:mccawpm.com:oscar-valdiviezo",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:mccawpm.com:daniel-ledesma",
+     "reason": "label:not_target",
+     "detail": "Real Estate Consultant / Realtor"
+    },
+    {
+     "id": "web:mccawpm.com:diana-villalba",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mccawpm.com:naomi-martinez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mccawpm.com:whitney-tanner",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mccawpm.com:ACwAAAFBFZ4BRpcWCXesCQIki6C00U9nKP7WCNU",
+     "reason": "label:company_mismatch",
+     "detail": "McCaw Property Management"
+    },
+    {
+     "id": "li:mccawpm.com:ACwAAAFBFZ4BRpcWCXesCQIki6C00U9nKP7WCNU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccawpm.com:ACwAAAqX4HABCFkarJwuSV6cPa3Jp72EwnWZe7o",
+     "reason": "label:company_mismatch",
+     "detail": "McCaw Property Management LLC"
+    },
+    {
+     "id": "li:mccawpm.com:ACwAAAqX4HABCFkarJwuSV6cPa3Jp72EwnWZe7o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccawpm.com:ACwAAEX8AQABfk26XUT5g4UyBs33Wwtyg1nrvcI",
+     "reason": "label:company_mismatch",
+     "detail": "McCaw Property Management LLC"
+    },
+    {
+     "id": "li:mccawpm.com:ACwAAEX8AQABfk26XUT5g4UyBs33Wwtyg1nrvcI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccawpm.com:ACwAAGvMeawBA-fqh8-fnoO-AjXQYHdqx9RyyS4",
+     "reason": "label:company_mismatch",
+     "detail": "McCaw Property Management LLC"
+    },
+    {
+     "id": "li:mccawpm.com:ACwAAGvMeawBA-fqh8-fnoO-AjXQYHdqx9RyyS4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mccawpm.com:ACwAAAZu5zUBNhnatCYPmxskEyZhEM-niizWhSQ",
+     "reason": "label:company_mismatch",
+     "detail": "McCaw Property Management LLC"
+    },
+    {
+     "id": "li:mccawpm.com:ACwAAAZu5zUBNhnatCYPmxskEyZhEM-niizWhSQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.633
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:mccawpm.com:kyle-mccaw",
+     "reason": "merge:duplicate",
+     "detail": "li:mccawpm.com:ACwAAAFBFZ4BRpcWCXesCQIki6C00U9nKP7WCNU"
+    },
+    {
+     "id": "web:mccawpm.com:darla-lydens",
+     "reason": "merge:duplicate",
+     "detail": "li:mccawpm.com:ACwAAAqX4HABCFkarJwuSV6cPa3Jp72EwnWZe7o"
+    },
+    {
+     "id": "web:mccawpm.com:jeff-wall",
+     "reason": "merge:duplicate",
+     "detail": "li:mccawpm.com:ACwAAEX8AQABfk26XUT5g4UyBs33Wwtyg1nrvcI"
+    },
+    {
+     "id": "web:mccawpm.com:noelle-dworsky",
+     "reason": "merge:duplicate",
+     "detail": "li:mccawpm.com:ACwAAGvMeawBA-fqh8-fnoO-AjXQYHdqx9RyyS4"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000873,
+  "total_usd": 0.0404,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0404,
+  "usd_per_person": 0.0067
+ },
+ "timings": {
+  "total_seconds": 65.515,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.849,
+   "linkedin": 16.562,
+   "website": 30.403,
+   "extract": 0.068,
+   "label": 17.633,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-mccawpm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-mccawpm-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-mccawpm-com-site-email-facts.json",
+  "site_emails": 4,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0404,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000259,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mccawpm.com",
+    "record_id": "77c97138-064d-4908-b085-77b9c103316c",
+    "identity": {
+     "attio_name": null,
+     "site_name": "McCaw Property Management",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/mccaw-properties",
+     "linkedin": "https://www.linkedin.com/company/mccaw-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'mccawpm'; the site's og_site_name does; repair: exa has no company page on the domain",
+     "confirmed_by": "site_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://mccawpropertymanagement.com/about-us/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "mccawpm.com",
+     "old": null,
+     "new": "McCaw Property Management",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing manager": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "linkedin": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-mccawpm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

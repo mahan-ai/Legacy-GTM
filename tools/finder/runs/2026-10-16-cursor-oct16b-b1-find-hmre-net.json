@@ -1,0 +1,327 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-hmre-net",
+ "label": "cursor-oct16b-b1-find-hmre-net",
+ "started": "2026-10-16T19:46:34Z",
+ "ended": "2026-10-16T19:47:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.424
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:hmre.net:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/henderson-management-)"
+    }
+   ],
+   "seconds": 17.593
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:hmre.net",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 44.025
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "xr:hmre.net:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Jason / Owner of Henderson"
+    },
+    {
+     "id": "xr:hmre.net:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Erin / Director of Operations"
+    },
+    {
+     "id": "xr:hmre.net:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Ashley / Director of Finance"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.015
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:hmre.net:ACwAAE5B5uoBPNUqorLI5uSAv2pw8UBdWU9xsRU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hmre.net:ACwAAAE2r04BQ4LSBEfsB6tHmp2X_rvazsRUzYg",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance Operations"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hmre.net:ACwAAE0XHLUBYcklXyITLB7cNkos8Q1oKHbKFyw",
+     "reason": "label:company_mismatch",
+     "detail": "Henderson Property Management & Real Estate"
+    },
+    {
+     "id": "li:hmre.net:ACwAAE0XHLUBYcklXyITLB7cNkos8Q1oKHbKFyw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hmre.net:ACwAADJwQgYBvpCmXd2943bG_hUxDSdCDyCQbAg",
+     "reason": "label:company_mismatch",
+     "detail": "Henderson Property Management & Real Estate"
+    },
+    {
+     "id": "li:hmre.net:ACwAADJwQgYBvpCmXd2943bG_hUxDSdCDyCQbAg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hmre.net:ACwAAAHciqIBGp0suNDeTaNOBilBrPEkP0ji-7A",
+     "reason": "label:company_mismatch",
+     "detail": "Henderson Property Management & Real Estate"
+    },
+    {
+     "id": "li:hmre.net:ACwAAAHciqIBGp0suNDeTaNOBilBrPEkP0ji-7A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hmre.net:ACwAABEfxMUB7Y1E0_KXNrcVEiBjabvsKX7KWfA",
+     "reason": "label:company_mismatch",
+     "detail": "Henderson Property Management & Real Estate"
+    },
+    {
+     "id": "li:hmre.net:ACwAABEfxMUB7Y1E0_KXNrcVEiBjabvsKX7KWfA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hmre.net:ACwAAC_6Q34BY4i3W8B2B_B_ToxgStSvHo96_20",
+     "reason": "label:company_mismatch",
+     "detail": "Henderson Property Management"
+    },
+    {
+     "id": "li:hmre.net:ACwAAC_6Q34BY4i3W8B2B_B_ToxgStSvHo96_20",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.796
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:hmre.net:jason-hanson",
+     "reason": "merge:duplicate",
+     "detail": "li:hmre.net:ACwAAAHciqIBGp0suNDeTaNOBilBrPEkP0ji-7A"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hmre.net:ACwAABEfxMUB7Y1E0_KXNrcVEiBjabvsKX7KWfA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABEfxMUB7Y1E0_KXNrcVEiBjabvsKX7KWfA -> https://www.linkedin.com/in/julie-dokoupil-b35b3612"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00092,
+  "total_usd": 0.0454,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0454,
+  "usd_per_person": 0.0091
+ },
+ "timings": {
+  "total_seconds": 75.853,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.424,
+   "linkedin": 17.593,
+   "website": 44.025,
+   "extract": 0.015,
+   "label": 13.796,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-hmre-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-hmre-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0454,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000223,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hmre.net",
+    "record_id": "515f3c6d-97c1-4be1-8f29-a34360f95ea3",
+    "identity": {
+     "attio_name": "HMRE",
+     "site_name": "HMRE",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/henderson-management-&-real-estate",
+     "linkedin": "https://www.linkedin.com/company/henderson-management-&-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/henderson-management-)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://hmre.net/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-hmre-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

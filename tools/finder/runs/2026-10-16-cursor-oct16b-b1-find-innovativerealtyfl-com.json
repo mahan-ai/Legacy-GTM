@@ -1,0 +1,345 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-find-innovativerealtyfl-com",
+ "label": "cursor-oct16b-b1-find-innovativerealtyfl-com",
+ "started": "2026-10-16T19:47:07Z",
+ "ended": "2026-10-16T19:48:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.571
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.376
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:innovativerealtyfl.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 50.123
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.148
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:innovativerealtyfl.com:ACwAADYRIKgBmECPjoRWGizv_fPh5EFV6-Yx8r8",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:innovativerealtyfl.com:ACwAAALFX3cBFM-Z8SywmSkBS58IbmAPGQeOpoM",
+     "reason": "label:not_target",
+     "detail": "Sales Associate"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:luisa-matthes",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:john-walbridge",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:jorge-moguel",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:gil-vega",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:daniella-linares",
+     "reason": "label:not_target",
+     "detail": "\u2013 Assistant Property Manager"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:christopher-bailey",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager / Realtor\u00ae"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:spencer-geardino",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:yukio-kuroiwa",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:michael-rogers",
+     "reason": "label:not_target",
+     "detail": "Realtor\u00ae / Sales Associate"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:ken-ashori",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:alberto-nikodimov",
+     "reason": "label:not_target",
+     "detail": "Short Term Rentals, Sales Associate / Realtor \u00ae"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:winifred-adadzi",
+     "reason": "label:not_target",
+     "detail": "Sales Associate / Realtor \u00ae"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:innovativerealtyfl.com:ACwAAAXqu3sBsrmo5dciM6n9UpXpJ23P44sGvTQ",
+     "reason": "label:company_mismatch",
+     "detail": "Innovative Realty Management, Inc."
+    },
+    {
+     "id": "li:innovativerealtyfl.com:ACwAAAXqu3sBsrmo5dciM6n9UpXpJ23P44sGvTQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:innovativerealtyfl.com:ACwAAAQAScAB54TtB_221gBgSkt-ME0JWRs8ey8",
+     "reason": "label:company_mismatch",
+     "detail": "Innovative Realty & Property Management"
+    },
+    {
+     "id": "li:innovativerealtyfl.com:ACwAAAQAScAB54TtB_221gBgSkt-ME0JWRs8ey8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.391
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:innovativerealtyfl.com:justin-recca",
+     "reason": "merge:duplicate",
+     "detail": "li:innovativerealtyfl.com:ACwAAAJ5hZsBH2XqbXxo6eM4dmIXBrEmB1dLc7E"
+    },
+    {
+     "id": "web:innovativerealtyfl.com:kati-ettinger",
+     "reason": "merge:duplicate",
+     "detail": "li:innovativerealtyfl.com:ACwAAAQAScAB54TtB_221gBgSkt-ME0JWRs8ey8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:innovativerealtyfl.com:ACwAAAQAScAB54TtB_221gBgSkt-ME0JWRs8ey8",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of operations"
+    },
+    {
+     "id": "li:innovativerealtyfl.com:ACwAAAQAScAB54TtB_221gBgSkt-ME0JWRs8ey8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAQAScAB54TtB_221gBgSkt-ME0JWRs8ey8 -> https://www.linkedin.com/in/kati-ettinger-0a85931a"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001199,
+  "total_usd": 0.0362,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0362,
+  "usd_per_person": 0.0072
+ },
+ "timings": {
+  "total_seconds": 79.61,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.571,
+   "linkedin": 15.376,
+   "website": 50.123,
+   "extract": 0.148,
+   "label": 13.391,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-innovativerealtyfl-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-innovativerealtyfl-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0362,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000247,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "innovativerealtyfl.com",
+    "record_id": "7e52834d-3eb2-45d5-87d5-5b6680e92619",
+    "identity": {
+     "attio_name": "Innovative Realty LLC",
+     "site_name": "Innovative Realty LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/innovative-realty-llc",
+     "linkedin": "https://www.linkedin.com/company/innovative-realty-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://innovativerealtyfl.com/team/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-find-innovativerealtyfl-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

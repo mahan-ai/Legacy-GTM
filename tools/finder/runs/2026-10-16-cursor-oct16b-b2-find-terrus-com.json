@@ -1,0 +1,344 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b2-find-terrus-com",
+ "label": "cursor-oct16b-b2-find-terrus-com",
+ "started": "2026-10-16T19:48:29Z",
+ "ended": "2026-10-16T19:49:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.255
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.878
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.654
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:terrus.com:ACwAAASisy0BhkJoqSQuGbXNjpJfyUV7n8UHFJ4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:terrus.com:ACwAAAPOI7QB9MZfomt5RKt-q6iSnqOJgirrvfQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:terrus.com:ACwAAAmR1xwBn7m5EVDYZ-0Eb2oGmUwDWLS-5XM",
+     "reason": "label:not_target",
+     "detail": "Senior Operations Manager"
+    },
+    {
+     "id": "li:terrus.com:ACwAAAMuQ4sBpAYx9ePlsPFiwzoTvWXcM69VUGY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:terrus.com:kristi-hugen",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:terrus.com:karen-hinds",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:terrus.com:kate-casady",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:terrus.com:ACwAAAEQbmYByl9xXvK5N1QwM7_1bCNaRWJIN7E",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:terrus.com:ACwAAAJtVtABgsst7fQvoN3r96PA4fdEE48t3vg",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:terrus.com:ACwAAASisy0BhkJoqSQuGbXNjpJfyUV7n8UHFJ4",
+     "reason": "label:company_mismatch",
+     "detail": "Pure Bridal"
+    },
+    {
+     "id": "li:terrus.com:ACwAAFX0KOEBXX3VSbT0LC_H_Y5NQXyLA8b0xJc",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:terrus.com:ACwAAAJv37AB7llU-Ndd8yXKz-0TOytPM3-N0WU",
+     "reason": "label:company_mismatch",
+     "detail": "Terrus Group"
+    },
+    {
+     "id": "li:terrus.com:ACwAAAJv37AB7llU-Ndd8yXKz-0TOytPM3-N0WU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:terrus.com:ACwAAAD5I1IBFziYgkGBh7_jtWw04OhRuuMK-UY",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:terrus.com:brian-phillips",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:terrus.com:joan-hilgenberg",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 25.368
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:terrus.com:ACwAAFX0KOEBXX3VSbT0LC_H_Y5NQXyLA8b0xJc",
+     "reason": "merge:duplicate",
+     "detail": "li:terrus.com:ACwAAAEQbmYByl9xXvK5N1QwM7_1bCNaRWJIN7E"
+    },
+    {
+     "id": "web:terrus.com:brian-phillips",
+     "reason": "merge:duplicate",
+     "detail": "li:terrus.com:ACwAAAEQbmYByl9xXvK5N1QwM7_1bCNaRWJIN7E"
+    },
+    {
+     "id": "web:terrus.com:randy-minear",
+     "reason": "merge:duplicate",
+     "detail": "li:terrus.com:ACwAAAv7xXQBf1GVKs0v-4iGn0A7XZJLUz5_HLI"
+    },
+    {
+     "id": "web:terrus.com:mike-spencer",
+     "reason": "merge:duplicate",
+     "detail": "li:terrus.com:ACwAABNTrpYBA-y4L5xk0ahPbuaiJFd16372a2s"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:terrus.com:ACwAAFX0KOEBXX3VSbT0LC_H_Y5NQXyLA8b0xJc",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:terrus.com:ACwAAAEQbmYByl9xXvK5N1QwM7_1bCNaRWJIN7E"
+    },
+    {
+     "id": "li:terrus.com:ACwAAAv7xXQBf1GVKs0v-4iGn0A7XZJLUz5_HLI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAv7xXQBf1GVKs0v-4iGn0A7XZJLUz5_HLI -> https://www.linkedin.com/in/randy-minear-0983b857"
+    },
+    {
+     "id": "li:terrus.com:ACwAAApOMy0Bzf4m0jkWC-XDHiKRZXEVf2i5VrY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAApOMy0Bzf4m0jkWC-XDHiKRZXEVf2i5VrY -> https://www.linkedin.com/in/wirta-tim-211aa049"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000672,
+  "total_usd": 0.0507,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0507,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 70.165,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.255,
+   "linkedin": 12.878,
+   "website": 31.654,
+   "extract": 0.009,
+   "label": 25.368,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-terrus-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-terrus-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0507,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000354,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "terrus.com",
+    "record_id": "896f7fcf-d951-40bf-b8db-041118c69711",
+    "identity": {
+     "attio_name": "Terrus Real Estate Group",
+     "site_name": "Terrus Real Estate Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/terrus-real-estate-group",
+     "linkedin": "https://www.linkedin.com/company/terrus-real-estate-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://terrus.com/contact"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 4,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b2-find-terrus-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
