@@ -1,0 +1,52 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-16-cursor-oct16a-b3-listings2-listings-ingest",
+ "label": "cursor-oct16a-b3-listings2-listings-ingest",
+ "started": "2026-10-16T17:35:01Z",
+ "ended": "2026-10-16T17:35:01Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-16-cursor-oct16a-b3-listings2",
+  "today": "2026-10-16",
+  "facts_path": "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b3-listings2-facts.json",
+  "facts_written": 3,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 0,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "61fd4aaf-e84e-4391-940e-c584a94a9df5",
+    "domain": "901properties.com",
+    "name": "901 Properties",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

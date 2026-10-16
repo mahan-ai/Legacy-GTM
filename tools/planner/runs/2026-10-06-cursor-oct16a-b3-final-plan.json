@@ -231,7 +231,7 @@
    "facts": true,
    "fell_back": 5,
    "no_row_fits": 0,
-   "facts_pending": 1,
+   "facts_pending": 0,
    "landed": [
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
@@ -1089,7 +1089,10 @@
    "company_domain": "901properties.com",
    "job_title": "Owner, President & Managing Broker",
    "head_row": 2,
-   "vars": {},
+   "vars": {
+    "listing_name": "1055 South Cox Street"
+   },
+   "vars_expire": "2026-10-18",
    "use_cases": [
     "slow-listing"
    ],
@@ -2970,10 +2973,11 @@
  "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
  "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
  "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
- "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b3-final-contact.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b3-final2-contact.json",
  "facts_paths": [
-  "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b3-listings-facts.json"
+  "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b3-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b3-listings2-facts.json"
  ],
- "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b3-final-facts-needed.json",
- "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b3-final-presence-needed.json"
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b3-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b3-final2-presence-needed.json"
 }
