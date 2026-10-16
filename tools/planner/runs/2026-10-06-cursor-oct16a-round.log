@@ -431,3 +431,67 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-16T16:24:44Z] find done; commit: committed and pushed to main
 
 $ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct16a-find.txt --apply   [2026-10-16T16:24:44Z]
+100 accounts, missing [], people 966, accounts rows 98, team-page facts 25, finder spend $6.14
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    966 rows -> 960 kept, 6 dropped
+           team-page emails: 25 matched of 25 facts (2026-10-16-cursor-oct16a-site-email-facts.json)
+                  6  not_a_person
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  [preload] indexing companies
+  [preload] indexing people
+  [preload] indexed 30515 domains, 42433 emails, 38255 linkedin urls
+  ...resolved 250/960
+  ...resolved 500/960
+  ...resolved 750/960
+
+2 MATCH    960 people -> 958 matched, 0 new, 2 review
+                 63  matched_linkedin
+                  4  matched_name_company
+
+3 ENRICH   960/960 person rows classified
+                722  lookup table — no model call
+                238  model tail (qwen/qwen3.7-flash), 238 sent
+
+4 SCREEN   957 eligible, 3 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+                  1  next_eligible 2026-10-17
+                  1  next_eligible 2027-01-13
+                  1  enrollment contacted 1d ago
+                  1  next_eligible 2027-01-12
+                  1  enrollment contacted 2d ago
+
+5 WRITE    companies  0 created, 96 updated, 2 unchanged, 862 rows at a company already saved this run
+           people     891 created, 61 updated, 6 unchanged, 2 skipped (review)
+           blank fields that would be filled:
+                 96  source_list
+                 61  persona
+                 61  bench
+                 60  job_title
+                 60  seniority
+                 60  role_type
+           team-page emails banked Unknown: 21, skipped {'record_has_email': 3, 'owned_by_other': 1}
+
+6 QUEUE    0 queued, 1 already there, 3 suppressed
+
+7 STAMP    98 accounts, 98 stamped people_found_at = 2026-10-16
+           in the same PUT: 1 company names, 8 company LinkedIn pages (C10), 0 binned (icp_status Unreachable); 0 not written, Attio changed after the finder read it
+             linkedin        6d432b1b-bdc9-48a0-83b5-6009934eaa25 https://www.linkedin.com/company/guardian-asset-management-gam- -> https://www.linkedin.com/company/guardian-
+             linkedin        9aad82a8-ab16-40c1-83f3-d3af16a253e3 https://www.linkedin.com/company/shippy-property-management-llc -> https://www.linkedin.com/company/quantumleapmgt
+             linkedin        f680461a-71fe-42d2-972c-e6a6b32fbe0f - -> https://www.linkedin.com/company/evergreen-property-managemenr-inc
+             linkedin        e7b36677-161f-40c0-8457-502ab77287d7 https://www.linkedin.com/company/chamberlin-&-associates-llc -> https://www.linkedin.com/company/2994994
+             linkedin        2ad941b9-8916-4290-8a6c-d16eb6aa6d20 https://www.linkedin.com/company/thies-&-talle-management-inc- -> https://www.linkedin.com/company/thies-talle-management-inc-
+             linkedin        4d7235fb-ff95-44f6-a6a1-18bfcb086744 https://www.linkedin.com/company/rentpmi -> https://www.linkedin.com/company/property-managemnt-inc
+             name            d3b0d2d2-0f8e-42ed-8d83-e823b4777bda tindellco.com -> Tindell & Co.
+             linkedin        0574cb27-a454-4f1d-8c0a-a74c39c5308e https://www.linkedin.com/company/scott-properties-group-inc -> https://www.linkedin.com/company/scott-properties-group—inc
+             linkedin        415f6d0b-b753-4db5-82b1-f045b709c34d https://www.linkedin.com/company/professional-property-management-inc. -> https://www.linkedin.com/company/professional-property-management-inc
+
+run report: /workspace/tools/ingest/runs/2026-10-16-cursor-oct16a-bank.json
+ledger: balanced — 966 rows in, 0 queued, 968 stopped with a reason
+batch_log: 56 rows (51 batches, 10 days) written to Batches!A1:Y57
+batch_log: Daily: 16 days; totals People contacted 1553, Emails sent 1480, Accounts used 1131, Accounts selected 1022, People found 7226, Contacted at searched accounts 1421, New conversations 9; reached to date 811, In-ICP 1678, never picked 275; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M17 + Daily!O1:O2
+[exit 0]
