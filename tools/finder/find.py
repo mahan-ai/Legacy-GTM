@@ -672,6 +672,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
     oversized accounts input); 1 is an unbalanced ledger or an unwritten
     report; 0 is a clean run."""
     started = _now_iso()
+    throttled_before = http_mod.throttled()   # C2: the 429s this run's HTTP calls retried
     date = started[:10]
     cfg = load_config()
     if cap_usd is not None:
@@ -813,6 +814,10 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         'budget_skipped': skips,
         # A replay's unread homepages are never counted as tries (unread_history).
         'fixtures': fixtures_dir,
+        # C2 (2026-10-16): {vendor: 429s retried and recovered from}, absent
+        # = 0: the http.py hosts (Exa) and the Apify client's own count.
+        'throttled': {**http_mod.throttled_since(throttled_before),
+                      **getattr(c.get('apify'), 'throttle_report', dict)()},
     }
     if source == 'treg':
         extra['source'] = 'treg'

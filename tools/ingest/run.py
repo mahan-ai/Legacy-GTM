@@ -291,6 +291,9 @@ def cmd_run(args) -> int:
         ledger_error = ledger_error or e
 
     learned, shared = writer.learn_domains(batch)
+    # Each company saved once, with the values all its rows carry
+    # (2026-10-16; DEDUPE_COMPANY_WRITES=0 switches it off).
+    writer.plan_company_writes(batch)
 
     # Pass 2 — screen, write, queue.
     verdicts = []
@@ -385,7 +388,9 @@ def cmd_run(args) -> int:
 
     w = writer.stats
     print(f"\n5 WRITE    companies  {w.companies_created} created, "
-          f"{w.companies_updated} updated, {w.companies_unchanged} unchanged")
+          f"{w.companies_updated} updated, {w.companies_unchanged} unchanged"
+          + (f", {w.companies_repeated} rows at a company already saved this run"
+             if w.companies_repeated else ""))
     print(f"           people     {w.people_created} created, "
           f"{w.people_updated} updated, {w.people_unchanged} unchanged, "
           f"{w.skipped_review} skipped (review)")
@@ -431,6 +436,9 @@ def cmd_run(args) -> int:
         if not args.apply:
             print(f"\n{attio.writes_skipped} writes suppressed by dry run. "
                   f"Re-run with --apply to commit.")
+    throttled = getattr(attio, "throttled", 0)
+    if throttled:
+        print(f"\nAttio throttled {throttled} calls (429, retried)")
 
     # -- ledger + run report ----------------------------------------------
     # `ledger_error` goes in BEFORE the report is built, not checked
@@ -443,12 +451,27 @@ def cmd_run(args) -> int:
     # incomplete.
     ended = now_iso()
     ledger_errors = [str(ledger_error)] if ledger_error else []
+    extra = {
+        'stamp': stamp,
+        'site_emails': (dict(site_report, written=w.site_emails_written,
+                             skipped=dict(w.site_emails_skipped))
+                        if site_report is not None else None),
+        # One save per company (2026-10-16): with it on, `created` +
+        # `updated` + `unchanged` count each company once, and `repeated`
+        # the rows that found their company already saved.
+        'company_writes': {'created': w.companies_created, 'updated': w.companies_updated,
+                           'unchanged': w.companies_unchanged,
+                           'repeated': w.companies_repeated,
+                           'once_per_run': writer.dedupe_company_writes},
+        # C2: 429s the Attio client retried (absent = 0).
+        'throttled': {'attio': throttled},
+    }
     if not args.no_report:
         path, report_dict = write_report(
             tool='ingest', label=args.label or os.path.basename(args.csv),
             ledger=led, started=started, ended=ended, applied=args.apply,
             cost={'model_rows_sent': tail_sent}, ledger_errors=ledger_errors,
-            extra={'stamp': stamp, 'site_emails': (dict(site_report, written=w.site_emails_written, skipped=dict(w.site_emails_skipped)) if site_report is not None else None)},
+            extra=extra,
         )
         print(f"\nrun report: {path}")
     else:
@@ -456,7 +479,7 @@ def cmd_run(args) -> int:
             tool='ingest', label=args.label or os.path.basename(args.csv),
             ledger=led, started=started, ended=ended, applied=args.apply,
             cost={'model_rows_sent': tail_sent}, ledger_errors=ledger_errors,
-            extra={'stamp': stamp, 'site_emails': (dict(site_report, written=w.site_emails_written, skipped=dict(w.site_emails_skipped)) if site_report is not None else None)},
+            extra=extra,
         )
 
     if not report_dict['balanced']:
@@ -540,7 +563,8 @@ def cmd_identity(args) -> int:
     path, report_dict = write_report(
         tool="ingest", label=args.label or os.path.basename(args.csv),
         ledger=led, started=started, ended=now_iso(), applied=args.apply,
-        ledger_errors=ledger_errors, extra={"identity": result},
+        ledger_errors=ledger_errors,
+        extra={"identity": result, "throttled": {"attio": getattr(attio, "throttled", 0)}},
     )
     print(f"\nrun report: {path}")
     if not report_dict["balanced"]:

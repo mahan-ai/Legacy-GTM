@@ -9,10 +9,19 @@ from __future__ import annotations
 
 import json
 import os
+import threading
+from collections import deque
+from concurrent.futures import Future, ThreadPoolExecutor
 
 from .exa import Exa, ExaCreditsExhausted, ExaError
 from .state import Person, RunDir, stop_row
 from ..ingest.ledger import Stage
+
+# People searched at once (one person's own searches stay in shape order: the
+# early stop reads each answer). 1 = one person at a time, the rule before
+# 2026-10-16 and the off switch (or env RESEARCH_DISCOVER_THREADS=1). Only a
+# client that declares `threadsafe` (exa.Exa does) is shared between threads.
+DISCOVER_THREADS = 4
 
 QUERY_SHAPES = ('name_company', 'interview', 'podcast', 'linkedin', 'news_award', 'nickname')
 
@@ -174,7 +183,8 @@ _ADAPT_MIN_PEOPLE = 5
 
 def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: dict, *,
              max_searches_per_person: int = 3,
-             exa_target_usd_per_person: float | None = 0.20) -> dict[str, dict]:
+             exa_target_usd_per_person: float | None = 0.20,
+             discover_threads: int | None = None) -> dict[str, dict]:
     """Runs the `discover` ledger stage: up to six queries per person, an
     evidence pack written to `run.pack_path(key)`, and the stops from
     context/process/05-personalize.md:
@@ -227,83 +237,100 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
     right before the switch) and `exa_avg_usd_after_adapt` (the run's
     final average per person, over every person `discover()` was given)
     are set too.
+
+    Threads (2026-10-16): up to `discover_threads` people (default
+    `DISCOVER_THREADS`, 4; env RESEARCH_DISCOVER_THREADS) are searched at
+    once when the client is `threadsafe`, else one at a time. Only the Exa
+    calls run on the threads: each person's result lands on this thread in
+    input order (costs, the ledger, stop rows, pack files), so the outcome is
+    the same as one at a time, with two bounded differences. A credits
+    refusal stops every search not yet sent, but a person already in flight
+    stops at its next search (and one that finished keeps its pack); and the
+    downshift latch, read when a person is sent, reaches at most
+    threads - 1 people later than one at a time would.
     """
     stage.arrive(people)
     packs: dict[str, dict] = {}
-    # Set on the first ExaCreditsExhausted this call sees; once set, every
-    # later person is stopped without touching Exa again (never re-checked
-    # against the live API — a workspace does not refill mid-run).
-    credits_detail: str | None = None
+    # The first credits refusal any search saw; once set, no further search
+    # is sent (never re-checked against the live API — a workspace does not
+    # refill mid-run).
+    refused: list[str] = []
+    refused_lock = threading.Lock()
     adapt = {'on': False, 'at_person': None, 'avg_before': None}
+    threads = _threads(discover_threads, exa)
 
-    def _process_person(p: Person, *, cap: int, num_results: int | None) -> None:
-        nonlocal credits_detail
+    def _search(p: Person, queries: list[tuple[str, str]], cap: int, num_results: int | None) -> dict:
+        """One person's Exa calls, in shape order, and nothing else: no
+        state, ledger or file writes (those stay on the calling thread)."""
+        r = {'hits': {}, 'costs': [], 'errors': 0, 'attempted': 0, 'budget_first': False,
+             'last_error': '', 'credits': False}
+        strong_shapes = 0
+        for i, (shape, q) in enumerate(queries):
+            if r['attempted'] >= cap:
+                break  # per-person search cap reached
+            if strong_shapes >= 2:
+                break  # early-stop: enough evidence already, per the docstring
+            if refused:
+                # another person's search was refused for credits: never hammer it
+                r['credits'], r['last_error'] = True, refused[0]
+                break
+            r['attempted'] += 1
+            try:
+                hits = exa.search(q, num_results=num_results)
+                r['hits'][shape] = hits
+                cost = getattr(exa, 'last_cost', None)
+                r['costs'].append(_COST_PER_SEARCH if cost is None else cost)
+                if _shape_has_strong_evidence(p, hits):
+                    strong_shapes += 1
+            except ExaCreditsExhausted as e:
+                r['errors'] += 1
+                r['last_error'], r['credits'] = str(e), True
+                with refused_lock:
+                    if not refused:
+                        refused.append(str(e))
+                break  # every remaining shape would fail the same vendor refusal
+            except ExaError as e:
+                r['errors'] += 1
+                r['last_error'] = str(e)
+                if i == 0 and 'budget exhausted' in str(e):
+                    r['budget_first'] = True
+        return r
+
+    def _land(p: Person, queries: list[tuple[str, str]], r: dict | None, refused_detail: str | None) -> None:
+        """One person's outcome, on this thread, in input order."""
         key = p.key
-        queries = [(shape, q) for shape, q in queries_for(p) if q]
         if not queries:
             stage.stop(p, 'discover:no_query')
             stop_row(state, key, 'discover', 'discover:no_query')
             return
 
-        if credits_detail is not None:
-            stage.stop(p, 'discover:credits_exhausted', credits_detail)
-            stop_row(state, key, 'discover', 'discover:credits_exhausted', credits_detail)
+        if r is None:   # never searched: an earlier search was refused for credits
+            stage.stop(p, 'discover:credits_exhausted', refused_detail)
+            stop_row(state, key, 'discover', 'discover:credits_exhausted', refused_detail)
             return
 
-        hits_by_shape: dict[str, list[dict]] = {}
-        errors = 0
-        attempted = 0
-        strong_shapes = 0
-        budget_exhausted_first = False
-        last_error_detail = ''
-        hit_credits = False
+        for cost in r['costs']:
+            state['cost']['exa_searches'] = state['cost'].get('exa_searches', 0) + 1
+            state['cost']['exa_usd'] = round(state['cost'].get('exa_usd', 0.0) + cost, 4)
+            by_person = state['cost'].setdefault('exa_usd_by_person', {})
+            by_person[key] = round(by_person.get(key, 0.0) + cost, 4)
 
-        for i, (shape, q) in enumerate(queries):
-            if attempted >= cap:
-                break  # per-person search cap reached
-            if strong_shapes >= 2:
-                break  # early-stop: enough evidence already, per the docstring
-            attempted += 1
-            try:
-                hits = exa.search(q, num_results=num_results)
-                hits_by_shape[shape] = hits
-                state['cost']['exa_searches'] = state['cost'].get('exa_searches', 0) + 1
-                cost = getattr(exa, 'last_cost', None)
-                if cost is None:
-                    cost = _COST_PER_SEARCH
-                state['cost']['exa_usd'] = round(state['cost'].get('exa_usd', 0.0) + cost, 4)
-                by_person = state['cost'].setdefault('exa_usd_by_person', {})
-                by_person[key] = round(by_person.get(key, 0.0) + cost, 4)
-                if _shape_has_strong_evidence(p, hits):
-                    strong_shapes += 1
-            except ExaCreditsExhausted as e:
-                errors += 1
-                last_error_detail = str(e)
-                hit_credits = True
-                break  # every remaining shape would fail the same vendor refusal
-            except ExaError as e:
-                errors += 1
-                last_error_detail = str(e)
-                if i == 0 and 'budget exhausted' in str(e):
-                    budget_exhausted_first = True
-
-        if hit_credits:
-            credits_detail = last_error_detail  # short-circuits every later person too
-            stage.stop(p, 'discover:credits_exhausted', last_error_detail)
-            stop_row(state, key, 'discover', 'discover:credits_exhausted', last_error_detail)
+        if r['credits']:
+            stage.stop(p, 'discover:credits_exhausted', r['last_error'])
+            stop_row(state, key, 'discover', 'discover:credits_exhausted', r['last_error'])
             return
 
-        if budget_exhausted_first:
+        if r['budget_first']:
             stage.stop(p, 'discover:budget_exhausted')
             stop_row(state, key, 'discover', 'discover:budget_exhausted')
             return
 
-        if attempted > 0 and errors == attempted:
-            stage.stop(p, 'discover:api_error', last_error_detail)
-            stop_row(state, key, 'discover', 'discover:api_error', last_error_detail)
+        if r['attempted'] > 0 and r['errors'] == r['attempted']:
+            stage.stop(p, 'discover:api_error', r['last_error'])
+            stop_row(state, key, 'discover', 'discover:api_error', r['last_error'])
             return
 
-        pack = build_pack(p, hits_by_shape)
+        pack = build_pack(p, r['hits'])
         pack_path = run.pack_path(key)
         with open(pack_path, 'w') as f:
             f.write(json.dumps(pack, indent=1))
@@ -325,19 +352,43 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
         entry['status'] = 'researched'
         stage.pass_on(p)
 
-    for idx, p in enumerate(people):
-        cap = _ADAPTED_CAP if adapt['on'] else max_searches_per_person
-        num_results = _ADAPTED_NUM_RESULTS if adapt['on'] else None
-        _process_person(p, cap=cap, num_results=num_results)
+    # In input order: (person, queries, the search (a Future on a thread, its
+    # result inline) or None when never sent, the refusal that stopped it).
+    window: deque = deque()
+    landed = 0
 
-        people_done = idx + 1
+    def _land_next() -> None:
+        nonlocal landed
+        p, queries, job, refused_detail = window.popleft()
+        _land(p, queries, job.result() if isinstance(job, Future) else job, refused_detail)
+        landed += 1
         if (not adapt['on'] and exa_target_usd_per_person is not None
-                and people_done >= _ADAPT_MIN_PEOPLE):
-            avg = state['cost'].get('exa_usd', 0.0) / people_done
+                and landed >= _ADAPT_MIN_PEOPLE):
+            avg = state['cost'].get('exa_usd', 0.0) / landed
             if avg > exa_target_usd_per_person:
                 adapt['on'] = True
-                adapt['at_person'] = people_done
+                adapt['at_person'] = landed
                 adapt['avg_before'] = round(avg, 4)
+
+    pool = ThreadPoolExecutor(max_workers=threads) if threads > 1 else None
+    try:
+        for p in people:
+            queries = [(shape, q) for shape, q in queries_for(p) if q]
+            cap = _ADAPTED_CAP if adapt['on'] else max_searches_per_person
+            num_results = _ADAPTED_NUM_RESULTS if adapt['on'] else None
+            if not queries or refused:
+                window.append((p, queries, None, refused[0] if refused else None))
+            elif pool is None:
+                window.append((p, queries, _search(p, queries, cap, num_results), None))
+            else:
+                window.append((p, queries, pool.submit(_search, p, queries, cap, num_results), None))
+            while len(window) >= threads:
+                _land_next()
+        while window:
+            _land_next()
+    finally:
+        if pool is not None:
+            pool.shutdown(wait=True)
 
     # `exa_searches` and `exa_usd` (total and per-person) are already exact,
     # accumulated call-by-call above using Exa's own reported cost where the
@@ -351,3 +402,17 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
         state['cost']['exa_avg_usd_after_adapt'] = round(final_avg, 4)
 
     return packs
+
+
+def _threads(n: int | None, exa) -> int:
+    """How many people discover searches at once: `n`, else the env
+    override, else DISCOVER_THREADS; always 1 for a client that does not
+    declare `threadsafe`."""
+    if not getattr(exa, 'threadsafe', False):
+        return 1
+    if n is None:
+        try:
+            n = int(os.environ.get('RESEARCH_DISCOVER_THREADS') or DISCOVER_THREADS)
+        except ValueError:
+            n = DISCOVER_THREADS
+    return max(1, n)

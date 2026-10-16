@@ -2,15 +2,24 @@
 # Step 7 of a batch round: dispatch approved batches ONE AT A TIME, from the
 # main session only (never from a workflow agent; never two dispatches at once).
 #   context/process/workflows/batch/dispatch.sh <plan_date> loop-oct09-b17 loop-oct09-b18 ...
-# Per batch: a dry run first, then --apply. If the apply wrote no report
+# Per batch: one dry run, then --apply. If the apply wrote no report
 # (network drop), it retries once under a -retry label (dispatch is idempotent:
 # already-enrolled people are skipped). Each batch takes 5-15 minutes, mostly
 # the CRM load. Logs: /tmp/gtm-disp-<batch>[-dry].log
 # DRY_ONLY=1 runs the dry runs only and prints each one's routed/held/push
-# counts, so a supervisor can check them before a second call applies.
+# counts, so a supervisor (or round_dispatch.py's gate) can check them before
+# a second call applies. That gate dry run IS the batch's one dry run
+# (2026-10-16): when this batch has a DRY_ONLY report
+# (<date>-<batch>-dispatch-dry-check*.json) from the last 60 minutes, the
+# apply goes straight on; without one, a dry run runs first, as before. The
+# dry run here never gated anything: the apply's own pre-flight runs every
+# check before every push either way. DISPATCH_ONE_DRY_RUN=0 always runs the
+# dry run first (the old behaviour). DISPATCH_SCOPE=queue makes every run
+# read the whole queue (dispatch.py --scope; default batch).
 # The planner sheet's Batches tab is synced from Attio (batch_log.py) when
 # each batch's dispatch starts (before its dry run), when the dry run is done
-# (the apply starts) and after the apply (even with no report, since pushes
+# (the apply starts; skipped when the gate's dry run is reused, the start sync
+# was just made) and after the apply (even with no report, since pushes
 # may have happened: 10-14 b30). DRY_ONLY=1 never syncs (a preview writes
 # nothing). Throttled to one sync per 120 s (a skipped call leaves one
 # trailing sync behind). A failed sync prints one line and never fails the
@@ -27,14 +36,22 @@ for b in "$@"; do
   R="tools/planner/runs/$D-$b-final-routing.json"
   [ -f "$R" ] || { echo "$b: no $R, skipped"; continue; }
   logsync
-  dl="$b-dispatch-dry"; [ "${DRY_ONLY:-0}" = 1 ] && dl="$b-dispatch-dry-check"
-  python3 -m tools.ingest.dispatch execute "$R" --label "$dl" > "/tmp/gtm-disp-$b-dry.log" 2>&1
-  rc=$?
-  logsync
   if [ "${DRY_ONLY:-0}" = 1 ]; then
+    python3 -m tools.ingest.dispatch execute "$R" --label "$b-dispatch-dry-check" > "/tmp/gtm-disp-$b-dry.log" 2>&1
+    rc=$?
     echo "== $b (dry run only): exit $rc, tail of /tmp/gtm-disp-$b-dry.log"
     tail -25 "/tmp/gtm-disp-$b-dry.log"
     continue
+  fi
+  gated=""
+  [ "${DISPATCH_ONE_DRY_RUN:-1}" = 0 ] || \
+    gated=$(find tools/ingest/runs -maxdepth 1 -name "????-??-??-$b-dispatch-dry-check*.json" -mmin -60 2>/dev/null)
+  [ -n "$gated" ] && gated=$(ls -t $gated | head -1)
+  if [ -n "$gated" ]; then
+    echo "== $b: one dry run per batch, the gate's: $gated"
+  else
+    python3 -m tools.ingest.dispatch execute "$R" --label "$b-dispatch-dry" > "/tmp/gtm-disp-$b-dry.log" 2>&1
+    logsync
   fi
   f=""
   for try in 1 2; do

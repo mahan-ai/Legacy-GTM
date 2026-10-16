@@ -21,7 +21,10 @@ python3 -m tools.finder run --accounts 25 --apply                         # lega
 python3 -m tools.finder.test_find         # also: test_identity, test_persona, test_teampage,
                                            # test_sources, test_presence, test_finder, test_apify,
                                            # test_config, test_prepull, test_contact,
-                                           # test_roster_rank, test_convention_verify, test_finders
+                                           # test_roster_rank, test_convention_verify, test_finders,
+                                           # test_finders_parallel, test_spend_guard, test_apify_throttle,
+                                           # test_throttle_reports
+python3 -m tools.finder.spend_guard       # free balance reads; exit 1 = Apify under $10 left (find.sh runs it)
 ```
 Add `--fixtures DIR` to any command for a zero-network replay. Full
 command set (every flag variant): `docs/find-path.md`.
@@ -47,6 +50,7 @@ command set (every flag variant): `docs/find-path.md`.
 | `apify.py` | async Apify run→poll→dataset seam |
 | `run.py` / `roster.py` / `rank.py` / `convention.py` / `finders.py` / `verify.py` | legacy `run` path: roster→rank→convention→finders→verify |
 | `mxprobe.py` | domain-MX accept-all probe (email waterfall free check) |
+| `spend_guard.py` | before a round: Apify under $10 left refuses, Findymail without capacity warns (find.sh, batch.py check) |
 
 ## Hard invariants
 
@@ -93,6 +97,10 @@ command set (every flag variant): `docs/find-path.md`.
 - **`'Error'` vs `'Unknown'` on the catch-all control are different failures and grade differently.** `Error` = the control run failed outright; the row stops `verify:catch_all_probe_failed` and `catch_all` is never written back to Attio. `Unknown` = the control ran but was inconclusive; that's a flag (`verify:catch_all_unknown`), not a stop — the person keeps vulnv's own verdict. No named regression test pins this distinction (riskiest cut); full mechanics in `docs/legacy-run-path.md`.
 - Writing the same Attio select value back does **not** re-date it — clear then re-set to bump `active_from` (`contact._same_grade`, guarded by `test_regrade_reads_fresh`).
 - Company LinkedIn URLs keep `www.` — same rule as `tools/ingest/CLAUDE.md`.
+- **A 429 is never a refusal** (2026-10-16): `http.py` retries it (Retry-After honoured); still throttled = an
+  error, the person moves to the next vendor, the 3-refusal stop never counts it. Findymail and Anymailfinder
+  look up `max_concurrent` 8 at once (1 = one at a time); `finder_order` is those two plus Prospeo (Icypeas,
+  Enrow: add them back to that one line). Run reports carry `throttled: {vendor: n}`, absent = 0.
 
 ## Docs
 

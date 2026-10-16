@@ -25,6 +25,11 @@ class.
 
 The key is read once, from `EXA_API_KEY` in the environment, and never
 printed or logged — not even in an error message.
+
+Safe to share between threads (2026-10-16, discover.py searches 4 people at
+once): the counters and the `max_searches` check sit under one lock, every
+attempt (retries too) waits its turn at the `QPS` limiter, and `last_cost` /
+`last_cost_exact` are per thread, so a caller reads its own call's cost.
 """
 from __future__ import annotations
 
@@ -37,6 +42,10 @@ import urllib.request
 
 URL = 'https://api.exa.ai/search'
 _RETRIES = 5
+# Searches per second per process. Exa allows 10/s per key
+# (exa.ai/docs/reference/rate-limits); a Cursor round runs 4 batch processes at
+# once, so 2/s each keeps the key at 8/s (4/s until 2026-10-16: 16/s).
+QPS = 2.0
 
 
 class ExaError(RuntimeError):
@@ -78,10 +87,17 @@ class _Limiter:
 
 
 class Exa:
+    # discover.py searches several people at once only with a client that
+    # says it can take it (a test fake that answers in call order cannot).
+    threadsafe = True
+
     def __init__(self, api_key: str | None = None, *, offline: bool = False,
                  num_results: int = 3, max_searches: int = 200,
-                 max_chars: int = 900, qps: float = 4.0, timeout: int = 30) -> None:
+                 max_chars: int = 900, qps: float = QPS, timeout: int = 30) -> None:
         self._key = api_key or os.environ.get('EXA_API_KEY')
+        self._lock = threading.Lock()      # the counters and the max_searches check
+        self._in_flight = 0                # searches past the budget check, not counted yet
+        self._local = threading.local()    # last_cost / last_cost_exact, per thread
         self.offline = offline
         # `num_results` does double duty, honestly: Exa returns contents
         # text for every result it hands back, so "how many results come
@@ -105,21 +121,51 @@ class Exa:
         # flat per-search estimate only when this is None, so real spend
         # is used the moment the vendor reports it instead of forever
         # guessing. `last_cost_exact` says which case just happened.
-        self.last_cost: float | None = None
-        self.last_cost_exact: bool = False
+        self.last_cost = None
+        self.last_cost_exact = False
+
+    @property
+    def last_cost(self) -> float | None:
+        return getattr(self._local, 'cost', None)
+
+    @last_cost.setter
+    def last_cost(self, v: float | None) -> None:
+        self._local.cost = v
+
+    @property
+    def last_cost_exact(self) -> bool:
+        return getattr(self._local, 'exact', False)
+
+    @last_cost_exact.setter
+    def last_cost_exact(self, v: bool) -> None:
+        self._local.exact = v
+
+    def _bump(self, name: str) -> None:
+        with self._lock:
+            setattr(self, name, getattr(self, name) + 1)
 
     def search(self, query: str, *, num_results: int | None = None) -> list[dict]:
         if self.offline:
-            self.searches_skipped += 1
+            self._bump('searches_skipped')
             self.last_cost = None
             self.last_cost_exact = False
             return []
-        if self.searches >= self.max_searches:
-            raise ExaError(f'budget exhausted: max_searches={self.max_searches}')
-        if not self._key:
-            self.errors += 1
-            raise ExaError('EXA_API_KEY is not set')
+        with self._lock:
+            # A search in flight counts against the budget too: N threads
+            # never overshoot max_searches by N-1.
+            if self.searches + self._in_flight >= self.max_searches:
+                raise ExaError(f'budget exhausted: max_searches={self.max_searches}')
+            if not self._key:
+                self.errors += 1
+                raise ExaError('EXA_API_KEY is not set')
+            self._in_flight += 1
+        try:
+            return self._search(query, num_results)
+        finally:
+            with self._lock:
+                self._in_flight -= 1
 
+    def _search(self, query: str, num_results: int | None) -> list[dict]:
         n = self.num_results if num_results is None else num_results
         body = json.dumps({
             'query': query,
@@ -127,10 +173,10 @@ class Exa:
             'contents': {'text': {'maxCharacters': self.max_chars}},
         }).encode()
 
-        self._limiter.wait()
         last = ''
         raw_bytes = None
         for attempt in range(_RETRIES):
+            self._limiter.wait()           # a retry is a call too: it waits its turn
             req = urllib.request.Request(
                 URL, method='POST',
                 headers={'x-api-key': self._key, 'Content-Type': 'application/json'},
@@ -143,28 +189,28 @@ class Exa:
             except urllib.error.HTTPError as e:
                 detail = e.read().decode(errors='replace')[:300]
                 if _is_credits_refusal(e.code, detail):
-                    self.errors += 1
+                    self._bump('errors')
                     raise ExaCreditsExhausted(detail) from None
                 if e.code == 429 or e.code >= 500:
                     last = f'{e.code}: {detail}'
                     time.sleep(min(2 ** attempt, 15))
                     continue
-                self.errors += 1
+                self._bump('errors')
                 raise ExaError(f'POST /search -> {e.code}: {detail}') from None
             except Exception as e:  # network blip
                 last = str(e)
                 time.sleep(min(2 ** attempt, 15))
         else:
-            self.errors += 1
+            self._bump('errors')
             raise ExaError(f'POST /search failed after {_RETRIES} attempts: {last}')
 
         try:
             parsed = json.loads(raw_bytes)
         except (ValueError, TypeError) as e:
-            self.errors += 1
+            self._bump('errors')
             raise ExaError(f'unparseable response: {e}') from None
 
-        self.searches += 1
+        self._bump('searches')             # before the in-flight count drops: never under the budget
         self.last_cost, self.last_cost_exact = _extract_cost(parsed)
         return _normalize(parsed)
 

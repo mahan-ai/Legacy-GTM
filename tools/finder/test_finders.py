@@ -102,7 +102,8 @@ def balanced(stage: Stage) -> bool:
 
 
 def test_credit_statuses() -> None:
-    check('CREDIT_STATUSES matches the wire contract', CREDIT_STATUSES, (402, 423, 429))
+    # 429 left on 2026-10-16: a rate limit is an error, never a refusal
+    check('CREDIT_STATUSES matches the wire contract', CREDIT_STATUSES, (402, 423))
 
 
 # ------------------------------------------------------------- findymail
@@ -750,13 +751,13 @@ ERROR_SHAPES = {
     'anymailfinder_unauthorized': 'error',       # 401 unauthorized
     # Icypeas start-call errors: classify reads them, no poll is ever made
     'icypeas_unauthorized': 'error',             # 401 UnauthorizedAccessError
-    'icypeas_rate_limited': 'refused',           # 429 RateLimitExceededError
+    'icypeas_rate_limited': 'error',             # 429 RateLimitExceededError (a throttle)
     'icypeas_credits': 'refused',                # 402 + a credits message
     'icypeas_validation': 'error',               # 200 {"success": false, validationErrors}
     # Enrow start-call errors
     'enrow_unauthorized': 'error',               # 401 This apikey is not valid
     'enrow_credits': 'refused',                  # 402 {"reason": "Insufficient credits"}
-    'enrow_rate_limited': 'refused',             # 429 Too Many Requests
+    'enrow_rate_limited': 'error',               # 429 Too Many Requests (a throttle)
     'enrow_bad_request': 'error',                # 400 missing fullname
 }
 
@@ -836,12 +837,12 @@ def test_classify() -> None:
     check('a 404 with a JSON body is an error, never a miss',
           classify(resp(404, {'error': 'not_found', 'message': 'The requested resource could not '
                                                               'be found.'}))[0], 'error')
-    check('429 is a refusal', classify(resp(429, {'message': 'Too Many Attempts.'}))[0], 'refused')
+    check('429 is an error, never a refusal (2026-10-16)',
+          classify(resp(429, {'message': 'Too Many Attempts.'}))[0], 'error')
     check('no answer at all', classify(resp(0, None, 'connection reset')),
           ('error', 'connection reset'))
-    check('RATE_LIMITED reads as a limit', classify(resp(400, {'error': True,
-                                                             'error_code': 'RATE_LIMITED'}))[0],
-          'refused')
+    check('RATE_LIMITED is a throttle, not a refusal', classify(resp(400, {
+        'error': True, 'error_code': 'RATE_LIMITED'}))[0], 'error')
     check('a 2xx saying success: false is an error (Icypeas validation)',
           classify(resp(200, {'success': False, 'validationErrors': []}, '{"success": false}')),
           ('error', 'http_200: {"success": false}'))
@@ -866,11 +867,13 @@ def test_build_vendors_no_keys_at_all() -> None:
 
 
 def test_icypeas_and_enrow_are_rungs_four_and_five() -> None:
+    # dropped from finder_order 2026-10-16; restoring them is that one line
     cfg = load_config()
-    check('config: icypeas then enrow, after anymailfinder', cfg['finder_order'],
-          ['findymail', 'prospeo', 'anymailfinder', 'icypeas', 'enrow'])
+    check('config: three rungs, icypeas and enrow dropped', cfg['finder_order'],
+          ['findymail', 'prospeo', 'anymailfinder'])
     check('config: prices per find', (cfg['unit_cost_usd']['icypeas_find'],
                                       cfg['unit_cost_usd']['enrow_find']), (0.019, 0.017))
+    cfg = {**cfg, 'finder_order': cfg['finder_order'] + ['icypeas', 'enrow']}
     env = {'FINDYMAIL_API_KEY': 'a', 'PROSPEO_API_KEY': 'b', 'ANYMAILFINDER_API_KEY': 'c',
            'ICYPEAS_API_KEY': 'd', 'ENROW_API_KEY': 'e'}
     vendors = build_vendors(cfg, env)

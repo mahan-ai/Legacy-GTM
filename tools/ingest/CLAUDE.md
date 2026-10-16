@@ -251,6 +251,8 @@ python3 -m tools.ingest.review render routing.json --apply  # writes send_vars /
 - **`"people"` bounds the batch:** without the key, dispatch routes every queued person who shares a segment key
   with a pick (791 people once). `"people": []` routes nobody; the rest of the queue stops `dispatch:not_in_batch`.
 - **`--max-push N` caps the push stage only;** the rest stop `dispatch:pilot_cap`, untouched for next run.
+- **`--scope batch` is the default** (2026-10-16): only the routing's `people` are loaded; the rest of the queue
+  stops `dispatch:not_in_batch` off its entry rows. `--scope queue` or `DISPATCH_SCOPE=queue` = the full read.
 - Pre-flight runs inside every execute. A failing campaign gets nobody and is routed around; a draft is pushed
   then activated, never before, and dispatch never activates.
 - Up to 4 people per company per run (minus those already active), never two whose slices collide.
@@ -289,6 +291,10 @@ Full text: `docs/people-bank.md` (Attio and pipeline), `docs/dispatch.md` (dispa
 - `Queue.enqueue(record_id)` is the one way another tool adds a person to the Campaign queue.
 - `bench = False` is never written. Account state comes from recency, never from `outcome`.
 - `Attio._request` has no dry-run guard: a direct write (`POST /tasks`) must check `attio.dry_run` itself.
+- **A record create is never re-sent after a 5xx or no answer** (2026-10-16): `Attio.create` raises
+  `AttioCreateUnconfirmed` (an `AttioError`); only a 429 retries it. Re-read before trying again (dispatch does).
+- The bank saves each company once per run (`Writer.plan_company_writes`); `DEDUPE_COMPANY_WRITES=0` restores
+  one write per row.
 - `deploy.sh` replaces the Lambda's whole environment: a var survives a deploy only if `$ENVVARS` lists it.
 
 ## Webhooks, event ingress and the completion sweep

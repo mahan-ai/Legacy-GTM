@@ -18,7 +18,8 @@ loses nothing that was pushed.
     batch.py status                 # where the batch is and the next task
     batch.py commit                 # checkpoint commit + push of this batch's files, then a Batches tab sync
     batch.py check [--sheet-snapshot PATH] [--linkedin] [--plan-today D] [--out PATH]
-                                    # secrets, python, sheet source, P for the plan day, engine, vendor health, git push
+                                    # secrets, python, sheet source, P for the plan day, engine, vendor health,
+                                    # the spend guard, git push
     batch.py snapshot-sheet --out PATH --month 'Oct 2026'   # on a machine with gsheets
 
 Stages, in order (status prints which comes next):
@@ -1255,7 +1256,7 @@ def sheet_status(e: dict, snapshot: str | None) -> tuple[str, bool]:
     return 'NONE (pass --sheet-snapshot, or set GSHEETS_REFRESH_TOKEN for the oauth helper)', False
 
 
-# find.sh runs 8 accounts at once, and each account's finder starts its own
+# find.sh runs 16 accounts at once, and each account's finder starts its own
 # Apify runs (one merged LinkedIn search per company since 37148445, plus the
 # email verifier; the finder allows up to 50 of its own at once). The floor
 # stays at 40: the account in the box .env allows 128. On 10-13 the Cursor
@@ -1424,13 +1425,29 @@ def vendor_health(e: dict, http=None, now_: datetime | None = None) -> dict:
             'table': dr.render_vendor_table(usage, balances, None), 'notes': notes}
 
 
+def spend_check(e: dict) -> dict:
+    """The spend guard (tools/finder/spend_guard.py, contract C1) over this
+    machine's secrets: {'ok', 'apify_left_usd', 'findymail_has_capacity',
+    'refuse', 'warn'}. A guard that cannot run is a warn, never a refuse
+    (C1: a flaky balance read never blocks a round)."""
+    try:
+        return code_import('tools.finder.spend_guard').check(e)
+    except Exception as ex:  # noqa: BLE001
+        return {'ok': True, 'apify_left_usd': None, 'findymail_has_capacity': None, 'refuse': [],
+                'warn': [f'spend guard not run ({type(ex).__name__}: {redact(str(ex))})']}
+
+
 def cmd_check(a) -> int:
     """Before anything is paid: secret names present (values never printed),
     Python, a sheet source, P on the plan day (--plan-today), the LinkedIn
-    engine (--linkedin), Apify and Exa, vendor health, and that git can
-    push. --out writes the findings as JSON (round.py puts the vendor health
-    at the top of the round report). Vendor red flags are reported, never a
-    reason to stop: the Claude Code side reads them first, then runs."""
+    engine (--linkedin), Apify and Exa, vendor health, the spend guard, and
+    that git can push. --out writes the findings as JSON (round.py puts the
+    vendor health at the top of the round report). Vendor red flags are
+    reported, never a reason to stop: the Claude Code side reads them first,
+    then runs. The spend guard's refuse (Apify under $10 left this cycle:
+    every Apify call, the prod reply agent's too, fails once the cap is
+    spent) is NOT READY; its warns (Findymail with no capacity, a balance not
+    read) are printed in the vendor block and kept as vendor-health notes."""
     import urllib.error
     import urllib.request
     e, bad = env(), []
@@ -1520,7 +1537,19 @@ def cmd_check(a) -> int:
           else f"vendor health: not read ({vh['error']})")
     for f in vh['flags']:
         print(f'  RED FLAG {f}')
-    rec['vendor_health'] = vh
+    sg = spend_check(e)
+    for line in sg['refuse']:
+        print(f'  SPEND GUARD REFUSES: {line}')
+    for line in sg['warn']:
+        print(f'  spend guard warns: {line}')
+    if sg['ok']:                           # the Apify figure prints even next to a warn
+        left = sg.get('apify_left_usd')
+        print(f'  spend guard: ok (Apify ${left:.2f} left this cycle)' if isinstance(left, (int, float))
+              else '  spend guard: ok')
+    if not sg['ok']:
+        bad.append('spend guard: ' + '; '.join(sg['refuse']))
+    vh['notes'] = list(vh.get('notes') or []) + [f'Spend guard: {w}' for w in sg['warn']]
+    rec['vendor_health'], rec['spend_guard'] = vh, sg
     push = subprocess.run(['git', 'push', '--dry-run', '-q', 'origin', 'HEAD:main'], cwd=ROOT, text=True,
                           capture_output=True)
     print(f'git push to main: {"ok" if push.returncode == 0 else "FAILS: " + push.stderr.strip()[:160]}')

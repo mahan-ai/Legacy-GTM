@@ -488,6 +488,7 @@ class Env:
         self.commits: list[tuple] = []
         self.gsheets = gsheets
         self.seq = seq if seq is not None else []
+        self.extra: dict = {}             # more of batch.py's environment (DISPATCH_ONE_DRY_RUN=0, say)
 
     def commit_and_push(self, files, title, body='', push=True, target='main'):
         self.commits.append((tuple(files), title, push, target))
@@ -496,7 +497,8 @@ class Env:
 
     def module(self):
         m = types.SimpleNamespace()
-        m.env = lambda: {'SENDING_PROVIDER': 'smartlead', 'GSHEETS_BIN': self.gsheets or '/nonexistent/gsheets'}
+        m.env = lambda: {'SENDING_PROVIDER': 'smartlead', 'GSHEETS_BIN': self.gsheets or '/nonexistent/gsheets',
+                         **self.extra}
         m.batch_files = lambda s: [f"tools/planner/runs/{s['plan_date']}-{s['B']}-cursor-state.json"]
         m.commit_and_push = self.commit_and_push
         return m
@@ -507,10 +509,11 @@ def synced_after_commit(seq: list[str]) -> bool:
     return all(i > 0 and seq[i - 1].startswith('commit ') for i, x in enumerate(seq) if x == 'sync')
 
 
-def setup(root, **kw):
+def setup(root, env_extra=None, **kw):
     rs = make_round(root)
     scripts = FakeScripts(root, **kw)
     env = Env(seq=scripts.seq)
+    env.extra = dict(env_extra or {})
     rd.run, rd.spawn, rd._BATCH = scripts, scripts.spawn, env.module()
     saves = []
     return rs, scripts, env, (lambda r: saves.append(json.loads(json.dumps(r)))), saves
@@ -761,18 +764,56 @@ def test_resume_after_kill_inside_dispatch():
 
 
 def test_dry_mode_previews_only():
+    """One dispatch dry run per batch (2026-10-16): the preview runs only
+    approve_drafts.py's dry run; the gate's dry run happens once, in the
+    apply run, right before the push. DISPATCH_ONE_DRY_RUN=0 is the old
+    preview, gate included."""
     with tempfile.TemporaryDirectory() as root:
         rs, scripts, env, save, saves = setup(root)
         rc, out = quiet(rd.dispatch, rs, save, ['tst-r1-b1'], False, ok_line('b1'), root)
-        check('dry gate passes before approval', rc, 0)
-        has('drafts awaiting approval are expected', out, '3 drafts awaiting approval')
-        has('dry final line', out, 'DRY RUN: gate passed for 1 of 1 batches')
-        check('dry: approve without --apply and DRY_ONLY dispatch only, plus the syncs',
-              [k for k, _ in scripts.kinds()], ['sync', 'approve-dry', 'dispatch-dry', 'sync'])
-        check('dry recorded, not done', rs['dispatch']['b1']['status'], 'dry')
+        check('preview ok before approval', rc, 0)
+        has('drafts to approve are counted', out, '3 drafts would be approved by the --apply run')
+        has('the gate is named as running at the push', out, 'tst-r1-b1 gate: not previewed (one dry run per batch)')
+        has('dry final line', out, 'DRY RUN: 1 of 1 batches ready')
+        check('preview: approve without --apply only, no dispatch dry run, plus the syncs',
+              [k for k, _ in scripts.kinds()], ['sync', 'approve-dry', 'sync'])
+        check('dry recorded, not done, no gate', (rs['dispatch']['b1']['status'], rs['dispatch']['b1']['gate']),
+              ('dry', None))
         check('the approval and the dry status committed, each before its sync', [c[1] for c in env.commits],
               ['tst-r1 (cursor round): approval for b1', 'tst-r1 (cursor round): tst-r1-b1 dispatch dry run'])
         check('every sync straight after its commit', synced_after_commit(scripts.seq), True)
+        # then the apply: exactly ONE dispatch dry run (the gate's) before the push
+        rc, out = quiet(rd.dispatch, rs, save, ['b1'], True, ok_line('b1'), root)
+        check('apply after the preview ok', (rc, rs['dispatch']['b1']['status']), (0, 'done'))
+        check('preview + apply: one dispatch dry run in all, right before the push',
+              [k for k in scripts.kinds() if k[0] != 'sync'],
+              [('approve-dry', 'tst-r1-b1'), ('approve-apply', 'tst-r1-b1'), ('dispatch-dry', 'tst-r1-b1'),
+               ('dispatch', 'tst-r1-b1')])
+    with tempfile.TemporaryDirectory() as root:
+        # an approve_drafts dry run that cannot be read is not ready
+        rs, scripts, env, save, saves = setup(root)
+        real = scripts.__call__
+
+        def broken(cmd, root_, extra_env=None, timeout=None):
+            if 'approve_drafts.py' in ' '.join(cmd):
+                scripts.calls.append((list(cmd), dict(extra_env or {})))
+                return 2, 'Traceback: attio down'
+            return real(cmd, root_, extra_env, timeout)
+        rd.run = broken
+        rc, out = quiet(rd.dispatch, rs, save, ['b1'], False, ok_line('b1'), root)
+        check('preview: unreadable approve dry run is exit 1', rc, 1)
+        has('preview: the failure printed', out, '[FAIL] approve_drafts.py dry run: exit 2')
+        has('preview: 0 of 1 ready', out, 'DRY RUN: 0 of 1 batches ready')
+    with tempfile.TemporaryDirectory() as root:
+        rs, scripts, env, save, saves = setup(root, env_extra={'DISPATCH_ONE_DRY_RUN': '0'})
+        rc, out = quiet(rd.dispatch, rs, save, ['tst-r1-b1'], False, ok_line('b1'), root)
+        check('off switch: dry gate passes before approval', rc, 0)
+        has('off switch: drafts awaiting approval are expected', out, '3 drafts awaiting approval')
+        has('off switch: dry final line', out, 'DRY RUN: gate passed for 1 of 1 batches')
+        check('off switch: approve without --apply and DRY_ONLY dispatch, plus the syncs',
+              [k for k, _ in scripts.kinds()], ['sync', 'approve-dry', 'dispatch-dry', 'sync'])
+        check('off switch: dry recorded with its gate', (rs['dispatch']['b1']['status'],
+                                                        rs['dispatch']['b1']['gate']['ok']), ('dry', True))
 
 
 def test_dispatch_lock_refuses_second():

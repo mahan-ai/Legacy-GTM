@@ -1169,7 +1169,7 @@ def test_check_writes_the_preflight():
         try:
             urllib.request.urlopen = urlopen
             with patched(sheet_status=lambda e, snap: ('fixture', True), sheet_reader=lambda e, snap: reader,
-                         vendor_health=lambda e: vh,
+                         vendor_health=lambda e: vh, spend_check=lambda e: dict(GUARD_OK),
                          engine_check=lambda e: batch.engine_verdict({'campaigns': [
                              {'seatId': 'luka', 'live': True, 'seatCapacity': {'canPace': True}}]})):
                 for day, want in (('2026-10-14', 0), ('2026-10-15', 1)):
@@ -1194,6 +1194,95 @@ def test_check_writes_the_preflight():
             urllib.request.urlopen = real_open
 
 
+GUARD_OK = {'ok': True, 'apify_left_usd': 36.36, 'findymail_has_capacity': True, 'refuse': [], 'warn': []}
+
+
+def test_check_runs_the_spend_guard():
+    """C1 in batch.py check: a refuse (Apify under $10 left) is NOT READY with
+    the reason on the NOT READY line and in --out; a warn (Findymail with no
+    capacity) is printed in the vendor block, kept as a vendor-health note,
+    and the batch stays ready; a guard that cannot run is a warn. The guard
+    gets this machine's secrets (batch.env())."""
+    import argparse
+    import urllib.request
+
+    class Answer:
+        def __init__(self, body):
+            self.body = json.dumps(body).encode()
+
+        def read(self):
+            return self.body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def urlopen(req, timeout=30):
+        if 'apify' in req.full_url:
+            return Answer({'data': {'limits': {'maxConcurrentActorJobs': 128}}})
+        return Answer({'results': []})
+
+    def broken(e):
+        raise ImportError('no module named tools.finder.spend_guard')
+    refuse = ("Apify has $9.00 left of this cycle's cap (under $10, resets 2026-11-05): raise the cap at "
+              "console.apify.com or wait for the reset")
+    warn = 'Findymail has no capacity (balance -8822, has_capacity false): the waterfall skips it'
+    cases = (
+        ('refuse', lambda e: dict(GUARD_OK, ok=False, apify_left_usd=9.0, refuse=[refuse]), 1),
+        ('warn', lambda e: dict(GUARD_OK, findymail_has_capacity=False, warn=[warn]), 0),
+        ('ok', lambda e: dict(GUARD_OK), 0),
+    )
+    envs = dict({k: 'x' for k in batch.REQUIRED_ENV}, SENDING_PROVIDER='smartlead', GSHEETS_BIN=None,
+                GSHEETS_REFRESH_TOKEN=None)
+    with tempfile.TemporaryDirectory() as root, environ(HOME=root, **envs):
+        batch.ROOT = root
+        vh = {'flags': [], 'table': ['```', 'x', '```'], 'notes': ['InboxKit: no key on this machine']}
+        real_open, seen = urllib.request.urlopen, []
+        try:
+            urllib.request.urlopen = urlopen
+            for name, guard, want in cases + (('broken', broken, 0),):
+                def spend(e, guard=guard):
+                    seen.append(e.get('APIFY_TOKEN'))
+                    return guard(e)
+                with patched(sheet_status=lambda e, snap: ('fixture', True), vendor_health=lambda e: dict(vh),
+                             spend_check=spend if name != 'broken' else batch.spend_check,
+                             code_import=batch.code_import if name != 'broken' else broken):
+                    out = os.path.join(root, f'pre-{name}.json')
+                    buf = io.StringIO()
+                    with contextlib.redirect_stdout(buf):
+                        rc = batch.cmd_check(argparse.Namespace(sheet_snapshot=None, linkedin=False, plan_today=None,
+                                                                out=out))
+                    text, rec = buf.getvalue(), json.load(open(out))
+                    last = text.strip().splitlines()[-1]
+                    check(f'{name}: exit', rc, want)
+                    if name == 'refuse':
+                        check('refuse: NOT READY with the reason', last, f'check: NOT READY (spend guard: {refuse})')
+                        check('refuse: printed in the vendor block', f'  SPEND GUARD REFUSES: {refuse}' in text, True)
+                        check('refuse: --out says why', (rec['ready'], rec['bad'], rec['spend_guard']['apify_left_usd']),
+                              (False, [f'spend guard: {refuse}'], 9.0))
+                    elif name == 'warn':
+                        check('warn: still ready', (last, rec['ready']), ('check: OK', True))
+                        lines = text.splitlines()
+                        check('warn: printed in the vendor block, right after its header',
+                              lines[[i for i, x in enumerate(lines) if x.startswith('vendor health:')][0] + 1],
+                              f'  spend guard warns: {warn}')
+                        check('warn: a vendor-health note for the round report',
+                              rec['vendor_health']['notes'], ['InboxKit: no key on this machine', f'Spend guard: {warn}'])
+                    elif name == 'ok':
+                        check('ok: one line with what Apify has left', '  spend guard: ok (Apify $36.36 left this cycle)'
+                              in text, True)
+                        check('ok: no notes added', rec['vendor_health']['notes'], vh['notes'])
+                    else:
+                        check('a guard that cannot run: a warn, never NOT READY',
+                              (last, rec['spend_guard']['ok'], rec['spend_guard']['warn'][0].startswith(
+                                  'spend guard not run (ImportError')), ('check: OK', True, True))
+            check("the guard read this machine's secrets", seen, ['x', 'x', 'x'])
+        finally:
+            urllib.request.urlopen = real_open
+
+
 TESTS = (test_pure, test_contact_rounds_freeze_last_round, test_budget_stops_rounds,
          test_resume_after_vm_loss_between_round_and_replan, test_resume_after_vm_loss_mid_round,
          test_batch_files_never_touch_other_files,
@@ -1206,7 +1295,7 @@ TESTS = (test_pure, test_contact_rounds_freeze_last_round, test_budget_stops_rou
          test_stage_lock_refuses_a_second_run, test_given_up_tasks_run_with_what_exists,
          test_sync_points_commit_then_sync, test_wait_dead_process_commits_then_syncs,
          test_log_sync_runs_in_the_background, test_apify_concurrency_field, test_demand_check, test_engine_verdict,
-         test_vendor_health, test_check_writes_the_preflight)
+         test_vendor_health, test_check_writes_the_preflight, test_check_runs_the_spend_guard)
 
 
 def main() -> int:

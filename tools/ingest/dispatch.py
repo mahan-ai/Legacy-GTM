@@ -67,11 +67,12 @@ from __future__ import annotations
 
 import collections
 import json
+import os
 import sys
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 
-from .attio import Attio, AttioError
+from .attio import Attio, AttioCreateUnconfirmed, AttioError
 from . import events as _events
 from .ledger import Ledger, LedgerError
 from .normalize import greeting_first_name
@@ -233,6 +234,10 @@ LINKEDIN_PROVIDER_KEY = "linkedin_provider"
 # any other LinkedIn provider. HeyReach retired 2026-09-24 (decisions.md
 # 2026-09-24 17:26).
 LINKEDIN_PROVIDER = "unipile"
+# `execute(scope=...)` / `--scope`: which part of the queue a run reads.
+# "batch" loads only the routing's `people` (the default); "queue" loads
+# every queued person, the pre-2026-10-16 read. See `execute`'s docstring.
+SCOPES = ("batch", "queue")
 
 
 def normalize_routing(routing: dict) -> dict[str, dict]:
@@ -1116,10 +1121,23 @@ class Dispatcher:
         here (`dispatch:ghost_entry`), since nothing downstream ever sees it.
         `execute()` decides everyone who does come back.
         """
+        entry_by_person = self._queue_entries(progress)
+        if entry_by_person is None:
+            return []
+        if ledger is not None:
+            ledger.arrive(list(entry_by_person.keys()))
+        return self._load_queued(entry_by_person, progress, ledger=ledger)
+
+    def _queue_entries(self, progress=None) -> dict[str, list[str]] | None:
+        """{person record id: [their queue entry ids]}, in the list's own
+        fetch order, one row per person holding ALL their entries (bug
+        sweep #31). Entry rows only: no person or company is read here, so
+        this costs one request per 500 entries (7 for the 3,498-entry queue
+        of 2026-10-15). None when the queue list does not exist."""
         say = progress or (lambda m: None)
         list_id = self._queue_list_id()
         if not list_id:
-            return []
+            return None
 
         entries, offset = [], 0
         while True:
@@ -1133,16 +1151,22 @@ class Dispatcher:
             offset += len(page)
         say(f"queue has {len(entries)} entries")
 
-        # Read the queued people and their companies by id, in batches. The
-        # reads scale with the queue, never with the CRM (a full walk over
-        # 38k people to pick out 3k was ~10 minutes of rate-limited paging).
-        # One row per person, holding ALL their entries (bug sweep #31).
         entry_by_person: dict[str, list[str]] = {}
         for e in entries:
             if e.get("parent_record_id"):
                 entry_by_person.setdefault(e["parent_record_id"], []).append(e["id"]["entry_id"])
-        if ledger is not None:
-            ledger.arrive(list(entry_by_person.keys()))
+        return entry_by_person
+
+    def _load_queued(self, entry_by_person: dict[str, list[str]], progress=None,
+                     ledger=None) -> list[Queued]:
+        """The people of `entry_by_person` and their companies, read by id,
+        as `Queued` rows in the same order. An entry whose person record is
+        deleted stops `dispatch:ghost_entry` on `ledger` (when given) and is
+        left out. `ledger` must already have arrived these ids."""
+        say = progress or (lambda m: None)
+        # Read the queued people and their companies by id, in batches. The
+        # reads scale with the queue, never with the CRM (a full walk over
+        # 38k people to pick out 3k was ~10 minutes of rate-limited paging).
         say(f"loading {len(entry_by_person)} queued people")
         people = self.attio.by_ids(PEOPLE, entry_by_person)
         company_ids = set()
@@ -1271,7 +1295,8 @@ class Dispatcher:
                 label: str = "dispatch", write_run_report: bool = True,
                 report_dir: str | None = None,
                 planner_run: str | None = None,
-                max_push: int | None = None) -> dict:
+                max_push: int | None = None,
+                scope: str = "batch") -> dict:
         """Take the agent's routing table and make it real.
 
         Order per person is load-bearing: enrollment row FIRST, then the
@@ -1310,6 +1335,20 @@ class Dispatcher:
         truth behind the planner's own `fill:not_in_queue` flag), never
         added. Without `people` nothing changes: a hand-written routing
         table sweeps the queue exactly as before.
+
+        **`scope`** (speed-up 2026-10-16, `--scope batch|queue`). `"batch"`
+        (the default) reads the queue's ENTRY rows as before, but loads only
+        the allowlisted people and their companies: the rest of the queue
+        still arrives and stops `dispatch:not_in_batch`, decided off the
+        entry rows alone, never read (on 2026-10-15 every run loaded all
+        3,498 queued people for a batch of about 50, 90-100 s a run).
+        Routes, holds and pushes are the same as the full read; the one
+        report difference is that a deleted record queued for ANOTHER batch
+        counts as `not_in_batch` rather than `ghost_entry`, since it is
+        never read. `"queue"` is the full read (people and companies of the
+        whole queue), today's behaviour and the off switch. A routing with
+        no `people` key has no batch to scope to and always reads the whole
+        queue.
 
         `planner_run`, when given, calls `planner_writeback` once execute has
         finished — see that function's docstring. It never changes anything
@@ -1357,6 +1396,8 @@ class Dispatcher:
         from . import preflight          # preflight imports this module; no cycle at load
         from . import review             # review imports this module too
         say = progress or (lambda m: None)
+        if scope not in SCOPES:
+            raise ValueError(f"scope must be one of {', '.join(SCOPES)}, got {scope!r}")
         started = now_iso()
         led = Ledger("ingest", vocabulary=REASONS, flag_vocabulary=FLAGS)
         dispatch_stage = led.stage("dispatch")
@@ -1429,6 +1470,25 @@ class Dispatcher:
             # either. Set on the returned dict here, before `extra` (below)
             # carries both into the persisted file too.
             rep["already_in_campaign"] = rep.get("already_in_instantly", 0)
+            # Contract C2 (speed-up 2026-10-16): the 429s each provider
+            # retried and got through, and the lowest rate-limit headroom
+            # it was told about, per provider name. A provider that keeps
+            # no such count (every test double, the LinkedIn engine today)
+            # is simply absent: absent = 0 / not measured.
+            throttled: dict[str, int] = {}
+            rl_min: dict[str, int] = {}
+            for p in (self.provider, self.linkedin_provider):
+                pname = getattr(p, "name", None) if p is not None else None
+                if not isinstance(pname, str):
+                    continue
+                n = getattr(p, "throttled", None)
+                if isinstance(n, int) and not isinstance(n, bool):
+                    throttled[pname] = throttled.get(pname, 0) + n
+                m = getattr(p, "ratelimit_min_remaining", None)
+                if isinstance(m, int) and not isinstance(m, bool):
+                    rl_min[pname] = min(m, rl_min.get(pname, m))
+            rep["throttled"] = throttled
+            rep["ratelimit_min_remaining"] = rl_min
             ended = now_iso()
             cost = {"instantly_pushes": rep.get("pushed", 0)}
             pf = rep.get("preflight") or {}
@@ -1452,6 +1512,12 @@ class Dispatcher:
                 "batch_people": rep.get("batch_people"),
                 "not_in_batch": rep.get("not_in_batch", 0),
                 "picks_not_in_queue": rep.get("picks_not_in_queue", []),
+                # Speed-up 2026-10-16: which read this run made (`scope`,
+                # C3) and the two vendor-pressure facts (C2), so a canary
+                # can prove from the file alone that nothing was throttled.
+                "scope": rep.get("scope"),
+                "throttled": rep.get("throttled", {}),
+                "ratelimit_min_remaining": rep.get("ratelimit_min_remaining", {}),
                 # decisions.md 2026-09-16 "Pilot plan": the cap this run was
                 # given (or None) and how many otherwise-routable people it
                 # held back — on disk for the same reason `needs_activation`
@@ -1663,6 +1729,9 @@ class Dispatcher:
             "batch_people": None if allowlist is None else len(allowlist),
             "not_in_batch": 0,
             "picks_not_in_queue": [],
+            # The read this run makes: "batch" only when there is a batch
+            # (`people`) to scope to, else the whole queue (see docstring).
+            "scope": scope if allowlist is not None else "queue",
             "preflight": _preflight_report(None),
             "failures": [],
             # WPL2 (2026-09-16): any cid `routing["channels"]` called
@@ -1742,7 +1811,23 @@ class Dispatcher:
                                            "reason": "no campaign passed pre-flight"}
             return _finish(report)
 
-        queued = self.sweep(say, ledger=dispatch_stage)
+        if scope == "batch" and allowlist is not None:
+            # Batch scope: the queue's entry rows are read as always (every
+            # entry still arrives at `dispatch`), but only the batch's own
+            # people are loaded. Everyone else is decided right here off
+            # their entry row, the same `dispatch:not_in_batch` stop the
+            # full read gives them below, without reading their record.
+            entry_by_person = self._queue_entries(say) or {}
+            _ledger_safe(dispatch_stage.arrive, list(entry_by_person))
+            for pid in entry_by_person:
+                if pid not in allowlist:
+                    report["not_in_batch"] += 1
+                    _ledger_safe(dispatch_stage.stop, pid, "dispatch:not_in_batch")
+            queued = self._load_queued(
+                {pid: e for pid, e in entry_by_person.items() if pid in allowlist},
+                say, ledger=dispatch_stage)
+        else:
+            queued = self.sweep(say, ledger=dispatch_stage)
 
         def in_batch(q: Queued) -> bool:
             return allowlist is None or q.record_id in allowlist
@@ -2373,6 +2458,14 @@ class Dispatcher:
             analytics_fn = getattr(p, "analytics", None)
             if analytics_fn is None:
                 continue
+            if getattr(p, "reports_invitations", True) is False:
+                # An email provider that says it never carries an
+                # invitations count (`SmartleadProvider`): its analytics are
+                # a full scan of every campaign, already read once this run
+                # for the lead cap, so it is not read a second time here.
+                invitations_notes.append(
+                    f"{getattr(p, 'name', p)}: email provider, no invitations count (not read)")
+                continue
             try:
                 rows = analytics_fn() or []
             except Exception as e:      # noqa: BLE001 — a report figure never crashes the run
@@ -2503,7 +2596,7 @@ class Dispatcher:
         # exactly as it always has.
         name = getattr(provider, "name", "instantly")
         id_slug = enrollment_id_slug(name)
-        created = self.attio.create(ENROLLMENTS, {
+        values = {
             "name": f"{(first + ' ' + last).strip() or 'Unknown'} — {campaign_name or campaign_id}",
             "person": [{"target_object": "people", "target_record_id": q.record_id}],
             **({"company": [{"target_object": "companies",
@@ -2515,7 +2608,18 @@ class Dispatcher:
             "enrolled_date": date.today().isoformat(),
             "outcome": "Active",
             "channel": channel,
-        })
+        }
+        try:
+            created = self.attio.create(ENROLLMENTS, values)
+        except AttioCreateUnconfirmed:
+            # 2026-10-16: a create that got a 5xx or no answer is never sent
+            # twice (a second POST can make a second enrollment). Attio may
+            # have made it: read it back and, if it is there, push against it
+            # (a push failure then rolls it back as usual). Not there: the
+            # original error, a failed push with nothing written.
+            created = self._enrollment_made(q, values)
+            if created is None:
+                raise
         # `None` on a dry run (`attio.create` skips the write and returns
         # `None`) — there is then nothing a later `PushFailed` could point
         # at to compensate, which is exactly right: nothing was written.
@@ -2553,6 +2657,22 @@ class Dispatcher:
                 raise PushHeld(e, enrollment_id, company_id, e.order_key) from e
             raise PushFailed(e, enrollment_id, company_id) from e
         self._remove_entry(q)
+
+    def _enrollment_made(self, q: Queued, values: dict) -> dict | None:
+        """The enrollment an unconfirmed create (`AttioCreateUnconfirmed`)
+        made after all, as `create` would have returned it, or None: one
+        read of the person's enrollments for a row with this campaign,
+        provider, channel and today's date, still Active. A read that fails
+        is None too (the push then fails as it always did)."""
+        try:
+            rows = self.attio.referencing(ENROLLMENTS, "person", [q.record_id])
+        except Exception:       # noqa: BLE001 — the caller re-raises the create's own error
+            return None
+        for row in rows or []:
+            if all(Attio.value(row, k) == values[k]
+                   for k in ("campaign_name", "provider", "channel", "enrolled_date", "outcome")):
+                return {"data": row}
+        return None
 
     def _remove_entry(self, q: Queued) -> None:
         """Removes ALL of the person's queue entries, never only one."""
@@ -2716,6 +2836,7 @@ def main(argv: list[str] | None = None) -> int:
         python3 -m tools.ingest.dispatch execute routing.json          # dry run
         python3 -m tools.ingest.dispatch execute routing.json --apply
         python3 -m tools.ingest.dispatch execute routing.json --apply --max-push 10
+        python3 -m tools.ingest.dispatch execute routing.json --scope queue   # whole-queue read
     """
     import argparse
     p = argparse.ArgumentParser(prog="dispatch", description=main.__doc__)
@@ -2733,6 +2854,14 @@ def main(argv: list[str] | None = None) -> int:
                     help="cap on how many routable people proceed to the push stage this "
                          "run (default: no cap); the rest stop dispatch:pilot_cap and are "
                          "picked up by the next run")
+    # The default comes from DISPATCH_SCOPE when set, so the off switch
+    # reaches the shared scripts (dispatch.sh, round_dispatch.py) that call
+    # this without the flag.
+    ex.add_argument("--scope", choices=SCOPES,
+                    default=os.environ.get("DISPATCH_SCOPE") or "batch",
+                    help="batch (default): load only the routing's `people` from the queue; "
+                         "queue: load the whole queue (the pre-2026-10-16 read). "
+                         "Default from DISPATCH_SCOPE when set")
     args = p.parse_args(argv)
 
     apply = getattr(args, "apply", False)
@@ -2768,6 +2897,11 @@ def main(argv: list[str] | None = None) -> int:
         max_push = getattr(args, "max_push", None)
         if max_push is not None:
             execute_kwargs["max_push"] = max_push
+        # Same "omitted when default" rule: `execute`'s own default is
+        # "batch", so only the off switch is passed.
+        scope = getattr(args, "scope", "batch")
+        if scope != "batch":
+            execute_kwargs["scope"] = scope
         report = d.execute(routing, **execute_kwargs)
         print(json.dumps(report, indent=1))
         if not apply:

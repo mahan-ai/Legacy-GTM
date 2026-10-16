@@ -142,20 +142,24 @@ output ends without a `DISPATCHED`, `STOPPED`, `REFUSED` or `DRY RUN` line, it i
 running or was cut off. Run the **same** command again: it waits for a running one, never
 sends twice, and skips every batch already dispatched.
 
-1. Dry run first, to read the gate:
+1. Dry run first, to check the approval and the drafts:
    ```bash
    python3 X/round.py dispatch --approval '<the whole approval line>' --batches b1,b2,b4
    ```
-   Read the printed gate for each batch. If anything fails the gate, stop and report it
-   verbatim — do not go to step 2. A Draft campaign flagged
-   `preflight:draft_needs_activation` passes the gate (its leads wait in the Draft until
-   Luka activates it; dispatch never activates it): that is not a failure, and step 4
-   relays it. Any other campaign that is not Active fails the gate. The Claude Code side
-   applies the same rule.
+   It checks the approval line and `approve_drafts` and prints `gate: not previewed`: since
+   2026-10-16 each batch's gate runs once, right before that batch's push, in step 2 (one
+   dry run per batch instead of three, `DISPATCH_ONE_DRY_RUN=0` restores the old preview).
+   If this step fails, stop and report it verbatim; do not go to step 2.
 2. Apply:
    ```bash
    python3 X/round.py dispatch --approval '<the whole approval line>' --batches b1,b2,b4 --apply
    ```
+   It prints each batch's gate before that batch's push. A gate that fails stops that batch
+   and every later one (the earlier batches have already gone out); report it verbatim. A
+   Draft campaign flagged `preflight:draft_needs_activation` passes the gate (its leads wait
+   in the Draft until Luka activates it; dispatch never activates it): that is not a failure,
+   and step 4 relays it. Any other campaign that is not Active fails the gate. The Claude
+   Code side applies the same rule.
 3. Writeback (the planner sheet):
    ```bash
    python3 X/round.py writeback --apply
@@ -166,7 +170,7 @@ sends twice, and skips every batch already dispatched.
    reply (the box or the laptop runs it). On exit 1, put the printed mismatch lines in your
    reply verbatim and never write an E cell by hand.
 4. Reply with each batch's pushed/held counts (from dispatch's output), the writeback
-   result, and every `[agent]` line the gate printed (steps 1 and 2), word for word,
+   result, and every `[agent]` line the gate printed (step 2), word for word,
    including any `Draft campaigns: ... Tell Luka they need his go to activate: ...` line. End your reply
    with exactly: `DISPATCHED`
 

@@ -2581,7 +2581,11 @@ def test_attio_retry_after_honoured() -> None:
         real_sleep = time.sleep
         time.sleep = lambda s: sleeps.append(s)
         try:
-            with _patched_transport(fake_urlopen), _attio_env(ATTIO_RETRIES=None, ATTIO_MAX_WAIT_S=budget):
+            # uniform pinned low: the jitter Attio's wait gets on top (2026-10-16)
+            # adds nothing, so the honoured wait itself is what's checked here
+            # (test_bank_attio checks the jitter's range).
+            with _patched_transport(fake_urlopen, uniform=lambda lo, hi: lo), \
+                    _attio_env(ATTIO_RETRIES=None, ATTIO_MAX_WAIT_S=budget):
                 from .attio import Attio
                 a = Attio(api_key="k", dry_run=True)
                 a._request("GET", "/objects/people/records/query")

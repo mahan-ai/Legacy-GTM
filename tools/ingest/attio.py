@@ -20,13 +20,16 @@ all, because an Attio option title can only be archived by a human in the UI.
 """
 from __future__ import annotations
 
+import email.utils
 import json
 import os
 import random
+import re
 import threading
 import time
 import urllib.error
 import urllib.request
+from datetime import timezone
 from typing import Any
 
 BASE = "https://api.attio.com/v2"
@@ -46,18 +49,58 @@ class AttioError(RuntimeError):
     pass
 
 
+class AttioCreateUnconfirmed(AttioError):
+    """A record create got a 5xx or no answer at all (timeout, dropped
+    connection). Attio may have made the record anyway, so the create is
+    never sent again: a second POST can make a second record (a duplicate
+    campaign enrollment). Re-read before trying again. Still an AttioError,
+    so every existing `except AttioError` handles it as before."""
+
+
+# `POST /objects/{obj}/records` makes a record. Every other POST we send is
+# a read (`.../records/query`, `.../entries/query`) or a create of something
+# else, which keeps today's retries.
+_RECORD_CREATE = re.compile(r"^/objects/[^/]+/records/?$")
+
+
+def _retry_after_seconds(header, now: float | None = None) -> float | None:
+    """A Retry-After header as seconds from now, or None when absent or
+    unreadable. HTTP allows two forms: delay-seconds (`"5"`) and an
+    HTTP-date (`"Wed, 21 Oct 2026 07:28:00 GMT"`); Attio's docs don't say
+    which it sends and a test can't provoke one, so both are read. A date
+    in the past is 0."""
+    if header is None:
+        return None
+    text = str(header).strip()
+    try:
+        return max(0.0, float(text))
+    except ValueError:
+        pass
+    try:
+        when = email.utils.parsedate_to_datetime(text)
+    except (TypeError, ValueError, IndexError):
+        return None
+    if when is None:
+        return None
+    if when.tzinfo is None:   # an HTTP-date is always GMT
+        when = when.replace(tzinfo=timezone.utc)
+    return max(0.0, when.timestamp() - (time.time() if now is None else now))
+
+
 def _backoff_seconds(attempt: int, retry_after: float | None) -> float:
     """Seconds to sleep before the next retry.
 
     10-13: several batches hit Attio 429s at once and all backed off on the
     same clock, so they kept colliding on the retry too. A 429's Retry-After
-    header (seconds) is Attio telling us exactly how long to wait, capped at
-    60s so a huge value can't stall a batch; with no header (5xx, network
-    blips), full jitter on an exponential base spreads parallel processes'
-    retries apart instead of lockstepping them.
+    header is Attio telling us the shortest wait; on top of it each process
+    adds up to a quarter more (and at least up to a second) so parallel
+    batches don't all come back on the same tick, capped at 60s so a huge
+    value can't stall a batch. With no header (5xx, network blips), full
+    jitter on an exponential base spreads the retries apart instead of
+    lockstepping them.
     """
     if retry_after is not None:
-        return min(retry_after, 60.0)
+        return min(retry_after + random.uniform(0.0, 1.0 + retry_after / 4), 60.0)
     return min(30, 2 ** attempt) * random.uniform(0.5, 1.5)
 
 
@@ -107,6 +150,10 @@ class Attio:
         # ATTIO_RETRIES=8, ATTIO_MAX_WAIT_S=150).
         self._retries = _env_number("ATTIO_RETRIES", 5, int)
         self._max_wait = _env_number("ATTIO_MAX_WAIT_S", 30.0, float)
+        # 429s answered by a retry, for the run report's `throttled`
+        # (C2, 2026-10-16): a canary proves "no hidden throttling" with it.
+        self.throttled = 0
+        self._count = threading.Lock()
 
     # ---------------------------------------------------------------- transport
 
@@ -114,6 +161,10 @@ class Attio:
         (self._write if method in ("POST", "PUT", "PATCH", "DELETE") else self._read).wait()
         data = json.dumps(body).encode() if body is not None else None
         retries = retries or self._retries
+        # A record create is sent again only after a 429 (Attio refused it, so
+        # nothing was made). After a 5xx or no answer Attio may have made it,
+        # and a second POST makes a second record: fail loudly instead.
+        create = method == "POST" and bool(_RECORD_CREATE.match(path))
         last = ""
         waited = 0.0
 
@@ -144,6 +195,10 @@ class Attio:
                     return json.load(resp)
             except urllib.error.HTTPError as e:
                 detail = e.read().decode()[:300]
+                if e.code >= 500 and create:
+                    raise AttioCreateUnconfirmed(
+                        f"{method} {path} -> {e.code}: {detail} (create not retried: "
+                        f"Attio may have made the record; re-read before trying again)") from None
                 # 429 and 5xx are worth retrying; 4xx means we sent something wrong
                 # and retrying just sends it wrong again.
                 if e.code == 429 or e.code >= 500:
@@ -151,17 +206,20 @@ class Attio:
                     if attempt < retries - 1:
                         retry_after = None
                         if e.code == 429:
-                            header = e.headers.get("Retry-After") if e.headers else None
-                            if header is not None:
-                                try:
-                                    retry_after = float(header)
-                                except ValueError:
-                                    retry_after = None
+                            retry_after = _retry_after_seconds(
+                                e.headers.get("Retry-After") if e.headers else None)
                         if not backoff(attempt, retry_after):
                             break
+                        if e.code == 429:
+                            with self._count:
+                                self.throttled += 1
                     continue
                 raise AttioError(f"{method} {path} -> {e.code}: {detail}") from None
             except Exception as e:  # network blip
+                if create:
+                    raise AttioCreateUnconfirmed(
+                        f"{method} {path} got no answer ({e}) (create not retried: "
+                        f"Attio may have made the record; re-read before trying again)") from None
                 last = str(e)
                 if attempt < retries - 1 and not backoff(attempt, None):
                     break
@@ -272,6 +330,8 @@ class Attio:
         )
 
     def create(self, obj: str, values: dict) -> dict | None:
+        """Make one record. Retried only after a 429: after a 5xx or a
+        timeout it raises AttioCreateUnconfirmed (see `_request`)."""
         if self.dry_run:
             self.writes_skipped += 1
             return None

@@ -7,7 +7,7 @@ and the agent only launches the judgment jobs this script prints.
     round.py init --label L --batches b1,b2,b3,b4 --today T [--plan-today PT] [--plan-date D]
                   [--linkedin-batch b1|none] [--max-rounds 6] [--budget 2.00] [--max-jobs 6]
                   [--sheet-snapshot PATH] [--no-push] [--force] [--takeover]
-    round.py next [--max-seconds 540] [--settle 120]    # the ONLY command the agent loops on
+    round.py next [--max-seconds 540] [--settle 180] [--hold-all]   # the ONLY command the agent loops on
     round.py status [--json]                           # read-only
     round.py retry <bN|prepare>
     round.py report --written
@@ -91,6 +91,14 @@ MAX_PREPARE_LAUNCHES = 3                # a prepare process that keeps dying sto
 FIND_FAIL_SHARE = 0.25                  # more accounts than this with no finder report = a setup problem, not a blip
 FIND_CAP_USD = '0.60'                   # the per-account finder cap find.sh uses
 POLL = 10                               # seconds between checks while next blocks
+# A wave with jobs waits up to SETTLE_S for these running stages, which end in
+# model jobs soon (cursor-oct15a: prepare 17-66 s, contact2 95-222 s,
+# hooks-write and hooks-judge 2-5 s), so their jobs join it. contact (the
+# email-lookup rounds, 26-43 min) never ends inside a settle and finish ends in
+# the report: neither delays a wave. Off switch, the rule before 2026-10-16
+# (every running stage holds, 120 s): next --hold-all --settle 120.
+SETTLE_S = 180
+WAVE_HOLD_STAGES = ('prepare', 'contact2', 'hooks-write', 'hooks-judge')
 LABEL_PREFIX = 'cursor-'                # batch_log.py's Batches tab rows: loop-* (Claude Code) and cursor-* only
 CHILDREN: dict[int, subprocess.Popen] = {}
 
@@ -685,9 +693,19 @@ def counts_as_issue(rs: dict, p: str, t: float) -> bool:
         return False
 
 
-def issue(rs: dict, views: list[dict]) -> list[dict]:
+def wave_holders(pv: dict, views: list[dict], hold_all: bool = False) -> list[str]:
+    """What keeps a wave with jobs open, up to the settle: each running stage
+    in WAVE_HOLD_STAGES ('b2 contact2'). hold_all (the off switch) is the rule
+    before 2026-10-16: every running stage and the round prepare."""
+    out = ['round prepare'] if hold_all and pv['action'] == 'running' else []
+    return out + [f"{v['b']} {v.get('stage')}" for v in views
+                  if v['action'] == 'running' and (hold_all or v.get('stage') in WAVE_HOLD_STAGES)]
+
+
+def issue(rs: dict, views: list[dict], held_s: float | None = None) -> list[dict]:
     """The jobs of this wave; issuing counts against each prompt's 3 issues
-    (counts_as_issue)."""
+    (counts_as_issue). held_s: how long the wave waited for holders after
+    this call first saw jobs (the wave record keeps it, to measure the settle)."""
     pending = [(v['b'], kind, ps) for v in views if v['action'] == 'jobs' for kind, ps in v['pending'].items()]
     jobs = group_jobs(pending, rs['batches'], int(rs.get('max_jobs') or 6))
     states = {v['b']: v['state'] or {} for v in views}
@@ -702,6 +720,8 @@ def issue(rs: dict, views: list[dict]) -> list[dict]:
                 rs.setdefault('prompt_issued', {})[p] = t
     rs['waves'].append({'at': now(), 'jobs': [{k: j[k] for k in ('n', 'subagent', 'batch', 'kind', 'prompts')}
                                               for j in jobs]})
+    if held_s is not None:
+        rs['waves'][-1]['held_s'] = round(held_s)
     save_round(rs)
     log_event(rs, f"wave {len(rs['waves'])}: {len(jobs)} jobs, {sum(len(j['prompts']) for j in jobs)} prompts")
     return jobs
@@ -981,7 +1001,7 @@ def _next(a, deadline: float) -> int:
     if (rs.get('report') or {}).get('status') == 'written':
         return after_report(rs)
     save_round(rs)          # the heartbeat: this VM is driving the round
-    settle_until = None
+    settle_until = jobs_seen = None
     while True:
         pv, views = survey(rs)
         act(rs, pv, views)
@@ -1004,14 +1024,15 @@ def _next(a, deadline: float) -> int:
         if views and all(v['action'] in ('review', 'failed') for v in views):
             return finish_round(rs, pv, views)
         has_jobs = any(v['action'] == 'jobs' for v in views)
-        busy = pv['action'] == 'running' or any(v['action'] == 'running' for v in views)
         t = time.time()
         if has_jobs:
             # On 10-13 four plans finished 20-60 s apart under the lock: a short
-            # wait lets them join one wave instead of four.
+            # wait lets them join one wave instead of four. Only a stage that
+            # ends in jobs soon holds it (WAVE_HOLD_STAGES): on 10-15 the email
+            # lookups and finish held 4 of 8 waves 50-120 s for no jobs.
             if settle_until is None:
-                settle_until = min(t + a.settle, deadline)
-            if not busy or t >= settle_until:
+                jobs_seen, settle_until = t, min(t + a.settle, deadline)
+            if not wave_holders(pv, views, a.hold_all) or t >= settle_until:
                 break
         elif t >= deadline:
             show(rs, pv, views)
@@ -1020,7 +1041,7 @@ def _next(a, deadline: float) -> int:
             print('NEXT: call next again')
             return 3
         time.sleep(POLL)
-    jobs = issue(rs, views)
+    jobs = issue(rs, views, held_s=time.time() - jobs_seen)
     show(rs, pv, views)
     print_jobs(jobs)
     print(f'commit: {commit(rs, short_status(views, f"{len(jobs)} jobs"))}')
@@ -1083,7 +1104,8 @@ def preflight_rel(rs: dict) -> str:
 def step_check(rs: dict) -> dict:
     """batch.py check, first of all and before anything is paid: secrets,
     sheet, P for email (and LinkedIn with a LinkedIn batch) on the plan day,
-    the LinkedIn engine, Apify, Exa, vendor health, git push."""
+    the LinkedIn engine, Apify, Exa, vendor health, the spend guard (Apify
+    under $10 left this cycle stops the round here), git push."""
     cmd = py(BATCH_PY, 'check', '--plan-today', rs.get('plan_today') or rs['today'], '--out', preflight_rel(rs)) \
         + (['--linkedin'] if rs.get('linkedin_batch') else []) \
         + (['--sheet-snapshot', rs['sheet_snapshot']] if rs.get('sheet_snapshot') else [])
@@ -1174,7 +1196,13 @@ def step_find(rs: dict) -> dict:
         f.write(''.join(f'{b} {d}\n' for b, d in missing))
     out = {'accounts': len(pairs), 'searched': len(missing), 'retried': [], 'failed': []}
     if missing:
-        prep_run(rs, ['bash', f'{W}/find.sh', full(todo_rel(rs))])   # its exit says nothing: the reports do
+        code, said = prep_run(rs, ['bash', f'{W}/find.sh', full(todo_rel(rs))])   # its exit says nothing: the reports do
+        # ...except the spend guard's refuse (contract C1): find.sh started no
+        # account, and the direct retries below would spend the money it refused.
+        refused = [x for x in said.splitlines() if x.startswith('spend guard: REFUSE')]
+        if code == 1 and refused:
+            raise PrepError(f"find.sh did not start, the spend guard refused (nothing was searched): "
+                            f"{refused[0][len('spend guard: REFUSE '):]}")
         again = [(b, d) for b, d in missing if not finder_report(b, d)]
         if again:
             out['retried'] = retry_finds(rs, again)
@@ -1410,7 +1438,10 @@ def main(argv=None) -> int:
                    help='resume although another VM was active recently (only once Cursor shows it terminated)')
     n = sub.add_parser('next')
     n.add_argument('--max-seconds', type=float, default=540)
-    n.add_argument('--settle', type=float, default=120)
+    n.add_argument('--settle', type=float, default=SETTLE_S,
+                   help=f'longest a wave with jobs waits for a holding stage (default {SETTLE_S:g} s)')
+    n.add_argument('--hold-all', action='store_true',
+                   help='off switch: every running stage holds the wave, as before 2026-10-16 (use with --settle 120)')
     st = sub.add_parser('status')
     st.add_argument('--json', action='store_true')
     r = sub.add_parser('retry')

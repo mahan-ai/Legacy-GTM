@@ -74,7 +74,7 @@ from .apify import ApifyClient
 from .budget import Budget
 from .config import load as load_config
 from .handoff import FindSink
-from .http import Response, urllib_transport
+from .http import Response, throttled, throttled_since, urllib_transport
 from .models import Account, ApifyRun, Find, Person, bare_domain, split_name
 from .reasons import FLAGS as FINDER_FLAGS, REASONS as FINDER_REASONS
 
@@ -1270,6 +1270,7 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
     touch the network). Exit 0 only when every stage balances and the
     report is written."""
     started = report_mod.now_iso()
+    throttled_before = throttled()   # C2: the 429s this run's lookups retried
     cfg = config or load_config()
     today_s = today or date.today().isoformat()
     budget = Budget(cfg['usd_per_run'] if cap_usd is None else cap_usd, cfg['unit_cost_usd'])
@@ -1521,6 +1522,10 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         # finds read back from today's finds log instead of paid for again
         'reused_finds': sum(1 for c in vendor_calls
                             if str(c.get('detail') or '').startswith('reused')),
+        # C2 (2026-10-16): {vendor: 429s retried and recovered from}, absent = 0.
+        # One dict for every client: the http.py vendors, plus Apify's own count.
+        'throttled': {**throttled_since(throttled_before),
+                      **getattr(apify, 'throttle_report', dict)()},
     }
     if setup_error:
         extra['setup_error'] = setup_error

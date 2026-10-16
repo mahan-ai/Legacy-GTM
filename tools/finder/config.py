@@ -100,6 +100,17 @@ to ["E", "L", "A", "O", "X"]. `expected_profiles.M` 22 is the test's mean
 (about 12 at 11-50 employees, 32 at 51-250; the gate only needs the order
 of magnitude against a $0.50 cap, so one number).
 
+Email lookups in parallel (2026-10-16, `context/research/parallelization-plan-2026-10-16.md`).
+`finder_order` is Findymail, Prospeo, Anymailfinder: Icypeas and Enrow found
+2 sendable emails in 4 rounds and were the slowest rungs (one polled search
+at a time). Their blocks and prices stay, so restoring them is the one
+`finder_order` line, with "icypeas", "enrow" back at the end. Findymail and
+Anymailfinder look up `max_concurrent` 8 people at a time (8 x 4 batches is
+11% of Findymail's documented 300 at once; Anymailfinder documents no
+limit); a vendor with no block, or `max_concurrent` 1, looks up one at a
+time, the pre-2026-10-16 behaviour. The ICP pre-check runs
+`icp.max_concurrent` 32 model calls at once (8 before, the off switch).
+
 `cache_ttl_days` (the repeat-search cache, 2026-10-14): 32% of Apify spend
 since 10-12 was the same page searched again on a relaunch. Every single
 run that succeeds with people is written to the run's own
@@ -127,7 +138,13 @@ DEFAULT: dict = {
     'consecutive_refusals_stop': 3,
     'drop_on_resolve_failure': False,
     'catch_all_mx_probe': False,
-    'finder_order': ['findymail', 'prospeo', 'anymailfinder', 'icypeas', 'enrow'],
+    # Icypeas and Enrow dropped 2026-10-16 (docstring); restore = add
+    # 'icypeas', 'enrow' back at the end.
+    'finder_order': ['findymail', 'prospeo', 'anymailfinder'],
+    # Lookups in flight at once per vendor (finders.Finder.find); 1 = one at
+    # a time, the pre-2026-10-16 behaviour and every other vendor's default.
+    'findymail': {'max_concurrent': 8},
+    'anymailfinder': {'max_concurrent': 8},
     # Icypeas and Enrow start a search, then poll it (finders.PollingFinder).
     # Icypeas' read route allows 30 calls a minute, so its interval stays at
     # 2s or more; Enrow's GET is not rate limited. A search still pending at
@@ -284,7 +301,7 @@ DEFAULT: dict = {
     # The identity command's ICP pre-check (2026-10-08): one cheap-model
     # call an account, capped per run; `llm_icp` above is the gate's
     # estimate, OpenRouter's usage.cost is what is charged.
-    'icp': {'cap_usd': 0.5, 'max_concurrent': 8, 'max_chars': 4000},
+    'icp': {'cap_usd': 0.5, 'max_concurrent': 32, 'max_chars': 4000},
     # the treg bake-off (2026-10-13): `find --source treg` (treg_people.py) and
     # the treg-served email finders (treg_finders.py); unused unless a run asks
     'treg_people': {"vendors": ["harvest", "icypeas", "hunter", "quickenrich", "leadmagic", "dropleads", "leadsforge", "prospeo", "crustdata"], "titles": ["Owner", "Co-Owner", "President", "CEO", "Chief Executive Officer", "COO", "Chief Operating Officer", "CFO", "Chief Financial Officer", "Chief", "Founder", "Co-Founder", "Designated Broker", "Managing Broker", "Broker/Owner", "Broker of Record", "Managing Partner", "Partner", "Managing Member", "Principal", "Director of Operations", "VP of Operations", "Vice President of Operations", "Head of Operations", "Operations Director", "SVP of Operations", "Regional Director of Operations", "Leasing Manager", "Manager of Leasing", "Leasing Team Lead", "Leasing Lead", "Leasing Supervisor", "Leasing Director", "Director of Leasing", "Head of Leasing", "VP Leasing", "VP of Leasing", "Vice President of Leasing", "SVP Leasing", "Regional Leasing", "Leasing Agent", "Leasing Consultant", "Leasing Specialist", "Leasing Professional", "Leasing Associate"], "title_keywords": ["Owner", "President", "CEO", "Chief", "Founder", "Principal", "Partner", "Broker", "Operations", "Leasing", "COO", "CFO"], "gap_levels": ["L4", "L3", "L2"], "gap_titles": {"L4": ["Owner", "President", "CEO", "Founder", "Principal", "Managing Partner", "Broker"], "L3": ["Director of Leasing", "VP of Leasing", "Head of Leasing", "Director of Operations", "VP of Operations", "Head of Operations"], "L2": ["Leasing Manager", "Leasing Director", "Leasing Supervisor"]}, "gap_count": 2, "harvest_pages": 2, "icypeas_size": 50, "hunter_limit": 30, "quickenrich_pages": 2, "leadmagic_limit": 50, "dropleads_limit": 50, "leadsforge_limit": 50, "crustdata_limit": 25, "crustdata_title_field": None, "est_usd_per_account": 0.35, "max_concurrent_accounts": 6},

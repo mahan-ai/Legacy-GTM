@@ -8,10 +8,19 @@ Wire contracts and the common rules are the WP3 scope and
 `context/research/contact-finder-input-compatibility-2026-09-11.md`, exactly:
 
 1. Save as you go: `on_found(find)` fires the instant a paid find is
-   parsed, before the next request — a killed run must never lose a credit
+   handled, on the calling thread — a killed run must never lose a credit
    already spent (Hunter's run lost before it wrote, e2e-tests.md §6).
-2. Three consecutive credit/quota refusals stop that adapter for the run.
-   Reset the counter on any non-refusal response. A refusal is recorded as
+   Findymail and Anymailfinder look up 8 people at a time (2026-10-16,
+   per-vendor `max_concurrent` in config.json, 1 = one at a time): answers
+   are handled in input order, and no more than `max_concurrent` calls are
+   ever sent and not yet handled, so a kill can lose at most that many.
+2. Three consecutive credit/quota refusals stop that adapter for the run:
+   no new call is sent after the third (calls already in flight are still
+   handled). Reset the counter on any non-refusal response. A 429 is the
+   vendor's rate limit, never a refusal: `http.py` retries it, a call still
+   throttled after that is an error, so the person moves to the next vendor
+   and the stop is never tripped by throttling (2026-10-16: three 429s in a
+   row used to switch a funded vendor off for the run). A refusal is recorded as
    `Find(verdict='refused')` and NEVER `finder:not_found` (Findymail's 826
    refused calls were counted as misses and the whole measurement was
    wrong: e2e-tests.md §6, leak #3) — `run_waterfall` is what decides the
@@ -59,23 +68,32 @@ from __future__ import annotations
 
 import re
 import time
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from typing import Callable, Mapping
 from urllib.parse import quote
 
-from .http import Response, Transport, urllib_transport
+from .http import Response, Transport, count_throttled, retry_after_seconds, urllib_transport
 from .models import Find, Person, bare_domain, split_name
 
 # A refusal is any of these statuses, or an error whose text names credits,
 # a quota, a limit or the plan (some vendors 200 a refusal with a message
 # instead of using a 4xx status; Prospeo answers 400 with
 # `error_code: INSUFFICIENT_CREDITS`).
-CREDIT_STATUSES = (402, 423, 429)
+CREDIT_STATUSES = (402, 423)
+# A rate limit is not a refusal (2026-10-16): a 429, or an error whose text
+# says so (RATE_LIMITED, RateLimitExceededError, "Too Many Attempts.") is an
+# error. The person moves to the next vendor, and the 3-refusal stop that
+# switches a vendor off for the run never counts it.
+THROTTLE_STATUS = 429
+_THROTTLE_TEXT = re.compile(r'rate[\s_-]*limit|too[\s_-]*many[\s_-]*(?:requests|attempts|calls)'
+                            r'|throttl')
 # 403 is ambiguous: Findymail's Cloudflare edge 403s a client it dislikes
 # ("error code: 1010", 2026-09-15) and that is a transport problem, not an
 # empty balance. A 403 counts as a refusal only when its body says so.
 _MESSAGE_CHECKED_STATUSES = (403,)
 # Whole words of an error's text, split on anything not a letter, so
-# INSUFFICIENT_CREDITS, RATE_LIMITED and upgrade_needed all read.
+# INSUFFICIENT_CREDITS and upgrade_needed both read.
 _CREDIT_WORDS = frozenset({'credit', 'credits', 'quota', 'quotas', 'limit', 'limits', 'limited',
                            'plan', 'upgrade', 'subscription', 'payment'})
 # Where a vendor's error body names its error: Prospeo `error_code`,
@@ -161,6 +179,10 @@ def _names_credits(text: str) -> bool:
     return any(word in _CREDIT_WORDS for word in re.findall(r'[a-z]+', text.lower()))
 
 
+def _says_throttled(text: str) -> bool:
+    return bool(_THROTTLE_TEXT.search(text.lower()))
+
+
 def classify(response: Response) -> tuple[str | None, str]:
     """How a vendor response reads, before any adapter parses it.
 
@@ -169,9 +191,10 @@ def classify(response: Response) -> tuple[str | None, str]:
     `('refused', detail)` for a credit, quota or plan refusal
     (`CREDIT_STATUSES`, or an error whose text names one) and
     `('error', detail)` for everything else: a transport failure (status
-    0), an unparseable body, any other non-2xx, a 2xx body that says error.
-    A refusal or an error is never a `not_found`. `detail` is
-    `http_<status>: <what the vendor said>`."""
+    0), an unparseable body, a rate limit (a 429, or an error text saying
+    so, unless the status is a credit one), any other non-2xx, a 2xx body
+    that says error. A refusal or an error is never a `not_found`.
+    `detail` is `http_<status>: <what the vendor said>`."""
     status = response.status
     if status == 0:
         return 'error', (response.text or 'transport_failure')[:200]
@@ -189,9 +212,18 @@ def classify(response: Response) -> tuple[str | None, str]:
         scanned = '' if status in _MESSAGE_CHECKED_STATUSES else raw
         said = raw or 'unparseable body'
     detail = f'http_{status}: {said}'[:200]
+    if status == THROTTLE_STATUS or (status not in CREDIT_STATUSES and _says_throttled(scanned)):
+        return 'error', detail
     if status in CREDIT_STATUSES or _names_credits(scanned):
         return 'refused', detail
     return 'error', detail
+
+
+def _positive_int(value, default: int = 1) -> int:
+    try:
+        return max(1, int(value))
+    except (TypeError, ValueError):
+        return default
 
 
 class Finder:
@@ -204,79 +236,130 @@ class Finder:
     An adapter whose vendor puts a refusal or a failure INSIDE a 2xx answer
     (Icypeas: a search status) overrides `_classify` to read it after the
     shared `classify`. `settings` is the vendor's own block in config.json
-    (`config['icypeas']`), empty for a vendor that has none.
+    (`config['icypeas']`), empty for a vendor that has none; its
+    `max_concurrent` (default 1) is how many calls `find()` keeps in flight.
     """
     name: str = ''
     batch_size: int = 1
+    # On a 429 that `http.py`'s retries didn't clear, wait this long (or the
+    # vendor's Retry-After, when shorter) for its window to reset and send
+    # once more; 0 never waits (Prospeo: its per-minute limit, 60 s).
+    throttle_reset_s: float = 0
 
     def __init__(self, api_key: str, *, transport: Transport = urllib_transport,
                  settings: Mapping | None = None):
         self.api_key = api_key
         self.transport = transport
         self.settings = dict(settings or {})
+        self.max_concurrent = _positive_int(self.settings.get('max_concurrent'), 1)
+        self.sleep = time.sleep      # injectable: tests never wait on a real clock
 
     def find(self, people: list[Person], on_found: Callable[[Find], None]) -> list[Find]:
+        """One verdict per person, in input order. Up to `max_concurrent`
+        calls run on worker threads; their answers are handled here, on the
+        calling thread, in input order (`on_found` included), and a new call
+        is sent only as an earlier one is handled. After three refusals in a
+        row no new call is sent: the people never sent are `refused` without
+        a call, the calls already in flight are handled as they come."""
+        batches = [people[i:i + self.batch_size] for i in range(0, len(people), self.batch_size)]
+        window = max(1, min(self.max_concurrent, len(batches)))
+        pool = ThreadPoolExecutor(max_workers=window) if window > 1 else None
+        queued: deque = deque()      # (batch, its future; None = call it here), input order
         results: list[Find] = []
         consecutive_refusals = 0
-        index = 0
-        total = len(people)
-        while index < total:
-            if consecutive_refusals >= _CONSECUTIVE_REFUSAL_LIMIT:
-                for person in people[index:]:
-                    results.append(self._refused(person))
-                break
-            batch = people[index:index + self.batch_size]
-            try:
+        stopped = False
+        sent = 0
+        try:
+            while True:
+                while not stopped and sent < len(batches) and len(queued) < window:
+                    batch = batches[sent]
+                    queued.append((batch, pool.submit(self._call, batch) if pool else None))
+                    sent += 1
+                if not queued:
+                    break
+                batch, future = queued.popleft()
+                outcome = future.result() if future is not None else self._call(batch)
+                if self._take(batch, outcome, results, on_found) == 'refused':
+                    consecutive_refusals += 1
+                    stopped = stopped or consecutive_refusals >= _CONSECUTIVE_REFUSAL_LIMIT
+                else:
+                    consecutive_refusals = 0
+        finally:
+            if pool is not None:
+                pool.shutdown(wait=True)
+        for batch in batches[sent:]:
+            for person in batch:
+                results.append(self._refused(person))
+        return results
+
+    def _call(self, batch: list[Person]) -> tuple[Response | None, str | None, str]:
+        """Sends one batch and reads the answer: `(response, kind, detail)`,
+        or `(None, 'error', <the exception>)` when the adapter raised (its
+        own bug never crashes the run). Runs on a worker thread when
+        `max_concurrent` > 1, so it touches nothing but the vendor."""
+        try:
+            response = self._send(batch)
+            kind, detail = self._classify(response)
+            if response.status == THROTTLE_STATUS and self.throttle_reset_s:
+                first = response
+                self.sleep(self._reset_wait(response))
                 response = self._send(batch)
                 kind, detail = self._classify(response)
-                if kind == 'error' and self._retryable(response):
-                    # a server error is asked once more before the batch
-                    # (up to 50 people at Prospeo) is given up on (bug
-                    # sweep 2026-10-09 #15: two INTERNAL_ERROR batches
-                    # left 100 people untried)
-                    response = self._send(batch)
-                    kind, detail = self._classify(response)
-            except Exception as error:  # an adapter's own bug never crashes the run
-                for person in batch:
-                    results.append(Find(person_id=person.ledger_id, vendor=self.name,
-                                         verdict='error', detail=str(error)[:200]))
-                consecutive_refusals = 0
-                index += len(batch)
-                continue
+                if response.status != THROTTLE_STATUS:
+                    # C2: the wait got past it. `http.py` counted none of the
+                    # first call's 429s (it ended on one): they, and the one
+                    # the wait answered, are counted here.
+                    count_throttled(self.name, (getattr(first, 'throttled', 0) or 0) + 1)
+            if kind == 'error' and self._retryable(response):
+                # a server error is asked once more before the batch
+                # (up to 50 people at Prospeo) is given up on (bug
+                # sweep 2026-10-09 #15: two INTERNAL_ERROR batches
+                # left 100 people untried)
+                response = self._send(batch)
+                kind, detail = self._classify(response)
+            return response, kind, detail
+        except Exception as error:  # an adapter's own bug never crashes the run
+            return None, 'error', str(error)[:200]
 
-            if kind is not None and self._says_no_match(response):
-                # The vendor's documented "no match" answer, sent as an error
-                # status: a real miss, not a failure to answer.
-                consecutive_refusals = 0
-                for person in batch:
-                    results.append(Find(person_id=person.ledger_id, vendor=self.name,
-                                         verdict='not_found', http_status=response.status))
-                index += len(batch)
-                continue
-            if kind == 'refused':
-                consecutive_refusals += 1
-                for person in batch:
-                    results.append(self._refused(person, detail, response.status))
-                index += len(batch)
-                continue
+    def _reset_wait(self, response: Response) -> float:
+        headers = getattr(response, 'headers', None) or {}
+        asked = retry_after_seconds(headers.get('retry-after'))
+        return self.throttle_reset_s if asked is None else min(asked, self.throttle_reset_s)
 
-            consecutive_refusals = 0
-            if kind == 'error':
-                for person in batch:
-                    results.append(Find(person_id=person.ledger_id, vendor=self.name,
-                                         verdict='error', detail=detail,
-                                         http_status=response.status))
-                index += len(batch)
-                continue
-
-            finds = self._parse(batch, response)
-            for find in finds:
-                find.http_status = response.status
-                if find.verdict == 'found':
-                    on_found(find)  # BEFORE the loop reaches the next request
-                results.append(find)
-            index += len(batch)
-        return results
+    def _take(self, batch: list[Person], outcome: tuple, results: list[Find],
+              on_found: Callable[[Find], None]) -> str:
+        """Records one call's verdict for every person in its batch, on the
+        calling thread; returns 'refused' when it was a refusal (the
+        3-in-a-row count), else what it was."""
+        response, kind, detail = outcome
+        if response is None:
+            for person in batch:
+                results.append(Find(person_id=person.ledger_id, vendor=self.name,
+                                     verdict='error', detail=detail))
+            return 'error'
+        if kind is not None and self._says_no_match(response):
+            # The vendor's documented "no match" answer, sent as an error
+            # status: a real miss, not a failure to answer.
+            for person in batch:
+                results.append(Find(person_id=person.ledger_id, vendor=self.name,
+                                     verdict='not_found', http_status=response.status))
+            return 'not_found'
+        if kind == 'refused':
+            for person in batch:
+                results.append(self._refused(person, detail, response.status))
+            return 'refused'
+        if kind == 'error':
+            for person in batch:
+                results.append(Find(person_id=person.ledger_id, vendor=self.name,
+                                     verdict='error', detail=detail,
+                                     http_status=response.status))
+            return 'error'
+        for find in self._parse(batch, response):
+            find.http_status = response.status
+            if find.verdict == 'found':
+                on_found(find)  # BEFORE the next answer is handled
+            results.append(find)
+        return 'answer'
 
     def _refused(self, person: Person,
                  detail: str = 'not sent: the vendor refused 3 calls in a row',
@@ -332,6 +415,23 @@ class Findymail(Finder):
         return [Find(person_id=person.ledger_id, vendor=self.name, verdict='not_found')]
 
 
+_COMPANY_PAGE = re.compile(r'linkedin\.com/company/([^/?#\s]+)', re.IGNORECASE)
+
+
+def company_linkedin_for_prospeo(url: str | None) -> str | None:
+    """The company LinkedIn URL Prospeo is sent, or None: only a name slug
+    (linkedin.com/company/denizen-management), never a numbers-only id
+    (linkedin.com/company/83172963). Prospeo rejects the whole bulk call
+    over one numeric id with HTTP 400 INTERNAL_ERROR, so all 50 people in it
+    went untried (oct14a-b4, 2026-10-14: landmarknational.com's numeric id,
+    every Prospeo call in the batch); `company_website` still names the
+    company."""
+    match = _COMPANY_PAGE.search(url or '')
+    if not match or match.group(1).isdigit():
+        return None
+    return url
+
+
 class Prospeo(Finder):
     """`POST /bulk-enrich-person` — 50 records per call.
 
@@ -340,9 +440,15 @@ class Prospeo(Finder):
     matched: [{identifier, person: {email: {status, revealed, email,
     verification_method}, linkedin_url, …}}]}`. `identifier` is
     `Person.ledger_id`, so the join back needs no name matching.
+
+    Its limit is per minute (Starter: 300 a minute, counted per person,
+    prospeo.io/api-docs/rate-limits), so a 429 that `http.py`'s short
+    retries didn't clear waits once for the minute to reset (up to 60 s, or
+    its Retry-After) before the batch is sent again (2026-10-16).
     """
     name = 'prospeo'
     batch_size = 50
+    throttle_reset_s = 60.0
     # Live 2026-10-08: a batch with no match comes back HTTP 400
     # `{"error": true, "error_code": "NO_MATCH"}`.
     miss_codes = frozenset({'NO_MATCH'})
@@ -359,8 +465,9 @@ class Prospeo(Finder):
                 # Attio account names are just the domain string — never sent
                 'company_website': person.account.domain,
             }
-            if person.account.linkedin:
-                record['company_linkedin_url'] = person.account.linkedin
+            company_linkedin = company_linkedin_for_prospeo(person.account.linkedin)
+            if company_linkedin:
+                record['company_linkedin_url'] = company_linkedin
             records.append(record)
         body = {'only_verified_email': True, 'data': records}
         headers = {'X-KEY': self.api_key}
@@ -468,8 +575,10 @@ class PollingFinder(Finder):
         super().__init__(api_key, transport=transport, settings=settings)
         self.poll_interval_s = float(self.settings.get('poll_interval_s', 3))
         self.poll_timeout_s = float(self.settings.get('poll_timeout_s', 60))
-        self.sleep = time.sleep      # injectable: tests never wait on a real clock
         self.clock = time.monotonic
+        # one search at a time whatever config says: `_search_id` and
+        # `_started` below belong to the search in flight
+        self.max_concurrent = 1
         self._search_id = ''         # the search in flight (one at a time)
         self._started: Response | None = None
 
@@ -686,8 +795,8 @@ def build_vendors(config: dict, env: Mapping[str, str], *,
     `config['finder_order']`. A missing key means the vendor is simply
     absent from the returned list — never a crash; `run_waterfall` skips
     that rung (flag `finder:vendor_error` / `no_api_key`). A vendor's own
-    config block (`config['icypeas']`: poll interval and timeout) is handed
-    to it as `settings` (Icypeas and Enrow each have one).
+    config block (`config['icypeas']`: poll interval and timeout;
+    `config['findymail']`: `max_concurrent`) is handed to it as `settings`.
     """
     order = config.get('finder_order') or list(_VENDOR_REGISTRY.keys())
     vendors: list[Finder] = []

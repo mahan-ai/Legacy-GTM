@@ -13,9 +13,18 @@ silent regression nobody reviews. `--overwrite` exists for when you mean it.
 All writes go through `Attio.merge()`, which is PUT-by-record-id: it touches
 only the fields sent, and never the `matching_attribute` upsert that clears
 omitted fields.
+
+**Each company is saved once per run.** Twenty people at one company used to
+mean twenty PUTs of the same `source_list` (2026-10-15: 872 company updates
+for 94 companies), because every row compared against the record as it was
+read before the run. Now the first row at a company writes the values all its
+rows carry, and the later rows skip it. `DEDUPE_COMPANY_WRITES=0` in the
+environment (or `Writer(dedupe_company_writes=False)`) restores one write per
+row.
 """
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -52,6 +61,12 @@ BANK_LABEL_FIELDS = ("persona", "target_level", "role_type", "job_title")
 SENDABLE_VERIFICATION = frozenset({"Verified", "Catch-all"})
 # A team-page address banked before anything verified it (site_emails.py).
 PENDING_GRADE = "Unknown"
+
+
+def dedupe_company_writes_default() -> bool:
+    """The off switch: `DEDUPE_COMPANY_WRITES` set to 0/false/off/no."""
+    return (os.environ.get("DEDUPE_COMPANY_WRITES") or "1").strip().lower() \
+        not in ("0", "false", "off", "no")
 
 
 def record_sendable(record: dict | None) -> bool:
@@ -115,6 +130,8 @@ class WriteStats:
     companies_created: int = 0
     companies_updated: int = 0
     companies_unchanged: int = 0
+    # rows whose company this run had already saved (or created): no write
+    companies_repeated: int = 0
     people_created: int = 0
     people_updated: int = 0
     people_unchanged: int = 0
@@ -151,6 +168,7 @@ class Writer:
         resolver,
         source_batch: str,
         overwrite: bool = False,
+        dedupe_company_writes: bool | None = None,
     ) -> None:
         self.attio = attio
         self.resolver = resolver
@@ -158,6 +176,16 @@ class Writer:
         self.overwrite = overwrite
         self.stats = WriteStats()
         self.shared_domains: set[str] = set()
+        self.dedupe_company_writes = (dedupe_company_writes_default()
+                                      if dedupe_company_writes is None
+                                      else dedupe_company_writes)
+        # `plan_company_writes`: each company's values, merged over its rows.
+        self._company_plan: dict[str, dict] = {}
+        # Company record id -> the slugs this run already wrote (or found
+        # filled) on it; a later row writes only a slug not in here.
+        self._company_done: dict[str, set[str]] = {}
+        # Domain -> the company this run created for it (None on a dry run).
+        self._company_created: dict[str, dict | None] = {}
         # The ledger's `write` stage reads this right after every write_row —
         # a swallowed exception (see below) is still an accounted stop.
         self.last_error: str | None = None
@@ -212,6 +240,8 @@ class Writer:
                 )
 
         learned, shared, done = 0, 0, set()
+        # Company id -> the full list to write, when companies are saved once.
+        pending: dict[str, list[str]] = {}
         for row in rows:
             if not (row.domain_mismatch and row.company_record):
                 continue
@@ -225,14 +255,54 @@ class Writer:
                 continue
             done.add((company_id, domain))
             # `domains` is a multiselect and merge() replaces it wholesale, so
-            # the full list has to be sent — not just the new value.
-            self.attio.merge(COMPANIES, company_id, {"domains": existing + [domain]})
+            # the full list has to be sent — not just the new value. Saved
+            # once per company, a second learned domain no longer replaces
+            # the first.
+            if self.dedupe_company_writes:
+                pending.setdefault(company_id, list(existing)).append(domain)
+            else:
+                self.attio.merge(COMPANIES, company_id, {"domains": existing + [domain]})
             learned += 1
+        for company_id, domains in pending.items():
+            self.attio.merge(COMPANIES, company_id, {"domains": domains})
         return learned, shared
+
+    # ------------------------------------------------- one save per company
+
+    @staticmethod
+    def _company_key(row: Row) -> str | None:
+        """The company a row writes: its record id, or its domain when the
+        run has yet to create it (Pass 1 resolves every row before any
+        create, so all of a new company's rows still read as new)."""
+        if row.company_record is not None:
+            return Attio.record_id(row.company_record)
+        return f"new:{row.company_domain}" if row.company_domain else None
+
+    def plan_company_writes(self, rows: list[Row]) -> int:
+        """Merge each company's values over all its rows, in row order,
+        before Pass 2 writes anything. Fill-blank keeps the first row's value
+        for a slug (the next row would have found it filled); `--overwrite`
+        keeps the last (each row would have overwritten the one before). The
+        company's first row then writes them all, once. Returns the number
+        of companies planned (0 with the switch off)."""
+        self._company_plan = {}
+        if not self.dedupe_company_writes:
+            return 0
+        for row in rows:
+            key = self._company_key(row)
+            if key is None:
+                continue
+            merged = self._company_plan.setdefault(key, {})
+            for slug, value in self._company_values(row).items():
+                if value in (None, "", []):
+                    continue
+                if self.overwrite or slug not in merged:
+                    merged[slug] = value
+        return len(self._company_plan)
 
     # ---------------------------------------------------------------- company
 
-    def write_company(self, row: Row) -> dict | None:
+    def _company_values(self, row: Row) -> dict:
         proposed = {}
         if row.company_name:
             proposed["name"] = row.company_name
@@ -244,26 +314,59 @@ class Writer:
             proposed["email_convention"] = row.email_convention
         if row.catch_all:
             proposed["catch_all"] = row.catch_all
+        return proposed
+
+    def write_company(self, row: Row) -> dict | None:
+        proposed = self._company_values(row)
+        dedupe = self.dedupe_company_writes
 
         if row.company_record is None:
             if not row.company_domain:
                 # No unique key means we cannot tell this company from another of
                 # the same name. Creating it guarantees a duplicate later.
                 return None
-            created = self.attio.create(COMPANIES, proposed)
-            self.stats.companies_created += 1
-            record = created["data"] if created else None
-            self.resolver.remember_company(row.company_domain, record)
-            row.company_record = record
-            return record
+            if dedupe and row.company_domain in self._company_created:
+                # An earlier row of this run created it: this row links to it.
+                row.company_record = self._company_created[row.company_domain]
+                if row.company_record is None:   # dry run: nothing was made
+                    self.stats.companies_repeated += 1
+                    return None
+            else:
+                if dedupe:
+                    proposed = self._company_plan.get(f"new:{row.company_domain}", proposed)
+                created = self.attio.create(COMPANIES, proposed)
+                self.stats.companies_created += 1
+                record = created["data"] if created else None
+                self.resolver.remember_company(row.company_domain, record)
+                row.company_record = record
+                if dedupe:
+                    self._company_created[row.company_domain] = record
+                    if record is not None:
+                        self._company_done[Attio.record_id(record)] = set(proposed)
+                return record
 
         record = row.company_record
+        record_id = Attio.record_id(record)
+        done = self._company_done.get(record_id) if dedupe else None
+        if done is None:
+            if dedupe:
+                proposed = self._company_plan.get(record_id, proposed)
+        else:
+            # Saved earlier this run: only a value no earlier row carried
+            # (none, when `plan_company_writes` ran).
+            proposed = {k: v for k, v in proposed.items() if k not in done}
         values = self._merge_fields(record, proposed)
         if values:
-            self.attio.merge(COMPANIES, Attio.record_id(record), values)
+            self.attio.merge(COMPANIES, record_id, values)
             self.stats.companies_updated += 1
+        elif done is not None:
+            self.stats.companies_repeated += 1
         else:
             self.stats.companies_unchanged += 1
+        if dedupe:
+            # Only after the write succeeded: a failed one leaves the next
+            # row of this company to try again.
+            self._company_done.setdefault(record_id, set()).update(proposed)
         return record
 
     # ----------------------------------------------------------------- person

@@ -982,6 +982,13 @@ class SmartleadProvider:
     only writes are gated on `dry_run or not self.api_key`."""
 
     name = "smartlead"
+    # An email provider sends no LinkedIn invitations, and `analytics_row`
+    # carries no invitations field, so dispatch's end-of-run invitations
+    # count skips this provider instead of a second full analytics scan
+    # (1 + one GET per campaign, 59 campaigns on 2026-10-12) that could only
+    # ever find nothing. The lead cap stays the one analytics read per run.
+    # True restores the old second read.
+    reports_invitations = False
 
     def __init__(self, api_key: str | None = None, dry_run: bool = True, logger=None,
                 base_url: str = SMARTLEAD_BASE, max_retries: int = 6, sleep=time.sleep) -> None:
@@ -1007,6 +1014,14 @@ class SmartleadProvider:
         self._accounts_cache: dict[bool, dict[str, Account]] = {}
         self._analytics_path: str | None = None
         self._rate_limit_headers: list[dict] = []
+        # Run-report facts (speed-up 2026-10-16, contract C2), read by
+        # dispatch into its report: `throttled` counts the 429s this client
+        # retried and then got through (a call that still failed raised and
+        # is not counted here); `ratelimit_min_remaining` is the lowest
+        # `x-ratelimit-remaining` any response carried (our key's header
+        # says 200 a minute), None until one did.
+        self.throttled = 0
+        self.ratelimit_min_remaining: int | None = None
         self._categories = load_categories()
 
     # ─────────────────────────────────────────────────────────── transport
@@ -1018,6 +1033,14 @@ class SmartleadProvider:
                 if str(k).lower().startswith("x-ratelimit") or str(k).lower() == "retry-after"}
         if found:
             self._rate_limit_headers.append(found)
+            for k, v in found.items():
+                if str(k).lower() == "x-ratelimit-remaining":
+                    try:
+                        left = int(str(v).strip())
+                    except ValueError:
+                        continue
+                    if self.ratelimit_min_remaining is None or left < self.ratelimit_min_remaining:
+                        self.ratelimit_min_remaining = left
 
     def _request(self, method: str, path: str, body: dict | None = None,
                 params: dict | None = None):
@@ -1038,12 +1061,14 @@ class SmartleadProvider:
             data = json.dumps(body).encode()
 
         attempt = 0
+        throttled_here = 0      # this call's retried 429s; counted once it gets through
         while True:
             req = urllib.request.Request(url, method=method, data=data, headers=headers)
             try:
                 with urllib.request.urlopen(req, timeout=60) as r:
                     self._record_rate_limit_headers(r.headers)
                     raw = r.read()
+                    self.throttled += throttled_here
                     return json.loads(raw) if raw else {}
             except urllib.error.HTTPError as e:
                 self._record_rate_limit_headers(getattr(e, "headers", None))
@@ -1055,6 +1080,7 @@ class SmartleadProvider:
                     wait = retry_after if retry_after is not None else 0.5 * (2 ** attempt)
                     self._sleep(wait)
                     attempt += 1
+                    throttled_here += e.code == 429
                     continue
                 raise SmartleadError(
                     f"smartlead {method} {redact(url)} -> {e.code}: "

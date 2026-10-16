@@ -616,6 +616,53 @@ def test_settle_merges_close_finishers():
                   want)
 
 
+def test_wave_holders():
+    """Only stages that end in jobs soon hold a wave (2026-10-16): contact (the
+    email lookups) and finish (the report) never do; --hold-all is the old rule."""
+    with repo() as (root, rp):
+        views = [{'b': 'b1', 'action': 'running', 'stage': 'contact'},
+                 {'b': 'b2', 'action': 'running', 'stage': 'contact2'},
+                 {'b': 'b3', 'action': 'running', 'stage': 'finish'},
+                 {'b': 'b4', 'action': 'jobs', 'stage': 'hooks-write'},
+                 {'b': 'b5', 'action': 'running', 'stage': 'hooks-write'},
+                 {'b': 'b6', 'action': 'running', 'stage': 'prepare'},
+                 {'b': 'b7', 'action': 'running', 'stage': 'hooks-judge'},
+                 {'b': 'b8', 'action': 'review', 'stage': None}]
+        check('holders: the stages that end in jobs soon', rp.wave_holders({'action': 'done'}, views),
+              ['b2 contact2', 'b5 hooks-write', 'b6 prepare', 'b7 hooks-judge'])
+        check('lookups and finish alone hold nothing', rp.wave_holders({'action': 'done'}, views[:1] + views[2:4]), [])
+        check('--hold-all: every running stage and the round prepare, as before',
+              rp.wave_holders({'action': 'running'}, views, hold_all=True),
+              ['round prepare', 'b1 contact', 'b2 contact2', 'b3 finish', 'b5 hooks-write', 'b6 prepare',
+               'b7 hooks-judge'])
+        check('default settle 180 s', rp.SETTLE_S, 180)
+
+
+def test_lookups_never_hold_a_wave():
+    """b1's contact ends in jobs while b2's contact (the email lookups) runs on:
+    the wave goes at once, not after the settle. --hold-all waits the settle."""
+    sc = {'b2': {'contact': {'sleep': 8.0}}}
+    for extra, held in (((), False), (('--hold-all',), True)):
+        with repo(sc) as (root, rp):
+            init(rp, 'b1,b2')
+            code, out = call(rp, 'next', '--max-seconds', '12', '--settle', '3', *extra)
+            check(f'{extra}: wave 1', (code, len(rstate(root)['waves'])), (0, 1))
+            answer(root, out)
+            t0 = time.time()
+            code, out = call(rp, 'next', '--max-seconds', '12', '--settle', '3', *extra)
+            took = time.time() - t0
+            w = rstate(root)['waves']
+            check(f'{extra}: wave 2 issued', (code, len(w)), (0, 2))
+            check(f'{extra}: wave 2 is b1 only (b2 still looking up)',
+                  sorted({(j['batch'][len(L) + 1:], j['kind']) for j in w[-1]['jobs']}),
+                  [('b1', 'identify'), ('b1', 'openers')])
+            check(f'{extra}: b2 contact still running', bstate(root, 'b2')['stages']['contact']['status'], 'running')
+            if held:
+                check('--hold-all waited the whole settle', (took >= 2.9, w[-1]['held_s']), (True, 3))
+            else:
+                check('the lookups did not hold the wave', (took < 2.5, w[-1]['held_s']), (True, 0))
+
+
 def test_reissue_then_give_up():
     with repo() as (root, rp):
         init(rp, 'b1')
@@ -1091,7 +1138,7 @@ def test_contract_note():
 
 
 TESTS = (test_group_jobs, test_paths_and_responses, test_full_round, test_settle_merges_close_finishers,
-         test_reissue_then_give_up, test_lost_process_relaunched, test_failed_stage_retry_once_then_failed,
+         test_wave_holders, test_lookups_never_hold_a_wave, test_reissue_then_give_up, test_lost_process_relaunched, test_failed_stage_retry_once_then_failed,
          test_init_resume_regenerates_pointers, test_prepare_skips_what_exists, test_source_failed_counts_as_a_failed_search,
          test_find_retry_and_prepare_failure,
          test_label_reuse_refused, test_second_next_waits_for_the_first, test_live_stage_never_launched_twice,

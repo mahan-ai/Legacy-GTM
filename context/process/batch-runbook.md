@@ -87,7 +87,7 @@ the finder refuses a reused one.
 | # | Step | Command | Time | Parallel? |
 |---|---|---|---|---|
 | 1 | Pick + pre-check + pin + push | `python3 context/process/workflows/batch/pick.py --label $L --batches $B --apply` | 5 min | one job |
-| 2 | Finder, all accounts | `context/process/workflows/batch/find.sh tools/planner/runs/$PD-$L-find.txt` | 16 min | 8 accounts at a time |
+| 2 | Finder, all accounts | `context/process/workflows/batch/find.sh tools/planner/runs/$PD-$L-find.txt` | 16 min | 16 accounts at a time (`FIND_PARALLEL=8` = before 2026-10-16) |
 | 3 | Bank, all batches at once | `python3 context/process/workflows/batch/bank.py tools/planner/runs/$PD-$L-find.txt --apply` | 15–20 min | one job (one CRM load) |
 | 4 | Workflows, one per batch | Workflow `batch-to-review-v5.js` (args below) | 50–90 min | all batches in parallel |
 | 5 | LinkedIn approve + queue | `python3 context/process/workflows/batch/linkedin_approve_queue.py $PD $L-b21 --apply` (per batch) | 1 min each | per batch as each finishes |
@@ -226,7 +226,10 @@ on different machines use to keep the newest row. Then `batch_log.py verify`.
 
 ### Step 2 — find
 
-- One shell job runs the finder for every account of every batch, 8 at a time.
+- One shell job runs the finder for every account of every batch, 16 at a time
+  (`FIND_PARALLEL`, default 16). It runs the spend guard first
+  (`tools/finder/spend_guard.py`): Apify under $10 left this cycle refuses
+  before any account; a Findymail warning only prints.
 - Do not let workflow agents run the finder in parallel batches. On 10-09 they
   shared scratch files and searched each other's domains.
 - Cap: $0.60 per account (`find.sh`). Full depth is about $0.15–0.20.
@@ -381,8 +384,11 @@ Output checks. List every hit, with the person and the file it is in:
 - **One dispatch at a time across both systems:** before the apply, check
   the Batches tab again. No batch of the other system may show **Sending**.
 - Then run `dispatch.sh` as ONE background job from the main session.
-- Per batch, it does a dry run first, then `--apply`. It retries once, only if
-  no report was written.
+- Per batch, one dry run, then `--apply`: the `DRY_ONLY=1` run above counts as
+  that dry run when it is under 60 minutes old (`DISPATCH_ONE_DRY_RUN=0`
+  always dry-runs again). It retries once, only if no report was written.
+  Each run loads only the batch's own people (`--scope batch`, the default;
+  `DISPATCH_SCOPE=queue` reads the whole queue).
 - Two parallel dispatches trip Attio's rate limit (429). Agents get cut off
   at the 600 s command limit. So: one job, one batch at a time.
 - Read each report's `pushed` and held counts. Normal values:

@@ -35,7 +35,8 @@ def test_default_matches_file() -> None:
     check('the three paid finders', (costs['anymailfinder_find'], costs['icypeas_find'],
                                      costs['enrow_find']), (0.02, 0.019, 0.017))
     check('13 team-page paths', len(config.DEFAULT['team_pages']['paths']), 13)
-    check('finder order', config.DEFAULT['finder_order'][-2:], ['icypeas', 'enrow'])
+    check('finder order (icypeas, enrow dropped 2026-10-16)', config.DEFAULT['finder_order'],
+          ['findymail', 'prospeo', 'anymailfinder'])
     pulls = config.DEFAULT['persona_pulls']
     check('the one merged search is active (Luka, 2026-10-14)', pulls['active'], ['M'])
     check("M: 48 titles, a 200 cap, no seniority or exclusion filter",

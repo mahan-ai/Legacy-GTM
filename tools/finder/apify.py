@@ -27,6 +27,13 @@ client gave up polling on). `ApifyError` is reserved for a transport failure
 the retry budget couldn't survive — a burst of 5xx, a network drop mid-poll —
 the one case where there truly is nothing to hand back to the station.
 
+**Throttling is counted** (2026-10-16, find step 8 -> 16 accounts at once):
+every 429 and every run start Apify refused for capacity (402
+`actor-memory-limit-exceeded` / `concurrent-runs-limit-exceeded`: no run was
+created, so a retry can't double-charge) is retried on the same 1/2/4/8/15 s
+backoff, and the ones a call recovered from add up in `throttled`, which
+`throttle_report()` hands a run report as `{"apify": n}` (absent = 0).
+
 The token is read once at construction and never logged: retries print the
 HTTP status and a trimmed response body, never the request headers.
 """
@@ -34,6 +41,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -49,6 +57,18 @@ MIN_CEILING_USD = 0.05
 # For a caller that names no ceiling (rank, roster, referrals): bounded,
 # and well above the dearest single run the finder makes (an X pull, $0.145).
 DEFAULT_CEILING_USD = 5.0
+# A run start Apify refused because the account is full right now (HTTP 402,
+# docs.apify.com/api/client/python/docs/concepts/retries): it clears as other
+# runs finish, so it is retried like a 429, never read as a bad request.
+CAPACITY_REFUSALS = frozenset({'actor-memory-limit-exceeded', 'concurrent-runs-limit-exceeded'})
+
+
+def _error_type(raw: str) -> str | None:
+    """`error.type` of an Apify error body (`{"error": {"type": ...}}`)."""
+    try:
+        return (json.loads(raw).get('error') or {}).get('type')
+    except (ValueError, AttributeError):
+        return None
 
 
 class ApifyError(RuntimeError):
@@ -121,16 +141,27 @@ class ApifyClient:
         self.timeout_s = timeout_s
         self.settle_s = settle_s
         self.settle_poll_s = settle_poll_s
+        # 429s / capacity refusals retried and recovered from (the pulls run
+        # in threads, so the count is locked)
+        self.throttled = 0
+        self._throttle_lock = threading.Lock()
+
+    def throttle_report(self) -> dict:
+        """The run report's `throttled` entry for Apify: `{"apify": n}`, or
+        `{}` when nothing was throttled (absent = 0)."""
+        return {'apify': self.throttled} if self.throttled else {}
 
     # ---------------------------------------------------------------- transport
 
     def _request(self, method: str, path: str, body=None, *, retries: int = 5):
-        """Exactly the retry shape in `tools/ingest/attio.py`: 429 and 5xx
-        get an exponential backoff capped at 15s across 5 attempts; any
-        other HTTP error means we sent something wrong and retrying just
-        sends it wrong again, so that raises immediately."""
+        """429, a capacity refusal (`CAPACITY_REFUSALS`) and 5xx get an
+        exponential backoff (1/2/4/8/15 s) across 5 attempts; any other HTTP
+        error means we sent something wrong and retrying just sends it wrong
+        again, so that raises immediately. The 429s and refusals of a call
+        that then succeeds are added to `throttled`."""
         data = json.dumps(body).encode() if body is not None else None
         last = ''
+        throttles = 0
         for attempt in range(retries):
             req = urllib.request.Request(
                 f'{BASE}{path}',
@@ -143,10 +174,17 @@ class ApifyClient:
             )
             try:
                 with urllib.request.urlopen(req, timeout=60) as resp:
-                    return json.load(resp)
+                    answer = json.load(resp)
+                if throttles:
+                    with self._throttle_lock:
+                        self.throttled += throttles
+                return answer
             except urllib.error.HTTPError as e:
-                detail = e.read().decode()[:300]
-                if e.code == 429 or e.code >= 500:
+                raw = e.read().decode()
+                detail = raw[:300]
+                throttled = e.code == 429 or (e.code == 402 and _error_type(raw) in CAPACITY_REFUSALS)
+                if throttled or e.code >= 500:
+                    throttles += throttled
                     last = f'{e.code}: {detail}'
                     time.sleep(min(2 ** attempt, 15))
                     continue

@@ -14,8 +14,15 @@ context/process/workflows/batch/ are called exactly as the Claude Code system
 calls them.
 
 Per batch (apply): approve_drafts.py --apply, then the gate (DRY_ONLY=1
-dispatch.sh, report checked in code), then dispatch.sh. Without apply:
-approve_drafts.py and DRY_ONLY=1 dispatch.sh only, gate printed.
+dispatch.sh, report checked in code), then dispatch.sh, which takes that
+gate dry run as the batch's one dry run and goes straight to the push (its
+pre-flight still checks everyone before every push). Without apply:
+approve_drafts.py only (would-approve counts printed); the gate is not
+previewed, it runs once per batch in the apply run, right before that
+batch's push, and a failed gate there stops that batch and every later one.
+One dry run per batch since 2026-10-16 (cursor-oct15a ran three: a preview,
+the gate, and dispatch.sh's own). DISPATCH_ONE_DRY_RUN=0 restores the
+preview's gate and dispatch.sh's own dry run.
 
 The planner sheet's Batches tab shows where dispatch stands (batch_log.py
 reads the round state's approval and dispatch[b].status: dry -> gate ->
@@ -508,7 +515,10 @@ def print_gate(B: str, g: dict, report: str | None) -> None:
 
 def gate_for(rs: dict, root: str, b: str, *, approved: int | None, before_approval: bool,
              resumed: bool = False) -> tuple[dict, str | None]:
-    """DRY_ONLY=1 dispatch.sh for one batch, then the gate on its report."""
+    """DRY_ONLY=1 dispatch.sh for one batch, then the gate on its report.
+    In the apply run this is the batch's one dry run: dispatch.sh, called
+    right after a passing gate, reuses its report rather than dry-running
+    again (DISPATCH_ONE_DRY_RUN=0: it dry-runs again)."""
     D, L = rs['plan_date'], rs['label']
     B = f'{L}-{b}'
     s = batch_state(rs, root, b)
@@ -607,23 +617,51 @@ def dispatch(rs: dict, save, batches: list[str], apply: bool, approval: str | No
         return 0
 
 
+def one_dry_run(root: str) -> bool:
+    """One dispatch dry run per batch (2026-10-16, the default): the gate's,
+    right before the push. False (DISPATCH_ONE_DRY_RUN=0 in batch.py's
+    environment, which dispatch.sh reads too) restores the old three: the
+    preview's gate, the apply's gate and dispatch.sh's own dry run."""
+    return str(batch_mod(root).env().get('DISPATCH_ONE_DRY_RUN', '1')).strip() != '0'
+
+
 def dry_run(rs: dict, save, root: str, todo: list[str]) -> int:
-    """Preview only: approve_drafts.py and DRY_ONLY dispatch.sh write nothing."""
+    """Preview only: approve_drafts.py (and, with DISPATCH_ONE_DRY_RUN=0,
+    DRY_ONLY dispatch.sh) write nothing. By default the gate is not
+    previewed: the apply run evaluates it once per batch, on the dry run
+    right before that batch's push, and stops there on a failure."""
     D, L = rs['plan_date'], rs['label']
+    gate_here = not one_dry_run(root)
     passed = 0
     for b in todo:
         B = f'{L}-{b}'
         code, out = run([sys.executable, f'{W}/approve_drafts.py', D, B], root)
         print(f'== {B} approve (dry): exit {code}\n{tail(out, 6)}')
         approved, pending = parse_approved(out, B) if code == 0 else (None, 0)
-        g, path = gate_for(rs, root, b, approved=approved, before_approval=True)
-        print_gate(B, g, path)
-        if pending:
-            print(f'  [note] {pending} drafts would be approved; the apply run re-checks the gate after approving')
-        passed += g['ok']
-        rs['dispatch'][b] = {'status': 'dry', 'gate': g, 'report': path, 'at': now()}
+        if gate_here:
+            g, path = gate_for(rs, root, b, approved=approved, before_approval=True)
+            print_gate(B, g, path)
+            if pending:
+                print(f'  [note] {pending} drafts would be approved; the apply run re-checks the gate after approving')
+            passed += g['ok']
+            rs['dispatch'][b] = {'status': 'dry', 'gate': g, 'report': path, 'at': now()}
+        else:
+            ok = code == 0 and approved is not None
+            print(f'== {B} gate: not previewed (one dry run per batch); the --apply run checks it right '
+                  f'before this batch\'s push and stops there if it fails')
+            if not ok:
+                print(f'  [FAIL] approve_drafts.py dry run: exit {code}, approved count '
+                      f'{"unreadable" if approved is None else approved}')
+            if pending:
+                print(f'  [note] {pending} drafts would be approved by the --apply run')
+            passed += ok
+            rs['dispatch'][b] = {'status': 'dry', 'gate': None, 'report': None, 'at': now()}
         sync_point(rs, save, root, b, f'{L} (cursor round): {B} dispatch dry run')
-    print(f"DRY RUN: gate passed for {passed} of {len(todo)} batches; nothing was approved or sent")
+    if gate_here:
+        print(f"DRY RUN: gate passed for {passed} of {len(todo)} batches; nothing was approved or sent")
+    else:
+        print(f"DRY RUN: {passed} of {len(todo)} batches ready; each batch's gate runs in the --apply run, "
+              f"right before its push; nothing was approved or sent")
     return 0 if passed == len(todo) else 1
 
 
