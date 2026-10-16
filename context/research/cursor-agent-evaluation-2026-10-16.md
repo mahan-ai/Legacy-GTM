@@ -1,0 +1,103 @@
+# Cursor agent evaluation: rounds 10-13 to 10-16a vs the Claude Code path (2026-10-16)
+
+**Answer:** Keep Cursor as the daily production operator. It runs rounds hands-off more reliably than the Claude Code path. Its weak spot is the AI writing, not the running:
+- Grok is slower on every AI job.
+- It is looser with facts in hooks and openers.
+- Nothing in code stops a person the round itself flagged.
+
+Fix those three, and let Claude Code own building, fixing and the odd jobs.
+
+**Right now:** `cursor-oct16b` is mid-round. Fix 1 below won't land in time. Before you approve, read its Out-of-ICP section: flagged people will send unless they're held.
+
+## 1. Scorecard
+
+| Area | Cursor (Grok 4.7) | Claude Code (v5) | Verdict |
+|---|---|---|---|
+| Reliability | 12/12 batches sent, 490 people (158/165/167). 0 re-issued jobs, 0 stage failures, 0 lost VMs. 2 of 3 rounds hands-off. Only time lost: 68 min on oct14a, from a code bug | 11/11 sent (451), but 4 needed a hands-on rescue (b22, b28, b29, b30). 1 of 4 rounds hands-off. Laptop sleep and contact-agent cut-offs are still open | **Cursor** (8.4 vs 6.5, my judgment score). Caveat: its recovery paths (re-issue, lost-VM takeover) have never run live |
+| AI work quality | Judge results match Claude: 64% pass, 29% rewrite, 7% hold. Finds listing day counts 2–3x as often (24% vs 11.5% recently). But hooks overstated facts 11/151 (7.3%) vs 1/84 (1.2%). Re-checked the listing on writing day 5% vs 28%. Sent 2 senior-housing openers vs 0 | — | **Claude more careful; Cursor finds more day counts.** Fact-check: 6/7 confirmed on each side, 0 invented |
+| Speed | 4 batches, launch → all in review: 2h18 (oct16a). Each AI job is 1.5–4x slower (first listings median 16.7 vs 6.1 min). It wins because the steps run in code and the batches run in parallel | 1 batch, pick → review: 66.5 min (b32). No 4-batch round to compare since the speed-up | **Cursor faster per round, despite the slower model** |
+| Tokens | ~110–225k per person (ESTIMATE). Running the round: ~11k per person | ~150–210k per person. Running the round: ~65k per person | **About even.** Cursor wastes tokens on oversized listings jobs; Claude on Sonnet agents doing shell steps |
+| Early outcomes | 522 contacted: 0 positive, 0.8% human replies, 0.77% opt-outs | 445 contacted: 3 positive, 1.6% human replies, 0.67% opt-outs | **No real signal yet.** 3 vs 0 could easily be chance. Comparing the same windows, human replies are 1.4% vs 1.3%. First fair read around 10-27 |
+| Cost to run | Vendors: $12.75 for 167 sent, ~$0.08 per person. Grok tokens are metered: ESTIMATE $15–150 per round (cache hits and the Fast tier swing it 10x) | Vendors: ~$0.08 per person (b32: $2.16 for 26). Model: $0 extra (your rule) | **Equal on vendors.** Cursor's model bill is unknown. Read it off Cursor's usage page |
+
+## 2. Where Cursor does well and falls short
+
+**Does well**
+- **Follows the rules exactly.**
+  - 315 commits, none outside run files.
+  - Approves only on the exact approval line.
+  - On oct14a it stopped at the failed gate and never forced a send.
+- **Never stalls.** 161 prompts, none sent twice, none left without an answer. It always picked the next step back up straight away.
+- **Flags problems well.** Its report caught CLASS, TNWLC, Zeller and the Greentree senior listing.
+- **No laptop to fall asleep.** It runs on a cloud VM.
+
+**Falls short**
+- **A flag doesn't stop a send.**
+  - oct16a sent 7 people its own report had flagged: 3 at Zeller, 2 at CLASS, Chad Traugott (TNWLC) and Mick Hintz.
+  - Hintz's opener was about Greentree Glen Senior, which is for "residents 62 and older".
+  - Only the 2 people the judge held were stopped. I checked this one myself.
+- **Hooks stretch the facts.**
+  - Example: the hook said "extra rent" where the source said "extra revenue".
+  - Grok's judge is checking Grok's own writing, so whatever it misses goes out.
+- **Openers trust old research.** The writer rarely re-checks the listing on the day it writes. That is how the senior lines got through.
+- **Slow worker.**
+  - Each job takes at least ~7 min, vs ~2 on Claude.
+  - One listings job can carry 22 firms; Claude's split keeps each job to about 10.
+- **The Grok layer can't be audited.**
+  - Grok Bot's messages to you are not in the repo.
+  - oct15a was sent on "assume all is approved", which arrived 2.4 min after the report was written.
+
+## 3. Changes, ranked
+
+**Do now (instructions or code; output same or better)**
+1. **Code:** the senior/nonprofit check reads the listing named in the opener, not only the account. This would have stopped Hintz. ~1h.
+2. **Instruction:** the opener writer re-checks the listing on the day it writes. When a firm also has a normal community, it uses that one instead. This is what Claude already does.
+3. **Instruction:** the hook writer may only state what the source says, in the source's own words.
+4. **Code:** the first listings round covers all 25 accounts, so the slow one-firm second wave disappears.
+   - −10 to −17 min per round (ESTIMATE).
+   - About +$0.18 Exa per round.
+5. **Code:** split listings work evenly across the 6 subagent slots, so the biggest job drops from 22 firms to 15.
+   - −2 to −4 min per round (ESTIMATE).
+   - −10% listings tokens (ESTIMATE).
+6. **Code + instruction:** put each person's channel and campaign into the write and judge prompts, so they stop reading the 3,000-line plan. This is the already-approved fix #5. −1.3M tokens per round.
+7. **Code:** commit the Exa call log and the agent's final message to the repo, so job times and what Grok relays can be checked.
+
+**Needs your call**
+1. **Early approvals:** should the round code refuse an approval sent before the report was read? You said auto-approval is "not yet"; today only the prompt enforces that.
+2. **Out-flagged accounts:** hold the colleagues until you confirm them. Today, "Luka decides" in practice means they get sent.
+3. **Subagent cap:** allow more than 6 subagents, one prompt each.
+   - Listings tokens −57–65% (ESTIMATE).
+   - Cursor's real limit is untested.
+4. **Exa budget per firm** (the prompt allows ~25, the agent file says 6). Cutting it saves tokens but loses the day counts, which are Cursor's one quality edge.
+5. **A different model for the judge only**, so Grok isn't checking Grok. Test it on one batch first.
+6. **A faster way to compare quality:** for each draft, note whether you held it, edited it or passed it, by system. Comparing on replies would need ~6,700 contacts per system.
+
+## 4. How to split the work (both stay)
+
+- **Cursor owns the daily production round** (4 batches, 100 accounts).
+  - It's the steadier hands-off runner.
+  - It frees your laptop.
+- **Claude Code owns building and fixing the shared tools.**
+  - Every fix Cursor needed was made in a Claude Code session: `ca7f4d02` (the oct14a gate) and `a985907e` (parity).
+  - The tools stay shared, so both paths keep working.
+- **Claude Code owns the odd jobs.**
+  - Single or experimental batches, new lanes and copy tests.
+  - The LinkedIn dryRun check, because the Cursor VM can't read it.
+  - Audits like this one.
+
+I re-checked these numbers myself:
+- 490 sent across 12 batches.
+- The 7 flagged people who were sent.
+- 11/151 vs 1/84 overstated hooks, and the judge results.
+- 2h18 (oct16a, 4 batches) vs 66.5 min (b32, 1 batch).
+- 3 vs 0 positives, recomputed from the outcome lens's 10-16 Attio pull rather than a fresh pull.
+
+Key files:
+- /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct16a-round-report.md
+- /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct16a-b4-final-plan.json
+- /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-16-cursor-oct16a-b4-listings/responses/listings-02.json
+- /Users/lukaeric/.superset/projects/gtm-hub/context/process/18-batch-speedup.md
+- /Users/lukaeric/.superset/projects/gtm-hub/context/research/round2-optimization-2026-10-16.md
+- /private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/83df51df-a750-4a64-80c1-9b6275797037/scratchpad/rows.json
+
+Source: workflow cursor-agent-performance-eval (run wf_7c43d5d1-216), lenses reliability / quality (incl. a 12-fact Exa fact-check) / efficiency / early outcomes; the synthesizer re-checked the key numbers.
