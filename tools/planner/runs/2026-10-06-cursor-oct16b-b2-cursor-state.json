@@ -37,10 +37,11 @@
    "ended": "2026-10-16T20:37:10Z"
   },
   "contact2": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-16T20:48:32Z",
    "host": "cursor:68575f9d-dd71-48d3-a0ca-a6086f5222c2",
-   "pid": 39083
+   "pid": 39083,
+   "ended": "2026-10-16T20:50:56Z"
   }
  },
  "facts": [
@@ -66,15 +67,31 @@
    "ingested": true
   }
  ],
- "tasks": [],
- "next": "contact2",
+ "tasks": [
+  {
+   "kind": "openers",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-01.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-02.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-03.md"
+   ]
+  },
+  {
+   "kind": "identify",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/identify-01.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/identify-02.md"
+   ]
+  }
+ ],
+ "next": "hooks-write",
  "current": "contact2",
  "contact": {
-  "rounds": 7,
+  "rounds": 8,
   "rounds_attempted": 6,
-  "spend": 1.1899,
-  "found": 46,
-  "failed": 61,
+  "spend": 1.2227,
+  "found": 47,
+  "failed": 62,
   "by_round": [
    {
     "round": 1,
@@ -173,6 +190,20 @@
      "catch_all_cap": 0,
      "api_error": 0
     }
+   },
+   {
+    "round": 8,
+    "picks": 2,
+    "cap": 0.2,
+    "spend": 0.0328,
+    "outcomes": {
+     "found_verified": 1,
+     "found_catch_all": 0,
+     "not_found": 1,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
    }
   ],
   "notes": [],
@@ -186,8 +217,25 @@
  },
  "summary": {},
  "created": "2026-10-16T19:38:36Z",
- "updated": "2026-10-16T20:48:49Z",
+ "updated": "2026-10-16T20:50:56Z",
  "p2_picks": 62,
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct16b-b2-uncovered-facts-needed.json",
- "uncovered": 1
+ "uncovered": 0,
+ "writes": {
+  "openers": {
+   "run_id": "2026-10-16-cursor-oct16b-b2-openers",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-01.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-02.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-03.md"
+   ]
+  },
+  "hooks": {
+   "run_id": "2026-10-16-cursor-oct16b-b2-hooks",
+   "identify": [
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/identify-01.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/identify-02.md"
+   ]
+  }
+ }
 }

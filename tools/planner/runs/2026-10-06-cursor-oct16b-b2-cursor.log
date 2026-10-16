@@ -557,3 +557,52 @@ attio writes skipped: 0
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T20:48:49Z]
 [commit: committed and pushed to main]   [2026-10-16T20:48:49Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T20:48:50Z]
+[commit: committed and pushed to main]   [2026-10-16T20:48:50Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct16b-b2-c8-input.json --label cursor-oct16b-b2-c8 --cap-usd 0.20 --apply   [2026-10-16T20:48:50Z]
+batch_log: Daily: 16 days; totals People contacted 1720, Emails sent 1642, Accounts used 1181, Accounts selected 1122, People found 8192, Contacted at searched accounts 1588, New conversations 9; reached to date 897, In-ICP 1667, never picked 214; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M17 + Daily!O1:O2
+[contact] WARNING: findymail did not answer 2 lookup(s) (2 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 2  passed 2  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 2  passed 0  stopped 2  BALANCED
+finders  arrived 2  passed 1  stopped 1  BALANCED
+verify  arrived 1  passed 1  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 2  passed 1  stopped 1  BALANCED
+write  arrived 2  passed 2  stopped 0  BALANCED
+queue  arrived 1  passed 1  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (2)  2edd00be-2512-414e-85cf-5d0ac9da0a37, d1c1e361-d187-4ebe-9ff2-a5a590410cc0
+-- finders stopped, by reason --
+  finder:not_found  (1)  2edd00be-2512-414e-85cf-5d0ac9da0a37
+-- outcome stopped, by reason --
+  contact:not_found  (1)  2edd00be-2512-414e-85cf-5d0ac9da0a37
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-16-cursor-oct16b-b2-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct16b-b2-final-plan.json --label cursor-oct16b-b2-openers   [2026-10-16T20:50:27Z]
+run 2026-10-16-cursor-oct16b-b2-openers
+/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-02.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-03.md
+openers  arrived 48  passed 29  stopped 19  BALANCED
+-- openers stopped, by reason --
+  openers:not_sales  (8)  441d7f5d-3bdd-4021-89d9-61c903866c96, 1a31a149-d28b-47ad-a685-b29b7c0b1026, 2edd00be-2512-414e-85cf-5d0ac9da0a37, fc6e9e6e-1af9-4a58-bced-e872607d32a8, 2de6f208-3103-4273-a51f-5d7c1200cd0a
+  openers:no_email  (1)  d1c1e361-d187-4ebe-9ff2-a5a590410cc0
+  openers:held  (10)  243228e1-972e-4090-abd3-1da7695de818, 3e51bbde-30a0-4416-9a63-c609b9989109, 6e5ea4cf-6d3e-4670-b2e6-6b02d5efbc49, d2aa0e90-e04f-4bde-bddc-e67437ad83a1, 6c8cb5d1-01fd-42ac-ae6b-6dbb2c3c5eae
+report /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct16b-b2-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct16b-b2-final-research-emailable.json   [2026-10-16T20:50:27Z]
+hookable: 10 of 10 -> tools/planner/runs/2026-10-06-cursor-oct16b-b2-final-research-emailable.json Email 10
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct16b-b2-final-research-emailable.json --label cursor-oct16b-b2-hooks --max-searches 600 --batch-size 5   [2026-10-16T20:50:28Z]
+/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/identify-01.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/identify-02.md
+intake  arrived 10  passed 10  stopped 0  BALANCED
+discover  arrived 10  passed 10  stopped 0  BALANCED
+exa: $0.15 total, $0.015/person (target $0.20), not adapted
+[exit 0]
