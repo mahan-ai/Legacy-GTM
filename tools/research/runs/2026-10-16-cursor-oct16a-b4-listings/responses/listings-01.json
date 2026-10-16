@@ -1,0 +1,115 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "eabbbcaa-97f8-4ba6-916c-851c02be9c2b",
+      "domain": "fpacific.com",
+      "name": "First Pacific Group, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 12,
+      "feed_url": "https://fpacific.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at The Orchards",
+        "address_full": "The Orchards, 936 Four Mile Rd NW, Grand Rapids, MI 49544",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.theorchardsapartments.com/availableunits",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "fpacific.com/communities lists The Orchards in Grand Rapids as now leasing, and Homefinder lists The Orchards at Four Mile as managed by First Pacific Group. The community availability page shows apartment #09383A, a 2-bed, as Available at $1,405."
+      },
+      "evidence": "First Pacific Group's communities page shows 12 communities marked now leasing, including The Orchards in Grand Rapids. The Orchards availability table lists a 2-bed as Available with no list date.",
+      "unknowns": "Did not pull a Zillow listed-for-rent date for an individual Orchards unit. Unit counts at the other 11 communities were not totaled."
+    },
+    {
+      "account_id": "70b1326d-d7f7-44ea-b39a-b061445846fd",
+      "domain": "neiders.com",
+      "name": "The Neiders Company",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://neiders.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Casa Del Verde Apartments",
+        "address_full": "5328 Montgomery Boulevard NE, Albuquerque, NM 87109",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://neiders.com/properties/new-mexico/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Neiders Company properties page for New Mexico lists Casa Del Verde Apartments at 5328 Montgomery Boulevard NE with 1-2 bedroom rents of $820-$1,150, and the community page is on neiders.com."
+      },
+      "evidence": "neiders.com/properties/new-mexico/ shows Casa Del Verde Apartments with current 1-2 bedroom rent ranges. The community page offers 1- and 2-bedroom floor plans but no listed-for-rent date.",
+      "unknowns": "Only New Mexico and Nevada property pages were opened, so the live community count is incomplete. A HotPads card for unit 2205 said listed 1 month ago with a conflicting ZIP (87110) and was not used."
+    },
+    {
+      "account_id": "83ec8ec4-edef-4152-b8e2-fd02c98040b6",
+      "domain": "richmarkproperties.com",
+      "name": "Richmark Properties, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 24,
+      "feed_url": "https://www.richmarkproperties.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Reserve at Autumn Creek",
+        "address_full": "3102 W Bay Area Blvd, Friendswood, TX 77546",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.har.com/apartments/search?management=Richmark+Properties+Inc",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "HAR.com's management filter for Richmark Properties Inc lists Reserve at Autumn Creek, 3102 W Bay Area Blvd, Friendswood TX, with 1-bedroom rents of $1,435-$1,890."
+      },
+      "evidence": "HAR shows 24 communities under Richmark Properties Inc, including Reserve at Autumn Creek with current 1-bedroom rents. The firm's own communities page did not render property names in text.",
+      "unknowns": "Could not confirm Reserve at Autumn Creek on richmarkproperties.com itself because the communities page text did not include the property list. No per-unit listed date."
+    },
+    {
+      "account_id": "b2992c7e-e6aa-41be-a05c-35e48f25f43e",
+      "domain": "affinityproperty.com",
+      "name": "Affinity Property Management, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 52,
+      "feed_url": "https://www.affinityproperty.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "Highland Park Apartments",
+        "address_full": "Highland Park Apartments, Portland, OR",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.affinityproperty.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Affinity Property Management's own RentCafe homepage features a resident review of Highland Park Apartments and gives the Portland office at 1303 SW 16th Ave."
+      },
+      "evidence": "affinityproperty.com is Affinity Property Management's RentCafe site in Portland. Apartments.com lists the company at 52 communities; the homepage names Highland Park Apartments but not a floor plan or list date.",
+      "unknowns": "The RentCafe availability widget did not return a specific vacant floor plan. Street address of Highland Park was not on the homepage extract. The 52-community count is from Apartments.com, not the firm's page."
+    },
+    {
+      "account_id": "cdebbbda-64a1-41d7-a9d2-a1ac8e49324f",
+      "domain": "bmresidential.com",
+      "name": "Blue Magma Residential, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 32,
+      "feed_url": "https://www.bmresidential.com/search/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at The Park at Malaga",
+        "address_full": "4300 Sherwood Ln, Houston, TX 77092",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/blue-magma-residential/n59qlmm/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "Apartments.com's Blue Magma Residential portfolio lists The Park at Malaga, 4300 Sherwood Ln, Houston, TX 77092, at 1-3 bedrooms for $775-$1,400."
+      },
+      "evidence": "Blue Magma Residential's site describes apartment communities across six southern states. Apartments.com shows 32 communities, including The Park at Malaga with 1-bedroom rents. The firm's search page did not render the community list.",
+      "unknowns": "bmresidential.com/search/ returned only the Tampa office address in text, so The Park at Malaga was not re-checked on the firm's own page. No unit-level list date."
+    }
+  ]
+}

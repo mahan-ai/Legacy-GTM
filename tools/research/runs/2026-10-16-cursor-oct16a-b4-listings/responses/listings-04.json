@@ -1,0 +1,105 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "3d1d529d-4aaf-4f68-872e-1c1200fedb6f",
+      "domain": "mozartrents.com",
+      "name": "Mozart Management",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://www.mozartrents.com/pittsburgh/the-flats-on-penn/conventional/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Shelley 1-bed at The Flats on Penn",
+        "address_full": "The Flats on Penn, Pittsburgh, PA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.mozartrents.com/pittsburgh/the-flats-on-penn/conventional/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Mozart Management's own page for The Flats on Penn lists the Shelley floor plan, 1 bed, 558 sq ft, $964, with 2 available. The page footer says Mozart Management by Mozart."
+      },
+      "evidence": "The Flats on Penn floor-plan page shows the Shelley 1-bed as 2 available, unlike dated plans such as Faulkner (Oct 20, 2026). No listed-for-rent date is given. The live_listings figure counts only the available units named on that one page.",
+      "unknowns": "Street address of The Flats on Penn was not on the floor-plan extract. Other Mozart buildings, including Morrowfield and Cloisters, also show floor plans and were not fully counted."
+    },
+    {
+      "account_id": "63c75a0d-77ba-441c-8ab7-f5188aec4552",
+      "domain": "rohcsmanagement.com",
+      "name": "Rohcs Property Management Co",
+      "listing_model": "per-address",
+      "live_listings": 33,
+      "feed_url": "https://rohcs.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "8526 Saturn Street",
+        "address_full": "8526 Saturn Street, #01, Los Angeles, CA 90035",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://rohcs.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Rohcs's AppFolio feed, linked from rohcsmanagement.com, lists 8526 Saturn Street unit 01, Los Angeles, CA 90035, available now at $3,599."
+      },
+      "evidence": "rohcs.appfolio.com/listings has 33 residential units, all shown available now, including 8526 Saturn Street unit 01. A Zillow URL for that street resolved to a different off-market apartment and had no listed-for-rent row.",
+      "unknowns": "No Zillow or MLS list date was matched to unit 01."
+    },
+    {
+      "account_id": "6c25b871-8b8d-473d-8692-06bab50c764c",
+      "domain": "hh-fund.com",
+      "name": "HH Fund",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://hh-fund.com/portfolio/",
+      "category": "none",
+      "listing": null,
+      "evidence": "HH Fund's portfolio page names student-housing communities such as The Haven at Sav, HH GrandMarc, and HH Cayuga Place, with city labels only. No vacancy, rent, or floor plan is listed.",
+      "unknowns": "Individual community leasing sites were not opened, so a unit-level vacancy on a property website is possible but was not found on hh-fund.com."
+    },
+    {
+      "account_id": "6f22c8fc-e64c-4c2c-8794-a456892fdb30",
+      "domain": "wsr.net",
+      "name": "WSR Real Estate Sales & Management",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://wsr.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "4465 Gilchrist Drive",
+        "address_full": "4465 Gilchrist Drive, Riverside, CA 92505",
+        "days": 58,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-19",
+        "source_url": "https://www.zillow.com/homes/4465-Gilchrist-Drive-Riverside,-CA-92505_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "WSR's AppFolio feed lists 4465 Gilchrist Drive, Riverside, CA 92505, available now at $3,999, matching the current Zillow rent. The Zillow city is Riverside."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 4465 Gilchrist Dr is 8/19/2026, 58 days before 2026-10-16. 26214 Lazy Creek Rd was listed 8/29/2026 (48 days). 4601 Merrill Ave was listed 7/28/2026 (80 days) and was not used.",
+      "unknowns": "3623 Chestnut St timed out on Zillow. 5704 Wisteria Drive and 1030 E Brockton Ave resolved to off-market sale pages."
+    },
+    {
+      "account_id": "7c4e085e-1e6f-4eb5-9f28-5183fd66ef1d",
+      "domain": "keyrentertulsa.com",
+      "name": "Keyrenter Tulsa",
+      "listing_model": "per-address",
+      "live_listings": 118,
+      "feed_url": "https://keyrenter033.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2336 NW 157th Ter",
+        "address_full": "2336 NW 157th Ter, Edmond, OK 73013",
+        "days": 64,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-13",
+        "source_url": "https://www.zillow.com/homes/2336-NW-157th-Ter-Edmond,-OK-73013_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "keyrentertulsa.com links to keyrenter033.appfolio.com, which lists 2336 NW 157th Ter, Edmond, OK 73013, available now at $1,949, matching the Zillow listed rent. The Zillow city is Edmond."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 2336 NW 157th Ter is 8/13/2026, 64 days before 2026-10-16. 3112 NW 26th St, which names Keyrenter fees, was listed 8/26/2026 (51 days). 918 W Hill St was listed 7/10/2026 (98 days) and was not used.",
+      "unknowns": "118 feed listings were not all dated. 8202 N 150th East Ave resolved to a for-sale page and was not used."
+    }
+  ]
+}

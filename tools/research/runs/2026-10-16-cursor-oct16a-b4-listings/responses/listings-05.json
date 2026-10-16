@@ -1,0 +1,39 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "882f82d0-c725-4544-b107-982b4595dd10",
+      "domain": "metmgmt.net",
+      "name": "Metropolitan Management Company",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.metmgmt.net/properties",
+      "category": "none",
+      "listing": null,
+      "evidence": "Metropolitan Management Company's properties index lists buildings such as Belfiore Apartments and Greenlake North, not vacant units. Greenlake North's Available Units section has amenities only and no unit, rent, or date.",
+      "unknowns": "Only the portfolio index and the Greenlake North detail page were opened. Other building pages might list a vacancy that was not seen."
+    },
+    {
+      "account_id": "8d2ed085-ef53-475e-b46b-25306ed0c75e",
+      "domain": "4lakesproperties.com",
+      "name": "4 Lakes Properties",
+      "listing_model": "mixed",
+      "live_listings": 14,
+      "feed_url": "https://www.4lakesproperties.com/apartments-for-rent",
+      "category": "no_days",
+      "listing": {
+        "name": "129 N Butler Street",
+        "address_full": "129 N Butler Street, Madison, WI",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.4lakesproperties.com/apartments-for-rent",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "4 Lakes Properties' apartments-for-rent page lists 129 N Butler Street unit 2 as 1 available, 3 bed, 1 bath, 805 sq ft, at $2,215. fourlakesproperties.appfolio.com is linked from the same site."
+      },
+      "evidence": "The firm's apartments page shows individual downtown units with rents, including 129 N Butler Street unit 2 at $2,215, and says downtown apartments are available for August 15 unless the listing says otherwise. No list date is shown.",
+      "unknowns": "ZIP for 129 N Butler Street is not on the unit card. The 14 count is the unit cards visible in the first results view; more may be behind filters. AppFolio also lists 7 community addresses without unit-level dates."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "e846e00a-66a4-4e77-b205-21ab632ac99d",
+      "domain": "bluefrogpm.com",
+      "name": "Blue Frog Property Management",
+      "listing_model": "per-address",
+      "live_listings": 135,
+      "feed_url": "https://bluefrogpm.managebuilding.com/Resident/Public/Rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "130 Madison Ave",
+        "address_full": "130 Madison Ave, Omro, WI 54963",
+        "days": 58,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-19",
+        "source_url": "https://www.zillow.com/homes/130-Madison-Avenue-Omro,-WI-54963_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The address is on Blue Frog's Buildium rentals page as 130 Madison Avenue, Omro, WI 54963. The Zillow rental uses Blue Frog's Foxen liability-waiver and showing instructions."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 130 Madison Ave, Omro is 8/19/2026, which is 58 days before 2026-10-16. The same address is on the Buildium feed. 128 E Johnson St, Fond du Lac was listed 7/29/2026 (79 days) and was not used.",
+      "unknowns": "Not every one of the 135 rentals was dated. 42 N Main St, Fond du Lac is labeled commercial on Zillow and was skipped."
+    },
+    {
+      "account_id": "eb4eef23-a710-4807-894a-fc38e5b4147e",
+      "domain": "tnwlc.com",
+      "name": "TNWLC",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://tnwlc.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "TNWLC's site is HOA, condominium, and cooperative association management in Washington, DC. The rental-property-management URL is a services page, and no residential vacancy feed was found.",
+      "unknowns": "No AppFolio, Buildium, or public rental list turned up for this DC association manager."
+    },
+    {
+      "account_id": "f8a28ac3-d7b1-4bed-be43-45c05639253c",
+      "domain": "sasapartments.com",
+      "name": "Soderberg Apartment Specialists",
+      "listing_model": "per-address",
+      "live_listings": 38,
+      "feed_url": "https://sasapartments.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "6325 Camden Ave N",
+        "address_full": "6325 Camden Ave N, #201, Brooklyn Center, MN 55430",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://sasapartments.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "sasapartments.appfolio.com is the listings feed for Soderberg Apartment Specialists (sasapartments.com). Unit 201 at 6325 Camden Ave N is marked Available Now at $1,299."
+      },
+      "evidence": "The AppFolio feed has 38 listings and 8 marked Available Now, including 6325 Camden Ave N #201. A Zillow lookup for 5635 Minnetonka Blvd resolved to a different off-market unit and was not used.",
+      "unknowns": "No listed-for-rent date was found for unit 201 or the other Available Now units."
+    },
+    {
+      "account_id": "d1af7a6d-f6c0-4e21-b8e7-3ab1b905b72e",
+      "domain": "palisadeproperty.com",
+      "name": "Palisade Property Management",
+      "listing_model": "mixed",
+      "live_listings": 26,
+      "feed_url": "https://www.palisadeproperty.com/properties",
+      "category": "no_days",
+      "listing": {
+        "name": "919 E Johnson St",
+        "address_full": "919 E Johnson St, Madison, WI",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.palisadeproperty.com/properties",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Palisade Property Management's properties page lists 919 E Johnson St as Available, 5 bed, 2 bath, 1,786 sq ft, at $2,800 a month. The office on that page is 725 E. Johnson St, Madison, WI 53703."
+      },
+      "evidence": "The properties page shows communities and individual units with rents, including 919 E Johnson St marked Available at $2,800. No list date is printed. Maple Bluff Storage was ignored as non-residential.",
+      "unknowns": "ZIP for 919 E Johnson St is not printed on the card. Did not confirm which of the 26 priced entries are vacant versus community overviews, and did not pull Zillow dates."
+    },
+    {
+      "account_id": "2afedfea-d4d7-454a-b531-0d7dfd0cdfab",
+      "domain": "core3pm.com",
+      "name": "Core 3",
+      "listing_model": "per-address",
+      "live_listings": 110,
+      "feed_url": "https://core3pm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "814 E Emerson St",
+        "address_full": "814 E Emerson St, Bloomington, IL 61701",
+        "days": 31,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-15",
+        "source_url": "https://www.zillow.com/homes/814-E-Emerson-Bloomington,-IL-61701_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Core 3's AppFolio feed lists 814 E. Emerson, Bloomington, IL 61701, available now at $1,345, matching the Zillow rent. The Zillow city is Bloomington."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 814 E Emerson St is 9/15/2026, 31 days before 2026-10-16. 1607 N Roosevelt Ave was listed 7/1/2026 (107 days) and was not used. 808 Hackberry Rd, which names Core 3 Springfield, was listed 9/30/2026 (16 days).",
+      "unknowns": "3569 Silverado Trail did not return a Zillow page. 2503 Treeline Dr resolved to a for-sale listing and was not used."
+    }
+  ]
+}
