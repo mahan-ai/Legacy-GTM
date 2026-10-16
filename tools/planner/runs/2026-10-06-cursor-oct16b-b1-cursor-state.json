@@ -43,6 +43,12 @@
    "host": "cursor:68575f9d-dd71-48d3-a0ca-a6086f5222c2",
    "pid": 20563,
    "ended": "2026-10-16T20:35:17Z"
+  },
+  "contact2": {
+   "status": "running",
+   "started": "2026-10-16T20:40:45Z",
+   "host": "cursor:68575f9d-dd71-48d3-a0ca-a6086f5222c2",
+   "pid": 35135
   }
  },
  "facts": [
@@ -67,16 +73,9 @@
    ]
   }
  ],
- "tasks": [
-  {
-   "kind": "listings",
-   "prompts": [
-    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings2/prompts/listings-01.md"
-   ]
-  }
- ],
+ "tasks": [],
  "next": "contact2",
- "current": "contact",
+ "current": "contact2",
  "contact": {
   "rounds": 5,
   "rounds_attempted": 5,
@@ -166,7 +165,7 @@
  },
  "summary": {},
  "created": "2026-10-16T19:38:36Z",
- "updated": "2026-10-16T20:35:17Z",
+ "updated": "2026-10-16T20:40:45Z",
  "p2_picks": 64,
  "presence_facts": "tools/finder/runs/2026-10-16-cursor-oct16b-b1-presence-presence-facts.json",
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct16b-b1-uncovered-facts-needed.json",

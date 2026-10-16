@@ -1,0 +1,49 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "2ac62e06-a60d-4958-8317-11fa172482c5",
+      "domain": "indusmgmt.com",
+      "name": "Indus Communities",
+      "listing_model": "apartment-community",
+      "live_listings": 37,
+      "feed_url": "https://www.induscommunities.com/communities",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 223 at Cantera",
+        "address_full": "10555 Spice Ln, Houston, TX 77072",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.canteraaptshouston.com/houston/cantera/conventional/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Cantera Apartments is in the Apartments collection on induscommunities.com (indusmgmt.com resolves there), with website https://www.canteraaptshouston.com/houston/cantera/conventional/. That page's inventory (location URN g5-cl-1oo7obs65n-indus-management-houston-tx) lists unit 223 on floor plan A-2 as available. Realtor.com also lists Cantera as managed by Indus Communities."
+      },
+      "evidence": "On 2026-10-16 the Indus communities dataset lists 37 Houston apartment communities, including Cantera Apartments at 10555 Spice Ln, Houston, TX 77072. The Cantera community site's inventory shows floor plan A-2 (1 bed) with 3 available units, including unit 223 at $855 (availability date 2026-09-14, a move-in date, not a list date). No per-unit listed-for-rent date.",
+      "unknowns": "No listed-for-rent date for unit 223 or any other unit. Vacancy was confirmed only at Cantera, not at the other 36 communities on the feed."
+    },
+    {
+      "account_id": "a4b40ce5-d933-48db-b71e-16047aa97783",
+      "domain": "stokleyproperties.net",
+      "name": "Stokley Properties, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 15,
+      "feed_url": "https://stokleyproperties.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1331A Sunshine Dr",
+        "address_full": "1331 Sunshine Dr #A, Concord, CA 94520",
+        "days": 69,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-08",
+        "source_url": "https://www.zillow.com/homes/1331A-Sunshine-Dr-Concord,-CA-94520_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Zillow description is titled Stokley Properties Presents 1331A Sunshine Drive in Concord, and the same address, 3 bd/2 ba, and $2,995 rent are on https://stokleyproperties.appfolio.com/listings/detail/8ac5b6b5-b0e5-4765-bc85-cb3260ea56e9 today."
+      },
+      "evidence": "AppFolio showed 15 live Stokley rentals on 2026-10-16. Zillow price history for 1331 Sunshine Dr #A, Concord, CA 94520 has latest Listed for rent on 8/8/2026 at $2,995 (later rows are price changes, current rent $2,995). 2026-10-16 minus 2026-08-08 is 69 days. City on the Zillow page is Concord.",
+      "unknowns": "Eight of the 15 feed addresses were checked on Zillow. None dated can be older than 8/8/2026 and still under 70 days."
+    }
+  ]
+}
