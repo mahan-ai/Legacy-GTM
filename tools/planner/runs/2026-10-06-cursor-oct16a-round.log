@@ -524,3 +524,8 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T17:25:50Z]
 [2026-10-16T17:25:50Z] wave 3: 5 jobs, 7 prompts
+[2026-10-16T17:34:57Z] b1: launched contact2 (pid 60429, attempt 1)
+[2026-10-16T17:34:57Z] b3: launched contact2 (pid 60430, attempt 1)
+[2026-10-16T17:34:57Z] b4: launched hooks-write (pid 60431, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T17:34:57Z]
