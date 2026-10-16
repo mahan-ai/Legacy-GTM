@@ -247,3 +247,29 @@ accounts by size: 11-50 13, 51-250 12
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T17:12:23Z]
+[commit: committed and pushed to main]   [2026-10-16T17:12:23Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct16a-b4-c4-input.json --label cursor-oct16a-b4-c4 --cap-usd 0.40 --apply   [2026-10-16T17:12:23Z]
+batch_log: 56 rows (51 batches, 10 days, 1 kept from the tab) written to Batches!A1:Y57
+batch_log: Daily: 16 days; totals People contacted 1553, Emails sent 1480, Accounts used 1131, Accounts selected 1022, People found 7226, Contacted at searched accounts 1421, New conversations 9; reached to date 811, In-ICP 1678, never picked 275; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M17 + Daily!O1:O2
+[contact] WARNING: findymail did not answer 2 lookup(s) (2 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 4  passed 4  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 4  passed 2  stopped 2  BALANCED
+finders  arrived 2  passed 1  stopped 1  BALANCED
+verify  arrived 3  passed 3  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 4  passed 3  stopped 1  BALANCED
+write  arrived 4  passed 4  stopped 0  BALANCED
+queue  arrived 3  passed 3  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  71628ac9-6c9a-4d81-87f9-8d28e63ff165
+  convention:not_verified  (1)  75893613-9e3d-44a8-804b-f63ca19b4360
+-- finders stopped, by reason --
+  finder:not_found  (1)  71628ac9-6c9a-4d81-87f9-8d28e63ff165
+-- outcome stopped, by reason --
+  contact:not_found  (1)  71628ac9-6c9a-4d81-87f9-8d28e63ff165
+[exit 0]
