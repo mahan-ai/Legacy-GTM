@@ -229,9 +229,9 @@
   },
   "walk": {
    "facts": true,
-   "fell_back": 4,
+   "fell_back": 5,
    "no_row_fits": 0,
-   "facts_pending": 1,
+   "facts_pending": 0,
    "landed": [
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
@@ -303,7 +303,13 @@
      "head": "sales/Leasing/L1/Agent/11-250/intro",
      "row": "sales/Leasing/L1/Agent/11-250/intro",
      "status": "Live",
-     "count": 6
+     "count": 5
+    },
+    {
+     "head": "sales/Leasing/L1/Agent/11-250/intro",
+     "row": "content/Leasing/L1/Agent/11-250/advice",
+     "status": "Live",
+     "count": 1
     },
     {
      "head": "content/Leasing/L1/Agent/11-250/advice",
@@ -1587,9 +1593,9 @@
   },
   {
    "slice_derived": true,
-   "record_id": "b7c4bed8-ef50-4007-b2a9-dbb53d5156cb",
+   "record_id": "fd48ec70-c97f-474d-a509-88ba59974cb2",
    "account_id": "415f6d0b-b753-4db5-82b1-f045b709c34d",
-   "name": "Louise Rock",
+   "name": "Todd Freitas",
    "email": "",
    "verification": null,
    "verified_on": null,
@@ -1603,7 +1609,7 @@
    ],
    "lane": "content",
    "channel": "Email",
-   "linkedin": "https://www.linkedin.com/in/ACwAAADqFL0BPePopJdZbNXAhgwWZOmAmqkJLVw",
+   "linkedin": "https://www.linkedin.com/in/ACwAAASjfrcBL0ols1-vZbN6H8Dn0Y5ob6EMNRg",
    "tried_use_cases": [],
    "campaign_row": 6,
    "campaign_ids": [
@@ -1613,13 +1619,13 @@
    "needs_contact": true,
    "persona_source": "record",
    "company_domain": "ppm-inc.com",
-   "job_title": "Owner",
+   "job_title": "Principal Owner",
    "head_row": 2,
    "vars": {},
    "use_cases": [
     "advice"
    ],
-   "segment_key": "Property Management / Residential - Multifamily / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "segment_key": "Property Management / Residential - Multifamily / 51-250 / VP/Director / Executive / Owner / no-track",
    "hold": false,
    "queued": false
   },
@@ -1832,7 +1838,7 @@
    "email": "shuntington@windermere.com",
    "verification": "Verified",
    "verified_on": "2026-10-16",
-   "slice": "Leasing/L1/sales",
+   "slice": "Leasing/L1/content",
    "function": "Leasing",
    "level": "L1",
    "persona": "Leasing agent",
@@ -1840,15 +1846,15 @@
    "sub_niches": [
     "PM - General"
    ],
-   "lane": "sales",
+   "lane": "content",
    "channel": "Email",
    "linkedin": "https://www.linkedin.com/in/ACwAACIosEkBocGVzOJOqxwd7HSZcQDLl7MZb-8",
    "tried_use_cases": [],
-   "campaign_row": 11,
+   "campaign_row": 12,
    "campaign_ids": [
-    "4091659"
+    "4091660"
    ],
-   "use_case": "intro",
+   "use_case": "advice",
    "needs_contact": false,
    "persona_source": "record",
    "company_domain": "ewingandclark.com",
@@ -1856,7 +1862,7 @@
    "head_row": 11,
    "vars": {},
    "use_cases": [
-    "intro"
+    "advice"
    ],
    "segment_key": "Property Management+Real Estate Brokerage / PM - General / 51-250 / IC / Leasing / no-track",
    "hold": false,
@@ -2582,10 +2588,11 @@
  "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
  "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
  "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
- "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b4-final-contact.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b4-final2-contact.json",
  "facts_paths": [
-  "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-listings-facts.json"
+  "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-listings2-facts.json"
  ],
- "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b4-final-facts-needed.json",
- "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b4-final-presence-needed.json"
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b4-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b4-final2-presence-needed.json"
 }
