@@ -1,0 +1,422 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b4-c4-contact",
+ "label": "cursor-oct16a-b4-c4-contact",
+ "started": "2026-10-16T17:12:23Z",
+ "ended": "2026-10-16T17:13:28Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "71628ac9-6c9a-4d81-87f9-8d28e63ff165",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "75893613-9e3d-44a8-804b-f63ca19b4360",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.615
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "71628ac9-6c9a-4d81-87f9-8d28e63ff165",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "71628ac9-6c9a-4d81-87f9-8d28e63ff165",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "75893613-9e3d-44a8-804b-f63ca19b4360",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    }
+   ],
+   "seconds": 14.243
+  },
+  {
+   "name": "verify",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.512
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "71628ac9-6c9a-4d81-87f9-8d28e63ff165",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 2.777
+  },
+  {
+   "name": "write",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.597
+  },
+  {
+   "name": "queue",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 9.806
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0321,
+  "by_kind": {
+   "catch_all_probe": 0.0001,
+   "verify": 0.0121,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.02
+  },
+  "found": 3,
+  "usd_per_found": 0.0107
+ },
+ "timings": {
+  "total_seconds": 49.55,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 10.615,
+   "finders": 14.243,
+   "verify": 10.512,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 2.777,
+   "write": 1.597,
+   "queue": 9.806
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct16a-b4-c4-input.json",
+  "today": "2026-10-16",
+  "rows": [
+   {
+    "record_id": "71628ac9-6c9a-4d81-87f9-8d28e63ff165",
+    "account_id": "415f6d0b-b753-4db5-82b1-f045b709c34d",
+    "domain": "ppm-inc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "338ed3e1-593a-492c-b43b-f984d6f7d8dd",
+    "account_id": "cdebbbda-64a1-41d7-a9d2-a1ac8e49324f",
+    "domain": "bmresidential.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "mmartin@bmresidential.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "mmartin@bmresidential.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "75893613-9e3d-44a8-804b-f63ca19b4360",
+    "account_id": "83ec8ec4-edef-4152-b8e2-fd02c98040b6",
+    "domain": "richmarkproperties.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "vistawestchase@richmarkproperties.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.03,
+    "writes": {
+     "email_addresses": [
+      "vistawestchase@richmarkproperties.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "09787819-fda4-4db4-862a-bd6d154e57c5",
+    "account_id": "2afedfea-d4d7-454a-b531-0d7dfd0cdfab",
+    "domain": "core3pm.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "bfagan@core3pm.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "bfagan@core3pm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 3,
+   "found_catch_all": 0,
+   "not_found": 1,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "71628ac9-6c9a-4d81-87f9-8d28e63ff165"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.4,
+   "spent_usd": 0.0321,
+   "by_kind": {
+    "catch_all_probe": 0.0001,
+    "verify": 0.0121,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.02
+   }
+  },
+  "catch_all": {
+   "ppm-inc.com": "No",
+   "bmresidential.com": "No",
+   "richmarkproperties.com": "No",
+   "core3pm.com": "No"
+  },
+  "catch_all_control": {
+   "ppm-inc.com": {
+    "addresses": [
+     "xkrgqvdjjcky@ppm-inc.com",
+     "dmppsymvjryl@ppm-inc.com",
+     "rccopvfhqjkb@ppm-inc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "bmresidential.com": {
+    "addresses": [
+     "ljsuorvavill@bmresidential.com",
+     "apcjtxxdkxps@bmresidential.com",
+     "kdztjdcfybgy@bmresidential.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "richmarkproperties.com": {
+    "addresses": [
+     "ozmbjukfagnn@richmarkproperties.com",
+     "fscwopvqjvqg@richmarkproperties.com",
+     "glvbewexvgcw@richmarkproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "core3pm.com": {
+    "addresses": [
+     "bxyeuxomiefc@core3pm.com",
+     "pqbfdrvobafy@core3pm.com",
+     "djqmfknoddbn@core3pm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "bmresidential.com": "flast",
+   "richmarkproperties.com": "first",
+   "core3pm.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 2
+   },
+   "prospeo": {
+    "400 not_found": 2
+   },
+   "anymailfinder": {
+    "200 found": 1,
+    "200 not_found": 1
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}
