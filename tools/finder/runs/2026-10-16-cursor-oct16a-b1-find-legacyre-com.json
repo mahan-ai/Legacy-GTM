@@ -1,0 +1,648 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-legacyre-com",
+ "label": "cursor-oct16a-b1-find-legacyre-com",
+ "started": "2026-10-16T16:10:34Z",
+ "ended": "2026-10-16T16:12:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.139
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.481
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:legacyre.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 31.644
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:legacyre.com:0",
+     "reason": "extract:site_email",
+     "detail": "jamesh@legacyre.com"
+    },
+    {
+     "id": "xr:legacyre.com:1",
+     "reason": "extract:site_email",
+     "detail": "kathyh@legacyre.com"
+    },
+    {
+     "id": "xr:legacyre.com:2",
+     "reason": "extract:site_email",
+     "detail": "katelyn@legacyre.com"
+    },
+    {
+     "id": "xr:legacyre.com:3",
+     "reason": "extract:site_email",
+     "detail": "jaredh@legacyre.com"
+    },
+    {
+     "id": "xr:legacyre.com:4",
+     "reason": "extract:site_email",
+     "detail": "phil@legacyre.com"
+    },
+    {
+     "id": "xr:legacyre.com:5",
+     "reason": "extract:site_email",
+     "detail": "morgan@legacyre.com"
+    },
+    {
+     "id": "xr:legacyre.com:6",
+     "reason": "extract:site_email",
+     "detail": "brent@legacyre.com"
+    },
+    {
+     "id": "xr:legacyre.com:7",
+     "reason": "extract:site_email",
+     "detail": "jazmin@legacyre.com"
+    },
+    {
+     "id": "xr:legacyre.com:8",
+     "reason": "extract:site_email",
+     "detail": "brant@legacyre.com"
+    }
+   ],
+   "seconds": 0.192
+  },
+  {
+   "name": "label",
+   "arrived": 59,
+   "passed": 34,
+   "stopped": [
+    {
+     "id": "li:legacyre.com:ACwAAAAspksB9Uyt9dl4--ZDYeD2S7hivlJbEV0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAADNDmVEBN_L4uGaGzyIJfCaEbnTIJ89xXKg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAD2cEnEBd69G2OX8Uj5w5VscEW-GnoYsbck",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAmVs98B58AS7T-zKffZCaZPfyj-Vsnh1mY",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAOEjbQBCrFYvh7OSIwayRLjlMvTA7yn-rQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAABonb-oBuVzVvF-h9P6PfY8NixGxxlVcsTM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAkoUykBm7lkgXiUsGqi9l8Vet4JPS9J7N0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAe0BDoB8kXSNMWl6ejmapnAQ1zXr3ch9WI",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAABSBQ8AB-q28umFz1UA-Mllx1cE1J036WkI",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAALYyboBi9VS8bZhz12Ss6ASRIGN6qhiPSc",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAPje-kBwPb6_iDN92E7FE23jGI6Q6ZpwRk",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAALKdQkBALD_N1VBMoyNLKw5tGt7hgMsY1w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAACl-hnABaheNMjOhj5wkt9uiPXSCx5pdAmI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAACHDgTkBOaKxixJCwK3dHu0TxYwreDp1ibI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAZ4jGcBXqPJl5-khyRlEiVDZyV8mC06wI4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAABcciacBYX8U15tk6kcOjrgP2_UUNHnuC84",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAvBQIwB7JV3RfqoyhkOsAgKC2dagSEUbm0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAof7mcBw1rl7O8seymJ82PuqZIlYGp1h-c",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAFEa5w0BjIglZJAXCk4mow8ExERGctaShCk",
+     "reason": "label:not_target",
+     "detail": "Field Operations Manager"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAFfwVEBILeNZq_VpYDIFvBKFU98oN-UQCM",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAEog8EcBt1b5XkgQaUaxuwyJO67XH2jJU9o",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAbXJ5QBco28k4dxaG9o6uZ6YSDe2iRr3Ao",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAACwZDi4BHRtX-IwIqRuSgogdNYtsNHyZm1I",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:legacyre.com:ACwAACRYrGEBWHPN86Zh_3P8JIkoehCHTw3u840",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor"
+    },
+    {
+     "id": "li:legacyre.com:ACwAABS7GnABZQfst6EBktHiGKVYfhwQumiGPFo",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:legacyre.com:ACwAAAAspksB9Uyt9dl4--ZDYeD2S7hivlJbEV0",
+     "reason": "label:company_mismatch",
+     "detail": "Phillips Lytle LLP"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAK3368B-cCTlvgKOIr_nvOpZ49Myy7Vwcs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyre.com:ACwAADNDmVEBN_L4uGaGzyIJfCaEbnTIJ89xXKg",
+     "reason": "label:company_mismatch",
+     "detail": "Sangamon County Dumpster Rentals"
+    },
+    {
+     "id": "li:legacyre.com:ACwAABESzBUBlChTY3_EyTQu1yBEMqpY_t-uZpQ",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Real Estate Services, LLC"
+    },
+    {
+     "id": "li:legacyre.com:ACwAABESzBUBlChTY3_EyTQu1yBEMqpY_t-uZpQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAGGrcqIB-CpVuIBltPK6piMKsDr8SOWo5sM",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAmVs98B58AS7T-zKffZCaZPfyj-Vsnh1mY",
+     "reason": "label:company_mismatch",
+     "detail": "Williamson Legacy Real Estate"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAOEjbQBCrFYvh7OSIwayRLjlMvTA7yn-rQ",
+     "reason": "label:company_mismatch",
+     "detail": "legacy construction steel and gutters llc"
+    },
+    {
+     "id": "li:legacyre.com:ACwAABonb-oBuVzVvF-h9P6PfY8NixGxxlVcsTM",
+     "reason": "label:company_mismatch",
+     "detail": "Diamond Properties LLc"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAe0BDoB8kXSNMWl6ejmapnAQ1zXr3ch9WI",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Real Estate Midland"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAArFEecBNhUzOcGmtuW0u9gRpCeVRDRNm_k",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Real Estate Services, LLC"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAArFEecBNhUzOcGmtuW0u9gRpCeVRDRNm_k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAUUKzIBHmSk9cQOl2sW3Yje4bn1fMf4Rmo",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:legacyre.com:ACwAABSBQ8AB-q28umFz1UA-Mllx1cE1J036WkI",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Real Estate Group"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAALYyboBi9VS8bZhz12Ss6ASRIGN6qhiPSc",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Real Estate Lane County, LLC"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAPje-kBwPb6_iDN92E7FE23jGI6Q6ZpwRk",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Real Estate, Salem, OR"
+    },
+    {
+     "id": "li:legacyre.com:ACwAACl-hnABaheNMjOhj5wkt9uiPXSCx5pdAmI",
+     "reason": "label:company_mismatch",
+     "detail": "APMC (Agricultural Produce Market Committee), Loha"
+    },
+    {
+     "id": "li:legacyre.com:ACwAACHDgTkBOaKxixJCwK3dHu0TxYwreDp1ibI",
+     "reason": "label:company_mismatch",
+     "detail": "CS Bone Setter"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAZ4jGcBXqPJl5-khyRlEiVDZyV8mC06wI4",
+     "reason": "label:company_mismatch",
+     "detail": "Encirclex Disaster Recovery"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAA7NltQBcDKHy79X_7w1LL8N7xmoD0fAeKk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyre.com:ACwAACJ5FZwB-KlNClWiEfekc1yV-oVCcXVrj-o",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Real Estate Sales & Mgmt."
+    },
+    {
+     "id": "li:legacyre.com:ACwAACJ5FZwB-KlNClWiEfekc1yV-oVCcXVrj-o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyre.com:ACwAACqND-wBPjzTikIbVXQ_jCAC7rTmC3grN-A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyre.com:ACwAABpwM5IBlb3_R5P4nIFuW2wqGDEeNJghdYs",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Real Estate Brokerage"
+    },
+    {
+     "id": "li:legacyre.com:ACwAABpwM5IBlb3_R5P4nIFuW2wqGDEeNJghdYs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAATFMVsB3JRtSeULU5tw9EkGMIB3ains9Zg",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Real Estate Brokers Inc"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAATFMVsB3JRtSeULU5tw9EkGMIB3ains9Zg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAof7mcBw1rl7O8seymJ82PuqZIlYGp1h-c",
+     "reason": "label:company_mismatch",
+     "detail": "Lock it and Leave it storage"
+    },
+    {
+     "id": "li:legacyre.com:ACwAABbH_8EBDed8dzZi1cPmS9qXx2SL2z7aY8A",
+     "reason": "label:company_mismatch",
+     "detail": "LEGACY REAL ESTATE L.L.C."
+    },
+    {
+     "id": "li:legacyre.com:ACwAABbH_8EBDed8dzZi1cPmS9qXx2SL2z7aY8A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAFfwVEBILeNZq_VpYDIFvBKFU98oN-UQCM",
+     "reason": "label:company_mismatch",
+     "detail": "E Legacy Real Estate"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAC4xtfoB4h8A0j4I4YjfhFI-O5mXTJeEJk0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:legacyre.com:ACwAAAbXJ5QBco28k4dxaG9o6uZ6YSDe2iRr3Ao",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Real Estate School"
+    },
+    {
+     "id": "li:legacyre.com:ACwAACwZDi4BHRtX-IwIqRuSgogdNYtsNHyZm1I",
+     "reason": "label:company_mismatch",
+     "detail": "Real Legacy Services LLC"
+    },
+    {
+     "id": "web:legacyre.com:james-hauge",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:legacyre.com:kathy-hauge",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:legacyre.com:katelyn-hauge",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:legacyre.com:jared-hambrook",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:legacyre.com:phil-bailey",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:legacyre.com:morgan-vanderwall",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:legacyre.com:brent-perry",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:legacyre.com:jazmin-hayworth",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:legacyre.com:brant-mcmanamon",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 41.629
+  },
+  {
+   "name": "merge",
+   "arrived": 34,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "web:legacyre.com:jared-hambrook",
+     "reason": "merge:duplicate",
+     "detail": "li:legacyre.com:ACwAAAK3368B-cCTlvgKOIr_nvOpZ49Myy7Vwcs"
+    },
+    {
+     "id": "web:legacyre.com:kathy-hauge",
+     "reason": "merge:duplicate",
+     "detail": "li:legacyre.com:ACwAAAHZGBgB1nfbqzyVRiBAz9-hIM7qIPkHNCc"
+    },
+    {
+     "id": "web:legacyre.com:james-hauge",
+     "reason": "merge:duplicate",
+     "detail": "li:legacyre.com:ACwAAAHnAD0BxSyg9miPD8rBkFlHB15H-mtG4kg"
+    },
+    {
+     "id": "web:legacyre.com:brant-mcmanamon",
+     "reason": "merge:duplicate",
+     "detail": "li:legacyre.com:ACwAAAUUKzIBHmSk9cQOl2sW3Yje4bn1fMf4Rmo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:legacyre.com:ACwAAAHnAD0BxSyg9miPD8rBkFlHB15H-mtG4kg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHnAD0BxSyg9miPD8rBkFlHB15H-mtG4kg -> https://www.linkedin.com/in/jameshauge"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.12,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001335,
+  "total_usd": 0.1213,
+  "accounts_searched": 1,
+  "people": 30,
+  "usd_per_account": 0.1213,
+  "usd_per_person": 0.004
+ },
+ "timings": {
+  "total_seconds": 107.086,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.139,
+   "linkedin": 33.481,
+   "website": 31.644,
+   "extract": 0.192,
+   "label": 41.629,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-legacyre-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-legacyre-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-legacyre-com-site-email-facts.json",
+  "site_emails": 9,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1213,
+   "by_kind": {
+    "persona_profile": 0.12,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 34,
+    "distinct_rows": 34,
+    "batches": 1,
+    "answered": 34,
+    "retried": 0,
+    "usd": 0.000686,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "legacyre.com",
+    "record_id": "66ed6031-8049-4c5a-95df-c8327251c5d9",
+    "identity": {
+     "attio_name": "Legacy Real Estate",
+     "site_name": "Legacy Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/legacy-real-estate",
+     "linkedin": "https://www.linkedin.com/company/legacy-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 50
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://legacyre.com/about/"
+    ],
+    "people_found": 30,
+    "people_banked": 30,
+    "by_persona": {
+     "C-suite": 22,
+     "Head of operations": 1,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 30,
+   "banked": 30,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 22,
+   "Head of operations": 1,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 21,
+   "linkedin, website": 4,
+   "website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-legacyre-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

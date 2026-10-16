@@ -1,0 +1,253 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-completepropertymanagement-co-uk",
+ "label": "cursor-oct16a-b1-find-completepropertymanagement-co-uk",
+ "started": "2026-10-16T16:10:49Z",
+ "ended": "2026-10-16T16:12:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.433
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.086
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:completepropertymanagement.co.uk",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 42.18
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:completepropertymanagement.co.uk:ACwAAC7P_gQB3VnU2T8S6JPPOAch94N8toL9ygY",
+     "reason": "label:franchise_owner",
+     "detail": "Independent Business Owner"
+    },
+    {
+     "id": "li:completepropertymanagement.co.uk:ACwAADgXKqoB4AIAD5vW6Ca91aS8QUB79JKMFOU",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:completepropertymanagement.co.uk:ACwAAAL0IGYB9ThvIMbF633aPmt7XjZ2f6IrehU",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:completepropertymanagement.co.uk:ACwAAAL0IGYB9ThvIMbF633aPmt7XjZ2f6IrehU",
+     "reason": "label:company_mismatch",
+     "detail": "Complete Property Solutions"
+    }
+   ],
+   "seconds": 18.679
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:completepropertymanagement.co.uk:ACwAAAT8Q9kBR0yRRytiYpDb5fLfIdTnyzTvUJY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAT8Q9kBR0yRRytiYpDb5fLfIdTnyzTvUJY -> https://www.linkedin.com/in/darren-norris-64901724"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000385,
+  "total_usd": 0.0304,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0304,
+  "usd_per_person": 0.0304
+ },
+ "timings": {
+  "total_seconds": 81.378,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 7.433,
+   "linkedin": 13.086,
+   "website": 42.18,
+   "extract": 0.0,
+   "label": 18.679,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-completepropertymanagement-co-uk-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-completepropertymanagement-co-uk-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0304,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000211,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "completepropertymanagement.co.uk",
+    "record_id": "fc95a0d1-964f-49de-8246-04165a1cd688",
+    "identity": {
+     "attio_name": "Complete Property Management Solutions Ltd",
+     "site_name": "Complete Property Management Solutions Ltd",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/complete-property-management-solutions-ltd",
+     "linkedin": "https://www.linkedin.com/company/complete-property-management-solutions-ltd",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-completepropertymanagement-co-uk-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

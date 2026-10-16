@@ -1,0 +1,325 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-crmresidential-com",
+ "label": "cursor-oct16a-b1-find-crmresidential-com",
+ "started": "2026-10-16T16:09:43Z",
+ "ended": "2026-10-16T16:11:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.698
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.628
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.761
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:crmresidential.com:ACwAAABbHNQBGuRs2oBZuCb9k-RYYuWD-vDIygU",
+     "reason": "label:not_current",
+     "detail": "CEO Emeritus & Executive Advisor"
+    },
+    {
+     "id": "li:crmresidential.com:ACwAACb6YqABAx30u-PcjyK5VErGA4iMiGe2m48",
+     "reason": "label:not_target",
+     "detail": "Regional Operations Manager"
+    },
+    {
+     "id": "li:crmresidential.com:ACwAABI8ilIBSzN6zwQKSBijdBGbWftp4C-l2o0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Facilities "
+    },
+    {
+     "id": "li:crmresidential.com:ACwAAB7AQ6oBjgYoWHdbu1fhjT1zRZykgezviyE",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant/Leasing Agent"
+    },
+    {
+     "id": "li:crmresidential.com:ACwAAAdtP3EBvfH0UPO0h21F8qf0UOH8opxGokw",
+     "reason": "label:not_current",
+     "detail": "President Emeritus"
+    },
+    {
+     "id": "li:crmresidential.com:ACwAABI3BZ8Bp6JQw05yT3vaTMoIlDbySyowAYs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:crmresidential.com:ACwAAAVQKMQBISfCpgnsqtGxXOxJtui6_DbYyoA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crmresidential.com:bernardo-coles",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:crmresidential.com:michael-simmons",
+     "reason": "label:not_current",
+     "detail": "CEO Emeritus & Broker of Record"
+    },
+    {
+     "id": "web:crmresidential.com:monique-strickland",
+     "reason": "label:not_target",
+     "detail": "ARM\u00ae, HCCP\u00ae, Vice President-Compliance"
+    },
+    {
+     "id": "web:crmresidential.com:estelle-gray",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:crmresidential.com:ACwAAAFKGRMBWGvE3YELiVKXyROiwmAyIFnm4ds",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:crmresidential.com:ACwAACP4TDoBoVyHknLBfzYlNSs3GOit0P9r_H4",
+     "reason": "label:company_mismatch",
+     "detail": "Community Realty Management Inc."
+    },
+    {
+     "id": "li:crmresidential.com:ACwAACP4TDoBoVyHknLBfzYlNSs3GOit0P9r_H4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:crmresidential.com:ACwAADZeeU4BIRWB9a_J7-9zYRSpunME6P4G8YA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:crmresidential.com:michael-leithead",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 26.16
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:crmresidential.com:michael-leithead",
+     "reason": "merge:duplicate",
+     "detail": "li:crmresidential.com:ACwAAAFKGRMBWGvE3YELiVKXyROiwmAyIFnm4ds"
+    },
+    {
+     "id": "web:crmresidential.com:sam-rotter",
+     "reason": "merge:duplicate",
+     "detail": "li:crmresidential.com:ACwAABAhlfQBTVzNDGR7N2JMz7S_hp3dUQ1rVmQ"
+    },
+    {
+     "id": "web:crmresidential.com:stephen-grim",
+     "reason": "merge:duplicate",
+     "detail": "li:crmresidential.com:ACwAAAM3aiABBGFcCcvUj39AuByagjSpwE6l3D8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0525,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000924,
+  "total_usd": 0.0534,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0534,
+  "usd_per_person": 0.0076
+ },
+ "timings": {
+  "total_seconds": 76.274,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.698,
+   "linkedin": 10.628,
+   "website": 38.761,
+   "extract": 0.027,
+   "label": 26.16,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-crmresidential-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-crmresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0534,
+   "by_kind": {
+    "persona_profile": 0.0525,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000368,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "crmresidential.com",
+    "record_id": "947b8ce8-43e6-4495-84da-b68dd0b55f18",
+    "identity": {
+     "attio_name": "CRM Residential",
+     "site_name": "CRM Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/crmresidential1",
+     "linkedin": "https://www.linkedin.com/company/crmresidential1",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://crmresidential.com/our-team/"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 3,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-crmresidential-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

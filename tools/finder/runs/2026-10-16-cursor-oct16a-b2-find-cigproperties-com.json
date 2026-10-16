@@ -1,0 +1,350 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-cigproperties-com",
+ "label": "cursor-oct16a-b2-find-cigproperties-com",
+ "started": "2026-10-16T16:12:05Z",
+ "ended": "2026-10-16T16:13:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.09
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.641
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:cigproperties.com",
+     "reason": "website:redirected",
+     "detail": "cigcommunities.com"
+    }
+   ],
+   "seconds": 42.956
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:cigproperties.com:ACwAAAFs4nYBap9Owr9AEE2xjzYOdLj2SHykwHM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cigproperties.com:ACwAAFg1QJkBnXAgEFItDUbVXD_Til3EQ8noj1Y",
+     "reason": "label:not_target",
+     "detail": "Assistant Director of Operations"
+    },
+    {
+     "id": "li:cigproperties.com:ACwAAAOftjoBxZ7vQQe92WGZyzgGWNGG-2j-s6I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cigproperties.com:ACwAAAEbIxMBAt_HW4owujH_In365j49EeU3qMg",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Construction"
+    },
+    {
+     "id": "web:cigproperties.com:alec-bastoskathybergen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cigproperties.com:brian-crecco",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Construction"
+    },
+    {
+     "id": "web:cigproperties.com:michael-hoffman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cigproperties.com:rob-niewahner",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cigproperties.com:danny-mckelvey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cigproperties.com:spenser-hetrick",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:cigproperties.com:teresa-maples",
+     "reason": "label:not_target",
+     "detail": "Junior Accountant"
+    },
+    {
+     "id": "web:cigproperties.com:zachary-hunley",
+     "reason": "label:not_target",
+     "detail": "Assistant Director of Operations"
+    },
+    {
+     "id": "web:cigproperties.com:cintia-cerna",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cigproperties.com:michael-bagnola",
+     "reason": "label:not_target",
+     "detail": "Project Manager, Construction"
+    },
+    {
+     "id": "web:cigproperties.com:emily-mason",
+     "reason": "label:not_target",
+     "detail": "Director of Brand & Marketing"
+    },
+    {
+     "id": "web:cigproperties.com:donny-korman",
+     "reason": "label:not_target",
+     "detail": "Assistant Project Manager"
+    },
+    {
+     "id": "web:cigproperties.com:hannah-snider",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:cigproperties.com:alyssa-hayes",
+     "reason": "label:not_target",
+     "detail": "Investor Relations & Marketing Associate"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cigproperties.com:ACwAAAOftjoBxZ7vQQe92WGZyzgGWNGG-2j-s6I",
+     "reason": "label:company_mismatch",
+     "detail": "Capital Investment Group, Inc."
+    },
+    {
+     "id": "li:cigproperties.com:ACwAAB-kEvMBKpntxbXVdU2XG3NPbyFfMdNO3YI",
+     "reason": "label:company_mismatch",
+     "detail": "Capital Investment Group, Inc."
+    },
+    {
+     "id": "li:cigproperties.com:ACwAAB-kEvMBKpntxbXVdU2XG3NPbyFfMdNO3YI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 30.113
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:cigproperties.com:david-bastos",
+     "reason": "merge:duplicate",
+     "detail": "li:cigproperties.com:ACwAAATOPE8B6pE7FRMW_GI_VK5NiB8MKoGuBzQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:cigproperties.com:gregg-fusaro",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/gregg-fusaro-3b644018"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000804,
+  "total_usd": 0.0408,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0408,
+  "usd_per_person": 0.0082
+ },
+ "timings": {
+  "total_seconds": 90.807,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.09,
+   "linkedin": 15.641,
+   "website": 42.956,
+   "extract": 0.007,
+   "label": 30.113,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-cigproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-cigproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0408,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000421,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cigproperties.com",
+    "record_id": "8af1550a-35c5-40b1-9730-8018c96e81a3",
+    "identity": {
+     "attio_name": "CIG Communities",
+     "site_name": "CIG Communities",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cig-communities",
+     "linkedin": "https://www.linkedin.com/company/cig-communities",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.cigcommunities.com/about-us"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-cigproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

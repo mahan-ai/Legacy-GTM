@@ -1,0 +1,512 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-davlyninvestments-com",
+ "label": "cursor-oct16a-b2-find-davlyninvestments-com",
+ "started": "2026-10-16T16:11:16Z",
+ "ended": "2026-10-16T16:12:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.231
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:davlyninvestments.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/davlyn-investments-property-management)"
+    }
+   ],
+   "seconds": 16.29
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:davlyninvestments.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:davlyninvestments.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 34.799
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.036
+  },
+  {
+   "name": "label",
+   "arrived": 34,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:davlyninvestments.com:ACwAADNV3uEBJ8kWTyvg0fydobBmU5WgA7iEvlQ",
+     "reason": "label:not_target",
+     "detail": "Assistant Director"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAAYEvdEBBfBSbSBlNpFCfNtvsRRz3kgL-vI",
+     "reason": "label:not_target",
+     "detail": "Independent Contractor; Consultant Operations Manager "
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAADp-7WUBCW6FeW3NUd64mljeKFfvo59OJuw",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAB7LFvcBU5hK4d14tFRju9UPs_xlSK0i_r8",
+     "reason": "label:not_target",
+     "detail": "Senior Director, Construction Services"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAABL9jnABVFp_JI2iR0bWN8H-L5rtlnAS-Cs",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAAKmFiwBMy2XyXjEMBHatSHXwu32Fd2IpdQ",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAB6nlMcB0DvAdJCHWwjgfAuz9z4d1zP8clw",
+     "reason": "label:not_target",
+     "detail": "Vice President, Acquisitions"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAER9vXABS_jrdqaU5gze0F-V3WHipDqCVso",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "web:davlyninvestments.com:corbitt-kerr",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:davlyninvestments.com:chelsea-peterson",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management"
+    },
+    {
+     "id": "web:davlyninvestments.com:josh-coelho",
+     "reason": "label:not_target",
+     "detail": "Senior Director, Construction Services"
+    },
+    {
+     "id": "web:davlyninvestments.com:samantha-sander",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:davlyninvestments.com:stacy-cortez",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:davlyninvestments.com:mike-wada",
+     "reason": "label:not_target",
+     "detail": "Vice President, Acquisitions"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:davlyninvestments.com:ACwAAAF4rbABoUcqbPNO5b0kkH_L-z0ohyirxD0",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAAF4rbABoUcqbPNO5b0kkH_L-z0ohyirxD0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAABaC80wBf8Oe3yubv7QsfnMJA6yfXm8Z3K8",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAABaC80wBf8Oe3yubv7QsfnMJA6yfXm8Z3K8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAAJD0wcB0hRUpIdOQgInl6s1JVhCEU-hwDE",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAAJD0wcB0hRUpIdOQgInl6s1JVhCEU-hwDE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAGPWL4kBn6Vq9lVDGzEvGU-Vc4-BXH2p5AY",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAGPWL4kBn6Vq9lVDGzEvGU-Vc4-BXH2p5AY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAABCyc4cBVl0z4HF3fKFRo3TkL911bt580KU",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAABCyc4cBVl0z4HF3fKFRo3TkL911bt580KU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAAK1Oh8BegDJX11QTVdwtkOsxDcH5CHrbfo",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAAK1Oh8BegDJX11QTVdwtkOsxDcH5CHrbfo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAFUxafABCauQpQbNyEk_8vH0qnQOo6M0GjQ",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAFUxafABCauQpQbNyEk_8vH0qnQOo6M0GjQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAAOjwOUBjlRScDE_-PpzBS4eMnzLnul-ShY",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments-Property Mangement"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAAOjwOUBjlRScDE_-PpzBS4eMnzLnul-ShY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAADSbvmcBxHH0hAcDjQCbLZmjKo0I23J5FQg",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments Property Management"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAADSbvmcBxHH0hAcDjQCbLZmjKo0I23J5FQg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAFPw8OkB5_xLLHSS1-brCY_1lVvdXlKi2s4",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAFPw8OkB5_xLLHSS1-brCY_1lVvdXlKi2s4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAEPSPKUBWfl_7B_nKiYXb7egg-nfyLWDYCk",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAEPSPKUBWfl_7B_nKiYXb7egg-nfyLWDYCk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAACkcadoBw7Db4fU3vagUdCUz5ASPsQV11ok",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments Property Management"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAACkcadoBw7Db4fU3vagUdCUz5ASPsQV11ok",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAADXesskB8riTQVgf7dkBZ1NDgyQ-YMjuajU",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAADXesskB8riTQVgf7dkBZ1NDgyQ-YMjuajU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAGI8jmABY3CGPK7LvBq78S5wy1-lz3p_JXg",
+     "reason": "label:company_mismatch",
+     "detail": "Davlyn Investments"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAGI8jmABY3CGPK7LvBq78S5wy1-lz3p_JXg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:davlyninvestments.com:gary-waldvogel",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:davlyninvestments.com:erik-alexander",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:davlyninvestments.com:tessi-dahlen",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.006
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:davlyninvestments.com:aaron-pacillio",
+     "reason": "merge:duplicate",
+     "detail": "li:davlyninvestments.com:ACwAAAF4rbABoUcqbPNO5b0kkH_L-z0ohyirxD0"
+    },
+    {
+     "id": "web:davlyninvestments.com:paul-kerr",
+     "reason": "merge:duplicate",
+     "detail": "li:davlyninvestments.com:ACwAABaC80wBf8Oe3yubv7QsfnMJA6yfXm8Z3K8"
+    },
+    {
+     "id": "web:davlyninvestments.com:erik-alexander",
+     "reason": "merge:duplicate",
+     "detail": "li:davlyninvestments.com:ACwAAAJD0wcB0hRUpIdOQgInl6s1JVhCEU-hwDE"
+    },
+    {
+     "id": "li:davlyninvestments.com:ACwAAFPw8OkB5_xLLHSS1-brCY_1lVvdXlKi2s4",
+     "reason": "merge:duplicate",
+     "detail": "li:davlyninvestments.com:ACwAABCyc4cBVl0z4HF3fKFRo3TkL911bt580KU"
+    },
+    {
+     "id": "web:davlyninvestments.com:gary-waldvogel",
+     "reason": "merge:duplicate",
+     "detail": "li:davlyninvestments.com:ACwAABCyc4cBVl0z4HF3fKFRo3TkL911bt580KU"
+    },
+    {
+     "id": "web:davlyninvestments.com:tessi-dahlen",
+     "reason": "merge:duplicate",
+     "detail": "li:davlyninvestments.com:ACwAAAK1Oh8BegDJX11QTVdwtkOsxDcH5CHrbfo"
+    },
+    {
+     "id": "web:davlyninvestments.com:jon-williams",
+     "reason": "merge:duplicate",
+     "detail": "li:davlyninvestments.com:ACwAAFUxafABCauQpQbNyEk_8vH0qnQOo6M0GjQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:davlyninvestments.com:ACwAAFPw8OkB5_xLLHSS1-brCY_1lVvdXlKi2s4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:davlyninvestments.com:ACwAABCyc4cBVl0z4HF3fKFRo3TkL911bt580KU"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.075,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000883,
+  "total_usd": 0.0899,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0899,
+  "usd_per_person": 0.0069
+ },
+ "timings": {
+  "total_seconds": 76.362,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.231,
+   "linkedin": 16.29,
+   "website": 34.799,
+   "extract": 0.036,
+   "label": 24.006,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-davlyninvestments-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-davlyninvestments-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0899,
+   "by_kind": {
+    "persona_profile": 0.075,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 16,
+    "distinct_rows": 16,
+    "batches": 1,
+    "answered": 16,
+    "retried": 0,
+    "usd": 0.000389,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "davlyninvestments.com",
+    "record_id": "625a581c-8459-4461-a39e-d169ff41d202",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/davlyn-investments-property-management",
+     "linkedin": "https://www.linkedin.com/company/davlyn-investments-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'davlyninvestments'; the company page davlyn-investments-property-management does (homepage not read: 0); repair: exa names the page already tried (https://www.linkedin.com/company/davlyn-investments-property-management)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 22
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.davlyninvestments.com/executiveteam"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 6,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin, website": 6,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-davlyninvestments-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

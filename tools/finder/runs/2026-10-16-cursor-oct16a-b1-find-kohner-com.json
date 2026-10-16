@@ -1,0 +1,255 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-kohner-com",
+ "label": "cursor-oct16a-b1-find-kohner-com",
+ "started": "2026-10-16T16:09:43Z",
+ "ended": "2026-10-16T16:10:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.27
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.731
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:kohner.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.698
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:kohner.com:ACwAAAYVesYBKQsfBI0w_s6s3tJw2DBPg-Y_rBI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:kohner.com:ACwAAAJHGaYBvsb1dRKsvnSKm2pZa5oN-AQJpX8",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:kohner.com:ACwAAAJHGaYBvsb1dRKsvnSKm2pZa5oN-AQJpX8",
+     "reason": "label:company_mismatch",
+     "detail": "Exaris Properties, LLC"
+    },
+    {
+     "id": "li:kohner.com:ACwAABzZXzoBW0zMD4p8-UrXBA7jzT9Vk0nm8AA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 9.97
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:kohner.com:ACwAAAKfMXgBzGo_ucVkPu7npXVRCDpu0EP4buI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAKfMXgBzGo_ucVkPu7npXVRCDpu0EP4buI -> https://www.linkedin.com/in/dawn-kleinschrodt-76089312"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000226,
+  "total_usd": 0.0452,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0452,
+  "usd_per_person": 0.0056
+ },
+ "timings": {
+  "total_seconds": 36.669,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.27,
+   "linkedin": 15.731,
+   "website": 10.698,
+   "extract": 0.0,
+   "label": 9.97,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-kohner-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-kohner-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0452,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000141,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "kohner.com",
+    "record_id": "ddd77179-9a72-4ce6-9736-a7aa30fe19bf",
+    "identity": {
+     "attio_name": "Kohner Properties, Inc.",
+     "site_name": "Kohner Properties, Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/kohner-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/kohner-properties-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/kohner-properties-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-kohner-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

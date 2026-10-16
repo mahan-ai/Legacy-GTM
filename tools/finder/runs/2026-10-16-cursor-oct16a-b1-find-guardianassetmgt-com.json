@@ -1,0 +1,415 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-guardianassetmgt-com",
+ "label": "cursor-oct16a-b1-find-guardianassetmgt-com",
+ "started": "2026-10-16T16:09:44Z",
+ "ended": "2026-10-16T16:11:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.149
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:guardianassetmgt.com:M:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:guardianassetmgt.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/guardian-asset-management-gam- -> https://www.linkedin.com/company/guardian-"
+    }
+   ],
+   "seconds": 46.729
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:guardianassetmgt.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 18.989
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 26,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:guardianassetmgt.com:ACwAAGtimGgBP6qpmIuRNo-H52868WE7UWDPRmE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAABBDSlMBqwUewAvCBBYvno6sGJ4lBhWTt3A",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Client Relations & Marketing"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAEJDpUB2dOKgYi8Q3EGWFAmafkngFOntaE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAApB7qkBVWihyeNprKq6m2fS-cXkzrzFxYY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAYy55ABW2u9u_D0yRvRJCvNFEFWe3P6Itk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAADyZpOUBlstMJYjY3IrgmSGkOJO2ctQhfdM",
+     "reason": "label:not_target",
+     "detail": "SFR Growth & Operations Manager"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAABO5avIBScoRRcwvNp0LwCsc5Tmx4E_WvK0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAABATqhQB21FhNEtKf3TN3JuI5GfYt4m_fFA",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAABS8BWABcYtmu39XpxTepFw_E5CY7hddW_k",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAC7UNnAB1xSj8pCd4lk_F19jDMN62nrFDiI",
+     "reason": "label:not_target",
+     "detail": "Senior Manager - External Sales Channels Management"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAXqa6AByRXl6v86ja-IY_uGPYEgPNeN_LQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAABxe-ccBPoaaNd0IfHF2TV0w-OUAECs7xUY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAABYJ5c4BAHIvgT7G0Xrsmcbi7cCb6H18PBE",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAA4dwowBe5NgvUYoYK4SR7VCiqTrZWDZZ24",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAoIQS8Bh9jbrXPnSmzJ09KLxJrzJaTaEik",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAJhe7MBNZHHG3BFgpnfmMfTHFt-dCEpIIc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAADcDX6YB8jvb0jhxXhusUEMbmX_MNUPNoSY",
+     "reason": "label:not_target",
+     "detail": "Field Inspector"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAABsF6UBcrehPncfk7_JpivkHNwrVjm6jM8",
+     "reason": "label:not_target",
+     "detail": "Independently Contracted Mortgage Field Inspector"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAi8LwwBmeYFT8jrXKVco79_kMZSj8jsLNM",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:guardianassetmgt.com:ACwAAA0KhvsB2HmMCB9FOgFLgosW60EC9fluILs",
+     "reason": "label:company_mismatch",
+     "detail": "Guardian Asset Management (GAM)"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAA0KhvsB2HmMCB9FOgFLgosW60EC9fluILs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAClLM4B6rCF5ZoKbJZvzvzEdO5cFjsQeaw",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAV_jt4B86oLi4NP3mrLx7WG-SsNLP0wnlE",
+     "reason": "label:company_mismatch",
+     "detail": "Guardian Asset Management (GAM)"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAV_jt4B86oLi4NP3mrLx7WG-SsNLP0wnlE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAADbJTcB1GKeZ4cqZLSzZWetOB59fkoMYtY",
+     "reason": "label:company_mismatch",
+     "detail": "Guardian Asset Management (GAM)"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAADbJTcB1GKeZ4cqZLSzZWetOB59fkoMYtY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAAuwNwBYZpPWBD48XZAdmcNRInkGDPkYbE",
+     "reason": "label:company_mismatch",
+     "detail": "Guardian Asset Management (GAM)"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAAuwNwBYZpPWBD48XZAdmcNRInkGDPkYbE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAALXNt0BC8OJwHMQBUyMerXG-G5m8rR1P0M",
+     "reason": "label:company_mismatch",
+     "detail": "Guardian Asset Management"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAALXNt0BC8OJwHMQBUyMerXG-G5m8rR1P0M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAYLLiUBCOUo4ohZ1nKIn51XBoPOwIY37c8",
+     "reason": "label:company_mismatch",
+     "detail": "Guardian Asset Management Services, Inc."
+    },
+    {
+     "id": "li:guardianassetmgt.com:ACwAAAYLLiUBCOUo4ohZ1nKIn51XBoPOwIY37c8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 34.468
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:guardianassetmgt.com:ACwAAA0KhvsB2HmMCB9FOgFLgosW60EC9fluILs",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAA0KhvsB2HmMCB9FOgFLgosW60EC9fluILs -> https://www.linkedin.com/in/andrew-maloney-8a333461"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.085,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000811,
+  "total_usd": 0.0928,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0928,
+  "usd_per_person": 0.0133
+ },
+ "timings": {
+  "total_seconds": 100.335,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.149,
+   "linkedin": 46.729,
+   "website": 18.989,
+   "extract": 0.0,
+   "label": 34.468,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-guardianassetmgt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-guardianassetmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0928,
+   "by_kind": {
+    "persona_profile": 0.085,
+    "exa_company": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 19,
+    "distinct_rows": 19,
+    "batches": 1,
+    "answered": 19,
+    "retried": 0,
+    "usd": 0.000573,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "guardianassetmgt.com",
+    "record_id": "6d432b1b-bdc9-48a0-83b5-6009934eaa25",
+    "identity": {
+     "attio_name": "Guardian",
+     "site_name": "Guardian",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/guardian-asset-management-gam-",
+     "linkedin": "https://www.linkedin.com/company/guardian-",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/guardian-asset-management-gam- -> https://www.linkedin.com/company/guardian-",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 26
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "guardianassetmgt.com",
+     "old": "https://www.linkedin.com/company/guardian-asset-management-gam-",
+     "new": "https://www.linkedin.com/company/guardian-",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-guardianassetmgt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

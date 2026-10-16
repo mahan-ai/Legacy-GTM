@@ -1,0 +1,722 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-ca-mgmt-com",
+ "label": "cursor-oct16a-b2-find-ca-mgmt-com",
+ "started": "2026-10-16T16:10:59Z",
+ "ended": "2026-10-16T16:13:49Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.704
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:ca-mgmt.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/chamberlin-&-associates-llc -> https://www.linkedin.com/company/2994994"
+    },
+    {
+     "id": "pull:ca-mgmt.com:M",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "27 already returned by the first pull"
+    }
+   ],
+   "seconds": 67.216
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:ca-mgmt.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 55.896
+  },
+  {
+   "name": "extract",
+   "arrived": 47,
+   "passed": 47,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.36
+  },
+  {
+   "name": "label",
+   "arrived": 74,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "li:ca-mgmt.com:ACwAADkGV94BGSCH9sWAiQo1w58JkZS4eb8qb3I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAEGx4f4BWIAFFsRBmKnfcq7HVOY8MbyjJYs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAFBlPKIBAbBhTTHXkomOZ_xSaOVNKsSulSc",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAACa1Yt4BXl-67mIJc3WEhw4_rDPqOUagUOo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAEVKprcB7UIUjA0qHY-lNYh0ltx5BK4tdxY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAFUjTYUBEwFyM0YtocvC3YBG9OuJgT6sSxo",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAF7oABgBfURBHsN7Q-3GxCtb2tSGJpP91I4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:charlotte-warda",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:adolfo-reyes",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:ca-mgmt.com:christina-valencia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:lonna-crosta",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager/Compliance"
+    },
+    {
+     "id": "web:ca-mgmt.com:maria-montoya",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ca-mgmt.com:valeria-godoycarrillo",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ca-mgmt.com:evelyn-lugo",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:ca-mgmt.com:jadit-tejedacastro",
+     "reason": "label:not_target",
+     "detail": "New Mexico Regional Manager"
+    },
+    {
+     "id": "web:ca-mgmt.com:erika-asuncion",
+     "reason": "label:not_target",
+     "detail": "Las Vegas Regional Manager"
+    },
+    {
+     "id": "web:ca-mgmt.com:brittney-ruh",
+     "reason": "label:not_target",
+     "detail": "Southern Arizona Regional Manager"
+    },
+    {
+     "id": "web:ca-mgmt.com:alex-vonbehren",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:karen-moreno",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:hannah-meyer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:hannah-proud",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:stephanie-gittings",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:ca-mgmt.com:blake-morrison",
+     "reason": "label:not_target",
+     "detail": "Marketing Specialist"
+    },
+    {
+     "id": "web:ca-mgmt.com:kelly-rivera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:florencia-alatriste",
+     "reason": "label:not_target",
+     "detail": "Brand Coordinator"
+    },
+    {
+     "id": "web:ca-mgmt.com:cesar-rojas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:raul-sandoval",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:miguel-morales",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Supervisor"
+    },
+    {
+     "id": "web:ca-mgmt.com:luis-martinez",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Supervisor"
+    },
+    {
+     "id": "web:ca-mgmt.com:roberto-alvarado",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Supervisor"
+    },
+    {
+     "id": "web:ca-mgmt.com:pascal-johnson",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Supervisor"
+    },
+    {
+     "id": "web:ca-mgmt.com:wes-chamberlin",
+     "reason": "label:not_target",
+     "detail": "Human Resources Assistant"
+    },
+    {
+     "id": "web:ca-mgmt.com:lisa-mays",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:ca-mgmt.com:angela-hall",
+     "reason": "label:not_target",
+     "detail": "Senior Property Accountant"
+    },
+    {
+     "id": "web:ca-mgmt.com:yalili-casaas",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:ca-mgmt.com:alexandria-ruh",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:ca-mgmt.com:mishael-tarinherman",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:ca-mgmt.com:charles-stanfill",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:ca-mgmt.com:camryn-sunshine",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:ca-mgmt.com:freedom-buys",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:ca-mgmt.com:zayra-verdugo",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:ca-mgmt.com:tricia-gonzalez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:romeo-verdugo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:elizabeth-berrelleza",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:morgan-weikart",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:sierra-spratley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:eva-sklow",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:kiana-vazquez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:brenda-hernandez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ca-mgmt.com:nathan-weber",
+     "reason": "label:not_target",
+     "detail": "IT Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ca-mgmt.com:ACwAAC88in0BTxz_NLnbjhiKjmGtmNq_98-zXj8",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAC88in0BTxz_NLnbjhiKjmGtmNq_98-zXj8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAADURxPgBwNmNrrz9JaHZB6UPFizgB-6AjK0",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAADURxPgBwNmNrrz9JaHZB6UPFizgB-6AjK0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAADeG_6ABSv9PCzEh_B761ReKLgjRk1VA7Ho",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAADeG_6ABSv9PCzEh_B761ReKLgjRk1VA7Ho",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAGFR12sB_2-ZEyb7EsW8cYkLnjtxmiP6RzQ",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAGFR12sB_2-ZEyb7EsW8cYkLnjtxmiP6RzQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAB-mvZEBGsEkG2qliA7tDS3gBq8_Gev0JuI",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAB-mvZEBGsEkG2qliA7tDS3gBq8_Gev0JuI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAACCDahUBafyWDufRNL2JG-Z6VSiZEIMv60U",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAACCDahUBafyWDufRNL2JG-Z6VSiZEIMv60U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAF24C9YBelHnWOz0-8FfYP7G-0IjNwZB0vg",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAF24C9YBelHnWOz0-8FfYP7G-0IjNwZB0vg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAEsPdfwBWAhYPO9zSkYYcJ28g9soLNiXOy4",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAEsPdfwBWAhYPO9zSkYYcJ28g9soLNiXOy4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAAdY7yoBF3_gFZT8QEHq_kUWfj_lVfxN1ME",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAAdY7yoBF3_gFZT8QEHq_kUWfj_lVfxN1ME",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAADkJuMEBZ8AYZIdH53GjITucnOMqL_AkiWs",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAACV_ztMBh7wxGpnB6tAZbQxJLCQMsg7vNBA",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAACV_ztMBh7wxGpnB6tAZbQxJLCQMsg7vNBA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAADXNAQgBOg0tZOoPcZ4UvGWUiVxZWvgW1aM",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAADXNAQgBOg0tZOoPcZ4UvGWUiVxZWvgW1aM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAEoZX5AB_P__sqRfQ8NK7Qs06ZuxfbtyK_g",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAEoZX5AB_P__sqRfQ8NK7Qs06ZuxfbtyK_g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAGNu25IB6kcjvwW9-5CsPH8suTRShdMEvNc",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAGNu25IB6kcjvwW9-5CsPH8suTRShdMEvNc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAACvstNcBTF-sFkAYVUXP_C67r1VwRGzMVPk",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAACvstNcBTF-sFkAYVUXP_C67r1VwRGzMVPk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAF9l_IMB4RNS7v7gMqy_XVNOkHoA7Vbm3U8",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAF9l_IMB4RNS7v7gMqy_XVNOkHoA7Vbm3U8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAD0vd_EBJOelVGehQO8SZFJnhxMQTbQyjD4",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAD0vd_EBJOelVGehQO8SZFJnhxMQTbQyjD4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAGWOiBgBk05e1-tcgdwHfJxRIMh-7L3AYMU",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAGWOiBgBk05e1-tcgdwHfJxRIMh-7L3AYMU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAF-_7KEBF4eY2KdMkfHpXD741hmRlIDwzMU",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAAF-_7KEBF4eY2KdMkfHpXD741hmRlIDwzMU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAADgy_o8BVamEecPUjwHr1GlT__6-3svWz6M",
+     "reason": "label:company_mismatch",
+     "detail": "Chamberlin + Associates | Real Estate Management"
+    },
+    {
+     "id": "li:ca-mgmt.com:ACwAADgy_o8BVamEecPUjwHr1GlT__6-3svWz6M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:ca-mgmt.com:travis-chamberlin",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 41.116
+  },
+  {
+   "name": "merge",
+   "arrived": 24,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "web:ca-mgmt.com:jon-dixon",
+     "reason": "merge:duplicate",
+     "detail": "li:ca-mgmt.com:ACwAAC88in0BTxz_NLnbjhiKjmGtmNq_98-zXj8"
+    },
+    {
+     "id": "web:ca-mgmt.com:dave-chamberlin",
+     "reason": "merge:duplicate",
+     "detail": "li:ca-mgmt.com:ACwAADeG_6ABSv9PCzEh_B761ReKLgjRk1VA7Ho"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ca-mgmt.com:ACwAADeG_6ABSv9PCzEh_B761ReKLgjRk1VA7Ho",
+     "reason": "merge:name_variant",
+     "detail": "dave chamberlin (web:ca-mgmt.com:dave-chamberlin)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.17,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001577,
+  "total_usd": 0.1716,
+  "accounts_searched": 1,
+  "people": 22,
+  "usd_per_account": 0.1716,
+  "usd_per_person": 0.0078
+ },
+ "timings": {
+  "total_seconds": 165.293,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.704,
+   "linkedin": 67.216,
+   "website": 55.896,
+   "extract": 0.36,
+   "label": 41.116,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-ca-mgmt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-ca-mgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1716,
+   "by_kind": {
+    "persona_profile": 0.17,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 29,
+    "distinct_rows": 29,
+    "batches": 1,
+    "answered": 29,
+    "retried": 0,
+    "usd": 0.000683,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ca-mgmt.com",
+    "record_id": "e7b36677-161f-40c0-8457-502ab77287d7",
+    "identity": {
+     "attio_name": "Chamberlin & Associates, LLC",
+     "site_name": "Chamberlin & Associates, LLC",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/chamberlin-&-associates-llc",
+     "linkedin": "https://www.linkedin.com/company/2994994",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/2994994; repair: homepage https://www.linkedin.com/company/chamberlin-&-associates-llc -> https://www.linkedin.com/company/2994994",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 27
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.ca-mgmt.com/about/"
+    ],
+    "people_found": 22,
+    "people_banked": 22,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 16
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 22,
+   "banked": 22,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "ca-mgmt.com",
+     "old": "https://www.linkedin.com/company/chamberlin-&-associates-llc",
+     "new": "https://www.linkedin.com/company/2994994",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 16
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 2,
+   "linkedin": 18
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-ca-mgmt-com-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}

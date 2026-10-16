@@ -1,0 +1,589 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-rentpmi-com",
+ "label": "cursor-oct16a-b2-find-rentpmi-com",
+ "started": "2026-10-16T16:11:55Z",
+ "ended": "2026-10-16T16:13:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.162
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:rentpmi.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/rentpmi -> https://www.linkedin.com/company/property-managemnt-inc"
+    }
+   ],
+   "seconds": 26.983
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rentpmi.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:rentpmi.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 37.159
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.042
+  },
+  {
+   "name": "label",
+   "arrived": 46,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:rentpmi.com:ACwAAAJRtL8B4wNplDHWBSB3d1a8eDg6NHQxWmM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAB1mYH0B773AmaKnyO_Gd-Kxkb3ciRFz0xE",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAALkoWsBoJGMgCVhwqSj4Miu_GqTes1-rZE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAfCXJkBLF8bppi6V7JHiXpAPLUpGAbeXG0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAABpsTi8Bj4hg32mZWstsGOwzUMeDiMIam08",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAABRK2s8BmNRADpqRQB4I4_Dy1qPKJDDRy7Y",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Corporate Controller"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAACnFc8IBJ7z9LZUwIY9WpsASPza4Q93kZ5Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAA_imQwBp3iLYj3nO8c4R0ypFk_iUQ42H5U",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAACR4RHUBLAWYeJQmbeaUghr0lzFRGJ1ss6s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAFNe4eQBP8X3iabWDeuz7d_oqg3MtyHQS6g",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAACH2KcYBymu9taUd0jCSFdyaKoNYm2ENCrA",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAUH1tMBF27I5zYwDHUul5sIb-AJQhGM1nI",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAA_aQfABXLGnNdx-Co4hDUS_6cT-tINzkMU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAhjF1EBiVS7xKvGzUTmGplbL-hnsbf3oPA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAABZG7P8BgMWZ3u3mAwiqyh-5y6G7DZSZ4Fk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAHRl4QB8Vkk082KyTCZsJG9Zv2scbtJLCo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAUdgc8BZTc4Hlct6LzSnLLVDXP2mkmZGsE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAFG3lBMBbZ1OEvwM_Q91yS6uLnYamnaVg8w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAjOywUB-i89wGILIhaMViKKA3TT-Zu15uw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAABZeLkcBPsqQ-AXzaDufL1_GszS1KfXwUfQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAzN9UkB_fuloc6H16Pdyhnuk6B-xwFcPvM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAACmkg8B3wG2WGF1OLeuARFgm7eWEK5LIp8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAA36IWIBfxrl-JdSuK8a8DzsxGxwtSo6o1Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentpmi.com:duane-drozdowski",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Division Manager - Residential Certified Property Manager\u00ae"
+    },
+    {
+     "id": "web:rentpmi.com:traci-bitting",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentpmi.com:michelle-cooper",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentpmi.com:kristen-dzvonyicsak",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentpmi.com:christal-martin",
+     "reason": "label:not_target",
+     "detail": "Senior Manager, Residential Certified Property Manager\u00ae Certified Credit Compliance Professional\u00ae Certified Occupancy Specialist\u00ae Spectrum Shining S.T.A.R.\u00ae"
+    },
+    {
+     "id": "web:rentpmi.com:kelly-morrison",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentpmi.com:toni-stockdale",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentpmi.com:breanna-mccoy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentpmi.com:heather-nelsonconfer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentpmi.com:matt-fidler",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentpmi.com:ryan-biller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentpmi.com:angelica-haverstock",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentpmi.com:ACwAACP3ayEBH5Abear85yWo8pcOkNO7RGRzCGo",
+     "reason": "label:company_mismatch",
+     "detail": "Property Management, Inc."
+    },
+    {
+     "id": "li:rentpmi.com:ACwAACP3ayEBH5Abear85yWo8pcOkNO7RGRzCGo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAABIP9wgBcaTVeokcpf48NlC3cxs4-uTNK00",
+     "reason": "label:company_mismatch",
+     "detail": "Property Management, Inc."
+    },
+    {
+     "id": "li:rentpmi.com:ACwAABIP9wgBcaTVeokcpf48NlC3cxs4-uTNK00",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAD6x-28BXFWbn8tlOSEKSjy6X7Y5c5tCi1o",
+     "reason": "label:company_mismatch",
+     "detail": "Property Management, Inc."
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAD6x-28BXFWbn8tlOSEKSjy6X7Y5c5tCi1o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAkFkdgBd6jInIq7F1s38tdYpUL1N7BhaA0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAACoT7gABA4CZQgVjYnBB6xcLY91vMMjBWLc",
+     "reason": "label:company_mismatch",
+     "detail": "Property Management, Inc."
+    },
+    {
+     "id": "li:rentpmi.com:ACwAACoT7gABA4CZQgVjYnBB6xcLY91vMMjBWLc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAA_imQwBp3iLYj3nO8c4R0ypFk_iUQ42H5U",
+     "reason": "label:company_mismatch",
+     "detail": "Property Management, Inc."
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAFp3Pk4B04RQFbZ-Jet37MDO0ekumL0NJgI",
+     "reason": "label:company_mismatch",
+     "detail": "Property Management, Inc."
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAFp3Pk4B04RQFbZ-Jet37MDO0ekumL0NJgI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAFpD8p4Bjw5mc27K7j8gT4_lxLG81cE-MQo",
+     "reason": "label:company_mismatch",
+     "detail": "Property Management, Inc."
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAFpD8p4Bjw5mc27K7j8gT4_lxLG81cE-MQo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAF5_MAEBzT0YbNQ1HefQCQ8CKWhGcrK9_Fg",
+     "reason": "label:company_mismatch",
+     "detail": "Property Management, Inc."
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAF5_MAEBzT0YbNQ1HefQCQ8CKWhGcrK9_Fg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAA_aQfABXLGnNdx-Co4hDUS_6cT-tINzkMU",
+     "reason": "label:company_mismatch",
+     "detail": "T&B Washington, T&B Idaho"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAhjF1EBiVS7xKvGzUTmGplbL-hnsbf3oPA",
+     "reason": "label:company_mismatch",
+     "detail": "Catalyst Coaching"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAJIBjEBJ32recQ8Hs_GQg8HmWuSn-4tJag",
+     "reason": "label:company_mismatch",
+     "detail": "property managemnt"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAJIBjEBJ32recQ8Hs_GQg8HmWuSn-4tJag",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAHRl4QB8Vkk082KyTCZsJG9Zv2scbtJLCo",
+     "reason": "label:company_mismatch",
+     "detail": "Baystate property managemnt"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAUdgc8BZTc4Hlct6LzSnLLVDXP2mkmZGsE",
+     "reason": "label:company_mismatch",
+     "detail": "Cooper Managemnt"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAFG3lBMBbZ1OEvwM_Q91yS6uLnYamnaVg8w",
+     "reason": "label:company_mismatch",
+     "detail": "E Managemnt"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAAjOywUB-i89wGILIhaMViKKA3TT-Zu15uw",
+     "reason": "label:company_mismatch",
+     "detail": "SB MANAGEMNT"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAABZeLkcBPsqQ-AXzaDufL1_GszS1KfXwUfQ",
+     "reason": "label:company_mismatch",
+     "detail": "AC Managemnt Property"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAACmkg8B3wG2WGF1OLeuARFgm7eWEK5LIp8",
+     "reason": "label:company_mismatch",
+     "detail": "Bruce managemnt"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAAA36IWIBfxrl-JdSuK8a8DzsxGxwtSo6o1Y",
+     "reason": "label:company_mismatch",
+     "detail": "Estero Property Managemnt Inc"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAABfOLPQBm46Xg9sAniabV9W_wPXwvo7Cvxw",
+     "reason": "label:company_mismatch",
+     "detail": "Property Managemnt Inc"
+    },
+    {
+     "id": "li:rentpmi.com:ACwAABfOLPQBm46Xg9sAniabV9W_wPXwvo7Cvxw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:rentpmi.com:eric-kunkle",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 52.514
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:rentpmi.com:eric-kunkle",
+     "reason": "merge:duplicate",
+     "detail": "li:rentpmi.com:ACwAABIP9wgBcaTVeokcpf48NlC3cxs4-uTNK00"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentpmi.com:ACwAABIP9wgBcaTVeokcpf48NlC3cxs4-uTNK00",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABIP9wgBcaTVeokcpf48NlC3cxs4-uTNK00 -> https://www.linkedin.com/in/erickunkle"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1225,
+  "exa_usd": 0.014,
+  "llm_usd": 0.001508,
+  "total_usd": 0.138,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.138,
+  "usd_per_person": 0.0138
+ },
+ "timings": {
+  "total_seconds": 116.86,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.162,
+   "linkedin": 26.983,
+   "website": 37.159,
+   "extract": 0.042,
+   "label": 52.514,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-rentpmi-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-rentpmi-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.138,
+   "by_kind": {
+    "persona_profile": 0.1225,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0008
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 35,
+    "distinct_rows": 35,
+    "batches": 1,
+    "answered": 35,
+    "retried": 0,
+    "usd": 0.000796,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rentpmi.com",
+    "record_id": "4d7235fb-ff95-44f6-a6a1-18bfcb086744",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rentpmi",
+     "linkedin": "https://www.linkedin.com/company/property-managemnt-inc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'rentpmi'; the company page rentpmi does (homepage not read: 403); repair: exa https://www.linkedin.com/company/rentpmi -> https://www.linkedin.com/company/property-managemnt-inc",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 33
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rentpmi.com/about-leadership"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "rentpmi.com",
+     "old": "https://www.linkedin.com/company/rentpmi",
+     "new": "https://www.linkedin.com/company/property-managemnt-inc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 9,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-rentpmi-com-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}

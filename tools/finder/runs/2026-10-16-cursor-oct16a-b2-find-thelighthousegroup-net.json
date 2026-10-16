@@ -1,0 +1,357 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-thelighthousegroup-net",
+ "label": "cursor-oct16a-b2-find-thelighthousegroup-net",
+ "started": "2026-10-16T16:11:12Z",
+ "ended": "2026-10-16T16:12:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.219
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:thelighthousegroup.net:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 15.41
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:thelighthousegroup.net",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:thelighthousegroup.net",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:thelighthousegroup.net",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 19.352
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:thelighthousegroup.net:ACwAAAB4xoEBgrflHg5wLYsgqmckpOmrooefIK0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAACldxEB0Ws2qnIWu31_W5d3Tfb5lLF_w1E",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAAG43OMBJlcQRZJ9Ccy7nXWzsIiw4-KqB8Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAABXK9MkBivCnvhi2x071ZwLxT75cfoVuYKc",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAACCPhmEB0TYkJbB8-YR100T4sDS2H2k4_No",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thelighthousegroup.net:ACwAAAAYRvABoRsh6kV99seg0S3IGo1kyoAUyKA",
+     "reason": "label:company_mismatch",
+     "detail": "The Lighthouse Group"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAAAYRvABoRsh6kV99seg0S3IGo1kyoAUyKA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAADzEuwB90dy0_rA8T7lRlr0tDTbQIcr1xg",
+     "reason": "label:company_mismatch",
+     "detail": "The Lighthouse Group"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAADzEuwB90dy0_rA8T7lRlr0tDTbQIcr1xg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAAB4xoEBgrflHg5wLYsgqmckpOmrooefIK0",
+     "reason": "label:company_mismatch",
+     "detail": "Well Beyond Academics, Inc."
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAACldxEB0Ws2qnIWu31_W5d3Tfb5lLF_w1E",
+     "reason": "label:company_mismatch",
+     "detail": "Strive Forward, LLC"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAAWuxUIBXLi1dVEkgJp2lacWkd7CFgkhgJA",
+     "reason": "label:company_mismatch",
+     "detail": "The Lighthouse Group LLC "
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAAWuxUIBXLi1dVEkgJp2lacWkd7CFgkhgJA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAABj72IoBL9k3UA0vb6v2MYYrjyaF7yNgobA",
+     "reason": "label:company_mismatch",
+     "detail": "The Lighthouse Group Ltd. "
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAABj72IoBL9k3UA0vb6v2MYYrjyaF7yNgobA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAALyU8kBi50OEXxGobkUWU7Qo6XCuHt6R3s",
+     "reason": "label:company_mismatch",
+     "detail": "THE LIGHTHOUSE GROUP"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAALyU8kBi50OEXxGobkUWU7Qo6XCuHt6R3s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAB40dDABBrOfuZhcjMLsy2vko5ufh37r3SM",
+     "reason": "label:company_mismatch",
+     "detail": "The Lighthouse Group"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAB40dDABBrOfuZhcjMLsy2vko5ufh37r3SM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAALoOG8BD4386cbdQIfWKp86XzfWEw59gCI",
+     "reason": "label:company_mismatch",
+     "detail": "The Lighthouse Group"
+    },
+    {
+     "id": "li:thelighthousegroup.net:ACwAAALoOG8BD4386cbdQIfWKp86XzfWEw59gCI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.305
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:thelighthousegroup.net:ACwAAB40dDABBrOfuZhcjMLsy2vko5ufh37r3SM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAB40dDABBrOfuZhcjMLsy2vko5ufh37r3SM -> https://www.linkedin.com/in/gary-leshgold-580864121"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.014,
+  "llm_usd": 0.00064,
+  "total_usd": 0.0646,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0646,
+  "usd_per_person": 0.0092
+ },
+ "timings": {
+  "total_seconds": 59.286,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.219,
+   "linkedin": 15.41,
+   "website": 19.352,
+   "extract": 0.0,
+   "label": 24.305,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-thelighthousegroup-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-thelighthousegroup-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0646,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000404,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "thelighthousegroup.net",
+    "record_id": "fb18a271-de40-4d59-a0fd-8373c47bcca5",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-lighthouse-group-lhg",
+     "linkedin": "https://www.linkedin.com/company/the-lighthouse-group-lhg",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'thelighthousegroup'; the company page the-lighthouse-group-lhg does (homepage not read: 403); repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7
+  },
+  "found_via_counts": {
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-thelighthousegroup-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

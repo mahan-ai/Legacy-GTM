@@ -1,0 +1,332 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-cilker-com",
+ "label": "cursor-oct16a-b1-find-cilker-com",
+ "started": "2026-10-16T16:09:43Z",
+ "ended": "2026-10-16T16:10:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.257
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.734
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.518
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:cilker.com:0",
+     "reason": "extract:site_email",
+     "detail": "ksmith@cilker.com"
+    },
+    {
+     "id": "xr:cilker.com:1",
+     "reason": "extract:site_email",
+     "detail": "sseidel@cilker.com"
+    }
+   ],
+   "seconds": 0.023
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:cilker.com:ACwAAAd-BHEBlHq9kFO-a7XW76SthUPgaQ-iVRI",
+     "reason": "label:board_or_advisor",
+     "detail": "Board Member COMC"
+    },
+    {
+     "id": "li:cilker.com:ACwAAACz_u0BbUjNlXDD3mDu8Wc2xGJWUijeBVo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cilker.com:ACwAAAd4pjgBa_OQaQIZFICrsqpbMYM6700CoW8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cilker.com:mary-egan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cilker.com:hang-vu",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cilker.com:marissa-lozano",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Office Coordinator"
+    },
+    {
+     "id": "web:cilker.com:justin-warner",
+     "reason": "label:board_or_advisor",
+     "detail": "Board Member"
+    },
+    {
+     "id": "web:cilker.com:colby-miller",
+     "reason": "label:board_or_advisor",
+     "detail": "Board Member"
+    },
+    {
+     "id": "web:cilker.com:tony-perino",
+     "reason": "label:board_or_advisor",
+     "detail": "Board Member"
+    },
+    {
+     "id": "web:cilker.com:charlie-oconnell",
+     "reason": "label:board_or_advisor",
+     "detail": "Board Member"
+    },
+    {
+     "id": "web:cilker.com:daniel-linsenbardt",
+     "reason": "label:board_or_advisor",
+     "detail": "Board Member"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cilker.com:ACwAAACz_u0BbUjNlXDD3mDu8Wc2xGJWUijeBVo",
+     "reason": "label:company_mismatch",
+     "detail": "Thinking Factory GmbH"
+    },
+    {
+     "id": "li:cilker.com:ACwAAAPmLR0BPm9YlAQPgDIib34unZuJmElQF4I",
+     "reason": "label:company_mismatch",
+     "detail": "Cilker Orchards Management Corp."
+    },
+    {
+     "id": "li:cilker.com:ACwAAAPmLR0BPm9YlAQPgDIib34unZuJmElQF4I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cilker.com:ACwAAAKLHDUBYSx26_3Hw2zI1I6ZhraRMRkIXdA",
+     "reason": "label:company_mismatch",
+     "detail": "Cilker Orchards"
+    },
+    {
+     "id": "li:cilker.com:ACwAAAKLHDUBYSx26_3Hw2zI1I6ZhraRMRkIXdA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 25.658
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:cilker.com:keyston-smith",
+     "reason": "merge:duplicate",
+     "detail": "li:cilker.com:ACwAAAEK3KwBhiI7V0LlGtbusYjDtdsrsTTLCYc"
+    },
+    {
+     "id": "web:cilker.com:shaun-seidel",
+     "reason": "merge:duplicate",
+     "detail": "li:cilker.com:ACwAAAPmLR0BPm9YlAQPgDIib34unZuJmElQF4I"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cilker.com:ACwAAAEK3KwBhiI7V0LlGtbusYjDtdsrsTTLCYc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAEK3KwBhiI7V0LlGtbusYjDtdsrsTTLCYc -> https://www.linkedin.com/in/keyston-smith-ba4a345"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000969,
+  "total_usd": 0.036,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.036,
+  "usd_per_person": 0.012
+ },
+ "timings": {
+  "total_seconds": 71.19,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.257,
+   "linkedin": 10.734,
+   "website": 34.518,
+   "extract": 0.023,
+   "label": 25.658,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-cilker-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-cilker-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-cilker-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.036,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000368,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cilker.com",
+    "record_id": "8fda4258-5b96-4dcd-8c88-cce6fa3d5088",
+    "identity": {
+     "attio_name": "Cilker",
+     "site_name": "Cilker",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cilker",
+     "linkedin": "https://www.linkedin.com/company/cilker",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.cilker.com/team"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-cilker-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

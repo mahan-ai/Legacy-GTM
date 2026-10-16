@@ -1,0 +1,285 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-hrcproperties-com",
+ "label": "cursor-oct16a-b1-find-hrcproperties-com",
+ "started": "2026-10-16T16:10:49Z",
+ "ended": "2026-10-16T16:12:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.983
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:hrcproperties.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 15.731
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:hrcproperties.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:hrcproperties.com",
+     "reason": "website:redirected",
+     "detail": "housing-hrc.com"
+    }
+   ],
+   "seconds": 18.527
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:hrcproperties.com:ACwAAAJp8jMBw3hw6QYl7jjjfoVTQQOhB1tKMkA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hrcproperties.com:ACwAAAJNyHoBS4W0i90_ouKV2O0ouv7h-Az4Cb0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hrcproperties.com:ACwAABrjfuwB03NrjcwJpDS7O61K1m75gkv0L-s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:hrcproperties.com:ACwAAAG_AkMB9l4Z-H6b2wHWDNK8bH4iP_pA070",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hrcproperties.com:ACwAAAJp8jMBw3hw6QYl7jjjfoVTQQOhB1tKMkA",
+     "reason": "label:company_mismatch",
+     "detail": "Inclusive Housing Resources"
+    },
+    {
+     "id": "li:hrcproperties.com:ACwAACh_Lc4Be66QXY-laekk2tPeBoTm1S4Gid4",
+     "reason": "label:company_mismatch",
+     "detail": "Housing Resource Corporation"
+    },
+    {
+     "id": "li:hrcproperties.com:ACwAACh_Lc4Be66QXY-laekk2tPeBoTm1S4Gid4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hrcproperties.com:ACwAAAJNyHoBS4W0i90_ouKV2O0ouv7h-Az4Cb0",
+     "reason": "label:company_mismatch",
+     "detail": "Housing and Education Resource Development"
+    },
+    {
+     "id": "li:hrcproperties.com:ACwAAAG_AkMB9l4Z-H6b2wHWDNK8bH4iP_pA070",
+     "reason": "label:company_mismatch",
+     "detail": "Corporate Housing Resource, Inc."
+    }
+   ],
+   "seconds": 35.231
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000505,
+  "total_usd": 0.04,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.04,
+  "usd_per_person": 0.04
+ },
+ "timings": {
+  "total_seconds": 70.472,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.983,
+   "linkedin": 15.731,
+   "website": 18.527,
+   "extract": 0.0,
+   "label": 35.231,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-hrcproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-hrcproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.04,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "exa_company": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000391,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hrcproperties.com",
+    "record_id": "fea35868-8851-4004-96ac-b3d0e49d9668",
+    "identity": {
+     "attio_name": "Housing Resource Corp",
+     "site_name": "Housing Resource Corp",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/housing-resource-corporation",
+     "linkedin": "https://www.linkedin.com/company/housing-resource-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-hrcproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,411 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-goldberg-realty-com",
+ "label": "cursor-oct16a-b2-find-goldberg-realty-com",
+ "started": "2026-10-16T16:10:59Z",
+ "ended": "2026-10-16T16:12:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.506
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:goldberg-realty.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 21.811
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:goldberg-realty.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:goldberg-realty.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:goldberg-realty.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 18.147
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:goldberg-realty.com:ACwAABfOLPQBm46Xg9sAniabV9W_wPXwvo7Cvxw",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAGETDasBinsWKUuxQBjqH_hIfusRVphoSF8",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAABXF4SMBM9vNLQAgZw5fEvytysKrTDpiaVA",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:goldberg-realty.com:ACwAABMcfJkBA8vEAbMRWZETHJUl8b_UL7PJX5w",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Realty Associates"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAABMcfJkBA8vEAbMRWZETHJUl8b_UL7PJX5w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAADKyL8cBwe2ywMJ0aTq4nOVlXv0pkQQDUTI",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Realty Associates"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAADKyL8cBwe2ywMJ0aTq4nOVlXv0pkQQDUTI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAACCop04BBH2HQ4moBohy-SqlFTCjl1Nl7wE",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Realty Associates"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAACCop04BBH2HQ4moBohy-SqlFTCjl1Nl7wE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAAPy5ZMBBrALzyyWN_xWUUvA9Lke6oW7WJ0",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Realty Associates"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAAPy5ZMBBrALzyyWN_xWUUvA9Lke6oW7WJ0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAADiH8e4BkM1EGOftAkpssmAr0TeOQv-3w-I",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Realty Associates"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAADiH8e4BkM1EGOftAkpssmAr0TeOQv-3w-I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAACFjO88B8Mtc6iapk4CczBN-1SRyxHK3OxM",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Realty Associates"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAACFjO88B8Mtc6iapk4CczBN-1SRyxHK3OxM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAD5lYAoBhU18RZRSueefrO8HvVj31pQOmZ0",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Realty Associates"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAD5lYAoBhU18RZRSueefrO8HvVj31pQOmZ0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAANVF1IB-nuDccfYlO0HSSXsGFXflxAyRrY",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Realty Assosciates"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAANVF1IB-nuDccfYlO0HSSXsGFXflxAyRrY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAC_3YiUBwkMv4vp9-oKlcG7SGe58XlGD7u8",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Realty Associates"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAC_3YiUBwkMv4vp9-oKlcG7SGe58XlGD7u8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAABY8Rq8BSGFYhIX_IW_h_3GT8YnfhV4V0xw",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Realty Associates"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAABY8Rq8BSGFYhIX_IW_h_3GT8YnfhV4V0xw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAAOcLIsBMdfoUBt6uqE0yYl8gzdNkUj9YIw",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Realty Associates"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAAOcLIsBMdfoUBt6uqE0yYl8gzdNkUj9YIw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAAl2XIMBkEtyz4LrBLPGgGTSWTNQYBY9RR4",
+     "reason": "label:company_mismatch",
+     "detail": "Goldberg Realty Associates"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAAl2XIMBkEtyz4LrBLPGgGTSWTNQYBY9RR4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAAM9rKwBTeAfinwVyxRN0VnXKn9DKoTpoNk",
+     "reason": "label:company_mismatch",
+     "detail": "GOLDBERG REALTY ASSOCIATES"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAAM9rKwBTeAfinwVyxRN0VnXKn9DKoTpoNk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAAg7Q80BfKbkk1uCopmK9i0r3aF5VBpv96U",
+     "reason": "label:company_mismatch",
+     "detail": "GOLDBERG REALTY ASSOCIATES"
+    },
+    {
+     "id": "li:goldberg-realty.com:ACwAAAg7Q80BfKbkk1uCopmK9i0r3aF5VBpv96U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.045
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:goldberg-realty.com:ACwAABMcfJkBA8vEAbMRWZETHJUl8b_UL7PJX5w",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABMcfJkBA8vEAbMRWZETHJUl8b_UL7PJX5w -> https://www.linkedin.com/in/bryan-hallberg-cpa-1094688b"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0625,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000451,
+  "total_usd": 0.077,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.077,
+  "usd_per_person": 0.0055
+ },
+ "timings": {
+  "total_seconds": 59.51,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.506,
+   "linkedin": 21.811,
+   "website": 18.147,
+   "extract": 0.0,
+   "label": 18.045,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-goldberg-realty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-goldberg-realty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.077,
+   "by_kind": {
+    "persona_profile": 0.0625,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000344,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "goldberg-realty.com",
+    "record_id": "e034e364-1d71-4c56-8613-40523f21abae",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/goldberg-realty-associates",
+     "linkedin": "https://www.linkedin.com/company/goldberg-realty-associates",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'goldbergrealty'; the company page goldberg-realty-associates does (homepage not read: 403); repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 2,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 2,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin": 14
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-goldberg-realty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

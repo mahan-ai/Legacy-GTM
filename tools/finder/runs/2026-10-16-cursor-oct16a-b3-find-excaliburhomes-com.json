@@ -1,0 +1,448 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-find-excaliburhomes-com",
+ "label": "cursor-oct16a-b3-find-excaliburhomes-com",
+ "started": "2026-10-16T16:12:58Z",
+ "ended": "2026-10-16T16:14:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.349
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:excaliburhomes.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 19.346
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:excaliburhomes.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 52.001
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:excaliburhomes.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Mary / CFO"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:excaliburhomes.com:ACwAAD6gaUgBq5oJS0G25DMCujn69mWCyXtTMYc",
+     "reason": "label:not_target",
+     "detail": "Home Inspector"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAAGxH-kB9y1PGSawLKrigxWydBeFW6y2yeQ",
+     "reason": "label:not_target",
+     "detail": "Marketing/Communications Director"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAEkMPnMBCHJCjjEAGnYYOEpgK9EBk_unsHE",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAECFy-AB3tilauci-jMuAyCGoaZzwJ3OIbw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAASmY5cBS9awN8f7Z0xSluiWeQLskVg4FFg",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAARNgdYBxYmJHUNirySpTO1OzJ-xcGOTFjg",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAABjs40BGISPyJO-ZAiiEo7ZZgTtC5YpomI",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:excaliburhomes.com:ACwAAAQCDU0B4XdIaYRfwhTtATfMgZ9MgqMM20s",
+     "reason": "label:company_mismatch",
+     "detail": "Excalibur Homes"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAAQCDU0B4XdIaYRfwhTtATfMgZ9MgqMM20s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAEuZU0oB_nJ8U81KTFZQE5ut0SKikymC4-E",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAC0g7XEBNV6mv8tqFY9xxhSLzGvU6nVh7cg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAABaQ9tEB-X2MkTO6C7Esp-D73iyHzlDg8GI",
+     "reason": "label:company_mismatch",
+     "detail": "Excalibur Home Care LLC"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAABaQ9tEB-X2MkTO6C7Esp-D73iyHzlDg8GI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAAro3zMB7CUXAWNm3JczavNuK4J0UaQk_T4",
+     "reason": "label:company_mismatch",
+     "detail": "Excalibur Home Management, LLC"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAAro3zMB7CUXAWNm3JczavNuK4J0UaQk_T4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAEhT7dABvttkPvfyXhqQ_shvRjGA6De_Adk",
+     "reason": "label:company_mismatch",
+     "detail": "Excalibur Homes"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAEhT7dABvttkPvfyXhqQ_shvRjGA6De_Adk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAA4xNjkB1Vs5wixdJitprmjSdCJNHmW7zIE",
+     "reason": "label:company_mismatch",
+     "detail": "Excalibur Home Services"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAA4xNjkB1Vs5wixdJitprmjSdCJNHmW7zIE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAD_9QKABqamr5KgogGvt0RsVISGx14IoEMk",
+     "reason": "label:company_mismatch",
+     "detail": "Excalibur Homes"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAD_9QKABqamr5KgogGvt0RsVISGx14IoEMk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAAa6LgcBEGieLOlnmfWhLes3uIW_lcXHLyM",
+     "reason": "label:company_mismatch",
+     "detail": "Excalibur Home Management"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAAa6LgcBEGieLOlnmfWhLes3uIW_lcXHLyM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAABeE7j4BIEfVSOfGUpI2L5RZ6rkBN9J41rc",
+     "reason": "label:company_mismatch",
+     "detail": "Excalibur Homes, LLC"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAABeE7j4BIEfVSOfGUpI2L5RZ6rkBN9J41rc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAEkMPnMBCHJCjjEAGnYYOEpgK9EBk_unsHE",
+     "reason": "label:company_mismatch",
+     "detail": "Self-employed"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAADo-3vcBeTPteUwuPLPgDEePKOHiMNWzrvQ",
+     "reason": "label:company_mismatch",
+     "detail": "Excalibur Homes"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAADo-3vcBeTPteUwuPLPgDEePKOHiMNWzrvQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAASmY5cBS9awN8f7Z0xSluiWeQLskVg4FFg",
+     "reason": "label:company_mismatch",
+     "detail": "Excalibur Home Instpections"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAFf8j-YB9wwVVRwUTp7osBCx-OgZelSjKyI",
+     "reason": "label:company_mismatch",
+     "detail": "Excalibur Homes"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAFf8j-YB9wwVVRwUTp7osBCx-OgZelSjKyI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAAfuDJUBnIVMJBA1tGV_0NpyUUSnyxVITTA",
+     "reason": "label:company_mismatch",
+     "detail": "Excalibur Homes, LLC"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAAfuDJUBnIVMJBA1tGV_0NpyUUSnyxVITTA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 33.383
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:excaliburhomes.com:ACwAAAa6LgcBEGieLOlnmfWhLes3uIW_lcXHLyM",
+     "reason": "merge:duplicate",
+     "detail": "li:excaliburhomes.com:ACwAAD_9QKABqamr5KgogGvt0RsVISGx14IoEMk"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAABeE7j4BIEfVSOfGUpI2L5RZ6rkBN9J41rc",
+     "reason": "merge:duplicate",
+     "detail": "li:excaliburhomes.com:ACwAAD_9QKABqamr5KgogGvt0RsVISGx14IoEMk"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAAfuDJUBnIVMJBA1tGV_0NpyUUSnyxVITTA",
+     "reason": "merge:duplicate",
+     "detail": "li:excaliburhomes.com:ACwAAD_9QKABqamr5KgogGvt0RsVISGx14IoEMk"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:excaliburhomes.com:ACwAAAa6LgcBEGieLOlnmfWhLes3uIW_lcXHLyM",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:excaliburhomes.com:ACwAAD_9QKABqamr5KgogGvt0RsVISGx14IoEMk"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAABeE7j4BIEfVSOfGUpI2L5RZ6rkBN9J41rc",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:excaliburhomes.com:ACwAAD_9QKABqamr5KgogGvt0RsVISGx14IoEMk"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAAfuDJUBnIVMJBA1tGV_0NpyUUSnyxVITTA",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:excaliburhomes.com:ACwAAD_9QKABqamr5KgogGvt0RsVISGx14IoEMk"
+    },
+    {
+     "id": "li:excaliburhomes.com:ACwAAAQCDU0B4XdIaYRfwhTtATfMgZ9MgqMM20s",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAQCDU0B4XdIaYRfwhTtATfMgZ9MgqMM20s -> https://www.linkedin.com/in/mike-nelson-1520366"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001262,
+  "total_usd": 0.0783,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0783,
+  "usd_per_person": 0.0078
+ },
+ "timings": {
+  "total_seconds": 105.086,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.349,
+   "linkedin": 19.346,
+   "website": 52.001,
+   "extract": 0.006,
+   "label": 33.383,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-excaliburhomes-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-excaliburhomes-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0783,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "exa_company": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000501,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "excaliburhomes.com",
+    "record_id": "b87ab11b-be31-4e50-addb-b9fa2ce5bcde",
+    "identity": {
+     "attio_name": "Excalibur",
+     "site_name": "Excalibur",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/excalibur-home",
+     "linkedin": "https://www.linkedin.com/company/excalibur-home",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 20
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-excaliburhomes-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

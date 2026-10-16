@@ -1,0 +1,358 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-structureproperties-com",
+ "label": "cursor-oct16a-b1-find-structureproperties-com",
+ "started": "2026-10-16T16:10:32Z",
+ "ended": "2026-10-16T16:12:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.509
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.345
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:structureproperties.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 30.91
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.06
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "li:structureproperties.com:ACwAACCQ7M8Bs1Zeth-SMfZ2lia88rUcC9l4tVg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAAGOp5DcB0s-ghMhf927QiQXZHJAJYu8Cm4s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAADO3EHIBglOHwmMl2f7cEAIEepT3fITFKzU",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAADMF0zMByr3RkaaAO6uFjgS4zJ-Ab_w6M8o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAABsaDRwBjLNifkpgD1rADZxHoHiwjSyLh38",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAAB6xhuIBujI8mXngx8qc-5nEdaTY9TqfGBw",
+     "reason": "label:not_target",
+     "detail": "Vice President Finance"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAAAtavmYBASzOVxy_waOFmf8rNdm598z077k",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAAC2GdT8BJuvV_AvyZaMZNH10ju7sRoV990s",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAAE3-3agBMWD8dBNPpViSMOhcVtXnQiKraZI",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAAAboXe4BHtxXnHNdsEZaUXnkSdQaCzZDgcM",
+     "reason": "label:board_or_advisor",
+     "detail": "Advisor"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAAEirVB0BKADgf8qXnbqyJUB8Um2E1P3yzh0",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAAFvVlg0Bbs8k8e_ED2MIt-hwI1mD4SgVriE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:structureproperties.com:parker-jellison",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:structureproperties.com:ACwAAAAsb_8BdDNUwhR-L8QuQb9vXln0XQuROiI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAAEPoFJ4B5xSC6AZmU83znojgNn8eSMFNyd8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAACzuYYoBzewj8FXRkDfObQ-GH0aDKJp7vmY",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAAEOpB-4BLUMDB2WS3qEGhxP_pFjXx3Gd3EE",
+     "reason": "label:company_mismatch",
+     "detail": "Structure Properties (we're hiring!)"
+    },
+    {
+     "id": "li:structureproperties.com:ACwAAEOpB-4BLUMDB2WS3qEGhxP_pFjXx3Gd3EE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.151
+  },
+  {
+   "name": "merge",
+   "arrived": 23,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "web:structureproperties.com:melissa-franklin",
+     "reason": "merge:duplicate",
+     "detail": "li:structureproperties.com:ACwAAAPY-tYBYnw4RT_1E9qEDnYoNDyuNBtLbvQ"
+    },
+    {
+     "id": "web:structureproperties.com:corey-eckert",
+     "reason": "merge:duplicate",
+     "detail": "li:structureproperties.com:ACwAAEPoFJ4B5xSC6AZmU83znojgNn8eSMFNyd8"
+    },
+    {
+     "id": "web:structureproperties.com:keaton-harris",
+     "reason": "merge:duplicate",
+     "detail": "li:structureproperties.com:ACwAAC5POF4BD05nDwGbXwKfA_Rz3Mi6VB1cDxU"
+    },
+    {
+     "id": "web:structureproperties.com:lauren-jones",
+     "reason": "merge:duplicate",
+     "detail": "li:structureproperties.com:ACwAABHuJjwBUewh9oiYbOQUCDpUYTubKnH6pDI"
+    },
+    {
+     "id": "web:structureproperties.com:jeff-jurow",
+     "reason": "merge:duplicate",
+     "detail": "li:structureproperties.com:ACwAAFj9f3gB3aIUPGosgODPRXV_XpLzYhE0mZQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:structureproperties.com:ACwAAEPoFJ4B5xSC6AZmU83znojgNn8eSMFNyd8",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of leasing"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.095,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000834,
+  "total_usd": 0.0958,
+  "accounts_searched": 1,
+  "people": 18,
+  "usd_per_account": 0.0958,
+  "usd_per_person": 0.0053
+ },
+ "timings": {
+  "total_seconds": 85.976,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.509,
+   "linkedin": 33.345,
+   "website": 30.91,
+   "extract": 0.06,
+   "label": 21.151,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-structureproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-structureproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0958,
+   "by_kind": {
+    "persona_profile": 0.095,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000327,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "structureproperties.com",
+    "record_id": "f9f82e77-1379-4e47-9658-c71c00f17af6",
+    "identity": {
+     "attio_name": "Structure Properties",
+     "site_name": "Structure Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/structure-properties",
+     "linkedin": "https://www.linkedin.com/company/structure-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 30
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://structureproperties.com/about-us/"
+    ],
+    "people_found": 18,
+    "people_banked": 18,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 18,
+   "banked": 18,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of operations": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin, website": 5,
+   "linkedin": 13
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-structureproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

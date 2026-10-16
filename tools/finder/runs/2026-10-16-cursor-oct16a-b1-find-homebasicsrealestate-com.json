@@ -1,0 +1,263 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-homebasicsrealestate-com",
+ "label": "cursor-oct16a-b1-find-homebasicsrealestate-com",
+ "started": "2026-10-16T16:10:39Z",
+ "ended": "2026-10-16T16:11:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.503
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:homebasicsrealestate.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/homebasicsrealestate)"
+    }
+   ],
+   "seconds": 19.204
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:homebasicsrealestate.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 24.293
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:homebasicsrealestate.com:ACwAAAOc480BK-aqA2lqgOoQPBXsLwrebBqtGjE",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:homebasicsrealestate.com:jared-schauers",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:homebasicsrealestate.com:ACwAAAD1JDcBTg_2JFsiXXbi1rsIWjMDgl6bu5w",
+     "reason": "label:company_mismatch",
+     "detail": "Home Basics Real Estate"
+    },
+    {
+     "id": "li:homebasicsrealestate.com:ACwAAAD1JDcBTg_2JFsiXXbi1rsIWjMDgl6bu5w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 3.439
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:homebasicsrealestate.com:ACwAAAD1JDcBTg_2JFsiXXbi1rsIWjMDgl6bu5w",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAD1JDcBTg_2JFsiXXbi1rsIWjMDgl6bu5w -> https://www.linkedin.com/in/jared-schauers-2734695"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000298,
+  "total_usd": 0.0393,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0393,
+  "usd_per_person": 0.0393
+ },
+ "timings": {
+  "total_seconds": 47.44,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.503,
+   "linkedin": 19.204,
+   "website": 24.293,
+   "extract": 0.001,
+   "label": 3.439,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-homebasicsrealestate-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-homebasicsrealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0393,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 5.3e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "homebasicsrealestate.com",
+    "record_id": "6c95a431-c8bb-4562-93ec-7b7223eb37a7",
+    "identity": {
+     "attio_name": "Home Basics Real Estate and property management.",
+     "site_name": "Home Basics Real Estate and property management.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/homebasicsrealestate",
+     "linkedin": "https://www.linkedin.com/company/homebasicsrealestate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/homebasicsrealestate)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.homebasicsrealestate.com/cgi-bin/real?agent=jared%40homebasicsrealestate.com&pge=brokerage"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-homebasicsrealestate-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

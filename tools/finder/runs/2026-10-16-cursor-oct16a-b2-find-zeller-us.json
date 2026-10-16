@@ -1,0 +1,684 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-zeller-us",
+ "label": "cursor-oct16a-b2-find-zeller-us",
+ "started": "2026-10-16T16:11:36Z",
+ "ended": "2026-10-16T16:14:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.41
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 61.266
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:zeller.us",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 39.396
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:zeller.us:0",
+     "reason": "extract:site_email",
+     "detail": "pzeller@zeller.us"
+    },
+    {
+     "id": "xr:zeller.us:1",
+     "reason": "extract:site_email",
+     "detail": "cbaker@zeller.us"
+    },
+    {
+     "id": "xr:zeller.us:2",
+     "reason": "extract:site_email",
+     "detail": "tglover@zeller.us"
+    },
+    {
+     "id": "xr:zeller.us:3",
+     "reason": "extract:site_email",
+     "detail": "jgoldsmith@zeller.us"
+    },
+    {
+     "id": "xr:zeller.us:4",
+     "reason": "extract:site_email",
+     "detail": "sherron@zeller.us"
+    },
+    {
+     "id": "xr:zeller.us:6",
+     "reason": "extract:site_email",
+     "detail": "rlee@zeller.us"
+    },
+    {
+     "id": "xr:zeller.us:7",
+     "reason": "extract:site_email",
+     "detail": "hmeyer@zeller.us"
+    },
+    {
+     "id": "xr:zeller.us:8",
+     "reason": "extract:site_email",
+     "detail": "joremland@zeller.us"
+    },
+    {
+     "id": "xr:zeller.us:9",
+     "reason": "extract:site_email",
+     "detail": "svazquez@zeller.us"
+    }
+   ],
+   "seconds": 0.106
+  },
+  {
+   "name": "label",
+   "arrived": 68,
+   "passed": 39,
+   "stopped": [
+    {
+     "id": "li:zeller.us:ACwAAAQlH88Bfg62C-LCmCual3T4CeJ2xYd9Lk4",
+     "reason": "label:not_target",
+     "detail": "Portfolio Operations Manager"
+    },
+    {
+     "id": "li:zeller.us:ACwAAB10ouoBhmZQ9XzynEP3JQdExcAJ7OIbz1A",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Head of People & Culture"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAIiM5kB_0h-QlADImARcwJA17oPeWiMve0",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President- Portfolio Manager"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAF5K2wBFlj8micF9Mxr0kJ8ixm2hN0_QBA",
+     "reason": "label:not_target",
+     "detail": "Vice President Information Technology"
+    },
+    {
+     "id": "li:zeller.us:ACwAADO2Bo8BinxsTC2tfv-P66hF9mKOVeVd9Uc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAAALOvKYB8o3_lULc5Kf8jqivDShsPUAKWKs",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President, Asset Management"
+    },
+    {
+     "id": "li:zeller.us:ACwAAC3u0RcB1DzBFLQTdlBcYiXJDgqL0caKjOk",
+     "reason": "label:not_target",
+     "detail": "Vice President - Construction Services"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAASJpsBL65TCYKeWQZJJbdYd7g5y-OknlA",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAQiLvAByzk8db_EtXTn3YI5TxtnDL_OqvU",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Portfolio Manager"
+    },
+    {
+     "id": "li:zeller.us:ACwAACkgf1sB9bd9_q8tPwetx0yHIYcqEQxR0aE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAAA8oCwkBhMjlifUaQON8laJqn04jOkXWghw",
+     "reason": "label:not_current",
+     "detail": "Retired"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAxl_mIBfici3o9fIBB8s6rwK0OyQHV-yUk",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Of Construction"
+    },
+    {
+     "id": "li:zeller.us:ACwAABEse7YBbzi5u7IsUPwzaHajFpNid3OInks",
+     "reason": "label:not_target",
+     "detail": "Lead Engineer"
+    },
+    {
+     "id": "li:zeller.us:ACwAADPt9ScBDa91JeB1z6W524SS3t-jKxPTmhM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAEZSWMBNUDjaMTLS6ChZhbUs5XX9miUXzw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAAA3pODEBMO8AsucUOMqAOLyUZGQUEA2TNTU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAABSZCO8BAMPdgcZrKp4X2dTIX3jqjWvGgQk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAHIHyoBpxC9Lpbq4b08ey8UUffHCyWdB8k",
+     "reason": "label:not_target",
+     "detail": "Sr. Vice President, Accounting"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAgN9z4Bb5hCUUFdktVcQebs_rFyxiCWWHg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAABNcEsoBHkNOpeLnETqc03kt1bIlIEKEqaU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAAA9sjOoByxqi2wx3ibSHceiAw3TWUSo9bqw",
+     "reason": "label:not_target",
+     "detail": "Engineer/Maintenace"
+    },
+    {
+     "id": "li:zeller.us:ACwAAEBR7vcBseqJx3OyO2dcKeKZU8tRdVlT1KQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAABmZr5oBpEwaIIrzDpauQDW6ZcW4Syg6dIo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAABkJIpoBwBfPt2eA6uq8p5jgXktszEyrlkc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAGO7qkB8ytwmJxOXgfshTCFT9TrKaQhWsU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAABYYsUwBRFDzBbZ_N8wtJKP_E6xMv716LbU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:zeller.us:ACwAABTqf24B1myG1TcgU5oFN0pVSYv-lWjJf4Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:zeller.us:courtni-hughesbochenek",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Head of People & Culture"
+    },
+    {
+     "id": "web:zeller.us:robert-lee",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President/Controller"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:zeller.us:ACwAABkelpQB43iC-rVSasYCS8yhitFsrMRzl6o",
+     "reason": "label:company_mismatch",
+     "detail": "Zeller Realty Group"
+    },
+    {
+     "id": "li:zeller.us:ACwAABkelpQB43iC-rVSasYCS8yhitFsrMRzl6o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAK5wzoBtGHZyZyl56P78IyaCErtNZhAhHY",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:zeller.us:ACwAABq8rG4BrS7FlTh-budg8-6Zk9oOGwSI9yk",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAMDoYABsqN0CZU30E9UTkfK7jckuGp7rA8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAGaTCEBOLhqE7NIvT80rqeaiZvP6bg-sLM",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAVbPOYBZVGlm1TFmAxqg-fLVrFZ7hbiVsA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:zeller.us:ACwAAASbprEBaMxSm6pnJeSE73MUzOzOP4A3PHw",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAb-qysB0KFxqggnm62Q_SH_ZqBrgI5Yk_w",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:zeller.us:ACwAABAOFFoBOzGhkX31K_OH9oSwU2wZC31dgqo",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAIBiTcBBsO9GZC9cGj8M4AN-CeoHE5BSsI",
+     "reason": "label:company_mismatch",
+     "detail": "Zeller Realty Group"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAIBiTcBBsO9GZC9cGj8M4AN-CeoHE5BSsI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:zeller.us:ACwAABDnzFYBsUGbKU7TSKW_bq0cITtYfSPyLiw",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAEZSWMBNUDjaMTLS6ChZhbUs5XX9miUXzw",
+     "reason": "label:company_mismatch",
+     "detail": "Inverness Realty Advisors"
+    },
+    {
+     "id": "li:zeller.us:ACwAABFH8-4BBXbua9H8-D6az6AhpHzauo8mKkA",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:zeller.us:ACwAACITt9kBpjNkqL1Fli3p0_uWQ2t4bmu9LEk",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAOhqQABjJPKxLGM2kg3ALorp_f_mppYIM8",
+     "reason": "label:company_mismatch",
+     "detail": "Zeller Realty Group"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAOhqQABjJPKxLGM2kg3ALorp_f_mppYIM8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAUhRVEB6bYThI8_RR_6NEN-rvA06aOeY20",
+     "reason": "label:company_mismatch",
+     "detail": "Zeller Corporation"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAUhRVEB6bYThI8_RR_6NEN-rvA06aOeY20",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:zeller.us:ACwAAANJ8LkBEimIm0VR-ySh3XdpYmptvBHgS5M",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAH3WdEBwCjzu4jPr45T7nlxdIwOsEtctaA",
+     "reason": "label:company_mismatch",
+     "detail": "Zeller Corporation"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAH3WdEBwCjzu4jPr45T7nlxdIwOsEtctaA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:zeller.us:ACwAABkJIpoBwBfPt2eA6uq8p5jgXktszEyrlkc",
+     "reason": "label:company_mismatch",
+     "detail": "Zeller Inmobiliaria"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAfsNC8Bvi6OHzFWT3VgA7LQ2NEQmsC5ndQ",
+     "reason": "label:company_mismatch",
+     "detail": "Zeller Realty Group"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAfsNC8Bvi6OHzFWT3VgA7LQ2NEQmsC5ndQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:zeller.us:ACwAADxzlW0BM_nGUyC82FMQYRfcuzRWPmJHG68",
+     "reason": "label:company_mismatch",
+     "detail": "Zeller Realty Group"
+    },
+    {
+     "id": "li:zeller.us:ACwAADxzlW0BM_nGUyC82FMQYRfcuzRWPmJHG68",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAsNLcwBoR4TIzCQduUkFxq-HDmU-UHigmg",
+     "reason": "label:company_mismatch",
+     "detail": "Zeller corporation"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAsNLcwBoR4TIzCQduUkFxq-HDmU-UHigmg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:zeller.us:janice-goldsmith",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:zeller.us:steve-herron",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:zeller.us:howard-meyer",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:zeller.us:jeremy-oremland",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:zeller.us:santiago-vazquez",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 48.678
+  },
+  {
+   "name": "merge",
+   "arrived": 39,
+   "passed": 29,
+   "stopped": [
+    {
+     "id": "web:zeller.us:christopher-baker",
+     "reason": "merge:duplicate",
+     "detail": "li:zeller.us:ACwAAACgBfUBIe1IvCJoOZQrLnThUgL_2cJ4Y9E"
+    },
+    {
+     "id": "web:zeller.us:steve-herron",
+     "reason": "merge:duplicate",
+     "detail": "li:zeller.us:ACwAAAMDoYABsqN0CZU30E9UTkfK7jckuGp7rA8"
+    },
+    {
+     "id": "web:zeller.us:howard-meyer",
+     "reason": "merge:duplicate",
+     "detail": "li:zeller.us:ACwAAAGaTCEBOLhqE7NIvT80rqeaiZvP6bg-sLM"
+    },
+    {
+     "id": "web:zeller.us:jeremy-oremland",
+     "reason": "merge:duplicate",
+     "detail": "li:zeller.us:ACwAAAVbPOYBZVGlm1TFmAxqg-fLVrFZ7hbiVsA"
+    },
+    {
+     "id": "web:zeller.us:tristan-glover",
+     "reason": "merge:duplicate",
+     "detail": "li:zeller.us:ACwAAAFpVU0B0EQVrQ6Yr0x8mgELIwEh1zUN6Gw"
+    },
+    {
+     "id": "web:zeller.us:santiago-vazquez",
+     "reason": "merge:duplicate",
+     "detail": "li:zeller.us:ACwAAAIBiTcBBsO9GZC9cGj8M4AN-CeoHE5BSsI"
+    },
+    {
+     "id": "li:zeller.us:ACwAAFbppf0B4QtQuS5ASwSuRJw_KRnED0WSFLo",
+     "reason": "merge:duplicate",
+     "detail": "li:zeller.us:ACwAAAM2CmwBMflh5CFXrfabKHbQKQannEYIIao"
+    },
+    {
+     "id": "web:zeller.us:janice-goldsmith",
+     "reason": "merge:duplicate",
+     "detail": "li:zeller.us:ACwAAAM2CmwBMflh5CFXrfabKHbQKQannEYIIao"
+    },
+    {
+     "id": "li:zeller.us:ACwAADxzlW0BM_nGUyC82FMQYRfcuzRWPmJHG68",
+     "reason": "merge:duplicate",
+     "detail": "li:zeller.us:ACwAAAfsNC8Bvi6OHzFWT3VgA7LQ2NEQmsC5ndQ"
+    },
+    {
+     "id": "web:zeller.us:paul-zeller",
+     "reason": "merge:duplicate",
+     "detail": "li:zeller.us:ACwAAAfsNC8Bvi6OHzFWT3VgA7LQ2NEQmsC5ndQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:zeller.us:ACwAAFbppf0B4QtQuS5ASwSuRJw_KRnED0WSFLo",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:zeller.us:ACwAAAM2CmwBMflh5CFXrfabKHbQKQannEYIIao"
+    },
+    {
+     "id": "li:zeller.us:ACwAADxzlW0BM_nGUyC82FMQYRfcuzRWPmJHG68",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:zeller.us:ACwAAAfsNC8Bvi6OHzFWT3VgA7LQ2NEQmsC5ndQ"
+    },
+    {
+     "id": "li:zeller.us:ACwAAACgBfUBIe1IvCJoOZQrLnThUgL_2cJ4Y9E",
+     "reason": "merge:name_variant",
+     "detail": "Christopher Baker (web:zeller.us:christopher-baker)"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAM2CmwBMflh5CFXrfabKHbQKQannEYIIao",
+     "reason": "merge:name_variant",
+     "detail": "Janice Goldsmith (web:zeller.us:janice-goldsmith)"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAMDoYABsqN0CZU30E9UTkfK7jckuGp7rA8",
+     "reason": "merge:name_variant",
+     "detail": "Steve Herron (web:zeller.us:steve-herron)"
+    },
+    {
+     "id": "li:zeller.us:ACwAAAfsNC8Bvi6OHzFWT3VgA7LQ2NEQmsC5ndQ",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAfsNC8Bvi6OHzFWT3VgA7LQ2NEQmsC5ndQ -> https://www.linkedin.com/in/paul-m-zeller-61362138"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 29,
+   "passed": 29,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.165,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001442,
+  "total_usd": 0.1664,
+  "accounts_searched": 1,
+  "people": 29,
+  "usd_per_account": 0.1664,
+  "usd_per_person": 0.0057
+ },
+ "timings": {
+  "total_seconds": 149.858,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.41,
+   "linkedin": 61.266,
+   "website": 39.396,
+   "extract": 0.106,
+   "label": 48.678,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-zeller-us-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-zeller-us-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-zeller-us-site-email-facts.json",
+  "site_emails": 8,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1664,
+   "by_kind": {
+    "persona_profile": 0.165,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 31,
+    "distinct_rows": 31,
+    "batches": 1,
+    "answered": 31,
+    "retried": 0,
+    "usd": 0.000709,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "zeller.us",
+    "record_id": "2a2fb263-8daa-4c08-ad72-f60dfd666f43",
+    "identity": {
+     "attio_name": "Zeller",
+     "site_name": "Zeller",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/zeller-realty-group",
+     "linkedin": "https://www.linkedin.com/company/zeller-realty-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 58
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://zeller.us/team/"
+    ],
+    "people_found": 29,
+    "people_banked": 29,
+    "by_persona": {
+     "C-suite": 22,
+     "Head of leasing": 1,
+     "Head of operations": 4,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 29,
+   "banked": 29,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 22,
+   "Head of leasing": 1,
+   "Head of operations": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 21,
+   "linkedin, website": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-zeller-us-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

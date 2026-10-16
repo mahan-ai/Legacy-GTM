@@ -1,0 +1,282 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-midsouthhomebuyers-com",
+ "label": "cursor-oct16a-b2-find-midsouthhomebuyers-com",
+ "started": "2026-10-16T16:12:57Z",
+ "ended": "2026-10-16T16:14:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.27
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:midsouthhomebuyers.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 15.988
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:midsouthhomebuyers.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 21.523
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:midsouthhomebuyers.com:ACwAABH3LhcBr-rbC7Tp1uG8nfdcSGrS5pzzxLk",
+     "reason": "label:not_target",
+     "detail": "Director of Construction & Development"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:midsouthhomebuyers.com:ACwAAAEuzksBCN8fcyCCt5KkOgD3Aw7iKSDaoxg",
+     "reason": "label:company_mismatch",
+     "detail": "Midsouth Homebuyers"
+    },
+    {
+     "id": "li:midsouthhomebuyers.com:ACwAAAEuzksBCN8fcyCCt5KkOgD3Aw7iKSDaoxg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:midsouthhomebuyers.com:ACwAACmGZJgBJ0vHKhLEj5KL2Z6kb51P27cET94",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:midsouthhomebuyers.com:ACwAAEPVsaoBjDjLxXK2-HDiVZ7_oUxhqd-5KmQ",
+     "reason": "label:company_mismatch",
+     "detail": "Midsouth integrity homebuyers"
+    },
+    {
+     "id": "li:midsouthhomebuyers.com:ACwAAEPVsaoBjDjLxXK2-HDiVZ7_oUxhqd-5KmQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:midsouthhomebuyers.com:ACwAAAVmpk0BLQw2wifEotgcl2Y15tVxK-RlmTM",
+     "reason": "label:company_mismatch",
+     "detail": "Midsouth Home Buyers"
+    },
+    {
+     "id": "li:midsouthhomebuyers.com:ACwAAAVmpk0BLQw2wifEotgcl2Y15tVxK-RlmTM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 28.839
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:midsouthhomebuyers.com:ACwAAAEuzksBCN8fcyCCt5KkOgD3Aw7iKSDaoxg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAEuzksBCN8fcyCCt5KkOgD3Aw7iKSDaoxg -> https://www.linkedin.com/in/frankplamanna"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00067,
+  "total_usd": 0.0402,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0402,
+  "usd_per_person": 0.01
+ },
+ "timings": {
+  "total_seconds": 66.62,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.27,
+   "linkedin": 15.988,
+   "website": 21.523,
+   "extract": 0.0,
+   "label": 28.839,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-midsouthhomebuyers-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-midsouthhomebuyers-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0402,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "exa_company": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000361,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "midsouthhomebuyers.com",
+    "record_id": "d3af7178-35f0-46a8-9c95-76950f81095d",
+    "identity": {
+     "attio_name": "Mid South Home Buyers",
+     "site_name": "Mid South Home Buyers",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/midsouth-homebuyers",
+     "linkedin": "https://www.linkedin.com/company/midsouth-homebuyers",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-midsouthhomebuyers-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

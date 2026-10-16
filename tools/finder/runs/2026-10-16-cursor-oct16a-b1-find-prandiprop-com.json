@@ -1,0 +1,417 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-prandiprop-com",
+ "label": "cursor-oct16a-b1-find-prandiprop-com",
+ "started": "2026-10-16T16:09:48Z",
+ "ended": "2026-10-16T16:11:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.944
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.176
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:prandiprop.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 52.849
+  },
+  {
+   "name": "extract",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:prandiprop.com:0",
+     "reason": "extract:site_email",
+     "detail": "melissa@prandiprop.com"
+    }
+   ],
+   "seconds": 0.17
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:prandiprop.com:ACwAAAJy9DwBiUfaCQeC7jBQPctXjNgIkVVs40Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:prandiprop.com:matt-borries",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:prandiprop.com:tara-page",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:prandiprop.com:tony-pinochi",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:prandiprop.com:shirley-gramajo",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:prandiprop.com:pam-grossman",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:prandiprop.com:christy-olivarezsubeldia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:prandiprop.com:nikki-macias",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:prandiprop.com:sendi-ochoa",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:prandiprop.com:joy-peralta",
+     "reason": "label:not_target",
+     "detail": "Client Account Assistant"
+    },
+    {
+     "id": "web:prandiprop.com:deren-camballa",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:prandiprop.com:ava-nubla",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:prandiprop.com:jen-manalastas",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:prandiprop.com:marissa-mellor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:prandiprop.com:gustavo-moraes",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:prandiprop.com:austin-behrens",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:prandiprop.com:trisha-pajarillo",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:prandiprop.com:ria-mateo",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:prandiprop.com:quin-boreen",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:prandiprop.com:marie-murillo",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:prandiprop.com:etzban-banuet",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:prandiprop.com:mariana-quiroga",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:prandiprop.com:ACwAAABIZJMBlNsKdTR4hUQsU0aYdPv873n5K00",
+     "reason": "label:company_mismatch",
+     "detail": "PRANDI Property Management, Inc., CRMC"
+    },
+    {
+     "id": "li:prandiprop.com:ACwAAABIZJMBlNsKdTR4hUQsU0aYdPv873n5K00",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:prandiprop.com:ACwAAAPmNTsBP80nrL_YgeZp8iKY4DT6U-S53Pw",
+     "reason": "label:company_mismatch",
+     "detail": "PRANDI Property Management, Inc., CRMC"
+    },
+    {
+     "id": "li:prandiprop.com:ACwAAAPmNTsBP80nrL_YgeZp8iKY4DT6U-S53Pw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:prandiprop.com:ACwAAALNYlQBuIa5SN9_A8JqfvIJIzegGOskslU",
+     "reason": "label:company_mismatch",
+     "detail": "PRANDI Property Management, Inc., CRMC"
+    },
+    {
+     "id": "li:prandiprop.com:ACwAAALNYlQBuIa5SN9_A8JqfvIJIzegGOskslU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:prandiprop.com:ACwAAAJy9DwBiUfaCQeC7jBQPctXjNgIkVVs40Y",
+     "reason": "label:company_mismatch",
+     "detail": "Fletcher Property Management, Inc., CRMC"
+    },
+    {
+     "id": "li:prandiprop.com:ACwAAABIcNwBDglnKCGwo9Mqfyq75zwMOqNfhDo",
+     "reason": "label:company_mismatch",
+     "detail": "PRANDI Property Management, Inc., CRMC"
+    },
+    {
+     "id": "li:prandiprop.com:ACwAAABIcNwBDglnKCGwo9Mqfyq75zwMOqNfhDo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.895
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:prandiprop.com:ACwAAABM19sBfFU0RXhgJMDKPG9oeKFqcayNbs8",
+     "reason": "merge:duplicate",
+     "detail": "li:prandiprop.com:ACwAAABIZJMBlNsKdTR4hUQsU0aYdPv873n5K00"
+    },
+    {
+     "id": "web:prandiprop.com:melissa-prandi",
+     "reason": "merge:duplicate",
+     "detail": "li:prandiprop.com:ACwAAABIZJMBlNsKdTR4hUQsU0aYdPv873n5K00"
+    },
+    {
+     "id": "web:prandiprop.com:christine-goodin",
+     "reason": "merge:duplicate",
+     "detail": "li:prandiprop.com:ACwAAABIcNwBDglnKCGwo9Mqfyq75zwMOqNfhDo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:prandiprop.com:ACwAAABM19sBfFU0RXhgJMDKPG9oeKFqcayNbs8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:prandiprop.com:ACwAAABIZJMBlNsKdTR4hUQsU0aYdPv873n5K00"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00113,
+  "total_usd": 0.0361,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0361,
+  "usd_per_person": 0.009
+ },
+ "timings": {
+  "total_seconds": 85.034,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.944,
+   "linkedin": 13.176,
+   "website": 52.849,
+   "extract": 0.17,
+   "label": 17.895,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-prandiprop-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-prandiprop-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-prandiprop-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0361,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000277,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "prandiprop.com",
+    "record_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+    "identity": {
+     "attio_name": "PRANDI Property Management",
+     "site_name": "PRANDI Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/prandi-property-management-inc.-crmc",
+     "linkedin": "https://www.linkedin.com/company/prandi-property-management-inc.-crmc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.prandiprop.com/about"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-prandiprop-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

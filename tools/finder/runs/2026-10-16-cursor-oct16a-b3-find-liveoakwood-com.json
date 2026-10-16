@@ -1,0 +1,863 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-find-liveoakwood-com",
+ "label": "cursor-oct16a-b3-find-liveoakwood-com",
+ "started": "2026-10-16T16:13:49Z",
+ "ended": "2026-10-16T16:15:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.254
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:liveoakwood.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 46.493
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:liveoakwood.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:liveoakwood.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 40.458
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.039
+  },
+  {
+   "name": "label",
+   "arrived": 74,
+   "passed": 49,
+   "stopped": [
+    {
+     "id": "li:liveoakwood.com:ACwAAA6Av2cBsqxly0YmW97d-9dNDaJEYMuqZ90",
+     "reason": "label:not_target",
+     "detail": "Director of Operations & Technology"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAABQuGQgBlG__z6DhUZ-UuPhT07aBpzuF-Ow",
+     "reason": "label:not_target",
+     "detail": "Vice President of New Development"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACGyysEB0s9G3lPmCpdFrRnUOmpx6Y4KG_4",
+     "reason": "label:not_target",
+     "detail": "HR Director"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAA9AzPsBdDLzPFoxyssnDf6lWXP1K-IjD7w",
+     "reason": "label:not_target",
+     "detail": "Data Analytics and Operations Manager"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAArrtukBS0oUoAWkNbm9CYuU-eoUSqPJJ0U",
+     "reason": "label:not_target",
+     "detail": "Vice President/New Development"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAF-K7QBhaj8kY5bCcAr4kgRVZgi57jfFAI",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting and Finance"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACyXVScB4GaD2OM8Kqo17FfAKqAkwBvJseQ",
+     "reason": "label:not_target",
+     "detail": "Accounting Operations Specialist"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAABP6dTcBaLeG92TOK0eG6tITiwEGO88D7b8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAJ19P8B6tDwP_xEidFLPIaaHBvlyyAoYTo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAFAsHlABA2TDKxXGcgajLuj9ur_rntr5IW0",
+     "reason": "label:not_target",
+     "detail": "Accounting Operations Specialist"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAXYThcBXjo1az3B31GFXPsFOXVHGgZvbBA",
+     "reason": "label:board_or_advisor",
+     "detail": "Board Member"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAADUQD3kBOFoa_iaFciPg7y3VsbOqQxAh8bk",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAABF7x_YBm00KsrilE38q6WCaH33PU4eMbWI",
+     "reason": "label:not_target",
+     "detail": "Principal Accountant"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAABrYkVUBCNmk8UmFPkI8UfEE7eub5lbPbi4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAEk-s-cBeTGGiUzf8E6vnXKkGVuIdfWtqQY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:liveoakwood.com:craig-long",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting & Finance"
+    },
+    {
+     "id": "web:liveoakwood.com:cara-cannon",
+     "reason": "label:not_target",
+     "detail": "Vice President of New Development"
+    },
+    {
+     "id": "web:liveoakwood.com:teresa-tata",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources & Payroll"
+    },
+    {
+     "id": "web:liveoakwood.com:mark-lewis",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:liveoakwood.com:gregg-wymer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:liveoakwood.com:devin-fox",
+     "reason": "label:not_target",
+     "detail": "Director of Operations & Technology"
+    },
+    {
+     "id": "web:liveoakwood.com:jake-liddic",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:liveoakwood.com:beth-kelley",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager of Commercial"
+    },
+    {
+     "id": "web:liveoakwood.com:lauren-davidson",
+     "reason": "label:not_target",
+     "detail": "Regional Manager of New Development"
+    },
+    {
+     "id": "web:liveoakwood.com:vic-steinfels",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:liveoakwood.com:ACwAAE0lAl0BHBhk2ELfXtrx_KvVRay5QeKEjbg",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAE0lAl0BHBhk2ELfXtrx_KvVRay5QeKEjbg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAABfZSwYB2Ie_TnqL-_7D0SWakE3WvaDzKJo",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAABfZSwYB2Ie_TnqL-_7D0SWakE3WvaDzKJo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAFpf8HoBJiiuW9i8ti5sWFDfalsO6qmkdFs",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAFpf8HoBJiiuW9i8ti5sWFDfalsO6qmkdFs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAHsyeYB1ss2yJe0gO60hhXWJXGu1gvSuos",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAHsyeYB1ss2yJe0gO60hhXWJXGu1gvSuos",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAADnwMqgBgDmBTLUXEZ_OSBKm4SdfE8lmOFM",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAExap8B_5WE3lywhCPbfwk1Jmm3RGgza0A",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAExap8B_5WE3lywhCPbfwk1Jmm3RGgza0A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAD02OeQBDZv-jFt8h53ycjgMN7FQL9jJLmA",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAD02OeQBDZv-jFt8h53ycjgMN7FQL9jJLmA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAOK4o8Bx09h0N4L4ThhqHgMFm-BojDUqxA",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAOK4o8Bx09h0N4L4ThhqHgMFm-BojDUqxA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAFMXsvUBcjrooDueMIqdUXN12cspg3Ko-rE",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAFMXsvUBcjrooDueMIqdUXN12cspg3Ko-rE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAD79J0IBBFa0H6vYFvFgS9BTxvlgo4r9Nl8",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAD79J0IBBFa0H6vYFvFgS9BTxvlgo4r9Nl8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAGsDp8BVaoc4zxN0k68wDTau-nPRBqCRyQ",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAGsDp8BVaoc4zxN0k68wDTau-nPRBqCRyQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAEisTlkBDAxMvduEZ_26RstUkbW3cu_RaSk",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAEisTlkBDAxMvduEZ_26RstUkbW3cu_RaSk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAABP6dTcBaLeG92TOK0eG6tITiwEGO88D7b8",
+     "reason": "label:company_mismatch",
+     "detail": "Solos Healthcare"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAFGdTfEBnoBoPOEpKNFWBT2ENuz90TUh_yM",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAFGdTfEBnoBoPOEpKNFWBT2ENuz90TUh_yM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAE4WHhwBI0S-dp0kCN46A9nZuobdkr7UwF8",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAE4WHhwBI0S-dp0kCN46A9nZuobdkr7UwF8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAFknsLsBHFvtGd_5GOKxjodo_Y88bENflH8",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAFknsLsBHFvtGd_5GOKxjodo_Y88bENflH8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAD4g_NMBXXYp22nmV9Fx8wVFQpmTD6a5TGY",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAD4g_NMBXXYp22nmV9Fx8wVFQpmTD6a5TGY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAADOfwHQB3cicZCjlqGn6c-rTnUNsBxb0UK8",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAADOfwHQB3cicZCjlqGn6c-rTnUNsBxb0UK8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAF8-NOMB3LnI4b0pZx-bGBR8Vq5sKFCUx1w",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAF8-NOMB3LnI4b0pZx-bGBR8Vq5sKFCUx1w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAyzYKAB5FMQ0Q6XpqWVLi3c8rrIRHLuGRA",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAyzYKAB5FMQ0Q6XpqWVLi3c8rrIRHLuGRA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAEDNbUcByNN1nKIA9X3rYOqAhCLlorGUC3c",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAEDNbUcByNN1nKIA9X3rYOqAhCLlorGUC3c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAEd2FU0BZBACZCkdqbtWZlBHqkvP4urXYhc",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAEd2FU0BZBACZCkdqbtWZlBHqkvP4urXYhc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAADmTrbgB_zhKnsIZJHc3h4HpFt1A0dJvwUQ",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAADmTrbgB_zhKnsIZJHc3h4HpFt1A0dJvwUQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAEMFhWsBGJWR10ztbMpswC0EmMw8Gk33EOw",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAEMFhWsBGJWR10ztbMpswC0EmMw8Gk33EOw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACKV0wcBx9R6YkdLUWi9MYZPQJlJIaROLUU",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACKV0wcBx9R6YkdLUWi9MYZPQJlJIaROLUU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAohUM4Bs9KW5YwIs12RwyDdpB_GYVsQq7U",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAohUM4Bs9KW5YwIs12RwyDdpB_GYVsQq7U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAFfw-J4BFavnyFb4L-Rud0Dip8pBYlx3YOg",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAFfw-J4BFavnyFb4L-Rud0Dip8pBYlx3YOg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACtsDhgB_oylukumwW6K2JQL1lg_yrsv1Bg",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACtsDhgB_oylukumwW6K2JQL1lg_yrsv1Bg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAHEajIBQ_RVbSzoaXQw3curXDrF1tjvL5w",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAHEajIBQ_RVbSzoaXQw3curXDrF1tjvL5w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAA380e0BhxTfEaJn1TJmI_UpFFxALug5wkw",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAA380e0BhxTfEaJn1TJmI_UpFFxALug5wkw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACXPu4QBRG7d6mOhDOiR7tZzSZ-HXJe-v58",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAEP7nwQBgUqNyRSoQq3UR67G4-_XhhmxQoY",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAEP7nwQBgUqNyRSoQq3UR67G4-_XhhmxQoY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAADqpbsMB1xYuASn6J-UwT58RxbYolADDsTk",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAADqpbsMB1xYuASn6J-UwT58RxbYolADDsTk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAuiKY4BYTqYR0dHrshJzQZRbuF1BAQ0U6Y",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAuiKY4BYTqYR0dHrshJzQZRbuF1BAQ0U6Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAECkNQ4BN14rRVUVHKY41bWkTG5Kz0jTpNc",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAECkNQ4BN14rRVUVHKY41bWkTG5Kz0jTpNc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAiu64UBkZDM6zH5K2gthUDZONdzpnwNzRw",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAiu64UBkZDM6zH5K2gthUDZONdzpnwNzRw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAaHnPsBA8XoQarsd5VA1QuZKY0xuIV1suI",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAaHnPsBA8XoQarsd5VA1QuZKY0xuIV1suI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAADFMgn0BDURX-AA-xD0JjKAIltYoVcOFhWA",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAADFMgn0BDURX-AA-xD0JjKAIltYoVcOFhWA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAGI8ZBgBBB7yiAtoAXHHFrEK3V7GOvIbXRU",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAGI8ZBgBBB7yiAtoAXHHFrEK3V7GOvIbXRU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACesdMoBCfIw9HXUUHI6YIY4XMrm8MrGssM",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACesdMoBCfIw9HXUUHI6YIY4XMrm8MrGssM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACu29-EB72HPfuF3yqcgtXHlM7wfzMr5SMs",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACu29-EB72HPfuF3yqcgtXHlM7wfzMr5SMs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACzC2m0BCX-S3cbIqercNlWDA6jl-iLE_0s",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACzC2m0BCX-S3cbIqercNlWDA6jl-iLE_0s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACsPMFAB5LhpWknsSSiUC5qvyPfI1hhCeug",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood management"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACsPMFAB5LhpWknsSSiUC5qvyPfI1hhCeug",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACwRuKsBvfkKdzahNFLeXlTWJCr_Oxkkuv8",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAACwRuKsBvfkKdzahNFLeXlTWJCr_Oxkkuv8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAGXTKmoBEmQ4HJk9-eYK5eZVpiVS74w5ryc",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAGXTKmoBEmQ4HJk9-eYK5eZVpiVS74w5ryc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAABZq1DQBg2B1NlccZa0RE-hZkmP6mYB7nTs",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAABZq1DQBg2B1NlccZa0RE-hZkmP6mYB7nTs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAABykac8Brcou6EiPxwCSDWZiB6B7kXggg8o",
+     "reason": "label:company_mismatch",
+     "detail": "Oakwood Management Company"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAABykac8Brcou6EiPxwCSDWZiB6B7kXggg8o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 34.095
+  },
+  {
+   "name": "merge",
+   "arrived": 49,
+   "passed": 45,
+   "stopped": [
+    {
+     "id": "web:liveoakwood.com:ashley-block",
+     "reason": "merge:duplicate",
+     "detail": "li:liveoakwood.com:ACwAABfZSwYB2Ie_TnqL-_7D0SWakE3WvaDzKJo"
+    },
+    {
+     "id": "web:liveoakwood.com:keith-jones",
+     "reason": "merge:duplicate",
+     "detail": "li:liveoakwood.com:ACwAAAHsyeYB1ss2yJe0gO60hhXWJXGu1gvSuos"
+    },
+    {
+     "id": "web:liveoakwood.com:kara-thompson",
+     "reason": "merge:duplicate",
+     "detail": "li:liveoakwood.com:ACwAAAExap8B_5WE3lywhCPbfwk1Jmm3RGgza0A"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAABykac8Brcou6EiPxwCSDWZiB6B7kXggg8o",
+     "reason": "merge:duplicate",
+     "detail": "li:liveoakwood.com:ACwAACwRuKsBvfkKdzahNFLeXlTWJCr_Oxkkuv8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:liveoakwood.com:ACwAABykac8Brcou6EiPxwCSDWZiB6B7kXggg8o",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:liveoakwood.com:ACwAACwRuKsBvfkKdzahNFLeXlTWJCr_Oxkkuv8"
+    },
+    {
+     "id": "li:liveoakwood.com:ACwAAAHsyeYB1ss2yJe0gO60hhXWJXGu1gvSuos",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHsyeYB1ss2yJe0gO60hhXWJXGu1gvSuos -> https://www.linkedin.com/in/keith-t-jones-mba-cpm-572995a"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 45,
+   "passed": 45,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.145,
+  "exa_usd": 0.014,
+  "llm_usd": 0.001193,
+  "total_usd": 0.1602,
+  "accounts_searched": 1,
+  "people": 45,
+  "usd_per_account": 0.1602,
+  "usd_per_person": 0.0036
+ },
+ "timings": {
+  "total_seconds": 121.341,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.254,
+   "linkedin": 46.493,
+   "website": 40.458,
+   "extract": 0.039,
+   "label": 34.095,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-liveoakwood-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-liveoakwood-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1602,
+   "by_kind": {
+    "persona_profile": 0.145,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 26,
+    "distinct_rows": 26,
+    "batches": 1,
+    "answered": 26,
+    "retried": 0,
+    "usd": 0.000605,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "liveoakwood.com",
+    "record_id": "aa59aaf7-e7d0-48d5-9e4b-765c6c5d4658",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/oakwood-management-company",
+     "linkedin": "https://www.linkedin.com/company/oakwood-management-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'liveoakwood'; the company page oakwood-management-company does (homepage not read: 403); repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 61
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.liveoakwood.com/management"
+    ],
+    "people_found": 45,
+    "people_banked": 45,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of leasing": 1,
+     "Head of operations": 4,
+     "Leasing manager": 3,
+     "Leasing agent": 31
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 45,
+   "banked": 45,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of leasing": 1,
+   "Head of operations": 4,
+   "Leasing manager": 3,
+   "Leasing agent": 31
+  },
+  "found_via_counts": {
+   "linkedin": 42,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-liveoakwood-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,269 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-amcpropertyservices-com",
+ "label": "cursor-oct16a-b2-find-amcpropertyservices-com",
+ "started": "2026-10-16T16:12:19Z",
+ "ended": "2026-10-16T16:12:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.378
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.083
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:amcpropertyservices.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.121
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:amcpropertyservices.com:ACwAACCXQ4QB2ouyU6DGEIb3RLHEPm9Lxg6BV6U",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:amcpropertyservices.com:ACwAAArPTeEBcG_2nMK425wzBeWJJVUg42hfOXo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:amcpropertyservices.com:ACwAAEX1XxYBpCcPO0bcFC5ROJDuAnXbkM_ll2s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:amcpropertyservices.com:ACwAAAEwi1kB-RzrmvkfHTb_ZgnHrEB7D8aTtTc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:amcpropertyservices.com:ACwAABZ7K9MBwLAlJNG6VdV_8ZEP3Hi8AYPfYT4",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:amcpropertyservices.com:ACwAAArPTeEBcG_2nMK425wzBeWJJVUg42hfOXo",
+     "reason": "label:company_mismatch",
+     "detail": "AMC Property Investments"
+    },
+    {
+     "id": "li:amcpropertyservices.com:ACwAAAGPcUcB2XCHpAioiSFbH7yeQaWfAeOz3es",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:amcpropertyservices.com:ACwAABZ7K9MBwLAlJNG6VdV_8ZEP3Hi8AYPfYT4",
+     "reason": "label:company_mismatch",
+     "detail": "AMC Property Solutions"
+    }
+   ],
+   "seconds": 16.778
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0575,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000382,
+  "total_usd": 0.0579,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0579,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 36.36,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.378,
+   "linkedin": 8.083,
+   "website": 11.121,
+   "extract": 0.0,
+   "label": 16.778,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-amcpropertyservices-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-amcpropertyservices-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0579,
+   "by_kind": {
+    "persona_profile": 0.0575,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.00025,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "amcpropertyservices.com",
+    "record_id": "7cfc456f-f40a-4150-89df-6de8610fc476",
+    "identity": {
+     "attio_name": "AMC Property Services, LLC",
+     "site_name": "AMC Property Services, LLC",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/amc-property-services-llc",
+     "linkedin": "https://www.linkedin.com/company/amc-property-services-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 15
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-amcpropertyservices-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-find-concordiaproperties-com",
+ "label": "cursor-oct16a-b3-find-concordiaproperties-com",
+ "started": "2026-10-16T16:13:12Z",
+ "ended": "2026-10-16T16:14:19Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.177
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.097
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:concordiaproperties.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:concordiaproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 34.207
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:concordiaproperties.com:ACwAAAHknlQB-xsBmMq-wOV_l1yKmDC3fky7LWc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:concordiaproperties.com:ACwAABrRuM4BvoCe64Ge9SLNhEhP463cI8mJcLo",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:concordiaproperties.com:ACwAABTQvRMBWYaUGu-H94xWur3asDsu1SyRTwE",
+     "reason": "label:not_target",
+     "detail": "Assisted Property Manager"
+    },
+    {
+     "id": "li:concordiaproperties.com:ACwAACUGTXsB8PMDnqyg7fQba36ov83M-wDVpmQ",
+     "reason": "label:not_target",
+     "detail": "Director of Implementation & Development"
+    },
+    {
+     "id": "li:concordiaproperties.com:ACwAAAC0oUIBbQgOLgGzBUWBlWpt1esSB3IRTkY",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:concordiaproperties.com:ACwAAAGcOHEBv6rIJgAz_mUWJPthjYxbMewcveA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:concordiaproperties.com:ACwAADsYlBEBT5W4bfWmfoQIy5YVFUpSs0uW_M0",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:concordiaproperties.com:ACwAAFGFw-sBMnmWpD3xPYyUPnHcFDh-2an2etk",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:concordiaproperties.com:ACwAAAIzAmoB_efFOtTjluCdy1PJK6kS_pcv8go",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:concordiaproperties.com:ACwAAAHknlQB-xsBmMq-wOV_l1yKmDC3fky7LWc",
+     "reason": "label:company_mismatch",
+     "detail": "GoldHill Solutions"
+    }
+   ],
+   "seconds": 16.137
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0775,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00023,
+  "total_usd": 0.0847,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.0847,
+  "usd_per_person": 0.0053
+ },
+ "timings": {
+  "total_seconds": 63.618,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.177,
+   "linkedin": 13.097,
+   "website": 34.207,
+   "extract": 0.0,
+   "label": 16.137,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-concordiaproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-concordiaproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0847,
+   "by_kind": {
+    "persona_profile": 0.0775,
+    "exa_search": 0.007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.00023,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "concordiaproperties.com",
+    "record_id": "e327ad38-71c0-40d4-bbe4-e100d1626a3a",
+    "identity": {
+     "attio_name": "Concordia Properties",
+     "site_name": "Concordia Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/concordiaproperties",
+     "linkedin": "https://www.linkedin.com/company/concordiaproperties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 23
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin": 16
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-concordiaproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-find-casamagnarealty-com",
+ "label": "cursor-oct16a-b3-find-casamagnarealty-com",
+ "started": "2026-10-16T16:14:34Z",
+ "ended": "2026-10-16T16:15:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.465
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.208
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:casamagnarealty.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 23.839
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:casamagnarealty.com:ACwAAAqpj6cBiaV6YilDNLVUgpaccb8PBC1zQhw",
+     "reason": "label:not_target",
+     "detail": "Realtor\u00ae"
+    },
+    {
+     "id": "li:casamagnarealty.com:ACwAAAj8_VYBgzjXvJV5TeDWBX1QzYjQtH1jdiU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:casamagnarealty.com:ACwAABHmcmgBMvChjAWGCbriN3_kYe0LhBfVzmU",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:casamagnarealty.com:ACwAAAj8_VYBgzjXvJV5TeDWBX1QzYjQtH1jdiU",
+     "reason": "label:company_mismatch",
+     "detail": "LUDETECH VIDEO SECURITY"
+    },
+    {
+     "id": "web:casamagnarealty.com:ricardo-arosemena",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 14.3
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:casamagnarealty.com:ACwAAAGlPSwBMHaK1n6ywRvwm-eaZqV66cRvJgg",
+     "reason": "merge:duplicate",
+     "detail": "li:casamagnarealty.com:ACwAAAVH_SUBsxt8554G_xSWwvAp1bdzL5vb77A"
+    },
+    {
+     "id": "web:casamagnarealty.com:ricardo-arosemena",
+     "reason": "merge:duplicate",
+     "detail": "li:casamagnarealty.com:ACwAAAVH_SUBsxt8554G_xSWwvAp1bdzL5vb77A"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:casamagnarealty.com:ACwAAAGlPSwBMHaK1n6ywRvwm-eaZqV66cRvJgg",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:casamagnarealty.com:ACwAAAVH_SUBsxt8554G_xSWwvAp1bdzL5vb77A"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000357,
+  "total_usd": 0.0399,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0399,
+  "usd_per_person": 0.0399
+ },
+ "timings": {
+  "total_seconds": 56.813,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.465,
+   "linkedin": 18.208,
+   "website": 23.839,
+   "extract": 0.001,
+   "label": 14.3,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-casamagnarealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-casamagnarealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0399,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000167,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "casamagnarealty.com",
+    "record_id": "2de30a29-7f37-4095-b7d8-bd105f9a1f22",
+    "identity": {
+     "attio_name": "CasaMagna Realty LLC",
+     "site_name": "CasaMagna Realty LLC",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/casamagna-realty",
+     "linkedin": "https://www.linkedin.com/company/casamagna-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://casamagnarealty.com/9/about/9"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-casamagnarealty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

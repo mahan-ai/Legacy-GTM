@@ -1,0 +1,247 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-yarealty-com",
+ "label": "cursor-oct16a-b1-find-yarealty-com",
+ "started": "2026-10-16T16:09:44Z",
+ "ended": "2026-10-16T16:10:50Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.229
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.988
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:yarealty.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.96
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 37,
+   "passed": 37,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:yarealty.com:ACwAAEYBC8sBUez0R8KQOVqlq18-2EJ3w4fY3V0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 5.971
+  },
+  {
+   "name": "merge",
+   "arrived": 37,
+   "passed": 36,
+   "stopped": [
+    {
+     "id": "li:yarealty.com:ACwAAE3KJGQBdLZAvtkCbuHIDp5QBpdPACFgFpk",
+     "reason": "merge:duplicate",
+     "detail": "li:yarealty.com:ACwAADVoIyQBi9TE6wyH93qEo-WGweVs0_Nvw1c"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:yarealty.com:ACwAAE3KJGQBdLZAvtkCbuHIDp5QBpdPACFgFpk",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:yarealty.com:ACwAADVoIyQBi9TE6wyH93qEo-WGweVs0_Nvw1c"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 36,
+   "passed": 36,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1125,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000481,
+  "total_usd": 0.113,
+  "accounts_searched": 1,
+  "people": 36,
+  "usd_per_account": 0.113,
+  "usd_per_person": 0.0031
+ },
+ "timings": {
+  "total_seconds": 62.149,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.229,
+   "linkedin": 35.988,
+   "website": 19.96,
+   "extract": 0.0,
+   "label": 5.971,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-yarealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-yarealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.113,
+   "by_kind": {
+    "persona_profile": 0.1125,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 7.6e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "yarealty.com",
+    "record_id": "76acd462-c1ae-492c-a4a8-064cba6b581d",
+    "identity": {
+     "attio_name": "Young America Realty",
+     "site_name": "Young America Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/young-america-realty",
+     "linkedin": "https://www.linkedin.com/company/young-america-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 37
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 36,
+    "people_banked": 36,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 33
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 36,
+   "banked": 36,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 33
+  },
+  "found_via_counts": {
+   "linkedin": 36
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-yarealty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

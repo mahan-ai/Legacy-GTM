@@ -1,0 +1,265 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-wrightdavis-com",
+ "label": "cursor-oct16a-b2-find-wrightdavis-com",
+ "started": "2026-10-16T16:12:48Z",
+ "ended": "2026-10-16T16:14:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.106
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:wrightdavis.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/wrightdavis-real-estate-)"
+    }
+   ],
+   "seconds": 10.812
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:wrightdavis.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 64.007
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:wrightdavis.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Kathryn / property manager"
+    },
+    {
+     "id": "xr:wrightdavis.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Madelyn / property manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.213
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:wrightdavis.com:ACwAABKlZ4cBYwxOOFrDHeoCrFs4GU3jomsKVJM",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent "
+    },
+    {
+     "id": "li:wrightdavis.com:ACwAAEJgMVoB_Sl5qwCNg8Xsj0XFxaUUlhnFlgY",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wrightdavis.com:ACwAAB56lWsBQs1lEAituJC5E0Eje5QyLdHJR14",
+     "reason": "label:company_mismatch",
+     "detail": "WrightDavis Real Estate & Property Management"
+    },
+    {
+     "id": "li:wrightdavis.com:ACwAAB56lWsBQs1lEAituJC5E0Eje5QyLdHJR14",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 2.507
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000762,
+  "total_usd": 0.0278,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0278,
+  "usd_per_person": 0.0278
+ },
+ "timings": {
+  "total_seconds": 78.645,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.106,
+   "linkedin": 10.812,
+   "website": 64.007,
+   "extract": 0.213,
+   "label": 2.507,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-wrightdavis-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-wrightdavis-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0278,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 5e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "wrightdavis.com",
+    "record_id": "ce600b16-f015-4dd2-b422-6bf46059ea30",
+    "identity": {
+     "attio_name": "WrightDavis",
+     "site_name": "WrightDavis",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/wrightdavis-real-estate-&-property-management",
+     "linkedin": "https://www.linkedin.com/company/wrightdavis-real-estate-&-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/wrightdavis-real-estate-)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-wrightdavis-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,367 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-find-jamico-com",
+ "label": "cursor-oct16a-b3-find-jamico-com",
+ "started": "2026-10-16T16:13:53Z",
+ "ended": "2026-10-16T16:15:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.744
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.066
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:jamico.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 58.353
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.087
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:jamico.com:ACwAAAUbtn4BpDE8h5R3GE_rGat7SiwdvS0fGKQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:jamico.com:ACwAAABOOjkBIRzapco3XoF7ClD7ttt9rrSvVzw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:jamico.com:ACwAABk8X6kBV4K_FG0sZqAQ7AZYPpkWlIpMGLE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:jamico.com:ACwAADSguiEB8V2eTgtmShB6XIXeznZodQYYp28",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:jamico.com:ACwAABHGZbsByyT_npkl7HR-jgQFNJoiSAOVaRc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jamico.com:ACwAAAVSC8YBGNdiPF_ZhKjeHRfLilE04iS7cZM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jamico.com:ACwAAABJy6wBKuZvgN4H1NCcJiZ9HaBaMSy33tI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:jamico.com:todd-slatcher",
+     "reason": "label:not_target",
+     "detail": "VP of Acquisitions"
+    },
+    {
+     "id": "web:jamico.com:shannon-jongejan",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:jamico.com:shelley-schrimscherkeith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jamico.com:kevin-orantes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jamico.com:adrienne-brown",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jamico.com:stephanie-hernandez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jamico.com:marlon-cruz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jamico.com:mindy-schneider",
+     "reason": "label:not_target",
+     "detail": "Field Supervisor and Showing Agent"
+    },
+    {
+     "id": "web:jamico.com:morgan-traczyk",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:jamico.com:alondra-bustamante",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jamico.com:taylor-casillas",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "web:jamico.com:bradley-miller",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jamico.com:ACwAAAUbtn4BpDE8h5R3GE_rGat7SiwdvS0fGKQ",
+     "reason": "label:company_mismatch",
+     "detail": "JAMISON COMPANY REAL ESTATE"
+    },
+    {
+     "id": "li:jamico.com:ACwAAABOOjkBIRzapco3XoF7ClD7ttt9rrSvVzw",
+     "reason": "label:company_mismatch",
+     "detail": "Jamison Management Company"
+    },
+    {
+     "id": "li:jamico.com:ACwAABk8X6kBV4K_FG0sZqAQ7AZYPpkWlIpMGLE",
+     "reason": "label:company_mismatch",
+     "detail": "Jamison Management Company"
+    },
+    {
+     "id": "li:jamico.com:ACwAABHGZbsByyT_npkl7HR-jgQFNJoiSAOVaRc",
+     "reason": "label:company_mismatch",
+     "detail": "Jamison Management Company"
+    },
+    {
+     "id": "li:jamico.com:ACwAAAVSC8YBGNdiPF_ZhKjeHRfLilE04iS7cZM",
+     "reason": "label:company_mismatch",
+     "detail": "Jamison Management Company"
+    }
+   ],
+   "seconds": 37.03
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:jamico.com:christie-slatcher",
+     "reason": "merge:duplicate",
+     "detail": "li:jamico.com:ACwAAAekIQgBZIJZgy3AfnEoiThwgwhLixeL1hA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jamico.com:ACwAAAekIQgBZIJZgy3AfnEoiThwgwhLixeL1hA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAekIQgBZIJZgy3AfnEoiThwgwhLixeL1hA -> https://www.linkedin.com/in/christie-slatcher-b844ab2"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00119,
+  "total_usd": 0.0462,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0462,
+  "usd_per_person": 0.0092
+ },
+ "timings": {
+  "total_seconds": 110.28,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.744,
+   "linkedin": 13.066,
+   "website": 58.353,
+   "extract": 0.087,
+   "label": 37.03,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-jamico-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-jamico-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0462,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000588,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jamico.com",
+    "record_id": "d598c165-5df4-4e9e-988a-241dcdacf2a7",
+    "identity": {
+     "attio_name": "Jamico Properties",
+     "site_name": "Jamico Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/jamison-management-company",
+     "linkedin": "https://www.linkedin.com/company/jamison-management-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/jamico-properties",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.jamico.com/our-team-2/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 2,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-jamico-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-evergreenpropertymgmt-com",
+ "label": "cursor-oct16a-b1-find-evergreenpropertymgmt-com",
+ "started": "2026-10-16T16:10:51Z",
+ "ended": "2026-10-16T16:11:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.098
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:evergreenpropertymgmt.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:evergreenpropertymgmt.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/evergreen-property-managemenr-inc"
+    }
+   ],
+   "seconds": 18.913
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.047
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.032
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:evergreenpropertymgmt.com:joy-wilson",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:evergreenpropertymgmt.com:viviana-rosales",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:evergreenpropertymgmt.com:vanessa-marshall",
+     "reason": "label:not_target",
+     "detail": "CTA Accounting Specialist"
+    },
+    {
+     "id": "web:evergreenpropertymgmt.com:marissa-chaney",
+     "reason": "label:title_noise",
+     "detail": "Owner Services"
+    },
+    {
+     "id": "web:evergreenpropertymgmt.com:el-genezapata",
+     "reason": "label:not_target",
+     "detail": "Marketing and Communications"
+    },
+    {
+     "id": "web:evergreenpropertymgmt.com:nesli-declaros",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:evergreenpropertymgmt.com:ted-pescador",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:evergreenpropertymgmt.com:jonamae-medrano",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:evergreenpropertymgmt.com:apple-jeancataag",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.903
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:evergreenpropertymgmt.com:cyndi-monroe",
+     "reason": "merge:duplicate",
+     "detail": "li:evergreenpropertymgmt.com:ACwAADw4U6ABcphp2vgnnYtIerAYbePZd6ToSew"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0225,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000609,
+  "total_usd": 0.0301,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0301,
+  "usd_per_person": 0.015
+ },
+ "timings": {
+  "total_seconds": 58.993,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.098,
+   "linkedin": 18.913,
+   "website": 33.047,
+   "extract": 0.032,
+   "label": 6.903,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-evergreenpropertymgmt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-evergreenpropertymgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0301,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.0225,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 8.8e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "evergreenpropertymgmt.com",
+    "record_id": "f680461a-71fe-42d2-972c-e6a6b32fbe0f",
+    "identity": {
+     "attio_name": "Evergreen Property Management",
+     "site_name": "Evergreen Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/evergreen-property-managemenr-inc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/evergreen-property-managemenr-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://evergreenpropertymgmt.com/our-team/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "evergreenpropertymgmt.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/evergreen-property-managemenr-inc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-evergreenpropertymgmt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

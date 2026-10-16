@@ -1,0 +1,428 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-mesaproperties-net",
+ "label": "cursor-oct16a-b2-find-mesaproperties-net",
+ "started": "2026-10-16T16:12:28Z",
+ "ended": "2026-10-16T16:13:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.72
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.056
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:mesaproperties.net",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 57.077
+  },
+  {
+   "name": "extract",
+   "arrived": 33,
+   "passed": 33,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:mesaproperties.net:0",
+     "reason": "extract:site_email",
+     "detail": "team-mark@mesaproperties.net"
+    },
+    {
+     "id": "xr:mesaproperties.net:24",
+     "reason": "extract:site_email",
+     "detail": "elizabeth@mesaproperties.net"
+    },
+    {
+     "id": "xr:mesaproperties.net:25",
+     "reason": "extract:site_email",
+     "detail": "ana@mesaproperties.net"
+    },
+    {
+     "id": "xr:mesaproperties.net:26",
+     "reason": "extract:site_email",
+     "detail": "anie@mesaproperties.net"
+    },
+    {
+     "id": "xr:mesaproperties.net:27",
+     "reason": "extract:site_email",
+     "detail": "gabriela@mesaproperties.net"
+    },
+    {
+     "id": "xr:mesaproperties.net:29",
+     "reason": "extract:site_email",
+     "detail": "jazmin@mesaproperties.net"
+    }
+   ],
+   "seconds": 0.29
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:mesaproperties.net:ACwAACpL4wsBeWPdqWV7fBkPyZA7nhfG1Hbu2rY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:mark-parmenter",
+     "reason": "label:board_or_advisor",
+     "detail": "Advisory Property Manager"
+    },
+    {
+     "id": "web:mesaproperties.net:esperanza-pitones",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mesaproperties.net:melissa-torrez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mesaproperties.net:rustin-harris",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mesaproperties.net:verenice-guardadoalvarado",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mesaproperties.net:sawyer-shwetz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:edgar-moreno",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:mesaproperties.net:fernanda-porras",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:mesaproperties.net:iliana-urena",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:mesaproperties.net:jamella-escalante",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:mesaproperties.net:lori-gregory",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:mesaproperties.net:becky-marroquin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:isaac-muzquiz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:erick-cesena",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:charlene-gumabay",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:christiana-quilala",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:jenny-perez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:esteban-rosas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:anthony-rincon",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:rebecca-anthony",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:florence-quines",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:elizabeth-urbina",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:ana-galn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:anie-campos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:gabriela-ramirez",
+     "reason": "label:not_target",
+     "detail": "Admin Assistant"
+    },
+    {
+     "id": "web:mesaproperties.net:jamil-cabigao",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant and Transaction Coordinator"
+    },
+    {
+     "id": "web:mesaproperties.net:jazmin-alvarezmedina",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:julie-marquezhuston",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mesaproperties.net:kaden-smith",
+     "reason": "label:not_target",
+     "detail": "Field Coordinator"
+    },
+    {
+     "id": "web:mesaproperties.net:may-guevarra",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mesaproperties.net:ACwAAABCFV8BN2l30l9oHyPalvFBm3VBVdXznP0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.522
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:mesaproperties.net:sam-shwetz",
+     "reason": "merge:duplicate",
+     "detail": "li:mesaproperties.net:ACwAABoFDkMBN0g-iBIMC1-oIAqSoAAO-ZjpNnA"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001266,
+  "total_usd": 0.0288,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0288,
+  "usd_per_person": 0.0072
+ },
+ "timings": {
+  "total_seconds": 82.665,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.72,
+   "linkedin": 8.056,
+   "website": 57.077,
+   "extract": 0.29,
+   "label": 16.522,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-mesaproperties-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-mesaproperties-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0288,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.00023,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mesaproperties.net",
+    "record_id": "9938d35b-a7a5-486b-a5e3-89cff7708271",
+    "identity": {
+     "attio_name": "Mesa Properties",
+     "site_name": "Mesa Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mesa-real-estate-&-property-management",
+     "linkedin": "https://www.linkedin.com/company/mesa-real-estate-&-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.mesaproperties.net/about"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "website": 2,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-mesaproperties-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

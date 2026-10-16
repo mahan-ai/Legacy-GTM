@@ -1,0 +1,298 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-eenhoorn-com",
+ "label": "cursor-oct16a-b2-find-eenhoorn-com",
+ "started": "2026-10-16T16:11:33Z",
+ "ended": "2026-10-16T16:13:21Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.753
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.319
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 43.481
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 28,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:eenhoorn.com:ACwAAAcaC88B9ZNxD4Qr3ge_abwQUCNAwG5mndU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:eenhoorn.com:ACwAAAIx6OkBXCQXhN2Sy7rEtHguH_Mb61VWSyA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:eenhoorn.com:ACwAAAM83MsBisXdJK78OktQhWHTZ3jaA4PEOEA",
+     "reason": "label:not_target",
+     "detail": "National Property Manager Floater"
+    },
+    {
+     "id": "li:eenhoorn.com:ACwAAAF6UykBwEQ1K2Nn2qXsZ6mf_fL7SGuBRWc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:eenhoorn.com:ACwAACI2jwkBGL2FQtHQZQQrAX1Ldw_hyTJAeyo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:eenhoorn.com:ACwAAEDLa6ABiQLGyEObjvjzR5eNUohIytLfMyA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:eenhoorn.com:ACwAAA7WJVUB4LA20ix3DpzeIROPC-2MfHGisfI",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:eenhoorn.com:ACwAAAc13d0BwcUy2VLUPqHNPb-fyiEUxX3bLyE",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:eenhoorn.com:ACwAACM6qBQBWwjt7jLQ03uZNOcVT3y3UIXU26w",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "web:eenhoorn.com:frank-geier",
+     "reason": "label:board_or_advisor",
+     "detail": "Special Advisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:eenhoorn.com:ACwAABtaIBEBZcCMHYZVO2W0rJuJy4K6nmpm6r4",
+     "reason": "label:model_disagreed",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:eenhoorn.com:ACwAABWys38BXuVprQ0jpDWlnsU_M2IbBjGLjJQ",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:eenhoorn.com:ACwAAAboS2IBCZHJmC5K8MEIg61kStsrj38MWuI",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 30.125
+  },
+  {
+   "name": "merge",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:eenhoorn.com:ACwAAAboS2IBCZHJmC5K8MEIg61kStsrj38MWuI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAboS2IBCZHJmC5K8MEIg61kStsrj38MWuI -> https://www.linkedin.com/in/steve-paye-25698832"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0825,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00091,
+  "total_usd": 0.0834,
+  "accounts_searched": 1,
+  "people": 18,
+  "usd_per_account": 0.0834,
+  "usd_per_person": 0.0046
+ },
+ "timings": {
+  "total_seconds": 103.683,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.753,
+   "linkedin": 28.319,
+   "website": 43.481,
+   "extract": 0.004,
+   "label": 30.125,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-eenhoorn-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-eenhoorn-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0834,
+   "by_kind": {
+    "persona_profile": 0.0825,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000391,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "eenhoorn.com",
+    "record_id": "1f1a01e8-8b04-4000-a114-c6248b685938",
+    "identity": {
+     "attio_name": "Eenhoorn",
+     "site_name": "Eenhoorn",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/eenhoorn-llc",
+     "linkedin": "https://www.linkedin.com/company/eenhoorn-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 27
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://eenhoorn.com/about-us-2/"
+    ],
+    "people_found": 18,
+    "people_banked": 18,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 2,
+     "Leasing agent": 14
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 18,
+   "banked": 18,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 2,
+   "Leasing agent": 14
+  },
+  "found_via_counts": {
+   "linkedin": 18
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-eenhoorn-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-find-hegenes-com",
+ "label": "cursor-oct16a-b3-find-hegenes-com",
+ "started": "2026-10-16T16:13:37Z",
+ "ended": "2026-10-16T16:14:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.241
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.063
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.845
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "xr:hegenes.com:6",
+     "reason": "extract:incomplete_name",
+     "detail": "Wendy / Accounts Payable"
+    },
+    {
+     "id": "xr:hegenes.com:7",
+     "reason": "extract:incomplete_name",
+     "detail": "Teresa / Property and Business Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.028
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:hegenes.com:ACwAAAG_D_kBR7Yng029NyYui65mqef-JEcJMVk",
+     "reason": "label:not_target",
+     "detail": "Marketing Specialist"
+    },
+    {
+     "id": "li:hegenes.com:ACwAAASakngBo_DYyq4jlYDSWzpjwpOkzvPuomo",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "li:hegenes.com:ACwAADdXw8MBjPMSb41pjuTYCWntQUeyRZCox-U",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "web:hegenes.com:kim-robb",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:hegenes.com:sam-jirik",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:hegenes.com:bill-ask",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:hegenes.com:gary-hegenes",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.655
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:hegenes.com:grant-sather",
+     "reason": "merge:duplicate",
+     "detail": "li:hegenes.com:ACwAABWyFqsB_KVT2mb9nXcKXVY7Nm8xVz-9464"
+    },
+    {
+     "id": "web:hegenes.com:ryan-sather",
+     "reason": "merge:duplicate",
+     "detail": "li:hegenes.com:ACwAAACdfGsBu4T30LwW2i07EtbTWrupnuZunc8"
+    },
+    {
+     "id": "web:hegenes.com:gary-hegenes",
+     "reason": "merge:duplicate",
+     "detail": "li:hegenes.com:ACwAAAYk93cButFtu12mhlkeCuUSHPbDEnwE3iE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000787,
+  "total_usd": 0.0358,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0358,
+  "usd_per_person": 0.0119
+ },
+ "timings": {
+  "total_seconds": 52.832,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.241,
+   "linkedin": 13.063,
+   "website": 31.845,
+   "extract": 0.028,
+   "label": 7.655,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-hegenes-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-hegenes-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0358,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 9.4e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hegenes.com",
+    "record_id": "56fb6794-4b6c-452b-be06-09d794a907bb",
+    "identity": {
+     "attio_name": "Hegenes Properties",
+     "site_name": "Hegenes Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hegenes",
+     "linkedin": "https://www.linkedin.com/company/hegenes",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.hegenes.com/leadership"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-hegenes-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

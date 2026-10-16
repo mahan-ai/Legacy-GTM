@@ -1,0 +1,372 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-grcrealty-com",
+ "label": "cursor-oct16a-b1-find-grcrealty-com",
+ "started": "2026-10-16T16:09:44Z",
+ "ended": "2026-10-16T16:11:22Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.261
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:grcrealty.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/grenadier-realty)"
+    }
+   ],
+   "seconds": 19.332
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:grcrealty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 44.13
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.046
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:grcrealty.com:ACwAAADrm7QBIuYzfjQAIh8HRwc1VBAQzOphzHg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAAAGXuAIB8Tdp85n-9RGmSEDIn9wsFsuXJ24",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAAC5MvDYBd6BzPGLqPAQ_QfX5ZlSKiv7y9Ac",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant Operations"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAAAiE9GMBPCbBaO0RCvOm57O0UiY2gN057EI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:grcrealty.com:dora-rua",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance and Occupancy"
+    },
+    {
+     "id": "web:grcrealty.com:jane-matallana",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:grcrealty.com:linda-davis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:grcrealty.com:pat-lorusso",
+     "reason": "label:not_target",
+     "detail": "Director of Construction and Technical Services"
+    },
+    {
+     "id": "web:grcrealty.com:roderick-robertson",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:grcrealty.com:ACwAABLoBGUB2IacBduXj8R3PEhTyxChS8dXKME",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAABVQEbcBSuRIZraEmsQpu013oDZo1RNMpT4",
+     "reason": "label:company_mismatch",
+     "detail": "GRC Management"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAABVQEbcBSuRIZraEmsQpu013oDZo1RNMpT4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAAAMzm9oB6zRDznSQ3cU7snZyFIiTeroaC7k",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAAC7fJq4BxAmEke8U9y4eDTB_8HJlZ5Koxqs",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAAAXQ-fIBvUYsG-F8SESNalDsAXjnjHmLqKM",
+     "reason": "label:company_mismatch",
+     "detail": "GRC Management"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAAAXQ-fIBvUYsG-F8SESNalDsAXjnjHmLqKM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAADG3_NIBVZKklLPw_XmkKXz0rszqiXwbmY0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAAAJHZs8BXaANiLNNtZz24gPHcIuUb3eoVvY",
+     "reason": "label:company_mismatch",
+     "detail": "GRC Management"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAAAJHZs8BXaANiLNNtZz24gPHcIuUb3eoVvY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAABbjn7oByvn70toCtHkPmc_ztX5kku6092E",
+     "reason": "label:company_mismatch",
+     "detail": "GRC Management "
+    },
+    {
+     "id": "li:grcrealty.com:ACwAABbjn7oByvn70toCtHkPmc_ztX5kku6092E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAAB5uLqMB1SD8Z-u6oEDcCwXFAuf9A4_7MVU",
+     "reason": "label:company_mismatch",
+     "detail": "GRC Management"
+    },
+    {
+     "id": "li:grcrealty.com:ACwAAB5uLqMB1SD8Z-u6oEDcCwXFAuf9A4_7MVU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:grcrealty.com:warren-harr",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 31.404
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:grcrealty.com:carl-leung",
+     "reason": "merge:duplicate",
+     "detail": "li:grcrealty.com:ACwAAAJHZs8BXaANiLNNtZz24gPHcIuUb3eoVvY"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0525,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001155,
+  "total_usd": 0.0607,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0607,
+  "usd_per_person": 0.0047
+ },
+ "timings": {
+  "total_seconds": 95.174,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.261,
+   "linkedin": 19.332,
+   "website": 44.13,
+   "extract": 0.046,
+   "label": 31.404,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-grcrealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-grcrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0607,
+   "by_kind": {
+    "persona_profile": 0.0525,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 16,
+    "distinct_rows": 16,
+    "batches": 1,
+    "answered": 16,
+    "retried": 0,
+    "usd": 0.00047,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "grcrealty.com",
+    "record_id": "cb75d762-93c4-4aeb-97e3-1eca08f7261d",
+    "identity": {
+     "attio_name": "GRC Realty",
+     "site_name": "GRC Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/grenadier-realty",
+     "linkedin": "https://www.linkedin.com/company/grenadier-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/grenadier-realty)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.grcrealty.com/about"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1,
+     "Head of operations": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1,
+   "Head of operations": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 8,
+   "website": 4,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-grcrealty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

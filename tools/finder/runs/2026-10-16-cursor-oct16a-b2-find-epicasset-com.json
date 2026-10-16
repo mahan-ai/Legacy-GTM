@@ -1,0 +1,293 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-epicasset-com",
+ "label": "cursor-oct16a-b2-find-epicasset-com",
+ "started": "2026-10-16T16:11:23Z",
+ "ended": "2026-10-16T16:12:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.853
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.559
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.256
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "xr:epicasset.com:1",
+     "reason": "extract:duplicate",
+     "detail": "John Stephanus / President"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.01
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:epicasset.com:ACwAAAE_UdABH3oNqiSjrrjun7nsBw_ETXt7EHo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:epicasset.com:ACwAAANevIkBH-vKfXm2dX1L9eiLxi38XKhS_BE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:epicasset.com:ACwAAArY5j4B2quHYcFDPQJuOP69g8toHkpGm9A",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:epicasset.com:ACwAAANNaNsBj-I6bY7iFfKN_SkWjtIpy_6Q3vI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:epicasset.com:amy-williamsmcmeekin",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:epicasset.com:ACwAAACDHHEB94uzoCo_oRR_Au6GiINgtfSBKWw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:epicasset.com:ACwAAANevIkBH-vKfXm2dX1L9eiLxi38XKhS_BE",
+     "reason": "label:company_mismatch",
+     "detail": "Stephanus Capital Management"
+    },
+    {
+     "id": "li:epicasset.com:ACwAAArY5j4B2quHYcFDPQJuOP69g8toHkpGm9A",
+     "reason": "label:company_mismatch",
+     "detail": "EPIC Property Asset Management Limited"
+    }
+   ],
+   "seconds": 24.385
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:epicasset.com:andrew-hermer",
+     "reason": "merge:duplicate",
+     "detail": "li:epicasset.com:ACwAAAINCh4Bil1m6vZI1PlUbBM4nV7GqyXeu20"
+    },
+    {
+     "id": "web:epicasset.com:tim-oleary",
+     "reason": "merge:duplicate",
+     "detail": "li:epicasset.com:ACwAAACDHHEB94uzoCo_oRR_Au6GiINgtfSBKWw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:epicasset.com:ACwAAAINCh4Bil1m6vZI1PlUbBM4nV7GqyXeu20",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAINCh4Bil1m6vZI1PlUbBM4nV7GqyXeu20 -> https://www.linkedin.com/in/andrew-hermer-73a634b"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.065,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000811,
+  "total_usd": 0.0658,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.0658,
+  "usd_per_person": 0.0044
+ },
+ "timings": {
+  "total_seconds": 79.064,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.853,
+   "linkedin": 10.559,
+   "website": 42.256,
+   "extract": 0.01,
+   "label": 24.385,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-epicasset-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-epicasset-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0658,
+   "by_kind": {
+    "persona_profile": 0.065,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.00031,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "epicasset.com",
+    "record_id": "71e0f31a-d7fe-4403-adde-3420aad6b736",
+    "identity": {
+     "attio_name": "Epic Asset Management",
+     "site_name": "Epic Asset Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/epic-asset-management",
+     "linkedin": "https://www.linkedin.com/company/epic-asset-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 18
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://epicasset.com/aboutus/",
+     "https://epicasset.com/managementteam/"
+    ],
+    "people_found": 15,
+    "people_banked": 15,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 11
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 15,
+   "banked": 15,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 11
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 2,
+   "linkedin": 12
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-epicasset-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

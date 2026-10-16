@@ -1,0 +1,396 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-livingny-com",
+ "label": "cursor-oct16a-b1-find-livingny-com",
+ "started": "2026-10-16T16:09:44Z",
+ "ended": "2026-10-16T16:10:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.181
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:livingny.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 13.171
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:livingny.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.495
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:livingny.com:ACwAAACgts0Bov7NUbt62YKUfRa3uorWZOirc3s",
+     "reason": "label:not_target",
+     "detail": "Sr. Managing Director of Sales "
+    },
+    {
+     "id": "li:livingny.com:ACwAAA_GLIMBrvDGQqXj7nZEahG52w06hHS5NmI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:livingny.com:ACwAADAzbcIBt5MXu1fGki8MLfvG1OMyw_0x0S4",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:livingny.com:ACwAAAfNSHQBqZnECYN0XxWozmcRqxrqoU9YE04",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:livingny.com:ACwAAALgCtABuoXxXFqWl_CfDmRqJ7gze4yGQOo",
+     "reason": "label:not_target",
+     "detail": "Residential Commercial Leasing & Sales Associate"
+    },
+    {
+     "id": "li:livingny.com:ACwAAFRxntkBQLeAdWy5bxCjL2BsBqg6KU6PX60",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:livingny.com:ACwAAEB2XSAB-968Sa8YqB6qwTHWcZgM3lOitu8",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:livingny.com:ACwAAArf7ZEBAf2BPp8ISRJFNoDlsHI0l5Rtens",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:livingny.com:ACwAACQI50sBQnAU0U5ckfMECq_ggYQhPsAlGOw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:livingny.com:ACwAAAuRNPABjeOZcdGCNOtQZ5udxOIBdWUmk50",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:livingny.com:ACwAAAI5slMBEUPKdFDXmzLGbcXl_Hj4fCb06Bo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:livingny.com:ACwAAARmfrABHa84aXP0i2zyxvDDvXsK_OWj2A0",
+     "reason": "label:not_target",
+     "detail": "Real Estate Sales Person"
+    },
+    {
+     "id": "li:livingny.com:ACwAAACYoQcBxlemz-APy7GhFUufu8e-ZoGszPc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:livingny.com:ACwAAAaZtaIBOdjDVrN9hxNnGomBuSD9nBdQ_L8",
+     "reason": "label:not_target",
+     "detail": "Sales and Leasing and Property Management"
+    },
+    {
+     "id": "li:livingny.com:ACwAABkFYpoBpY5IX-aZs-VwRPqWLK0baxp5ytc",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:livingny.com:ACwAAAXCGsUBZoNqW7hTzlpNPIGaCmneqr3sma0",
+     "reason": "label:company_mismatch",
+     "detail": "Living New York"
+    },
+    {
+     "id": "li:livingny.com:ACwAAAXCGsUBZoNqW7hTzlpNPIGaCmneqr3sma0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:livingny.com:ACwAADEuNpMBYXLVjW5yXc6-QAgOKuUNEYgc3vI",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:livingny.com:ACwAAA_JqNABNiBQw6labnJHtwKKO1uWCQNzNHc",
+     "reason": "label:company_mismatch",
+     "detail": "Grand Greene Realty LLC"
+    },
+    {
+     "id": "li:livingny.com:ACwAAA_JqNABNiBQw6labnJHtwKKO1uWCQNzNHc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:livingny.com:ACwAAAErBrcBqDSjDdVntxhH4MKGcuAzPY0WpdA",
+     "reason": "label:company_mismatch",
+     "detail": "Living New York"
+    },
+    {
+     "id": "li:livingny.com:ACwAAAErBrcBqDSjDdVntxhH4MKGcuAzPY0WpdA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:livingny.com:ACwAAFKcVvsBzmLzF6IpU9QDvFVjc2v0oJoJONw",
+     "reason": "label:company_mismatch",
+     "detail": "Living New York"
+    },
+    {
+     "id": "li:livingny.com:ACwAAFKcVvsBzmLzF6IpU9QDvFVjc2v0oJoJONw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:livingny.com:ACwAACR4K8UBGCVV1Gd-5m52Q-O-2LUjkLwBS_g",
+     "reason": "label:company_mismatch",
+     "detail": "Living New York"
+    },
+    {
+     "id": "li:livingny.com:ACwAACR4K8UBGCVV1Gd-5m52Q-O-2LUjkLwBS_g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:livingny.com:ACwAAAP1H1IBFCO4u9M_K9zV5M2sL7IN5OWa9Mw",
+     "reason": "label:company_mismatch",
+     "detail": "Living New York"
+    },
+    {
+     "id": "li:livingny.com:ACwAAAP1H1IBFCO4u9M_K9zV5M2sL7IN5OWa9Mw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:livingny.com:ACwAAAMiJwQBHCCcCjIqYNJgl25BfkVjwA_LW_E",
+     "reason": "label:company_mismatch",
+     "detail": "New York Living Solutions"
+    },
+    {
+     "id": "li:livingny.com:ACwAAAMiJwQBHCCcCjIqYNJgl25BfkVjwA_LW_E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.459
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:livingny.com:ACwAAAErBrcBqDSjDdVntxhH4MKGcuAzPY0WpdA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAErBrcBqDSjDdVntxhH4MKGcuAzPY0WpdA -> https://www.linkedin.com/in/jonathan-bakhash-a1b6906"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0775,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000551,
+  "total_usd": 0.0851,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0851,
+  "usd_per_person": 0.0106
+ },
+ "timings": {
+  "total_seconds": 52.306,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.181,
+   "linkedin": 13.171,
+   "website": 11.495,
+   "extract": 0.0,
+   "label": 27.459,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-livingny-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-livingny-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0851,
+   "by_kind": {
+    "persona_profile": 0.0775,
+    "exa_company": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000409,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "livingny.com",
+    "record_id": "8549e2ef-b6c0-4508-89a3-4e61bf49403f",
+    "identity": {
+     "attio_name": "Premier New York Real Estate",
+     "site_name": "Premier New York Real Estate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/living-real-estate-group",
+     "linkedin": "https://www.linkedin.com/company/living-real-estate-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 23
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-livingny-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

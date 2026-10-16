@@ -1,0 +1,355 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-find-scullycompany-com",
+ "label": "cursor-oct16a-b3-find-scullycompany-com",
+ "started": "2026-10-16T16:13:37Z",
+ "ended": "2026-10-16T16:15:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.417
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.378
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 54.62
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.043
+  },
+  {
+   "name": "label",
+   "arrived": 56,
+   "passed": 40,
+   "stopped": [
+    {
+     "id": "li:scullycompany.com:ACwAAAMApD0BnNnsjFVMFC_gpqCa72TyfZQyibg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing"
+    },
+    {
+     "id": "li:scullycompany.com:ACwAABVW1YcB_DiHce6NITZ3i4N1b7xAMxI5uYw",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the President"
+    },
+    {
+     "id": "li:scullycompany.com:ACwAAAsY7cUB27fQF1F1fd6GMqivV_GkX8n5tt8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:scullycompany.com:ACwAAACkqawBThol-I0h5QXukzmrWPyYKTlgau4",
+     "reason": "label:not_target",
+     "detail": "Vice President of Facilities"
+    },
+    {
+     "id": "li:scullycompany.com:ACwAABKmlfMB6CpV5GrTSqeWy1xa4wobZb1ZD-E",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:scullycompany.com:ACwAAARkaPsBtx7lwI8Odl2DuDiE19hNQBUS6EE",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "web:scullycompany.com:james-scully",
+     "reason": "label:board_or_advisor",
+     "detail": "Co-Chairman"
+    },
+    {
+     "id": "web:scullycompany.com:michael-scully",
+     "reason": "label:board_or_advisor",
+     "detail": "Co-Chairman"
+    },
+    {
+     "id": "web:scullycompany.com:steve-masi",
+     "reason": "label:not_target",
+     "detail": "Vice President of People and Performance"
+    },
+    {
+     "id": "web:scullycompany.com:nicole-erario",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "web:scullycompany.com:james-conway",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Investments"
+    },
+    {
+     "id": "web:scullycompany.com:john-schonborn",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Investments"
+    },
+    {
+     "id": "web:scullycompany.com:neal-hammerschlag",
+     "reason": "label:not_target",
+     "detail": "Vice President of Facilities"
+    },
+    {
+     "id": "web:scullycompany.com:renee-mcintyre",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing"
+    },
+    {
+     "id": "web:scullycompany.com:gennifer-calise",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and Development"
+    },
+    {
+     "id": "web:scullycompany.com:carl-franke",
+     "reason": "label:not_target",
+     "detail": "Director Of Digital Marketing"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:scullycompany.com:ACwAADgDAakBHccMpn03w0TPS22tRlrMUOF_x2w",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 11.423
+  },
+  {
+   "name": "merge",
+   "arrived": 40,
+   "passed": 36,
+   "stopped": [
+    {
+     "id": "web:scullycompany.com:jessica-scully",
+     "reason": "merge:duplicate",
+     "detail": "li:scullycompany.com:ACwAAAD47dMB31dy93B3msXUi65pNB1vimHyYUg"
+    },
+    {
+     "id": "web:scullycompany.com:michael-duncan",
+     "reason": "merge:duplicate",
+     "detail": "li:scullycompany.com:ACwAAAF2o5UBt4EwWPoqGZe9t0P8IAvQDhDbKcA"
+    },
+    {
+     "id": "web:scullycompany.com:linda-hart",
+     "reason": "merge:duplicate",
+     "detail": "li:scullycompany.com:ACwAAAIM5rABFUYAJjl5G69L7uAPefgEzSPpG5E"
+    },
+    {
+     "id": "li:scullycompany.com:ACwAACREuXgBjn9fCpcK5bV4uQ4LpWbZ15B6UxM",
+     "reason": "merge:duplicate",
+     "detail": "li:scullycompany.com:ACwAAARqPrcBOaLWW-LE5dqLggwBWNpn3Ph94HM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:scullycompany.com:ACwAACREuXgBjn9fCpcK5bV4uQ4LpWbZ15B6UxM",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:scullycompany.com:ACwAAARqPrcBOaLWW-LE5dqLggwBWNpn3Ph94HM"
+    },
+    {
+     "id": "li:scullycompany.com:ACwAAAIM5rABFUYAJjl5G69L7uAPefgEzSPpG5E",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAIM5rABFUYAJjl5G69L7uAPefgEzSPpG5E -> https://www.linkedin.com/in/linda-hart-44062bb"
+    },
+    {
+     "id": "web:scullycompany.com:wayne-greagori",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/cio-cto"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 36,
+   "passed": 36,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.125,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000889,
+  "total_usd": 0.1259,
+  "accounts_searched": 1,
+  "people": 36,
+  "usd_per_account": 0.1259,
+  "usd_per_person": 0.0035
+ },
+ "timings": {
+  "total_seconds": 105.883,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.417,
+   "linkedin": 38.378,
+   "website": 54.62,
+   "extract": 0.043,
+   "label": 11.423,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-scullycompany-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-scullycompany-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1259,
+   "by_kind": {
+    "persona_profile": 0.125,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000157,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "scullycompany.com",
+    "record_id": "6b09169f-803b-4801-8390-57134b235c8b",
+    "identity": {
+     "attio_name": "Scully Company",
+     "site_name": "Scully Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/scully-company",
+     "linkedin": "https://www.linkedin.com/company/scully-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 42
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.scullycompany.com/about-us/leadership/"
+    ],
+    "people_found": 36,
+    "people_banked": 36,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 29
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 36,
+   "banked": 36,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 29
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 32,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-scullycompany-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

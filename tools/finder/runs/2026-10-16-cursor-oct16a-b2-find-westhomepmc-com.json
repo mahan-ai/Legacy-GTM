@@ -1,0 +1,323 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-westhomepmc-com",
+ "label": "cursor-oct16a-b2-find-westhomepmc-com",
+ "started": "2026-10-16T16:11:28Z",
+ "ended": "2026-10-16T16:12:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.322
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.72
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 46.63
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "xr:westhomepmc.com:9",
+     "reason": "extract:duplicate",
+     "detail": "Christy Pointer / So Cal Regional Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.026
+  },
+  {
+   "name": "label",
+   "arrived": 30,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:westhomepmc.com:ACwAABQA4LoBiHISZXv6zSX4oyignkihpU7F2XQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:westhomepmc.com:ACwAAAdZAgsBEWXyeEyd-hxMJ9Sr_O9R34VEseY",
+     "reason": "label:not_target",
+     "detail": "Leasing Sales Representative"
+    },
+    {
+     "id": "li:westhomepmc.com:ACwAAAQkc4MBEeRqYKvN1WfjuyqSp436zsb5Ft0",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:westhomepmc.com:christina-bartlett",
+     "reason": "label:not_target",
+     "detail": "Sr. Director of Property Management"
+    },
+    {
+     "id": "web:westhomepmc.com:marge-enrique",
+     "reason": "label:not_target",
+     "detail": "Sr. Director of Marketing"
+    },
+    {
+     "id": "web:westhomepmc.com:emilia-leon",
+     "reason": "label:not_target",
+     "detail": "Director of Culture and Development"
+    },
+    {
+     "id": "web:westhomepmc.com:justice-bryan",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:westhomepmc.com:anna-keesling",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:westhomepmc.com:christy-pointer",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:westhomepmc.com:ashly-fennel",
+     "reason": "label:not_target",
+     "detail": "So Cal Regional Manager"
+    },
+    {
+     "id": "web:westhomepmc.com:ana-mickey",
+     "reason": "label:not_target",
+     "detail": "Nor Cal Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:westhomepmc.com:shane-robinson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.994
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "web:westhomepmc.com:shane-robinson",
+     "reason": "merge:duplicate",
+     "detail": "li:westhomepmc.com:ACwAACluz8sBl7y8bj6vG2SbFnet25UMZUn7Zm0"
+    },
+    {
+     "id": "li:westhomepmc.com:ACwAAEcXUIYB5_6ggHBti32HVUQwf2EowSlV2x4",
+     "reason": "merge:duplicate",
+     "detail": "li:westhomepmc.com:ACwAAFF-5AABbnBBkNgedyU9qyIPV-8fNlIYKME"
+    },
+    {
+     "id": "li:westhomepmc.com:ACwAAEcXDC0BAC-5D8HgbCwogz5gYfAGL5Mzdb8",
+     "reason": "merge:duplicate",
+     "detail": "li:westhomepmc.com:ACwAAFF-5AABbnBBkNgedyU9qyIPV-8fNlIYKME"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:westhomepmc.com:ACwAAEcXUIYB5_6ggHBti32HVUQwf2EowSlV2x4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:westhomepmc.com:ACwAAFF-5AABbnBBkNgedyU9qyIPV-8fNlIYKME"
+    },
+    {
+     "id": "li:westhomepmc.com:ACwAAEcXDC0BAC-5D8HgbCwogz5gYfAGL5Mzdb8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:westhomepmc.com:ACwAAFF-5AABbnBBkNgedyU9qyIPV-8fNlIYKME"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0725,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000859,
+  "total_usd": 0.0734,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.0734,
+  "usd_per_person": 0.0046
+ },
+ "timings": {
+  "total_seconds": 85.692,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.322,
+   "linkedin": 15.72,
+   "website": 46.63,
+   "extract": 0.026,
+   "label": 22.994,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-westhomepmc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-westhomepmc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0734,
+   "by_kind": {
+    "persona_profile": 0.0725,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000296,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "westhomepmc.com",
+    "record_id": "95b1dff4-43b4-44e6-96e3-0d24d804484d",
+    "identity": {
+     "attio_name": "Westhome Property Management",
+     "site_name": "Westhome Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/westhome-property-management-company",
+     "linkedin": "https://www.linkedin.com/company/westhome-property-management-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 21
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.westhomepmc.com/our-team/"
+    ],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 12
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 12
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 15
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-westhomepmc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

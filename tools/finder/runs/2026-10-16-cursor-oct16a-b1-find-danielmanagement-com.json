@@ -1,0 +1,377 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-danielmanagement-com",
+ "label": "cursor-oct16a-b1-find-danielmanagement-com",
+ "started": "2026-10-16T16:10:26Z",
+ "ended": "2026-10-16T16:11:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.093
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:danielmanagement.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/daniel-management-group)"
+    }
+   ],
+   "seconds": 17.516
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.906
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.023
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:danielmanagement.com:ACwAAB0Wug8B1D359QZtbU9EaDhhoMfAXXS8xf0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Maintenance "
+    },
+    {
+     "id": "li:danielmanagement.com:ACwAAFf5_ncBLdhT7uWrx8TNnjQSfRPGkBMy648",
+     "reason": "label:not_target",
+     "detail": "Vice President of Maintenance"
+    },
+    {
+     "id": "web:danielmanagement.com:kenia-rivera",
+     "reason": "label:not_target",
+     "detail": "VP of Property Management"
+    },
+    {
+     "id": "web:danielmanagement.com:dara-anjum",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:danielmanagement.com:iso-perazic",
+     "reason": "label:not_target",
+     "detail": "VP of Maintenance"
+    },
+    {
+     "id": "web:danielmanagement.com:lauren-evett",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:danielmanagement.com:destiny-hetland",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager \u2013\u2013 Wisconsin"
+    },
+    {
+     "id": "web:danielmanagement.com:lyndi-merced",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:danielmanagement.com:hannah-murrayking",
+     "reason": "label:not_target",
+     "detail": "Sr. People Operations Manager"
+    },
+    {
+     "id": "web:danielmanagement.com:james-minnie",
+     "reason": "label:not_target",
+     "detail": "Construction Manager"
+    },
+    {
+     "id": "web:danielmanagement.com:mark-munoz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:danielmanagement.com:nicole-alexander",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:danielmanagement.com:ACwAAAF6UV8B1SPazbgFdbxNfteKwuWORG1SAuk",
+     "reason": "label:company_mismatch",
+     "detail": "Daniel Management Group, Inc."
+    },
+    {
+     "id": "li:danielmanagement.com:ACwAAAF6UV8B1SPazbgFdbxNfteKwuWORG1SAuk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:danielmanagement.com:ACwAAD8C05QBBRgMuat0IsA_UYjSKZ-BNx97fcY",
+     "reason": "label:company_mismatch",
+     "detail": "Daniel Management Group, Inc."
+    },
+    {
+     "id": "li:danielmanagement.com:ACwAAD8C05QBBRgMuat0IsA_UYjSKZ-BNx97fcY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:danielmanagement.com:ACwAAE3eIZMByb95XxBa-kgT0v-4vwAlT-bSLtw",
+     "reason": "label:company_mismatch",
+     "detail": "Daniel Management Group, Inc."
+    },
+    {
+     "id": "li:danielmanagement.com:ACwAAE3eIZMByb95XxBa-kgT0v-4vwAlT-bSLtw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:danielmanagement.com:ACwAACmy_cYBoC-HUvSgB3bDo2ZK82gAU9YlEHs",
+     "reason": "label:company_mismatch",
+     "detail": "Daniel Management Group, Inc."
+    },
+    {
+     "id": "li:danielmanagement.com:ACwAACmy_cYBoC-HUvSgB3bDo2ZK82gAU9YlEHs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:danielmanagement.com:ACwAACLpOX4BBZNWHmEiUyCYhjXM1QCAAuJL2Pk",
+     "reason": "label:company_mismatch",
+     "detail": "Daniel Management Group, Inc."
+    },
+    {
+     "id": "li:danielmanagement.com:ACwAACLpOX4BBZNWHmEiUyCYhjXM1QCAAuJL2Pk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:danielmanagement.com:ACwAAAB8qUoBN2u35-zITpmCVoI9qjbGc9pmL8U",
+     "reason": "label:company_mismatch",
+     "detail": "Daniel Management Group, Inc."
+    },
+    {
+     "id": "li:danielmanagement.com:ACwAAAB8qUoBN2u35-zITpmCVoI9qjbGc9pmL8U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:danielmanagement.com:robert-wasserman",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.765
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:danielmanagement.com:roger-daniel",
+     "reason": "merge:duplicate",
+     "detail": "li:danielmanagement.com:ACwAAAF6UV8B1SPazbgFdbxNfteKwuWORG1SAuk"
+    },
+    {
+     "id": "web:danielmanagement.com:jonathan-sheil",
+     "reason": "merge:duplicate",
+     "detail": "li:danielmanagement.com:ACwAAE3eIZMByb95XxBa-kgT0v-4vwAlT-bSLtw"
+    },
+    {
+     "id": "web:danielmanagement.com:gerry-ostergard",
+     "reason": "merge:duplicate",
+     "detail": "li:danielmanagement.com:ACwAAAB8qUoBN2u35-zITpmCVoI9qjbGc9pmL8U"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000923,
+  "total_usd": 0.0479,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0479,
+  "usd_per_person": 0.0068
+ },
+ "timings": {
+  "total_seconds": 76.303,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.093,
+   "linkedin": 17.516,
+   "website": 37.906,
+   "extract": 0.023,
+   "label": 20.765,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-danielmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-danielmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0479,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000335,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "danielmanagement.com",
+    "record_id": "e364228c-3088-456c-bbd1-1d55d906c053",
+    "identity": {
+     "attio_name": "Daniel Management",
+     "site_name": "Daniel Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/daniel-management-group",
+     "linkedin": "https://www.linkedin.com/company/daniel-management-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/daniel-management-group)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://danielmanagement.com/about/"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 3,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-danielmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

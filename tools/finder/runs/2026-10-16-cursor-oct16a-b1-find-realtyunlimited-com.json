@@ -1,0 +1,267 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-realtyunlimited-com",
+ "label": "cursor-oct16a-b1-find-realtyunlimited-com",
+ "started": "2026-10-16T16:10:47Z",
+ "ended": "2026-10-16T16:11:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.142
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:realtyunlimited.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/real-living-realty-unlimited)"
+    }
+   ],
+   "seconds": 11.199
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:realtyunlimited.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 24.429
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:realtyunlimited.com:ACwAAATiPN4BLP8G2sPqnv1o0u7R6D1I_iZuWfg",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:realtyunlimited.com:ACwAAASPsNgB7s_93OgcLLCbS_OGalKuqgmZwLo",
+     "reason": "label:company_mismatch",
+     "detail": "Realty Unlimited, Inc."
+    },
+    {
+     "id": "li:realtyunlimited.com:ACwAAASPsNgB7s_93OgcLLCbS_OGalKuqgmZwLo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:realtyunlimited.com:ACwAAERxcgcBc_QqgdiN5hTpc7lAIhNh11Qkd8A",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:realtyunlimited.com:ACwAAATiPN4BLP8G2sPqnv1o0u7R6D1I_iZuWfg",
+     "reason": "label:company_mismatch",
+     "detail": "Real Living Realty Unlimited"
+    }
+   ],
+   "seconds": 23.26
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:realtyunlimited.com:ACwAAASPsNgB7s_93OgcLLCbS_OGalKuqgmZwLo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAASPsNgB7s_93OgcLLCbS_OGalKuqgmZwLo -> https://www.linkedin.com/in/kevin-schevers-90876521"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000665,
+  "total_usd": 0.0277,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0277,
+  "usd_per_person": 0.0138
+ },
+ "timings": {
+  "total_seconds": 59.03,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.142,
+   "linkedin": 11.199,
+   "website": 24.429,
+   "extract": 0.0,
+   "label": 23.26,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-realtyunlimited-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-realtyunlimited-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0277,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "exa_company": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000325,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "realtyunlimited.com",
+    "record_id": "94549f9f-deb4-4712-bb6d-f489ceae3356",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Home Rentals",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/real-living-realty-unlimited",
+     "linkedin": "https://www.linkedin.com/company/real-living-realty-unlimited",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'realtyunlimited'; the company page real-living-realty-unlimited does; repair: exa names the page already tried (https://www.linkedin.com/company/real-living-realty-unlimited)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-realtyunlimited-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

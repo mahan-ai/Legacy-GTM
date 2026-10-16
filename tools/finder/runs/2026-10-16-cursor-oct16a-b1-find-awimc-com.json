@@ -1,0 +1,316 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-awimc-com",
+ "label": "cursor-oct16a-b1-find-awimc-com",
+ "started": "2026-10-16T16:09:44Z",
+ "ended": "2026-10-16T16:10:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.191
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:awimc.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/awi-management-corporation)"
+    }
+   ],
+   "seconds": 16.914
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:awimc.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:awimc.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 18.127
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:awimc.com:ACwAAAL9YOIB5Kc6OnkCc0LhtAFipAycDvTAJD4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:awimc.com:ACwAACaH9_AB6v5HoNqaYh7WQdLFBKVxisdlfGA",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:awimc.com:ACwAAGhQz6kBgCTk_r7ydV6OVbysBoypRL1EUic",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance "
+    },
+    {
+     "id": "li:awimc.com:ACwAAB9y0QEBUD30TVCI7WQaANJRLQ599cCHlcI",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources Operations "
+    },
+    {
+     "id": "li:awimc.com:ACwAAAn1nQEByR9XiWB09_LbwPytSQ1cGq45NcY",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "li:awimc.com:ACwAABoJpToBOfV-5AKJJcoH-RDn5sDdWWIVmXc",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:awimc.com:ACwAAAFfstEBggeCETEEf1FME5b0_8rKbSOknA4",
+     "reason": "label:company_mismatch",
+     "detail": "AWI Management Corporation"
+    },
+    {
+     "id": "li:awimc.com:ACwAAAFfstEBggeCETEEf1FME5b0_8rKbSOknA4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:awimc.com:ACwAAFCM51oBdF7BBIvMEhu6RJU7ZKHkAOCpA5s",
+     "reason": "label:company_mismatch",
+     "detail": "AWI Management Corporation"
+    },
+    {
+     "id": "li:awimc.com:ACwAAFCM51oBdF7BBIvMEhu6RJU7ZKHkAOCpA5s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:awimc.com:ACwAAAJ3z8MB9Wdd5n-KrR1tsKNYyuAfI7dObQE",
+     "reason": "label:company_mismatch",
+     "detail": "AWI Management Corporation"
+    },
+    {
+     "id": "li:awimc.com:ACwAAAJ3z8MB9Wdd5n-KrR1tsKNYyuAfI7dObQE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:awimc.com:ACwAAB2Z4vQBO-7oFEbHxaHy9vJZOyBhMVJXB7s",
+     "reason": "label:company_mismatch",
+     "detail": "AWI Management Corporation"
+    },
+    {
+     "id": "li:awimc.com:ACwAAB2Z4vQBO-7oFEbHxaHy9vJZOyBhMVJXB7s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.96
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:awimc.com:ACwAAAFfstEBggeCETEEf1FME5b0_8rKbSOknA4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAFfstEBggeCETEEf1FME5b0_8rKbSOknA4 -> https://www.linkedin.com/in/jontattersall"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000539,
+  "total_usd": 0.0525,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0525,
+  "usd_per_person": 0.0131
+ },
+ "timings": {
+  "total_seconds": 49.192,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.191,
+   "linkedin": 16.914,
+   "website": 18.127,
+   "extract": 0.0,
+   "label": 13.96,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-awimc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-awimc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0525,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "exa_company": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000216,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "awimc.com",
+    "record_id": "84de2140-1e8d-46e6-a0a4-9af2b81e9e6c",
+    "identity": {
+     "attio_name": "AWI",
+     "site_name": "AWI",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/awi-management-corporation",
+     "linkedin": "https://www.linkedin.com/company/awi-management-corporation",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/awi-management-corporation)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-awimc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,388 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-find-dukeproperties-com",
+ "label": "cursor-oct16a-b3-find-dukeproperties-com",
+ "started": "2026-10-16T16:14:20Z",
+ "ended": "2026-10-16T16:15:50Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.25
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:dukeproperties.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/duke-properties)"
+    }
+   ],
+   "seconds": 21.027
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.982
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.017
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:dukeproperties.com:ACwAAAjoUVoBUNpkyqV2qE9Per5lJzO9kWfQ-K0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAAAvLX-8Bm70UXeSh7kBVTHMusq00ztX-i7k",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAABww4qwBZ9Ax5ftaooP0vEWlrEvXtOeP2e4",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAABkC8mQBsdjzmgNsyClxz7avIbmB4B2BJdc",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Home Lending Advisor"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAAAKL5GYB5NvleT95H2nmBqMwFeGgQgJbTnA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAACJRmKcBHjMF6Ou5-LVDd7eH9xro_z2JuJI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAABD_0YoBLDnIMTCGxYJy4p3UeqF6cArXDvw",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAAAAMDXgBCFKnTVLjGorJawseAww36vF_NlM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAAACXxncB1mBk93a-WhATCAvSYB1yzCYKREs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:dukeproperties.com:leon-chen",
+     "reason": "label:not_target",
+     "detail": "Financial Controller"
+    },
+    {
+     "id": "web:dukeproperties.com:tricia-ramdahinsmall",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Leasing Coordinator"
+    },
+    {
+     "id": "web:dukeproperties.com:hitarth-shah",
+     "reason": "label:not_target",
+     "detail": "Acquisitions Analyst"
+    },
+    {
+     "id": "web:dukeproperties.com:jake-hossanjakir",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dukeproperties.com:lawrence-huang",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dukeproperties.com:stacy-dweck",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dukeproperties.com:benji-matteo",
+     "reason": "label:title_noise",
+     "detail": "Assistant to the CEO"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dukeproperties.com:ACwAAAGIUoMBAKvsdkjRC9_XMuO6-zLnD8JsvMA",
+     "reason": "label:company_mismatch",
+     "detail": "Duke Properties"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAAAGIUoMBAKvsdkjRC9_XMuO6-zLnD8JsvMA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAABkuX64Bg50WuDzvEMJ3OXedzgLJLjXJPdk",
+     "reason": "label:company_mismatch",
+     "detail": "Duke Properties LLC"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAABkuX64Bg50WuDzvEMJ3OXedzgLJLjXJPdk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAAAjoUVoBUNpkyqV2qE9Per5lJzO9kWfQ-K0",
+     "reason": "label:company_mismatch",
+     "detail": "BURNS REAL ESTATE AND DEVELOPMENT CO"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAAADE8mcB6SL1v2UB9cwe7Jlp_tkSEURZEVk",
+     "reason": "label:company_mismatch",
+     "detail": "duke properties"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAAADE8mcB6SL1v2UB9cwe7Jlp_tkSEURZEVk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAABD_0YoBLDnIMTCGxYJy4p3UeqF6cArXDvw",
+     "reason": "label:company_mismatch",
+     "detail": "Duke Properties of Keller Williams Luxury"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAAACXxncB1mBk93a-WhATCAvSYB1yzCYKREs",
+     "reason": "label:company_mismatch",
+     "detail": "Lewis Brisbois"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAAAWQvHYBogqxCgEB0ug-ImLGkXKvehQYmQk",
+     "reason": "label:company_mismatch",
+     "detail": "Duke Properties"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAAAWQvHYBogqxCgEB0ug-ImLGkXKvehQYmQk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 32.668
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:dukeproperties.com:ACwAAADE8mcB6SL1v2UB9cwe7Jlp_tkSEURZEVk",
+     "reason": "merge:duplicate",
+     "detail": "li:dukeproperties.com:ACwAAAGIUoMBAKvsdkjRC9_XMuO6-zLnD8JsvMA"
+    },
+    {
+     "id": "web:dukeproperties.com:albert-dweck",
+     "reason": "merge:duplicate",
+     "detail": "li:dukeproperties.com:ACwAAAGIUoMBAKvsdkjRC9_XMuO6-zLnD8JsvMA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dukeproperties.com:ACwAAADE8mcB6SL1v2UB9cwe7Jlp_tkSEURZEVk",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:dukeproperties.com:ACwAAAGIUoMBAKvsdkjRC9_XMuO6-zLnD8JsvMA"
+    },
+    {
+     "id": "li:dukeproperties.com:ACwAAAGIUoMBAKvsdkjRC9_XMuO6-zLnD8JsvMA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAGIUoMBAKvsdkjRC9_XMuO6-zLnD8JsvMA -> https://www.linkedin.com/in/albertdweck"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0525,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000938,
+  "total_usd": 0.0604,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0604,
+  "usd_per_person": 0.0201
+ },
+ "timings": {
+  "total_seconds": 88.944,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.25,
+   "linkedin": 21.027,
+   "website": 34.982,
+   "extract": 0.017,
+   "label": 32.668,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-dukeproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-dukeproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0604,
+   "by_kind": {
+    "persona_profile": 0.0525,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000445,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dukeproperties.com",
+    "record_id": "2d665494-1e1f-46a5-be5e-9ac4bc1aa308",
+    "identity": {
+     "attio_name": "Duke Management",
+     "site_name": "Duke Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/duke-properties",
+     "linkedin": "https://www.linkedin.com/company/duke-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/duke-properties)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.dukeproperties.com/our-people"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-dukeproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

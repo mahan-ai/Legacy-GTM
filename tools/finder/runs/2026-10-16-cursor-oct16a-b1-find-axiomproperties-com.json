@@ -1,0 +1,318 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b1-find-axiomproperties-com",
+ "label": "cursor-oct16a-b1-find-axiomproperties-com",
+ "started": "2026-10-16T16:09:43Z",
+ "ended": "2026-10-16T16:10:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.206
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.748
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 29.548
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.025
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:axiomproperties.com:ACwAAC_I7ZoBHRxUshBYMsM-Tel5bbVuGXBa4Sk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:axiomproperties.com:ACwAAAPBO8oB4EWKZwjABow5QDqtrGaZiTOkLhc",
+     "reason": "label:not_target",
+     "detail": "Chartered Accountant"
+    },
+    {
+     "id": "li:axiomproperties.com:ACwAABGaWsAB5kDL9gKjfEuj7JtZgmzTv2K_Sls",
+     "reason": "label:not_target",
+     "detail": "Lead maintenance technician"
+    },
+    {
+     "id": "li:axiomproperties.com:ACwAADQgVDMBft685lkvZTvqfMEdY1YZ2t9100U",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:axiomproperties.com:ACwAADrOxDABx-J4km273sxXmMXRta07i5UB1HA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:axiomproperties.com:ACwAAANs4gIBz_x5o93a1acCk441RInFAIKHSI8",
+     "reason": "label:not_target",
+     "detail": "Business Operations Manager"
+    },
+    {
+     "id": "web:axiomproperties.com:ivana-mihalic",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:axiomproperties.com:michael-bleker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:axiomproperties.com:kelly-gundberg",
+     "reason": "label:not_target",
+     "detail": "Director of Training and Development"
+    },
+    {
+     "id": "web:axiomproperties.com:joshua-kennedy",
+     "reason": "label:not_target",
+     "detail": "Regional Manager, Development & Corporate Services"
+    },
+    {
+     "id": "web:axiomproperties.com:logan-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:axiomproperties.com:asta-podhora",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:axiomproperties.com:jason-faulks",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:axiomproperties.com:laura-determan",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 13.915
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:axiomproperties.com:michael-silk",
+     "reason": "merge:duplicate",
+     "detail": "li:axiomproperties.com:ACwAAARE7S8BSgEMoIvAmXgdyBpD5kqgU3GxVws"
+    },
+    {
+     "id": "web:axiomproperties.com:roger-cagann",
+     "reason": "merge:duplicate",
+     "detail": "li:axiomproperties.com:ACwAAAC0FkwBBQgYF7Nk1vmCkx6Wn3stXmNsXL8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:axiomproperties.com:ACwAAARE7S8BSgEMoIvAmXgdyBpD5kqgU3GxVws",
+     "reason": "merge:name_variant",
+     "detail": "Michael Silk (web:axiomproperties.com:michael-silk)"
+    },
+    {
+     "id": "li:axiomproperties.com:ACwAAARE7S8BSgEMoIvAmXgdyBpD5kqgU3GxVws",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAARE7S8BSgEMoIvAmXgdyBpD5kqgU3GxVws -> https://www.linkedin.com/in/mike-silk-2bbba21b"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000604,
+  "total_usd": 0.0706,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.0706,
+  "usd_per_person": 0.0047
+ },
+ "timings": {
+  "total_seconds": 59.443,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.206,
+   "linkedin": 15.748,
+   "website": 29.548,
+   "extract": 0.025,
+   "label": 13.915,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-axiomproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-axiomproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0706,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000192,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "axiomproperties.com",
+    "record_id": "d1a52325-dca8-4bb8-87a4-32ad36326b0b",
+    "identity": {
+     "attio_name": "Axiom Properties",
+     "site_name": "Axiom Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/axiom-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/axiom-properties-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 20
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.axiomproperties.com/about"
+    ],
+    "people_found": 15,
+    "people_banked": 15,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 10
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 15,
+   "banked": 15,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 10
+  },
+  "found_via_counts": {
+   "linkedin": 12,
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b1-find-axiomproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
