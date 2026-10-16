@@ -555,3 +555,7 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-16T18:03:41Z] b3: launched finish (pid 83399, attempt 1)
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T18:03:41Z]
+batch_log: 56 rows (51 batches, 10 days, 1 kept from the tab) written to Batches!A1:Y57
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T18:03:51Z]
+[2026-10-16T18:03:51Z] wave 7: 1 jobs, 2 prompts
