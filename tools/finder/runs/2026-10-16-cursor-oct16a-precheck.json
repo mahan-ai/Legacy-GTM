@@ -1,0 +1,1949 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-precheck",
+ "label": "cursor-oct16a-precheck",
+ "started": "2026-10-16T16:02:55Z",
+ "ended": "2026-10-16T16:08:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 129,
+   "passed": 128,
+   "stopped": [
+    {
+     "id": "acct:215-management-inc.ueniweb.com",
+     "reason": "account:no_domain",
+     "detail": "215-management-inc.ueniweb.com"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 128,
+   "passed": 125,
+   "stopped": [
+    {
+     "id": "acct:tmamgroup.com",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (403); attio name shares no word with 'tmamgroup'; searched again later, not binned (try 1 of 3)"
+    },
+    {
+     "id": "acct:arrowheadhousing.com",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (403); attio name shares no word with 'arrowheadhousing'; searched again later, not binned (try 1 of 3)"
+    },
+    {
+     "id": "acct:camcre.com",
+     "reason": "identity:unverified",
+     "detail": "neither the attio name nor a site name shares a word with 'camcre'"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:prd.net",
+     "reason": "identity:name_fix",
+     "detail": "None -> PRD"
+    },
+    {
+     "id": "acct:dennisrealty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Dennis Realty"
+    },
+    {
+     "id": "acct:ashdownphillips.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Ashdown Phillips & Partners"
+    },
+    {
+     "id": "acct:guardianassetmgt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Guardian"
+    },
+    {
+     "id": "acct:yarealty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Young America Realty"
+    },
+    {
+     "id": "acct:awimc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> AWI"
+    },
+    {
+     "id": "acct:livingny.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Premier New York Real Estate"
+    },
+    {
+     "id": "acct:crmresidential.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> CRM Residential"
+    },
+    {
+     "id": "acct:grcrealty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> GRC Realty"
+    },
+    {
+     "id": "acct:grcrealty.com",
+     "reason": "identity:linkedin_from_homepage",
+     "detail": "https://www.linkedin.com/company/grenadier-realty"
+    },
+    {
+     "id": "acct:ca-mgmt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Chamberlin & Associates, LLC"
+    },
+    {
+     "id": "acct:epicasset.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Epic Asset Management"
+    },
+    {
+     "id": "acct:westhomepmc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Westhome Property Management"
+    },
+    {
+     "id": "acct:eenhoorn.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Eenhoorn"
+    },
+    {
+     "id": "acct:zeller.us",
+     "reason": "identity:name_fix",
+     "detail": "None -> Zeller"
+    },
+    {
+     "id": "acct:thiestalle.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Thies & Talle"
+    },
+    {
+     "id": "acct:rivstone.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Riverstone"
+    },
+    {
+     "id": "acct:excaliburhomes.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Excalibur"
+    },
+    {
+     "id": "acct:concordiaproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Concordia Properties"
+    },
+    {
+     "id": "acct:citysidecorp.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Cityside Management"
+    },
+    {
+     "id": "acct:hegenes.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Hegenes Properties"
+    },
+    {
+     "id": "acct:scullycompany.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Scully Company"
+    },
+    {
+     "id": "acct:princetonproperty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Princeton Property Management"
+    },
+    {
+     "id": "acct:princetonproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Princeton Properties"
+    },
+    {
+     "id": "acct:cambridgemsi.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Cambridge Management Services, Inc."
+    },
+    {
+     "id": "acct:cmpliving.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Cornerstone Managed Properties"
+    },
+    {
+     "id": "acct:founders3.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Founders 3 Management Company"
+    },
+    {
+     "id": "acct:fpacific.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> First Pacific Group"
+    },
+    {
+     "id": "acct:housingcatalyst.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Housing Catalyst"
+    },
+    {
+     "id": "acct:neiders.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> The Neiders Company"
+    },
+    {
+     "id": "acct:richmarkproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Richmark Properties, Inc."
+    },
+    {
+     "id": "acct:ewingandclark.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Ewing & Clark Inc."
+    },
+    {
+     "id": "acct:bmresidential.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Blue Magma Residential, LLC"
+    },
+    {
+     "id": "acct:levinegroups.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Levine Management Group, Inc."
+    },
+    {
+     "id": "acct:horizondbm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Horizon Develop Build Manage"
+    },
+    {
+     "id": "acct:rhmrealestategroup.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> RHM Real Estate Group"
+    },
+    {
+     "id": "acct:kgip.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> KG Investment Properties"
+    },
+    {
+     "id": "acct:communityrootshousing.org",
+     "reason": "identity:name_fix",
+     "detail": "None -> Community Roots Housing"
+    },
+    {
+     "id": "acct:standardmanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Standard Asset Management & Investments"
+    },
+    {
+     "id": "acct:argo.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Argo Real Estate"
+    },
+    {
+     "id": "acct:yalemanagementservices.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Yale Management Services"
+    },
+    {
+     "id": "acct:mlpropgroup.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> ML Property Group"
+    },
+    {
+     "id": "acct:partnershippm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Partnership Property Management"
+    },
+    {
+     "id": "acct:indusmgmt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Indus Communities"
+    },
+    {
+     "id": "acct:sinatraandcompany.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Sinatra & Co."
+    },
+    {
+     "id": "acct:cilker.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Cilker"
+    },
+    {
+     "id": "acct:rentrrc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Realty Consultants Property Management"
+    },
+    {
+     "id": "acct:prandiprop.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> PRANDI Property Management"
+    },
+    {
+     "id": "acct:danielmanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Daniel Management"
+    },
+    {
+     "id": "acct:structureproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Structure Properties"
+    },
+    {
+     "id": "acct:legacyre.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Legacy Real Estate"
+    },
+    {
+     "id": "acct:homebasicsrealestate.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Home Basics Real Estate and property management."
+    },
+    {
+     "id": "acct:carrowrealestateservices.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Carrow Real Estate Services, LLC"
+    },
+    {
+     "id": "acct:completepropertymanagement.co.uk",
+     "reason": "identity:name_fix",
+     "detail": "None -> Complete Property Management Solutions Ltd"
+    },
+    {
+     "id": "acct:hrcproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Housing Resource Corp"
+    },
+    {
+     "id": "acct:evergreenpropertymgmt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Evergreen Property Management"
+    },
+    {
+     "id": "acct:expressrealtyok.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Express Realty Inc"
+    },
+    {
+     "id": "acct:cigproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> CIG Communities"
+    },
+    {
+     "id": "acct:riseprop.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Rise Property Group"
+    },
+    {
+     "id": "acct:obxcarolina.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Best vacation rental service on the OBX"
+    },
+    {
+     "id": "acct:tiner.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Tiner Properties"
+    },
+    {
+     "id": "acct:wilshireskyline.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Wilshire Skyline"
+    },
+    {
+     "id": "acct:aiyproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> AIY Properties"
+    },
+    {
+     "id": "acct:amcpropertyservices.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> AMC Property Services, LLC"
+    },
+    {
+     "id": "acct:mesaproperties.net",
+     "reason": "identity:name_fix",
+     "detail": "None -> Mesa Properties"
+    },
+    {
+     "id": "acct:firstwesternproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> First Western Properties"
+    },
+    {
+     "id": "acct:odurent.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> ODUrent"
+    },
+    {
+     "id": "acct:patriot-properties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Patriot Properties"
+    },
+    {
+     "id": "acct:wrightdavis.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> WrightDavis"
+    },
+    {
+     "id": "acct:midsouthhomebuyers.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Mid South Home Buyers"
+    },
+    {
+     "id": "acct:jamico.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Jamico Properties"
+    },
+    {
+     "id": "acct:classleasing.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> CLASS"
+    },
+    {
+     "id": "acct:scott-properties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Scott Properties Group"
+    },
+    {
+     "id": "acct:dukeproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Duke Management"
+    },
+    {
+     "id": "acct:casamagnarealty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> CasaMagna Realty LLC"
+    },
+    {
+     "id": "acct:nailongisland.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> NAI Long Island"
+    },
+    {
+     "id": "acct:omnikeytexas.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> OmniKey Property Management"
+    },
+    {
+     "id": "acct:allviewrealestate.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> AllView Real Estate"
+    },
+    {
+     "id": "acct:901properties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> 901 Properties"
+    },
+    {
+     "id": "acct:linnemannrealty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Linnemann Realty"
+    },
+    {
+     "id": "acct:fiorecompanies.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Fiore"
+    },
+    {
+     "id": "acct:ehmgmt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Emerald Housing Management, LLC"
+    },
+    {
+     "id": "acct:doorby.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Doorby Property Management"
+    },
+    {
+     "id": "acct:cowgill.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Cowgill"
+    },
+    {
+     "id": "acct:bluefrogpm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Blue Frog Property Management"
+    },
+    {
+     "id": "acct:tnwlc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> TNWLC"
+    },
+    {
+     "id": "acct:sasapartments.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Soderberg Apartment Specialists"
+    },
+    {
+     "id": "acct:themaimongroup.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Maimon Group"
+    },
+    {
+     "id": "acct:palisadeproperty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Palisade"
+    },
+    {
+     "id": "acct:core3pm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Core 3"
+    },
+    {
+     "id": "acct:rohcsmanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Rohcs Management"
+    },
+    {
+     "id": "acct:hh-fund.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> HH Fund"
+    },
+    {
+     "id": "acct:wsr.net",
+     "reason": "identity:name_fix",
+     "detail": "None -> WSR Real Estate"
+    },
+    {
+     "id": "acct:keyrentertulsa.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Keyrenter Tulsa"
+    },
+    {
+     "id": "acct:metmgmt.net",
+     "reason": "identity:name_fix",
+     "detail": "None -> Metropolitan Management"
+    },
+    {
+     "id": "acct:4lakesproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> 4 Lakes Properties"
+    },
+    {
+     "id": "acct:metricpropertymanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Metric Property Management"
+    },
+    {
+     "id": "acct:northstarmgmt.net",
+     "reason": "identity:name_fix",
+     "detail": "None -> NorthStar Management & Consulting"
+    },
+    {
+     "id": "acct:hmre.net",
+     "reason": "identity:name_fix",
+     "detail": "None -> HMRE"
+    },
+    {
+     "id": "acct:baypropertygroup.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Bay Property Group"
+    },
+    {
+     "id": "acct:innovativerealtyfl.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Innovative Realty LLC"
+    },
+    {
+     "id": "acct:rizepm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Rize Property Management"
+    },
+    {
+     "id": "acct:stokleyproperties.net",
+     "reason": "identity:name_fix",
+     "detail": "None -> Stokley Properties, Inc."
+    }
+   ],
+   "seconds": 83.226
+  },
+  {
+   "name": "icp",
+   "arrived": 125,
+   "passed": 115,
+   "stopped": [
+    {
+     "id": "acct:dennisrealty.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"The best up to date real estate listings and comprehensive neighborhood information for the greater Florida area.\""
+    },
+    {
+     "id": "acct:ashdownphillips.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"experience across commercial office buildings, business parks, industrial estates and shopping and leisure destinations.\""
+    },
+    {
+     "id": "acct:kgip.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Currently managing over 25 million SF of office, retail and industrial properties across the Pacific Northwest and California.\""
+    },
+    {
+     "id": "acct:carrowrealestateservices.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Carrow Real Estate Services, LLC is a full service commercial real estate firm serving clients in the private sector and government.\""
+    },
+    {
+     "id": "acct:riseprop.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"commercial real estate in Atlanta and beyond.\""
+    },
+    {
+     "id": "acct:obxcarolina.com",
+     "reason": "icp:out_str",
+     "detail": "\"Best vacation rental service on the OBX\""
+    },
+    {
+     "id": "acct:firstwesternproperties.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Premier Commercial Real Estate Serving the Greater Pacific Northwest\""
+    },
+    {
+     "id": "acct:nailongisland.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Our primary offerings center on the sales and leasing of industrial, office, and retail properties.\""
+    },
+    {
+     "id": "acct:oaklandcreek.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"Oakland Creek helps renters find apartments\u2014fast, free, and stress-free.\""
+    },
+    {
+     "id": "acct:themaimongroup.com",
+     "reason": "icp:out_str",
+     "detail": "\"Luxury villa and vacation rentals, exclusive vacation homes\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:brodersachse.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:axiomproperties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:kohner.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:prd.net",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartment Leasing\""
+    },
+    {
+     "id": "acct:guardianassetmgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Single Family Rental Services\""
+    },
+    {
+     "id": "acct:yarealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"offers student and residential housing and property management in Central Illinois.\""
+    },
+    {
+     "id": "acct:awimc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manage and optimize multifamily assets\""
+    },
+    {
+     "id": "acct:livingny.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Living NY \u2014 leasing, sales, and management across New York.\""
+    },
+    {
+     "id": "acct:crmresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"conventional market-rate apartments, and single-family residences\""
+    },
+    {
+     "id": "acct:shippyproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartments for rent in .\""
+    },
+    {
+     "id": "acct:grcrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing a portfolio of 51 properties with 8,553 units\""
+    },
+    {
+     "id": "acct:goldberg-realty.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:ca-mgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"A leader in the multifamily housing industry for more than 30 years.\""
+    },
+    {
+     "id": "acct:cpm-apts.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Looking for quality apartments in Champaign Urbana, IL?\""
+    },
+    {
+     "id": "acct:thelighthousegroup.net",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:davlyninvestments.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:epicasset.com",
+     "reason": "icp:in_icp",
+     "detail": "\"owns and operates apartment communities throughout the Puget Sound\""
+    },
+    {
+     "id": "acct:westhomepmc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"over 3300 units under management\""
+    },
+    {
+     "id": "acct:eenhoorn.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Our portfolio includes luxury high-rise Class A apartments as well as garden style apartments, student, senior, and affordable housing.\""
+    },
+    {
+     "id": "acct:zeller.us",
+     "reason": "icp:in_icp",
+     "detail": "\"managed a portfolio of over 20 million square feet of office and 568 ground up multifamily units\""
+    },
+    {
+     "id": "acct:thiestalle.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We offer a wide variety of apartments and townhomes for rent\""
+    },
+    {
+     "id": "acct:rivstone.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Riverstone Communities owns and operates manufactured housing communities throughout the United States.\""
+    },
+    {
+     "id": "acct:rentpmi.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:excaliburhomes.com",
+     "reason": "icp:in_icp",
+     "detail": "\"single-family property\""
+    },
+    {
+     "id": "acct:concordiaproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing apartment communities\""
+    },
+    {
+     "id": "acct:citysidecorp.com",
+     "reason": "icp:in_icp",
+     "detail": "\"One Riverside Place is a Town Home community owned and managed by Cityside.\""
+    },
+    {
+     "id": "acct:pillarcommunities.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:hegenes.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Providing property management services to the great Midwest states of Minnesota and North Dakota\""
+    },
+    {
+     "id": "acct:scullycompany.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multifamily property management\""
+    },
+    {
+     "id": "acct:princetonproperty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing housing\""
+    },
+    {
+     "id": "acct:princetonproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"providing apartments and corporate furnished apartments throughout MA, NH, and ME.\""
+    },
+    {
+     "id": "acct:cambridgemsi.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multifamily and senior living communities managed by Cambridge Management Services, Inc.\""
+    },
+    {
+     "id": "acct:liveoakwood.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:cmpliving.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specialists in multi-family rental management\""
+    },
+    {
+     "id": "acct:founders3.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartment Rentals Condominiums\""
+    },
+    {
+     "id": "acct:fpacific.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Quality apartment communities in six states, owned and operated in-house.\""
+    },
+    {
+     "id": "acct:housingcatalyst.com",
+     "reason": "icp:in_icp",
+     "detail": "\"developing and managing residential properties\""
+    },
+    {
+     "id": "acct:neiders.com",
+     "reason": "icp:in_icp",
+     "detail": "\"providing affordable, quality homes & apartments for our communities\""
+    },
+    {
+     "id": "acct:richmarkproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"offers professionally managed apartment communities across Texas and Oklahoma\""
+    },
+    {
+     "id": "acct:ewingandclark.com",
+     "reason": "icp:in_icp",
+     "detail": "\"provide Residential, Commercial, and Property Management services to our clients.\""
+    },
+    {
+     "id": "acct:affinityproperty.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:bmresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"provides apartment communities in GA, FL, MS, TN, and TX.\""
+    },
+    {
+     "id": "acct:premierhousingmanagement.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:levinegroups.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in both conventional and affordable apartment communities.\""
+    },
+    {
+     "id": "acct:ppm-inc.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:habitatamerica.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:horizondbm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing commercial and residential properties\""
+    },
+    {
+     "id": "acct:rhmrealestategroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing, developing, and investing in multifamily and commercial assets across the U.S.\""
+    },
+    {
+     "id": "acct:communityrootshousing.org",
+     "reason": "icp:in_icp",
+     "detail": "\"We develop and manage affordable homes for nearly 3,000 residents across the Seattle area.\""
+    },
+    {
+     "id": "acct:standardmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"construct, own, and manage 100+ apartment complexes\""
+    },
+    {
+     "id": "acct:pabstkinney.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:argo.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:yalemanagementservices.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We currently manage a diverse portfolio of multi-family, single family and commercial properties across numerous California communities.\""
+    },
+    {
+     "id": "acct:mlpropgroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"ML Property Group is a boutique property management company that delivers exceptional services by developing talent, transforming communities, and partnering with top-notch service providers.\""
+    },
+    {
+     "id": "acct:partnershippm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"we strive to make the properties we manage attractive, profitable, and smooth-running.\""
+    },
+    {
+     "id": "acct:indusmgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Indus apartment community\""
+    },
+    {
+     "id": "acct:sinatraandcompany.com",
+     "reason": "icp:in_icp",
+     "detail": "\"owns and operates approximately 5,000 multifamily apartment homes and townhomes\""
+    },
+    {
+     "id": "acct:americanmhk.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:pjmorgan.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:cilker.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:rentrrc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"services all types of real estate including single family residences, multi-family properties, apartment complexes\""
+    },
+    {
+     "id": "acct:prandiprop.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential\""
+    },
+    {
+     "id": "acct:danielmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"focused on multifamily investment and management\""
+    },
+    {
+     "id": "acct:structureproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:legacyre.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:homebasicsrealestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Home Basics offers both real estate and property management services.\""
+    },
+    {
+     "id": "acct:realtyunlimited.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management & Rentals is Our Business\""
+    },
+    {
+     "id": "acct:completepropertymanagement.co.uk",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:hrcproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Specializing in Multifamily Housing.\""
+    },
+    {
+     "id": "acct:evergreenpropertymgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializes in providing comprehensive real estate management services to both owners and residents\""
+    },
+    {
+     "id": "acct:expressrealtyok.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We specialize in rentals and property management\""
+    },
+    {
+     "id": "acct:cigproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We own or manage more than 1,200 multifamily homes\""
+    },
+    {
+     "id": "acct:tiner.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Expert Management of Residential Rental Property\""
+    },
+    {
+     "id": "acct:wilshireskyline.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:aiyproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"AIY manages 53 apartment communities in popular Northeast Ohio neighborhoods near Akron, Canton, Cleveland, Massillon and Youngstown.\""
+    },
+    {
+     "id": "acct:amcpropertyservices.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Perhaps you have a Boston, MA investment or rental property and you are seeking a reliable and experienced property manager.\""
+    },
+    {
+     "id": "acct:mesaproperties.net",
+     "reason": "icp:in_icp",
+     "detail": "\"Mesa Properties manages Inland Empire and High Desert homes: tenant screening, 24/7 maintenance, rent collection, reporting.\""
+    },
+    {
+     "id": "acct:odurent.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Off Campus Student housing made easy near ODU in Norfolk\""
+    },
+    {
+     "id": "acct:patriot-properties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"offers apartments, townhomes, STRs, storage, and commercial spaces\""
+    },
+    {
+     "id": "acct:wrightdavis.com",
+     "reason": "icp:in_icp",
+     "detail": "\"full-service residential property management company serving Tampa Bay\""
+    },
+    {
+     "id": "acct:midsouthhomebuyers.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We buy and renovate single-family homes, place great residents, and manage them for you.\""
+    },
+    {
+     "id": "acct:tindellco.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:jamico.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage residential income property with a focus on apartment buildings and single-family homes.\""
+    },
+    {
+     "id": "acct:bellevueliving.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:classleasing.com",
+     "reason": "icp:in_icp",
+     "detail": "\"The first third-party apartment leasing company in the country.\""
+    },
+    {
+     "id": "acct:scott-properties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in Residential and Commercial properties, including multi-family residential communities\""
+    },
+    {
+     "id": "acct:dukeproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"NYC Property Management\""
+    },
+    {
+     "id": "acct:casamagnarealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:omnikeytexas.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We provide comprehensive management services for single-family, multi-family, and commercial properties\""
+    },
+    {
+     "id": "acct:allviewrealestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:901properties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential property management\""
+    },
+    {
+     "id": "acct:linnemannrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"expert property management services\""
+    },
+    {
+     "id": "acct:fiorecompanies.com",
+     "reason": "icp:in_icp",
+     "detail": "\"including commercial, retail and residential properties\""
+    },
+    {
+     "id": "acct:ehmgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manages affordable, senior and family apartment communities across Tennessee\""
+    },
+    {
+     "id": "acct:doorby.com",
+     "reason": "icp:in_icp",
+     "detail": "\"for rental property investors and landlords\""
+    },
+    {
+     "id": "acct:cowgill.com",
+     "reason": "icp:in_icp",
+     "detail": "\"owner and manager of apartment communities across Lexington, KY.\""
+    },
+    {
+     "id": "acct:bluefrogpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Specializing in full service property management services to fit your needs as a landlord or homeowner\""
+    },
+    {
+     "id": "acct:tnwlc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"TNWLC is specialized in managing condo associations and rental properties.\""
+    },
+    {
+     "id": "acct:sasapartments.com",
+     "reason": "icp:in_icp",
+     "detail": "\"we have 9 exceptional rental communities & 1,150 + apartments in the Twin Cities metro area.\""
+    },
+    {
+     "id": "acct:palisadeproperty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Leasing, Management, and Maintenance\""
+    },
+    {
+     "id": "acct:core3pm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management\""
+    },
+    {
+     "id": "acct:mozartrents.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:rohcsmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"pay your rent, submit maintenance requests\""
+    },
+    {
+     "id": "acct:hh-fund.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of student housing properties\""
+    },
+    {
+     "id": "acct:wsr.net",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage a wide variety of properties, including single-family homes, multi-family complexes, apartment buildings, condominiums and homeowners associations (HOAs).\""
+    },
+    {
+     "id": "acct:keyrentertulsa.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Top-rated Tulsa, OK property management for residential homes.\""
+    },
+    {
+     "id": "acct:metmgmt.net",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartment\""
+    },
+    {
+     "id": "acct:4lakesproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Featuring Apartments for Rent in Downtown Madison\""
+    },
+    {
+     "id": "acct:metricpropertymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"B+ Multifamily Specialists\""
+    },
+    {
+     "id": "acct:northstarmgmt.net",
+     "reason": "icp:in_icp",
+     "detail": "\"provides comfortable and beautifully managed multi-family homes throughout Arizona\""
+    },
+    {
+     "id": "acct:hmre.net",
+     "reason": "icp:in_icp",
+     "detail": "\"LARGEST MANAGER OF SINGLE FAMILY HOMES IN THE AREA\""
+    },
+    {
+     "id": "acct:baypropertygroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Our team manages a variety of residential rentals in Oakland, San Francisco, South Bay and throughout the Bay Area.\""
+    },
+    {
+     "id": "acct:innovativerealtyfl.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Orlando Property Management\""
+    },
+    {
+     "id": "acct:rizepm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Management Companies Utah\""
+    },
+    {
+     "id": "acct:stokleyproperties.net",
+     "reason": "icp:in_icp",
+     "detail": "\"Working with residential property owners striving to earn more and spend less on their investments in Contra Costa & Santa Cruz Counties.\""
+    }
+   ],
+   "seconds": 98.992
+  }
+ ],
+ "cost": {
+  "total_usd": 0.022238,
+  "llm_usd": 0.022238,
+  "accounts": 128
+ },
+ "timings": {
+  "total_seconds": 182.218,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 83.226,
+   "icp": 98.992
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 23,
+    "write": 102,
+    "retry": 2,
+    "unverified": 1
+   },
+   "linkedin_actions": {
+    "keep": 126,
+    "write": 1,
+    "none": 1
+   },
+   "name_changes": [
+    {
+     "domain": "prd.net",
+     "old": null,
+     "new": "PRD",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "dennisrealty.com",
+     "old": null,
+     "new": "Dennis Realty",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "ashdownphillips.com",
+     "old": null,
+     "new": "Ashdown Phillips & Partners",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "guardianassetmgt.com",
+     "old": null,
+     "new": "Guardian",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "yarealty.com",
+     "old": null,
+     "new": "Young America Realty",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "awimc.com",
+     "old": null,
+     "new": "AWI",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "livingny.com",
+     "old": null,
+     "new": "Premier New York Real Estate",
+     "source": "title"
+    },
+    {
+     "domain": "crmresidential.com",
+     "old": null,
+     "new": "CRM Residential",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "grcrealty.com",
+     "old": null,
+     "new": "GRC Realty",
+     "source": "title"
+    },
+    {
+     "domain": "ca-mgmt.com",
+     "old": null,
+     "new": "Chamberlin & Associates, LLC",
+     "source": "title"
+    },
+    {
+     "domain": "epicasset.com",
+     "old": null,
+     "new": "Epic Asset Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "westhomepmc.com",
+     "old": null,
+     "new": "Westhome Property Management",
+     "source": "json_ld"
+    },
+    {
+     "domain": "eenhoorn.com",
+     "old": null,
+     "new": "Eenhoorn",
+     "source": "title"
+    },
+    {
+     "domain": "zeller.us",
+     "old": null,
+     "new": "Zeller",
+     "source": "title"
+    },
+    {
+     "domain": "thiestalle.com",
+     "old": null,
+     "new": "Thies & Talle",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "rivstone.com",
+     "old": null,
+     "new": "Riverstone",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "excaliburhomes.com",
+     "old": null,
+     "new": "Excalibur",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "concordiaproperties.com",
+     "old": null,
+     "new": "Concordia Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "citysidecorp.com",
+     "old": null,
+     "new": "Cityside Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "hegenes.com",
+     "old": null,
+     "new": "Hegenes Properties",
+     "source": "title"
+    },
+    {
+     "domain": "scullycompany.com",
+     "old": null,
+     "new": "Scully Company",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "princetonproperty.com",
+     "old": null,
+     "new": "Princeton Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "princetonproperties.com",
+     "old": null,
+     "new": "Princeton Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "cambridgemsi.com",
+     "old": null,
+     "new": "Cambridge Management Services, Inc.",
+     "source": "title"
+    },
+    {
+     "domain": "cmpliving.com",
+     "old": null,
+     "new": "Cornerstone Managed Properties",
+     "source": "title"
+    },
+    {
+     "domain": "founders3.com",
+     "old": null,
+     "new": "Founders 3 Management Company",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "fpacific.com",
+     "old": null,
+     "new": "First Pacific Group",
+     "source": "json_ld"
+    },
+    {
+     "domain": "housingcatalyst.com",
+     "old": null,
+     "new": "Housing Catalyst",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "neiders.com",
+     "old": null,
+     "new": "The Neiders Company",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "richmarkproperties.com",
+     "old": null,
+     "new": "Richmark Properties, Inc.",
+     "source": "title"
+    },
+    {
+     "domain": "ewingandclark.com",
+     "old": null,
+     "new": "Ewing & Clark Inc.",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "bmresidential.com",
+     "old": null,
+     "new": "Blue Magma Residential, LLC",
+     "source": "title"
+    },
+    {
+     "domain": "levinegroups.com",
+     "old": null,
+     "new": "Levine Management Group, Inc.",
+     "source": "title"
+    },
+    {
+     "domain": "horizondbm.com",
+     "old": null,
+     "new": "Horizon Develop Build Manage",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "rhmrealestategroup.com",
+     "old": null,
+     "new": "RHM Real Estate Group",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "kgip.com",
+     "old": null,
+     "new": "KG Investment Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "communityrootshousing.org",
+     "old": null,
+     "new": "Community Roots Housing",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "standardmanagement.com",
+     "old": null,
+     "new": "Standard Asset Management & Investments",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "argo.com",
+     "old": null,
+     "new": "Argo Real Estate",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "yalemanagementservices.com",
+     "old": null,
+     "new": "Yale Management Services",
+     "source": "title"
+    },
+    {
+     "domain": "mlpropgroup.com",
+     "old": null,
+     "new": "ML Property Group",
+     "source": "title"
+    },
+    {
+     "domain": "partnershippm.com",
+     "old": null,
+     "new": "Partnership Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "indusmgmt.com",
+     "old": null,
+     "new": "Indus Communities",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "sinatraandcompany.com",
+     "old": null,
+     "new": "Sinatra & Co.",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "cilker.com",
+     "old": null,
+     "new": "Cilker",
+     "source": "title"
+    },
+    {
+     "domain": "rentrrc.com",
+     "old": null,
+     "new": "Realty Consultants Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "prandiprop.com",
+     "old": null,
+     "new": "PRANDI Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "danielmanagement.com",
+     "old": null,
+     "new": "Daniel Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "structureproperties.com",
+     "old": null,
+     "new": "Structure Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "legacyre.com",
+     "old": null,
+     "new": "Legacy Real Estate",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "homebasicsrealestate.com",
+     "old": null,
+     "new": "Home Basics Real Estate and property management.",
+     "source": "title"
+    },
+    {
+     "domain": "carrowrealestateservices.com",
+     "old": null,
+     "new": "Carrow Real Estate Services, LLC",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "completepropertymanagement.co.uk",
+     "old": null,
+     "new": "Complete Property Management Solutions Ltd",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "hrcproperties.com",
+     "old": null,
+     "new": "Housing Resource Corp",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "evergreenpropertymgmt.com",
+     "old": null,
+     "new": "Evergreen Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "expressrealtyok.com",
+     "old": null,
+     "new": "Express Realty Inc",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "cigproperties.com",
+     "old": null,
+     "new": "CIG Communities",
+     "source": "json_ld"
+    },
+    {
+     "domain": "riseprop.com",
+     "old": null,
+     "new": "Rise Property Group",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "obxcarolina.com",
+     "old": null,
+     "new": "Best vacation rental service on the OBX",
+     "source": "title"
+    },
+    {
+     "domain": "tiner.com",
+     "old": null,
+     "new": "Tiner Properties",
+     "source": "title"
+    },
+    {
+     "domain": "wilshireskyline.com",
+     "old": null,
+     "new": "Wilshire Skyline",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "aiyproperties.com",
+     "old": null,
+     "new": "AIY Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "amcpropertyservices.com",
+     "old": null,
+     "new": "AMC Property Services, LLC",
+     "source": "title"
+    },
+    {
+     "domain": "mesaproperties.net",
+     "old": null,
+     "new": "Mesa Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "firstwesternproperties.com",
+     "old": null,
+     "new": "First Western Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "odurent.com",
+     "old": null,
+     "new": "ODUrent",
+     "source": "title"
+    },
+    {
+     "domain": "patriot-properties.com",
+     "old": null,
+     "new": "Patriot Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "wrightdavis.com",
+     "old": null,
+     "new": "WrightDavis",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "midsouthhomebuyers.com",
+     "old": null,
+     "new": "Mid South Home Buyers",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "jamico.com",
+     "old": null,
+     "new": "Jamico Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "classleasing.com",
+     "old": null,
+     "new": "CLASS",
+     "source": "json_ld"
+    },
+    {
+     "domain": "scott-properties.com",
+     "old": null,
+     "new": "Scott Properties Group",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "dukeproperties.com",
+     "old": null,
+     "new": "Duke Management",
+     "source": "title"
+    },
+    {
+     "domain": "casamagnarealty.com",
+     "old": null,
+     "new": "CasaMagna Realty LLC",
+     "source": "title"
+    },
+    {
+     "domain": "nailongisland.com",
+     "old": null,
+     "new": "NAI Long Island",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "omnikeytexas.com",
+     "old": null,
+     "new": "OmniKey Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "allviewrealestate.com",
+     "old": null,
+     "new": "AllView Real Estate",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "901properties.com",
+     "old": null,
+     "new": "901 Properties",
+     "source": "title"
+    },
+    {
+     "domain": "linnemannrealty.com",
+     "old": null,
+     "new": "Linnemann Realty",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "fiorecompanies.com",
+     "old": null,
+     "new": "Fiore",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "ehmgmt.com",
+     "old": null,
+     "new": "Emerald Housing Management, LLC",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "doorby.com",
+     "old": null,
+     "new": "Doorby Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "cowgill.com",
+     "old": null,
+     "new": "Cowgill",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "bluefrogpm.com",
+     "old": null,
+     "new": "Blue Frog Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "tnwlc.com",
+     "old": null,
+     "new": "TNWLC",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "sasapartments.com",
+     "old": null,
+     "new": "Soderberg Apartment Specialists",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "themaimongroup.com",
+     "old": null,
+     "new": "Maimon Group",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "palisadeproperty.com",
+     "old": null,
+     "new": "Palisade",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "core3pm.com",
+     "old": null,
+     "new": "Core 3",
+     "source": "title"
+    },
+    {
+     "domain": "rohcsmanagement.com",
+     "old": null,
+     "new": "Rohcs Management",
+     "source": "title"
+    },
+    {
+     "domain": "hh-fund.com",
+     "old": null,
+     "new": "HH Fund",
+     "source": "title"
+    },
+    {
+     "domain": "wsr.net",
+     "old": null,
+     "new": "WSR Real Estate",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "keyrentertulsa.com",
+     "old": null,
+     "new": "Keyrenter Tulsa",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "metmgmt.net",
+     "old": null,
+     "new": "Metropolitan Management",
+     "source": "title"
+    },
+    {
+     "domain": "4lakesproperties.com",
+     "old": null,
+     "new": "4 Lakes Properties",
+     "source": "title"
+    },
+    {
+     "domain": "metricpropertymanagement.com",
+     "old": null,
+     "new": "Metric Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "northstarmgmt.net",
+     "old": null,
+     "new": "NorthStar Management & Consulting",
+     "source": "title"
+    },
+    {
+     "domain": "hmre.net",
+     "old": null,
+     "new": "HMRE",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "baypropertygroup.com",
+     "old": null,
+     "new": "Bay Property Group",
+     "source": "title"
+    },
+    {
+     "domain": "innovativerealtyfl.com",
+     "old": null,
+     "new": "Innovative Realty LLC",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "rizepm.com",
+     "old": null,
+     "new": "Rize Property Management",
+     "source": "json_ld"
+    },
+    {
+     "domain": "stokleyproperties.net",
+     "old": null,
+     "new": "Stokley Properties, Inc.",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [
+    {
+     "domain": "camcre.com",
+     "attio_name": null,
+     "site_name": null,
+     "detail": "neither the attio name nor a site name shares a word with 'camcre'"
+    }
+   ],
+   "retry": [
+    {
+     "domain": "tmamgroup.com",
+     "attio_name": null,
+     "detail": "homepage not read (403); attio name shares no word with 'tmamgroup'; searched again later, not binned (try 1 of 3)"
+    },
+    {
+     "domain": "arrowheadhousing.com",
+     "attio_name": null,
+     "detail": "homepage not read (403); attio name shares no word with 'arrowheadhousing'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "confirmed_by": {
+    "attio_name": 5,
+    "site_name": 97,
+    "site_name+linkedin": 5,
+    "linkedin": 18,
+    "none": 3
+   },
+   "linkedin_changes": [
+    {
+     "domain": "grcrealty.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/grenadier-realty",
+     "source": "homepage"
+    }
+   ]
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 106,
+   "verdicts": {
+    "in_icp": 91,
+    "out_not_pm": 2,
+    "out_commercial": 6,
+    "unclear": 5,
+    "out_str": 2
+   },
+   "not_asked": {
+    "icp_status set": 5,
+    "no text": 14
+   },
+   "out": [
+    {
+     "domain": "dennisrealty.com",
+     "verdict": "out_not_pm",
+     "evidence": "The best up to date real estate listings and comprehensive neighborhood information for the greater Florida area."
+    },
+    {
+     "domain": "ashdownphillips.com",
+     "verdict": "out_commercial",
+     "evidence": "experience across commercial office buildings, business parks, industrial estates and shopping and leisure destinations."
+    },
+    {
+     "domain": "kgip.com",
+     "verdict": "out_commercial",
+     "evidence": "Currently managing over 25 million SF of office, retail and industrial properties across the Pacific Northwest and California."
+    },
+    {
+     "domain": "carrowrealestateservices.com",
+     "verdict": "out_commercial",
+     "evidence": "Carrow Real Estate Services, LLC is a full service commercial real estate firm serving clients in the private sector and government."
+    },
+    {
+     "domain": "riseprop.com",
+     "verdict": "out_commercial",
+     "evidence": "commercial real estate in Atlanta and beyond."
+    },
+    {
+     "domain": "obxcarolina.com",
+     "verdict": "out_str",
+     "evidence": "Best vacation rental service on the OBX"
+    },
+    {
+     "domain": "firstwesternproperties.com",
+     "verdict": "out_commercial",
+     "evidence": "Premier Commercial Real Estate Serving the Greater Pacific Northwest"
+    },
+    {
+     "domain": "nailongisland.com",
+     "verdict": "out_commercial",
+     "evidence": "Our primary offerings center on the sales and leasing of industrial, office, and retail properties."
+    },
+    {
+     "domain": "oaklandcreek.com",
+     "verdict": "out_not_pm",
+     "evidence": "Oakland Creek helps renters find apartments\u2014fast, free, and stress-free."
+    },
+    {
+     "domain": "themaimongroup.com",
+     "verdict": "out_str",
+     "evidence": "Luxury villa and vacation rentals, exclusive vacation homes"
+    }
+   ],
+   "usd": 0.022238,
+   "cap_usd": 0.5
+  }
+ }
+}
