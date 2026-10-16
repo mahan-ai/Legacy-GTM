@@ -40,3 +40,178 @@ run report: /workspace/tools/ingest/runs/2026-10-16-sweep-completed-2.json
 [exit 0]
 
 $ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct16a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-16T15:58:53Z]
+fresh ranked: 51-250 134, 11-50 148; pre-checking 129
+fresh pool before this pick (uncapped): In-ICP 1678, never picked 375 (51-250 134, 11-50 241)
+batch_log: 56 rows (51 batches, 10 days) written to Batches!A1:Y57
+batch_log: Daily: 16 days; totals People contacted 1553, Emails sent 1480, Accounts used 1031, Accounts selected 1022, People found 7226, Contacted at searched accounts 1421, New conversations 9; reached to date 811, In-ICP 1682, never picked 379; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M17 + Daily!O1:O2
+account  arrived 129  passed 128  stopped 1  BALANCED
+identity  arrived 128  passed 125  stopped 3  BALANCED
+icp  arrived 125  passed 115  stopped 10  BALANCED
+-- account stopped, by reason --
+  account:no_domain  (1)  acct:215-management-inc.ueniweb.com
+-- identity stopped, by reason --
+  identity:homepage_unread  (2)  acct:tmamgroup.com, acct:arrowheadhousing.com
+  identity:unverified  (1)  acct:camcre.com
+-- icp stopped, by reason --
+  icp:out_not_pm  (2)  acct:dennisrealty.com, acct:oaklandcreek.com
+  icp:out_commercial  (6)  acct:ashdownphillips.com, acct:kgip.com, acct:carrowrealestateservices.com, acct:riseprop.com, acct:firstwesternproperties.com
+  icp:out_str  (2)  acct:obxcarolina.com, acct:themaimongroup.com
+[identity] names: {'keep': 23, 'write': 102, 'retry': 2, 'unverified': 1}; linkedin: {'keep': 126, 'write': 1, 'none': 1}
+[identity] name  prd.net: None -> 'PRD' (og_site_name)
+[identity] name  dennisrealty.com: None -> 'Dennis Realty' (og_site_name)
+[identity] name  ashdownphillips.com: None -> 'Ashdown Phillips & Partners' (og_site_name)
+[identity] name  guardianassetmgt.com: None -> 'Guardian' (og_site_name)
+[identity] name  yarealty.com: None -> 'Young America Realty' (og_site_name)
+[identity] name  awimc.com: None -> 'AWI' (og_site_name)
+[identity] name  livingny.com: None -> 'Premier New York Real Estate' (title)
+[identity] name  crmresidential.com: None -> 'CRM Residential' (og_site_name)
+[identity] name  grcrealty.com: None -> 'GRC Realty' (title)
+[identity] name  ca-mgmt.com: None -> 'Chamberlin & Associates, LLC' (title)
+[identity] name  epicasset.com: None -> 'Epic Asset Management' (og_site_name)
+[identity] name  westhomepmc.com: None -> 'Westhome Property Management' (json_ld)
+[identity] name  eenhoorn.com: None -> 'Eenhoorn' (title)
+[identity] name  zeller.us: None -> 'Zeller' (title)
+[identity] name  thiestalle.com: None -> 'Thies & Talle' (og_site_name)
+[identity] name  rivstone.com: None -> 'Riverstone' (og_site_name)
+[identity] name  excaliburhomes.com: None -> 'Excalibur' (og_site_name)
+[identity] name  concordiaproperties.com: None -> 'Concordia Properties' (og_site_name)
+[identity] name  citysidecorp.com: None -> 'Cityside Management' (og_site_name)
+[identity] name  hegenes.com: None -> 'Hegenes Properties' (title)
+[identity] name  scullycompany.com: None -> 'Scully Company' (og_site_name)
+[identity] name  princetonproperty.com: None -> 'Princeton Property Management' (og_site_name)
+[identity] name  princetonproperties.com: None -> 'Princeton Properties' (og_site_name)
+[identity] name  cambridgemsi.com: None -> 'Cambridge Management Services, Inc.' (title)
+[identity] name  cmpliving.com: None -> 'Cornerstone Managed Properties' (title)
+[identity] name  founders3.com: None -> 'Founders 3 Management Company' (og_site_name)
+[identity] name  fpacific.com: None -> 'First Pacific Group' (json_ld)
+[identity] name  housingcatalyst.com: None -> 'Housing Catalyst' (og_site_name)
+[identity] name  neiders.com: None -> 'The Neiders Company' (og_site_name)
+[identity] name  richmarkproperties.com: None -> 'Richmark Properties, Inc.' (title)
+[identity] name  ewingandclark.com: None -> 'Ewing & Clark Inc.' (og_site_name)
+[identity] name  bmresidential.com: None -> 'Blue Magma Residential, LLC' (title)
+[identity] name  levinegroups.com: None -> 'Levine Management Group, Inc.' (title)
+[identity] name  horizondbm.com: None -> 'Horizon Develop Build Manage' (og_site_name)
+[identity] name  rhmrealestategroup.com: None -> 'RHM Real Estate Group' (og_site_name)
+[identity] name  kgip.com: None -> 'KG Investment Properties' (og_site_name)
+[identity] name  communityrootshousing.org: None -> 'Community Roots Housing' (og_site_name)
+[identity] name  standardmanagement.com: None -> 'Standard Asset Management & Investments' (og_site_name)
+[identity] name  argo.com: None -> 'Argo Real Estate' (og_site_name)
+[identity] name  yalemanagementservices.com: None -> 'Yale Management Services' (title)
+[identity] name  mlpropgroup.com: None -> 'ML Property Group' (title)
+[identity] name  partnershippm.com: None -> 'Partnership Property Management' (og_site_name)
+[identity] name  indusmgmt.com: None -> 'Indus Communities' (og_site_name)
+[identity] name  sinatraandcompany.com: None -> 'Sinatra & Co.' (og_site_name)
+[identity] name  cilker.com: None -> 'Cilker' (title)
+[identity] name  rentrrc.com: None -> 'Realty Consultants Property Management' (title)
+[identity] name  prandiprop.com: None -> 'PRANDI Property Management' (title)
+[identity] name  danielmanagement.com: None -> 'Daniel Management' (og_site_name)
+[identity] name  structureproperties.com: None -> 'Structure Properties' (og_site_name)
+[identity] name  legacyre.com: None -> 'Legacy Real Estate' (og_site_name)
+[identity] name  homebasicsrealestate.com: None -> 'Home Basics Real Estate and property management.' (title)
+[identity] name  carrowrealestateservices.com: None -> 'Carrow Real Estate Services, LLC' (og_site_name)
+[identity] name  completepropertymanagement.co.uk: None -> 'Complete Property Management Solutions Ltd' (og_site_name)
+[identity] name  hrcproperties.com: None -> 'Housing Resource Corp' (og_site_name)
+[identity] name  evergreenpropertymgmt.com: None -> 'Evergreen Property Management' (og_site_name)
+[identity] name  expressrealtyok.com: None -> 'Express Realty Inc' (og_site_name)
+[identity] name  cigproperties.com: None -> 'CIG Communities' (json_ld)
+[identity] name  riseprop.com: None -> 'Rise Property Group' (og_site_name)
+[identity] name  obxcarolina.com: None -> 'Best vacation rental service on the OBX' (title)
+[identity] name  tiner.com: None -> 'Tiner Properties' (title)
+[identity] name  wilshireskyline.com: None -> 'Wilshire Skyline' (og_site_name)
+[identity] name  aiyproperties.com: None -> 'AIY Properties' (og_site_name)
+[identity] name  amcpropertyservices.com: None -> 'AMC Property Services, LLC' (title)
+[identity] name  mesaproperties.net: None -> 'Mesa Properties' (og_site_name)
+[identity] name  firstwesternproperties.com: None -> 'First Western Properties' (og_site_name)
+[identity] name  odurent.com: None -> 'ODUrent' (title)
+[identity] name  patriot-properties.com: None -> 'Patriot Properties' (og_site_name)
+[identity] name  wrightdavis.com: None -> 'WrightDavis' (og_site_name)
+[identity] name  midsouthhomebuyers.com: None -> 'Mid South Home Buyers' (og_site_name)
+[identity] name  jamico.com: None -> 'Jamico Properties' (og_site_name)
+[identity] name  classleasing.com: None -> 'CLASS' (json_ld)
+[identity] name  scott-properties.com: None -> 'Scott Properties Group' (og_site_name)
+[identity] name  dukeproperties.com: None -> 'Duke Management' (title)
+[identity] name  casamagnarealty.com: None -> 'CasaMagna Realty LLC' (title)
+[identity] name  nailongisland.com: None -> 'NAI Long Island' (og_site_name)
+[identity] name  omnikeytexas.com: None -> 'OmniKey Property Management' (title)
+[identity] name  allviewrealestate.com: None -> 'AllView Real Estate' (og_site_name)
+[identity] name  901properties.com: None -> '901 Properties' (title)
+[identity] name  linnemannrealty.com: None -> 'Linnemann Realty' (og_site_name)
+[identity] name  fiorecompanies.com: None -> 'Fiore' (og_site_name)
+[identity] name  ehmgmt.com: None -> 'Emerald Housing Management, LLC' (og_site_name)
+[identity] name  doorby.com: None -> 'Doorby Property Management' (title)
+[identity] name  cowgill.com: None -> 'Cowgill' (og_site_name)
+[identity] name  bluefrogpm.com: None -> 'Blue Frog Property Management' (title)
+[identity] name  tnwlc.com: None -> 'TNWLC' (og_site_name)
+[identity] name  sasapartments.com: None -> 'Soderberg Apartment Specialists' (og_site_name)
+[identity] name  themaimongroup.com: None -> 'Maimon Group' (og_site_name)
+[identity] name  palisadeproperty.com: None -> 'Palisade' (og_site_name)
+[identity] name  core3pm.com: None -> 'Core 3' (title)
+[identity] name  rohcsmanagement.com: None -> 'Rohcs Management' (title)
+[identity] name  hh-fund.com: None -> 'HH Fund' (title)
+[identity] name  wsr.net: None -> 'WSR Real Estate' (og_site_name)
+[identity] name  keyrentertulsa.com: None -> 'Keyrenter Tulsa' (og_site_name)
+[identity] name  metmgmt.net: None -> 'Metropolitan Management' (title)
+[identity] name  4lakesproperties.com: None -> '4 Lakes Properties' (title)
+[identity] name  metricpropertymanagement.com: None -> 'Metric Property Management' (og_site_name)
+[identity] name  northstarmgmt.net: None -> 'NorthStar Management & Consulting' (title)
+[identity] name  hmre.net: None -> 'HMRE' (og_site_name)
+[identity] name  baypropertygroup.com: None -> 'Bay Property Group' (title)
+[identity] name  innovativerealtyfl.com: None -> 'Innovative Realty LLC' (og_site_name)
+[identity] name  rizepm.com: None -> 'Rize Property Management' (json_ld)
+[identity] name  stokleyproperties.net: None -> 'Stokley Properties, Inc.' (og_site_name)
+[identity] linkedin  grcrealty.com: none -> https://www.linkedin.com/company/grenadier-realty
+[identity] retry  tmamgroup.com: homepage not read (403); attio name shares no word with 'tmamgroup'; searched again later, not binned (try 1 of 3)
+[identity] retry  arrowheadhousing.com: homepage not read (403); attio name shares no word with 'arrowheadhousing'; searched again later, not binned (try 1 of 3)
+[identity] icp: {'in_icp': 91, 'out_not_pm': 2, 'out_commercial': 6, 'unclear': 5, 'out_str': 2} asked 106, not asked {'icp_status set': 5, 'no text': 14}; $0.0222 of $0.50
+[identity] icp  dennisrealty.com: out_not_pm "The best up to date real estate listings and comprehensive neighborhood information for the greater Florida area."
+[identity] icp  ashdownphillips.com: out_commercial "experience across commercial office buildings, business parks, industrial estates and shopping and leisure destinations."
+[identity] icp  kgip.com: out_commercial "Currently managing over 25 million SF of office, retail and industrial properties across the Pacific Northwest and California."
+[identity] icp  carrowrealestateservices.com: out_commercial "Carrow Real Estate Services, LLC is a full service commercial real estate firm serving clients in the private sector and government."
+[identity] icp  riseprop.com: out_commercial "commercial real estate in Atlanta and beyond."
+[identity] icp  obxcarolina.com: out_str "Best vacation rental service on the OBX"
+[identity] icp  firstwesternproperties.com: out_commercial "Premier Commercial Real Estate Serving the Greater Pacific Northwest"
+[identity] icp  nailongisland.com: out_commercial "Our primary offerings center on the sales and leasing of industrial, office, and retail properties."
+[identity] icp  oaklandcreek.com: out_not_pm "Oakland Creek helps renters find apartments—fast, free, and stress-free."
+[identity] icp  themaimongroup.com: out_str "Luxury villa and vacation rentals, exclusive vacation homes"
+[identity] /workspace/tools/finder/runs/2026-10-16-cursor-oct16a-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   128 accounts, 107 written: 102 company names, 1 company LinkedIn pages, 1 binned (icp_status Unreachable), 101 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                 21  identity:nothing_to_write
+             name            fac8b58b-b2ef-4934-925d-aac9a7989e30 prd.net -> PRD
+             icp_set         fac8b58b-b2ef-4934-925d-aac9a7989e30 icp_status - -> In ICP (in_icp)
+             name            fcd68af3-4138-4a15-80a5-b376f7f2f3a3 dennisrealty.com -> Dennis Realty
+             icp_set         fcd68af3-4138-4a15-80a5-b376f7f2f3a3 icp_status - -> Out - Not PM (out_not_pm)
+             name            04ea479f-8bc6-4b9a-a867-b242ceb0d9b2 ashdownphillips.com -> Ashdown Phillips & Partners
+             icp_set         04ea479f-8bc6-4b9a-a867-b242ceb0d9b2 icp_status - -> Out - Commercial (out_commercial)
+             name            6d432b1b-bdc9-48a0-83b5-6009934eaa25 guardianassetmgt.com -> Guardian
+             icp_set         6d432b1b-bdc9-48a0-83b5-6009934eaa25 icp_status - -> In ICP (in_icp)
+             name            76acd462-c1ae-492c-a4a8-064cba6b581d yarealty.com -> Young America Realty
+             icp_set         76acd462-c1ae-492c-a4a8-064cba6b581d icp_status - -> In ICP (in_icp)
+             name            84de2140-1e8d-46e6-a0a4-9af2b81e9e6c awimc.com -> AWI
+             icp_set         84de2140-1e8d-46e6-a0a4-9af2b81e9e6c icp_status - -> In ICP (in_icp)
+             name            8549e2ef-b6c0-4508-89a3-4e61bf49403f livingny.com -> Premier New York Real Estate
+             icp_set         8549e2ef-b6c0-4508-89a3-4e61bf49403f icp_status - -> In ICP (in_icp)
+             name            947b8ce8-43e6-4495-84da-b68dd0b55f18 crmresidential.com -> CRM Residential
+             icp_set         947b8ce8-43e6-4495-84da-b68dd0b55f18 icp_status - -> In ICP (in_icp)
+             icp_set         9aad82a8-ab16-40c1-83f3-d3af16a253e3 icp_status - -> In ICP (in_icp)
+             name            cb75d762-93c4-4aeb-97e3-1eca08f7261d grcrealty.com -> GRC Realty
+             linkedin        cb75d762-93c4-4aeb-97e3-1eca08f7261d - -> https://www.linkedin.com/company/grenadier-realty
+             icp_set         cb75d762-93c4-4aeb-97e3-1eca08f7261d icp_status - -> In ICP (in_icp)
+             ... 185 more in the run report
+
+run report: /workspace/tools/ingest/runs/2026-10-16-cursor-oct16a-precheck.json
+ledger: balanced — 128 accounts in, 21 stopped with a reason
+passing pre-check: 51-250 58, 11-50 59
+b1: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct16a-b1-cohort.txt
+b2: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct16a-b2-cohort.txt
+b3: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct16a-b3-cohort.txt
+b4: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct16a-b4-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct16a-find.txt
+pool after this pick: In-ICP 1678, never picked 275 (51-250 86, 11-50 189) -> tools/planner/runs/2026-10-16-cursor-oct16a-pool.json
+git: pick files committed and pushed to main (10 files)
+batch_log: 56 rows (51 batches, 10 days) written to Batches!A1:Y57
+batch_log: Daily: 16 days; totals People contacted 1553, Emails sent 1480, Accounts used 1131, Accounts selected 1022, People found 7226, Contacted at searched accounts 1421, New conversations 9; reached to date 811, In-ICP 1678, never picked 275; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M17 + Daily!O1:O2
+[exit 0]
