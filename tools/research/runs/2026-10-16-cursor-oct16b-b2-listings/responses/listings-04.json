@@ -1,0 +1,93 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "69babe7c-b3a5-4f47-a45d-63c005be2030",
+      "domain": "wcpm.com",
+      "name": "West Coast Property Management Company",
+      "listing_model": "per-address",
+      "live_listings": 15,
+      "feed_url": "https://wcpm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "805 Bush Street",
+        "address_full": "805 Bush Street #26, San Francisco, CA 94108",
+        "days": 35,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-11",
+        "source_url": "https://www.zillow.com/homes/805-Bush-St-APT-26-San-Francisco,-CA-94108_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "805 Bush Street #26 is on wcpm.appfolio.com today (1 bed, Nob Hill). Zillow's rental page is the same unit; the description matches the AppFolio listing."
+      },
+      "evidence": "Zillow price history shows Listed for rent on 2026-09-11. 2026-10-16 minus that date is 35 days. Newer West Coast units dated on Zillow were 1660 Sutter #104 (2026-10-14, 2 days), 1700 Waller #4 (2026-10-07, 9 days), and 2950 Fulton #7 (2026-09-30, 16 days).",
+      "unknowns": "AppFolio rent is $2,795; Zillow's last price row is $2,975 on 2026-09-24. 275 27th Avenue and 2695 Greenwich #103 had no Zillow rental history (off-market pages), and 700 O'Farrell #101 resolved to the wrong city, so an older residential listing under 70 days was not ruled out. Seven of 22 feed rows are office or retail and were skipped."
+    },
+    {
+      "account_id": "77c97138-064d-4908-b085-77b9c103316c",
+      "domain": "mccawpm.com",
+      "name": "McCaw Property Management",
+      "listing_model": "per-address",
+      "live_listings": 94,
+      "feed_url": "https://mccaw.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "305 Brazil Dr",
+        "address_full": "305 Brazil Dr, Hurst, TX 76054",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/305-Brazil-Dr-Hurst,-TX-76054_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "mccaw.appfolio.com lists 305 Brazil Dr, Hurst, TX 76054 at $3,800 for 5 bed / 3 bath, and the Zillow rental page names McCaw Property Management at that rent."
+      },
+      "evidence": "Zillow's latest Listed for rent row is 2026-08-14 at $3,800. 2026-10-16 minus that date is 63 days. The next older dated McCaw rental, 5304 Carol Ave, was listed 2026-08-07 (70 days) and was not used; 2511 Woodmont Trl was also listed 2026-08-14.",
+      "unknowns": "1414 White Way and 5413 Flannel Ln did not return a Zillow rental page. 5451 Lubbock Ave and 4301 Hudson Ave came back as for-sale pages, not the rental."
+    },
+    {
+      "account_id": "88949857-1178-4a0d-82b2-06fafac96ff4",
+      "domain": "lexingtonpmc.com",
+      "name": "Lexington Property Management",
+      "listing_model": "per-address",
+      "live_listings": 10,
+      "feed_url": "https://lexingtonpm.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "23679 Park Capri",
+        "address_full": "23679 Park Capri #13, Calabasas, CA 91302",
+        "days": 11,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-05",
+        "source_url": "https://www.zillow.com/homes/23679-Park-Capri-APT-13-Calabasas,-CA-91302_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "lexingtonpm.appfolio.com lists 23679 Park Capri #13, Calabasas at $3,300 (title Exclusive access to Calabasas Lake), matching the Zillow rental at $3,300."
+      },
+      "evidence": "The latest Zillow Listed for rent row is 2026-10-05, which is 11 days before 2026-10-16. Older Lexington rentals that were dated are past 70 days: 16940 Chatsworth St #106 listed 2026-06-30 (108 days), 6767 Pheasant Ln listed 2026-07-22 (86 days), 16820 W Sunset Blvd listed 2026-06-12 (126 days), and 4520 Park Cordero listed 2026-05-09 (160 days).",
+      "unknowns": "2936 Sherwin Ave, Ventura, and 13700 Marina Pointe Dr unit 1101 did not resolve to those rentals on Zillow. 11129 Hartsook St is on the feed at $0 with no availability date. 130 Ash Ave #8 was listed 2026-10-08 (8 days), newer than Park Capri."
+    },
+    {
+      "account_id": "a4540365-f8cd-4e6f-ae17-fecda6d8a3b8",
+      "domain": "titanrei.com",
+      "name": "Titan Property Management",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://titanrei.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "4915 Cabrillo Way",
+        "address_full": "4915 Cabrillo Way, Sacramento, CA 95820",
+        "days": 9,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-07",
+        "source_url": "https://www.zillow.com/homes/4915-Cabrillo-Way-Sacramento,-CA-95820_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "titanrei.appfolio.com lists 4915 Cabrillo Way at $2,299 and the title says Managed by Titan Property Management. The Zillow rental is $2,299 and the description names Titan Property Management."
+      },
+      "evidence": "Zillow's latest Listed for rent row is 2026-10-07, which is 9 days before 2026-10-16. 318 12th St #B was listed for rent on 2026-06-10 (128 days) and was not used. titanrei.com names the firm Titan Property Management.",
+      "unknowns": "119 Kentucky St #B2, 427 Colin Kelly Dr unit A, 2320 G St #5, and 770 Carro Dr #1 did not return a Zillow rental page for the unit. Zumper's 2026-06-17 list date at 3402 7th Ave is for $1,750–$1,950 units, not AppFolio unit B at $1,549; PadMapper said unit B was listed 3 days ago. 1330 H St #100 is retail and was skipped."
+    }
+  ]
+}

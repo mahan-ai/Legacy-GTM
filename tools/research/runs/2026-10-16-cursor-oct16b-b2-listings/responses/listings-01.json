@@ -1,0 +1,115 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "39a1d053-291c-44c5-a299-c8ee265477e8",
+      "domain": "stuartco.com",
+      "name": "StuartCo",
+      "listing_model": "apartment-community",
+      "live_listings": 3,
+      "feed_url": "https://www.stuartco.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "apartment #1216 at Highland Ridge",
+        "address_full": "2285 Stewart Avenue, St. Paul, MN 55116",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://highlandridge.stuartco.com/floorplans/1a",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Highland Ridge is on the stuartco.com subdomain. The 1A floor-plan page lists apartment #1216, a 1-bed/1-bath at $1,495, with Apply Now."
+      },
+      "evidence": "stuartco.com/searchlisting is StuartCo's RentCafe search of Minnesota communities. highlandridge.stuartco.com/floorplans/1a shows three open 1A apartments, including #1216, with no listed-for-rent date.",
+      "unknowns": "Only the Highland Ridge 1A plan was opened, so the three units are not a firm-wide vacancy count. The search page did not expose a property total."
+    },
+    {
+      "account_id": "e3c4beb6-11b8-4948-b0a4-9cb10f89ba24",
+      "domain": "universitypartners.com",
+      "name": "University Partners",
+      "listing_model": "apartment-community",
+      "live_listings": 774,
+      "feed_url": "https://www.universitypartners.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 3135-A at East Edge",
+        "address_full": "1131 Jackson Ave, Tuscaloosa, AL 35401",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.eastedgeapartments.com/floor-plans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "universitypartners.com/communities lists East Edge and links to eastedgeapartments.com. That site's Entrata floor-plan API returns unit 3135-A on the Studio Large plan at $1,449, available-on 8/2 with no year."
+      },
+      "evidence": "The East Edge floor-plans page says immediate move-in availability and a summer special on studio floor plans. The availability API at eastedgeapartments.com/wp-json/theme/entrata/v1/floor-plans returned unit 3135-A. The 8/2 date has no year, so it was not used as days.",
+      "unknowns": "774 is the East Edge unit count in that API, not Lotus or University Village Towers. Available-on dates have no year, so days on market were not computed."
+    },
+    {
+      "account_id": "a0c76e3a-34af-409f-82d9-cd570e9806fe",
+      "domain": "realatlas.com",
+      "name": "Atlas Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 300,
+      "feed_url": "https://areg.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "3767 N Wolff St",
+        "address_full": "3767 N Wolff St, Denver, CO 80212",
+        "days": 66,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-11",
+        "source_url": "https://www.zillow.com/homes/3767-N-Wolff-Street-Denver,-CO-80212_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "areg.appfolio.com/listings, linked from realatlas.com resident login, lists 3767 N Wolff Street, Denver, CO 80212 as Available Now at $1,139.02. The Zillow rental names Atlas Real Estate and shows the same base rent."
+      },
+      "evidence": "Zillow's price history for 3767 Wolff St, Denver, CO 80212 has its latest Listed for rent row on 8/11/2026 at $1,139. From 2026-10-16 that is 66 days. The AppFolio feed still shows it Available Now. 1641 Stewart Ave, Las Vegas was listed for rent on 8/3/2026 (74 days) and was not used.",
+      "unknowns": "Not every one of the 300 AppFolio listings was dated. Among those with a Zillow Listed-for-rent date, 3767 N Wolff St was the oldest still under 70 days."
+    },
+    {
+      "account_id": "4b08cc8b-438b-446f-b450-85cd13032e89",
+      "domain": "ticommunities.com",
+      "name": "TI Communities",
+      "listing_model": "apartment-community",
+      "live_listings": 14,
+      "feed_url": "https://www.ticommunities.com/apartment-search/greater-denver/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Silverbrook",
+        "address_full": "15403 East 1st Ave, Aurora, CO 80011",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.liveatsilverbrook.com/aurora/silverbrook/conventional/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "ticommunities.com/apartment-search/greater-denver lists Silverbrook in Aurora and links to liveatsilverbrook.com. That conventional floor-plan page shows a 1-bed/1-bath, 722 sq ft plan with 3 available at a total monthly leasing price of $1,430."
+      },
+      "evidence": "The Silverbrook conventional page shows multiple 1- and 2-bedroom plans with an Available count and Reserve Now, and no listed-for-rent date. Apartments.com also shows unit 3-104 at Silverbrook available now, but the named listing is the floor plan on the community site.",
+      "unknowns": "14 is the available-unit count visible before the Silverbrook page cut off, not the full TI portfolio. Other markets on the apartment-search page were not unit-counted."
+    },
+    {
+      "account_id": "9dcb501c-0c4f-4814-a3be-142b1a6ea9cd",
+      "domain": "unitedpropertymgt.com",
+      "name": "United Property",
+      "listing_model": "apartment-community",
+      "live_listings": 28,
+      "feed_url": "https://unitedpropertymgt.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Model E studio at Fontainebleau Milton Apartments",
+        "address_full": "9517 Fontainebleau Blvd, Miami, FL 33172",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://fontainebleaumiltonapartments.prospectportal.com/miami/fontainebleau-milton-apartments/conventional/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "unitedpropertymgt.com lists Fontainebleau Milton Apartments at 9517 Fontainebleau Blvd and links to fontainebleaumiltonapartments.prospectportal.com. The conventional floor-plan page shows Model E, a studio, with 5 available from $1,767."
+      },
+      "evidence": "The Fontainebleau Milton conventional page shows Model E with 5 available and a 666 sq ft studio layout, with no listed date. The firm's homepage property list includes this community among 28.",
+      "unknowns": "28 is the community count on the United Property homepage, not a vacant-unit total. Availability was checked at Fontainebleau Milton only."
+    }
+  ]
+}
