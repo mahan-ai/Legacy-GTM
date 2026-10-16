@@ -1,0 +1,363 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-c4-contact",
+ "label": "cursor-oct16b-b1-c4-contact",
+ "started": "2026-10-16T20:32:19Z",
+ "ended": "2026-10-16T20:33:20Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "8002c408-39bd-4f23-b030-f288ba89ec9f",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "170b8f9c-240f-4a90-9268-90dec2b10972",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 7.831
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "170b8f9c-240f-4a90-9268-90dec2b10972",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "8002c408-39bd-4f23-b030-f288ba89ec9f",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "170b8f9c-240f-4a90-9268-90dec2b10972",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "8002c408-39bd-4f23-b030-f288ba89ec9f",
+     "reason": "finder:off_domain",
+     "detail": ""
+    }
+   ],
+   "seconds": 15.592
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "8002c408-39bd-4f23-b030-f288ba89ec9f",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 8.394
+  },
+  {
+   "name": "refind",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "8002c408-39bd-4f23-b030-f288ba89ec9f",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "8002c408-39bd-4f23-b030-f288ba89ec9f",
+     "reason": "finder:rejected_find",
+     "detail": "anymailfinder mike@rentpure.com: no trace of the name in mike@"
+    }
+   ],
+   "seconds": 17.872
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "8002c408-39bd-4f23-b030-f288ba89ec9f",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid and no later vendor had another"
+    },
+    {
+     "id": "170b8f9c-240f-4a90-9268-90dec2b10972",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.835
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0368,
+  "by_kind": {
+   "catch_all_probe": 0.0001,
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0166,
+   "anymailfinder_find": 0.02
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 50.524,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 7.831,
+   "finders": 15.592,
+   "verify": 8.394,
+   "refind": 17.872,
+   "reverify": 0.0,
+   "outcome": 0.0,
+   "write": 0.835,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct16b-b1-c4-input.json",
+  "today": "2026-10-16",
+  "rows": [
+   {
+    "record_id": "8002c408-39bd-4f23-b030-f288ba89ec9f",
+    "account_id": "8ee342f4-edbd-478a-8229-9082f2bf6b7c",
+    "domain": "rentpure.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid and no later vendor had another",
+    "email": "mcatalano@purepm.co",
+    "email_source": "prospeo",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "contact_checked_at": "2026-10-16",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected mike@rentpure.com: no trace of the name in mike@"
+     }
+    ]
+   },
+   {
+    "record_id": "170b8f9c-240f-4a90-9268-90dec2b10972",
+    "account_id": "e3b88278-31d3-49c8-95f3-e69a6dbcbb77",
+    "domain": "standardmanagement.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 1,
+   "invalid": 1,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "8002c408-39bd-4f23-b030-f288ba89ec9f",
+   "170b8f9c-240f-4a90-9268-90dec2b10972"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0368,
+   "by_kind": {
+    "catch_all_probe": 0.0001,
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0166,
+    "anymailfinder_find": 0.02
+   }
+  },
+  "catch_all": {
+   "rentpure.com": "No",
+   "standardmanagement.com": "No"
+  },
+  "catch_all_control": {
+   "rentpure.com": {
+    "addresses": [
+     "unthjzdzmylt@rentpure.com",
+     "inntzfrlsdke@rentpure.com",
+     "regdgutfxjfg@rentpure.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "standardmanagement.com": {
+    "addresses": [
+     "pprqczoouolh@standardmanagement.com",
+     "qgqcyxxetkkv@standardmanagement.com",
+     "mycrnremcbnm@standardmanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "standardmanagement.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 2
+   },
+   "prospeo": {
+    "200 found": 1,
+    "200 not_found": 1
+   },
+   "anymailfinder": {
+    "200 found": 1,
+    "200 not_found": 1
+   }
+  },
+  "second_pass": {
+   "picks": 1,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

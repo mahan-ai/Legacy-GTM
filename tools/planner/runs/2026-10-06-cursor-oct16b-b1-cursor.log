@@ -278,3 +278,56 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-16T20:32:19Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct16b-b1-c4-input.json --label cursor-oct16b-b1-c4 --cap-usd 0.20 --apply   [2026-10-16T20:32:19Z]
+[contact] WARNING: findymail did not answer 2 lookup(s) (2 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 2  passed 2  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 2  passed 0  stopped 2  BALANCED
+finders  arrived 2  passed 1  stopped 1  BALANCED
+verify  arrived 1  passed 0  stopped 1  BALANCED
+refind  arrived 1  passed 0  stopped 1  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 2  passed 0  stopped 2  BALANCED
+write  arrived 2  passed 2  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  8002c408-39bd-4f23-b030-f288ba89ec9f
+  convention:not_verified  (1)  170b8f9c-240f-4a90-9268-90dec2b10972
+-- finders stopped, by reason --
+  finder:not_found  (1)  170b8f9c-240f-4a90-9268-90dec2b10972
+-- verify stopped, by reason --
+  verify:invalid  (1)  8002c408-39bd-4f23-b030-f288ba89ec9f
+-- refind stopped, by reason --
+  finder:not_found  (1)  8002c408-39bd-4f23-b030-f288ba89ec9f
+-- outcome stopped, by reason --
+  contact:invalid  (1)  8002c408-39bd-4f23-b030-f288ba89ec9f
+  contact:not_found  (1)  170b8f9c-240f-4a90-9268-90dec2b10972
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct16b-b1-cohort.txt --date 2026-10-06 --today 2026-10-16 --label cursor-oct16b-b1-r4 --facts /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings-facts.json --facts tools/finder/runs/2026-10-16-cursor-oct16b-b1-presence-presence-facts.json   [2026-10-16T20:33:20Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 24  stopped 1  BALANCED
+fill  arrived 197  passed 47  stopped 150  BALANCED
+route  arrived 47  passed 47  stopped 0  BALANCED
+research  arrived 12  passed 0  stopped 12  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:not_available  (1)  f42fcff6-974a-402f-8807-6c295a7aef3a
+-- fill stopped, by reason --
+  fill:lookup_failed  (48)  004f3e61-af2d-4061-bcdc-0ca962d8a3bf, 1f064797-09c4-4999-a78f-44c9c804129c, 8b4bc5d9-2f80-40db-9287-27a9b8e97293, f925cd2d-4d79-48a4-864f-5b6aab7a7beb, 09c50ba9-41ea-4182-9f55-9d470fd58982
+  fill:no_persona  (29)  a83f7e4f-f3f1-4237-add0-dd0637312d69, 6d3483b1-eb52-4380-9ce2-4a8ef3461493, 8366513d-7957-4b12-b166-a46ec174359a, f01fbfb8-d864-4dc3-8e9b-cbbd8c4c685b, 243579a7-aa96-4d33-921b-8d8d66113119
+  fill:level_taken  (73)  93cb50ec-af1e-4e8f-a746-28227a5099cc, f0d696c4-e5d1-4e92-940d-d5541fc91dcf, f34f61dd-bfca-4d6d-90c1-a90cfd73703d, ab9b0921-0ad2-41fe-8843-f1beda94920d, 30bc5758-85c5-4efe-904c-465b46b3ca06
+-- research stopped, by reason --
+  research:hook_pending  (12)  46c8f404-11e4-47e0-b0ba-ecc8e87df2b9, 56929e74-d89c-4615-a6c5-d09cd4424532, 98b957b6-ea77-4501-a85b-d4d351528a03, 6d4f68de-ebfb-41bb-8beb-02c6f072d9dc, 08614f43-2e79-45af-8d44-985cf302505b
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct16b-b1-r4-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct16b-b1-r4-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct16b-b1-r4-presence-needed.json (1 to read)
+picks by channel: Email 46, LinkedIn 1
+accounts by size: 11-50 12, 51-250 12
+applied: False
+attio writes skipped: 0
+[exit 0]
