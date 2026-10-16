@@ -1,3 +1,143 @@
 [2026-10-16T19:38:36Z] round initialised: b1,b2, linkedin b1
 [2026-10-16T19:38:36Z] b1: batch state initialised
 [2026-10-16T19:38:36Z] b2: batch state initialised
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/round.py _prepare --state tools/planner/runs/2026-10-06-cursor-oct16b-round-state.json   [2026-10-16T19:38:40Z]
+[2026-10-16T19:38:40Z] launched the round prepare (pid 4191, attempt 1)
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py check --plan-today 2026-10-16 --out tools/planner/runs/2026-10-06-cursor-oct16b-preflight.json --linkedin   [2026-10-16T19:38:41Z]
+secrets: all 10 set
+python: 3.12.3
+time zone: Europe/London (zone data present)
+sheet: oauth helper (read probe ok)
+plan day 2026-10-16, Email: P 450 (Podcast 81, Mentorship 72, Sales 243, Content 54)
+plan day 2026-10-16, LinkedIn: P 12 (Podcast LinkedIn 4, Mentorship LinkedIn 4, Sales LinkedIn 4)
+linkedin engine: ENGINE_URL and ENGINE_FACADE_KEY set
+linkedin engine: 8 of 16 campaigns live; seats sending: luka-main, mahan-main
+linkedin engine: dryRun is not readable from here (control:status has no facade route): the box or the laptop runs control:status for dryRun=false
+apify: concurrent runs limit 128
+exa: credits ok
+vendor health: 6 red flag(s)
+  RED FLAG Findymail: 258 calls and 0 finds in the last 24h
+  RED FLAG Findymail: 258 refusals in the last 24h (402 refused ×258)
+  RED FLAG Prospeo: 50 errors in the last 7d (400 error ×50)
+  RED FLAG Icypeas: 1 errors in the last 7d (200 error ×1)
+  RED FLAG Findymail: balance -8,822 credits is under the 500 floor
+  RED FLAG InboxKit: renewal 2026-10-17 in 1 days (143 mailboxes prepaid to 2026-10-17 17:28Z; 429 credits needed, auto top-up off; Luka funds it on Oct 16)
+  spend guard warns: Findymail has no capacity (balance -8822, has_capacity false): the waterfall skips it
+  spend guard: ok (Apify $26.50 left this cycle)
+git push to main: ok
+check: OK
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-16T19:38:55Z]
+sweep  arrived 11806  passed 0  stopped 11806
+close  arrived 0  passed 0  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-16-sweep-completed-2.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct16b --batches b1,b2 --plan-date 2026-10-06 --apply   [2026-10-16T19:39:42Z]
+fresh ranked: 51-250 83, 11-50 181; pre-checking 66
+fresh pool before this pick (uncapped): In-ICP 1667, never picked 264 (51-250 83, 11-50 181)
+batch_log: 58 rows (53 batches, 10 days) written to Batches!A1:Y59
+batch_log: Daily: 16 days; totals People contacted 1720, Emails sent 1642, Accounts used 1131, Accounts selected 1122, People found 8192, Contacted at searched accounts 1588, New conversations 9; reached to date 897, In-ICP 1678, never picked 275; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M17 + Daily!O1:O2
+account  arrived 66  passed 65  stopped 1  BALANCED
+identity  arrived 65  passed 64  stopped 1  BALANCED
+icp  arrived 64  passed 54  stopped 10  BALANCED
+-- account stopped, by reason --
+  account:no_domain  (1)  acct:215-management-inc.ueniweb.com
+-- identity stopped, by reason --
+  identity:unverified  (1)  acct:orsidny.com
+-- icp stopped, by reason --
+  icp:out_not_pm  (4)  acct:oxforddevelopment.com, acct:singlesourceproperty.com, acct:12oaks.com, acct:ebrpha.org
+  icp:out_commercial  (6)  acct:kelleycp.com, acct:ohioequities.com, acct:hotelmc.net, acct:matrixgroupinc.com, acct:sofosrealty.com
+[identity] names: {'keep': 27, 'write': 37, 'unverified': 1}; linkedin: {'keep': 65}
+[identity] name  pabstkinney.com: None -> 'Pabst Kinney and Associates, Inc.' (og_site_name)
+[identity] name  rentpure.com: None -> 'PURE Property Management Company' (og_site_name)
+[identity] name  oxforddevelopment.com: None -> 'Oxford Development Company' (og_site_name)
+[identity] name  ymprealestate.com: None -> 'YMP Real Estate' (og_site_name)
+[identity] name  universitypartners.com: None -> 'University Partners' (title)
+[identity] name  kelleycp.com: None -> "Kelley Commercial Partners Arkansas's Premier Commercial Real Estate Firm" (title)
+[identity] name  realatlas.com: None -> 'Atlas Real Estate' (og_site_name)
+[identity] name  ohioequities.com: None -> 'NAI Ohio Equities' (title)
+[identity] name  ticommunities.com: None -> 'TI Communities' (og_site_name)
+[identity] name  birchstoneres.com: None -> 'Birchstone Residential' (og_site_name)
+[identity] name  hotelmc.net: None -> 'Hotel Management & Consulting' (og_site_name)
+[identity] name  singlesourceproperty.com: None -> 'SingleSource Property Solutions' (og_site_name)
+[identity] name  12oaks.com: None -> '12 Oaks Senior Living' (og_site_name)
+[identity] name  rosevalleymanagement.com: None -> 'Rose Valley Management' (json_ld)
+[identity] name  terrus.com: None -> 'Terrus Real Estate Group' (title)
+[identity] name  northterrace.com: None -> 'North Terrace Property Management' (title)
+[identity] name  reszi.com: None -> 'Live Reszi' (og_site_name)
+[identity] name  theshermanagencyinc.com: None -> 'The Sherman Agency' (og_site_name)
+[identity] name  phoac.com: None -> 'Property Advantage' (og_site_name)
+[identity] name  bristolurban.com: None -> 'Vintage Apartments with an Urban Feel' (title)
+[identity] name  rhoresidential.com: None -> 'RHO Residential' (og_site_name)
+[identity] name  cwdrealestate.com: None -> 'CWD Real Estate Investment' (og_site_name)
+[identity] name  topangamanagement.com: None -> 'Topanga Management Company' (json_ld)
+[identity] name  macphersonspm.com: None -> 'MacPherson’s Real Estate' (title)
+[identity] name  thepivotalcompanies.com: None -> 'Pivotal' (title)
+[identity] name  roysebrinkmeyer.com: None -> 'Royse + Brinkmeyer' (title)
+[identity] name  matrixgroupinc.com: None -> 'Matrix Group, Inc.' (json_ld)
+[identity] name  carydale.com: None -> 'Carydale' (og_site_name)
+[identity] name  wcpm.com: None -> 'West Coast Property Management' (json_ld)
+[identity] name  ebrpha.org: None -> 'EBRPHA' (title)
+[identity] name  lexingtonpmc.com: None -> 'Lexington Property Management' (title)
+[identity] name  titanrei.com: None -> 'Titan Property Management' (og_site_name)
+[identity] name  guidepm.com: None -> 'Guide Property Services' (title)
+[identity] name  sofosrealty.com: None -> 'Sofos Realty Corporation' (title)
+[identity] name  acepm.net: None -> 'ACE Property Management, Inc.' (title)
+[identity] name  greenresidential.com: None -> 'Green Residential' (og_site_name)
+[identity] name  olivereg.com: None -> 'Olive Real Estate Group' (og_site_name)
+[identity] icp: {'in_icp': 31, 'unclear': 3, 'out_not_pm': 4, 'out_commercial': 6} asked 44, not asked {'icp_status set': 15, 'no text': 5}; $0.0091 of $0.50
+[identity] icp  oxforddevelopment.com: out_not_pm "We’ve been developing real estate for more than 60 years."
+[identity] icp  kelleycp.com: out_commercial "Arkansas's premier commercial real estate firm"
+[identity] icp  ohioequities.com: out_commercial "expert commercial real estate brokerage and property management services."
+[identity] icp  hotelmc.net: out_commercial "Hotel Management and Consulting, HMC is a people-focused, award-winning hotel property management company."
+[identity] icp  singlesourceproperty.com: out_not_pm "SingleSource is a nationwide service provider to many of the largest loan origination, servicing, and secondary entities."
+[identity] icp  12oaks.com: out_not_pm "provides third-party management and consulting services to senior living communities."
+[identity] icp  matrixgroupinc.com: out_commercial "Matrix Group, Inc. is a privately owned, full-service commercial real estate company"
+[identity] icp  ebrpha.org: out_not_pm "We’re a public agency working to make affordable housing a reality for every family in East Baton Rouge Parish."
+[identity] icp  sofosrealty.com: out_commercial "Hawaii Commercial Real Estate and Property Management."
+[identity] icp  olivereg.com: out_commercial "Olive Real Estate Group is a trusted leader in Colorado Springs commercial real estate, delivering results across office, industrial, retail, land & investments."
+[identity] /workspace/tools/finder/runs/2026-10-16-cursor-oct16b-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   65 accounts, 42 written: 37 company names, 0 company LinkedIn pages, 1 binned (icp_status Unreachable), 41 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                 23  identity:nothing_to_write
+             name            f44803a3-e4a2-42e5-84a7-8650c5b7b825 pabstkinney.com -> Pabst Kinney and Associates, Inc.
+             icp_set         f44803a3-e4a2-42e5-84a7-8650c5b7b825 icp_status - -> In ICP (in_icp)
+             name            8ee342f4-edbd-478a-8229-9082f2bf6b7c rentpure.com -> PURE Property Management Company
+             icp_set         8ee342f4-edbd-478a-8229-9082f2bf6b7c icp_status - -> In ICP (in_icp)
+             name            f7f10ded-d6cc-4237-8316-a24a890fa2c3 oxforddevelopment.com -> Oxford Development Company
+             icp_set         f7f10ded-d6cc-4237-8316-a24a890fa2c3 icp_status - -> Out - Not PM (out_not_pm)
+             name            660f888d-6882-422f-9a99-dccdf2a33cfd ymprealestate.com -> YMP Real Estate
+             icp_set         660f888d-6882-422f-9a99-dccdf2a33cfd icp_status - -> In ICP (in_icp)
+             binned          96ed7f9b-010c-47b5-8b87-728db5aeaabc icp_status - -> Unreachable
+             name            e3c4beb6-11b8-4948-b0a4-9cb10f89ba24 universitypartners.com -> University Partners
+             icp_set         e3c4beb6-11b8-4948-b0a4-9cb10f89ba24 icp_status - -> In ICP (in_icp)
+             name            3956324f-d58b-46bc-a814-524bd9ad787b kelleycp.com -> Kelley Commercial Partners Arkansas's Premier Commercial Real Estate Firm
+             icp_set         3956324f-d58b-46bc-a814-524bd9ad787b icp_status - -> Out - Commercial (out_commercial)
+             name            a0c76e3a-34af-409f-82d9-cd570e9806fe realatlas.com -> Atlas Real Estate
+             icp_set         a0c76e3a-34af-409f-82d9-cd570e9806fe icp_status - -> In ICP (in_icp)
+             name            fcdff3d8-4e12-4857-b742-74b24b0e4704 ohioequities.com -> NAI Ohio Equities
+             icp_set         fcdff3d8-4e12-4857-b742-74b24b0e4704 icp_status - -> Out - Commercial (out_commercial)
+             name            4b08cc8b-438b-446f-b450-85cd13032e89 ticommunities.com -> TI Communities
+             icp_set         4b08cc8b-438b-446f-b450-85cd13032e89 icp_status - -> In ICP (in_icp)
+             name            82d5dd6c-3465-457e-9d88-723ef4efdab6 birchstoneres.com -> Birchstone Residential
+             ... 59 more in the run report
+
+run report: /workspace/tools/ingest/runs/2026-10-16-cursor-oct16b-precheck.json
+ledger: balanced — 65 accounts in, 23 stopped with a reason
+passing pre-check: 51-250 24, 11-50 30
+b1: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct16b-b1-cohort.txt
+b2: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct16b-b2-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct16b-find.txt
+pool after this pick: In-ICP 1667, never picked 214 (51-250 59, 11-50 155) -> tools/planner/runs/2026-10-16-cursor-oct16b-pool.json
+git: pick files committed and pushed to main (8 files)
+batch_log: 58 rows (53 batches, 10 days) written to Batches!A1:Y59
+batch_log: Daily: 16 days; totals People contacted 1720, Emails sent 1642, Accounts used 1181, Accounts selected 1122, People found 8192, Contacted at searched accounts 1588, New conversations 9; reached to date 897, In-ICP 1667, never picked 214; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M17 + Daily!O1:O2
+[exit 0]
