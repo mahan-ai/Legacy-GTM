@@ -315,3 +315,54 @@ accounts by size: 11-50 13, 51-250 12
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T17:19:53Z]
+[commit: committed and pushed to main]   [2026-10-16T17:19:53Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct16a-b2-c5-input.json --label cursor-oct16a-b2-c5 --cap-usd 0.60 --apply   [2026-10-16T17:19:53Z]
+[contact] WARNING: findymail did not answer 4 lookup(s) (4 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 6  passed 6  stopped 0  BALANCED
+recheck  arrived 1  passed 1  stopped 0  BALANCED
+convention  arrived 5  passed 1  stopped 4  BALANCED
+finders  arrived 4  passed 0  stopped 4  BALANCED
+verify  arrived 1  passed 1  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 6  passed 2  stopped 4  BALANCED
+write  arrived 6  passed 6  stopped 0  BALANCED
+queue  arrived 2  passed 2  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (4)  10c54221-013d-4f64-9f33-d094762b178c, e1298f22-e22d-458a-b01c-2a58f14bb83e, fa84400e-7d1e-44d9-80a4-de7afc8d32f7, 3ed3d4c7-7a2a-4ca1-81ac-59dc9dd4e42e
+-- finders stopped, by reason --
+  finder:not_found  (4)  10c54221-013d-4f64-9f33-d094762b178c, e1298f22-e22d-458a-b01c-2a58f14bb83e, fa84400e-7d1e-44d9-80a4-de7afc8d32f7, 3ed3d4c7-7a2a-4ca1-81ac-59dc9dd4e42e
+-- outcome stopped, by reason --
+  contact:not_found  (4)  10c54221-013d-4f64-9f33-d094762b178c, e1298f22-e22d-458a-b01c-2a58f14bb83e, fa84400e-7d1e-44d9-80a4-de7afc8d32f7, 3ed3d4c7-7a2a-4ca1-81ac-59dc9dd4e42e
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct16a-b2-cohort.txt --date 2026-10-06 --today 2026-10-16 --label cursor-oct16a-b2-r5 --facts /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b2-listings-facts.json   [2026-10-16T17:22:35Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 25  stopped 0  BALANCED
+fill  arrived 257  passed 47  stopped 210  BALANCED
+route  arrived 47  passed 47  stopped 0  BALANCED
+research  arrived 11  passed 0  stopped 11  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:lookup_failed  (64)  243daa96-d850-4d18-8c20-4a382912627d, 33fb5692-80e4-463a-85f9-95af02078960, 6ba1e941-1b51-42af-8794-bf153a0696b3, d169f47e-6cc1-4e2b-925d-ad56d233b707, 0b7ee3c2-316e-4b14-ad81-cec8e073b9bd
+  fill:level_taken  (126)  0faedb0b-5c3e-4330-96e3-70e2444b702e, 08dfc093-4d8d-4745-ba45-205b85e7de69, cf9a8c68-323c-4abd-98b3-9c502718d35d, 3e8f52c9-4f7e-44c8-874d-d31a24c04adc, 387edc0a-2203-4fde-8672-83c9cd07623e
+  fill:no_persona  (19)  27798ece-c008-430d-b99b-66403cc4a95f, 6184d3ac-ff52-45bb-8a0f-3906d7d3a481, 7c753d31-7f0f-4775-97be-769a9e85c908, 1955eb29-e582-40da-832b-6d948f2dee67, 128356d9-e632-4dd5-9232-3ffd89816f2e
+  fill:no_row  (1)  8775456f-8a80-4129-99a9-d7186399ed10
+-- research stopped, by reason --
+  research:hook_pending  (11)  801c6716-42b1-4eb3-b538-a7acf0d9f813, 82a1a446-5282-4c38-940b-7c7c0537db7b, 948656c5-2d8a-451e-b056-241423cd78a3, 449e6f74-cd47-4559-991e-10dd460f542a, d0e229f0-1c42-4c1d-8ee6-cc624477f368
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b2-r5-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b2-r5-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b2-r5-presence-needed.json (18 to read)
+picks by channel: Email 47, LinkedIn 0
+accounts by size: 11-50 13, 51-250 12
+applied: False
+attio writes skipped: 0
+[exit 0]
