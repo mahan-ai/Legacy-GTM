@@ -458,3 +458,8 @@ attio writes skipped: 0
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T17:17:07Z]
 [commit: committed and pushed to main]   [2026-10-16T17:17:07Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T17:17:09Z]
+[commit: committed and pushed to main]   [2026-10-16T17:17:09Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct16a-b1-c7-input.json --label cursor-oct16a-b1-c7 --cap-usd 0.40 --apply   [2026-10-16T17:17:09Z]

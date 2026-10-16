@@ -1,0 +1,561 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-c4-contact",
+ "label": "cursor-oct16a-b3-c4-contact",
+ "started": "2026-10-16T17:15:24Z",
+ "ended": "2026-10-16T17:16:59Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "a1205b1e-e30b-404b-a3ad-8bcd144408f2",
+     "reason": "contact:pending_on_file",
+     "detail": "kjones@liveoakwood.com (no grade)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.979
+  },
+  {
+   "name": "convention",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "196aa649-05fc-4883-863f-0f10975ff0f0",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "ecb1ca54-b0de-4d1a-ba61-743c3e009d10",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 15.608
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "196aa649-05fc-4883-863f-0f10975ff0f0",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "ecb1ca54-b0de-4d1a-ba61-743c3e009d10",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "196aa649-05fc-4883-863f-0f10975ff0f0",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "ecb1ca54-b0de-4d1a-ba61-743c3e009d10",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    }
+   ],
+   "seconds": 12.363
+  },
+  {
+   "name": "verify",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.155
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "196aa649-05fc-4883-863f-0f10975ff0f0",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "ecb1ca54-b0de-4d1a-ba61-743c3e009d10",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.604
+  },
+  {
+   "name": "write",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.433
+  },
+  {
+   "name": "queue",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 9.937
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0522,
+  "by_kind": {
+   "catch_all_probe": 0.042,
+   "verify": 0.0101,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 4,
+  "usd_per_found": 0.0131
+ },
+ "timings": {
+  "total_seconds": 68.079,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 7.979,
+   "convention": 15.608,
+   "finders": 12.363,
+   "verify": 8.155,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 6.604,
+   "write": 7.433,
+   "queue": 9.937
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct16a-b3-c4-input.json",
+  "today": "2026-10-16",
+  "rows": [
+   {
+    "record_id": "196aa649-05fc-4883-863f-0f10975ff0f0",
+    "account_id": "6b09169f-803b-4801-8390-57134b235c8b",
+    "domain": "scullycompany.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "6c660784-eee1-4464-8afa-8358df4ecff2",
+    "account_id": "9b6191da-2571-46d5-a4f0-da142d2bf2de",
+    "domain": "cambridgemsi.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "hannahpalanca@cambridgemsi.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "hannahpalanca@cambridgemsi.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "cc522630-09f7-4f85-b3b2-acfd65a06a9a",
+    "account_id": "b214eeb0-12cf-4b72-9b99-e6a3f5a73b3f",
+    "domain": "cmpliving.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "vswick@cmpliving.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "vswick@cmpliving.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "a1205b1e-e30b-404b-a3ad-8bcd144408f2",
+    "account_id": "aa59aaf7-e7d0-48d5-9e4b-765c6c5d4658",
+    "domain": "liveoakwood.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "kjones@liveoakwood.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "ecb1ca54-b0de-4d1a-ba61-743c3e009d10",
+    "account_id": "8a5bdf5a-801e-41ad-b859-119ebc14634e",
+    "domain": "princetonproperty.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "e3286d9d-04bc-477a-b117-3f9cf8da1ecb",
+    "account_id": "e327ad38-71c0-40d4-bbe4-e100d1626a3a",
+    "domain": "concordiaproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "mnetzer@concordiaproperties.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "mnetzer@concordiaproperties.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "0feb3a5c-e9e5-45d8-9c1e-2c3699fdb54f",
+    "account_id": "d8a8af89-250b-4a27-92db-7724d51b4c55",
+    "domain": "doorby.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "peter@doorby.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "peter@doorby.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 5,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "196aa649-05fc-4883-863f-0f10975ff0f0",
+   "ecb1ca54-b0de-4d1a-ba61-743c3e009d10"
+  ],
+  "rechecked": {
+   "picks": 1,
+   "still_sendable": 1,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 1,
+   "used": 1,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.7,
+   "spent_usd": 0.0522,
+   "by_kind": {
+    "catch_all_probe": 0.042,
+    "verify": 0.0101,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "scullycompany.com": "No",
+   "cambridgemsi.com": "No",
+   "cmpliving.com": "No",
+   "liveoakwood.com": "No",
+   "princetonproperty.com": "No",
+   "concordiaproperties.com": "No",
+   "doorby.com": "No"
+  },
+  "catch_all_control": {
+   "scullycompany.com": {
+    "addresses": [
+     "pjlhgclftcyn@scullycompany.com",
+     "kecxdhkgcbvm@scullycompany.com",
+     "bsybgietaimg@scullycompany.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "cambridgemsi.com": {
+    "addresses": [
+     "bndyqilvxssp@cambridgemsi.com",
+     "qstxvtkxfkij@cambridgemsi.com",
+     "rstdfowpebpp@cambridgemsi.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "cmpliving.com": {
+    "addresses": [
+     "cvqhjvigguqt@cmpliving.com",
+     "eukwuzfzsbod@cmpliving.com",
+     "jrjfsjwgjhkw@cmpliving.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "liveoakwood.com": {
+    "addresses": [
+     "pfgcjcedtvqx@liveoakwood.com",
+     "qatpqtipurvz@liveoakwood.com",
+     "nwdkeldleqxt@liveoakwood.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "princetonproperty.com": {
+    "addresses": [
+     "isguqflueccr@princetonproperty.com",
+     "lnrjpaxwjfab@princetonproperty.com",
+     "wzzkbjjcetdz@princetonproperty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "concordiaproperties.com": {
+    "addresses": [
+     "gsdrcckdzvgj@concordiaproperties.com",
+     "euibxjdbqyhu@concordiaproperties.com",
+     "uryemfkjdiad@concordiaproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "doorby.com": {
+    "addresses": [
+     "smjwpooijbai@doorby.com",
+     "bbydolgxjdam@doorby.com",
+     "fvyglhemmvuz@doorby.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "scullycompany.com": "flast",
+   "cambridgemsi.com": "firstlast",
+   "cmpliving.com": "flast",
+   "liveoakwood.com": "first.last",
+   "princetonproperty.com": "flast",
+   "concordiaproperties.com": "flast",
+   "doorby.com": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 2
+   },
+   "prospeo": {
+    "400 not_found": 2
+   },
+   "anymailfinder": {
+    "200 not_found": 2
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

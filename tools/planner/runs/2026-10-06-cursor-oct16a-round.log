@@ -515,3 +515,6 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-16T17:02:20Z] b2: launched contact (pid 25741, attempt 1)
 [2026-10-16T17:02:20Z] b3: launched contact (pid 25742, attempt 1)
 [2026-10-16T17:02:20Z] b4: launched contact (pid 25743, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T17:17:09Z]
+[2026-10-16T17:17:09Z] wave 2: 1 jobs, 1 prompts
