@@ -1,0 +1,322 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-find-omnikeytexas-com",
+ "label": "cursor-oct16a-b3-find-omnikeytexas-com",
+ "started": "2026-10-16T16:14:44Z",
+ "ended": "2026-10-16T16:16:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.536
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:omnikeytexas.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 18.896
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:omnikeytexas.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 38.005
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.023
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:omnikeytexas.com:ACwAAC9pFYwBVthSzLk7MlLq3dKo6AQdkLlJ9YI",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:omnikeytexas.com:ACwAAE1-Ib8BJRPZgyajGf8CyhjhoOihXXlavBY",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "li:omnikeytexas.com:ACwAAAjBRqYB0k6NFXcXSG1V1aulaAGjGGxMTmQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:omnikeytexas.com:ACwAAAAmeDwB9CMyWQlRPjS7O3q1gKu2ILq-8nw",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:omnikeytexas.com:ACwAAC6HFa8BL8aiIHmV-iyV0sZPFaNZCXOHuuQ",
+     "reason": "label:company_mismatch",
+     "detail": "OmniKey Realty LLC"
+    },
+    {
+     "id": "li:omnikeytexas.com:ACwAAC6HFa8BL8aiIHmV-iyV0sZPFaNZCXOHuuQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:omnikeytexas.com:ACwAAATgl9EBYQ0OCbQSupUxwWjdZZAt8neZcd4",
+     "reason": "label:company_mismatch",
+     "detail": "OmniKey Realty LLC"
+    },
+    {
+     "id": "li:omnikeytexas.com:ACwAAATgl9EBYQ0OCbQSupUxwWjdZZAt8neZcd4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:omnikeytexas.com:ACwAAAcue88B1MLpBZvFGmfpAKFHEFeeVn5shNc",
+     "reason": "label:company_mismatch",
+     "detail": "OmniKey Realty LLC"
+    },
+    {
+     "id": "li:omnikeytexas.com:ACwAAAcue88B1MLpBZvFGmfpAKFHEFeeVn5shNc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:omnikeytexas.com:leah-slaughter",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:omnikeytexas.com:michael-slaughter",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 25.995
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:omnikeytexas.com:michael-slaughter",
+     "reason": "merge:duplicate",
+     "detail": "li:omnikeytexas.com:ACwAAC6HFa8BL8aiIHmV-iyV0sZPFaNZCXOHuuQ"
+    },
+    {
+     "id": "web:omnikeytexas.com:leah-slaughter",
+     "reason": "merge:duplicate",
+     "detail": "li:omnikeytexas.com:ACwAAAcue88B1MLpBZvFGmfpAKFHEFeeVn5shNc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:omnikeytexas.com:ACwAAC6HFa8BL8aiIHmV-iyV0sZPFaNZCXOHuuQ",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAC6HFa8BL8aiIHmV-iyV0sZPFaNZCXOHuuQ -> https://www.linkedin.com/in/mike-slaughter-78341b116"
+    },
+    {
+     "id": "li:omnikeytexas.com:ACwAAAcue88B1MLpBZvFGmfpAKFHEFeeVn5shNc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAcue88B1MLpBZvFGmfpAKFHEFeeVn5shNc -> https://www.linkedin.com/in/leahslaughter"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001023,
+  "total_usd": 0.0455,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0455,
+  "usd_per_person": 0.0152
+ },
+ "timings": {
+  "total_seconds": 83.455,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.536,
+   "linkedin": 18.896,
+   "website": 38.005,
+   "extract": 0.023,
+   "label": 25.995,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-omnikeytexas-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-omnikeytexas-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0455,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000376,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "omnikeytexas.com",
+    "record_id": "4d8f08dd-b4fb-4e1c-b783-6a43c9f52619",
+    "identity": {
+     "attio_name": "OmniKey Property Management",
+     "site_name": "OmniKey Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/omnikey-realty-llc",
+     "linkedin": "https://www.linkedin.com/company/omnikey-realty-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.omnikeytexas.com/",
+     "https://www.omnikeytexas.com/about"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-omnikeytexas-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

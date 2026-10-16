@@ -1,0 +1,244 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b4-find-metmgmt-net",
+ "label": "cursor-oct16a-b4-find-metmgmt-net",
+ "started": "2026-10-16T16:18:29Z",
+ "ended": "2026-10-16T16:19:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.504
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.996
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:metmgmt.net",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 16.877
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:metmgmt.net:ACwAAE3HADgBiKYeiqweWN0sm8SLBq0bkiqCZ88",
+     "reason": "label:not_target",
+     "detail": "Accounting and Operations Intern"
+    },
+    {
+     "id": "li:metmgmt.net:ACwAAAgGO-YBnOuZ_4iIF2-XfTVmEHb-l2hfwp4",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:metmgmt.net:ACwAAB2SceEBmiaKg_fKshd7D5tezdVx0hXLDP0",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 8.762
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00032,
+  "total_usd": 0.0203,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0203,
+  "usd_per_person": 0.0101
+ },
+ "timings": {
+  "total_seconds": 34.139,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.504,
+   "linkedin": 7.996,
+   "website": 16.877,
+   "extract": 0.0,
+   "label": 8.762,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-metmgmt-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-metmgmt-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0203,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000127,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "metmgmt.net",
+    "record_id": "882f82d0-c725-4544-b107-982b4595dd10",
+    "identity": {
+     "attio_name": "Metropolitan Management",
+     "site_name": "Metropolitan Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/metropolitan-management",
+     "linkedin": "https://www.linkedin.com/company/metropolitan-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'metmgmt'; the site's title carries it; homepage links https://www.linkedin.com/company/3865034",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-metmgmt-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

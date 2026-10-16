@@ -1,0 +1,344 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b4-find-bmresidential-com",
+ "label": "cursor-oct16a-b4-find-bmresidential-com",
+ "started": "2026-10-16T16:16:11Z",
+ "ended": "2026-10-16T16:18:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.507
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 63.808
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.801
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 47,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "li:bmresidential.com:ACwAABqApbwBRCup5gua8uXu_J6YaUGAV4djYnk",
+     "reason": "label:not_target",
+     "detail": "Assistant Director of Operations"
+    },
+    {
+     "id": "li:bmresidential.com:ACwAABCwnOEBGHs1tEsoHYrjQ8vwmFbMgBWAfz0",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:bmresidential.com:ACwAAAopGjIB8RnKm9ebCmInTW4IT3LdkCsJBjY",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "li:bmresidential.com:ACwAAB2lgOsBv0NfvHJnn2QClZmLy32ZpdVm5sE",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:bmresidential.com:ACwAAD0gSlABl39xPYyU1tbSTHcGfFwf0cnzQ1Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bmresidential.com:ACwAAET4VZ8BBjYYA78jKumFFRAFnP-i25pNszk",
+     "reason": "label:not_target",
+     "detail": "Head of Marketing"
+    },
+    {
+     "id": "li:bmresidential.com:ACwAAFRk04wByF1dmPnPMil1rLZ9A7nrhapaUhk",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "li:bmresidential.com:ACwAABN4uOgBdQapFgPqGPjZEAMEp7R5tMDdet0",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:bmresidential.com:ACwAAEgsrDsB6c1-YAm4nFBrMwLOEPl_yTT-IzU",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "web:bmresidential.com:caroline",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bmresidential.com:liz",
+     "reason": "label:not_target",
+     "detail": "Head of Accounting"
+    },
+    {
+     "id": "web:bmresidential.com:tara",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bmresidential.com:tyler",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:bmresidential.com:calithia",
+     "reason": "label:not_target",
+     "detail": "Regional Manager Georgia"
+    },
+    {
+     "id": "web:bmresidential.com:lysheena",
+     "reason": "label:not_target",
+     "detail": "Regional Manager Missouri & Assistant Director of Rehab"
+    },
+    {
+     "id": "web:bmresidential.com:shandra",
+     "reason": "label:not_target",
+     "detail": "Regional Manager Mississippi"
+    },
+    {
+     "id": "web:bmresidential.com:marshall",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Manager Georgia"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bmresidential.com:ACwAACuLCoMBdIwDJxw8QCbyG7EswQIcTUClTXY",
+     "reason": "label:company_mismatch",
+     "detail": "BlueMagma Residential "
+    },
+    {
+     "id": "li:bmresidential.com:ACwAACuLCoMBdIwDJxw8QCbyG7EswQIcTUClTXY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.711
+  },
+  {
+   "name": "merge",
+   "arrived": 30,
+   "passed": 29,
+   "stopped": [
+    {
+     "id": "li:bmresidential.com:ACwAACtpbK0B-0CjRzx65p7SvQODhULStHgY6L4",
+     "reason": "merge:duplicate",
+     "detail": "li:bmresidential.com:ACwAACuLCoMBdIwDJxw8QCbyG7EswQIcTUClTXY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bmresidential.com:ACwAACtpbK0B-0CjRzx65p7SvQODhULStHgY6L4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:bmresidential.com:ACwAACuLCoMBdIwDJxw8QCbyG7EswQIcTUClTXY"
+    },
+    {
+     "id": "li:bmresidential.com:ACwAABxC-vgByOzoyC1gvQ70nLWx4Zna-7l_i8g",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABxC-vgByOzoyC1gvQ70nLWx4Zna-7l_i8g -> https://www.linkedin.com/in/carol-mcallister-97566226"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 29,
+   "passed": 29,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.11,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000628,
+  "total_usd": 0.1106,
+  "accounts_searched": 1,
+  "people": 29,
+  "usd_per_account": 0.1106,
+  "usd_per_person": 0.0038
+ },
+ "timings": {
+  "total_seconds": 117.83,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.507,
+   "linkedin": 63.808,
+   "website": 36.801,
+   "extract": 0.002,
+   "label": 16.711,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-bmresidential-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-bmresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1106,
+   "by_kind": {
+    "persona_profile": 0.11,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000214,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bmresidential.com",
+    "record_id": "cdebbbda-64a1-41d7-a9d2-a1ac8e49324f",
+    "identity": {
+     "attio_name": "Blue Magma Residential, LLC",
+     "site_name": "Blue Magma Residential, LLC",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bmresidential",
+     "linkedin": "https://www.linkedin.com/company/bmresidential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 36
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.bmresidential.com/our_leadership/"
+    ],
+    "people_found": 29,
+    "people_banked": 29,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 19
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 29,
+   "banked": 29,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 19
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 26
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-bmresidential-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

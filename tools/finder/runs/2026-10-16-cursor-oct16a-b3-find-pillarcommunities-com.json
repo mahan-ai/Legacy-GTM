@@ -1,0 +1,369 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-find-pillarcommunities-com",
+ "label": "cursor-oct16a-b3-find-pillarcommunities-com",
+ "started": "2026-10-16T16:13:22Z",
+ "ended": "2026-10-16T16:24:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 81.312
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:pillarcommunities.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/pillar-communities-llc)"
+    }
+   ],
+   "seconds": 17.236
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:pillarcommunities.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:pillarcommunities.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:pillarcommunities.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 535.882
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:pillarcommunities.com:ACwAAAA-gNcBqBBlaFR_PRL_BLFKADJBnAmbR_0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAAHXtw0BG4Bkphz5ati_zSfPimd8NiE9oYQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAAQhH-cBEnA-_MmObazHoLdM-M-eIJNFlKg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAA65c8QBZjsxg93OoiWNZwUYU_RNBYZ77PE",
+     "reason": "label:not_target",
+     "detail": "Real Estate Sales"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pillarcommunities.com:ACwAAAA-gNcBqBBlaFR_PRL_BLFKADJBnAmbR_0",
+     "reason": "label:company_mismatch",
+     "detail": "Private Portfolio Group & Pillar Communities"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAC-FhjQBeoWrISzPy8JakKW2nUJQEAdrMm0",
+     "reason": "label:company_mismatch",
+     "detail": "Pillar Communities, LLC"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAC-FhjQBeoWrISzPy8JakKW2nUJQEAdrMm0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAACT6njUBcH-1_VLsoioFQ2CjtTuALkpyze8",
+     "reason": "label:company_mismatch",
+     "detail": "Pillar Communities, LLC"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAACT6njUBcH-1_VLsoioFQ2CjtTuALkpyze8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAADWWVBcBpj9er10eOuTRvwSLHhhJBX_xFvw",
+     "reason": "label:company_mismatch",
+     "detail": "Pillar Communities, LLC"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAADWWVBcBpj9er10eOuTRvwSLHhhJBX_xFvw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAApKfLoBmQm6Gmk-z5f2ZgMhUp-uwK97ivg",
+     "reason": "label:company_mismatch",
+     "detail": "Pillar Communities, LLC"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAApKfLoBmQm6Gmk-z5f2ZgMhUp-uwK97ivg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAFZhf4AB964MoTFcu-jUVtFORw2nTpU-6PM",
+     "reason": "label:company_mismatch",
+     "detail": "Pillar Communities, LLC"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAFZhf4AB964MoTFcu-jUVtFORw2nTpU-6PM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAAUNyZUBbokDGvzHR7nH034J3LDov-bI-Rs",
+     "reason": "label:company_mismatch",
+     "detail": "Pillar Communities"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAAUNyZUBbokDGvzHR7nH034J3LDov-bI-Rs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAADPahgsBL4-xsDPaijddjqKZzN1VUOkVIIk",
+     "reason": "label:company_mismatch",
+     "detail": "Pillar Communities, LLC"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAADPahgsBL4-xsDPaijddjqKZzN1VUOkVIIk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAADpj0d4BAv4RaG-XhbbKiEG2ZTIl3KZhbHU",
+     "reason": "label:company_mismatch",
+     "detail": "Pillar Communities, LLC"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAADpj0d4BAv4RaG-XhbbKiEG2ZTIl3KZhbHU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAADgPb8B0YRhVFvGJbLGiPiJcepo6SsD5F4",
+     "reason": "label:company_mismatch",
+     "detail": "Pillar Communities"
+    },
+    {
+     "id": "li:pillarcommunities.com:ACwAAADgPb8B0YRhVFvGJbLGiPiJcepo6SsD5F4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 38.547
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:pillarcommunities.com:ACwAAADgPb8B0YRhVFvGJbLGiPiJcepo6SsD5F4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAADgPb8B0YRhVFvGJbLGiPiJcepo6SsD5F4 -> https://www.linkedin.com/in/traci-denson-67bb084"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0525,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000649,
+  "total_usd": 0.0671,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0671,
+  "usd_per_person": 0.0075
+ },
+ "timings": {
+  "total_seconds": 672.977,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 81.312,
+   "linkedin": 17.236,
+   "website": 535.882,
+   "extract": 0.0,
+   "label": 38.547,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-pillarcommunities-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-pillarcommunities-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0671,
+   "by_kind": {
+    "persona_profile": 0.0525,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000591,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pillarcommunities.com",
+    "record_id": "4dd9e8fe-ffe1-4083-b71d-9c3312f50322",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pillar-communities-llc",
+     "linkedin": "https://www.linkedin.com/company/pillar-communities-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'pillarcommunities'; the company page pillar-communities-llc does (homepage not read: 0); repair: exa names the page already tried (https://www.linkedin.com/company/pillar-communities-llc)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-pillarcommunities-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

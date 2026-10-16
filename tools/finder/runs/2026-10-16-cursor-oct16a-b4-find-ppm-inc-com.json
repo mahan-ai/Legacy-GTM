@@ -1,0 +1,480 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b4-find-ppm-inc-com",
+ "label": "cursor-oct16a-b4-find-ppm-inc-com",
+ "started": "2026-10-16T16:16:38Z",
+ "ended": "2026-10-16T16:18:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.17
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:ppm-inc.com:M:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:ppm-inc.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/professional-property-management-inc. -> https://www.linkedin.com/company/professional-property-management-inc"
+    }
+   ],
+   "seconds": 50.132
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:ppm-inc.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:ppm-inc.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:ppm-inc.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 25.42
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 26,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:ppm-inc.com:ACwAAATeju8B7FNIjVAZx99-MnzSsDjQKd2qSI8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAA163NYBpqpHqWLBRIi0bDXXXltLYWlPPyw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAMv40cBJI_ewm9-siL9vUYgrVCFv6oGP2g",
+     "reason": "label:not_current",
+     "detail": "President/Retired"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAEu3AwBKoy-Cy2frFbAd9BbW5raYpOpQU0",
+     "reason": "label:franchise_owner",
+     "detail": "Franchise Owner"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAALulcEBWOXY2_9U8AoayR8stA2R1gDALrg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAABtJhD0BCu2rdvld8Sqa7d2V1OhLEjw7Qg4",
+     "reason": "label:title_noise",
+     "detail": "Business Partner"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAA1-BLABdmzFvwKLqhuW8GmqKijBc_FL5bU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAo4HCsB1o5XuquUXmwqv-2JCH2T6QfxA_E",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAGeZBJABYsSzx3npWu0J0MlpjUlIhpqu1GU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAa2oFQBCwsxODO03Ve5yRQDwwEOIB00Ons",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAEsOI_IBcQzl63eSAPuxaGYxiyiF-w4ChRA",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ppm-inc.com:ACwAAAE3WWQBRd_q1bQTVyfszAIubWodBXoSbHg",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAE3WWQBRd_q1bQTVyfszAIubWodBXoSbHg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAACoNEcBon-TGcNG1YilNr0IhIn_BHLqWE8",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management Inc."
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAACoNEcBon-TGcNG1YilNr0IhIn_BHLqWE8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAArD-s0BNlQ52WOpxCGu0CHzfB74hfwVftc",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management Company"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAArD-s0BNlQ52WOpxCGu0CHzfB74hfwVftc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAOi3ccBF744-bFaemRxjLgURpUKyQDGFKc",
+     "reason": "label:company_mismatch",
+     "detail": "professional property management Inc."
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAOi3ccBF744-bFaemRxjLgURpUKyQDGFKc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAASRp2EBKn_uVX5Flr_nCgZrYzl-oKfzuUs",
+     "reason": "label:company_mismatch",
+     "detail": "PROFESSIONAL PROPERTY MANAGEMENT LTD."
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAASRp2EBKn_uVX5Flr_nCgZrYzl-oKfzuUs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAASjfrcBL0ols1-vZbN6H8Dn0Y5ob6EMNRg",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management, Inc."
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAASjfrcBL0ols1-vZbN6H8Dn0Y5ob6EMNRg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAo4HCsB1o5XuquUXmwqv-2JCH2T6QfxA_E",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management Design and Construction"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAmKJ8wBFnP1hUY1a3G-JwsfSXd_-E_5N-c",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAmKJ8wBFnP1hUY1a3G-JwsfSXd_-E_5N-c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAQiUAYB6LhXNNsUDB6aYxUnvTmzIKWqBhM",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management."
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAQiUAYB6LhXNNsUDB6aYxUnvTmzIKWqBhM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAa2oFQBCwsxODO03Ve5yRQDwwEOIB00Ons",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management Caretaker Services"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAADyWe08BODpGzyBien9XGTcn-bWjz0Ffnj4",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management, Inc."
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAADyWe08BODpGzyBien9XGTcn-bWjz0Ffnj4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAhopI8Bkz7Yy2DP0TvzCLFqSDyc9ywiwRw",
+     "reason": "label:company_mismatch",
+     "detail": "Property Management Professional"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAhopI8Bkz7Yy2DP0TvzCLFqSDyc9ywiwRw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAmVSboB8enEAF8m9HfQWOA08BjXaJ6kFzk",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management, INC"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAmVSboB8enEAF8m9HfQWOA08BjXaJ6kFzk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAP9FfMBOQ6LTfftC7mc9JzWcS_herRM2Sk",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management Inc."
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAP9FfMBOQ6LTfftC7mc9JzWcS_herRM2Sk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAANGVcYBTIn0nGyDnseBZaGP9r8t6imSXP8",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAANGVcYBTIn0nGyDnseBZaGP9r8t6imSXP8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAADqFL0BPePopJdZbNXAhgwWZOmAmqkJLVw",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAADqFL0BPePopJdZbNXAhgwWZOmAmqkJLVw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAjfbbQB-yYvw3gDHEWEOd7UUlnweTIqlyY",
+     "reason": "label:company_mismatch",
+     "detail": "Professional Property Management of CU Inc."
+    },
+    {
+     "id": "li:ppm-inc.com:ACwAAAjfbbQB-yYvw3gDHEWEOd7UUlnweTIqlyY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 34.087
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0875,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000698,
+  "total_usd": 0.1022,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.1022,
+  "usd_per_person": 0.0068
+ },
+ "timings": {
+  "total_seconds": 110.809,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.17,
+   "linkedin": 50.132,
+   "website": 25.42,
+   "extract": 0.0,
+   "label": 34.087,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-ppm-inc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-ppm-inc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1022,
+   "by_kind": {
+    "persona_profile": 0.0875,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 19,
+    "distinct_rows": 19,
+    "batches": 1,
+    "answered": 19,
+    "retried": 0,
+    "usd": 0.000529,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ppm-inc.com",
+    "record_id": "415f6d0b-b753-4db5-82b1-f045b709c34d",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/professional-property-management-inc.",
+     "linkedin": "https://www.linkedin.com/company/professional-property-management-inc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'ppminc'; the company page professional-property-management-inc does (homepage not read: 0); repair: exa https://www.linkedin.com/company/professional-property-management-inc. -> https://www.linkedin.com/company/professional-property-management-inc",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 26
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 15,
+    "people_banked": 15,
+    "by_persona": {
+     "C-suite": 11,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 15,
+   "banked": 15,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "ppm-inc.com",
+     "old": "https://www.linkedin.com/company/professional-property-management-inc.",
+     "new": "https://www.linkedin.com/company/professional-property-management-inc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 11,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 15
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-ppm-inc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

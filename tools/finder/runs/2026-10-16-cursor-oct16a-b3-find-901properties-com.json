@@ -1,0 +1,329 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-find-901properties-com",
+ "label": "cursor-oct16a-b3-find-901properties-com",
+ "started": "2026-10-16T16:14:51Z",
+ "ended": "2026-10-16T16:16:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.413
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.071
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 50.178
+  },
+  {
+   "name": "extract",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.028
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:901properties.com:ACwAAAq0FUUB_lUVcXg2ruUP_725Y8rgu1LowoA",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:901properties.com:cindy-cain",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:901properties.com:lydia-hart",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:901properties.com:allyson-pennel",
+     "reason": "label:not_target",
+     "detail": "Leasing Property Manager"
+    },
+    {
+     "id": "web:901properties.com:kayla-pitts",
+     "reason": "label:title_noise",
+     "detail": "Owner Relations Property Manager"
+    },
+    {
+     "id": "web:901properties.com:lexi-porter",
+     "reason": "label:not_target",
+     "detail": "Maintenance Property Manager"
+    },
+    {
+     "id": "web:901properties.com:whitney-stone",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:901properties.com:sherri-urcavich",
+     "reason": "label:not_target",
+     "detail": "Transaction Coordinator & Manager"
+    },
+    {
+     "id": "web:901properties.com:teresa-bernhardt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:901properties.com:angie-blankenship",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:901properties.com:krissy-drake",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:901properties.com:ryan-draper",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:901properties.com:terri-furlong",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:901properties.com:shelbykay-hines",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:901properties.com:mike-holland",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:901properties.com:jo-annlanglois",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:901properties.com:micah-miller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:901properties.com:hunter-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:901properties.com:stephanie-stevens",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 10.784
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:901properties.com:brook-loper",
+     "reason": "merge:duplicate",
+     "detail": "li:901properties.com:ACwAABH1bagBK1jMHOcUT8bvyat4FWMKoPGOoHY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:901properties.com:ACwAABH1bagBK1jMHOcUT8bvyat4FWMKoPGOoHY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABH1bagBK1jMHOcUT8bvyat4FWMKoPGOoHY -> https://www.linkedin.com/in/brookloper"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000638,
+  "total_usd": 0.0256,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0256,
+  "usd_per_person": 0.0256
+ },
+ "timings": {
+  "total_seconds": 75.474,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.413,
+   "linkedin": 13.071,
+   "website": 50.178,
+   "extract": 0.028,
+   "label": 10.784,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-901properties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-901properties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0256,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000124,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "901properties.com",
+    "record_id": "61fd4aaf-e84e-4391-940e-c584a94a9df5",
+    "identity": {
+     "attio_name": "901 Properties",
+     "site_name": "901 Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/901properties",
+     "linkedin": "https://www.linkedin.com/company/901properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://901properties.com/about/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-901properties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

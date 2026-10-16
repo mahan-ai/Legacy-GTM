@@ -1,0 +1,459 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b4-find-affinityproperty-com",
+ "label": "cursor-oct16a-b4-find-affinityproperty-com",
+ "started": "2026-10-16T16:16:10Z",
+ "ended": "2026-10-16T16:17:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.173
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:affinityproperty.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/affinity-property-management---or)"
+    }
+   ],
+   "seconds": 33.024
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:affinityproperty.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:affinityproperty.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 32.349
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:affinityproperty.com:ACwAAAu6EY4B83M50Ek7N2Jsy852bWjy-llRkog",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAAf-sq0B9fUHytXdMxTOz4Wgaebo1cG-nkk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAACEYZ8MBFSEmcHb9c9g9zDRGh6o87gm7sgY",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAAy4BgEBEVH-4pHXMdBU0ZyAe3kPdiVqM2A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAAnplJUBMDU1rG59IM-PXQ00G1pOIYxU1qQ",
+     "reason": "label:not_target",
+     "detail": "Marketing Specialist"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAAlhju0BYgbZcGAntlbMSIWUvafGLhWm6vo",
+     "reason": "label:not_target",
+     "detail": "Senior Maintenance Supervisor"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAACtkEeoBGkhTEMSBAxZ2HIxW8cU1jopYr-s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:affinityproperty.com:richard-miller",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:affinityproperty.com:jamie-gaylord",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "web:affinityproperty.com:melissa-kirk",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:affinityproperty.com:megan-gallinger",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:affinityproperty.com:ACwAABW0f-oBKT52W8RFt95GqZZqw3HSmmSOs8w",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAABW0f-oBKT52W8RFt95GqZZqw3HSmmSOs8w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAADTkvqsBbf5TNaop_jsW4m9JzDzd8zh1fB4",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAADTkvqsBbf5TNaop_jsW4m9JzDzd8zh1fB4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAADvZ3r4B-U-P1lC4MVkzPbOzApEIgpSPiC0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEIjbpcBCvVLMNVnZ5FWRJbzSD45q4GZ3mQ",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEIjbpcBCvVLMNVnZ5FWRJbzSD45q4GZ3mQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEH5O60BUzqiiZ9O20g1GTDLPmpnViqRaB0",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEH5O60BUzqiiZ9O20g1GTDLPmpnViqRaB0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEHHs5ABgrrTmbYESJNcmVrWyXXnUMnHf_Y",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEHHs5ABgrrTmbYESJNcmVrWyXXnUMnHf_Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAAf-sq0B9fUHytXdMxTOz4Wgaebo1cG-nkk",
+     "reason": "label:company_mismatch",
+     "detail": "RestoPros of the Corridor"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAGmdpMMBMoxwKnaSTQhXsNPqdGN6W_yeG14",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAGmdpMMBMoxwKnaSTQhXsNPqdGN6W_yeG14",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAFaQq0wBb6gXaL9noVtZt6cM3LFtr8ogjwc",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAFaQq0wBb6gXaL9noVtZt6cM3LFtr8ogjwc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEnSjjUBXw95U4iqNqTOpRnUeVEKE1J3_HI",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEnSjjUBXw95U4iqNqTOpRnUeVEKE1J3_HI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAADDtjaMBpTp1wGnoKCsRcRwwozAvWyiDn6k",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAADDtjaMBpTp1wGnoKCsRcRwwozAvWyiDn6k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAFRDpd4BcAo7g_dIL0au-QfiBG758t0Tr5Q",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAFRDpd4BcAo7g_dIL0au-QfiBG758t0Tr5Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAACa8RsMBgarPggEhtlJdNYf22ny8XuSXa1k",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAACa8RsMBgarPggEhtlJdNYf22ny8XuSXa1k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAD433VkBE_cQaKeuC8EFTNmpQesRDuLgEW8",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAD433VkBE_cQaKeuC8EFTNmpQesRDuLgEW8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEHEfUABdFBEEqGfnvgtnIiDMPUWntEsaIo",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEHEfUABdFBEEqGfnvgtnIiDMPUWntEsaIo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEZoQP8BhI5tr4S53DSxrcFDXju0Zy0FMf4",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEZoQP8BhI5tr4S53DSxrcFDXju0Zy0FMf4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEguYG8B2yfz6ta2FwifwTJNTe31TtqTia4",
+     "reason": "label:company_mismatch",
+     "detail": "Affinity Property Management - OR"
+    },
+    {
+     "id": "li:affinityproperty.com:ACwAAEguYG8B2yfz6ta2FwifwTJNTe31TtqTia4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 26.149
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0775,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000811,
+  "total_usd": 0.0923,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.0923,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 91.701,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.173,
+   "linkedin": 33.024,
+   "website": 32.349,
+   "extract": 0.006,
+   "label": 26.149,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-affinityproperty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-affinityproperty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0923,
+   "by_kind": {
+    "persona_profile": 0.0775,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000423,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "affinityproperty.com",
+    "record_id": "b2992c7e-e6aa-41be-a05c-35e48f25f43e",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/affinity-property-management---or",
+     "linkedin": "https://www.linkedin.com/company/affinity-property-management---or",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'affinityproperty'; the company page affinity-property-management-or does (homepage not read: 403); repair: exa names the page already tried (https://www.linkedin.com/company/affinity-property-management---or)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 23
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.affinityproperty.com/managementteam.aspx"
+    ],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "Head of operations": 1,
+     "Leasing agent": 15
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of operations": 1,
+   "Leasing agent": 15
+  },
+  "found_via_counts": {
+   "linkedin": 16
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-affinityproperty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

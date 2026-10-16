@@ -1,0 +1,349 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b4-find-horizondbm-com",
+ "label": "cursor-oct16a-b4-find-horizondbm-com",
+ "started": "2026-10-16T16:16:49Z",
+ "ended": "2026-10-16T16:18:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.12
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.043
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.379
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:horizondbm.com:ACwAAABdjXkB8oZnB-gSvlGDB3FSf-ImA2AWqJE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:horizondbm.com:ACwAABhBvTgB0oniK89m3UPpUQTnAAa42qtA_nE",
+     "reason": "label:not_target",
+     "detail": "Field Superintendent"
+    },
+    {
+     "id": "li:horizondbm.com:ACwAAAFpL_4BIYcPgt_4lMBw8JkI7PHKyXWEhrg",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "li:horizondbm.com:ACwAAAHZpIQBWHG9hMnHRebWY6Qz_BmVThjd354",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:horizondbm.com:ryan-alvin",
+     "reason": "label:not_target",
+     "detail": "Vice President, Horizon Construction Group, Inc."
+    },
+    {
+     "id": "web:horizondbm.com:scott-kwiecinski",
+     "reason": "label:not_target",
+     "detail": "Vice President, Horizon Development Group, Inc."
+    },
+    {
+     "id": "web:horizondbm.com:dana-leikness",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:horizondbm.com:sarah-braunschweig",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:horizondbm.com:ACwAAAS_xsUBsFoMr5NUz2aHE77N1DMon5xOTh0",
+     "reason": "label:company_mismatch",
+     "detail": "Horizon Design Build Manage"
+    },
+    {
+     "id": "li:horizondbm.com:ACwAAAS_xsUBsFoMr5NUz2aHE77N1DMon5xOTh0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:horizondbm.com:ACwAAAekzwIBBgNWaVd97c5pBPSypIAexl4Y4vQ",
+     "reason": "label:company_mismatch",
+     "detail": "Horizon Development Group, Inc."
+    },
+    {
+     "id": "li:horizondbm.com:ACwAAAekzwIBBgNWaVd97c5pBPSypIAexl4Y4vQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:horizondbm.com:ACwAAAGQ_cwBAkg2FUsFDxx_f-vdGBF2Yen9nus",
+     "reason": "label:company_mismatch",
+     "detail": "Horizon Design Build Manage"
+    },
+    {
+     "id": "li:horizondbm.com:ACwAAAGQ_cwBAkg2FUsFDxx_f-vdGBF2Yen9nus",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:horizondbm.com:ACwAAALSI8IB-8HtayAljUQJO91JlVHUyy2lQVQ",
+     "reason": "label:company_mismatch",
+     "detail": "Horizon Design Build Manage"
+    },
+    {
+     "id": "li:horizondbm.com:ACwAAALSI8IB-8HtayAljUQJO91JlVHUyy2lQVQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:horizondbm.com:mick-hintz",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:horizondbm.com:curt-peerenboom",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:horizondbm.com:becky-hildebrandt",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:horizondbm.com:jaygering",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 29.245
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:horizondbm.com:curt-peerenboom",
+     "reason": "merge:duplicate",
+     "detail": "li:horizondbm.com:ACwAAAS_xsUBsFoMr5NUz2aHE77N1DMon5xOTh0"
+    },
+    {
+     "id": "web:horizondbm.com:mick-hintz",
+     "reason": "merge:duplicate",
+     "detail": "li:horizondbm.com:ACwAAALwCyUBuRyQC8LhvVRbabgcSYt8lQFDsZ4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:horizondbm.com:ACwAAAS_xsUBsFoMr5NUz2aHE77N1DMon5xOTh0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAS_xsUBsFoMr5NUz2aHE77N1DMon5xOTh0 -> https://www.linkedin.com/in/curtpeerenboom"
+    },
+    {
+     "id": "li:horizondbm.com:ACwAAALwCyUBuRyQC8LhvVRbabgcSYt8lQFDsZ4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAALwCyUBuRyQC8LhvVRbabgcSYt8lQFDsZ4 -> https://www.linkedin.com/in/mick-hintz-b4560914"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001098,
+  "total_usd": 0.0461,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0461,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 84.815,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.12,
+   "linkedin": 13.043,
+   "website": 42.379,
+   "extract": 0.027,
+   "label": 29.245,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-horizondbm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-horizondbm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0461,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000453,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "horizondbm.com",
+    "record_id": "644a4b3f-f8ae-438c-9fb7-64088767f92f",
+    "identity": {
+     "attio_name": "Horizon Develop Build Manage",
+     "site_name": "Horizon Develop Build Manage",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/horizon-develop-build-manage",
+     "linkedin": "https://www.linkedin.com/company/horizon-develop-build-manage",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://horizondbm.com/executive-team/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 2,
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-horizondbm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

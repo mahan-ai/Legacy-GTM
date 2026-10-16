@@ -1,0 +1,309 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b4-find-neiders-com",
+ "label": "cursor-oct16a-b4-find-neiders-com",
+ "started": "2026-10-16T16:15:54Z",
+ "ended": "2026-10-16T16:17:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.394
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.847
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 29.545
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.014
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:neiders.com:ACwAAAaTVP4BRHuValAeSp4L2eNqnmTy88awRu0",
+     "reason": "label:title_noise",
+     "detail": "Sr Talent Acquisition Partner"
+    },
+    {
+     "id": "web:neiders.com:daryen-dewaard",
+     "reason": "label:not_target",
+     "detail": "HR Director"
+    },
+    {
+     "id": "web:neiders.com:roxana-forghani",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "web:neiders.com:cory-beetley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:neiders.com:ashlyn-elter",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:neiders.com:david-tillotson",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Manager and Capital Projects"
+    },
+    {
+     "id": "web:neiders.com:vahlia-james",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:neiders.com:amanda-taitague",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:neiders.com:jenny-geister",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:neiders.com:clarissa-lerma",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:neiders.com:ericka-mcgowan",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:neiders.com:charlotte-sherwood",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:neiders.com:amanda-quintanilla",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:neiders.com:ACwAAAbGn4EBNG6h_lzOBKFeKV73GRz5HUKeMj0",
+     "reason": "label:company_mismatch",
+     "detail": "Neider's Metal Art"
+    },
+    {
+     "id": "li:neiders.com:ACwAAAbGn4EBNG6h_lzOBKFeKV73GRz5HUKeMj0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.993
+  },
+  {
+   "name": "merge",
+   "arrived": 18,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "web:neiders.com:stephenie-bursey",
+     "reason": "merge:duplicate",
+     "detail": "li:neiders.com:ACwAAFDkvBQB-rA0bLAZE-EomFV99JKFHC5lPUw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.065,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000512,
+  "total_usd": 0.0655,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.0655,
+  "usd_per_person": 0.0039
+ },
+ "timings": {
+  "total_seconds": 71.793,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.394,
+   "linkedin": 30.847,
+   "website": 29.545,
+   "extract": 0.014,
+   "label": 10.993,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-neiders-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-neiders-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0655,
+   "by_kind": {
+    "persona_profile": 0.065,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000176,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "neiders.com",
+    "record_id": "70b1326d-d7f7-44ea-b39a-b061445846fd",
+    "identity": {
+     "attio_name": "The Neiders Company",
+     "site_name": "The Neiders Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/theneidersco",
+     "linkedin": "https://www.linkedin.com/company/theneidersco",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 18
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://neiders.com/about-us/"
+    ],
+    "people_found": 17,
+    "people_banked": 17,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 2,
+     "Leasing agent": 12
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 17,
+   "banked": 17,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 2,
+   "Leasing agent": 12
+  },
+  "found_via_counts": {
+   "linkedin": 16,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-neiders-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

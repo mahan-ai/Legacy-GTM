@@ -1,0 +1,456 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b4-find-core3pm-com",
+ "label": "cursor-oct16a-b4-find-core3pm-com",
+ "started": "2026-10-16T16:17:45Z",
+ "ended": "2026-10-16T16:19:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.189
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.241
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.874
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:core3pm.com:1",
+     "reason": "extract:site_email",
+     "detail": "kfetzer@core3pm.com"
+    },
+    {
+     "id": "xr:core3pm.com:2",
+     "reason": "extract:site_email",
+     "detail": "mmayer@core3pm.com"
+    },
+    {
+     "id": "xr:core3pm.com:3",
+     "reason": "extract:site_email",
+     "detail": "cporter@core3pm.com"
+    },
+    {
+     "id": "xr:core3pm.com:4",
+     "reason": "extract:site_email",
+     "detail": "ncastor@core3pm.com"
+    },
+    {
+     "id": "xr:core3pm.com:5",
+     "reason": "extract:site_email",
+     "detail": "ajordan@core3pm.com"
+    },
+    {
+     "id": "xr:core3pm.com:6",
+     "reason": "extract:site_email",
+     "detail": "lloukinen@core3pm.com"
+    },
+    {
+     "id": "xr:core3pm.com:7",
+     "reason": "extract:site_email",
+     "detail": "bbuckner@core3pm.com"
+    },
+    {
+     "id": "xr:core3pm.com:8",
+     "reason": "extract:site_email",
+     "detail": "dzozzaro@core3pm.com"
+    }
+   ],
+   "seconds": 0.034
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:core3pm.com:ACwAAAaR1bIBo_5bu9ldIodJSbbPdr3YIlE3HK0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:core3pm.com:ACwAABJEgCkBRqc6yr-FOzruP__pmOp5XBN4vcI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:core3pm.com:ACwAABlkpKYB5_K9k5ya0WUhOgc3jIjOc750y_4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAArY7B8BkVXiPBm_6miiULg8fsJYs7eeqCw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAAGNMfABpgv5zzeF_k7jI3Fu2VlvtGvCmcM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAArERbUBX-j63kb1DFtuluyslNEbpXncDuw",
+     "reason": "label:not_target",
+     "detail": "Technical Support Operations Senior Technician"
+    },
+    {
+     "id": "li:core3pm.com:ACwAACm5STIB71XSAIpKCUF0b0FYK-q9O61IBJI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAGRTxq0B2sKKJopNj-Ws0zGh1X3iHicLqHU",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAB3WwnMBWIg5aDF9kOTjh23II_13HdKw7Bk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:core3pm.com:ACwAABaCb6sBPsx0LM9zmr5EULt_ez1VM9TPWEE",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager "
+    },
+    {
+     "id": "web:core3pm.com:kristal-fetzer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:core3pm.com:michael-mayer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:core3pm.com:catrina-porter",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:core3pm.com:natalie-castor",
+     "reason": "label:not_target",
+     "detail": "Bloomington Associate Property Manager"
+    },
+    {
+     "id": "web:core3pm.com:angela-jordan",
+     "reason": "label:not_target",
+     "detail": "Bloomington Associate Property Manager"
+    },
+    {
+     "id": "web:core3pm.com:laurie-loukinen",
+     "reason": "label:not_target",
+     "detail": "Springfield Associate Property Manager"
+    },
+    {
+     "id": "web:core3pm.com:brandon-buckner",
+     "reason": "label:not_target",
+     "detail": "Peoria Associate Property Manager"
+    },
+    {
+     "id": "web:core3pm.com:daniel-zozzaro",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:core3pm.com:ACwAABQn4zcBMOPaF5J7xmxHilwQynDhev0L9tw",
+     "reason": "label:company_mismatch",
+     "detail": "Core 3 Property Management"
+    },
+    {
+     "id": "li:core3pm.com:ACwAABQn4zcBMOPaF5J7xmxHilwQynDhev0L9tw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:core3pm.com:ACwAABJEgCkBRqc6yr-FOzruP__pmOp5XBN4vcI",
+     "reason": "label:company_mismatch",
+     "detail": "It's Pandan Only"
+    },
+    {
+     "id": "li:core3pm.com:ACwAABlkpKYB5_K9k5ya0WUhOgc3jIjOc750y_4",
+     "reason": "label:company_mismatch",
+     "detail": "Core 3 Analytics"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAArY7B8BkVXiPBm_6miiULg8fsJYs7eeqCw",
+     "reason": "label:company_mismatch",
+     "detail": "Core 3 Protection"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAAGNMfABpgv5zzeF_k7jI3Fu2VlvtGvCmcM",
+     "reason": "label:company_mismatch",
+     "detail": "Atsap, LLC"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAAWXOD0BBCtFGCGs5Xr6KEVmoSzhxytwxdo",
+     "reason": "label:company_mismatch",
+     "detail": "Core 3 Property Management"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAAWXOD0BBCtFGCGs5Xr6KEVmoSzhxytwxdo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:core3pm.com:ACwAABWZjAkB__P_MotwDVlZMBE7FVfVeEUKeCo",
+     "reason": "label:company_mismatch",
+     "detail": "Core 3 Property Management"
+    },
+    {
+     "id": "li:core3pm.com:ACwAABWZjAkB__P_MotwDVlZMBE7FVfVeEUKeCo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:core3pm.com:ACwAACm5STIB71XSAIpKCUF0b0FYK-q9O61IBJI",
+     "reason": "label:company_mismatch",
+     "detail": "SCOPT Analytics  Pvt Ltd"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAGRTxq0B2sKKJopNj-Ws0zGh1X3iHicLqHU",
+     "reason": "label:company_mismatch",
+     "detail": "CORE 3 Coaching"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAFjuU84BE9PcSnEOpZxuoweZnhuczlZDE7Q",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:core3pm.com:ACwAABw7NBsBiXa1BnrrZHh3z8FSFqFNU9veGNQ",
+     "reason": "label:company_mismatch",
+     "detail": "Core 3 Property Management"
+    },
+    {
+     "id": "li:core3pm.com:ACwAABw7NBsBiXa1BnrrZHh3z8FSFqFNU9veGNQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAA4ZaV4BC9lfxDVk3_WiBwPe86oCOubMW8c",
+     "reason": "label:company_mismatch",
+     "detail": "Core 3 Property Managment"
+    },
+    {
+     "id": "li:core3pm.com:ACwAAA4ZaV4BC9lfxDVk3_WiBwPe86oCOubMW8c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 40.041
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:core3pm.com:samantha-starkeywalden",
+     "reason": "merge:duplicate",
+     "detail": "li:core3pm.com:ACwAABpSxpkBVRHz9aDHov8EabuAM5RxHECwJo4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:core3pm.com:ACwAAAWXOD0BBCtFGCGs5Xr6KEVmoSzhxytwxdo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAWXOD0BBCtFGCGs5Xr6KEVmoSzhxytwxdo -> https://www.linkedin.com/in/mark-fetzer"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.065,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00134,
+  "total_usd": 0.0663,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0663,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 89.379,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.189,
+   "linkedin": 13.241,
+   "website": 35.874,
+   "extract": 0.034,
+   "label": 40.041,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-core3pm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-core3pm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0663,
+   "by_kind": {
+    "persona_profile": 0.065,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 17,
+    "distinct_rows": 17,
+    "batches": 1,
+    "answered": 17,
+    "retried": 0,
+    "usd": 0.00072,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "core3pm.com",
+    "record_id": "2afedfea-d4d7-454a-b531-0d7dfd0cdfab",
+    "identity": {
+     "attio_name": "Core 3",
+     "site_name": "Core 3",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/core-3-property-management",
+     "linkedin": "https://www.linkedin.com/company/core-3-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 18
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.core3pm.com/about-us"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 7,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-core3pm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

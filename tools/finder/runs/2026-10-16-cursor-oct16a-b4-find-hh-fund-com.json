@@ -1,0 +1,366 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b4-find-hh-fund-com",
+ "label": "cursor-oct16a-b4-find-hh-fund-com",
+ "started": "2026-10-16T16:18:15Z",
+ "ended": "2026-10-16T16:19:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.089
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.694
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.642
+  },
+  {
+   "name": "extract",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.018
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:hh-fund.com:ACwAACbcgRIBWgOI-X-wUhoCGDuCi0NZt6BPhkk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hh-fund.com:ACwAAA0yLoIBeeqZvRkJv7ETPUS5KR-NPKVyLQ4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hh-fund.com:ACwAABVhGbwB4zEJQe5QtXfLP6Z8DFi5ItjK_Dc",
+     "reason": "label:not_target",
+     "detail": "System Support/Operations Engineer"
+    },
+    {
+     "id": "web:hh-fund.com:lee-chen",
+     "reason": "label:not_target",
+     "detail": "Managing Director of Acquisitions"
+    },
+    {
+     "id": "web:hh-fund.com:kelsey-schindler",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "web:hh-fund.com:hannah-xie",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:hh-fund.com:teddy-abdelmalek",
+     "reason": "label:not_target",
+     "detail": "Vice President of Business Development"
+    },
+    {
+     "id": "web:hh-fund.com:robin-su",
+     "reason": "label:not_target",
+     "detail": "Accounting Director"
+    },
+    {
+     "id": "web:hh-fund.com:yang-ni",
+     "reason": "label:not_target",
+     "detail": "Director and Head of Legal"
+    },
+    {
+     "id": "web:hh-fund.com:pearly-liang",
+     "reason": "label:not_target",
+     "detail": "Vice President of Acquisitions"
+    },
+    {
+     "id": "web:hh-fund.com:yifan-li",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hh-fund.com:lexie-liu",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hh-fund.com:maria-cajudoy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hh-fund.com:erik-carrion",
+     "reason": "label:not_target",
+     "detail": "IT Director"
+    },
+    {
+     "id": "web:hh-fund.com:matthew-flenniken",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hh-fund.com:cameron-candela",
+     "reason": "label:not_target",
+     "detail": "Property Accounting Manager"
+    },
+    {
+     "id": "web:hh-fund.com:ariel-beltran",
+     "reason": "label:not_target",
+     "detail": "IT/HR Associate"
+    },
+    {
+     "id": "web:hh-fund.com:jenny-jin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hh-fund.com:jenny-liu",
+     "reason": "label:not_target",
+     "detail": "Digital Marketing Specialist"
+    },
+    {
+     "id": "web:hh-fund.com:isabella-calma",
+     "reason": "label:not_target",
+     "detail": "Content Marketing Specialist"
+    },
+    {
+     "id": "web:hh-fund.com:erika-castellon",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:hh-fund.com:jared-cook",
+     "reason": "label:not_target",
+     "detail": "Business Development Analyst"
+    },
+    {
+     "id": "web:hh-fund.com:matt-sessa",
+     "reason": "label:not_target",
+     "detail": "Floating Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hh-fund.com:ACwAAGeEKy0BmSOFR9AjoO7Nbb7qQ3BTwLra1rA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.484
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:hh-fund.com:tony-shen",
+     "reason": "merge:duplicate",
+     "detail": "li:hh-fund.com:ACwAAAFm2zwBYlRxQTq45_0x0x8cktYbtALs5wM"
+    },
+    {
+     "id": "web:hh-fund.com:gary-chen",
+     "reason": "merge:duplicate",
+     "detail": "li:hh-fund.com:ACwAAAtlTCcBJ64X8yi6y6EoJ-yCUILyrsjQSEw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hh-fund.com:ACwAAAFm2zwBYlRxQTq45_0x0x8cktYbtALs5wM",
+     "reason": "merge:name_variant",
+     "detail": "Tony Shen (web:hh-fund.com:tony-shen)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000868,
+  "total_usd": 0.0409,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0409,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 72.927,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.089,
+   "linkedin": 15.694,
+   "website": 35.642,
+   "extract": 0.018,
+   "label": 21.484,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-hh-fund-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-hh-fund-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0409,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000295,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hh-fund.com",
+    "record_id": "6c25b871-8b8d-473d-8692-06bab50c764c",
+    "identity": {
+     "attio_name": "HH Fund",
+     "site_name": "HH Fund",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hhfund",
+     "linkedin": "https://www.linkedin.com/company/hhfund",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/hhredstone",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://hh-fund.com/our-team/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1,
+     "Leasing manager": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1,
+   "Leasing manager": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 3,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-hh-fund-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,401 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b3-find-linnemannrealty-com",
+ "label": "cursor-oct16a-b3-find-linnemannrealty-com",
+ "started": "2026-10-16T16:15:01Z",
+ "ended": "2026-10-16T16:16:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.094
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.736
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:linnemannrealty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 64.239
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "xr:linnemannrealty.com:12",
+     "reason": "extract:duplicate",
+     "detail": "Bradd Stever / Director of Marketing/Realtor\u00ae"
+    }
+   ],
+   "flags": [
+    {
+     "id": "xr:linnemannrealty.com:0",
+     "reason": "extract:site_email",
+     "detail": "michael@linnemannrealty.com"
+    },
+    {
+     "id": "xr:linnemannrealty.com:1",
+     "reason": "extract:site_email",
+     "detail": "bradd@linnemannrealty.com"
+    },
+    {
+     "id": "xr:linnemannrealty.com:2",
+     "reason": "extract:site_email",
+     "detail": "lamar@linnemannrealty.com"
+    },
+    {
+     "id": "xr:linnemannrealty.com:3",
+     "reason": "extract:site_email",
+     "detail": "rafael@linnemannrealty.com"
+    },
+    {
+     "id": "xr:linnemannrealty.com:4",
+     "reason": "extract:site_email",
+     "detail": "letitia@linnemannrealty.com"
+    },
+    {
+     "id": "xr:linnemannrealty.com:5",
+     "reason": "extract:site_email",
+     "detail": "carol@linnemannrealty.com"
+    },
+    {
+     "id": "xr:linnemannrealty.com:6",
+     "reason": "extract:site_email",
+     "detail": "jeff@linnemannrealty.com"
+    },
+    {
+     "id": "xr:linnemannrealty.com:10",
+     "reason": "extract:site_email",
+     "detail": "priscilla@linnemannrealty.com"
+    },
+    {
+     "id": "xr:linnemannrealty.com:11",
+     "reason": "extract:site_email",
+     "detail": "sonya@linnemannrealty.com"
+    },
+    {
+     "id": "xr:linnemannrealty.com:13",
+     "reason": "extract:site_email",
+     "detail": "jay@linnemannrealty.com"
+    },
+    {
+     "id": "xr:linnemannrealty.com:14",
+     "reason": "extract:site_email",
+     "detail": "kevin@linnemannrealty.com"
+    },
+    {
+     "id": "xr:linnemannrealty.com:15",
+     "reason": "extract:site_email",
+     "detail": "joseph@linnemannrealty.com"
+    }
+   ],
+   "seconds": 0.082
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:linnemannrealty.com:ACwAACKkJF8B19Z4CuZwcCUV-GxVHGnWWkdrK4c",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:linnemannrealty.com:ACwAAA8W5BMBpV0E3JCEFFErBF0cQu6Kgu57K2k",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:linnemannrealty.com:ACwAACmsMSUBuwWdSernckv8B9TM9HCGGRnAhFU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:linnemannrealty.com:ACwAAAdeRfABF-Dzrsxd7RSAnV00C133U-81mkc",
+     "reason": "label:not_target",
+     "detail": "Licensed TX REALTOR\u00ae"
+    },
+    {
+     "id": "li:linnemannrealty.com:ACwAABSf_wkB_A-ybV4wgIDfoXDbtaeTi9pw_3I",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:linnemannrealty.com:bradd-stever",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:linnemannrealty.com:lamar-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:linnemannrealty.com:rafael-zubizarreta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:linnemannrealty.com:carol-hall",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:linnemannrealty.com:mary-sagad",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:linnemannrealty.com:kim-mcginn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:linnemannrealty.com:kody-lucas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:linnemannrealty.com:priscilla-linnemann",
+     "reason": "label:not_target",
+     "detail": "Vice President/Realtor \u00ae"
+    },
+    {
+     "id": "web:linnemannrealty.com:sonya-shirley",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant/Realtor\u00ae"
+    },
+    {
+     "id": "web:linnemannrealty.com:jay-jones",
+     "reason": "label:not_target",
+     "detail": "Realtor \u00ae"
+    },
+    {
+     "id": "web:linnemannrealty.com:kevin-mcneely",
+     "reason": "label:not_target",
+     "detail": "Realtor \u00ae"
+    },
+    {
+     "id": "web:linnemannrealty.com:joseph-flynn",
+     "reason": "label:not_target",
+     "detail": "Realtor \u00ae"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:linnemannrealty.com:ACwAABSf_wkB_A-ybV4wgIDfoXDbtaeTi9pw_3I",
+     "reason": "label:company_mismatch",
+     "detail": "Imperial Auto Sales LLC"
+    }
+   ],
+   "seconds": 22.759
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:linnemannrealty.com:michael-linnemann",
+     "reason": "merge:duplicate",
+     "detail": "li:linnemannrealty.com:ACwAAAssGH8BpfIdYbl7_Qebe6d7kAdVU1qa3Uc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001305,
+  "total_usd": 0.0438,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0438,
+  "usd_per_person": 0.0073
+ },
+ "timings": {
+  "total_seconds": 102.91,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.094,
+   "linkedin": 15.736,
+   "website": 64.239,
+   "extract": 0.082,
+   "label": 22.759,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-linnemannrealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-linnemannrealty-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-linnemannrealty-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0438,
+   "by_kind": {
+    "persona_profile": 0.0425,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000324,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "linnemannrealty.com",
+    "record_id": "69abda08-1811-4a97-9e2f-7967518baae8",
+    "identity": {
+     "attio_name": "Linnemann Realty",
+     "site_name": "Linnemann Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/linnemann-realty",
+     "linkedin": "https://www.linkedin.com/company/linnemann-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://linnemannrealty.com/about_us/",
+     "https://linnemannrealty.com/agents/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 2,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b3-find-linnemannrealty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

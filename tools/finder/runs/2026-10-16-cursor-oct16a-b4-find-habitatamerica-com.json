@@ -1,0 +1,571 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b4-find-habitatamerica-com",
+ "label": "cursor-oct16a-b4-find-habitatamerica-com",
+ "started": "2026-10-16T16:16:46Z",
+ "ended": "2026-10-16T16:18:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.26
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:habitatamerica.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/habitatamerica)"
+    }
+   ],
+   "seconds": 47.241
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:habitatamerica.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:habitatamerica.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 35.069
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.044
+  },
+  {
+   "name": "label",
+   "arrived": 47,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:habitatamerica.com:ACwAAAnaMe4BJL6amhUhrMvzcS1YXoYo8okbf3c",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAHn3e8BNzjBbDhRO5Bjt_EqopgjHDKsWTw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAc83n4B21FztTzWKYpkRD7hV8nFPwD9sJo",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAE_TVvUBEQHvgiwpudIpy7XLCJAG6LgiThA",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAMYtGkB7A2dkkxI2QDW99SsDXSeVEj88x4",
+     "reason": "label:not_target",
+     "detail": "Vice President, Corporate Marketing"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAABxraSYBnd2qmvGSdISjAsHox7nud3MOeQc",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAABnmvSYBupwVy1FS4O9k7te4dMQnBr6ofDY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAhM_esB5Pnz_h1YlubpoRBbd6_o0GA9KYc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAADG5Ed4B4XlvJtwKHm4RUw2pfbCxj5xe1AQ",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAABKmkGkBoj8qHadNSABGe_r2Y5gqHUhW9-Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAg1PNMBJDm4RfLG3MMouohCC8wGVWRpw0A",
+     "reason": "label:not_target",
+     "detail": "Assistant"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAACCx3XEBjjEhBM20lgLUxk-d3aTzGAAHljo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAABN9o9IBlnJuZPCBwZOAbrcGKG9F8wuSspM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAADvPk2YBD2psqpfAhOOxW-09w0i4-R_rDsY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAFSUwYMBMSC4WtVy5qFelK3Ue7ZF8uu1lKk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:habitatamerica.com:frank-fudala",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:habitatamerica.com:lisa-udoff",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance"
+    },
+    {
+     "id": "web:habitatamerica.com:maryellen-deluca",
+     "reason": "label:not_target",
+     "detail": "Vice President of Corporate Marketing"
+    },
+    {
+     "id": "web:habitatamerica.com:sandy-kendall",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:habitatamerica.com:mike-hale",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance Services"
+    },
+    {
+     "id": "web:habitatamerica.com:ellen-spriggs",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and Development"
+    },
+    {
+     "id": "web:habitatamerica.com:susan-roberts",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:habitatamerica.com:eva-coale",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:habitatamerica.com:morgan-murphymcjunkins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:habitatamerica.com:tim-smith",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Property Manager"
+    },
+    {
+     "id": "web:habitatamerica.com:darlene-huntt",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:habitatamerica.com:dominic-maza",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:habitatamerica.com:ACwAAAVGtjcBC9CSYWqjbV8B5ErfIYJ_5zu1p_0",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAVGtjcBC9CSYWqjbV8B5ErfIYJ_5zu1p_0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAhyd9cBP9L7JE86eaa5iaesiJ8XaOt6SA4",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAhyd9cBP9L7JE86eaa5iaesiJ8XaOt6SA4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAC13FZMBAPVaMTJWx1e2exq4w-GhmbvOeM8",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAC13FZMBAPVaMTJWx1e2exq4w-GhmbvOeM8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAADSvBNMBtKD-lwoSiR64kcZvu2JqaJb1Nu0",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAADSvBNMBtKD-lwoSiR64kcZvu2JqaJb1Nu0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAA7gXvUBkVh6Tdp7Ks9gGIim1KNklIH0oXU",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAA7gXvUBkVh6Tdp7Ks9gGIim1KNklIH0oXU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAENuKH8ByVLQyq6MsL_pr25LWEnpxCsv7E4",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAENuKH8ByVLQyq6MsL_pr25LWEnpxCsv7E4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAABgrdIABSp-h_fzFYvuPgG2bU-PEm0N9lWo",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAABgrdIABSp-h_fzFYvuPgG2bU-PEm0N9lWo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAADmiVgwB7N7-h11C-JYGb4rPEjyV9CyD5Vc",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAADmiVgwB7N7-h11C-JYGb4rPEjyV9CyD5Vc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAFphfEQBRUxbxFpAaHdklCQSe3XvTcoT2tY",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAFphfEQBRUxbxFpAaHdklCQSe3XvTcoT2tY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAD1r3JEBa1gZrUkD1kHIG-KzdVWhzFbOaJ4",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAD1r3JEBa1gZrUkD1kHIG-KzdVWhzFbOaJ4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAADz3b6kBkM_J1s9pURlrPoqg557aW7oqRAk",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAADz3b6kBkM_J1s9pURlrPoqg557aW7oqRAk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAR5L20BqX2uH23RjvdFRbPzsOJGxBsYvxg",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAR5L20BqX2uH23RjvdFRbPzsOJGxBsYvxg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAE1E_PMBhBw8uKvnDqKNWOQ_lYQHK3her0Q",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAE1E_PMBhBw8uKvnDqKNWOQ_lYQHK3her0Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAOr2REBiYqJ1ekBV1b3qT0H7NACJ-wWO1U",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAOr2REBiYqJ1ekBV1b3qT0H7NACJ-wWO1U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAEBfxTgB4rJvww3mlpSfsRSVWXtUy_Nn1Jk",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAEBfxTgB4rJvww3mlpSfsRSVWXtUy_Nn1Jk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAXB48sBDiI9_Ep1L2gCm2HAI0iWvbPv4i4",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAAXB48sBDiI9_Ep1L2gCm2HAI0iWvbPv4i4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAA0ZsFoBLzvMEt28fV-kQyPmjQU4jjD38f0",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAAA0ZsFoBLzvMEt28fV-kQyPmjQU4jjD38f0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAABUwe0cBpuj61F0RBXUWdptuDaCwNMr2XvY",
+     "reason": "label:company_mismatch",
+     "detail": "Habitat America, LLC"
+    },
+    {
+     "id": "li:habitatamerica.com:ACwAABUwe0cBpuj61F0RBXUWdptuDaCwNMr2XvY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.121
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "web:habitatamerica.com:alli-poe",
+     "reason": "merge:duplicate",
+     "detail": "li:habitatamerica.com:ACwAAAVGtjcBC9CSYWqjbV8B5ErfIYJ_5zu1p_0"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1025,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000958,
+  "total_usd": 0.1175,
+  "accounts_searched": 1,
+  "people": 19,
+  "usd_per_account": 0.1175,
+  "usd_per_person": 0.0062
+ },
+ "timings": {
+  "total_seconds": 104.736,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.26,
+   "linkedin": 47.241,
+   "website": 35.069,
+   "extract": 0.044,
+   "label": 22.121,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-habitatamerica-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-habitatamerica-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1175,
+   "by_kind": {
+    "persona_profile": 0.1025,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 19,
+    "distinct_rows": 19,
+    "batches": 1,
+    "answered": 19,
+    "retried": 0,
+    "usd": 0.000363,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "habitatamerica.com",
+    "record_id": "607ed5f1-2c7e-4228-9781-18cee61a91c5",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/habitatamerica",
+     "linkedin": "https://www.linkedin.com/company/habitatamerica",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'habitatamerica'; the company page habitatamerica does (homepage not read: 403); repair: exa names the page already tried (https://www.linkedin.com/company/habitatamerica)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 33
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.habitatamerica.com/management"
+    ],
+    "people_found": 19,
+    "people_banked": 19,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 15
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 19,
+   "banked": 19,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 15
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 1,
+   "linkedin": 17
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-habitatamerica-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

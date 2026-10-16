@@ -1,0 +1,345 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b4-find-housingcatalyst-com",
+ "label": "cursor-oct16a-b4-find-housingcatalyst-com",
+ "started": "2026-10-16T16:15:50Z",
+ "ended": "2026-10-16T16:17:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.189
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.404
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:housingcatalyst.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 50.424
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:housingcatalyst.com:10",
+     "reason": "extract:site_email",
+     "detail": "jnixon@housingcatalyst.com"
+    },
+    {
+     "id": "xr:housingcatalyst.com:12",
+     "reason": "extract:site_email",
+     "detail": "iorozco@housingcatalyst.com"
+    }
+   ],
+   "seconds": 0.084
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:housingcatalyst.com:ACwAAEoU4G8BZj1uvJ33TihsRgovpMYj6pIWLvY",
+     "reason": "label:not_target",
+     "detail": "Senior Director of Property Operations & Asset Management"
+    },
+    {
+     "id": "li:housingcatalyst.com:ACwAABS7qMoBouQo2admLfcMApU9Hq2mWuFO4NU",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant - Operations"
+    },
+    {
+     "id": "li:housingcatalyst.com:ACwAAAJrJGwB2GXIPli2WFj0JoKQO9vxqsY77QM",
+     "reason": "label:not_target",
+     "detail": "Real Estate Development Operations Manager"
+    },
+    {
+     "id": "li:housingcatalyst.com:ACwAADybVPkBVildrk0mzK_N3Y2nK4Z8mH6tsGA",
+     "reason": "label:not_target",
+     "detail": "Property Operations Compliance Coordinator"
+    },
+    {
+     "id": "li:housingcatalyst.com:ACwAADkBU64BHYRnuno8lO1PgRH7vhOR_S_LoMc",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:housingcatalyst.com:ACwAAC6srFgBi7ySAcw4huj4j82Jt3XoshmdRlU",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager of Operations"
+    },
+    {
+     "id": "web:housingcatalyst.com:lisa-hernandez",
+     "reason": "label:not_target",
+     "detail": "Senior Director of Asset Management & Property Operations"
+    },
+    {
+     "id": "web:housingcatalyst.com:carly-johansson",
+     "reason": "label:not_target",
+     "detail": "Director of Real Estate Development"
+    },
+    {
+     "id": "web:housingcatalyst.com:angelika-allen",
+     "reason": "label:not_target",
+     "detail": "Director of Talent Management & Employee Experience"
+    },
+    {
+     "id": "web:housingcatalyst.com:traci-mcgraw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:housingcatalyst.com:carri-ratazzi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:housingcatalyst.com:daniel-covey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:housingcatalyst.com:jeanna-nixon",
+     "reason": "label:not_target",
+     "detail": "Development Operations Manager"
+    },
+    {
+     "id": "web:housingcatalyst.com:madelyn-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:housingcatalyst.com:isela-orozco",
+     "reason": "label:title_noise",
+     "detail": "Special Assistant to the Executive Team"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:housingcatalyst.com:ACwAAAHKoWUBKJq1FJ-r9BDY0s0EF8ts3yLlQMQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:housingcatalyst.com:kristin-krasnovefritz",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.359
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:housingcatalyst.com:michele-christensen",
+     "reason": "merge:duplicate",
+     "detail": "li:housingcatalyst.com:ACwAABkRKMkB9YBV18zDA1WnhfhSodmHnxAqdxU"
+    },
+    {
+     "id": "web:housingcatalyst.com:julie-brewen",
+     "reason": "merge:duplicate",
+     "detail": "li:housingcatalyst.com:ACwAAAX9IyMB9x0PJeikP7guI-WWzU-1aspgogs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:housingcatalyst.com:tonya-frammolino",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/tonyaframm"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00099,
+  "total_usd": 0.046,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.046,
+  "usd_per_person": 0.0077
+ },
+ "timings": {
+  "total_seconds": 94.461,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.189,
+   "linkedin": 28.404,
+   "website": 50.424,
+   "extract": 0.084,
+   "label": 15.359,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-housingcatalyst-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-housingcatalyst-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.046,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000223,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "housingcatalyst.com",
+    "record_id": "55a01adc-70b2-405a-9589-faf05debdbdf",
+    "identity": {
+     "attio_name": "Housing Catalyst",
+     "site_name": "Housing Catalyst",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/housing-catalyst",
+     "linkedin": "https://www.linkedin.com/company/housing-catalyst",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://housingcatalyst.com/about-us/leadership/",
+     "https://housingcatalyst.com/about-us/our-team/board-of-commissioners/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-housingcatalyst-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

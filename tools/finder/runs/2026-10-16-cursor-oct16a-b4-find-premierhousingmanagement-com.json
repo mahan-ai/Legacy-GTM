@@ -1,0 +1,320 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b4-find-premierhousingmanagement-com",
+ "label": "cursor-oct16a-b4-find-premierhousingmanagement-com",
+ "started": "2026-10-16T16:16:27Z",
+ "ended": "2026-10-16T16:17:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.285
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:premierhousingmanagement.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 24.333
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:premierhousingmanagement.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:premierhousingmanagement.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 29.624
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:premierhousingmanagement.com:ACwAAArpZZcB5-_VuIpEcjVcWQZ5MmUXjqsOMEE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:premierhousingmanagement.com:ACwAAAX-lisB6g1Zn89CRPNtzHo62i8Om1-oupI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:premierhousingmanagement.com:ACwAAFTI_D4BhIH4kuEU7ni8DUpSRkVsJDY3n-w",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:premierhousingmanagement.com:josh-begula",
+     "reason": "label:not_target",
+     "detail": "Lead Maintenance"
+    },
+    {
+     "id": "web:premierhousingmanagement.com:dan-matilla",
+     "reason": "label:not_target",
+     "detail": "Lead Maintenance"
+    },
+    {
+     "id": "web:premierhousingmanagement.com:joe-justice",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:premierhousingmanagement.com:ACwAAAcGob0B-pxpsDmD6_qPjtTIaxmrijwb7l8",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Housing Management"
+    },
+    {
+     "id": "li:premierhousingmanagement.com:ACwAAAcGob0B-pxpsDmD6_qPjtTIaxmrijwb7l8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premierhousingmanagement.com:ACwAAAM71ScB34QGSOJJZjFni5GgLumcXCOKsdI",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Housing Management"
+    },
+    {
+     "id": "li:premierhousingmanagement.com:ACwAAAM71ScB34QGSOJJZjFni5GgLumcXCOKsdI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premierhousingmanagement.com:ACwAAAX-lisB6g1Zn89CRPNtzHo62i8Om1-oupI",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Housing Management"
+    },
+    {
+     "id": "li:premierhousingmanagement.com:ACwAAANK-wQBR9ODP1yNnzY-pzfRLSpQ9ku0cRs",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Housing Management"
+    },
+    {
+     "id": "li:premierhousingmanagement.com:ACwAAANK-wQBR9ODP1yNnzY-pzfRLSpQ9ku0cRs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premierhousingmanagement.com:ACwAAAX_iP4BdHbp4DfWmY68lyKZ2mzAM317cMY",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 21.343
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:premierhousingmanagement.com:ACwAAAcGob0B-pxpsDmD6_qPjtTIaxmrijwb7l8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAcGob0B-pxpsDmD6_qPjtTIaxmrijwb7l8 -> https://www.linkedin.com/in/richard-hutsell-93958633"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000547,
+  "total_usd": 0.052,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.052,
+  "usd_per_person": 0.013
+ },
+ "timings": {
+  "total_seconds": 75.586,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.285,
+   "linkedin": 24.333,
+   "website": 29.624,
+   "extract": 0.001,
+   "label": 21.343,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-premierhousingmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-premierhousingmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.052,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000262,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "premierhousingmanagement.com",
+    "record_id": "e23c1f8f-7005-421a-94b7-4e1a5a8f8d77",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/premier-housing-management",
+     "linkedin": "https://www.linkedin.com/company/premier-housing-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'premierhousingmanagement'; the company page premier-housing-management does (homepage not read: 403); repair: exa has no company page on the domain",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://premierhousingmanagement.com/2020/10/27/25th-annual-madacs-ceremony-award-winners/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b4-find-premierhousingmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

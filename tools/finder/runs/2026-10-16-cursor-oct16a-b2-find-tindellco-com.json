@@ -1,0 +1,295 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-find-tindellco-com",
+ "label": "cursor-oct16a-b2-find-tindellco-com",
+ "started": "2026-10-16T16:12:58Z",
+ "ended": "2026-10-16T16:19:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:tindellco.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Tindell & Co."
+    }
+   ],
+   "seconds": 14.027
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:tindellco.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/tindell-and-company)"
+    }
+   ],
+   "seconds": 16.188
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:tindellco.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:tindellco.com",
+     "reason": "website:fetch_errors",
+     "detail": "12"
+    }
+   ],
+   "seconds": 312.721
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:tindellco.com:ACwAAATZp9MBCY00pzglFNoy3u-gloZIXK4N1to",
+     "reason": "label:company_mismatch",
+     "detail": "Tindell & Co"
+    },
+    {
+     "id": "li:tindellco.com:ACwAAATZp9MBCY00pzglFNoy3u-gloZIXK4N1to",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tindellco.com:ACwAAB0n1OMBX6dxbDAWzlodHWWTWMojuVmxeIQ",
+     "reason": "label:company_mismatch",
+     "detail": "Tindell & Co"
+    },
+    {
+     "id": "li:tindellco.com:ACwAAB0n1OMBX6dxbDAWzlodHWWTWMojuVmxeIQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tindellco.com:ACwAAB9hgZQBjct0r7bFc1_ARqa96VrdXDxqopc",
+     "reason": "label:company_mismatch",
+     "detail": "Tindell and Company"
+    },
+    {
+     "id": "li:tindellco.com:ACwAAB9hgZQBjct0r7bFc1_ARqa96VrdXDxqopc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tindellco.com:ACwAAAqS-5gB8tRtIGIQhu-ZVyxPmLEMXGgD4SM",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 16.154
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:tindellco.com:ACwAAATZp9MBCY00pzglFNoy3u-gloZIXK4N1to",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAATZp9MBCY00pzglFNoy3u-gloZIXK4N1to -> https://www.linkedin.com/in/jessica-tindell-b2b30223"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000494,
+  "total_usd": 0.0375,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0375,
+  "usd_per_person": 0.0094
+ },
+ "timings": {
+  "total_seconds": 359.09,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 14.027,
+   "linkedin": 16.188,
+   "website": 312.721,
+   "extract": 0.0,
+   "label": 16.154,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-tindellco-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-tindellco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-16",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0375,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "exa_company": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000205,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tindellco.com",
+    "record_id": "d3b0d2d2-0f8e-42ed-8d83-e823b4777bda",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Tindell & Co.",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/tindell-and-company",
+     "linkedin": "https://www.linkedin.com/company/tindell-and-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'tindellco'; the site's og_site_name does; repair: exa names the page already tried (https://www.linkedin.com/company/tindell-and-company)",
+     "confirmed_by": "site_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "tindellco.com",
+     "old": null,
+     "new": "Tindell & Co.",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16a-b2-find-tindellco-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
