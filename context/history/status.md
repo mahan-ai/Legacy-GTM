@@ -1,4 +1,109 @@
-# Where we are, verified 2026-09-16
+# Where we are, verified 2026-10-16
+
+The doc to open after a gap. Sections 1–5 are the state on 2026-10-16. Every claim traces to a
+commit, a run report, `decisions.md` or a live read named next to it. The 2026-09-16 snapshot
+below them is history: where the two disagree, this one wins.
+
+**One-line answer:**
+- Outbound runs as 25-account batches on two systems, Claude Code `loop-*` and Cursor
+  `cursor-*`, one round at a time, sending through Smartlead.
+- On 10-16 both systems got the batch speed-up (`2175ed94`). Its first live tests are fast and
+  clean.
+- What blocks more volume is money (Findymail unfunded, Apify near its cap), not code.
+
+Companions:
+- `timeline.md`, sections 10-15 and 10-16.
+- `../process/18-batch-speedup.md` (the speed-up).
+- `../process/batch-runbook.md` (how to run a round).
+- `../process/17-gtm-health-dashboard.md` (the dashboards).
+- `../process/decisions.md` (Luka's rulings).
+
+---
+
+## 1 · What is live right now
+
+| Thing | State (evidence) |
+|---|---|
+| Batch systems | Claude Code `loop-*` rounds (`context/process/batch-runbook.md`, `workflows/batch/`) and Cursor `cursor-*` rounds (`workflows/batch-cursor/`, Grok's prompt `prompt-for-grok-round.md`, repo rules in `AGENTS.md`). One round and one dispatch at a time across both, checked on the Batches tab (`a985907e`) |
+| Speed-up | On by default in both systems since `2175ed94`. Every change and its off switch: `18-batch-speedup.md` §4 |
+| Email waterfall | Findymail → Prospeo → Anymailfinder. Icypeas and Enrow are off (`tools/finder/config.json`, Luka "Okay go" 10-16) |
+| Spend guard | `python3 -m tools.finder.spend_guard`, run by `find.sh` and Cursor's `batch.py check`. Apify under $10 left refuses a round |
+| Planner sheet | **Prospecting** is the first tab (tab list read 2026-10-16). **Batches** has one row per batch, and every E cell is a SUMIFS over it (live since 10-15). **Daily** is hidden and written by `batch_log.py`. Money and Deliverability are still mock tabs |
+| Sending | Smartlead, one dispatch at a time. Google capacity was 630 sends/day on 10-15 (`17-gtm-health-dashboard.md`) |
+| LinkedIn | 3 seats (luka-main, mahan-main, filip-main). The 3 Draft engine campaigns were activated 10-15 (decisions.md 2026-10-15) |
+| Account pool | 1,682 In-ICP, **379 never picked** (135 at 51–250, 244 at 11–50) after the 10-16 pick (`tools/planner/runs/2026-10-16-loop-oct16-pool.json`) |
+| Fast reply | `gtm-ingest` and `gtm-reply-agent` Lambdas (spec `tools/ingest/docs/fast-reply.md`). The morning digest strikes off resolved drafts (`aaa1ecd5`) |
+
+## 2 · What changed on 10-15 and 10-16
+
+- **10-15 Batches tab, stages and Progress** (`d05ecccc`, `efa24c84`): both systems sync the tab
+  at every step. A dead batch is retired via `workflows/batch/archived-batches.json`.
+- **10-15 Prospecting dashboard** (`2e73cac0`): six cards, built only from sheet data. Since
+  10-16 its conversations come from Attio: 9 (`6fa707ac`).
+- **10-15 Cursor parity** (`a985907e`, Luka: "make sure the cursor agents can run on par"): copy
+  rules have one source in `.claude/skills`, and the Cursor preflight, report and
+  rule-breaker rejects match Claude Code. One approval parser.
+- **10-15 round cursor-oct15a:** 165 sent in **3h56**. Analysis:
+  `context/research/cursor-round-analysis-2026-10-16.md`.
+- **10-16 the speed-up** (`2175ed94`, Luka: "Go"; plan
+  `context/research/parallelization-plan-2026-10-16.md`):
+  - test 1: email lookups 13 s → 1.7 s per person, 0 hidden 429s
+  - test 2 (loop-oct16-b32): find 4.6 min for 25 accounts, the bank skipped 207 repeat company
+    saves
+- **10-16 small items** (`142d8494`, Luka: "fix all small open items"): health joins the
+  sensitive-hooks rule, and 3 dead test batches are archived.
+- **10-16 finder "label: row arrived twice" fixed** (13 failed reports across 8 accounts since
+  10-09): `tools/finder/find.py` `_repair_step` drops the repair pull's people the first pull
+  already returned, and flags `linkedin:duplicate_profile`. vastland.com, which failed twice in
+  b32, now ends balanced (`tools/finder/runs/2026-10-16-canary-oct16-fix-find-vastland-com.json`;
+  `18-batch-speedup.md` §7). A failed account is still retried once under `-r2`.
+- **10-16 same-day fixes:** Cursor's `batch.py check` no longer requires `ICYPEAS_API_KEY` or
+  `ENROW_API_KEY`; v5's own find step passes `--cap-usd 0.60` like `find.sh`; the sheet's hidden
+  helper label reads "conversations known (Attio read)".
+
+## 3 · What is open, and on whom
+
+**Luka (money and goes):**
+- **Fund Findymail.** On 10-16 it showed `has_capacity:false` and answered 402 in test 1. Its
+  8-at-once lookups are untested live until then.
+- **Apify cap.** On 10-16 it had $36.36 left of $199 (plan doc), and the cycle resets 11-05. The
+  spend guard refuses a round under $10. The options are to raise the cap or wait.
+- **Top up OpenRouter** ($5.39 on 10-16) and cancel the Icypeas and Enrow renewals (plan
+  Phase 0).
+- **Deploy `tools/ingest/attio.py` to the prod Lambdas.** The new create and Retry-After
+  handling is not there yet.
+- **Dashboard questions:** the four open decisions in `17-gtm-health-dashboard.md`.
+- **Auto-approval** is not a standing rule ("not yet", 10-16). Every round waits for his approval
+  line.
+
+**Agents:**
+- Finish loop-oct16-b32 and fill `18-batch-speedup.md` §6 (MEASURED RESULTS).
+- Live test 3: a full 4-batch Cursor round. It passes at ≤ 2h40, against 3h56.
+- Money and Deliverability dashboards (`17-gtm-health-dashboard.md`).
+
+## 4 · Resume, in order
+
+1. **Is a round open?** Read the planner sheet's Batches tab, or run
+   `python3 context/process/workflows/batch/batch_log.py sync` (no `--apply`, writes nothing).
+2. **Daily review:** `python3 -m tools.planner.daily_review` (vendor health, E against Attio).
+3. **Money:** `python3 -m tools.finder.spend_guard`. Exit 1 means no round; tell Luka.
+4. **Run the round:** Claude Code uses `context/process/batch-runbook.md`; Cursor uses
+   `context/process/workflows/batch-cursor/prompt-for-grok-round.md`.
+5. **After the round:** read each report's `throttled`, and add the numbers to
+   `18-batch-speedup.md` (while tests run) and `outbound-kpis.md`.
+
+## 5 · Proof paths
+
+- Speed-up commit: `2175ed94`. Record: `context/process/18-batch-speedup.md`
+- Test 1: `tools/finder/runs/2026-10-16-canary-oct16-b1c1-contact.json`
+- Test 2 so far: `tools/finder/runs/2026-10-16-loop-oct16-b32-find-*.json`,
+  `tools/ingest/runs/2026-10-16-loop-oct16-bank.json`
+- Baseline round: `tools/ingest/runs/2026-10-15-cursor-oct15a-*` and the analysis doc
+- Batches tab go-live: decisions.md 2026-10-15 "A Batches tab on the planner sheet"
+
+---
+
+# Snapshot of 2026-09-16 (history; superseded above where they disagree)
 
 The doc to open after a gap. What is live right now, what changed, and what to
 do next. Every state claim below traces to `decisions.md`, `loop-ledger.md`,

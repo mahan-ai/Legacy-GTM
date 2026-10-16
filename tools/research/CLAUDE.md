@@ -18,6 +18,14 @@ past-incident write-ups: `tools/research/docs/`. Ledger law
   prompt files and parse response files; the model work runs in a Claude
   Code subagent reading the prompt file + the `outreach-hooks`/`human-copy`
   skills. Do not wire in an OpenRouter/Anthropic key here.
+- **The skills are the repo's own copies**, `.claude/skills/outreach-hooks/`
+  and `.claude/skills/human-copy/` (`write.py` names the repo path): the one
+  source both batch systems read (2026-10-15). Never point a prompt at
+  `~/.claude/skills`.
+- **Never a hook or opener on religion, family, health or age**;
+  business-only sources (Luka 2026-10-10; health added 2026-10-16: "fix all
+  small open items"). The judge sends such a hook back to "rewrite". The rule
+  lives in `.claude/skills/outreach-hooks/SKILL.md`.
 - `stamp --apply` / `openers stamp --apply` are the only calls that write to
   Attio; every other stamp call is dry.
 - `snapshot()` never auto-picks a path and never overwrites an existing
@@ -61,14 +69,20 @@ partially trusted. Exa budget flags (`--max-searches*`, `--contents-top-n`,
 `--exa-target-usd-per-person`) and their full mechanics:
 `docs/stage-flags-reference.md`.
 
+Tests (no network): `python3 -m tools.research.test_research`, also
+`test_spine`, `test_judgment`, `test_listings`, `test_openers`,
+`test_discover_threads` (same results in the same order as one at a time,
+the off switches, the credits stop, the downshift lag, the 2/s limiter and
+`max_searches` under 8 threads).
+
 ## Module map
 
 | Module | Stage | Notes |
 |---|---|---|
 | `state.py` | — | run directory + `state.json` |
 | `intake.py` | intake | source parsing, Attio read-only enrichment |
-| `exa.py` | — | Exa client, offline mode, per-run budget |
-| `discover.py` | discover | the six query shapes, evidence pack build |
+| `exa.py` | — | Exa client, offline mode, per-run budget; thread-safe, `QPS` 2 searches/s per process |
+| `discover.py` | discover | the six query shapes, evidence pack build; `DISCOVER_THREADS` 4 people at once |
 | `identify.py` | identify | identity + artifact pick |
 | `tier.py` | tier | podcast vs mentorship, 50/50 lane balance |
 | `angles.py` | — | angle catalog, whole-batch assignment |
@@ -96,7 +110,29 @@ partially trusted. Exa budget flags (`--max-searches*`, `--contents-top-n`,
 - Exa's adaptive downshift (`--exa-target-usd-per-person`, default 0.20)
   only ever ratchets down, checked once per person after they're fully
   processed — never back up, never mid-person. Full mechanics:
-  `docs/stage-flags-reference.md`.
+  `docs/stage-flags-reference.md`. With threads it is read when a person is
+  sent, so it reaches at most threads - 1 people later than one at a time.
+- **Discover searches 4 people at once** (2026-10-16, `DISCOVER_THREADS`;
+  `RESEARCH_DISCOVER_THREADS=1` = one at a time, the old behaviour). Only the
+  Exa calls run on threads, and only with a client that declares
+  `threadsafe` (`exa.Exa` does; a client without it, such as a call-order test
+  fake, runs one person at a time).
+  One person's own searches stay in shape order (the early stop reads each
+  answer). Costs, the ledger, stop rows and pack files land on the calling
+  thread in input order, so the outcome matches one at a time.
+- **A credits refusal stops every search not yet sent.** A person already in
+  flight stops at their next search; one that finished keeps their pack.
+- **Exa is held to 2 searches/s per process** (`exa.QPS`; 4/s until
+  2026-10-16). Exa allows 10/s per key (exa.ai/docs/reference/rate-limits).
+  A Cursor round runs 4 batch processes at once on one key: 4 x 2 = 8/s,
+  where 4 x 4 was 16/s, over the limit. Every attempt, retries included,
+  waits its turn at the limiter. `max_searches` counts searches in flight,
+  so N threads never overshoot it. `last_cost` / `last_cost_exact` are per
+  thread. Raising `QPS`, or running more batch processes at once, means
+  re-doing that sum (threads do not change the rate: the limiter does).
+- Exa's 429s and 5xx get 5 tries (waits 1, 2, 4, 8, 15 s) and are not counted:
+  research reports carry no `throttled` block. The finder's own Exa calls
+  (`tools/finder`, site and company search) are outside this limiter.
 - A `state['people']` entry's identity fields aren't reliably in one place
   (`intake.py` nests under `entry['person']`; some readers expect it flat) —
   unresolved cross-unit shape mismatch, don't assume one location.

@@ -5,7 +5,11 @@ Supersedes DESIGN-v2. Constraints from Luka (2026-10-13):
 - **Grok Bot is the front door.**
 - Output, volume and speed as good as Claude Code.
 
-Status: built 2026-10-13, offline tests pass; first live test = one full round of 4 batches.
+Status:
+- Built 2026-10-13.
+- First live round: cursor-oct15a on 10-15. It took 236 min from launch to dispatched
+  (2 h 58 to Luka's approval) and sent 165 people (50/37/32/46).
+- Sped up 2026-10-16 (v3.1, last section). The code is shared with the Claude Code side.
 
 ## Why Claude Code works: four properties, not the model
 
@@ -32,7 +36,7 @@ A single batch alone kept all four properties, and that's why b1 was clean and f
 flowchart TD
   L[Luka -> Grok Bot: run round L] --> A[Grok launches ONE Cursor cloud agent: Grok 4.7, repo on main]
   subgraph VM[One Cursor VM: the workflow engine is round.py]
-    P[round.py prepare: check, sweep, pick 4 batches in one ranking, find 100 accounts 8-way, bank once]
+    P[round.py prepare: check + spend guard, sweep, pick 4 batches in one ranking, find 100 accounts 16-way, bank once]
     P --> N{round.py next}
     N -->|advances every batch in parallel: plans under the file lock, lookups, freezes, stamps, renders| N
     N -->|returns pending tasks: listings, openers, identify, write, judge| T[agent fans tasks out to Cursor subagents, up to 6 at a time]
@@ -43,7 +47,7 @@ flowchart TD
   R --> G[Grok is woken when the agent finishes, sends Luka the report]
   G --> AP[Luka: approved round L]
   AP --> F[Grok: follow-up to the SAME agent: the approval line, naming the batches]
-  F --> D[round.py dispatch: approve, dry-run gate, the named batches one at a time, commit]
+  F --> D[round.py dispatch: the named batches one at a time; each: approve, gate on its one dry run, push, commit]
   D --> G2[Grok: report pushed counts; the agent runs writeback with the oauth helper]
 ```
 
@@ -123,12 +127,16 @@ this load on one machine.
 | Two stage processes for one batch | a per-batch flock in `batch.py run`, and `round.py` trusts the batch's own record of a live stage pid on this host |
 | Git sync in the shared checkout | fetch + merge, never a stash or rebase: a merge leaves every half-written sibling file alone, and refuses without touching anything when upstream changed a dirty file |
 | A subagent writes bad or no output | `round.py` re-issues the task once or twice, then holds those picks (named in the report) |
-| A vendor or setup problem | `check` blocks before spend: secrets, Apify concurrency, Exa credits, git push, label |
-| Attio 429 | the lock serialises plans; jittered retries honouring Retry-After (built). The batch tools opt into 8 attempts and 150 s per call through `batch.env()`; the Lambdas keep 5 attempts and 30 s |
+| A vendor or setup problem | `check` blocks before spend: secrets, Apify concurrency, Exa credits, the spend guard (Apify under $10 left, since 2026-10-16), git push, label |
+| Attio 429 | the lock serialises plans; jittered retries honouring Retry-After, as seconds or as a date (2026-10-16). The batch tools opt into 8 attempts and 150 s per call through `batch.env()`; the Lambdas keep 5 attempts and 30 s. A record create is never re-sent after a 5xx or no answer (`AttioCreateUnconfirmed`): a second POST could enroll someone twice |
+| Email-finder 429 | retried with jitter and Retry-After (`tools/finder/http.py`); one that stays throttled moves the person to the next vendor and never counts as "out of credits" (2026-10-16). Every run report counts recovered 429s as `throttled` |
 | Duplicate accounts | impossible within a round: one pick, pushed at once. Across systems: both push the pick at once, and neither picks while the Batches tab shows a round open |
 | Secret-scanner blocks | settings aren't secrets (built) |
 
-## Volume and speed (from 10-12 and 10-13 numbers)
+## Volume and speed (the 10-13 estimate)
+
+This was the estimate before the first live round. cursor-oct15a measured 236 min, and the
+v3.1 section has what was changed and measured since.
 
 | Step | Minutes |
 |---|---|
@@ -208,3 +216,97 @@ v3 is a second front end over the **same tools**. Neither replaces the other.
 5. **Sheet access:** the Cursor agent has it — reads and writeback both.
 6. **Round triggering:** Luka's and Grok's call, not on a fixed schedule. A second round the
    same day needs Luka's explicit go (coexistence rule 1).
+7. **What "process optimisation" covers (2026-10-16):** the agent process only. Email
+   capacity and the prospecting plan are his, and are left out of any speed-up.
+8. **The speed-up (2026-10-16):** "Go" (commit `2175ed94`).
+9. **Icypeas and Enrow are out of the email waterfall (2026-10-16):** "Okay go".
+10. **Small open items (2026-10-16):** "fix all small open items". Health was added to the
+    sensitive-hooks rule, and 3 dead test batches were archived off the Batches tab
+    (`142d8494`, `context/process/workflows/batch/archived-batches.json`).
+11. **Auto-approval is not a standing rule (2026-10-16):** "not yet". Every round waits for
+    his own words, relayed verbatim.
+
+## v3.1 speed-up (2026-10-16)
+
+**Why.** cursor-oct15a took 3 h 56. About 70% of that was our code waiting on vendors,
+one call at a time. AI took about 22%. The sending itself took 4.7 min.
+- Where the time and tokens went: `context/research/cursor-round-analysis-2026-10-16.md`.
+- Each vendor's limits, and the plan: `context/research/parallelization-plan-2026-10-16.md`.
+- The finding behind every change: every vendor run in parallel has 5-30x headroom at
+  these numbers. Attio and Smartlead get fewer calls, not more parallel ones.
+
+**What changed** (commit `2175ed94`). The shared tools changed, so both batch systems get
+every change. Each change has an off switch that restores the old behaviour:
+
+| Change | Where | Off switch (old value) |
+|---|---|---|
+| Email lookups 8 at a time for Findymail and Anymailfinder. Answers are handled in input order. Prospeo already sends 50 per call | `tools/finder/config.json` `max_concurrent: 8`, `tools/finder/finders.py` | `max_concurrent: 1` (one at a time) |
+| A 429 is never "out of credits" (three in a row used to switch a vendor off for the run). Retries at 0.5/1/2/4 s plus jitter; a Retry-After up to 30 s is honoured | `tools/finder/finders.py`, `tools/finder/http.py` | none: a bug fix (revert the commit) |
+| Three-vendor waterfall: Findymail, Prospeo, Anymailfinder. Icypeas and Enrow are out: 2 sendable emails in 1,216 lookups, and they were the slowest rungs | `tools/finder/config.json` `finder_order` | add `"icypeas", "enrow"` back at the end |
+| Prospeo is never sent a company LinkedIn URL with a numbers-only id (the 171 HTTP 400s) | `tools/finder/finders.py` | none: a bug fix |
+| ICP pre-check 32 model calls at once | `tools/finder/config.json` `icp.max_concurrent` | `8` |
+| People search 16 accounts at a time | `context/process/workflows/batch/find.sh` | `FIND_PARALLEL=8` |
+| Spend guard: Apify under $10 left of its monthly cap refuses the round; Findymail with no capacity only warns (Luka 2026-10-16: "as long as it works"). A balance read that fails is a warning, never a refusal | `tools/finder/spend_guard.py`, run by `find.sh` and by `batch.py check` (round prepare step 1) | `SPEND_GUARD=0` skips `find.sh`'s copy only. `batch.py check` has no switch |
+| The bank saves each company once per run (cursor-oct15a: 872 company updates for 94 companies) | `tools/ingest/write.py`, `tools/ingest/run.py` | `DEDUPE_COMPANY_WRITES=0` |
+| `attio.py` reads Retry-After as seconds or a date, and never re-sends a record create after a 5xx or no answer | `tools/ingest/attio.py` | none: a bug fix. The prod Lambdas get it only on their own deploy |
+| Dispatch loads only the batch's own people, not the whole 3,498-person queue | `tools/ingest/dispatch.py` `--scope batch` | `DISPATCH_SCOPE=queue` |
+| One dispatch dry run per batch: the gate's, right before that batch's push. cursor-oct15a ran three per batch: the preview, the gate and `dispatch.sh`'s own | `round_dispatch.py`, `context/process/workflows/batch/dispatch.sh` | `DISPATCH_ONE_DRY_RUN=0` |
+| Smartlead: the lead cap is the one analytics read per run (no second scan for LinkedIn invitations) | `tools/ingest/smartlead.py` | `reports_invitations = True` (code) |
+| Cursor waves: a wave with jobs waits up to 180 s, and only for a running `prepare`, `contact2`, `hooks-write` or `hooks-judge`. On 10-15 the email lookups and `finish` held 4 of 8 waves 50-120 s for no jobs | `round.py` `SETTLE_S`, `WAVE_HOLD_STAGES` | `round.py next --hold-all --settle 120` |
+| Research discover searches 4 people at a time. Exa is held to 2 searches/s per process: 4 batches stay at 8/s, under Exa's 10/s | `tools/research/discover.py`, `tools/research/exa.py` `QPS` | `RESEARCH_DISCOVER_THREADS=1`. `QPS` was 4.0 (code) |
+| Every run report counts recovered 429s per vendor (`throttled: {vendor: n}`, absent = 0); dispatch also logs Smartlead's lowest `ratelimit_min_remaining` | `tools/finder/http.py`, `tools/ingest/run.py`, `tools/ingest/dispatch.py` | none: a report field |
+
+How the switches reach the code:
+- The upper-case ones are environment variables. On a Cursor VM, `batch.env()` hands the
+  process environment (Cursor Secrets) to every stage and to dispatch. On the box or the
+  laptop, `.env` does the same.
+- The `config.json` ones are one-line edits.
+- `--hold-all` and `--settle` are `round.py next` flags.
+- Only Luka throws a switch (`AGENT-round.md` rule 4).
+
+**The gate moved, in the Cursor dispatch.**
+- `round.py dispatch` without `--apply` now checks the approval line and runs
+  `approve_drafts` only. It prints `gate: not previewed`.
+- `--apply` runs, per batch: approve, then the gate on a `DRY_ONLY=1` dry run, then
+  `dispatch.sh`. `dispatch.sh` takes that dry-run report (under 60 min old) as the batch's
+  one dry run.
+- A failed gate stops that batch and every later one. The earlier batches have already
+  gone out.
+- `dispatch.py`'s pre-flight still checks everyone before every push.
+
+**Measured effect**
+- **Live test 1 (10-16, one contact run on cursor-oct15a-b1's picks, no writes):**
+  - Email lookups took 1.7 s per person, against 13 s on oct15a.
+  - 0 hidden 429s (`throttled: {}`) and 0 Prospeo 400s.
+  - Cost $0.23.
+  - Source: `tools/finder/runs/2026-10-16-canary-oct16-b1c1-contact.json`.
+  - Caveat: Findymail answered 402 to all 10 calls it got (it was unfunded then), and the
+    refusal stop held back 12 more. So the 1.7 s was measured with Findymail refusing:
+    its 8-at-a-time path with real lookups is not yet measured live.
+- **Live test 2 (10-16, in progress, Claude Code batch `loop-oct16-b32`):**
+  - Find: 4.6 min for 25 accounts, about 12 min per 100 accounts, against 24.3 on oct15a.
+  - Bank: about 10.2 min, with 24 company updates and 207 repeat saves skipped
+    (`company_writes` in `tools/ingest/runs/2026-10-16-loop-oct16-bank.json`).
+  - One account, vastland.com, failed on an existing, rare finder bug, "label: row arrived
+    twice". It was seen 11 times before 10-16, and the speed-up did not cause it. Fixed the
+    same day in `tools/finder/find.py` `_repair_step` (the repair pull's repeats are dropped
+    and flagged `linkedin:duplicate_profile`); vastland.com now finds cleanly. A failed
+    account is still retried once under `-r2`.
+
+> **MEASURED RESULTS (to be filled after loop-oct16-b32 dispatches)**
+> - email lookup stage, per round and in total: ___
+> - dispatch: dry runs per batch, minutes per batch, `throttled`, Smartlead `ratelimit_min_remaining`: ___
+> - Attio 429s across the batch: ___
+> - sequenced per account, against oct15a: ___
+> - verdict against the plan's canary 2 pass marks (`parallelization-plan-2026-10-16.md` §3): ___
+
+**Still to measure:** a full 4-batch Cursor round (the plan's canary 3). Its pass mark is
+2 h 40 or less (target about 2 h 15, against 3 h 56), with the same yields per account and
+no credit alarms.
+
+**Kept on purpose** (the analysis's "don't change these"):
+- the judge
+- one batch at a time, with a check before every push
+- Luka's 6 lookup rounds + final
+- the model
+- the per-person research steps

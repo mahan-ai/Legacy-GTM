@@ -9,6 +9,13 @@ found → 213 picks → 155 emails pushed to Smartlead + 33 LinkedIn picks for
 the engine, about $14.70 of vendor spend. About 3 h 10 min from "run 4
 batches" to dispatched, of which Luka's review is the only human step.
 
+**Since 2026-10-16 the vendor steps run in parallel** (commit `2175ed94`,
+Luka: "Go"): people search 16 accounts at a time behind a spend guard, email
+lookups 8 people at a time on a 3-vendor waterfall, the bank saves each
+company once, and dispatch does one dry run per batch on the batch's own
+people. Same steps, same commands, same checks. What changed, every off
+switch, and what to measure: "Speed-up 2026-10-16" below.
+
 ## The rules (Luka's, all still in force)
 
 - **North star:** 100 conversations by end of 2026 (an in-ICP person replying
@@ -26,6 +33,11 @@ batches" to dispatched, of which Luka's review is the only human step.
 - **Approval:** Luka approves every personalised email ("approved" /
   "approved all" means flip every draft to approved). LinkedIn needs no
   separate approval: the judge's pass is the approval (2026-10-09).
+  Auto-approving emails is **not** a standing rule (Luka 2026-10-16: "not
+  yet"): every email batch still waits for his words.
+- **Speed work is the agent process only.** Email capacity and the
+  prospecting plan are Luka's (2026-10-16). Never change round size, batch
+  count or sending volume to make a round faster.
 - **Two batch systems, one round at a time.** Cursor cloud agents run the
   same rounds on the same tools (`context/process/workflows/batch-cursor/`,
   labels `cursor-*`; Luka, 2026-10-13: keep both). Never pick while a round
@@ -62,7 +74,13 @@ batches" to dispatched, of which Luka's review is the only human step.
    `tools/planner/runs/<PD>-<label>-round-state.json` on main.
 3. **Daily review** — `python3 -m tools.planner.daily_review`. Read vendor health
    first. A paid vendor with zero finds or any errors goes to the top of your
-   message to Luka. Check InboxKit/Smartlead capacity: the newest dispatch
+   message to Luka. Then the spend guard, free and read-only:
+   `python3 -m tools.finder.spend_guard`. `REFUSE` (Apify under $10 left of
+   its monthly cap) means no round: tell Luka, `find.sh` would stop anyway.
+   `warn Findymail has no capacity` does not block (the waterfall skips
+   Findymail), but it goes at the top of your message too: until Luka funds
+   it, every email comes from Prospeo and Anymailfinder.
+   Check InboxKit/Smartlead capacity: the newest dispatch
    report (`tools/ingest/runs/*-dispatch*.json`) has
    `report.capacity.daily_send_capacity`, the most the mailboxes on live
    campaigns can send in a day. Follow-ups use it too.
@@ -86,14 +104,14 @@ the finder refuses a reused one.
 
 | # | Step | Command | Time | Parallel? |
 |---|---|---|---|---|
-| 1 | Pick + pre-check + pin + push | `python3 context/process/workflows/batch/pick.py --label $L --batches $B --apply` | 5 min | one job |
-| 2 | Finder, all accounts | `context/process/workflows/batch/find.sh tools/planner/runs/$PD-$L-find.txt` | 16 min | 16 accounts at a time (`FIND_PARALLEL=8` = before 2026-10-16) |
-| 3 | Bank, all batches at once | `python3 context/process/workflows/batch/bank.py tools/planner/runs/$PD-$L-find.txt --apply` | 15–20 min | one job (one CRM load) |
-| 4 | Workflows, one per batch | Workflow `batch-to-review-v5.js` (args below) | 50–90 min | all batches in parallel |
+| 1 | Pick + pre-check + pin + push | `python3 context/process/workflows/batch/pick.py --label $L --batches $B --apply` | 5 min | one job; the ICP pre-check asks 32 accounts at once |
+| 2 | Spend guard, then finder on all accounts | `context/process/workflows/batch/find.sh tools/planner/runs/$PD-$L-find.txt` | ~12 min per 100 accounts (ESTIMATE; 4.6 min for 25 on 10-16, 24.3 min per 100 at 8) | 16 accounts at a time |
+| 3 | Bank, all batches at once | `python3 context/process/workflows/batch/bank.py tools/planner/runs/$PD-$L-find.txt --apply` | 10–15 min per 100 (ESTIMATE; 10-16: 10.2 min for 25 accounts, mostly the one CRM load; 15–20 min per 100 before) | one job (one CRM load); each company saved once |
+| 4 | Workflows, one per batch | Workflow `batch-to-review-v5.js` (args below) | 50–90 min (10-09; the contact part is faster since 10-16, to be measured) | all batches in parallel; email lookups 8 at a time inside each |
 | 5 | LinkedIn approve + queue | `python3 context/process/workflows/batch/linkedin_approve_queue.py $PD $L-b21 --apply` (per batch) | 1 min each | per batch as each finishes |
 | 6 | Luka reviews in Attio | — | his time | — |
 | 7 | Approve all drafts | `python3 context/process/workflows/batch/approve_drafts.py $PD $L-b21 $L-b22 ... --apply` | 2 min | one job |
-| 8 | Dispatch | `context/process/workflows/batch/dispatch.sh $PD $L-b21 $L-b22 ...` (background) | 5–15 min per batch | **sequential only** |
+| 8 | Dispatch: the gate (one dry run per batch), then the push | `DRY_ONLY=1 context/process/workflows/batch/dispatch.sh $PD $L-b21 $L-b22 ...`, check it, then the same without `DRY_ONLY` (background) | was 5–15 min per batch (mostly the whole-queue read, gone since 10-16); new number in "MEASURED RESULTS" | **sequential only** |
 | 9 | Check executed numbers (email + LinkedIn) | `python3 context/process/workflows/batch/writeback.py <today> --apply` | 2 min | — |
 
 Load secrets first in every shell (`set -a && . ./.env && set +a`) and set
@@ -230,11 +248,36 @@ on different machines use to keep the newest row. Then `batch_log.py verify`.
   (`FIND_PARALLEL`, default 16). It runs the spend guard first
   (`tools/finder/spend_guard.py`): Apify under $10 left this cycle refuses
   before any account; a Findymail warning only prints.
+  The guard reads `.env` the same way each finder worker does;
+  `SPEND_GUARD=0` skips it (only on Luka's word). A guard that cannot read a
+  balance prints a warn and never blocks.
 - Do not let workflow agents run the finder in parallel batches. On 10-09 they
   shared scratch files and searched each other's domains.
-- Cap: $0.60 per account (`find.sh`). Full depth is about $0.15–0.20.
-- Failed accounts (usually a network drop): re-run them with a new label,
-  for example `$L-bN-find2-<slug>`. `bank.py` picks up the newest report.
+- Cap: $0.60 per account (`find.sh`). Full depth is about $0.15–0.20
+  (10-16: $1.39 for 25 accounts).
+- Read the last line, `finder: N ok / M failed`, and the per-account
+  `exit` lines in `tools/planner/runs/$PD-$L-find-find.log`.
+- Failed accounts (usually a network drop): re-run each once with the
+  command `find.sh` runs per account, under the same label plus `-r2`:
+  `python3 -u -m tools.finder find --account <domain> --label
+  $L-bN-find-<slug>-r2 --cap-usd 0.60`. `bank.py` takes each account's
+  newest `*-<batch>-find-<slug>*.json`, so it picks up `-r2` (Cursor's
+  `round.py` names its retries the same way). A `find2-<slug>` label, the
+  old advice, does not match that pattern: the bank would never read it.
+- **Fixed 2026-10-16: `label: row ... arrived twice`.** It failed an
+  account's whole find when the LinkedIn page repair's second people pull
+  returned people the first pull had already returned (13 reports, 8
+  accounts, 10-09 to 10-16). `tools/finder/find.py` `_repair_step` now
+  drops those repeats before the label stage and flags the pull
+  `linkedin:duplicate_profile` with the count. vastland.com, which failed
+  twice in loop-oct16-b32, now ends balanced with 1 person, $0.008 from a
+  cached pull
+  (`tools/finder/runs/2026-10-16-canary-oct16-fix-find-vastland-com.json`).
+- Any other failure keeps the rule above: retry once under `-r2`. An
+  account whose retry fails too has no people CSV, so the bank adds nobody
+  from it (it is not in the bank's `missing [...]` line either, since a
+  report exists). Name it in the batch report as the reason for any
+  accounts bar it misses. Never hand-edit the finder files.
 
 ### Step 3 — bank
 
@@ -243,6 +286,19 @@ on different machines use to keep the newest row. Then `batch_log.py verify`.
 - Banking per batch would load the whole CRM (~38k people, 8–10 min) four
   times. One combined bank loads it once.
 - Read the WRITE line: people created / updated / skipped (review).
+- **Each company is saved once per run** (2026-10-16,
+  `tools/ingest/write.py` `plan_company_writes`). Many people share one
+  company, so the old bank saved the same company once per person:
+  cursor-oct15a made 872 company updates for 94 companies. The bank report
+  (`tools/ingest/runs/<today>-$L-bank.json`) shows it as
+  `report.company_writes`: `updated` should be about the number of
+  companies, `repeated` the saves skipped (10-16: 24 updated, 207 repeated).
+  `report.throttled.attio` should be 0. `DEDUPE_COMPANY_WRITES=0` restores
+  one save per row.
+- A record create that gets a server error or no answer is never sent again
+  (`tools/ingest/attio.py`, `AttioCreateUnconfirmed`): a re-send could make a
+  duplicate. Only a 429 is retried. Re-running the bank is still safe (it is
+  idempotent).
 
 ### Step 4 — workflows (the long part)
 
@@ -268,10 +324,32 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
 - Inside each batch, in order:
   1. listings research, about 50 min (the biggest step)
   2. contact rounds until no pick is untried, at most 6 rounds plus a final
-     one, 20–60 min
+     one (20–60 min on 10-09; faster since 10-16, to be measured)
   3. openers and hooks written in parallel, then one judge, about 20 min
   4. stamp and render into Attio review, and append the batch-index row
 - It stops at Luka's Attio review. It never dispatches.
+- **The email waterfall since 2026-10-16** (`tools/finder/config.json`):
+  - 3 vendors in this order: Findymail, Prospeo, Anymailfinder. Icypeas and
+    Enrow are out (Luka 2026-10-16: "Okay go"; 2 sendable emails in 1,216
+    lookups over 4 rounds). Zero calls from them is expected, not an alarm.
+  - Findymail and Anymailfinder look up 8 people at a time
+    (`max_concurrent`); Prospeo stays a bulk call of up to 50 people, and on
+    a 429 it waits once for its minute to reset (up to 60 s). Results are
+    handled in the input order.
+  - A 429 ("slow down") is never read as "out of credits". It is retried
+    with Retry-After and jitter; still throttled = an error, and that person
+    moves to the next vendor. Only real refusals count to the 3-refusal stop.
+  - Prospeo never gets a numbers-only company LinkedIn id (the cause of its
+    HTTP 400 `INTERNAL_ERROR` answers; the plan counted 171): a Prospeo
+    `400 error` in `vendor_http_status` now is a regression. `400 not_found`
+    is Prospeo's normal "no match" answer (`NO_MATCH`), not an error:
+    loop-oct16-b32's late rounds show it.
+  - A Findymail with no capacity refuses (HTTP 402), the 3-refusal stop
+    turns it off for that round, and the others carry on (live test 1 on
+    10-16 ran that way).
+  - Every contact report (`tools/finder/runs/*-$L-bN-c<k>-contact.json`)
+    has `report.throttled` (the 429s it recovered from, per vendor; absent
+    = 0) and `report.vendor_http_status` (per vendor, per status).
 - While it runs: post a status table every 15 minutes (batch · phase ·
   minutes in · spend). Read progress with `/workflows`.
 - If a workflow dies (network, stalled agent): relaunch with the same
@@ -287,8 +365,11 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
       --plan-today <date with P> --out /tmp/gtm-hub-$L-b21-contact.json --apply
   ```
 
-  - Without `--apply` it only prints what it would run (round-1 size, cap,
-    budget left) and exits; run that first.
+  - It is dry by default: without `--apply` it only prints what it would
+    run (round-1 size, cap, budget left) and exits before any plan, paid
+    lookup, file write or sync; run that first.
+  - It calls the same `tools.finder contact`, so it gets the same 3-vendor,
+    8-at-a-time waterfall.
   - `--plan-today` is required: the same `plan_today` the workflow was given.
 
   - Add `--facts tools/finder/runs/<today>-$L-b21-presence-presence-facts.json`
@@ -351,7 +432,8 @@ Output checks. List every hit, with the person and the file it is in:
 5. **Copy rules.** Every opener and hook follows `.claude/skills/human-copy`
    and `.claude/skills/outreach-hooks`: no em or en dashes, no "I came across
    / saw / noticed", no explaining their business to them, a clear ask where
-   the template requires one.
+   the template requires one, and no hook or opener built on religion,
+   family, health or age (health added 2026-10-16).
 
 - Send Luka the batch report:
   - first line: `System: Claude Code v5`, so it compares with the Cursor
@@ -372,28 +454,58 @@ Output checks. List every hit, with the person and the file it is in:
 
 ### Steps 8–9 — dispatch and record
 
-- Run `DRY_ONLY=1 dispatch.sh ...` first and check every dry run:
-  - Smartlead is the provider
-  - campaigns are Active, or Draft with the pre-flight flag
-    `preflight:draft_needs_activation`: the leads wait in the Draft until it
-    is activated, and dispatch never activates. Tell Luka by name which Draft
-    campaigns need his go (Cursor's dispatch gate passes the same Drafts and
-    asks the same, `round_dispatch.py`). Any other non-Active campaign: stop.
-  - one campaign per person
-  - the push count is what was approved
-- **One dispatch at a time across both systems:** before the apply, check
-  the Batches tab again. No batch of the other system may show **Sending**.
-- Then run `dispatch.sh` as ONE background job from the main session.
-- Per batch, one dry run, then `--apply`: the `DRY_ONLY=1` run above counts as
-  that dry run when it is under 60 minutes old (`DISPATCH_ONE_DRY_RUN=0`
-  always dry-runs again). It retries once, only if no report was written.
-  Each run loads only the batch's own people (`--scope batch`, the default;
-  `DISPATCH_SCOPE=queue` reads the whole queue).
+**One dry run per batch (since 2026-10-16).** Before, each batch had two
+dry runs on this path (the gate and `dispatch.sh`'s own) and three on
+Cursor's (a preview too), and every run re-read the whole Campaign queue:
+cursor-oct15a spent 57 min in dispatch, 16 runs of which 12 were dry, 25 min
+of it queue reads. Now:
+
+1. **Approve first** (step 7), then run the gate, so the gate sees the
+   approved drafts: `DRY_ONLY=1 dispatch.sh $PD $L-b21 $L-b22 ...`. It
+   dry-runs every batch, prints each one's counts, and writes
+   `tools/ingest/runs/<today>-<batch>-dispatch-dry-check.json`. It never
+   syncs the Batches tab and writes nothing to Attio or Smartlead.
+2. **Check every batch's dry run** (the gate):
+   - Smartlead is the provider
+   - campaigns are Active, or Draft with the pre-flight flag
+     `preflight:draft_needs_activation`: the leads wait in the Draft until it
+     is activated, and dispatch never activates. Tell Luka by name which Draft
+     campaigns need his go (Cursor's dispatch gate passes the same Drafts and
+     asks the same, `round_dispatch.py`). Any other non-Active campaign: stop.
+   - one campaign per person
+   - the push count is what was approved
+   - a batch that fails: stop and tell Luka, verbatim. Send none of the
+     batches until he says which go.
+3. **One dispatch at a time across both systems:** right before the push,
+   check the Batches tab again. No batch of the other system may show
+   **Sending**.
+4. **Push:** `dispatch.sh $PD $L-b21 $L-b22 ...` as ONE background job from
+   the main session. Per batch it takes that batch's gate report as its one
+   dry run when the report is under 60 minutes old (it prints `== <batch>:
+   one dry run per batch, the gate's: <file>`) and goes straight to the
+   `--apply`. An older report (the gate ran over an hour before, or the
+   earlier batches took long): it dry-runs that batch again first, which is
+   safe, only slower. The apply's own pre-flight checks every person before every push
+   either way. It retries the apply once, only if no report was written.
+- **Each run reads only the batch's own people** (`--scope batch`, the
+  default; the rest of the queue stops `dispatch:not_in_batch`). The report
+  says `report.scope: "batch"`.
+- The Cursor system runs the same gate per batch, right before that batch's
+  push (`round_dispatch.py`): a failing gate there stops that batch and every
+  later one, and the earlier ones have already gone. The Claude Code path
+  checks every batch's gate before the first push.
 - Two parallel dispatches trip Attio's rate limit (429). Agents get cut off
   at the 600 s command limit. So: one job, one batch at a time.
-- Read each report's `pushed` and held counts. Normal values:
+- Read each report (`tools/ingest/runs/<today>-<batch>-dispatch.json`):
+  `pushed` and the held counts. Normal values:
   - `picks_not_in_queue`: picks with no email.
   - `held_review`: Luka held them.
+  - `report.throttled`: the 429s recovered per provider, 0 expected.
+  - `report.ratelimit_min_remaining.smartlead`: the lowest Smartlead
+    headroom seen (our key allows 200 a minute); under 80 goes in the report.
+- Smartlead's daily-cap read is one analytics scan per run; the second scan
+  for LinkedIn invitations is skipped for Smartlead
+  (`tools/ingest/smartlead.py`, `reports_invitations = False`).
 - Then run `writeback.py <today> --apply`. It never writes E (E is
   formulas over the Batches tab). It records any `--adjust`, syncs the
   Batches tab from Attio, and verifies E per lane against Attio. It prints
@@ -414,18 +526,20 @@ Output checks. List every hit, with the person and the file it is in:
 ## What runs in parallel, and where the time goes
 
 ```
- 0:00  pick ── find (8-way) ── bank ─┐
- 0:40                                ├─ b21 workflow ──────┐
-                                     ├─ b22 workflow ──────┤  50–90 min
-                                     ├─ b23 workflow ──────┤
-                                     └─ b24 workflow ──────┘
- 2:10                                   LinkedIn queue → Luka review → approve
- 2:30                                   dispatch b21 → b22 → b23 → b24 (sequential)
- 3:10                                   E check (writeback.py), commit, push
+ 0:00  pick ── guard ── find (16-way) ── bank ─┐
+ 0:30 (ESTIMATE)                               ├─ b21 workflow ──────┐
+                                               ├─ b22 workflow ──────┤  50–90 min (10-09)
+                                               ├─ b23 workflow ──────┤
+                                               └─ b24 workflow ──────┘
+                                                  LinkedIn queue → Luka review → approve
+                                                  gate (DRY_ONLY, all batches) → dispatch b21 → b22 → b23 → b24
+                                                  E check (writeback.py), commit, push
 ```
 
 Per batch on 10-09 (minutes): listings 4–93 (median ~52), contact 18–58,
 openers 17–24, find 2–15, bank 7–18. Listings and contact are the long poles.
+The 10-16 code shortens find, bank, contact and dispatch; listings research
+is unchanged. New clock times go in "MEASURED RESULTS" below once measured.
 
 **Speed-ups you can use without asking (orchestration only):**
 
@@ -440,15 +554,140 @@ openers 17–24, find 2–15, bank 7–18. Listings and contact are the long pol
 - **Ask Luka to approve batch by batch** when he is around. Dispatch can then
   start on the first batch while the others still run.
 
-**Speed-ups that need Luka's go (proposed 2026-10-09, not approved):**
+**Speed-ups that need Luka's go (not approved):**
 
-- Cap contact rounds at 3 plus one final round. Rounds 4–8 add ~20–30 minutes
-  per batch for few finds.
-- Run Icypeas and Enrow in parallel instead of one after the other. Both poll.
-- Skip listings research and writing for picks with no email and no LinkedIn.
-  That work is never sent.
+- Email lookups first, then listings research only for planned accounts
+  (his 10-09 idea; cursor-round-analysis "needs your call" #2). 22% of
+  researched accounts on cursor-oct15a were never used.
+- Prepare round N+1 while round N runs (#4). It breaks the one-round-at-a-time
+  rule, so never on your own.
+- Auto-approving emails: "not yet" (Luka 2026-10-16).
 
-## Gotchas that cost hours (all hit 2026-10-08/09)
+**Kept on purpose** (`context/research/cursor-round-analysis-2026-10-16.md`
+§5): the judge, one batch at a time with a check before every push, the 6
+lookup rounds plus the final one (after the 10-16 code each late round is
+about a minute), and the model.
+
+## Speed-up 2026-10-16: what changed, off switches, what to measure
+
+**Why:** cursor-oct15a took 3 h 56 min, and about 70% of it was our code
+waiting on vendors one call at a time; AI was about 22%
+(`context/research/cursor-round-analysis-2026-10-16.md`). Every vendor has
+5–30× headroom at the new numbers; Attio and Smartlead get fewer calls, not
+more (`context/research/parallelization-plan-2026-10-16.md`). Luka gave the
+go on 2026-10-16 ("Go"; Icypeas and Enrow out: "Okay go"). Same output, same
+checks: only the waiting changed. The code is shared, so both batch systems
+got it.
+
+### What changed
+
+| Step | Before 10-16 | Now | Code |
+|---|---|---|---|
+| ICP pre-check (pick) | 8 accounts at once | 32 | `tools/finder/config.json` `icp.max_concurrent` |
+| Before people search | no check | spend guard: Apify under $10 refuses, Findymail without capacity warns | `tools/finder/spend_guard.py`, run by `find.sh` (Cursor: `batch.py check`) |
+| People search | 8 accounts at a time | 16 | `workflows/batch/find.sh` `FIND_PARALLEL` |
+| Email lookups | one person per call, 5 vendors | Findymail and Anymailfinder 8 at a time; 3 vendors | `config.json` `finder_order`, `max_concurrent`; `tools/finder/finders.py` |
+| A vendor 429 | read as "out of credits" (3 = vendor off for the run) | retried with Retry-After and jitter; never a refusal | `tools/finder/http.py`, `finders.py` |
+| Prospeo | a numbers-only LinkedIn id gave HTTP 400 `INTERNAL_ERROR` on the whole 50-person call (171 in the plan's count; oct14a-b4 the worst) | never sent | `finders.py` |
+| Bank | one company save per person row (872 for 94 companies) | once per company | `tools/ingest/write.py`, `run.py` |
+| Attio client | Retry-After in seconds only; a create re-sent after a 5xx | dates too; a create is never re-sent | `tools/ingest/attio.py` |
+| Dispatch | 2 dry runs per batch here, 3 on Cursor, each reading the whole queue (3,498 people) | 1 dry run per batch, the batch's people only | `workflows/batch/dispatch.sh`, `tools/ingest/dispatch.py` |
+| Smartlead | 2 analytics scans per run | 1 | `tools/ingest/smartlead.py` |
+| Research discover (hooks prepare) | 1 person at a time, Exa 4/s per process | 4 people at a time, Exa 2/s per process (4 batches stay under Exa's 10/s) | `tools/research/discover.py`, `exa.py` |
+| Cursor waves | every running stage held a wave 120 s | only stages with jobs, 180 s | `batch-cursor/round.py` (Cursor only) |
+| Run reports | 429s invisible | `throttled: {vendor: n}` in find, contact, bank and dispatch reports (absent = 0) | — |
+
+### Off switches (each restores the old behaviour)
+
+Use one only when the new behaviour is the evidenced cause of a failure
+(for example a 429 storm in `throttled`), and name it in the batch report.
+
+| Switch | Where | Old behaviour |
+|---|---|---|
+| `FIND_PARALLEL=8` | env for `find.sh` | 8 accounts at a time |
+| `SPEND_GUARD=0` | env for `find.sh` | no guard |
+| `"max_concurrent": 1` in the `findymail` / `anymailfinder` blocks | `tools/finder/config.json` | one person per call |
+| add `"icypeas", "enrow"` to the end of `finder_order` | `tools/finder/config.json` | 5-vendor waterfall (needs `ICYPEAS_API_KEY`, `ENROW_API_KEY`) |
+| `icp.max_concurrent` 8 | `tools/finder/config.json` | 8 pre-checks at once |
+| `DEDUPE_COMPANY_WRITES=0` | env for `bank.py` | one company save per row |
+| `DISPATCH_ONE_DRY_RUN=0` | env for `dispatch.sh` | a dry run before every apply |
+| `DISPATCH_SCOPE=queue` (or `--scope queue`) | env for `dispatch.sh` / `dispatch.py` | whole-queue read |
+| `RESEARCH_DISCOVER_THREADS=1` | env for `tools.research` | one person at a time |
+| `QPS = 4.0` | `tools/research/exa.py` (code edit) | 4 Exa searches/s per process |
+| `reports_invitations = True` | `tools/ingest/smartlead.py` (code edit) | second analytics scan |
+| `round.py next --hold-all --settle 120` | Cursor only | every stage holds a wave |
+
+The 429 handling, the Prospeo fix and the Attio create rule are bug fixes
+with no switch.
+
+### The Batches tab at the new pace
+
+- **Finding people** "N of 25 accounts": climbs up to 16 at a time; a
+  25-account batch took 4.6 min on 10-16.
+- **Saving to CRM**: about 10 min (10.2 on 10-16).
+- **Finding emails & research** "email round k of 6": each round should take
+  minutes, no longer 10–15 (to be measured; live test 1's round took 80 s).
+- **Writing emails**, then **Waiting for you**: unchanged.
+- **Sending** "x of y sent": one batch at a time; per-batch time to be
+  measured.
+- **Stalled** is still nothing new for 3 hours. A step now far slower than
+  the numbers above: read its log before anything else.
+
+### What to measure against cursor-oct15a
+
+Measure every round of the new code against cursor-oct15a (Cursor, 4 × 25
+accounts, 10-15), the baseline the plan was built on. Put the numbers in the
+batch report and `context/history/outbound-kpis.md`.
+
+| Measure | cursor-oct15a | Read it from | Bar |
+|---|---|---|---|
+| Round clock, pick to last dispatch | 3 h 56 min (this path: 3 h 10 on 10-09) | candidates `started` → last dispatch report | Cursor's target 2 h 40 (plan canary 3); this path has no set bar yet: report it next to 3 h 10 |
+| Find | 24.3 min (100 accounts, 8 at a time) | find reports' `started` / `ended` | ~12 min per 100 (ESTIMATE) |
+| Bank | 26.2 min; 872 company updates | bank report `report.company_writes`, times | `updated` ≈ companies |
+| Email lookups | 13 s per person; 682 s per round (b1) | contact reports `timings.by_stage.finders` ÷ people looked up | ≤ 250 s per round (canary 1 bar) |
+| 429s | not counted | `report.throttled` (recovered) in every report; a 429 that stayed shows in `vendor_http_status` | none that stayed; report the recovered count |
+| Prospeo `400 error` | 0 in cursor-oct15a's contact reports (171 in the plan's count, mostly 10-08 to 10-14) | contact reports `report.vendor_http_status.prospeo["400 error"]` (`400 not_found` is a normal miss) | 0 |
+| Dispatch runs | 16 runs (12 dry), 57 min | `tools/ingest/runs/*-<batch>-dispatch*.json` | 2 per batch (gate + apply) |
+| Smartlead headroom | not recorded | dispatch `report.ratelimit_min_remaining.smartlead` | ≥ 80 |
+| Attio 429s | — | bank `report.throttled.attio` | 0 |
+| Sequenced per account | 1.65 (165 sent: 50/37/32/46 over 100 accounts) | Batches tab Sent ÷ accounts | ≥ 1.65 |
+| Spend per batch | — | the bars table (Steps 6–7) | ≤ $4.50 |
+
+### Live tests
+
+1. **Contact canary, 10-16** (no `--apply`, so no Attio writes, but the
+   lookups were real and paid; on cursor-oct15a-b1's picks: 52 arrived, 22
+   reached the paid vendors;
+   `tools/finder/runs/2026-10-16-canary-oct16-b1c1-contact.json`):
+   lookup stage 38 s for 22 people, 1.7 s per person (was 13 s); `throttled`
+   empty; Prospeo all HTTP 200 (0 of the old 400s); $0.23. Findymail
+   refused with HTTP 402 (no capacity) and the 3-refusal stop took it out;
+   Prospeo and Anymailfinder carried the round.
+2. **One Claude Code batch, loop-oct16-b32** (25 accounts, in progress at
+   the time of writing):
+   - find: 4.6 min (first account 14:28:42Z → last 14:33:19Z), $1.39,
+     24 ok / 1 failed (vastland.com: the "row arrived twice" bug, fixed
+     later on 10-16, Step 2),
+     0 throttled. About 12 min per 100 accounts (ESTIMATE) vs 24.3.
+   - bank: 10.2 min (`tools/ingest/runs/2026-10-16-loop-oct16-bank.json`,
+     14:35:15Z → 14:45:27Z); company writes 24 updated, 207 repeat saves
+     skipped; Attio 0 throttled.
+
+**MEASURED RESULTS (to be filled after loop-oct16-b32 dispatches)**
+
+| Measure | loop-oct16-b32 |
+|---|---|
+| Contact rounds: count, minutes each, finds per vendor | _to be filled_ |
+| Listings, openers, hooks (minutes) | _to be filled_ |
+| Gate + dispatch: runs, minutes, `scope` | _to be filled_ |
+| `throttled` per vendor (contact, dispatch) | _to be filled_ |
+| Smartlead `ratelimit_min_remaining` | _to be filled_ |
+| Picks, with email, rendered, pushed | _to be filled_ |
+| Sequenced per account | _to be filled_ |
+| Spend (finder / contact / Exa) | _to be filled_ |
+| Clock, pick to dispatched | _to be filled_ |
+
+## Gotchas that cost hours (2026-10-08 to 10-16)
 
 - **Shared plan files.** Each `tools.planner plan` overwrites
   `<date>-plan.json`. Without the lock, parallel batches froze each other's
@@ -467,9 +706,20 @@ openers 17–24, find 2–15, bank 7–18. Listings and contact are the long pol
 - **A Planning row on the Campaigns tab with a share > 0 parks picks** as
   `fill:held_planning`. Mahan's `/note` LinkedIn rows stay Share 0 until he
   has Premium.
-- **Prospeo bulk** sometimes returns 400 INTERNAL_ERROR for the whole request
-  because of one bad record. The other rungs still run. It is low impact, but
-  report it.
+- **Prospeo's `400 error`s are fixed** (2026-10-16): they came from
+  numbers-only company LinkedIn ids, which are no longer sent. A Prospeo
+  `400 error` in a contact report's `vendor_http_status` is now a
+  regression: report it with the file. `400 not_found` is Prospeo's
+  documented "no match" (`NO_MATCH`), a normal miss: never report it as an
+  error.
+- **Apify's monthly cap is shared with prod.** Once it is spent, every Apify
+  call fails until the cycle resets, the reply agent's included. That is
+  why the spend guard refuses a round under $10 left (about $7 a round per
+  the plan). Raising the cap is Luka's call.
+- **A 429 used to switch a vendor off.** Before 10-16, three 429s in a row
+  counted as "out of credits" and the vendor sat out the run. If a vendor
+  shows zero finds now, read `throttled` and `vendor_http_status` before
+  calling it a vendor failure.
 - **Never `open(p, "w").write(open(p).read() + row)`.** It empties the file
   before reading it. It wiped `loop-ledger.md` once.
 
@@ -482,7 +732,10 @@ openers 17–24, find 2–15, bank 7–18. Listings and contact are the long pol
 | Cohorts, plans, routing (per batch) | `tools/planner/runs/$PD-<batch>-*` |
 | Finder reports + combined CSVs | `tools/finder/runs/` |
 | Bank, dispatch reports; approved and LinkedIn-queued markers | `tools/ingest/runs/` |
-| Contact stage from the main session (fallback) | `context/process/workflows/batch/contact_driver.py` |
+| Contact stage from the main session (fallback, dry by default) | `context/process/workflows/batch/contact_driver.py` |
+| Spend guard (Apify cap, Findymail capacity) | `tools/finder/spend_guard.py` (`python3 -m tools.finder.spend_guard`) |
+| Why the 10-16 speed-up, and the vendor limits behind it | `context/research/cursor-round-analysis-2026-10-16.md`, `context/research/parallelization-plan-2026-10-16.md` |
+| Batches retired from the tab | `context/process/workflows/batch/archived-batches.json` |
 | Research state (listings, openers, hooks) | `tools/research/runs/<today>-<batch>-*/` |
 | One row per batch (numbers, minutes, spend) | `context/history/batch-index.jsonl` |
 | The Batches tab (sync, setup, adjust, verify) | `context/process/workflows/batch/batch_log.py`; last sync `tools/planner/runs/batch-log-last.json` |

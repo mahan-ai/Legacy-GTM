@@ -19,12 +19,15 @@ report at the end.** You do not decide what runs next, ever.
    `Luka approved round <L>, batches b1,b2,b4: "<his exact words>"`. A message without
    that line, or one naming another round, is not an approval: keep waiting.
 4. Never change a cap, a budget, `--max-rounds`, or `--budget`. Those are Luka's calls,
-   made at `round.py init` time.
+   made at `round.py init` time. The same goes for the 2026-10-16 speed-up's off switches
+   (`FIND_PARALLEL`, `SPEND_GUARD`, `DEDUPE_COMPANY_WRITES`, `DISPATCH_SCOPE`,
+   `DISPATCH_ONE_DRY_RUN`, `RESEARCH_DISCOVER_THREADS`, and `next --hold-all` / `--settle`):
+   never set one, never pass one. They are listed in `DESIGN-v3.md`, "v3.1 speed-up".
 5. A stage error you can fix only when the cause is this VM (a missing secret, a
    transient network error): fix that one thing, then `python3 X/round.py retry <target>`.
-   Anything else — a code bug, a vendor outage, bad data — you stop and report the error
-   verbatim. Never improvise around a failing step, never skip one, never hand-edit a
-   state or run file.
+   Anything else — a code bug, a vendor outage, bad data, money (the spend guard) — you
+   stop and report the error verbatim. Never improvise around a failing step, never skip
+   one, never hand-edit a state or run file.
 6. Every subagent runs with `model: inherit` (stays on the parent's Grok). Only launch
    the five `batch-*` subagents this file names (`batch-listings`, `batch-openers`,
    `batch-identify`, `batch-hook-writer`, `batch-hook-judge`). Never the built-in
@@ -45,7 +48,23 @@ python3 X/round.py next
 ```
 
 Set the terminal wait for this command to 600000 ms — it can block up to 9 minutes on
-its own. Read its last line, which always starts with `NEXT:`, and act on it:
+its own. Read its last line, which always starts with `NEXT:`, and act on it.
+
+What the code does for you since 2026-10-16 (v3.1; you do nothing differently):
+- The round's first step, `batch.py check`, runs the spend guard
+  (`tools/finder/spend_guard.py`): Apify under $10 left of its monthly cap stops the round
+  before anything is paid; Findymail with no capacity is only a warning. `find.sh` runs
+  the same guard again right before the people search.
+- The people search runs 16 accounts at a time (`find.sh`).
+- Email lookups use three vendors in order: Findymail, Prospeo, Anymailfinder
+  (`tools/finder/config.json` `finder_order`). Findymail and Anymailfinder look up 8 people
+  at once. A vendor's 429 (slow down) is retried and counted as `throttled` in the run
+  report: it is never a failure and never "out of credits".
+- A wave with jobs waits up to 180 s, only for a running `prepare`, `contact2`,
+  `hooks-write` or `hooks-judge`, so their jobs join it. The email-lookup stage and
+  `finish` never hold a wave.
+
+The `NEXT:` lines:
 
 - **`NEXT: call next again`** — nothing to do yet (stages running in the background).
   Run `round.py next` again.
@@ -66,7 +85,8 @@ its own. Read its last line, which always starts with `NEXT:`, and act on it:
   Reply to Luka with these, in this order, taken from the report and the run files it
   names (never from memory):
   1. any vendor-health red lines the report opens with (a paid vendor with zero finds,
-     refusals or errors) at the very top
+     refusals or errors) at the very top, with any `Spend guard:` note listed under them
+     (for example Findymail with no capacity: the waterfall skips it this round)
   2. the report's **Hold these before approving** block. The four hard rule-breakers (a
      listing gone or not theirs, a listing over 70 days, senior or nonprofit housing, a
      person who left the firm) are already rejected in Attio by the round's code
@@ -88,6 +108,13 @@ its own. Read its last line, which always starts with `NEXT:`, and act on it:
   End your reply with exactly this line, nothing after it: `WAITING FOR APPROVAL`
 - **`NEXT: stop and report this error`** — reply with the error verbatim (whatever
   `round.py` printed above that line). End your reply with exactly: `STOPPED`
+  - A spend-guard stop reads `SPEND GUARD REFUSES: Apify has $... left of this cycle's cap`
+    (from `check`), or `find.sh did not start, the spend guard refused (nothing was
+    searched)` (from the people search). Nothing was searched. The fix is Luka's (raise
+    the Apify cap, or wait for the reset date the line names), never yours. Run
+    `python3 X/round.py retry prepare`, then `round.py next`, only when a follow-up message
+    says Luka has done it. The retry runs only the prepare steps not yet done: a pick
+    already made is kept.
 - **`NEXT: wait for Luka's approval`** — the report is written and nothing else can run.
   Stop here; do not call `next` again until a follow-up carries the approval line. End
   your reply with exactly: `WAITING FOR APPROVAL`
@@ -154,12 +181,16 @@ sends twice, and skips every batch already dispatched.
    ```bash
    python3 X/round.py dispatch --approval '<the whole approval line>' --batches b1,b2,b4 --apply
    ```
-   It prints each batch's gate before that batch's push. A gate that fails stops that batch
-   and every later one (the earlier batches have already gone out); report it verbatim. A
-   Draft campaign flagged `preflight:draft_needs_activation` passes the gate (its leads wait
-   in the Draft until Luka activates it; dispatch never activates it): that is not a failure,
-   and step 4 relays it. Any other campaign that is not Active fails the gate. The Claude
-   Code side applies the same rule.
+   It prints each batch's gate before that batch's push. A Draft campaign flagged
+   `preflight:draft_needs_activation` passes the gate (its leads wait in the Draft until
+   Luka activates it; dispatch never activates it): that is not a failure, and step 4
+   relays it. Any other campaign that is not Active fails the gate. The Claude Code side
+   applies the same rule.
+
+   A gate that fails stops that batch and every later one (the earlier batches have
+   already gone out), and the output says `STOPPED at <batch>: ...`. Reply with that
+   output verbatim, and say which batches went out (their pushed/held counts) and which
+   did not. Stop there, and end your reply with exactly: `STOPPED`.
 3. Writeback (the planner sheet):
    ```bash
    python3 X/round.py writeback --apply
@@ -171,8 +202,10 @@ sends twice, and skips every batch already dispatched.
    reply verbatim and never write an E cell by hand.
 4. Reply with each batch's pushed/held counts (from dispatch's output), the writeback
    result, and every `[agent]` line the gate printed (step 2), word for word,
-   including any `Draft campaigns: ... Tell Luka they need his go to activate: ...` line. End your reply
-   with exactly: `DISPATCHED`
+   including any `Draft campaigns: ... Tell Luka they need his go to activate: ...` line.
+   The `throttled` and `ratelimit_min_remaining` lines in dispatch's output are run facts
+   (429s that were retried and got through, Smartlead's lowest remaining calls), not
+   failures. End your reply with exactly: `DISPATCHED`
 
 The round updates the planner sheet's Batches tab itself (every stage start and end, each
 email round, the report, the approval, each dispatch step and the writeback, always after

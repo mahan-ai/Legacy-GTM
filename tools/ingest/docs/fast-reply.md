@@ -521,6 +521,14 @@ content campaigns.
   person with no conflicting LinkedIn is Y (`adopted_by_name`), and Y's
   email is added to that record (Alexandra Haughey is one, record
   dbfc4eb5…); two or more stay the review case, nothing merged.
+- `attio.py`'s 2026-10-16 create rule reaches this Lambda at its next
+  deploy (gtm-hub-78 owns deploys): Y's person or enrollment create that
+  gets a 5xx or no answer raises `AttioCreateUnconfirmed` instead of being
+  sent again. The Approve handler catches it (`reply_agent.py`, the
+  `referral_attio_writes` block) and the card notes `Attio not updated
+  (AttioCreateUnconfirmed)`. The record may exist anyway; banking again is
+  safe, since `bank_referral` resolves Y by email and looks the enrollment
+  up first.
 - X's company: the event's company id, else X's Attio person by X's email ->
   their company, else the company whose domain is X's (then Y's) email
   domain (read-only). Its id and LinkedIn page are stored on the referral

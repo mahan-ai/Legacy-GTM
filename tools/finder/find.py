@@ -37,6 +37,7 @@ LinkedIn corrections and ICP verdicts to `<date>-<label>-identity.csv`.
 from __future__ import annotations
 
 import argparse
+import collections
 import csv
 import glob
 import json
@@ -372,10 +373,21 @@ def _repair_step(stage, searched: list[Account], identities: dict[str, Identity]
                        detail=after.detail.rsplit('; ', 1)[-1][:300])
     if not repaired:
         return []
-    records, status = _people_source(repaired, stage, clients=clients, config=config,
-                                     budget=budget, suffix=':r', stats=clients.get('treg_stats'))
+    # The repaired page can list people the first pull already returned (the
+    # second pull starts its own dedupe map): those go downstream once, or the
+    # label stage sees a row twice and the whole account fails ("label: row
+    # arrived twice", 13 reports over 8 accounts by 2026-10-16).
+    first = {r.ledger_id for r in records}
+    second, status = _people_source(repaired, stage, clients=clients, config=config,
+                                    budget=budget, suffix=':r', stats=clients.get('treg_stats'))
     pull_status.update(status)
-    return records
+    fresh = [r for r in second if r.ledger_id not in first]
+    repeats = collections.Counter(r.account.domain for r in second if r.ledger_id in first)
+    for account in repaired:
+        if repeats.get(account.domain):
+            stage.flag(pulls_mod.pull_row_id(account, keys[0]), 'linkedin:duplicate_profile',
+                       detail=f'{repeats[account.domain]} already returned by the first pull')
+    return fresh
 
 
 def _sources(account: Account, pull_status: dict, site_status: dict,

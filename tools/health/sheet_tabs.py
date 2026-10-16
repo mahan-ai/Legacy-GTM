@@ -346,7 +346,7 @@ def prospecting_cards(h: Helpers) -> tuple[list[dict], str]:
     # 1. conversations against the 100-by-31-Dec goal
     # batch_log writes 0 on days the reply sheet was read and leaves the column blank when the read
     # failed: unknown must show "—" in grey, never a red 0 (review 2026-10-15)
-    known = h.add('conversations known (reply sheet read)', f'COUNT({d.col("conversations")})>0')
+    known = h.add('conversations known (Attio read)', f'COUNT({d.col("conversations")})>0')
     conv = h.add('conversations, all days', f'SUM({d.col("conversations")})')
     start = f'DATE({GOAL_START.year},{GOAL_START.month},{GOAL_START.day})'
     pace = h.add('pace today', f'ROUND({GOAL}*MIN(MAX({today}-{start},0),{GOAL_DAYS})/{GOAL_DAYS},1)')

@@ -29,7 +29,7 @@ verifier are reused by `contact` (C4).
 | 1 | Roster | `roster.py` | account | one Apify `harvestapi~linkedin-company-employees` run (Short mode) per company LinkedIn URL, cap 50 profiles |
 | 2 | Rank | `rank.py` | person | classify via `tools/ingest/enrich.py`, then the same model tail `tools/ingest/llm.py` gives ingest for the titles the tables couldn't answer; build the slice (`function/level[/approach]`), keep a BENCH per account — up to `per_slice_candidates` (3) per function x level and `candidates_per_account` (12) overall, L4 first and regex-classified ahead of model-classified — resolve those picks' URNs to public slugs (`harvestapi~linkedin-profile-scraper`), drop leavers |
 | 3 | Convention | `convention.py` | person | learn the domain's email pattern from Attio's existing verified people or this run's own finds, build a candidate for every ranked name, batch-verify (skipped on a known catch-all domain) |
-| 4 | Finders | `finders.py` | person | pay-on-found waterfall — Findymail, Prospeo, Anymailfinder, Icypeas, Enrow (`finder_order`) — on whoever convention didn't resolve |
+| 4 | Finders | `finders.py` | person | pay-on-found waterfall — Findymail, Prospeo, Anymailfinder (`finder_order`; Icypeas and Enrow out since 2026-10-16) — on whoever convention didn't resolve |
 | 5 | Verify | `verify.py` | person | one true verify pass on every address (`vulnv~email-validator`, $0.002), graded against the domain's catch-all state |
 
 The catch-all state itself is decided in `convention.probe_catch_all`, by
@@ -234,7 +234,11 @@ behaviour exactly.
   no error in it is an answer; a non-2xx, a 2xx body carrying `error: true`,
   an `error` string or an `error_code`, a transport failure or an
   unparseable body is a refusal (credit, quota, limit, plan, subscription
-  words, or 402/423/429) or an error, never `not_found`. Prospeo documents
+  words, or 402/423) or an error, never `not_found`. **A 429 is an error,
+  never a refusal (2026-10-16)**, as is a rate-limit text on any status but
+  402/423: three 429s in a row used to trip the 3-refusal stop and switch a
+  funded vendor off for the run. Full rules: `docs/find-path.md`, "Parallel
+  work and throttling". Prospeo documents
   its errors as HTTP 400 `{"error": true, "error_code": ...}`
   (INSUFFICIENT_CREDITS, INVALID_API_KEY, INVALID_REQUEST, INTERNAL_ERROR;
   429 for its rate limit; prospeo.io/api-docs/bulk-enrich-person, read
@@ -270,7 +274,13 @@ behaviour exactly.
   find was recorded `not_found`: 4 finds in three weeks with 9,976 credits
   untouched. It now reads `email_status` first; a hand test on 3 Findymail
   misses found 1 valid address.
-- **Rungs 4 and 5, Icypeas then Enrow, start a search and poll it**
+- **Icypeas and Enrow are out of `finder_order` since 2026-10-16** (Luka:
+  "Okay go"; 2 sendable emails in 1,216 lookups over 4 rounds). Their
+  adapters, config blocks and prices stay; restoring them is the one
+  `finder_order` line in `config.json` and `config.py`. As rungs 4 and 5
+  they behave as below, one search at a time whatever `max_concurrent`
+  says.
+- **Icypeas and Enrow start a search and poll it**
   (2026-10-08, `PollingFinder`). Icypeas: `POST /email-search`, then
   `POST /bulk-single-searchs/read`, key bare in `Authorization`. Enrow:
   `POST /email/find/single`, then `GET ...?id=`, key in `x-api-key` (a

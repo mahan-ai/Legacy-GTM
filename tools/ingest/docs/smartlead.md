@@ -286,6 +286,18 @@ load-bearing facts for anyone editing this module:
   `instantly_leads_cleanup`'s arithmetic read the same keys on either
   provider. `lead_cap` is sized to the Pro plan (`SMARTLEAD_LEAD_CAP =
   30_000`, `SMARTLEAD_LEAD_CAP` env override, `<= 0` means no ceiling).
+- **One analytics scan per dispatch run (2026-10-16).** `analytics()` is
+  1 + one GET per campaign (59 campaigns on 2026-10-12). Dispatch reads it
+  once, for the lead cap. `reports_invitations = False` tells dispatch's
+  end-of-run invitations count to skip this provider (an email provider
+  sends no invitations, and `analytics_row` carries no such field); True
+  restores the second scan.
+- **Run-report facts (2026-10-16, contract C2).** `throttled` counts the
+  429s `_request` retried and then got through (a call that still failed
+  raised and is not counted). `ratelimit_min_remaining` is the lowest
+  `x-ratelimit-remaining` any response carried (our key's header says 200
+  a minute), None until one did. Dispatch copies both into its report per
+  provider name (`docs/dispatch.md`, "Fewer calls per batch").
 - **`normalise_event` never produces `campaign_completed`** — Smartlead
   publishes no such event (design §2.6); the deterministic sweep is WP14's
   `sweep_completed.py`. And **`FIRST_EMAIL_SENT` is refused in code, not

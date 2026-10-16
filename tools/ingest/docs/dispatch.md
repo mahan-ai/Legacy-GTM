@@ -443,6 +443,90 @@ else sweep order) proceed; the rest stop `dispatch:pilot_cap` with no write, so
 the next run picks them up untouched. Fixtures: `python3 -m
 tools.ingest.test_dispatch_cap` (kept out of the 4,700-line `test_ingest.py`).
 
+### Fewer calls per batch (speed-up, 2026-10-16)
+
+**Why.** Dispatch took 57 of cursor-oct15a's 236 minutes on the slowest
+batch: 16 runs, 12 of them dry runs, and every run loaded the whole
+3,498-person queue (90-100 s a run, 25 min in all). The push itself was
+4.7 min (`context/research/cursor-round-analysis-2026-10-16.md`). Smartlead
+and Attio get fewer calls, never more parallel ones
+(`context/research/parallelization-plan-2026-10-16.md`). Luka's go:
+2026-10-16, "Go". Commit `2175ed94`.
+
+**`--scope batch|queue`** (`execute(scope=...)`, `dispatch.SCOPES`).
+- `batch`, the default: the queue's entry rows are read as always (one
+  request per 500 entries, `_queue_entries`), and every entry still arrives
+  at the `dispatch` stage. Only the routing's `people` and their companies
+  are loaded (`_load_queued`). Everyone else stops `dispatch:not_in_batch`
+  off their entry row, never read.
+- Routes, holds and pushes are the same as the full read. One report
+  difference: a deleted record queued for another batch counts as
+  `not_in_batch`, not `dispatch:ghost_entry`, because it is never read.
+- `queue`: the full read, the pre-2026-10-16 behaviour and the off switch.
+  `--scope queue`, or `DISPATCH_SCOPE=queue` in the environment, which also
+  reaches `dispatch.sh` and `round_dispatch.py` (they call dispatch without
+  the flag).
+- A routing with no `people` key has no batch to scope to and always reads
+  the whole queue. The report's `scope` says which read ran.
+- Tests: `python3 -m tools.ingest.test_dispatch_scope`.
+
+**One dry run per batch** (`context/process/workflows/batch/dispatch.sh`,
+both batch systems).
+- The dry run before an apply never gated anything: the apply's own
+  pre-flight runs every check before every push either way.
+- `DRY_ONLY=1 dispatch.sh` writes the gate's dry run
+  (`<date>-<batch>-dispatch-dry-check*.json`). When a batch has one from the
+  last 60 minutes, the apply reuses it and goes straight on (prints
+  `one dry run per batch, the gate's: <file>`). Without one, a dry run runs
+  first, as before.
+- The Cursor round (`round_dispatch.py`): `--apply` per batch is
+  approve_drafts, then the gate (`DRY_ONLY=1`, checked in code), then
+  `dispatch.sh`. The gate runs right before that batch's push, so a failing
+  gate stops that batch and every later one; the earlier batches already
+  went. The dry preview no longer runs the gate, only approve_drafts.
+- `DISPATCH_ONE_DRY_RUN=0` restores the old three dry runs (the preview's
+  gate, the apply's gate, dispatch.sh's own).
+- Tests: `python3 context/process/workflows/batch/test_dispatch_sh.py`.
+
+**An enrollment create is never sent twice** (`_enroll_and_push`,
+`_enrollment_made`). `Attio.create` raises `AttioCreateUnconfirmed` after a
+5xx or no answer (`tools/ingest/CLAUDE.md`, "Things that will bite you
+again"): Attio may have made the row, and a second POST could make a
+duplicate enrollment. Dispatch then makes one read of the person's
+enrollments for a row with this `campaign_name`, `provider`, `channel`,
+today's `enrolled_date` and `outcome` Active.
+- Found: the push goes ahead against it, and a push failure rolls it back
+  as usual.
+- Not found (or the read fails): the create's own error is raised again.
+  The row stops `push:failed` with that error, nothing is pushed, and the
+  person stays in the queue.
+- Tests: `python3 -m tools.ingest.test_enroll_unconfirmed`.
+
+**Smartlead's analytics are read once a run.** `preflight.fetch_lead_cap`
+reads them for the lead cap (1 + one GET per campaign: 59 campaigns on
+2026-10-12). The end-of-run invitations count skips an email provider that
+says it has none (`SmartleadProvider.reports_invitations = False`) and notes
+`smartlead: email provider, no invitations count (not read)`. True restores
+the second scan.
+
+**Vendor pressure in the report** (contract C2). The run report carries:
+- `throttled`: `{provider name: 429s retried and then got through}`
+  (`SmartleadProvider.throttled`; a call that still failed raised and is not
+  counted).
+- `ratelimit_min_remaining`: `{provider name: the lowest
+  x-ratelimit-remaining any response carried}`. Our Smartlead key's header
+  says 200 a minute; the plan's canary pass mark is 80 or more left.
+- A provider that keeps no such count (test doubles, the LinkedIn engine
+  today) is absent: absent = 0 / not measured.
+- Tests: `python3 -m tools.ingest.test_smartlead_rate`.
+
+**Measured.** cursor-oct15a (before): 16 dispatch runs, 52.8 min, push 279 s.
+
+MEASURED RESULTS (to be filled after loop-oct16-b32 dispatches):
+- dispatch runs per batch (dry + apply), minutes, push seconds:
+- `scope`, `not_in_batch`, `throttled`, `ratelimit_min_remaining.smartlead`:
+- enrollments vs pushes (Attio), any `AttioCreateUnconfirmed`:
+
 **Pre-flight runs inside every execute**, dry run and apply alike. Campaign
 checks (exists, Active/Paused, step delays, BCC, named senders, copy) and lead
 checks (verified email, single first name, up to `account_state.ACCOUNT_CAP`
@@ -550,10 +634,13 @@ Reads scale with the work, not with the CRM:
 
 - **Dispatch** reads the queue entries, then the queued people and their
   companies by id in `$or` batches of 100 (`attio.by_ids`; `record_id $in`
-  is rejected at 200 values, `$or` is not). Enrollment history is read
+  is rejected at 200 values, `$or` is not). Since 2026-10-16 (`--scope
+  batch`, the default) only the batch's own `people` are read by id; the
+  rest of the queue is decided off its entry rows. Enrollment history is read
   for the *routed* people only, filtered server-side on the person reference
-  (`attio.referencing`). `execute` on a ~2,800-person queue is about a minute
-  instead of ten. Nothing walks the whole people or companies object.
+  (`attio.referencing`). `execute` on a ~2,800-person queue was about a
+  minute instead of ten with the whole-queue read. Nothing walks the whole
+  people or companies object.
 - **Ingest** indexes the CRM (`Resolver.preload`) only from
   `PRELOAD_THRESHOLD` rows (200, in `resolve.py`); under that, every row
   resolves on the live query paths, same results. `--no-preload` still

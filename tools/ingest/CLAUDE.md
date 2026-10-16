@@ -67,7 +67,7 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `resolve.py` | 2 | Match cascade — **one resolver, two callers** (CSV + n8n webhooks). Adds the name + company tier, only for finder rows without an email |
 | `screen.py` | 4 | Eligibility. Suppressed people are still written and enriched |
 | `account_state.py` | 4 | Shared account state machine — Available/In sequence/Engaged/Cooling/Exhausted/Blocked, imported by `screen.py` and by `tools/planner`; pure, no network |
-| `write.py` | 5 | Company first, merge-safe, fills blanks only unless `--overwrite`. Bank rows: persona set on first banking, `found_via` merged, `bench = true`, emails never touched |
+| `write.py` | 5 | Company first, merge-safe, fills blanks only unless `--overwrite`; each company saved once per run (`plan_company_writes`). Bank rows: persona set on first banking, `found_via` merged, `bench = true`, emails never touched |
 | `queue.py` | 6 | Campaign queue list. A bank row is queued only when its record already holds a Verified or Catch-all email. `Queue.enqueue(record_id)` is the public way other tools add a person |
 | `bank.py` | 7 | The `stamp` station: reads the finder's accounts file and writes `companies.people_found_at = today` and `people_found` (the count) for every searched account, zero-people accounts included |
 | `llm.py` | 3 | The model tail, via OpenRouter. Optional by construction |
@@ -76,7 +76,7 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `review.py` | — | R4/R7: renders each personalized pick's email (subject + step-1 body, variables filled) into the person's `review_email`, writes its variables to `send_vars` and `hook_status = draft` when the text changed, for Luka's "To approve" view; also holds dispatch's approval gate (`push_hold`). `render ROUTING.json [--apply] [--label L]`, dry by default; its own ledger stage `review` (`reasons.REVIEW_REASONS`). See "Research facts and approval" below |
 | `instantly_setup.py` | — | Configures the ten PM-lane campaigns and assigns the one shared mailbox pool. Never touches status |
 | `instantly_leads_cleanup.py` | — | Exports non-PM Completed/Paused campaigns to `context/research/data/instantly-exports/`, then optionally deletes those leads to free workspace slots. Instantly-only by design (the workspace lead cap it worked around does not exist on Smartlead's plan) |
-| `attio.py` | — | The only module that talks to Attio |
+| `attio.py` | — | The only module that talks to Attio. Retries 429/5xx (Retry-After as seconds or an HTTP date, plus jitter, cap 60 s); never re-sends a record create after a 5xx or no answer (`AttioCreateUnconfirmed`); counts retried 429s (`throttled`) |
 | `bench_models.py` | — | Scores a candidate model against ground truth before you trust it |
 | `schema.py` | — | Attio attribute + option management. Create-only: never deletes, renames or archives. `check` reads, `apply --apply` creates, `backfill-slice` stamps the slice |
 | `smartlead.py` | — | `SmartleadProvider`, the whole `SendingProvider` surface against `https://server.smartlead.ai/api/v1`, plus the `--smoke` CLI that round-trips the open API questions. Auth is a QUERY PARAMETER |
@@ -253,6 +253,18 @@ python3 -m tools.ingest.review render routing.json --apply  # writes send_vars /
 - **`--max-push N` caps the push stage only;** the rest stop `dispatch:pilot_cap`, untouched for next run.
 - **`--scope batch` is the default** (2026-10-16): only the routing's `people` are loaded; the rest of the queue
   stops `dispatch:not_in_batch` off its entry rows. `--scope queue` or `DISPATCH_SCOPE=queue` = the full read.
+  A routing with no `people` key always reads the whole queue. The report's `scope` says which read ran.
+- **One dry run per batch** in both batch systems (`context/process/workflows/batch/dispatch.sh`): a
+  `DRY_ONLY=1` gate report from the last 60 minutes is reused and the apply goes straight on; the apply's own
+  pre-flight still checks everyone before every push. `DISPATCH_ONE_DRY_RUN=0` = always dry-run first (old).
+  The Cursor round runs the gate per batch right before that batch's push: a failing gate stops that batch and
+  every later one; earlier batches already went.
+- **An enrollment create that got a 5xx or no answer is re-read, never re-sent** (`_enrollment_made`): the
+  person's enrollments are read for a row with the same campaign, provider, channel, today's date and Active.
+  Found = push against it. Not found = `push:failed` with the create's error, no push, the person stays queued.
+- The dispatch report carries `throttled` and `ratelimit_min_remaining` per provider (absent = 0 / not
+  measured). Smartlead's analytics are read once a run, for the lead cap: the end-of-run invitations count skips
+  an email provider (`SmartleadProvider.reports_invitations = False`).
 - Pre-flight runs inside every execute. A failing campaign gets nobody and is routed around; a draft is pushed
   then activated, never before, and dispatch never activates.
 - Up to 4 people per company per run (minus those already active), never two whose slices collide.
@@ -292,9 +304,18 @@ Full text: `docs/people-bank.md` (Attio and pipeline), `docs/dispatch.md` (dispa
 - `bench = False` is never written. Account state comes from recency, never from `outcome`.
 - `Attio._request` has no dry-run guard: a direct write (`POST /tasks`) must check `attio.dry_run` itself.
 - **A record create is never re-sent after a 5xx or no answer** (2026-10-16): `Attio.create` raises
-  `AttioCreateUnconfirmed` (an `AttioError`); only a 429 retries it. Re-read before trying again (dispatch does).
+  `AttioCreateUnconfirmed` (an `AttioError`, so every `except AttioError` still catches it); only a 429 retries
+  it. Only `POST /objects/{obj}/records` counts as a create; every other POST (queries, list entries, tasks)
+  keeps its retries. Re-read before trying again (dispatch does). A second POST can make a second record, e.g.
+  a duplicate enrollment.
+- **A 429's Retry-After is read as seconds or an HTTP date**, plus a random 0 to (1 s + a quarter of the
+  Retry-After) so parallel batches don't return on the same tick, capped at 60 s. `ATTIO_RETRIES` (5) and
+  `ATTIO_MAX_WAIT_S` (30) set the budget. The bank and identity run reports carry `throttled: {attio: n}`.
+- **The prod Lambdas still run the old `attio.py`** (create re-sent after a 5xx, Retry-After seconds only) until
+  their next deploy, which gtm-hub-78 owns. Never deploy `gtm-ingest` / `gtm-reply-agent` from a batch session.
 - The bank saves each company once per run (`Writer.plan_company_writes`); `DEDUPE_COMPANY_WRITES=0` restores
-  one write per row.
+  one write per row. The run report's `company_writes` block counts `created`/`updated`/`unchanged` once per
+  company and `repeated` for the rows that found their company already saved.
 - `deploy.sh` replaces the Lambda's whole environment: a var survives a deploy only if `$ENVVARS` lists it.
 
 ## Webhooks, event ingress and the completion sweep

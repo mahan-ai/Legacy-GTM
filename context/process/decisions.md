@@ -742,3 +742,69 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - Written into `.claude/skills/outreach-hooks/SKILL.md` (the one copy both systems read, now that
   the research prompts point at the repo skills, not `~/.claude/skills`), v5's `HOOK_RULES`, and
   `.cursor/agents/batch-hook-writer.md` / `batch-hook-judge.md`.
+
+## 2026-10-15 — Cursor rounds on par with Claude Code batches; batch stages in the Batches tab (Luka)
+- Luka: "make sure the cursor agents can run on par". Built in `a985907e`:
+  - **Coexistence:** one round at a time across both systems, checked on the Batches tab.
+    `pick.py` pushes its picks to main right away, as `round.py` does. One dispatch at a time.
+  - **One source for copy rules:** the repo's `.claude/skills`, read by every prompt (never
+    `~/.claude`).
+  - **Cursor preflight, report and approval:**
+    - The preflight reads Apify's `maxConcurrentActorJobs` and checks P before any spend.
+    - The 4 hard rule-breakers are rejected in code, like the Claude side.
+    - One approval parser serves both systems.
+  - **Repo rules for Cursor:** `AGENTS.md`.
+  - **Retiring a dead batch:** list it in `context/process/workflows/batch/archived-batches.json`
+    (batch → why) and commit. The next sync drops it on every machine.
+- Batch stages (`efa24c84`, Luka 2026-10-15):
+  - Status reads Picking accounts / Finding people / Saving to CRM / Finding emails & research /
+    Writing emails / Waiting for you / Sending / Sent.
+  - Stalled means no new evidence for 3 h, and never applies while a batch waits on Luka.
+    Failed is the other end state.
+  - A new Progress column shows where the batch is, e.g. "12 of 25 accounts".
+  - Every step on both systems syncs the tab (`batch_log.py`).
+
+## 2026-10-15 — Prospecting dashboard live (Luka)
+- Luka: "3 tabs, with prospecting being the main tab ... then money then deliverability. 3
+  separate dashboards"; "leverage all the data in our batches sheet ... no direct queries or
+  cloud jobs".
+- Live as the first tab of the planner sheet (`tools/health/sheet_tabs.py prospecting --apply`).
+  It has six cards over the hidden Daily tab, which `batch_log.py` writes.
+- Since 2026-10-16 (`6fa707ac`), conversations come from Attio with the north star's own
+  definition: 9, where the reply sheet gave 7.
+- Money and Deliverability are not built. Plan and open questions:
+  `context/process/17-gtm-health-dashboard.md`.
+
+## 2026-10-16 — Small open items (Luka: "fix all small open items")
+- Health joins the sensitive-hooks rule. Never build a hook or opener on religion, family,
+  health or age (entry of 2026-10-15 above).
+- 3 dead test batches archived off the Batches tab: `loop-oct10t-b1`, `cursor-oct13r-b1`,
+  `cursor-oct13r3-b3` (`archived-batches.json`, `142d8494`).
+
+## 2026-10-16 — Process optimisation means the agent process (Luka)
+- Scope, as recorded in `context/research/cursor-round-analysis-2026-10-16.md`: optimisation
+  covers the agent process only.
+- Email capacity and the prospecting plan are Luka's. Agents don't change them under "speed up
+  the batches".
+
+## 2026-10-16 — Batch speed-up, both systems (Luka: "Go")
+- Built in `2175ed94` from `context/research/parallelization-plan-2026-10-16.md`. The full record
+  is `context/process/18-batch-speedup.md`: every change, its off switch and old value, and the
+  live tests.
+- **The rule:** run in parallel only where the vendor's documented limit leaves room. Attio and
+  Smartlead get fewer calls, never more.
+- **Spend guard** (`tools/finder/spend_guard.py`):
+  - Apify under $10 left this cycle refuses a round.
+  - Findymail without capacity only warns (Luka 2026-10-16: "as long as it works").
+
+## 2026-10-16 — Icypeas and Enrow out of the email waterfall (Luka: "Okay go")
+- `finder_order` is now Findymail, Prospeo, Anymailfinder (`tools/finder/config.json`,
+  `config.py`).
+- Why: 1,216 lookups over 4 rounds found 2 sendable emails, and they were the slowest rungs.
+- Restore: add `"icypeas", "enrow"` back at the end of `finder_order`. Their config blocks stay.
+- Cancelling their renewals is Luka's (plan Phase 0).
+
+## 2026-10-16 — Auto-approval is not a standing rule (Luka: "not yet")
+- Every round still needs Luka's approval line before dispatch, in both systems
+  (`approve_drafts.py` / `round.py dispatch --approval`).
+- Agents don't approve a round on his behalf.

@@ -454,6 +454,13 @@ Proven against the real code in `test_ledger_finder_stations` (rows 6, 10, 11).
    write endpoint (`/attributes/{attr}/values` is GET only)
 3. Stamp `source`, `source_batch` (e.g. `ampleleads-2026-08-05-propmgmt`), `imported_at`
 4. Idempotent — re-running the same file updates, never duplicates
+5. **Each company is saved once per run** (2026-10-16). `Writer.plan_company_writes`
+   merges a company's values over all its rows before Pass 2 writes; its first row
+   writes them, the rest skip (`companies_repeated`). Off: `DEDUPE_COMPANY_WRITES=0`.
+   Full rules and the measurement: `docs/people-bank.md`
+6. **A record create is never re-sent after a 5xx or no answer** (2026-10-16): Attio
+   may have made it, so `attio.py` raises `AttioCreateUnconfirmed` and the caller
+   re-reads. Only a 429 retries a create
 
 ### Catch-all, convention, and the bench flag — built 2026-09-14
 

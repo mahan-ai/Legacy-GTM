@@ -2,7 +2,8 @@
 
 **Status:**
 - Design approved by Luka on 2026-10-15 (card layout, "approved").
-- Prospecting is being built.
+- Prospecting is live, built 2026-10-15 by `tools/health/sheet_tabs.py`. It is the planner
+  sheet's first tab and replaced its mock. Conversations come from Attio since 2026-10-16.
 - Money and Deliverability come after it.
 
 **Approach:** Google Sheets plus a cloud job. There are three dashboards in the planner sheet, in

@@ -83,6 +83,12 @@ approval switch; there is no `review_status`.
     what-if placeholder id, a failed read, or no step-1 copy),
     `review:not_personalized`, `review:failed` (an Attio read or write
     raised; counted nowhere else).
+- **Approval is Luka's, batch by batch.** `hook_status = approved` is set
+  only on his approval message (both batch systems check it with one
+  parser, `refuse_approval` in
+  `context/process/workflows/batch-cursor/round_dispatch.py`, which
+  `context/process/workflows/batch/approve_drafts.py --approval` loads).
+  Auto-approval is not a standing rule (Luka, 2026-10-16: "not yet").
 - **Run order in the loop:** `review render --apply` on the day's routing
   file, then `dispatch execute`. A pick drafted today goes out on a later
   run once Luka approves it in Attio, as long as its `send_vars` have not

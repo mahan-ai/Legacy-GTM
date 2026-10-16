@@ -18,8 +18,9 @@ messages and from files on `main` — never from memory.
 
   Also never launch while a Cursor round agent you started has not yet ended on
   `WAITING FOR APPROVAL`, `DISPATCHED` or `STOPPED`. Dead batches that never sent are retired in
-  `context/process/workflows/batch/archived-batches.json` and leave the tab (the 10-13/10-15
-  leftover test batches are there). The full rule is
+  `context/process/workflows/batch/archived-batches.json` and leave the tab (the 10-10 and 10-13
+  leftover test batches, archived 2026-10-16 on Luka's "fix all small open items", and the
+  10-15 batch whose pick never ran). The full rule is
   `context/process/batch-runbook.md`, "Before the round" step 2.
 - **No second round the same day without Luka's explicit go.** Real email sending
   capacity is the ceiling, and follow-ups use it too: read it in the newest dispatch
@@ -36,6 +37,10 @@ messages and from files on `main` — never from memory.
   kill switch and live campaigns, but it cannot read the engine's `dryRun` flag. Before
   launching, the laptop or box Claude Code session confirms `control:status` shows
   `dryRun: false`, `paused: false` (runbook "Before the round" step 5). On 10-15 it did.
+- **Money is checked by the round, not by you.** Its first step (the spend guard,
+  `tools/finder/spend_guard.py`) refuses to start when Apify has under $10 left of its
+  monthly cap, before anything is paid. Findymail with no capacity is only a warning: the
+  email lookups skip it. See §7 for what a refusal looks like.
 - **Before you list anything as "needs your call" for Luka**, check whether it is
   already decided or fixed: `git log`, `context/process/decisions.md` and
   `context/process/loop-ledger.md`.
@@ -77,7 +82,8 @@ You are woken automatically when the agent's turn ends — you never poll it.
 Send Luka, from the agent's reply, in this order, word for word (never summarised):
 
 1. any vendor-health red lines (a paid vendor with zero finds, refusals or errors) at the
-   very top
+   very top, with any `Spend guard:` note under them (for example Findymail with no
+   capacity)
 2. the **Hold these before approving** block: the four hard rule-breakers are already
    rejected in Attio by the round's code (it says which, and any it could not reject); the
    research flags and output-check hits it lists are for Luka to hold before he approves
@@ -91,7 +97,8 @@ If the agent's reply is missing one of these, take it from the round report on `
 
 ## 5. Relaying Luka's approval
 
-Never approve on his behalf. Never paraphrase. When Luka approves, send this exact
+Never approve on his behalf. Never paraphrase. Auto-approval is not a standing rule (Luka
+2026-10-16: "not yet"): every round waits for his own words. When Luka approves, send this exact
 follow-up to the **same** agent (or the agent that replaced it), with his words quoted
 verbatim:
 
@@ -122,6 +129,17 @@ try to run it yourself.
 
 Report the agent's error to Luka verbatim. Don't try to fix it yourself.
 
+A dispatch gate that fails also ends in `STOPPED`. Since 2026-10-16 each batch's gate runs
+once, right before that batch's push. A failed gate stops that batch and every later one,
+and the earlier ones have already gone out. So tell Luka which batches went (with their
+pushed/held counts) and which did not, as the agent's reply has it.
+
+A spend-guard stop (`SPEND GUARD REFUSES: Apify has $... left of this cycle's cap`, or
+`find.sh did not start, the spend guard refused`) searched nothing. The fix is Luka's:
+raise the Apify cap at console.apify.com, or wait for the reset date the line names. Once
+he says it is done, send the same agent his words verbatim, followed by:
+`Run round.py retry prepare, then round.py next and follow its NEXT line.`
+
 ## Status, any time Luka asks
 
 Never poll for this proactively. When Luka asks for status, read it from any of:
@@ -151,8 +169,6 @@ In the Cursor agent's Secrets, as environment variables:
 - `FINDYMAIL_API_KEY`
 - `PROSPEO_API_KEY`
 - `ANYMAILFINDER_API_KEY`
-- `ICYPEAS_API_KEY`
-- `ENROW_API_KEY`
 - `EXA_API_KEY`
 - `SMARTLEAD_API_KEY`
 - `GSHEETS_CLIENT_ID`
@@ -163,3 +179,5 @@ In the Cursor agent's Secrets, as environment variables:
 
 (`SENDING_PROVIDER` and `OPENROUTER_MODEL` are settings, not secrets — `batch.py`
 defaults them; no need to set them as Secrets.)
+(`ICYPEAS_API_KEY` and `ENROW_API_KEY` are no longer needed: the email lookups stopped
+calling Icypeas and Enrow on 2026-10-16. Leaving them set does no harm.)

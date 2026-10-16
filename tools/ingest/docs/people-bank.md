@@ -82,6 +82,32 @@ reached the resolver would be created twice.
   `written`, `skipped` by reason: `record_has_email`, `record_graded`,
   `owned_by_other`). Test: `test_bank.test_site_email_banked_unverified`.
 
+**Each company is saved once per run (2026-10-16, `write.py`).** Twenty
+people at one company used to mean twenty PUTs of the same company values,
+because every row compared against the record as it was read before the
+run: cursor-oct15a's bank made 872 company updates for 94 companies (the
+round's bank step took 26.2 min). Now:
+- `Writer.plan_company_writes(batch)` runs between Pass 1 (resolve) and
+  Pass 2 (write) in `run.py`. It merges each company's values over all its
+  rows, in row order. Fill-blank keeps the first row's value for a field
+  (the next row would have found it filled); `--overwrite` keeps the last.
+- The company's first row writes them all, once. Later rows skip the write
+  (`companies_repeated`), or write only a field no earlier row carried.
+- A company the run creates is created once; its other rows link to it.
+- A failed write is not marked done, so the company's next row tries again.
+- `learn_domains`: all the domains learned for one company go in one merge.
+  Before, a second learned domain replaced the first (`domains` is a
+  multiselect and `merge` replaces it whole).
+- Off switch: `DEDUPE_COMPANY_WRITES=0` (also false/off/no), or
+  `Writer(dedupe_company_writes=False)`: one write per row, as before.
+- The CLI line reads `companies N created, N updated, N unchanged, N rows at
+  a company already saved this run`. The run report's `company_writes` block
+  carries `created`, `updated`, `unchanged` (once per company), `repeated`
+  and `once_per_run`, and `throttled: {attio: n}` (429s retried).
+- Measured 2026-10-16, loop-oct16-b32 (24 accounts banked): 24 company
+  updates, 207 repeat saves skipped, 0 Attio 429s, bank step 10.2 min (report window).
+- Tests: `python3 -m tools.ingest.test_bank_attio`.
+
 **Queueing.** A bank row joins the Campaign queue only when the matched
 record already holds a Verified or Catch-all email (`write.record_sendable`).
 Everyone else stops `queue:bench_no_verified_email` and waits in the bank for
@@ -211,8 +237,13 @@ raced held back, unclear / retry / unverified write no verdict).
 The step after the planner. It reads the planner's `contact.json` picks and,
 for each pick that needs contact data, tries the company's email convention
 (learned with `convention.py` when absent), then the finder waterfall in
-`config.json` order, then the vulnv verifier with the garbage-address
-catch-all control. Every pick ends in exactly one outcome:
+`config.json` order (`finder_order`: Findymail, Prospeo, Anymailfinder
+since 2026-10-16; Findymail and Anymailfinder 8 lookups in flight, Prospeo
+one bulk call of up to 50), then the vulnv verifier with the garbage-address
+catch-all control. A vendor's 429 is an error that moves the person to the
+next vendor, never a credits refusal; the report's `throttled` counts the
+429s retried and got past. Full rules: `tools/finder/docs/find-path.md`,
+"Parallel work and throttling". Every pick ends in exactly one outcome:
 
 | Outcome | What `--apply` writes to the person |
 |---|---|
@@ -331,6 +362,23 @@ Moved verbatim from the "Things that will bite you again" section of `tools/inge
   field you omit. Cost us data twice. `attio.py` exposes three named methods so
   the difference can't be forgotten: `merge()` (PUT by id — safe default),
   `append_multiselect()` (PATCH — appends, and cannot un-append), `create()`.
+- **A record create is never re-sent after a 5xx or no answer
+  (2026-10-16).** `Attio._request` sends `POST /objects/{obj}/records`
+  again only after a 429 (Attio refused it, nothing was made). After a 5xx,
+  a timeout or a dropped connection Attio may have made the record, so it
+  raises `AttioCreateUnconfirmed` (a subclass of `AttioError`) instead: a
+  second POST can make a second record. The caller re-reads before trying
+  again (dispatch: `docs/dispatch.md`, "Fewer calls per batch"). Every
+  other request keeps the 429/5xx retries.
+- **Retry-After is read in both HTTP forms** (delay-seconds or an
+  HTTP-date; Attio's docs don't say which it sends and a test can't provoke
+  one). A date in the past is 0. The wait adds a random 0 to (1 s + a
+  quarter of the Retry-After) so parallel batches don't come back on the
+  same tick, capped at 60 s. The client counts the 429s it retried (`Attio.throttled`),
+  which the bank and identity run reports carry as `throttled: {attio: n}`.
+- **The prod Lambdas (`gtm-ingest`, `gtm-reply-agent`) run the `attio.py`
+  of their last deploy**, so the two rules above reach them only at the
+  next deploy, which gtm-hub-78 owns.
 - **Don't trust `csv.Sniffer`.** It returned `doublequote=False` on a real
   Ample Leads export, shredding quoted description fields: 2,000 rows parsed as
   2,374, columns slid sideways, 108 emails arrived as English words. We sniff

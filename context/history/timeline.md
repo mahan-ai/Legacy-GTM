@@ -3,7 +3,8 @@
 Everything that happened, consolidated from the session logs into one
 chronological account. Sections 1–8 were written 2026-08-31 and describe the
 state on that day. **Section 9 carries the story forward through September**;
-where the two disagree, September wins.
+where the two disagree, September wins. **10-15 and 10-16 are at the end**
+(09-17 → 10-14 is not consolidated here yet; its sources are listed there).
 
 **The whole thing in six lines:**
 
@@ -577,3 +578,93 @@ Dataset of record: `research/data/tam-maps-tranche1-2026-09-09.csv`.
   cohort follows. `dispatch --max-push 10` and a matching `daily-loop.js`
   argument were added, 5 cap tests (`b1dfd4b`), plus a step-by-step pilot
   runbook (`70bceee`).
+
+## 09-17 → 10-14 · Not consolidated here yet
+
+The record for these weeks lives in its sources:
+- `context/process/decisions.md`: every Luka ruling, dated.
+- `context/history/changes-2026-10-08-09.md`, `audit-2026-10-10.md`,
+  `bug-sweep-2026-10-09.md`, `outbound-kpis.md` and `batch-index.jsonl`.
+- The tool build histories in this folder.
+- `git log --since=2026-09-17 --until=2026-10-15`.
+
+## 10-15 · The Batches tab, a dashboard, and Cursor brought level with Claude Code
+
+- **Batches tab live** in the planner sheet (`d05ecccc`, then `cfc8c72e`, `386d1772` and
+  `4a3177d2`):
+  - one row per batch per send day, and every E cell is now a SUMIFS over it
+  - it went live at about 11:50 with 50 rows; 492 E cells switched to formulas
+  - `verify` found 0 mismatches against Attio for 10-01..10-15
+  - Nobody writes an E value again (decisions.md 2026-10-15).
+- **Round 2 of loop-oct14b dispatched 79** (b30 38 on 10-14, b29 41 on 10-15; `0bc84d98`).
+- **Reply playbooks** (`36d54115`, `3df0208c`):
+  - A far-later reply that shows interest gets one push for the first step now (Luka on Tonya
+    Tiedemann: "there is interest! dont just back down!").
+  - On the podcast lane, that push is free value plus a humble ask, with no times.
+- **Prospecting dashboard live** (`2e73cac0`): six cards over a hidden Daily tab that
+  `batch_log.py` writes. `pick.py` now writes a pool json. Bugs in the Batches data were fixed the
+  same day:
+  - People found double-counted
+  - Not sent missed "(cont.)" days
+  - finder spend was missing
+- **The morning digest stays live** (`aaa1ecd5`): each resolved draft strikes its line off (Luka:
+  "these drafts waiting need to get updated when they are resolved").
+- **Batch stages** (`efa24c84`): Status follows each step (Picking accounts … Sent, plus Stalled
+  and Failed), with a Progress column. Both systems sync it at every step.
+  `contact_driver.py` moved into the repo.
+- **Cursor parity** (`a985907e`, Luka: "make sure the cursor agents can run on par"):
+  - one round at a time across both systems
+  - one copy-rule source (the repo's `.claude/skills`)
+  - the Cursor preflight now really reads Apify's concurrency
+  - rule-breakers are rejected in code
+  - one approval parser
+  - `AGENTS.md`, and `archived-batches.json`
+- **LinkedIn:** the three Draft engine campaigns were activated on Luka's word ("activate the
+  linkedin campaigns").
+- **Round cursor-oct15a:** 4 batches, 165 people sent (50/37/32/46). It took **3h56**: about 70%
+  was code waiting on vendors, 22% AI, and 4.7 min the actual sending.
+
+## 10-16 · Why the round took 4 hours, and the speed-up that answers it
+
+- **Small items** (`142d8494`, Luka: "fix all small open items"):
+  - health joins the sensitive-hooks rule
+  - 3 dead test batches archived off the Batches tab
+- **Reply text** (`31819e94`): when Smartlead's plain-text copy stops early, the alert, Jev and the
+  sheet read the HTML.
+- **Dashboard conversations come from Attio** with the north star's definition: 9, where the
+  reply sheet gave 7 (`6fa707ac`). The Apify zero-finds alarm now compares like with like.
+- **The analysis** (`ff319934`, `context/research/cursor-round-analysis-2026-10-16.md`):
+  - Where cursor-oct15a's 3h56 went: one-at-a-time email lookups (42 min), 16 dispatch runs (57
+    min), the bank saving 94 companies 872 times.
+  - About 67% of an estimated 25.5M tokens went to listings research.
+  - Scope (Luka): the agent process only; email capacity and the prospecting plan are his.
+- **The plan** (`99173ff5`, `context/research/parallelization-plan-2026-10-16.md`):
+  - every vendor's documented limit
+  - one bug first: a 429 was read as "out of credits"
+  - two money gaps: Findymail unfunded; Apify at $36.36 of its $199 cap
+- **The speed-up** (`2175ed94`, Luka: "Go"; Icypeas and Enrow dropped on his "Okay go"). Full
+  record: `context/process/18-batch-speedup.md`.
+  - email lookups 8 at a time, and a 429 is never "out of credits"
+  - people search 16 accounts at once, plus a spend guard
+  - the bank saves each company once
+  - dispatch reads only the batch's people and makes one dry run per batch
+  - Cursor waves are held only by stages with jobs
+  - every report counts `throttled`
+- **Live test 1** (`canary-oct16-b1c1-contact`): email lookups 13 s → 1.7 s per person, 0 hidden
+  429s, 0 Prospeo 400s, $0.23.
+- **Live test 2, Claude Code batch loop-oct16-b32** (`6cb11c6e`, still running at writing):
+  - Find took 4.6 min for 25 accounts, about 12 min per 100 (ESTIMATE) against 24.3.
+  - Bank took 10.2 min, with 24 company updates and 207 repeat saves skipped.
+  - `vastland.com` failed on the old "row arrived twice" finder bug, the 8th account it has hit (13 failed reports since 10-09, its retry included).
+- **"Row arrived twice" fixed, same day** (`tools/finder/find.py` `_repair_step`):
+  - The cause: the LinkedIn page repair's second people pull returned people the first pull had
+    already returned, so one profile reached the label stage twice and the account failed.
+  - Now those repeats are dropped before labelling, and the pull is flagged
+    `linkedin:duplicate_profile` with the count.
+  - vastland.com re-run (`canary-oct16-fix-find-vastland-com`): balanced, 1 person, $0.008 from a
+    cached pull. Finder suites pass.
+  - Also fixed: Cursor's `batch.py check` no longer requires the Icypeas and Enrow keys; v5's own
+    find step passes `--cap-usd 0.60`; the sheet's helper label reads "Attio read".
+- **Pool after the pick:** 1,682 In-ICP accounts, 379 never picked (135 at 51–250, 244 at 11–50;
+  `tools/planner/runs/2026-10-16-loop-oct16-pool.json`).
+- **Auto-approval** is not a standing rule (Luka: "not yet").

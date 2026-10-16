@@ -1,9 +1,35 @@
-## v3 round (one cloud agent, 4 batches) — read this first if you're running a round
+## Current state (2026-10-16) — read this first if you're running a round
 
-`round.py` runs a whole round (4 batches) inside ONE Cursor cloud agent, instead of one
-agent per batch (below). Start with `DESIGN-v3.md` for the why, then:
-- the Cursor agent follows `AGENT-round.md`
-- what Luka pastes to Grok Bot is `prompt-for-grok-round.md`
+**State.**
+- A Cursor round is ONE Cursor cloud agent (Grok 4.7) running 4 batches of 25 accounts.
+  `round.py` is the workflow and the agent only launches the subagent jobs it prints. Grok
+  Bot is the front door.
+- The first live round was cursor-oct15a on 10-15: 236 min from launch to dispatched, 165
+  people sent.
+- On 10-16 the shared tools were sped up for both systems (v3.1). The changes: email
+  lookups 8 at a time over a three-vendor waterfall (Findymail, Prospeo, Anymailfinder),
+  people search 16 accounts at a time, the bank saving each company once, one dispatch dry
+  run per batch, and a spend guard before anything is paid.
+- One live contact test measured email lookups at 1.7 s per person, against 13 s on
+  cursor-oct15a.
+- A Claude Code batch (`loop-oct16-b32`) is the second live test, in progress.
+- A full 4-batch Cursor round is the next one to measure.
+- Each change, its off switch and the numbers are in `DESIGN-v3.md`, "v3.1 speed-up".
+
+**Pointers**
+- why and how: `DESIGN-v3.md` (the v3.1 section covers 2026-10-16)
+- the Cursor agent's procedure: `AGENT-round.md`
+- what Luka pastes to Grok Bot: `prompt-for-grok-round.md`
+- the code: `round.py` (workflow), `batch.py` (one batch's stages, `check`),
+  `round_dispatch.py` (approval, per-batch gate, dispatch, writeback), `round_report.py`
+- offline tests: `python3 context/process/workflows/batch-cursor/test_<name>.py` (round,
+  batch, round_report, find_guard, exa_cli, gsheets_oauth). Nothing is paid
+- the research behind v3.1: `context/research/cursor-round-analysis-2026-10-16.md`,
+  `context/research/parallelization-plan-2026-10-16.md`
+- the Claude Code side, on the same tools: `context/process/batch-runbook.md`
+- dead batches retired from the Batches tab: `../batch/archived-batches.json`
+
+**Round rules in short**
 - dispatch needs Grok's one approval line, `Luka approved round <L>, batches b1,b2,b4: "<his
   words>"`, and `--batches` with exactly that list; anything else is REFUSED
 - a lost VM is relaunched only when Cursor shows the agent terminated; `round.py init` then
@@ -13,6 +39,10 @@ agent per batch (below). Start with `DESIGN-v3.md` for the why, then:
   Never launch while the planner sheet's Batches tab shows a round open on either system
   (`prompt-for-grok-round.md` §1), and never dispatch while the other system is dispatching
 - writeback and the LinkedIn batch (batch 1) both run on the Cursor VM in v3 (`AGENT-round.md`)
+- auto-approval is not a standing rule (Luka 2026-10-16: "not yet"): every round waits for
+  his own words
+- off switches (`FIND_PARALLEL`, `DISPATCH_ONE_DRY_RUN`...) are Luka's to throw, never an
+  agent's
 
 **Everything below this point is the v1 single-batch design: SUPERSEDED, never use it for a
 round.** v1 had each batch pick its own accounts (the 10-13 duplicate picks). Kept for

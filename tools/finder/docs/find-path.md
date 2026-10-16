@@ -2,8 +2,9 @@
 
 Covers: the `find`/`identity`/`contact` overview, full commands, the
 nine-station table and spine, the closed vocabulary, the pre-check
-before a batch picks, `personas.json`'s strategy, the cost model, and
-every find-path gotcha and fixture.
+before a batch picks, `personas.json`'s strategy, the cost model, what
+runs in parallel and how throttling is handled (2026-10-16), and every
+find-path gotcha and fixture.
 Moved verbatim from tools/finder/CLAUDE.md on 2026-10-10; the rules an
 agent needs every turn stay in that file.
 
@@ -73,6 +74,11 @@ python3 -m tools.finder.test_find                                           # CL
 python3 -m tools.finder.test_identity                                       # C8 name/LinkedIn rules, repair, the 36 binned accounts, ICP pre-check
 python3 -m tools.finder.test_identity                                       # C8 name/LinkedIn rules, repair, identity command
 python3 -m tools.finder.test_presence                                       # the LinkedIn presence verdicts (2026-10-08)
+python3 -m tools.finder.spend_guard                                         # before a round: two free balance reads; exit 1 = refuse
+python3 -m tools.finder.test_finders_parallel                               # lookups in flight, input order, the 3-refusal stop, 429s
+python3 -m tools.finder.test_spend_guard                                    # refuse / warn rules, a failed read never refuses
+python3 -m tools.finder.test_apify_throttle                                 # Apify 429 + capacity-refusal retries and their count
+python3 -m tools.finder.test_throttle_reports                               # the `throttled` block in find and contact reports
 ```
 
 - **Accounts file.** `.txt` / `.tsv`: one account a line, a domain and/or an
@@ -310,7 +316,7 @@ rounded up) before launching it, then charges what Apify billed (or the
 start fee plus the item-count floor when it reported nothing). A pull that
 returns more people than expected still completes, so `--cap-usd` is a
 soft cap; the hard one is each run's `maxTotalChargeUsd` (what is left of
-the budget). M's worst case is $0.52 (200 profiles + the fee): at find.sh's
+the budget). M's worst case is $0.52 (200 profiles + the fee): at the old
 `--cap-usd 0.50` a 200-person firm reaches the ceiling first (at about 192),
 and the row flags `linkedin:capped` with the reason. A run counts as at its
 ceiling when one more profile would not have fit (`run.usd` + $0.0025 >
@@ -339,6 +345,154 @@ the cache out of every `*-<B>-find-<slug>*.json` report glob of both batch
 systems (the legacy `*-pulls.json` name is still read). Changing `active`
 or a pull's filters changes the filter hash, so the old entries simply stop
 matching. `cache_ttl_days` 0 turns the cache off (nothing read or written).
+
+
+### Parallel work and throttling (2026-10-16)
+
+**Why.** Round cursor-oct15a took 3h56. About 70% of it was our code waiting
+on vendors one call at a time, 22% AI (`context/research/cursor-round-analysis-2026-10-16.md`).
+On the slowest batch: email lookups 42 min, find 24.3 min for the round's
+100 accounts; the ICP check at 32 at once saves about 3.5 min. The vendor
+research (`context/research/parallelization-plan-2026-10-16.md`) found 5-30x
+headroom at every vendor we run in parallel, and one bug that had to go
+first: a 429 read as "out of credits". Luka's go: 2026-10-16, "Go" (the
+speed-up) and "Okay go" (Icypeas and Enrow out). Scope (Luka, 2026-10-16):
+the agent process only; email capacity and the prospecting plan are his.
+Commit `2175ed94`.
+
+**What runs at once.**
+
+| Work | At once | Set in | Off switch (old value) | The vendor's own limit |
+|---|---|---|---|---|
+| Accounts searched per batch step | 16 `find` processes | `context/process/workflows/batch/find.sh` `FIND_PARALLEL` (the older `P=` still read) | `FIND_PARALLEL=8` | Apify Scale plan: 128 runs at once. Each account starts about one |
+| Pulls inside one `find` | up to 50 | `persona_pulls.max_concurrent` | unchanged | as above |
+| ICP pre-check model calls (`identity`) | 32 | `icp.max_concurrent` | 8 | OpenRouter: no cap on paid models |
+| Findymail lookups | 8 in flight | `findymail.max_concurrent` | 1 | 300 at once (docs). A 5,000 header seen; per minute is unverified |
+| Prospeo lookups | 1 bulk call of up to 50 | no block = 1 | n/a | Starter: 5/s, 300/min, 2,000/day, per person |
+| Anymailfinder lookups | 8 in flight | `anymailfinder.max_concurrent` | 1 | none documented |
+| Icypeas, Enrow | not run | `finder_order` | add `"icypeas", "enrow"` back at the end | Icypeas: 30 result reads a minute. Enrow: 10 starts/s |
+| Exa (research discover) | 4 people, 2 searches/s per process | `tools/research/discover.py` `DISCOVER_THREADS`, `exa.QPS` | `RESEARCH_DISCOVER_THREADS=1`; QPS was 4.0 | 10/s per key: `tools/research/CLAUDE.md` |
+
+The limits are per process. Across the 4 batches of a Cursor round,
+Findymail sees up to 32 lookups at once (11% of its documented 300).
+`run_waterfall` still walks the vendors in order. The parallelism is inside
+one vendor's turn over the people still unfound.
+
+**How a vendor's turn runs** (`finders.Finder.find`).
+- The people are cut into batches of `batch_size` (Prospeo 50, everyone
+  else 1). Up to `max_concurrent` batches are sent on a `ThreadPoolExecutor`.
+- `_call` (worker thread) only sends and classifies: `(response, kind,
+  detail)`, or `(None, 'error', <exception>)` when the adapter raised.
+  It touches nothing but the vendor.
+- `_take` (calling thread) handles the answers in input order: the verdict
+  for every person in the batch, `on_found` for each find before the next
+  answer is handled. A new call is sent only as an earlier one is handled,
+  so at most `max_concurrent` calls are ever sent and not yet handled. A
+  killed run loses at most that many paid answers.
+- **The 3-refusal stop:** after three refusals in a row no new call is
+  sent. Calls already in flight are still handled; everyone never sent is
+  recorded `refused` with no call. With 8 in flight that is up to 10 calls
+  to a refusing vendor (3 + 7). A refusal is a 402, a 423, or a
+  credits/quota/plan text.
+- A server error after `http.py`'s retries is asked once more before the
+  batch is given up (`_retryable`, bug sweep 2026-10-09 #15).
+- `PollingFinder` (Icypeas, Enrow) forces `max_concurrent` 1 whatever the
+  config says: one search id is in flight per adapter.
+
+**429s and other retries.**
+- `http.urllib_transport` retries 429, 500, 502, 503, 504 and network
+  errors 4 times: 0.5, 1, 2, 4 s (cap 8), each plus up to half again of
+  random jitter so parallel lookups don't retry in lockstep
+  (`retry_delay`). A Retry-After header (delta-seconds or an HTTP date) wins
+  when longer, capped at `MAX_RETRY_AFTER_SECONDS` 30.
+- `finders.classify`: a final 429, or an error text matching rate limit /
+  too many requests, attempts or calls / throttl, is `error` unless the
+  status is 402 or 423. `error` falls through to the next vendor exactly
+  like a refusal (flag `finder:vendor_error`) but never counts toward the
+  3-refusal stop. Before 2026-10-16, 429 was in `CREDIT_STATUSES` and three
+  in a row switched a funded vendor off for the run.
+- Prospeo (`throttle_reset_s` 60): its limit is per minute, so a 429 the
+  short retries didn't clear waits once (60 s, or a shorter Retry-After)
+  and sends the batch again. Still 429 = `error`.
+- Apify (`apify.ApifyClient._request`): 429, 5xx and a 402 capacity
+  refusal (`actor-memory-limit-exceeded`, `concurrent-runs-limit-exceeded`;
+  no run was created) are retried on 1, 2, 4, 8, 15 s across 5 attempts.
+
+**`throttled` in the run reports** (contract C2). `{vendor: n}`, the 429s a
+call retried and then got past; vendors at 0 are left out (absent = 0).
+- `http.py` keeps one process-wide tally keyed by host name
+  (`app.findymail.com` -> `findymail`, `vendor_of`). A run snapshots it at
+  start and reports the difference (`throttled_since`), plus Apify's own
+  count (`ApifyClient.throttle_report`).
+- In the `find` report (`report.throttled`: Exa through `http.py`, and
+  Apify) and the `contact` report (`report.throttled`: the email vendors,
+  vulnv's Apify runs). Prospeo's reset wait counts its 429s itself
+  (`count_throttled`).
+- A call that still ended on a 429 is not in `throttled`. It is a final
+  429, visible in the contact report's `vendor_http_status` as
+  `429 error`. A canary proves "no hidden throttling" with both: `throttled`
+  {} and no `429` in `vendor_http_status`.
+
+**Prospeo never gets a numbers-only company LinkedIn id**
+(`company_linkedin_for_prospeo`). `linkedin.com/company/83172963` made
+Prospeo answer HTTP 400 `INTERNAL_ERROR` for the whole 50-person bulk call
+(oct14a-b4: landmarknational.com's numeric id broke every Prospeo call in
+the batch; the plan counted 171 HTTP 400s). Only a name slug is sent;
+`company_website` still names the company. In `vendor_http_status` that
+bug is `400 error`; `400 not_found` is Prospeo's documented "no match"
+(`NO_MATCH`, `Prospeo.miss_codes`), a normal miss that still appears.
+
+**The spend guard** (`tools/finder/spend_guard.py`, gap 6 of the plan).
+Two free balance reads before a round spends anything:
+- Apify (`GET /v2/users/me/limits`): under `APIFY_MIN_USD` ($10) left of
+  this cycle's monthly cap is a **refuse**. Once the cap is spent every
+  Apify run fails until the cycle resets, the prod reply agent's
+  title lookups included.
+- Findymail (`GET /api/credits`): `has_capacity` false, or a balance at or
+  under 0, is a **warn**. The waterfall skips a refusing vendor.
+- A read that fails (no key, network error, odd answer) is a warn, never a
+  refuse. The reads and their parsing are `tools/planner/daily_review.py`'s
+  (`BALANCE_READS`, `parse_balance`), so the daily review and the guard
+  never disagree.
+- CLI: `python3 -m tools.finder.spend_guard` prints one line per finding
+  (`spend guard: REFUSE ...`, `spend guard: warn ...`, or `spend guard: ok
+  (Apify $X left, ...)`) and exits 1 on a refuse. Never prints a key.
+- Callers: `find.sh` runs it before the first account, with the repo's
+  `.env` sourced the way each finder worker sources it (`SPEND_GUARD=0`
+  skips it; a guard that could not run at all is a warn). The Cursor
+  round's `batch.py check` calls `check()` and fails the check on a refuse.
+
+**Off switches, in one place.**
+
+| Change | Switch back |
+|---|---|
+| 16 accounts at once | `FIND_PARALLEL=8` for find.sh |
+| Findymail / Anymailfinder 8 in flight | `max_concurrent` 1 in their `config.json` blocks (and `config.py`) |
+| ICP check 32 at once | `icp.max_concurrent` 8 |
+| Icypeas, Enrow out | `finder_order` with `"icypeas", "enrow"` at the end |
+| Spend guard | `SPEND_GUARD=0` for find.sh |
+| A 429 is an error, Prospeo id rule, `throttled` | none: bug fixes, revert the commit |
+
+**Measured.**
+- Live test 1, 2026-10-16 (`runs/2026-10-16-canary-oct16-b1c1-contact.json`,
+  no `--apply`, so no Attio writes, but real paid lookups: 52 picks, 22
+  sent to the paid vendors): the `finders`
+  stage took 38 s, about 1.7 s a person against about 13 s before.
+  `throttled` {}, no final 429, 0 Prospeo 400s (Prospeo `200 found` 2,
+  `200 not_found` 20; Anymailfinder `200 found` 4), $0.23 in all. Findymail
+  was unfunded (`402 refused` 10, `not_sent refused` 12: the stop held at
+  3 + 7 in flight).
+- Live test 2, Claude Code batch loop-oct16-b32 (in progress at the time of
+  writing): find 4.6 min for 25 accounts (first start 14:28:42Z to last
+  end 14:33:19Z), about 12 min per 100 projected
+  against 24.3 min for cursor-oct15a's 100. 0 throttled in the 25 find
+  reports. One account (vastland.com) failed on the "row arrived twice"
+  bug, not a vendor error. Fixed the same day (gotchas, below).
+
+MEASURED RESULTS (to be filled after loop-oct16-b32 dispatches):
+- contact rounds: lookup seconds per person, finds by vendor, `throttled`, final 429s:
+- sequenced per account vs cursor-oct15a:
+- full 4-batch Cursor round time vs 3h56 (target about 2h15, pass 2h40 or less):
 
 
 ### Gotchas (find path)
@@ -544,6 +698,33 @@ matching. `cache_ttl_days` 0 turns the cache off (nothing read or written).
   thread pools; every ledger write and budget charge happens in the main
   thread in input order, so a report is the same whatever order the runs
   finished in.
+- **Fixed 2026-10-16: `label: row li:<domain>:<urn> arrived twice`.**
+  The repair (`find._repair_step`, flag `linkedin:repaired`) runs the pulls
+  on a second company page through a second `pulls._people_source` call,
+  whose dedupe map (`by_id`) starts empty. A profile the first page also
+  returned became a second record with the same ledger id, and
+  `Stage.arrive` at `label` raised `LedgerError`. The run exited 1 with no
+  people or accounts CSV, so the account was neither banked nor stamped
+  searched. The repair runs when every person the first page returned works
+  somewhere else (`_needs_repair`, bug 21), which is how one firm's two
+  LinkedIn pages (vastland-realty-group, vastland-companies) list the same
+  three people. 13 reports (11 before 2026-10-16), 8 accounts:
+  atlanta.avenuewest.com, fcpg.com, hifipm.com, realwise.com (10-09),
+  birgorealty.com, naiemoryhill.com (10-13/14), landlord.net (10-15),
+  vastland.com (10-16, find and find2).
+  - **The fix:** `_repair_step` collects the first pull's ledger ids, drops
+    every second-pull record whose id is among them before `label`, and
+    flags the account's pull row `linkedin:duplicate_profile` with the
+    count ("N already returned by the first pull"). The flag never affects
+    `balance()`.
+  - **Verified live:** `find --account vastland.com --label
+    canary-oct16-fix-find-vastland-com` ends balanced with 1 person found,
+    $0.008 from a cached pull, flag "3 already returned by the first pull"
+    (`runs/2026-10-16-canary-oct16-fix-find-vastland-com.json`). Suites
+    pass: test_find 34, test_finder 9, test_apify 12,
+    test_throttle_reports 3.
+  - A failed account is still retried once under `-r2` (batch runbook,
+    Step 2) for any other failure.
 
 
 ### Fixtures (find path)
