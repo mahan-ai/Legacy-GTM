@@ -14,7 +14,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-16T19:38:36Z",
- "updated": "2026-10-16T19:56:58Z",
+ "updated": "2026-10-16T20:04:08Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct16b-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct16b-b2-cursor-state.json"
@@ -28,20 +28,24 @@
  },
  "runs": {
   "b1": {
-   "stage": null,
-   "pid": null,
-   "host": null,
-   "started": null,
-   "attempts": {},
+   "stage": "prepare",
+   "pid": 11783,
+   "host": "cursor:68575f9d-dd71-48d3-a0ca-a6086f5222c2",
+   "started": "2026-10-16T20:04:08Z",
+   "attempts": {
+    "prepare": 1
+   },
    "failed": false,
    "error": null
   },
   "b2": {
-   "stage": null,
-   "pid": null,
-   "host": null,
-   "started": null,
-   "attempts": {},
+   "stage": "prepare",
+   "pid": 11784,
+   "host": "cursor:68575f9d-dd71-48d3-a0ca-a6086f5222c2",
+   "started": "2026-10-16T20:04:08Z",
+   "attempts": {
+    "prepare": 1
+   },
    "failed": false,
    "error": null
   }
@@ -57,5 +61,28 @@
  "approval": null,
  "dispatch": {},
  "writeback": null,
- "updated_by": "cursor:68575f9d-dd71-48d3-a0ca-a6086f5222c2"
+ "updated_by": "cursor:68575f9d-dd71-48d3-a0ca-a6086f5222c2",
+ "batch_log": {
+  "sig": [
+   [
+    "b1",
+    null,
+    "prepare",
+    [],
+    null,
+    0
+   ],
+   [
+    "b2",
+    null,
+    "prepare",
+    [],
+    null,
+    0
+   ]
+  ],
+  "changes": 1,
+  "at": "2026-10-16T20:04:08Z",
+  "stages_done": 0
+ }
 }
