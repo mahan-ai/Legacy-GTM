@@ -1,0 +1,892 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-c3-contact",
+ "label": "cursor-oct16a-b2-c3-contact",
+ "started": "2026-10-16T17:13:31Z",
+ "ended": "2026-10-16T17:16:11Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "66109346-afd3-4215-bb58-3a730e46026b",
+     "reason": "contact:pending_on_file",
+     "detail": "gary@thelighthousegroup.net (no grade)"
+    },
+    {
+     "id": "d0e229f0-1c42-4c1d-8ee6-cc624477f368",
+     "reason": "contact:pending_on_file",
+     "detail": "nshoemaker@cpm-apts.com (no grade)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.533
+  },
+  {
+   "name": "convention",
+   "arrived": 8,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "25a3728e-dfb6-457f-9861-b71ab9c1da4b",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "3d9e7b94-a2df-4b2d-9889-8bdd84aa924e",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "fa2761af-3a47-4bdf-8e20-f9336d0356f0",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "4e2868fb-1083-449b-b0c7-7fc5d2bee0d3",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "b46a6315-e397-4c4a-a150-5a6c3f53792e",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "1e95780a-6647-437e-bc37-e818e67dfd87",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "243daa96-d850-4d18-8c20-4a382912627d",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "1e9f122e-f580-4447-b728-3052c7454827",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "1e95780a-6647-437e-bc37-e818e67dfd87",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    }
+   ],
+   "seconds": 15.602
+  },
+  {
+   "name": "finders",
+   "arrived": 8,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "25a3728e-dfb6-457f-9861-b71ab9c1da4b",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "fa2761af-3a47-4bdf-8e20-f9336d0356f0",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "b46a6315-e397-4c4a-a150-5a6c3f53792e",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "1e95780a-6647-437e-bc37-e818e67dfd87",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "243daa96-d850-4d18-8c20-4a382912627d",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "1e9f122e-f580-4447-b728-3052c7454827",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "25a3728e-dfb6-457f-9861-b71ab9c1da4b",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "3d9e7b94-a2df-4b2d-9889-8bdd84aa924e",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "fa2761af-3a47-4bdf-8e20-f9336d0356f0",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "4e2868fb-1083-449b-b0c7-7fc5d2bee0d3",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "b46a6315-e397-4c4a-a150-5a6c3f53792e",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "1e95780a-6647-437e-bc37-e818e67dfd87",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "243daa96-d850-4d18-8c20-4a382912627d",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "1e9f122e-f580-4447-b728-3052c7454827",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    }
+   ],
+   "seconds": 74.746
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.0
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "fa2761af-3a47-4bdf-8e20-f9336d0356f0",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "25a3728e-dfb6-457f-9861-b71ab9c1da4b",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "b46a6315-e397-4c4a-a150-5a6c3f53792e",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "1e95780a-6647-437e-bc37-e818e67dfd87",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "243daa96-d850-4d18-8c20-4a382912627d",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "1e9f122e-f580-4447-b728-3052c7454827",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 4.546
+  },
+  {
+   "name": "write",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.422
+  },
+  {
+   "name": "queue",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.637
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0974,
+  "by_kind": {
+   "catch_all_probe": 0.0481,
+   "verify": 0.0162,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0332,
+   "anymailfinder_find": 0.0
+  },
+  "found": 2,
+  "usd_per_found": 0.0487
+ },
+ "timings": {
+  "total_seconds": 130.486,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 10.533,
+   "convention": 15.602,
+   "finders": 74.746,
+   "verify": 8.0,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 4.546,
+   "write": 4.422,
+   "queue": 12.637
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct16a-b2-c3-input.json",
+  "today": "2026-10-16",
+  "rows": [
+   {
+    "record_id": "fa2761af-3a47-4bdf-8e20-f9336d0356f0",
+    "account_id": "2a2fb263-8daa-4c08-ad72-f60dfd666f43",
+    "domain": "zeller.us",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "25a3728e-dfb6-457f-9861-b71ab9c1da4b",
+    "account_id": "7cfc456f-f40a-4150-89df-6de8610fc476",
+    "domain": "amcpropertyservices.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "4e2868fb-1083-449b-b0c7-7fc5d2bee0d3",
+    "account_id": "e7b36677-161f-40c0-8457-502ab77287d7",
+    "domain": "ca-mgmt.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "sarah@ca-mgmt.com",
+    "email_source": "prospeo",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0266,
+    "writes": {
+     "email_addresses": [
+      "sarah@ca-mgmt.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "b46a6315-e397-4c4a-a150-5a6c3f53792e",
+    "account_id": "625a581c-8459-4461-a39e-d169ff41d202",
+    "domain": "davlyninvestments.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "1e95780a-6647-437e-bc37-e818e67dfd87",
+    "account_id": "ec194d1e-0b33-43f5-850e-f92bd75c9fd6",
+    "domain": "cpm-apts.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "243daa96-d850-4d18-8c20-4a382912627d",
+    "account_id": "e034e364-1d71-4c56-8613-40523f21abae",
+    "domain": "goldberg-realty.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "66109346-afd3-4215-bb58-3a730e46026b",
+    "account_id": "fb18a271-de40-4d59-a0fd-8373c47bcca5",
+    "domain": "thelighthousegroup.net",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "gary@thelighthousegroup.net",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "1e9f122e-f580-4447-b728-3052c7454827",
+    "account_id": "95b1dff4-43b4-44e6-96e3-0d24d804484d",
+    "domain": "westhomepmc.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "d0e229f0-1c42-4c1d-8ee6-cc624477f368",
+    "account_id": "ec194d1e-0b33-43f5-850e-f92bd75c9fd6",
+    "domain": "cpm-apts.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "nshoemaker@cpm-apts.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "3d9e7b94-a2df-4b2d-9889-8bdd84aa924e",
+    "account_id": "7cfc456f-f40a-4150-89df-6de8610fc476",
+    "domain": "amcpropertyservices.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jeff@amcpropertyservices.com",
+    "email_source": "prospeo",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "jeff@amcpropertyservices.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 4,
+   "found_catch_all": 0,
+   "not_found": 6,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "fa2761af-3a47-4bdf-8e20-f9336d0356f0",
+   "25a3728e-dfb6-457f-9861-b71ab9c1da4b",
+   "b46a6315-e397-4c4a-a150-5a6c3f53792e",
+   "1e95780a-6647-437e-bc37-e818e67dfd87",
+   "243daa96-d850-4d18-8c20-4a382912627d",
+   "1e9f122e-f580-4447-b728-3052c7454827"
+  ],
+  "rechecked": {
+   "picks": 2,
+   "still_sendable": 2,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 2,
+   "used": 2,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 1.0,
+   "spent_usd": 0.0974,
+   "by_kind": {
+    "catch_all_probe": 0.0481,
+    "verify": 0.0162,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0332,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "zeller.us": "No",
+   "amcpropertyservices.com": "No",
+   "ca-mgmt.com": "No",
+   "davlyninvestments.com": "No",
+   "cpm-apts.com": "No",
+   "goldberg-realty.com": "No",
+   "thelighthousegroup.net": "No",
+   "westhomepmc.com": "No"
+  },
+  "catch_all_control": {
+   "zeller.us": {
+    "addresses": [
+     "uoqdjczbjxoe@zeller.us",
+     "xbjqfkxuggca@zeller.us",
+     "gjeneniiojwq@zeller.us"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "amcpropertyservices.com": {
+    "addresses": [
+     "gufrfjpfukat@amcpropertyservices.com",
+     "jfvotmsxqktt@amcpropertyservices.com",
+     "ffptlmeqccmb@amcpropertyservices.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "ca-mgmt.com": {
+    "addresses": [
+     "fvcgsnaktlts@ca-mgmt.com",
+     "ljhfnzddinoj@ca-mgmt.com",
+     "eksiqosifidf@ca-mgmt.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "davlyninvestments.com": {
+    "addresses": [
+     "tmvjgkmwlcxw@davlyninvestments.com",
+     "laonexsgphst@davlyninvestments.com",
+     "qzwvbazxljik@davlyninvestments.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "cpm-apts.com": {
+    "addresses": [
+     "jdfxebtcbapu@cpm-apts.com",
+     "gteviqvdjhaj@cpm-apts.com",
+     "njzybhhezauj@cpm-apts.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "goldberg-realty.com": {
+    "addresses": [
+     "agtnubqnodqq@goldberg-realty.com",
+     "uqpzlzaksgvi@goldberg-realty.com",
+     "vzjfiyfznwfh@goldberg-realty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "thelighthousegroup.net": {
+    "addresses": [
+     "foiswkityubj@thelighthousegroup.net",
+     "jtbxpaagogwx@thelighthousegroup.net",
+     "nqyqbbefscaa@thelighthousegroup.net"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "westhomepmc.com": {
+    "addresses": [
+     "qcwljjskqpje@westhomepmc.com",
+     "yiumclwzynbd@westhomepmc.com",
+     "ywfbureojliw@westhomepmc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "amcpropertyservices.com",
+    "record_id": "7cfc456f-f40a-4150-89df-6de8610fc476",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "cpm-apts.com",
+    "record_id": "ec194d1e-0b33-43f5-850e-f92bd75c9fd6",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "thelighthousegroup.net",
+    "record_id": "fb18a271-de40-4d59-a0fd-8373c47bcca5",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "zeller.us": "flast",
+   "ca-mgmt.com": "flast",
+   "davlyninvestments.com": "flast",
+   "goldberg-realty.com": "flast",
+   "westhomepmc.com": "flast",
+   "amcpropertyservices.com": "first",
+   "cpm-apts.com": "flast",
+   "thelighthousegroup.net": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 8
+   },
+   "prospeo": {
+    "200 found": 2,
+    "200 not_found": 6
+   },
+   "anymailfinder": {
+    "200 not_found": 6
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}
