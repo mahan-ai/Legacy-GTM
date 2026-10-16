@@ -57,3 +57,15 @@ TASK listings: 5 prompt file(s)
   tools/research/runs/2026-10-16-cursor-oct16b-b1-listings/prompts/listings-05.md
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run contact   [2026-10-16T20:20:00Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T20:20:04Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research listings ingest /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings/responses/listings-01.json /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings/responses/listings-02.json /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings/responses/listings-03.json /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings/responses/listings-04.json /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings/responses/listings-05.json --run 2026-10-16-cursor-oct16b-b1-listings   [2026-10-16T20:20:04Z]
+facts /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings-facts.json  (49 facts: with_days 7, no_days 13, none 2)
+listings  arrived 22  passed 22  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings-listings-ingest.json
+[exit 0]
+[plan lock: waited 11s]   [2026-10-16T20:20:15Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct16b-b1-cohort.txt --date 2026-10-06 --today 2026-10-16 --label cursor-oct16b-b1-f1 --facts /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings-facts.json --facts tools/finder/runs/2026-10-16-cursor-oct16b-b1-presence-presence-facts.json   [2026-10-16T20:20:15Z]
