@@ -3,3 +3,40 @@
 [2026-10-16T15:57:48Z] b2: batch state initialised
 [2026-10-16T15:57:48Z] b3: batch state initialised
 [2026-10-16T15:57:48Z] b4: batch state initialised
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/round.py _prepare --state tools/planner/runs/2026-10-06-cursor-oct16a-round-state.json   [2026-10-16T15:57:54Z]
+[2026-10-16T15:57:54Z] launched the round prepare (pid 3658, attempt 1)
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py check --plan-today 2026-10-16 --out tools/planner/runs/2026-10-06-cursor-oct16a-preflight.json --linkedin   [2026-10-16T15:57:54Z]
+secrets: all 10 set
+python: 3.12.3
+time zone: Europe/London (zone data present)
+sheet: oauth helper (read probe ok)
+plan day 2026-10-16, Email: P 450 (Podcast 81, Mentorship 72, Sales 243, Content 54)
+plan day 2026-10-16, LinkedIn: P 12 (Podcast LinkedIn 4, Mentorship LinkedIn 4, Sales LinkedIn 4)
+linkedin engine: ENGINE_URL and ENGINE_FACADE_KEY set
+linkedin engine: 8 of 16 campaigns live; seats sending: luka-main, mahan-main
+linkedin engine: dryRun is not readable from here (control:status has no facade route): the box or the laptop runs control:status for dryRun=false
+apify: concurrent runs limit 128
+exa: credits ok
+vendor health: 6 red flag(s)
+  RED FLAG Findymail: 110 calls and 0 finds in the last 24h
+  RED FLAG Findymail: 110 refusals in the last 24h (402 refused ×110)
+  RED FLAG Prospeo: 71 errors in the last 7d (400 error ×71)
+  RED FLAG Icypeas: 1 errors in the last 7d (200 error ×1)
+  RED FLAG Findymail: balance -8,822 credits is under the 500 floor
+  RED FLAG InboxKit: renewal 2026-10-17 in 1 days (143 mailboxes prepaid to 2026-10-17 17:28Z; 429 credits needed, auto top-up off; Luka funds it on Oct 16)
+  spend guard warns: Findymail has no capacity (balance -8822, has_capacity false): the waterfall skips it
+  spend guard: ok (Apify $34.46 left this cycle)
+git push to main: ok
+check: OK
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-16T15:58:05Z]
+sweep  arrived 11640  passed 0  stopped 11640
+close  arrived 0  passed 0  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-16-sweep-completed-2.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct16a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-16T15:58:53Z]
