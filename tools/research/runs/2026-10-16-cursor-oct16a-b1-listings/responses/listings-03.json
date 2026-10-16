@@ -1,0 +1,105 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "8385da68-e4c5-4f5f-a75b-466fd99c9463",
+      "domain": "americanmhk.com",
+      "name": "American Property Management",
+      "listing_model": "per-address",
+      "live_listings": 7,
+      "feed_url": "https://americanmhk.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "900 Davis Dr",
+        "address_full": "900 Davis Dr, Manhattan, KS 66502",
+        "days": 15,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-01",
+        "source_url": "https://www.zillow.com/homes/900-Davis-Dr-Manhattan,-KS-66502_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "900 Davis Dr, Manhattan, KS 66502 is on American Property Management's AppFolio feed at $1,695, and the Zillow rental for that address lists at $1,695."
+      },
+      "evidence": "Zillow's latest Listed for rent for 900 Davis Dr, Manhattan, KS 66502 is 10/1/2026, which is 15 days before 2026-10-16. 1045 Highland Ridge Dr was listed 10/15/2026 and 411 Research Dr was listed 10/8/2026, both newer.",
+      "unknowns": "803 Allison did not resolve to a Manhattan rental page. One AppFolio row addressed only as 1234, Manhattan, with no rent, was not counted. 15 days is under the 30-day window."
+    },
+    {
+      "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+      "domain": "prandiprop.com",
+      "name": "PRANDI Property Management",
+      "listing_model": "per-address",
+      "live_listings": 19,
+      "feed_url": "https://www.prandiprop.com/marin-county-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "110 Kaden Drive",
+        "address_full": "110 Kaden Drive, Novato, CA 94947",
+        "days": 42,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-04",
+        "source_url": "https://www.zillow.com/homes/110-Kaden-Dr-Novato,-CA-94947_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "PRANDI's homes-for-rent page lists 110 Kaden Drive, Novato, 94947, 4 bedrooms, 1,839 sqft, $5,495, available immediately. The Zillow rental matches that address, size, and current rent."
+      },
+      "evidence": "Zillow price history shows the latest Listed for rent on 9/4/2026 and a price change to $5,495 on 10/5/2026. 2026-10-16 minus 9/4/2026 is 42 days. 645 Fawn Dr was listed 7/24/2026 (84 days) and was not used.",
+      "unknowns": "920 Arlene Way shows Zillow price changes back to 8/28/2026, but the Listed for rent row was behind Show more, so its age was not used. Several other Prandi addresses were not dated."
+    },
+    {
+      "account_id": "e364228c-3088-456c-bbd1-1d55d906c053",
+      "domain": "danielmanagement.com",
+      "name": "Daniel Management Group",
+      "listing_model": "mixed",
+      "live_listings": 300,
+      "feed_url": "https://danielmanagementgroup.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "8025 W Belmont Ave, Unit 103",
+        "address_full": "8025 W Belmont Ave, Unit 103, River Grove, IL 60171",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://danielmanagementgroup.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio subdomain danielmanagementgroup matches Daniel Management Group, and the feed includes this River Grove apartment among Chicago-area cities."
+      },
+      "evidence": "The listings page showed 300 units on 2026-10-16, including 8025 W Belmont Ave Unit 103, a 3-bed apartment available 11/23/26 at $3,640. No listed-for-rent date was pulled for it.",
+      "unknowns": "The firm's own homepage did not load, so the AppFolio link was not confirmed from danielmanagement.com itself. Dallas units on the same feed were not checked for a separate company."
+    },
+    {
+      "account_id": "f9f82e77-1379-4e47-9658-c71c00f17af6",
+      "domain": "structureproperties.com",
+      "name": "Structure Properties",
+      "listing_model": "per-address",
+      "live_listings": 69,
+      "feed_url": "https://structureproperties.myintellirent.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "1112 Larkin St #103",
+        "address_full": "1112 Larkin St #103, San Francisco, CA 94109",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://structureproperties.myintellirent.com/listings/473803",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "structureproperties.com/available-rentals points renters to Structure's own availability, and the Intellirent listing for 1112 Larkin St #103 is posted by structureproperties."
+      },
+      "evidence": "The Intellirent feed showed 69 listings and this 1-bedroom at $2,095 available now. A Zillow URL for 1112 Larkin Street resolved to the wrong city, so no day count was used. The commercial space at 1604 Vallejo St was skipped.",
+      "unknowns": "Other Structure units were not dated."
+    },
+    {
+      "account_id": "66ed6031-8049-4c5a-95df-c8327251c5d9",
+      "domain": "legacyre.com",
+      "name": "Legacy Real Estate",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://legacyre.com/property-management/",
+      "category": "none",
+      "listing": null,
+      "evidence": "legacyre.com is a Salem, Oregon brokerage. Its property-management page describes the service and does not list homes for rent. A Buildium feed at legacyre.managebuilding.com uses a Nashville phone, 615-730-9392, which is not the 503 or 757 numbers on legacyre.com, so those rentals were not attributed.",
+      "unknowns": "The firm may lease homes that are not posted on legacyre.com."
+    }
+  ]
+}

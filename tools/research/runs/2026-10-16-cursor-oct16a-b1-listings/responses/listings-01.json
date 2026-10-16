@@ -1,0 +1,95 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "cba6aa79-7144-4467-a7de-ff2915f4d954",
+      "domain": "brodersachse.com",
+      "name": "Broder Sachse Real Estate",
+      "listing_model": "apartment-community",
+      "live_listings": 8,
+      "feed_url": "https://www.baldwinwoodsapartments.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Baldwin Woods Apartments",
+        "address_full": "131 Baldwin Circle, Grand Blanc, MI 48442",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.realtor.com/rentals/details/131-Baldwin-Cir_Holly_MI_48442_M94454-01162",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Baldwin Woods is on the Broder Sachse portfolio, and baldwinwoodsapartments.com uses Broder's phone 313-765-1000. Realtor.com lists the Signature and Premium 2-bed floor plans as available and repeats the Baldwin Woods description."
+      },
+      "evidence": "Realtor.com for 131 Baldwin Cir, ZIP 48442, shows the Signature floor plan with 3 units available and the Premium floor plan with 5 units available, both 2 bed / 2 bath. The community site gives the address as Grand Blanc; the Realtor page labels the city Holly.",
+      "unknowns": "No per-unit listed date. A second mirror showed different asking rents, so the open-unit count may have changed. Other Broder communities were not unit-counted."
+    },
+    {
+      "account_id": "d1a52325-dca8-4bb8-87a4-32ad36326b0b",
+      "domain": "axiomproperties.com",
+      "name": "Axiom Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 300,
+      "feed_url": "https://axiomproperties.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "604 Cherrywood Court #04",
+        "address_full": "604 Cherrywood Court #04, Madison, WI 53714",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://axiomproperties.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "axiomproperties.com's resident portal uses axiomproperties.appfolio.com, and that listings page shows this unit available now at $1,499."
+      },
+      "evidence": "The AppFolio feed showed 300 unit listings on 2026-10-16. 604 Cherrywood Court #04 is the lowest listing id still marked available now.",
+      "unknowns": "No per-unit days were taken because Axiom markets whole apartment communities. Whether 300 is every unit or an AppFolio page cap was not checked."
+    },
+    {
+      "account_id": "ddd77179-9a72-4ce6-9736-a7aa30fe19bf",
+      "domain": "kohner.com",
+      "name": "Kohner Properties, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 15,
+      "feed_url": "https://www.kohner.com/?id=9",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Fairmont",
+        "address_full": "7 Maryland Plaza, St. Louis, MO 63108",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/saint-louis-mo/fairmont/5hJjB9/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Kohner Properties lists Fairmont Apartments at 7 Maryland Plaza on kohner.com. Realtor.com's Fairmont page says Managed By Kohner Properties, and Zillow shows studios available now."
+      },
+      "evidence": "Zillow's Fairmont building page lists 15 available units, including studios from $755 available now. Kohner's own site names the community and does not publish unit-level dates.",
+      "unknowns": "Other Kohner communities were not checked for open units, so 15 is Fairmont only."
+    },
+    {
+      "account_id": "fac8b58b-b2ef-4934-925d-aac9a7989e30",
+      "domain": "prd.net",
+      "name": "PRD Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://prd.net/residences/",
+      "category": "none",
+      "listing": null,
+      "evidence": "prd.net/residences lists affordable, senior, and conventional communities in New Jersey and tells renters to call each property for availability. No public unit or floor-plan vacancy feed was found.",
+      "unknowns": "Individual community offices may have a vacancy that is not posted on prd.net."
+    },
+    {
+      "account_id": "6d432b1b-bdc9-48a0-83b5-6009934eaa25",
+      "domain": "guardianassetmgt.com",
+      "name": "Guardian Asset Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "guardianassetmgt.com describes institutional property preservation and single-family rental management for banks and servicers. No public residential rental inventory was found on the site.",
+      "unknowns": "Rentals may be marketed only through client portals or local brokers."
+    }
+  ]
+}

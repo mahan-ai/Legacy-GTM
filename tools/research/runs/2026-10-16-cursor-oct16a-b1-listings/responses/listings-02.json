@@ -1,0 +1,85 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "76acd462-c1ae-492c-a4a8-064cba6b581d",
+      "domain": "yarealty.com",
+      "name": "Young America Realty",
+      "listing_model": "per-address",
+      "live_listings": 98,
+      "feed_url": "https://youngamericarealty.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1500 Dustin Drive, Unit 4",
+        "address_full": "1500 Dustin Drive, Unit 4, Normal, IL 61761",
+        "days": 50,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-27",
+        "source_url": "https://www.zillow.com/homes/1500-Dustin-Drive-Normal,-IL-61761_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Unit 4 at 1500 Dustin Drive, Normal, IL 61761 is available now on Young America Realty's AppFolio feed, and the Zillow rental page is that same unit."
+      },
+      "evidence": "Zillow price history for 1500 Dustin Dr #4, Normal, IL 61761 shows the latest Listed for rent on 8/27/2026. 2026-10-16 minus that date is 50 days. Older feed units that resolved on Zillow, including 601 Bradley Drive (listed 2/25/2026) and 4 Rainbow Circle (listed 7/30/2026, 78 days), are 70 or more days and were not used.",
+      "unknowns": "A few other available-now units returned the wrong Zillow city or an off-market page, so their list dates were not read."
+    },
+    {
+      "account_id": "8549e2ef-b6c0-4508-89a3-4e61bf49403f",
+      "domain": "livingny.com",
+      "name": "Living NY",
+      "listing_model": "per-address",
+      "live_listings": 10,
+      "feed_url": "https://www.livingny.com/search-properties?kind=rent",
+      "category": "no_days",
+      "listing": {
+        "name": "150 West 56th Street, Apt 6204",
+        "address_full": "150 West 56th Street, Apt 6204, New York, NY",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.livingny.com/search-properties?kind=rent",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Living NY rent search lists 150 West 56th Street, Apt 6204, as a Living Exclusive 2-bedroom at $19,950 a month."
+      },
+      "evidence": "The rent search on livingny.com was live on 2026-10-16 and included this apartment. A Zillow lookup for 150 West 56th Street resolved to a different unit, and StreetEasy day counters on other Living NY ads looked stale, so no day count was used.",
+      "unknowns": "The rent search continues past the fetched excerpt, so 10 is the number of rent cards seen, not the full inventory. ZIP was not on the card. The retail space at 127 East 69th Street was skipped."
+    },
+    {
+      "account_id": "947b8ce8-43e6-4495-84da-b68dd0b55f18",
+      "domain": "crmresidential.com",
+      "name": "CRM Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://crmresidential.com/properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "CRM Residential's properties page is a regional map that tells renters to contact each community. No open unit or floor plan attributed to CRM was found.",
+      "unknowns": "Community websites linked from the map may show vacancies; the map itself did not list them in the fetched page."
+    },
+    {
+      "account_id": "9aad82a8-ab16-40c1-83f3-d3af16a253e3",
+      "domain": "shippyproperties.com",
+      "name": "Shippy Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "shippyproperties.com did not resolve. A Shippy-attributed apartment page for Broadstone Colonnade showed zero available units, and City Crest's current site does not name Shippy.",
+      "unknowns": "Quantum Leap Property Management lists City Crest and is staffed by the Shippy family, but that site was not confirmed as shippyproperties.com."
+    },
+    {
+      "account_id": "cb75d762-93c4-4aeb-97e3-1eca08f7261d",
+      "domain": "grcrealty.com",
+      "name": "GRC Realty",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.grcrealty.com/services/residential-leasing",
+      "category": "none",
+      "listing": null,
+      "evidence": "GRC Realty's residential leasing page offers a waitlist application by phone or email and does not publish open apartments.",
+      "unknowns": "A market-rate vacancy may exist off the public site."
+    }
+  ]
+}

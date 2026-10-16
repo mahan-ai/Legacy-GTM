@@ -1,0 +1,95 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "6c95a431-c8bb-4562-93ec-7b7223eb37a7",
+      "domain": "homebasicsrealestate.com",
+      "name": "Home Basics Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 16,
+      "feed_url": "https://homebasics.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "115 E 100 N",
+        "address_full": "115 E 100 N, Orem, UT 84057",
+        "days": 46,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-31",
+        "source_url": "https://www.zillow.com/homes/115-E-100-N-Orem,-UT-84057_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "homebasicspm.com, which uses office@homebasicsrealestate.com, links its resident portal to homebasics.appfolio.com, and that feed lists 115 E 100 N, Orem, UT 84057 as available now."
+      },
+      "evidence": "Zillow price history for 115 E 100 N, Orem, UT 84057 shows the latest Listed for rent on 8/31/2026. 2026-10-16 minus that date is 46 days. 516 W 300 S was listed 6/30/2026 (108 days) and 154 N 1325 W was listed 7/20/2026 (88 days); both are 70 or more days and were not used.",
+      "unknowns": "An office suite at 383 N State St was on the feed and was not counted. A few other homes were not dated. Older Zillow rows for other Home Basics addresses name the firm; this current row is sourced to Zillow Rentals."
+    },
+    {
+      "account_id": "94549f9f-deb4-4712-bb6d-f489ceae3356",
+      "domain": "realtyunlimited.com",
+      "name": "Realty Unlimited, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://realtyunlimitedinc.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "207 Southland Drive, Apt 2",
+        "address_full": "207 Southland Drive, Apt 2, Fort Pierce, FL 34982",
+        "days": 8,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-08",
+        "source_url": "https://www.zillow.com/homes/207-Southland-Drive-Fort-Pierce,-FL-34982_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "realtyunlimitedinc.appfolio.com lists 207 Southland Drive, Apt 2, Ft. Pierce, FL 34982, and the page text includes Port St. Lucie and Realty Unlimited, matching realtyunlimited.com."
+      },
+      "evidence": "Zillow shows 207 Southland Dr #2, Fort Pierce, FL 34982 listed for rent on 10/8/2026, which is 8 days before 2026-10-16. 1622 NE Maureen Court was listed 7/29/2026 (79 days) and was not used. The feed row at 1186 SW Gatlin Blvd is the firm's office and was not used.",
+      "unknowns": "8 days is under the 30-day window. 3166 Melaleuca Road was also listed 10/8/2026."
+    },
+    {
+      "account_id": "fc95a0d1-964f-49de-8246-04165a1cd688",
+      "domain": "completepropertymanagement.co.uk",
+      "name": "Complete Property Management Solutions Ltd",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.completepropertymanagement.co.uk/services/residential/",
+      "category": "none",
+      "listing": null,
+      "evidence": "The site offers block and estate management for developers and resident companies. No homes-to-let feed was found.",
+      "unknowns": "A client portal login exists; it was not treated as a public rental feed."
+    },
+    {
+      "account_id": "fea35868-8851-4004-96ac-b3d0e49d9668",
+      "domain": "hrcproperties.com",
+      "name": "Housing Resource Corporation",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://hrcproperties.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "hrcproperties.com is Housing Resource Corporation in Hartford, Connecticut. The homepage says applications for the waiting list are being accepted and lists communities without open units.",
+      "unknowns": "A community office may have a vacancy that is not posted. This is not the Falls Church firm that shares the HRC name."
+    },
+    {
+      "account_id": "f680461a-71fe-42d2-972c-e6a6b32fbe0f",
+      "domain": "evergreenpropertymgmt.com",
+      "name": "Evergreen Property Management",
+      "listing_model": "per-address",
+      "live_listings": 7,
+      "feed_url": "https://egprop.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "683 SE 197th Ave",
+        "address_full": "683 SE 197th Ave, Gresham, OR 97233",
+        "days": 67,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-10",
+        "source_url": "https://www.zillow.com/homes/683-SE-197th-Ave-Portland,-OR-97233_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "egprop.appfolio.com lists 683 SE 197th Ave, 1,294 sqft, and the listing text sends applicants to evergreenpropertymgmt.com. Zillow shows that address and square footage for rent, and the page names Evergreen."
+      },
+      "evidence": "Zillow's latest Listed for rent is 8/10/2026, with a price change on 9/10/2026. 2026-10-16 minus 8/10/2026 is 67 days. Zillow labels the city Portland; the feed says Gresham; both use ZIP 97233. Newer feed homes included 3204 NE 81st Ave (listed 9/2/2026, 44 days) and 1703 NW Division St (listed 10/9/2026, 7 days).",
+      "unknowns": "402 SE 2nd St, Troutdale, is on the feed, but the fetched Zillow text cut off the listed date."
+    }
+  ]
+}
