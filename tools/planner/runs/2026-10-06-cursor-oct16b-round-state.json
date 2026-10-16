@@ -14,7 +14,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-16T19:38:36Z",
- "updated": "2026-10-16T20:50:32Z",
+ "updated": "2026-10-16T20:51:02Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct16b-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct16b-b2-cursor-state.json"
@@ -72,7 +72,14 @@
   "tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/identify-03.md": 1,
   "tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-01.md": 1,
   "tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-02.md": 1,
-  "tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-03.md": 1
+  "tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-03.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/identify-02.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-02.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-03.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/write-01.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/write-02.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-16-cursor-oct16b-b1-listings/prompts/listings-01.md": 1792181078.5413558,
@@ -91,7 +98,14 @@
   "tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/identify-03.md": 1792183314.9919794,
   "tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-01.md": 1792183314.991984,
   "tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-02.md": 1792183314.991984,
-  "tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-03.md": 1792183314.991984
+  "tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-03.md": 1792183314.991984,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/identify-01.md": 1792183862.703964,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/identify-02.md": 1792183862.7039726,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-01.md": 1792183862.703977,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-02.md": 1792183862.703977,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-03.md": 1792183862.703977,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/write-01.md": 1792183862.7039905,
+  "tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/write-02.md": 1792183862.7039905
  },
  "gave_up": [],
  "waves": [
@@ -225,6 +239,51 @@
     }
    ],
    "held_s": 70
+  },
+  {
+   "at": "2026-10-16T20:51:02Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct16b-b2",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct16b-b2",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/identify-02.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct16b-b2",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-01.md",
+      "tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-02.md",
+      "tools/research/runs/2026-10-16-cursor-oct16b-b2-openers/prompts/openers-03.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct16b-b1",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/write-01.md",
+      "tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/write-02.md"
+     ]
+    }
+   ],
+   "held_s": 140
   }
  ],
  "report": {
@@ -269,7 +328,7 @@
    [
     "b2",
     "contact2",
-    "contact2",
+    "hooks-write",
     [
      [
       "contact",
@@ -278,7 +337,7 @@
      ],
      [
       "contact2",
-      "running",
+      "done",
       "2026-10-16T20:48:32Z"
      ],
      [
@@ -291,8 +350,8 @@
     8
    ]
   ],
-  "changes": 32,
-  "at": "2026-10-16T20:50:32Z",
-  "stages_done": 6
+  "changes": 33,
+  "at": "2026-10-16T20:51:02Z",
+  "stages_done": 7
  }
 }
