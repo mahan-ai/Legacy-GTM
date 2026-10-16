@@ -493,19 +493,19 @@ For each batch, confirm every item from the files named and fill in its Answer l
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. The 24 rendered greetings in `tools/ingest/runs/2026-10-16-cursor-oct16a-b1-review.json` are full first names.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
 Code found none in the frozen plan.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. Rechecked `tools/planner/runs/2026-10-06-cursor-oct16a-b1-final-plan.json`: every pick that has an email uses the account domain.
 
 **3. Review rows without an email** (0 expected).
 
 3 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, 3 hits, none rendered. Joe Lesak (`b428f003-230e-40b6-aee5-e5b7406183a3`, legacyre.com), Erika Camposano (`607e4353-e721-40f3-afda-77e1237d082d`, shippyproperties.com), and Christine Waltman (`a032bf1f-5a68-482d-acb9-cb700824a423`, axiomproperties.com), stopped `review:no_email` in `tools/ingest/runs/2026-10-16-cursor-oct16a-b1-review.json`.
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In; pure office, retail or industrial, HOA-only, short-term rentals (STR), housing authorities, nonprofit housing and senior living are Out.
 
@@ -523,7 +523,16 @@ Answer: _(agent: confirmed / hits listed)_
 | Complete Property Management Solutions Ltd | listing category none | no listing of their own | Luka decides |
 | Housing Resource Corp | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides (icp_status not changed):
+- PRD: borderline. Affordable, senior, and conventional communities, and no public vacancy feed, in `tools/research/runs/2026-10-16-cursor-oct16a-b1-listings/responses/listings-01.json`.
+- Guardian: borderline. Institutional preservation and single-family rentals for banks and servicers, no public inventory, in `listings-01.json` in that same run.
+- shippyproperties.com: borderline. The domain did not resolve, and no Shippy vacancy was confirmed, in `listings-02.json`.
+- GRC Realty: borderline. A waitlist application only, no open apartment, in `listings-02.json`.
+- Legacy Real Estate: borderline brokerage. The site describes property management and lists no homes for rent; a Nashville Buildium feed was not attributed, in `listings-03.json`. Pre-check evidence is only "Property Management" in `tools/finder/runs/2026-10-16-cursor-oct16a-precheck-identity.csv`.
+- Complete Property Management Solutions Ltd: borderline. Block and estate management, no homes-to-let feed, in `listings-04.json`.
+- Housing Resource Corp: borderline. Hartford waiting list, no open units, in `listings-04.json`.
+- CRM Residential: not an ICP hit. Apartment communities on a map, no open unit posted, in `listings-02.json`.
+- Cilker: not an out hit. Pre-check lists retail, office, multi-family, mixed-use, and agriculture (mixed counts as In), in the identity CSV. Not researched for listings.
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -531,13 +540,13 @@ Code found no dash or banned phrase in the rendered emails or the stamped lines.
 
 Read the 29 stamped openers and hooks for the last two rules: `tools/research/runs/2026-10-16-cursor-oct16a-b1-openers-openers-stamp.json`, `tools/research/runs/2026-10-16-cursor-oct16a-b1-hooks/state.json`.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. 16 openers are listing lines. Of 13 stamped hooks, 6 end on a podcast invite and 3 on the mentorship lead-in; 4 sales hooks are the artifact line, and the ask is the question in the email. Robert Cagann's hook is blank and was not rendered. The 24 rendered emails each ask a question in the template body. Files: `tools/research/runs/2026-10-16-cursor-oct16a-b1-openers-openers-stamp.json`, `tools/research/runs/2026-10-16-cursor-oct16a-b1-hooks/state.json`.
 
 **6. Full company names.** Never a company's full name in any email (Luka 10-12: "leasing at Atrium", not "Atrium Management Company").
 
 Code found no full company name in the rendered emails or the stamped lines (tools/ingest/reply_text.has_full_company_name).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits.
 
 ### cursor-oct16a-b2
 
@@ -545,19 +554,19 @@ Answer: _(agent: confirmed / hits listed)_
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. The 36 rendered greetings in `tools/ingest/runs/2026-10-16-cursor-oct16a-b2-review.json` are full first names.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
 Code found none in the frozen plan.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. Rechecked `tools/planner/runs/2026-10-06-cursor-oct16a-b2-final-plan.json`: every email domain matches the account domain.
 
 **3. Review rows without an email** (0 expected).
 
 0 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. No pick stopped `review:no_email` in `tools/ingest/runs/2026-10-16-cursor-oct16a-b2-review.json`, and every rendered row had an email.
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In; pure office, retail or industrial, HOA-only, short-term rentals (STR), housing authorities, nonprofit housing and senior living are Out.
 
@@ -568,7 +577,11 @@ Answer: _(agent: confirmed / hits listed)_
 | Riverstone | listing category none | no listing of their own | Luka decides |
 | AMC Property Services, LLC | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides (icp_status not changed):
+- Zeller: out. Commercial office and industrial; the multifamily pages are development case studies, not a rental feed, in `tools/research/runs/2026-10-16-cursor-oct16a-b2-listings/responses/listings-02.json`.
+- Riverstone: borderline. Manufactured-housing communities, and no resident rental feed on rivstone.com, in `listings-02.json`.
+- AMC Property Services, LLC: not an ICP hit. The Boston AppFolio feed was empty on 2026-10-16, in `listings-04.json`.
+- Wilshire Skyline: not an out hit. Apartment communities; The Line Lofts studio has no list date, in `listings-03.json`. The pre-check line is a generic property-management description in `tools/finder/runs/2026-10-16-cursor-oct16a-precheck-identity.csv`.
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -576,13 +589,13 @@ Code found no dash or banned phrase in the rendered emails or the stamped lines.
 
 Read the 36 stamped openers and hooks for the last two rules: `tools/research/runs/2026-10-16-cursor-oct16a-b2-openers-openers-stamp.json`, `tools/research/runs/2026-10-16-cursor-oct16a-b2-hooks/state.json`.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. 25 openers are listing lines; all 11 stamped hooks end on a podcast invite or the mentorship lead-in. The 36 rendered emails each ask a question in the template body. Files: `tools/research/runs/2026-10-16-cursor-oct16a-b2-openers-openers-stamp.json`, `tools/research/runs/2026-10-16-cursor-oct16a-b2-hooks/state.json`.
 
 **6. Full company names.** Never a company's full name in any email (Luka 10-12: "leasing at Atrium", not "Atrium Management Company").
 
 Code found no full company name in the rendered emails or the stamped lines (tools/ingest/reply_text.has_full_company_name).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits.
 
 ### cursor-oct16a-b3
 
@@ -590,7 +603,7 @@ Answer: _(agent: confirmed / hits listed)_
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. The 36 rendered greetings in `tools/ingest/runs/2026-10-16-cursor-oct16a-b3-review.json` are full first names.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
@@ -600,13 +613,13 @@ Answer: _(agent: confirmed / hits listed)_
 | Alvia White | realtracs.com | excaliburhomes.com | Luka decides |
 | Corey Kautzky | fioreco.com | fiorecompanies.com | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, 3 hits. Noah Munoz (`nmunoz@pillarmail.com` vs `pillarcommunities.com`), Alvia White (`awhite@realtracs.com` vs `excaliburhomes.com`), and Corey Kautzky (`ckautzky@fioreco.com` vs `fiorecompanies.com`), in `tools/planner/runs/2026-10-06-cursor-oct16a-b3-final-plan.json`. Luka decides.
 
 **3. Review rows without an email** (0 expected).
 
 0 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. No pick stopped `review:no_email`. Howard Reef, Chris Madrigal, and Justin Coleman were not rendered (`review:missing_variable`); each has an email.
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In; pure office, retail or industrial, HOA-only, short-term rentals (STR), housing authorities, nonprofit housing and senior living are Out.
 
@@ -618,7 +631,11 @@ Answer: _(agent: confirmed / hits listed)_
 | CLASS | listing category none | no listing of their own | Luka decides |
 | Duke Management | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides (icp_status not changed):
+- Justin Coleman / CLASS: out. A third-party apartment leasing vendor with no inventory of its own, in `tools/research/runs/2026-10-16-cursor-oct16a-b3-listings/responses/listings-03.json`. Judge hold in `tools/research/runs/2026-10-16-cursor-oct16a-b3-hooks/responses/judge-01.json`.
+- Cornerstone Managed Properties: not an ICP hit. Ohio apartments; the floor-plans page marks no unit available, in `listings-02.json`.
+- bellevueliving.com: not an ICP hit. An apartment map with no available unit in the page text, in `listings-03.json`.
+- Duke Management: not an ICP hit. Duke Properties' AppFolio feed was empty on 2026-10-16, in `listings-04.json`.
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -626,13 +643,13 @@ Code found no dash or banned phrase in the rendered emails or the stamped lines.
 
 Read the 36 stamped openers and hooks for the last two rules: `tools/research/runs/2026-10-16-cursor-oct16a-b3-openers-openers-stamp.json`, `tools/research/runs/2026-10-16-cursor-oct16a-b3-hooks/state.json`.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. 28 openers are listing lines; all 8 stamped hooks end on a podcast invite or the mentorship lead-in. Howard Reef's and Justin Coleman's hooks are blank and were not rendered. The 36 rendered emails each ask a question in the template body. Files: `tools/research/runs/2026-10-16-cursor-oct16a-b3-openers-openers-stamp.json`, `tools/research/runs/2026-10-16-cursor-oct16a-b3-hooks/state.json`.
 
 **6. Full company names.** Never a company's full name in any email (Luka 10-12: "leasing at Atrium", not "Atrium Management Company").
 
 Code found no full company name in the rendered emails or the stamped lines (tools/ingest/reply_text.has_full_company_name).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits.
 
 ### cursor-oct16a-b4
 
@@ -640,7 +657,7 @@ Answer: _(agent: confirmed / hits listed)_
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. The 25 rendered greetings in `tools/ingest/runs/2026-10-16-cursor-oct16a-b4-review.json` are full first names.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
@@ -648,13 +665,13 @@ Answer: _(agent: confirmed / hits listed)_
 |---|---|---|---|
 | Stacey Huntington | windermere.com | ewingandclark.com | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, 1 hit. Stacey Huntington, `shuntington@windermere.com` vs `ewingandclark.com`, in `tools/planner/runs/2026-10-06-cursor-oct16a-b4-final-plan.json`. Luka decides.
 
 **3. Review rows without an email** (0 expected).
 
 1 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, 1 hit, not rendered. Todd Freitas (`fd48ec70-c97f-474d-a509-88ba59974cb2`, ppm-inc.com), stopped `review:no_email` in `tools/ingest/runs/2026-10-16-cursor-oct16a-b4-review.json`.
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In; pure office, retail or industrial, HOA-only, short-term rentals (STR), housing authorities, nonprofit housing and senior living are Out.
 
@@ -668,7 +685,14 @@ Answer: _(agent: confirmed / hits listed)_
 | HH Fund | listing category none | no listing of their own | Luka decides |
 | Metropolitan Management | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides (icp_status not changed):
+- Julie Brewen / Housing Catalyst: out. Public housing authority. Judge hold in `tools/research/runs/2026-10-16-cursor-oct16a-b4-hooks/responses/judge-01.json`. Already rejected; no email draft.
+- Tangela Crosby CMCA / TNWLC: out. HOA, condominium, and cooperative association management, no rental feed, in `tools/research/runs/2026-10-16-cursor-oct16a-b4-listings/responses/listings-03.json`. Judge hold in `judge-01.json`. Not in the auto-reject table.
+- Mick Hintz / Horizon Develop Build Manage: out. Greentree Glen Senior Apartments is for residents 62 and older, in `tools/research/runs/2026-10-16-cursor-oct16a-b4-listings/responses/listings-02.json`. The opener is stamped in `tools/research/runs/2026-10-16-cursor-oct16a-b4-openers-openers-stamp.json` and the email was rendered. The rule-breaker rejection did not include him.
+- Ewing & Clark Inc: borderline brokerage. 767 NWMLS rentals, two name the firm; the residential one was listed 2026-08-07 (70 days), so the category is none, in `tools/research/runs/2026-10-16-cursor-oct16a-b4-listings2/responses/listings-01.json`.
+- ppm-inc.com: not an ICP hit. The listings page showed 0 of 0, in `listings-02.json`.
+- HH Fund: not an ICP hit. Student-housing portfolio page, no vacancy, in `listings-04.json`.
+- Metropolitan Management: not an ICP hit. Building index, no vacant unit on the pages opened, in `listings-05.json`.
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -676,10 +700,10 @@ Code found no dash or banned phrase in the rendered emails or the stamped lines.
 
 Read the 25 stamped openers and hooks for the last two rules: `tools/research/runs/2026-10-16-cursor-oct16a-b4-openers-openers-stamp.json`, `tools/research/runs/2026-10-16-cursor-oct16a-b4-hooks/state.json`.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. 17 openers are listing lines, including Mick Hintz's senior-apartment line (an ICP hold, not a dash or a banned phrase). All 8 stamped hooks end on a podcast invite or the mentorship lead-in. Julie Brewen's and Tangela Crosby's hooks are blank and were not rendered. The 25 rendered emails each ask a question in the template body. Files: `tools/research/runs/2026-10-16-cursor-oct16a-b4-openers-openers-stamp.json`, `tools/research/runs/2026-10-16-cursor-oct16a-b4-hooks/state.json`.
 
 **6. Full company names.** Never a company's full name in any email (Luka 10-12: "leasing at Atrium", not "Atrium Management Company").
 
 Code found no full company name in the rendered emails or the stamped lines (tools/ingest/reply_text.has_full_company_name).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits.
