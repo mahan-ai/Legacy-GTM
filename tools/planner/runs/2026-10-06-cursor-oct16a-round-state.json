@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-16T15:57:47Z",
- "updated": "2026-10-16T17:25:30Z",
+ "updated": "2026-10-16T17:25:50Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct16a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct16a-b2-cursor-state.json",
@@ -101,7 +101,14 @@
   "tools/research/runs/2026-10-16-cursor-oct16a-b4-listings/prompts/listings-03.md": 1,
   "tools/research/runs/2026-10-16-cursor-oct16a-b4-listings/prompts/listings-04.md": 1,
   "tools/research/runs/2026-10-16-cursor-oct16a-b4-listings/prompts/listings-05.md": 1,
-  "tools/research/runs/2026-10-16-cursor-oct16a-b4-listings2/prompts/listings-01.md": 1
+  "tools/research/runs/2026-10-16-cursor-oct16a-b4-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b1-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b3-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b4-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b4-hooks/prompts/identify-02.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-02.md": 1,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-03.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-16-cursor-oct16a-b1-listings/prompts/listings-01.md": 1792169278.4146466,
@@ -123,7 +130,14 @@
   "tools/research/runs/2026-10-16-cursor-oct16a-b4-listings/prompts/listings-03.md": 1792169278.414679,
   "tools/research/runs/2026-10-16-cursor-oct16a-b4-listings/prompts/listings-04.md": 1792169278.414679,
   "tools/research/runs/2026-10-16-cursor-oct16a-b4-listings/prompts/listings-05.md": 1792169278.414679,
-  "tools/research/runs/2026-10-16-cursor-oct16a-b4-listings2/prompts/listings-01.md": 1792171029.831723
+  "tools/research/runs/2026-10-16-cursor-oct16a-b4-listings2/prompts/listings-01.md": 1792171029.831723,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b1-listings2/prompts/listings-01.md": 1792171550.2307665,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b3-listings2/prompts/listings-01.md": 1792171550.2307804,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b4-hooks/prompts/identify-01.md": 1792171550.2307904,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b4-hooks/prompts/identify-02.md": 1792171550.230794,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-01.md": 1792171550.2307973,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-02.md": 1792171550.2307973,
+  "tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-03.md": 1792171550.2307973
  },
  "gave_up": [],
  "waves": [
@@ -214,6 +228,59 @@
     }
    ],
    "held_s": 0
+  },
+  {
+   "at": "2026-10-16T17:25:50Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct16a-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-16-cursor-oct16a-b1-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct16a-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-16-cursor-oct16a-b3-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct16a-b4",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-16-cursor-oct16a-b4-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct16a-b4",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-16-cursor-oct16a-b4-hooks/prompts/identify-02.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct16a-b4",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-01.md",
+      "tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-02.md",
+      "tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-03.md"
+     ]
+    }
+   ],
+   "held_s": 100
   }
  ],
  "report": {
@@ -286,7 +353,7 @@
    [
     "b4",
     "contact2",
-    "contact2",
+    "hooks-write",
     [
      [
       "contact",
@@ -295,7 +362,7 @@
      ],
      [
       "contact2",
-      "running",
+      "done",
       "2026-10-16T17:24:10Z"
      ],
      [
@@ -308,8 +375,8 @@
     8
    ]
   ],
-  "changes": 47,
-  "at": "2026-10-16T17:25:30Z",
-  "stages_done": 7
+  "changes": 48,
+  "at": "2026-10-16T17:25:50Z",
+  "stages_done": 8
  }
 }
