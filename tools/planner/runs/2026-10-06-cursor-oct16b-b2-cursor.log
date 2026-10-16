@@ -385,3 +385,29 @@ accounts by size: 11-50 12, 51-250 11
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T20:34:09Z]
+[commit: committed and pushed to main]   [2026-10-16T20:34:09Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct16b-b2-c6-input.json --label cursor-oct16b-b2-c6 --cap-usd 0.30 --apply   [2026-10-16T20:34:09Z]
+[contact] WARNING: findymail did not answer 3 lookup(s) (3 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 3  passed 3  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 3  passed 0  stopped 3  BALANCED
+finders  arrived 3  passed 0  stopped 3  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 3  passed 0  stopped 3  BALANCED
+write  arrived 3  passed 3  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (3)  25acba68-61cc-4b13-bb04-7f51976193b3, b7ad94ad-76ce-47e5-a54d-3d5d7f7a8ce5, 032da155-0d8d-453b-a259-57554dd38d77
+-- finders stopped, by reason --
+  finder:not_found  (3)  25acba68-61cc-4b13-bb04-7f51976193b3, b7ad94ad-76ce-47e5-a54d-3d5d7f7a8ce5, 032da155-0d8d-453b-a259-57554dd38d77
+-- outcome stopped, by reason --
+  contact:not_found  (3)  25acba68-61cc-4b13-bb04-7f51976193b3, b7ad94ad-76ce-47e5-a54d-3d5d7f7a8ce5, 032da155-0d8d-453b-a259-57554dd38d77
+[exit 0]
+[plan lock: waited 22s]   [2026-10-16T20:35:15Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct16b-b2-cohort.txt --date 2026-10-06 --today 2026-10-16 --label cursor-oct16b-b2-r6 --facts /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-listings-facts.json   [2026-10-16T20:35:15Z]

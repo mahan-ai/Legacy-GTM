@@ -1,0 +1,306 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-c5-contact",
+ "label": "cursor-oct16b-b1-c5-contact",
+ "started": "2026-10-16T20:33:34Z",
+ "ended": "2026-10-16T20:34:39Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "ed3c2144-4928-469e-88f2-5300bebddcc2",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 7.962
+  },
+  {
+   "name": "finders",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "ed3c2144-4928-469e-88f2-5300bebddcc2",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "ed3c2144-4928-469e-88f2-5300bebddcc2",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    }
+   ],
+   "seconds": 28.977
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.534
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "ed3c2144-4928-469e-88f2-5300bebddcc2",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.404
+  },
+  {
+   "name": "write",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.711
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.927
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0022,
+  "by_kind": {
+   "catch_all_probe": 0.0001,
+   "verify": 0.0021,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0022
+ },
+ "timings": {
+  "total_seconds": 55.515,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 7.962,
+   "finders": 28.977,
+   "verify": 10.534,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.404,
+   "write": 0.711,
+   "queue": 6.927
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct16b-b1-c5-input.json",
+  "today": "2026-10-16",
+  "rows": [
+   {
+    "record_id": "5e77aa60-ac23-4430-9746-7119029cab5b",
+    "account_id": "e3b88278-31d3-49c8-95f3-e69a6dbcbb77",
+    "domain": "standardmanagement.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "rpope@standardmanagement.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "rpope@standardmanagement.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "ed3c2144-4928-469e-88f2-5300bebddcc2",
+    "account_id": "8ee342f4-edbd-478a-8229-9082f2bf6b7c",
+    "domain": "rentpure.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 1,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "ed3c2144-4928-469e-88f2-5300bebddcc2"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.2,
+   "spent_usd": 0.0022,
+   "by_kind": {
+    "catch_all_probe": 0.0001,
+    "verify": 0.0021,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "standardmanagement.com": "No",
+   "rentpure.com": "No"
+  },
+  "catch_all_control": {
+   "standardmanagement.com": {
+    "addresses": [
+     "myesjxzxkema@standardmanagement.com",
+     "afluavtiuyur@standardmanagement.com",
+     "rqvqmrrtider@standardmanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "rentpure.com": {
+    "addresses": [
+     "chwjchmzglsi@rentpure.com",
+     "smvjvhvtsfxg@rentpure.com",
+     "cupcfykiyims@rentpure.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "standardmanagement.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 1
+   },
+   "prospeo": {
+    "400 not_found": 1
+   },
+   "anymailfinder": {
+    "200 not_found": 1
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}
