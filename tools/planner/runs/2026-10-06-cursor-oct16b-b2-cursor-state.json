@@ -23,16 +23,37 @@
  },
  "stages": {
   "prepare": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-16T20:04:08Z",
    "host": "cursor:68575f9d-dd71-48d3-a0ca-a6086f5222c2",
-   "pid": 11784
+   "pid": 11784,
+   "ended": "2026-10-16T20:04:21Z"
   }
  },
  "facts": [],
- "listings": [],
- "tasks": [],
- "next": "prepare",
+ "listings": [
+  {
+   "run_id": "2026-10-16-cursor-oct16b-b2-listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-listings/prompts/listings-01.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-listings/prompts/listings-02.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-listings/prompts/listings-03.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-listings/prompts/listings-04.md"
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "kind": "listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-listings/prompts/listings-01.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-listings/prompts/listings-02.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-listings/prompts/listings-03.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-listings/prompts/listings-04.md"
+   ]
+  }
+ ],
+ "next": "contact",
  "current": "prepare",
  "contact": {
   "rounds": 0,
@@ -45,5 +66,6 @@
  },
  "summary": {},
  "created": "2026-10-16T19:38:36Z",
- "updated": "2026-10-16T20:04:08Z"
+ "updated": "2026-10-16T20:04:21Z",
+ "p2_picks": 62
 }
