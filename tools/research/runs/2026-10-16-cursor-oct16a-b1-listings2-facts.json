@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-16-cursor-oct16a-b1-listings2",
+ "generated_at": "2026-10-16T17:35:00Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+   "domain": "pjmorgan.com",
+   "found_at": "2026-10-16",
+   "expires_at": "2026-10-18",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; AppFolio https://pjmorgan.appfolio.com/listings showed 21 Omaha-area rentals on 2026-10-16, including 5404 S 207th Court, Elkhorn, NE 68022, available now. Zillow price history for that home has a latest Listed for rent row on 8/17/2026 at $2,000, which is 60 days before 2026-10-16. Newer dated homes on the same feed include 304 S 84th St (listed 8/31/2026, 46 days) and 14464 Saratoga St (listed 9/25/2026, 21 days)."
+  },
+  {
+   "scope": "account",
+   "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+   "domain": "pjmorgan.com",
+   "found_at": "2026-10-16",
+   "expires_at": "2026-10-18",
+   "name": "listing_name",
+   "value": "5404 S 207th Court",
+   "source_url": "https://www.zillow.com/homes/5404-S-207th-Ct-Elkhorn,-NE-68022_rb/",
+   "evidence": "PJ Morgan Real Estate's AppFolio feed lists this townhome today at $2,000, 3 bd / 2.5 ba, 1,646 sqft, and the detail page names PJ Morgan Real Estate, (402) 397-7775. The Zillow rental page (Elkhorn, NE 68022) repeats that same rent, size, and description. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+   "domain": "pjmorgan.com",
+   "found_at": "2026-10-16",
+   "expires_at": "2026-10-18",
+   "name": "listing_days",
+   "value": "60",
+   "source_url": "https://www.zillow.com/homes/5404-S-207th-Ct-Elkhorn,-NE-68022_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-16 minus listed 2026-08-17"
+  }
+ ]
+}

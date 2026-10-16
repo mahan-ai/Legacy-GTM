@@ -1,0 +1,52 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-16-cursor-oct16a-b1-listings2-listings-ingest",
+ "label": "cursor-oct16a-b1-listings2-listings-ingest",
+ "started": "2026-10-16T17:35:00Z",
+ "ended": "2026-10-16T17:35:00Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-16-cursor-oct16a-b1-listings2",
+  "today": "2026-10-16",
+  "facts_path": "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b1-listings2-facts.json",
+  "facts_written": 3,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 0,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+    "domain": "pjmorgan.com",
+    "name": "PJ Morgan Real Estate",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

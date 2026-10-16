@@ -149,7 +149,7 @@
    ]
   }
  },
- "Property Management / PM - General / 11-50 / IC / Leasing / no-track": {
+ "Property Management / Residential - Single Family+Student Housing / 51-250 / IC / Leasing / no-track": {
   "campaigns": [
    "4091659"
   ],
@@ -166,7 +166,7 @@
    ]
   }
  },
- "Property Management+Real Estate Brokerage / PM - General / 11-50 / IC / Leasing / no-track": {
+ "Property Management / PM - General / 11-50 / IC / Leasing / no-track": {
   "campaigns": [
    "4091660"
   ],
@@ -174,6 +174,27 @@
    "firstName"
   ],
   "require_by_campaign": {
+   "4091660": [
+    "firstName"
+   ]
+  }
+ },
+ "Property Management+Real Estate Brokerage / PM - General / 11-50 / IC / Leasing / no-track": {
+  "campaigns": [
+   "4091659",
+   "4091660"
+  ],
+  "require": [
+   "firstName",
+   "listing_name",
+   "outreach_hook"
+  ],
+  "require_by_campaign": {
+   "4091659": [
+    "firstName",
+    "listing_name",
+    "outreach_hook"
+   ],
    "4091660": [
     "firstName"
    ]
@@ -214,19 +235,6 @@
     "firstName",
     "listing_name",
     "outreach_hook"
-   ]
-  }
- },
- "Property Management / Residential - Single Family+Student Housing / 51-250 / IC / Leasing / no-track": {
-  "campaigns": [
-   "4091660"
-  ],
-  "require": [
-   "firstName"
-  ],
-  "require_by_campaign": {
-   "4091660": [
-    "firstName"
    ]
   }
  },
@@ -515,13 +523,13 @@
   "3589c2d2-8df7-4f0f-951f-38fe85c279e3",
   "3726161c-9b27-48d2-b81a-ecd61bd58909",
   "38d7580c-a332-4a91-91f3-c682e178a272",
-  "50d1c71a-04c2-44a9-89c2-09e514abac05",
   "516052dd-a755-4b0e-a9ab-9142c393667e",
   "54052ab5-e657-4a7b-9f45-ecfb2bccb5eb",
   "54dca2cf-0fdc-4799-83c7-a50e0d999772",
   "579611e0-1df3-43a1-9e10-fdaede0efdc8",
   "5e199d67-3001-4eef-add0-39b4238add4f",
   "5f037817-8b81-49c1-9be9-d09039d13e71",
+  "607e4353-e721-40f3-afda-77e1237d082d",
   "67e6eac1-5495-4a01-8275-52a1ee3c0488",
   "7364054c-cf0c-43a6-bf7d-62b9b387e41d",
   "749c9dac-8c94-47f9-bf50-3936ddaaf653",
@@ -531,9 +539,10 @@
   "8394b885-3e07-4c19-a4ee-79ddf41d8497",
   "94e5ca88-3ca9-4451-96a6-a55211850ebd",
   "992552c0-f87d-4aaa-8ec0-4b29ce6bf995",
+  "a032bf1f-5a68-482d-acb9-cb700824a423",
   "a08bf164-4218-4fd4-b48c-b31bf24ffb22",
-  "a5fe3220-ef5b-4c26-8efb-25cf392f67b0",
   "a64a7c51-e3ae-4aa5-be7b-1602f6bcbb62",
+  "b428f003-230e-40b6-aee5-e5b7406183a3",
   "b897604b-1674-41ac-b288-b2fba6616a1d",
   "bbecf841-950c-4c45-93fd-210f2ce69d34",
   "bc04dc2e-50d0-4974-a064-92bebbc0c5c2",
@@ -541,7 +550,6 @@
   "c266c025-09ef-495b-a558-2fddce8da90a",
   "c4059e7a-4891-4c32-a220-50f1363dee45",
   "c815ecab-42f3-4d19-b1e0-1d26e70f651a",
-  "d3b3b5b8-2f53-4736-9635-a5bdbcf42122",
   "d6adcbb2-f37f-4d9a-9ecd-f362329742b8",
   "e4a0347c-ec19-482b-b272-f56ddc8b5b6a",
   "e8f1c97d-d329-41ec-8c37-1220d2a51e0e",
@@ -572,17 +580,16 @@
   "2c8492bf-99af-4114-b1c4-4c16c0f7eac4": "Email",
   "7d9e3633-a146-45ce-ad88-2ffce5cfebe8": "Email",
   "f32c65f4-cbcc-43f9-95ca-f8d0030ec876": "Email",
-  "a5fe3220-ef5b-4c26-8efb-25cf392f67b0": "Email",
+  "b428f003-230e-40b6-aee5-e5b7406183a3": "Email",
   "172d4797-1ac1-42f7-90a4-22c1489c2d99": "Email",
   "c4059e7a-4891-4c32-a220-50f1363dee45": "Email",
   "b897604b-1674-41ac-b288-b2fba6616a1d": "Email",
+  "3589c2d2-8df7-4f0f-951f-38fe85c279e3": "Email",
   "7364054c-cf0c-43a6-bf7d-62b9b387e41d": "Email",
   "7d3b2bdc-7327-4de7-a55e-361a410e26ff": "Email",
   "a08bf164-4218-4fd4-b48c-b31bf24ffb22": "Email",
   "beae7e3a-6007-44b1-8029-f464a4a9ab8a": "Email",
   "d6adcbb2-f37f-4d9a-9ecd-f362329742b8": "Email",
-  "3589c2d2-8df7-4f0f-951f-38fe85c279e3": "Email",
-  "d3b3b5b8-2f53-4736-9635-a5bdbcf42122": "Email",
   "3726161c-9b27-48d2-b81a-ecd61bd58909": "Email",
   "54052ab5-e657-4a7b-9f45-ecfb2bccb5eb": "Email",
   "8161b5a3-dfdf-4086-91b1-6bbbfdf2a15b": "Email",
@@ -592,7 +599,8 @@
   "54dca2cf-0fdc-4799-83c7-a50e0d999772": "LinkedIn",
   "579611e0-1df3-43a1-9e10-fdaede0efdc8": "LinkedIn",
   "06f37509-ca72-4762-b76e-19fbec145f1d": "LinkedIn",
-  "50d1c71a-04c2-44a9-89c2-09e514abac05": "Email",
+  "607e4353-e721-40f3-afda-77e1237d082d": "Email",
+  "a032bf1f-5a68-482d-acb9-cb700824a423": "Email",
   "24c3fcb7-1c66-480f-b9c1-61c31da0c18a": "Email",
   "2e6f9538-6df1-4ab4-b4ab-fda5002d94d5": "Email",
   "8394b885-3e07-4c19-a4ee-79ddf41d8497": "Email",
@@ -618,17 +626,16 @@
   "2c8492bf-99af-4114-b1c4-4c16c0f7eac4": "4091654",
   "7d9e3633-a146-45ce-ad88-2ffce5cfebe8": "4091656",
   "f32c65f4-cbcc-43f9-95ca-f8d0030ec876": "4091654",
-  "a5fe3220-ef5b-4c26-8efb-25cf392f67b0": "4091649",
+  "b428f003-230e-40b6-aee5-e5b7406183a3": "4091649",
   "172d4797-1ac1-42f7-90a4-22c1489c2d99": "4091649",
   "c4059e7a-4891-4c32-a220-50f1363dee45": "4086413",
   "b897604b-1674-41ac-b288-b2fba6616a1d": "4091651",
-  "7364054c-cf0c-43a6-bf7d-62b9b387e41d": "4091659",
-  "7d3b2bdc-7327-4de7-a55e-361a410e26ff": "4091660",
+  "3589c2d2-8df7-4f0f-951f-38fe85c279e3": "4091659",
+  "7364054c-cf0c-43a6-bf7d-62b9b387e41d": "4091660",
+  "7d3b2bdc-7327-4de7-a55e-361a410e26ff": "4091659",
   "a08bf164-4218-4fd4-b48c-b31bf24ffb22": "4091659",
   "beae7e3a-6007-44b1-8029-f464a4a9ab8a": "4091659",
   "d6adcbb2-f37f-4d9a-9ecd-f362329742b8": "4091660",
-  "3589c2d2-8df7-4f0f-951f-38fe85c279e3": "4091660",
-  "d3b3b5b8-2f53-4736-9635-a5bdbcf42122": "4091659",
   "3726161c-9b27-48d2-b81a-ecd61bd58909": "4091646",
   "54052ab5-e657-4a7b-9f45-ecfb2bccb5eb": "4091647",
   "8161b5a3-dfdf-4086-91b1-6bbbfdf2a15b": "4091649",
@@ -638,7 +645,8 @@
   "54dca2cf-0fdc-4799-83c7-a50e0d999772": "li-sales-l4-luka-no-note",
   "579611e0-1df3-43a1-9e10-fdaede0efdc8": "li-sales-l4-luka-note",
   "06f37509-ca72-4762-b76e-19fbec145f1d": "li-sales-l4-luka-no-note",
-  "50d1c71a-04c2-44a9-89c2-09e514abac05": "4091660",
+  "607e4353-e721-40f3-afda-77e1237d082d": "4091660",
+  "a032bf1f-5a68-482d-acb9-cb700824a423": "4091660",
   "24c3fcb7-1c66-480f-b9c1-61c31da0c18a": "4091647",
   "2e6f9538-6df1-4ab4-b4ab-fda5002d94d5": "4091656",
   "8394b885-3e07-4c19-a4ee-79ddf41d8497": "4091649",
@@ -657,6 +665,9 @@
   "5f037817-8b81-49c1-9be9-d09039d13e71": "4091649"
  },
  "person_vars": {
+  "38d7580c-a332-4a91-91f3-c682e178a272": {
+   "listing_name": "5404 S 207th Court"
+  },
   "bbecf841-950c-4c45-93fd-210f2ce69d34": {
    "listing_name": "115 E 100 N"
   },
@@ -672,17 +683,17 @@
   "b897604b-1674-41ac-b288-b2fba6616a1d": {
    "listing_name": "1112 Larkin St #103"
   },
-  "7364054c-cf0c-43a6-bf7d-62b9b387e41d": {
-   "listing_name": "1112 Larkin St #103"
+  "3589c2d2-8df7-4f0f-951f-38fe85c279e3": {
+   "listing_name": "1500 Dustin Drive, Unit 4"
+  },
+  "7d3b2bdc-7327-4de7-a55e-361a410e26ff": {
+   "listing_name": "5404 S 207th Court"
   },
   "a08bf164-4218-4fd4-b48c-b31bf24ffb22": {
    "listing_name": "110 Kaden Drive"
   },
   "beae7e3a-6007-44b1-8029-f464a4a9ab8a": {
    "listing_name": "8025 W Belmont Ave, Unit 103"
-  },
-  "d3b3b5b8-2f53-4736-9635-a5bdbcf42122": {
-   "listing_name": "604 Cherrywood Court #04"
   },
   "a64a7c51-e3ae-4aa5-be7b-1602f6bcbb62": {
    "listing_name": "110 Kaden Drive"
@@ -693,6 +704,9 @@
   "033e867e-bb8c-4e00-a067-07ba8b143f46": {
    "listing_name": "110 Kaden Drive"
   },
+  "f5caebbd-231e-482a-bb75-c44056bd0030": {
+   "listing_name": "5404 S 207th Court"
+  },
   "c266c025-09ef-495b-a558-2fddce8da90a": {
    "listing_name": "1500 Dustin Drive, Unit 4"
   },
@@ -701,18 +715,20 @@
   }
  },
  "person_vars_expire": {
+  "38d7580c-a332-4a91-91f3-c682e178a272": "2026-10-18",
   "bbecf841-950c-4c45-93fd-210f2ce69d34": "2026-10-18",
   "2c8492bf-99af-4114-b1c4-4c16c0f7eac4": "2026-10-18",
   "f32c65f4-cbcc-43f9-95ca-f8d0030ec876": "2026-10-18",
   "c4059e7a-4891-4c32-a220-50f1363dee45": "2026-10-18",
   "b897604b-1674-41ac-b288-b2fba6616a1d": "2026-10-18",
-  "7364054c-cf0c-43a6-bf7d-62b9b387e41d": "2026-10-18",
+  "3589c2d2-8df7-4f0f-951f-38fe85c279e3": "2026-10-18",
+  "7d3b2bdc-7327-4de7-a55e-361a410e26ff": "2026-10-18",
   "a08bf164-4218-4fd4-b48c-b31bf24ffb22": "2026-10-18",
   "beae7e3a-6007-44b1-8029-f464a4a9ab8a": "2026-10-18",
-  "d3b3b5b8-2f53-4736-9635-a5bdbcf42122": "2026-10-18",
   "a64a7c51-e3ae-4aa5-be7b-1602f6bcbb62": "2026-10-18",
   "30da7810-823d-43e3-9f4c-807d31a23474": "2026-10-18",
   "033e867e-bb8c-4e00-a067-07ba8b143f46": "2026-10-18",
+  "f5caebbd-231e-482a-bb75-c44056bd0030": "2026-10-18",
   "c266c025-09ef-495b-a558-2fddce8da90a": "2026-10-18",
   "94e5ca88-3ca9-4451-96a6-a55211850ebd": "2026-10-18"
  }
