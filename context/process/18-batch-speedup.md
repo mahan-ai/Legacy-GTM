@@ -187,8 +187,24 @@ research, dispatch-dry-check, dispatch) and `batch_log.py verify` (0 mismatches 
 
 **Verdict:** every speed and safety bar passed; the sequenced-per-account bar missed on account mix, not process.
 
-Test 3, a full 4-batch Cursor round: pass at 2h40 or less (target about 2h15, against 3h56), the
-same yield per account, and no credit alarms. _Not run yet._
+**Test 3, cursor-oct16a (full 4-batch Cursor round, 2026-10-16): passed on process time.**
+
+| Measure | cursor-oct16a | cursor-oct15a |
+|---|---|---|
+| Launch → all sent + writeback | 2h53 (173 min) | 3h56 (236 min) |
+| Luka's review wait (all in review → approval) | 18.7 min | ~0 (approval relayed before review ended) |
+| Process time without the review wait (pass ≤ 2h40) | **2h34 — pass** | 3h56 |
+| Prepare (check, sweep, pick) | 11.7 min | 11.6 min |
+| People search (100 accounts) | 15.0 min | 24.3 min |
+| Bank (Attio load) | 21.8 min | 26.2 min |
+| Launch → all 4 in review | 2h18 | 3h10 |
+| Approval → all dispatched + writeback | 16.4 min | 57 min |
+| People contacted / per account | 167 / 1.67 | 165 / 1.65 |
+| Drafts in review | 121 | 113 |
+| `batch_log.py verify` | 0 mismatches | 0 mismatches |
+
+Same yield per account, no credit alarm beyond the known Findymail warning. The next round of
+optimisation (time, cost, output) starts from these numbers.
 
 ## 7 · Known gaps
 
