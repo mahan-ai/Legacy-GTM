@@ -45,10 +45,11 @@
    "ended": "2026-10-16T20:35:17Z"
   },
   "contact2": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-16T20:40:45Z",
    "host": "cursor:68575f9d-dd71-48d3-a0ca-a6086f5222c2",
-   "pid": 35135
+   "pid": 35135,
+   "ended": "2026-10-16T20:41:47Z"
   }
  },
  "facts": [
@@ -75,8 +76,25 @@
    "ingested": true
   }
  ],
- "tasks": [],
- "next": "contact2",
+ "tasks": [
+  {
+   "kind": "openers",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-01.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-02.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-03.md"
+   ]
+  },
+  {
+   "kind": "identify",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/identify-01.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/identify-02.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/identify-03.md"
+   ]
+  }
+ ],
+ "next": "hooks-write",
  "current": "contact2",
  "contact": {
   "rounds": 5,
@@ -167,9 +185,27 @@
  },
  "summary": {},
  "created": "2026-10-16T19:38:36Z",
- "updated": "2026-10-16T20:41:02Z",
+ "updated": "2026-10-16T20:41:47Z",
  "p2_picks": 64,
  "presence_facts": "tools/finder/runs/2026-10-16-cursor-oct16b-b1-presence-presence-facts.json",
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct16b-b1-uncovered-facts-needed.json",
- "uncovered": 2
+ "uncovered": 0,
+ "writes": {
+  "openers": {
+   "run_id": "2026-10-16-cursor-oct16b-b1-openers",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-01.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-02.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-03.md"
+   ]
+  },
+  "hooks": {
+   "run_id": "2026-10-16-cursor-oct16b-b1-hooks",
+   "identify": [
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/identify-01.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/identify-02.md",
+    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/identify-03.md"
+   ]
+  }
+ }
 }

@@ -470,3 +470,32 @@ accounts by size: 11-50 12, 51-250 12
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T20:41:04Z]
+[commit: committed and pushed to main]   [2026-10-16T20:41:04Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-16-cursor-oct16b-b1-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct16b-b1-final-plan.json --label cursor-oct16b-b1-openers   [2026-10-16T20:41:04Z]
+run 2026-10-16-cursor-oct16b-b1-openers
+/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-02.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-openers/prompts/openers-03.md
+openers  arrived 46  passed 27  stopped 19  BALANCED
+-- openers stopped, by reason --
+  openers:held  (11)  46c8f404-11e4-47e0-b0ba-ecc8e87df2b9, 56929e74-d89c-4615-a6c5-d09cd4424532, 98b957b6-ea77-4501-a85b-d4d351528a03, 08614f43-2e79-45af-8d44-985cf302505b, 1f12e234-a706-4b3a-93b8-578b9eb7b845
+  openers:not_sales  (7)  f997fbe0-5f51-4273-9f45-5d7d1ca9af49, 649988ad-1cbe-4bc5-85de-430c0436c60c, 2f091b75-bcef-48b1-98e5-ea5bbfb3e4d7, 33e8de11-eaa5-4f87-8b48-b955ad5e4ad7, cac8fd98-3df9-4915-a492-05e140856cb9
+  openers:not_email  (1)  6d4f68de-ebfb-41bb-8beb-02c6f072d9dc
+report /workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct16b-b1-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct16b-b1-final-research-emailable.json   [2026-10-16T20:41:04Z]
+hookable: 12 of 12 -> tools/planner/runs/2026-10-06-cursor-oct16b-b1-final-research-emailable.json Email 11, LinkedIn 1
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct16b-b1-final-research-emailable.json --label cursor-oct16b-b1-hooks --max-searches 600 --batch-size 5   [2026-10-16T20:41:04Z]
+/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/identify-01.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/identify-02.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/prompts/identify-03.md
+intake  arrived 12  passed 12  stopped 0  BALANCED
+discover  arrived 12  passed 12  stopped 0  BALANCED
+exa: $0.17 total, $0.015/person (target $0.20), not adapted
+[exit 0]
