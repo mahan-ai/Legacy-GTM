@@ -487,3 +487,30 @@ accounts by size: 11-50 13, 51-250 12
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T17:35:35Z]
+[commit: committed and pushed to main]   [2026-10-16T17:35:35Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-16-cursor-oct16a-b3-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct16a-b3-final-plan.json --label cursor-oct16a-b3-openers   [2026-10-16T17:35:35Z]
+run 2026-10-16-cursor-oct16a-b3-openers
+/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b3-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b3-openers/prompts/openers-02.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b3-openers/prompts/openers-03.md
+openers  arrived 51  passed 29  stopped 22  BALANCED
+-- openers stopped, by reason --
+  openers:not_sales  (12)  220e3280-b86c-4740-a211-5810614702a1, 7f16db0a-ae02-4b25-9fb0-ce8300279b6e, 071ab722-2f16-4d51-afbe-d02ca24f8253, b9787dab-84d3-4704-81bd-51e9e0b277e0, 942fb149-b7fa-4206-8e6a-9f552fd4e7c1
+  openers:held  (10)  44e36589-e073-43b0-8c25-50afcb6e126e, 6f274d3d-042f-4059-ad89-e1f39f1660cd, d1930284-c7a4-4a9a-8850-97e479092d78, f23a7a78-f03a-4708-8c60-93efa8ed1c0d, c3dda181-229b-4c69-8073-7fa2f768c1c0
+report /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b3-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct16a-b3-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct16a-b3-final-research-emailable.json   [2026-10-16T17:35:36Z]
+hookable: 10 of 10 -> tools/planner/runs/2026-10-06-cursor-oct16a-b3-final-research-emailable.json Email 10
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct16a-b3-final-research-emailable.json --label cursor-oct16a-b3-hooks --max-searches 600 --batch-size 5   [2026-10-16T17:35:36Z]
+/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b3-hooks/prompts/identify-01.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b3-hooks/prompts/identify-02.md
+intake  arrived 10  passed 10  stopped 0  BALANCED
+discover  arrived 10  passed 10  stopped 0  BALANCED
+exa: $0.14 total, $0.014/person (target $0.20), not adapted
+[exit 0]
