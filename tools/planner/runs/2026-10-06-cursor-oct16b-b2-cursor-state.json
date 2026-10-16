@@ -49,6 +49,12 @@
    "host": "cursor:68575f9d-dd71-48d3-a0ca-a6086f5222c2",
    "pid": 44817,
    "ended": "2026-10-16T20:59:12Z"
+  },
+  "hooks-judge": {
+   "status": "running",
+   "started": "2026-10-16T21:06:35Z",
+   "host": "cursor:68575f9d-dd71-48d3-a0ca-a6086f5222c2",
+   "pid": 48311
   }
  },
  "facts": [
@@ -74,16 +80,9 @@
    "ingested": true
   }
  ],
- "tasks": [
-  {
-   "kind": "write",
-   "prompts": [
-    "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b2-hooks/prompts/write-01.md"
-   ]
-  }
- ],
+ "tasks": [],
  "next": "hooks-judge",
- "current": "hooks-write",
+ "current": "hooks-judge",
  "contact": {
   "rounds": 8,
   "rounds_attempted": 6,
@@ -215,7 +214,7 @@
  },
  "summary": {},
  "created": "2026-10-16T19:38:36Z",
- "updated": "2026-10-16T20:59:12Z",
+ "updated": "2026-10-16T21:06:35Z",
  "p2_picks": 62,
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct16b-b2-uncovered-facts-needed.json",
  "uncovered": 0,
