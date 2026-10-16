@@ -1,0 +1,544 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-loop-oct16-precheck",
+ "label": "loop-oct16-precheck",
+ "started": "2026-10-16T14:26:50Z",
+ "ended": "2026-10-16T14:28:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 35,
+   "passed": 34,
+   "stopped": [
+    {
+     "id": "acct:215-management-inc.ueniweb.com",
+     "reason": "account:no_domain",
+     "detail": "215-management-inc.ueniweb.com"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 34,
+   "passed": 34,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:cornerstonerent.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Cornerstone Residential Management"
+    },
+    {
+     "id": "acct:urbanresource.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Urban Resource"
+    },
+    {
+     "id": "acct:wpdmanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> WPD Management"
+    },
+    {
+     "id": "acct:bella.llc",
+     "reason": "identity:name_fix",
+     "detail": "None -> The Bella Group"
+    },
+    {
+     "id": "acct:eprodesse.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> EProdesse"
+    },
+    {
+     "id": "acct:afi-llc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> AFI, LLC"
+    },
+    {
+     "id": "acct:apertopm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Aperto Property Management, Inc."
+    },
+    {
+     "id": "acct:rmbradley.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> RM Bradley"
+    },
+    {
+     "id": "acct:brodersachse.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Broder Sachse Real Estate"
+    },
+    {
+     "id": "acct:axiomproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Axiom Properties"
+    },
+    {
+     "id": "acct:kohner.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Kohner Properties, Inc."
+    },
+    {
+     "id": "acct:propertymoves.co.uk",
+     "reason": "identity:name_fix",
+     "detail": "None -> Property Moves"
+    },
+    {
+     "id": "acct:propnexusa.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> \u7f8e\u56fd\u4f11\u65af\u987f\u5546\u4e1a\u4f4f\u5b85\u7269\u8054\u623f\u5730\u4ea7\u516c\u53f8 PropNex Realty"
+    },
+    {
+     "id": "acct:hoffmanncre.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Hoffmann Commercial Real Estate"
+    },
+    {
+     "id": "acct:charlestonpc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Charleston Property Company"
+    },
+    {
+     "id": "acct:incomepropertyspecialists.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Income Property Specialists"
+    },
+    {
+     "id": "acct:vegasrooftops.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Las Vegas Real Estate Agent"
+    },
+    {
+     "id": "acct:lapmg.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Los Angeles Property Management Group"
+    },
+    {
+     "id": "acct:neproperty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Northeast Property Group"
+    },
+    {
+     "id": "acct:surewaypm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> SureWay Property Management and Realty"
+    },
+    {
+     "id": "acct:pnwprop.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Pacific NW Properties"
+    },
+    {
+     "id": "acct:americanmhk.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> American Property Management"
+    },
+    {
+     "id": "acct:pjmorgan.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> PJ Morgan Real Estate"
+    }
+   ],
+   "seconds": 21.575
+  },
+  {
+   "name": "icp",
+   "arrived": 34,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "acct:rmbradley.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Our services include commercial brokerage, property management, facilities management and specialized advisory services.\""
+    },
+    {
+     "id": "acct:vegasrooftops.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"Whether you\u2019re buying, selling, or investing\""
+    },
+    {
+     "id": "acct:seyonmanagement.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Integrated property, financial, and project management for institutional owners from Maine to Florida.\""
+    },
+    {
+     "id": "acct:pnwprop.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"We lease industrial, office, warehouse, and business park space throughout the Portland/Vancouver metro area\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:cymliving.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:nxtmgt.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:cornerstonerent.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Professional Property Management\""
+    },
+    {
+     "id": "acct:urbanresource.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Looking for a Property Management company for your Miami Beach home, apartment building or condo?\""
+    },
+    {
+     "id": "acct:rmk.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:wpdmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage a portfolio of quality apartments across the south side of Chicago.\""
+    },
+    {
+     "id": "acct:bella.llc",
+     "reason": "icp:in_icp",
+     "detail": "\"The Bella Group provides property and asset management services for multi-family investments throughout Arizona.\""
+    },
+    {
+     "id": "acct:eprodesse.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We provide excellent full-service property management for our building owners and the thousands of residents who call a Prodesse property their home.\""
+    },
+    {
+     "id": "acct:afi-llc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"leading multifamily property services company\""
+    },
+    {
+     "id": "acct:apertopm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage apartment communities throughout California, Arizona, Oregon, Nevada, Kansas, and Nebraska.\""
+    },
+    {
+     "id": "acct:sheltercorp.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:alcomgt.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:brodersachse.com",
+     "reason": "icp:in_icp",
+     "detail": "\"acquiring and developing multifamily, retail, boutique, office, industrial, and mixed-use projects\""
+    },
+    {
+     "id": "acct:axiomproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Axiom currently manages approximately 6,200 apartments in the Midwest providing the following for all properties under management:\""
+    },
+    {
+     "id": "acct:kohner.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartments\""
+    },
+    {
+     "id": "acct:bristolreslet.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:propertymoves.co.uk",
+     "reason": "icp:in_icp",
+     "detail": "\"We specialise exclusively in letting and managing property\""
+    },
+    {
+     "id": "acct:propnexusa.com",
+     "reason": "icp:unclear",
+     "detail": "in_icp without a quote on the page ('\u5546\u4e1a\u4f4f\u5b85\u7269\u4e1a\u7ba1\u7406')"
+    },
+    {
+     "id": "acct:joinpeakpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Management\""
+    },
+    {
+     "id": "acct:bsdrealty.nyc",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:hoffmanncre.com",
+     "reason": "icp:in_icp",
+     "detail": "\"diverse portfolio of retail, commercial/office, multi-family housing, industrial and land in development.\""
+    },
+    {
+     "id": "acct:charlestonpc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Single Family & Condos\""
+    },
+    {
+     "id": "acct:incomepropertyspecialists.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing multifamily portfolios\""
+    },
+    {
+     "id": "acct:lapmg.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Home and condo management attracting tenants and reducing owner stress.\""
+    },
+    {
+     "id": "acct:neproperty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We offer a full range of property management services for residential and commercial clients.\""
+    },
+    {
+     "id": "acct:surewaypm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"licensed residential rental property management company\""
+    },
+    {
+     "id": "acct:vastland.com",
+     "reason": "icp:unclear",
+     "detail": "reply was not a JSON object: '{\"verdict\": \"unclear\", \"evidence\": \"\\x08\\x00\\x00\\x00\\x00\\x00\\x00^H\"}'"
+    },
+    {
+     "id": "acct:hometeampm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We specialize in full-service residential and commercial property management in San Diego County\""
+    },
+    {
+     "id": "acct:americanmhk.com",
+     "reason": "icp:in_icp",
+     "detail": "\"expert managers of single and multi-family residential properties, student housing, apartment complexes and HOAs\""
+    },
+    {
+     "id": "acct:pjmorgan.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Property Owner\""
+    }
+   ],
+   "seconds": 29.866
+  }
+ ],
+ "cost": {
+  "total_usd": 0.005806,
+  "llm_usd": 0.005806,
+  "accounts": 34
+ },
+ "timings": {
+  "total_seconds": 51.441,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 21.575,
+   "icp": 29.866
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-16-loop-oct16-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 11,
+    "write": 23
+   },
+   "linkedin_actions": {
+    "keep": 32,
+    "none": 2
+   },
+   "name_changes": [
+    {
+     "domain": "cornerstonerent.com",
+     "old": null,
+     "new": "Cornerstone Residential Management",
+     "source": "title"
+    },
+    {
+     "domain": "urbanresource.com",
+     "old": null,
+     "new": "Urban Resource",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "wpdmanagement.com",
+     "old": null,
+     "new": "WPD Management",
+     "source": "title"
+    },
+    {
+     "domain": "bella.llc",
+     "old": null,
+     "new": "The Bella Group",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "eprodesse.com",
+     "old": null,
+     "new": "EProdesse",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "afi-llc.com",
+     "old": null,
+     "new": "AFI, LLC",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "apertopm.com",
+     "old": null,
+     "new": "Aperto Property Management, Inc.",
+     "source": "title"
+    },
+    {
+     "domain": "rmbradley.com",
+     "old": null,
+     "new": "RM Bradley",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "brodersachse.com",
+     "old": null,
+     "new": "Broder Sachse Real Estate",
+     "source": "title"
+    },
+    {
+     "domain": "axiomproperties.com",
+     "old": null,
+     "new": "Axiom Properties",
+     "source": "title"
+    },
+    {
+     "domain": "kohner.com",
+     "old": null,
+     "new": "Kohner Properties, Inc.",
+     "source": "title"
+    },
+    {
+     "domain": "propertymoves.co.uk",
+     "old": null,
+     "new": "Property Moves",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "propnexusa.com",
+     "old": null,
+     "new": "\u7f8e\u56fd\u4f11\u65af\u987f\u5546\u4e1a\u4f4f\u5b85\u7269\u8054\u623f\u5730\u4ea7\u516c\u53f8 PropNex Realty",
+     "source": "title"
+    },
+    {
+     "domain": "hoffmanncre.com",
+     "old": null,
+     "new": "Hoffmann Commercial Real Estate",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "charlestonpc.com",
+     "old": null,
+     "new": "Charleston Property Company",
+     "source": "json_ld"
+    },
+    {
+     "domain": "incomepropertyspecialists.com",
+     "old": null,
+     "new": "Income Property Specialists",
+     "source": "json_ld"
+    },
+    {
+     "domain": "vegasrooftops.com",
+     "old": null,
+     "new": "Las Vegas Real Estate Agent",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "lapmg.com",
+     "old": null,
+     "new": "Los Angeles Property Management Group",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "neproperty.com",
+     "old": null,
+     "new": "Northeast Property Group",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "surewaypm.com",
+     "old": null,
+     "new": "SureWay Property Management and Realty",
+     "source": "title"
+    },
+    {
+     "domain": "pnwprop.com",
+     "old": null,
+     "new": "Pacific NW Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "americanmhk.com",
+     "old": null,
+     "new": "American Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "pjmorgan.com",
+     "old": null,
+     "new": "PJ Morgan Real Estate",
+     "source": "json_ld"
+    }
+   ],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 3,
+    "site_name": 21,
+    "linkedin": 8,
+    "site_name+linkedin": 2
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 27,
+   "verdicts": {
+    "in_icp": 21,
+    "out_commercial": 3,
+    "unclear": 2,
+    "out_not_pm": 1
+   },
+   "not_asked": {
+    "icp_status set": 3,
+    "no text": 4
+   },
+   "out": [
+    {
+     "domain": "rmbradley.com",
+     "verdict": "out_commercial",
+     "evidence": "Our services include commercial brokerage, property management, facilities management and specialized advisory services."
+    },
+    {
+     "domain": "vegasrooftops.com",
+     "verdict": "out_not_pm",
+     "evidence": "Whether you\u2019re buying, selling, or investing"
+    },
+    {
+     "domain": "seyonmanagement.com",
+     "verdict": "out_commercial",
+     "evidence": "Integrated property, financial, and project management for institutional owners from Maine to Florida."
+    },
+    {
+     "domain": "pnwprop.com",
+     "verdict": "out_commercial",
+     "evidence": "We lease industrial, office, warehouse, and business park space throughout the Portland/Vancouver metro area"
+    }
+   ],
+   "usd": 0.005806,
+   "cap_usd": 0.5
+  }
+ }
+}
