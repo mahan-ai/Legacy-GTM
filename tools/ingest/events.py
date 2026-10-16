@@ -1272,6 +1272,17 @@ REPLY_RAW_CHARS = 20_000
 
 
 def _reply_raw(payload: dict) -> str:
+    """Smartlead's plain-text copy first, unless its HTML says much more:
+    a text part can stop early (J Ryan Harvey, 2026-10-15: a Sendio
+    sender-verification email whose text part was only its "Message from
+    John Harvey" header box, so the alert and Jev saw nothing of it while
+    the agent, reading the history's HTML, saw it all)."""
+    text = _dig(payload, "reply_message.text")
+    html = _dig(payload, "reply_message.html")
+    if isinstance(text, str) and text.strip() and isinstance(html, str) and html.strip():
+        said, shown = len(" ".join(text.split())), len(" ".join(reply_text_mod.html_to_text(html).split()))
+        if shown >= 2 * said and shown - said >= 80:
+            return html[:REPLY_RAW_CHARS]
     for path in ("reply_message.text", "reply_message.html", "reply_body", "reply_text",
                  "preview_text", "email_body", "body", "text"):
         value = _dig(payload, path)
@@ -2809,6 +2820,17 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                              "try back next week, see https://example.com/cal")
     _check("a reply DM quotes the reply text", "try back next week" in reply_dm, failures)
     _check("links inside the reply text are replaced", "http" not in reply_dm.lower(), failures)
+    sav_html = ("<p>______________________</p><p>Message from \"John Harvey\"</p><p>______________________</p>"
+                "<p>In an effort to Minimize Spam E-Mail, The Ashforth Company has implemented Sender Address "
+                "Verification (SAV) as a spam filter.</p><p>When replying to this email, please make sure that the "
+                "following email address appears in the To: field of the reply: verify-1@ashforth.com</p>"
+                "<p>100% Spam Free E-Mail provided by Sendio</p>")
+    sav = {"reply_message": {"text": "______________________\n\nMessage from \"John Harvey\"", "html": sav_html}}
+    short_ok = {"reply_message": {"text": "Sure, sounds interesting.", "html": "<p>Sure, sounds interesting.</p>"}}
+    _check("a plain-text copy that stops early (Sendio, J Ryan Harvey 2026-10-15) loses to its HTML: the alert and "
+           "Jev read the whole email; a normal text copy is still used",
+           "Sender Address Verification" in _reply_shown(sav) and "Sendio" in _reply_raw(sav)
+           and _reply_raw(short_ok) == "Sure, sounds interesting.", failures)
     _check("reply text read from Smartlead's reply_message.html, tags stripped",
            _reply_text({"reply_message": {"html": "<p>Sure,&nbsp;call me</p>"}}) == "Sure, call me",
            failures)
