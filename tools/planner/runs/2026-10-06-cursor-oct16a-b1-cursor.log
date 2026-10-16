@@ -657,3 +657,8 @@ TASK judge: 2 prompt file(s)
   tools/research/runs/2026-10-16-cursor-oct16a-b1-hooks/prompts/judge-02.md
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run finish   [2026-10-16T18:03:41Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T18:03:44Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b1-hooks/responses/judge-01.json /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b1-hooks/responses/judge-02.json --run 2026-10-16-cursor-oct16a-b1-hooks   [2026-10-16T18:03:44Z]
