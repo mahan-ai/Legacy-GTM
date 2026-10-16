@@ -1,0 +1,1279 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-16-cursor-oct16a-b1-openers",
+ "label": "cursor-oct16a-b1-openers",
+ "started": "2026-10-16T17:36:17Z",
+ "today": "2026-10-16",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct16a-b1-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-16-cursor-oct16a-b1-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "38d7580c-a332-4a91-91f3-c682e178a272": {
+   "record_id": "38d7580c-a332-4a91-91f3-c682e178a272",
+   "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+   "first_name": "Ryan",
+   "job_title": "CEO & Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "pjmorgan.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "5404 S 207th Court",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+     "domain": "pjmorgan.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; AppFolio https://pjmorgan.appfolio.com/listings showed 21 Omaha-area rentals on 2026-10-16, including 5404 S 207th Court, Elkhorn, NE 68022, available now. Zillow price history for that home has a latest Listed for rent row on 8/17/2026 at $2,000, which is 60 days before 2026-10-16. Newer dated homes on the same feed include 304 S 84th St (listed 8/31/2026, 46 days) and 14464 Saratoga St (listed 9/25/2026, 21 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+     "domain": "pjmorgan.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "5404 S 207th Court",
+     "source_url": "https://www.zillow.com/homes/5404-S-207th-Ct-Elkhorn,-NE-68022_rb/",
+     "evidence": "PJ Morgan Real Estate's AppFolio feed lists this townhome today at $2,000, 3 bd / 2.5 ba, 1,646 sqft, and the detail page names PJ Morgan Real Estate, (402) 397-7775. The Zillow rental page (Elkhorn, NE 68022) repeats that same rent, size, and description. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+     "domain": "pjmorgan.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_days",
+     "value": "60",
+     "source_url": "https://www.zillow.com/homes/5404-S-207th-Ct-Elkhorn,-NE-68022_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-16 minus listed 2026-08-17"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "8",
+    "9",
+    "08",
+    "10",
+    "16",
+    "17",
+    "21",
+    "25",
+    "31",
+    "46",
+    "60",
+    "84",
+    "000",
+    "207",
+    "304",
+    "397",
+    "402",
+    "646",
+    "2026",
+    "5404",
+    "7775",
+    "14464",
+    "68022"
+   ],
+   "body": ""
+  },
+  "bbecf841-950c-4c45-93fd-210f2ce69d34": {
+   "record_id": "bbecf841-950c-4c45-93fd-210f2ce69d34",
+   "account_id": "6c95a431-c8bb-4562-93ec-7b7223eb37a7",
+   "first_name": "Jared",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "homebasicsrealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "115 E 100 N",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6c95a431-c8bb-4562-93ec-7b7223eb37a7",
+     "domain": "homebasicsrealestate.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 115 E 100 N, Orem, UT 84057 shows the latest Listed for rent on 8/31/2026. 2026-10-16 minus that date is 46 days. 516 W 300 S was listed 6/30/2026 (108 days) and 154 N 1325 W was listed 7/20/2026 (88 days); both are 70 or more days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6c95a431-c8bb-4562-93ec-7b7223eb37a7",
+     "domain": "homebasicsrealestate.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "115 E 100 N",
+     "source_url": "https://www.zillow.com/homes/115-E-100-N-Orem,-UT-84057_rb/",
+     "evidence": "homebasicspm.com, which uses office@homebasicsrealestate.com, links its resident portal to homebasics.appfolio.com, and that feed lists 115 E 100 N, Orem, UT 84057 as available now. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "6c95a431-c8bb-4562-93ec-7b7223eb37a7",
+     "domain": "homebasicsrealestate.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_days",
+     "value": "46",
+     "source_url": "https://www.zillow.com/homes/115-E-100-N-Orem,-UT-84057_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-16 minus listed 2026-08-31"
+    }
+   },
+   "allowed_numbers": [
+    "6",
+    "7",
+    "8",
+    "08",
+    "10",
+    "16",
+    "20",
+    "30",
+    "31",
+    "46",
+    "70",
+    "88",
+    "100",
+    "108",
+    "115",
+    "154",
+    "300",
+    "516",
+    "1325",
+    "2026",
+    "84057"
+   ],
+   "body": ""
+  },
+  "2c8492bf-99af-4114-b1c4-4c16c0f7eac4": {
+   "record_id": "2c8492bf-99af-4114-b1c4-4c16c0f7eac4",
+   "account_id": "8549e2ef-b6c0-4508-89a3-4e61bf49403f",
+   "first_name": "Bill",
+   "job_title": "Sales and Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "livingny.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "150 West 56th Street, Apt 6204",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8549e2ef-b6c0-4508-89a3-4e61bf49403f",
+     "domain": "livingny.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; The rent search on livingny.com was live on 2026-10-16 and included this apartment. A Zillow lookup for 150 West 56th Street resolved to a different unit, and StreetEasy day counters on other Living NY ads looked stale, so no day count was used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8549e2ef-b6c0-4508-89a3-4e61bf49403f",
+     "domain": "livingny.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "150 West 56th Street, Apt 6204",
+     "source_url": "https://www.livingny.com/search-properties?kind=rent",
+     "evidence": "The Living NY rent search lists 150 West 56th Street, Apt 6204, as a Living Exclusive 2-bedroom at $19,950 a month. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "10",
+    "16",
+    "19",
+    "56",
+    "150",
+    "950",
+    "2026",
+    "6204"
+   ],
+   "body": ""
+  },
+  "f32c65f4-cbcc-43f9-95ca-f8d0030ec876": {
+   "record_id": "f32c65f4-cbcc-43f9-95ca-f8d0030ec876",
+   "account_id": "8385da68-e4c5-4f5f-a75b-466fd99c9463",
+   "first_name": "Meghan",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "americanmhk.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "900 Davis Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8385da68-e4c5-4f5f-a75b-466fd99c9463",
+     "domain": "americanmhk.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's latest Listed for rent for 900 Davis Dr, Manhattan, KS 66502 is 10/1/2026, which is 15 days before 2026-10-16. 1045 Highland Ridge Dr was listed 10/15/2026 and 411 Research Dr was listed 10/8/2026, both newer."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8385da68-e4c5-4f5f-a75b-466fd99c9463",
+     "domain": "americanmhk.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "900 Davis Dr",
+     "source_url": "https://www.zillow.com/homes/900-Davis-Dr-Manhattan,-KS-66502_rb/",
+     "evidence": "900 Davis Dr, Manhattan, KS 66502 is on American Property Management's AppFolio feed at $1,695, and the Zillow rental for that address lists at $1,695. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "8",
+    "10",
+    "15",
+    "16",
+    "411",
+    "695",
+    "900",
+    "1045",
+    "2026",
+    "66502"
+   ],
+   "body": ""
+  },
+  "c4059e7a-4891-4c32-a220-50f1363dee45": {
+   "record_id": "c4059e7a-4891-4c32-a220-50f1363dee45",
+   "account_id": "8549e2ef-b6c0-4508-89a3-4e61bf49403f",
+   "first_name": "Jonathan",
+   "job_title": "Founder & CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "livingny.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "150 West 56th Street, Apt 6204",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "8549e2ef-b6c0-4508-89a3-4e61bf49403f",
+     "domain": "livingny.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; The rent search on livingny.com was live on 2026-10-16 and included this apartment. A Zillow lookup for 150 West 56th Street resolved to a different unit, and StreetEasy day counters on other Living NY ads looked stale, so no day count was used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "8549e2ef-b6c0-4508-89a3-4e61bf49403f",
+     "domain": "livingny.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "150 West 56th Street, Apt 6204",
+     "source_url": "https://www.livingny.com/search-properties?kind=rent",
+     "evidence": "The Living NY rent search lists 150 West 56th Street, Apt 6204, as a Living Exclusive 2-bedroom at $19,950 a month. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "10",
+    "16",
+    "19",
+    "56",
+    "150",
+    "950",
+    "2026",
+    "6204"
+   ],
+   "body": ""
+  },
+  "b897604b-1674-41ac-b288-b2fba6616a1d": {
+   "record_id": "b897604b-1674-41ac-b288-b2fba6616a1d",
+   "account_id": "f9f82e77-1379-4e47-9658-c71c00f17af6",
+   "first_name": "Amy",
+   "job_title": "Executive Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "structureproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "1112 Larkin St #103",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "f9f82e77-1379-4e47-9658-c71c00f17af6",
+     "domain": "structureproperties.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; The Intellirent feed showed 69 listings and this 1-bedroom at $2,095 available now. A Zillow URL for 1112 Larkin Street resolved to the wrong city, so no day count was used. The commercial space at 1604 Vallejo St was skipped."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "f9f82e77-1379-4e47-9658-c71c00f17af6",
+     "domain": "structureproperties.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "1112 Larkin St #103",
+     "source_url": "https://structureproperties.myintellirent.com/listings/473803",
+     "evidence": "structureproperties.com/available-rentals points renters to Structure's own availability, and the Intellirent listing for 1112 Larkin St #103 is posted by structureproperties. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "69",
+    "095",
+    "103",
+    "1112",
+    "1604"
+   ],
+   "body": ""
+  },
+  "3589c2d2-8df7-4f0f-951f-38fe85c279e3": {
+   "record_id": "3589c2d2-8df7-4f0f-951f-38fe85c279e3",
+   "account_id": "76acd462-c1ae-492c-a4a8-064cba6b581d",
+   "first_name": "Amanda",
+   "job_title": "Residential Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "yarealty.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1500 Dustin Drive, Unit 4",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "76acd462-c1ae-492c-a4a8-064cba6b581d",
+     "domain": "yarealty.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 1500 Dustin Dr #4, Normal, IL 61761 shows the latest Listed for rent on 8/27/2026. 2026-10-16 minus that date is 50 days. Older feed units that resolved on Zillow, including 601 Bradley Drive (listed 2/25/2026) and 4 Rainbow Circle (listed 7/30/2026, 78 days), are 70 or more days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "76acd462-c1ae-492c-a4a8-064cba6b581d",
+     "domain": "yarealty.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "1500 Dustin Drive, Unit 4",
+     "source_url": "https://www.zillow.com/homes/1500-Dustin-Drive-Normal,-IL-61761_rb/",
+     "evidence": "Unit 4 at 1500 Dustin Drive, Normal, IL 61761 is available now on Young America Realty's AppFolio feed, and the Zillow rental page is that same unit. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "76acd462-c1ae-492c-a4a8-064cba6b581d",
+     "domain": "yarealty.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_days",
+     "value": "50",
+     "source_url": "https://www.zillow.com/homes/1500-Dustin-Drive-Normal,-IL-61761_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-16 minus listed 2026-08-27"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "4",
+    "7",
+    "8",
+    "08",
+    "10",
+    "16",
+    "25",
+    "27",
+    "30",
+    "50",
+    "70",
+    "78",
+    "601",
+    "1500",
+    "2026",
+    "61761"
+   ],
+   "body": ""
+  },
+  "7d3b2bdc-7327-4de7-a55e-361a410e26ff": {
+   "record_id": "7d3b2bdc-7327-4de7-a55e-361a410e26ff",
+   "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+   "first_name": "Bryce",
+   "job_title": "Sales And Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "pjmorgan.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "5404 S 207th Court",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+     "domain": "pjmorgan.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; AppFolio https://pjmorgan.appfolio.com/listings showed 21 Omaha-area rentals on 2026-10-16, including 5404 S 207th Court, Elkhorn, NE 68022, available now. Zillow price history for that home has a latest Listed for rent row on 8/17/2026 at $2,000, which is 60 days before 2026-10-16. Newer dated homes on the same feed include 304 S 84th St (listed 8/31/2026, 46 days) and 14464 Saratoga St (listed 9/25/2026, 21 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+     "domain": "pjmorgan.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "5404 S 207th Court",
+     "source_url": "https://www.zillow.com/homes/5404-S-207th-Ct-Elkhorn,-NE-68022_rb/",
+     "evidence": "PJ Morgan Real Estate's AppFolio feed lists this townhome today at $2,000, 3 bd / 2.5 ba, 1,646 sqft, and the detail page names PJ Morgan Real Estate, (402) 397-7775. The Zillow rental page (Elkhorn, NE 68022) repeats that same rent, size, and description. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+     "domain": "pjmorgan.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_days",
+     "value": "60",
+     "source_url": "https://www.zillow.com/homes/5404-S-207th-Ct-Elkhorn,-NE-68022_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-16 minus listed 2026-08-17"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "8",
+    "9",
+    "08",
+    "10",
+    "16",
+    "17",
+    "21",
+    "25",
+    "31",
+    "46",
+    "60",
+    "84",
+    "000",
+    "207",
+    "304",
+    "397",
+    "402",
+    "646",
+    "2026",
+    "5404",
+    "7775",
+    "14464",
+    "68022"
+   ],
+   "body": ""
+  },
+  "a08bf164-4218-4fd4-b48c-b31bf24ffb22": {
+   "record_id": "a08bf164-4218-4fd4-b48c-b31bf24ffb22",
+   "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+   "first_name": "Matt",
+   "job_title": "Leasing Agent / Property Manager",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "prandiprop.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "110 Kaden Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+     "domain": "prandiprop.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history shows the latest Listed for rent on 9/4/2026 and a price change to $5,495 on 10/5/2026. 2026-10-16 minus 9/4/2026 is 42 days. 645 Fawn Dr was listed 7/24/2026 (84 days) and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+     "domain": "prandiprop.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "110 Kaden Drive",
+     "source_url": "https://www.zillow.com/homes/110-Kaden-Dr-Novato,-CA-94947_rb/",
+     "evidence": "PRANDI's homes-for-rent page lists 110 Kaden Drive, Novato, 94947, 4 bedrooms, 1,839 sqft, $5,495, available immediately. The Zillow rental matches that address, size, and current rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+     "domain": "prandiprop.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_days",
+     "value": "42",
+     "source_url": "https://www.zillow.com/homes/110-Kaden-Dr-Novato,-CA-94947_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-16 minus listed 2026-09-04"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "5",
+    "7",
+    "9",
+    "04",
+    "09",
+    "10",
+    "16",
+    "24",
+    "42",
+    "84",
+    "110",
+    "495",
+    "645",
+    "839",
+    "2026",
+    "94947"
+   ],
+   "body": ""
+  },
+  "beae7e3a-6007-44b1-8029-f464a4a9ab8a": {
+   "record_id": "beae7e3a-6007-44b1-8029-f464a4a9ab8a",
+   "account_id": "e364228c-3088-456c-bbd1-1d55d906c053",
+   "first_name": "Katie",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "danielmanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "8025 W Belmont Ave, Unit 103",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e364228c-3088-456c-bbd1-1d55d906c053",
+     "domain": "danielmanagement.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The listings page showed 300 units on 2026-10-16, including 8025 W Belmont Ave Unit 103, a 3-bed apartment available 11/23/26 at $3,640. No listed-for-rent date was pulled for it."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e364228c-3088-456c-bbd1-1d55d906c053",
+     "domain": "danielmanagement.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "8025 W Belmont Ave, Unit 103",
+     "source_url": "https://danielmanagementgroup.appfolio.com/listings",
+     "evidence": "The AppFolio subdomain danielmanagementgroup matches Daniel Management Group, and the feed includes this River Grove apartment among Chicago-area cities. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "10",
+    "11",
+    "16",
+    "23",
+    "26",
+    "103",
+    "300",
+    "640",
+    "2026",
+    "8025"
+   ],
+   "body": ""
+  },
+  "a64a7c51-e3ae-4aa5-be7b-1602f6bcbb62": {
+   "record_id": "a64a7c51-e3ae-4aa5-be7b-1602f6bcbb62",
+   "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+   "first_name": "Melissa",
+   "job_title": "President & CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "prandiprop.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "110 Kaden Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+     "domain": "prandiprop.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history shows the latest Listed for rent on 9/4/2026 and a price change to $5,495 on 10/5/2026. 2026-10-16 minus 9/4/2026 is 42 days. 645 Fawn Dr was listed 7/24/2026 (84 days) and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+     "domain": "prandiprop.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "110 Kaden Drive",
+     "source_url": "https://www.zillow.com/homes/110-Kaden-Dr-Novato,-CA-94947_rb/",
+     "evidence": "PRANDI's homes-for-rent page lists 110 Kaden Drive, Novato, 94947, 4 bedrooms, 1,839 sqft, $5,495, available immediately. The Zillow rental matches that address, size, and current rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+     "domain": "prandiprop.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_days",
+     "value": "42",
+     "source_url": "https://www.zillow.com/homes/110-Kaden-Dr-Novato,-CA-94947_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-16 minus listed 2026-09-04"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "5",
+    "7",
+    "9",
+    "04",
+    "09",
+    "10",
+    "16",
+    "24",
+    "42",
+    "84",
+    "110",
+    "495",
+    "645",
+    "839",
+    "2026",
+    "94947"
+   ],
+   "body": ""
+  },
+  "30da7810-823d-43e3-9f4c-807d31a23474": {
+   "record_id": "30da7810-823d-43e3-9f4c-807d31a23474",
+   "account_id": "cba6aa79-7144-4467-a7de-ff2915f4d954",
+   "first_name": "De'Tonio",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "brodersachse.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Baldwin Woods Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cba6aa79-7144-4467-a7de-ff2915f4d954",
+     "domain": "brodersachse.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Realtor.com for 131 Baldwin Cir, ZIP 48442, shows the Signature floor plan with 3 units available and the Premium floor plan with 5 units available, both 2 bed / 2 bath. The community site gives the address as Grand Blanc; the Realtor page labels the city Holly."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cba6aa79-7144-4467-a7de-ff2915f4d954",
+     "domain": "brodersachse.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "the 2-bed at Baldwin Woods Apartments",
+     "source_url": "https://www.realtor.com/rentals/details/131-Baldwin-Cir_Holly_MI_48442_M94454-01162",
+     "evidence": "Baldwin Woods is on the Broder Sachse portfolio, and baldwinwoodsapartments.com uses Broder's phone 313-765-1000. Realtor.com lists the Signature and Premium 2-bed floor plans as available and repeats the Baldwin Woods description. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "5",
+    "131",
+    "313",
+    "765",
+    "1000",
+    "48442"
+   ],
+   "body": ""
+  },
+  "033e867e-bb8c-4e00-a067-07ba8b143f46": {
+   "record_id": "033e867e-bb8c-4e00-a067-07ba8b143f46",
+   "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+   "first_name": "Christine",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "prandiprop.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "110 Kaden Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+     "domain": "prandiprop.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history shows the latest Listed for rent on 9/4/2026 and a price change to $5,495 on 10/5/2026. 2026-10-16 minus 9/4/2026 is 42 days. 645 Fawn Dr was listed 7/24/2026 (84 days) and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+     "domain": "prandiprop.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "110 Kaden Drive",
+     "source_url": "https://www.zillow.com/homes/110-Kaden-Dr-Novato,-CA-94947_rb/",
+     "evidence": "PRANDI's homes-for-rent page lists 110 Kaden Drive, Novato, 94947, 4 bedrooms, 1,839 sqft, $5,495, available immediately. The Zillow rental matches that address, size, and current rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "cb277990-2145-450c-b21f-306f7abc3a8c",
+     "domain": "prandiprop.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_days",
+     "value": "42",
+     "source_url": "https://www.zillow.com/homes/110-Kaden-Dr-Novato,-CA-94947_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-16 minus listed 2026-09-04"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "5",
+    "7",
+    "9",
+    "04",
+    "09",
+    "10",
+    "16",
+    "24",
+    "42",
+    "84",
+    "110",
+    "495",
+    "645",
+    "839",
+    "2026",
+    "94947"
+   ],
+   "body": ""
+  },
+  "f5caebbd-231e-482a-bb75-c44056bd0030": {
+   "record_id": "f5caebbd-231e-482a-bb75-c44056bd0030",
+   "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+   "first_name": "Hattie",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "pjmorgan.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "5404 S 207th Court",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+     "domain": "pjmorgan.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; AppFolio https://pjmorgan.appfolio.com/listings showed 21 Omaha-area rentals on 2026-10-16, including 5404 S 207th Court, Elkhorn, NE 68022, available now. Zillow price history for that home has a latest Listed for rent row on 8/17/2026 at $2,000, which is 60 days before 2026-10-16. Newer dated homes on the same feed include 304 S 84th St (listed 8/31/2026, 46 days) and 14464 Saratoga St (listed 9/25/2026, 21 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+     "domain": "pjmorgan.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "5404 S 207th Court",
+     "source_url": "https://www.zillow.com/homes/5404-S-207th-Ct-Elkhorn,-NE-68022_rb/",
+     "evidence": "PJ Morgan Real Estate's AppFolio feed lists this townhome today at $2,000, 3 bd / 2.5 ba, 1,646 sqft, and the detail page names PJ Morgan Real Estate, (402) 397-7775. The Zillow rental page (Elkhorn, NE 68022) repeats that same rent, size, and description. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "867fea29-ddd3-4127-8ed3-93c4301210eb",
+     "domain": "pjmorgan.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_days",
+     "value": "60",
+     "source_url": "https://www.zillow.com/homes/5404-S-207th-Ct-Elkhorn,-NE-68022_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-16 minus listed 2026-08-17"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "8",
+    "9",
+    "08",
+    "10",
+    "16",
+    "17",
+    "21",
+    "25",
+    "31",
+    "46",
+    "60",
+    "84",
+    "000",
+    "207",
+    "304",
+    "397",
+    "402",
+    "646",
+    "2026",
+    "5404",
+    "7775",
+    "14464",
+    "68022"
+   ],
+   "body": ""
+  },
+  "c266c025-09ef-495b-a558-2fddce8da90a": {
+   "record_id": "c266c025-09ef-495b-a558-2fddce8da90a",
+   "account_id": "76acd462-c1ae-492c-a4a8-064cba6b581d",
+   "first_name": "Sean",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "yarealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1500 Dustin Drive, Unit 4",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "76acd462-c1ae-492c-a4a8-064cba6b581d",
+     "domain": "yarealty.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 1500 Dustin Dr #4, Normal, IL 61761 shows the latest Listed for rent on 8/27/2026. 2026-10-16 minus that date is 50 days. Older feed units that resolved on Zillow, including 601 Bradley Drive (listed 2/25/2026) and 4 Rainbow Circle (listed 7/30/2026, 78 days), are 70 or more days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "76acd462-c1ae-492c-a4a8-064cba6b581d",
+     "domain": "yarealty.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "1500 Dustin Drive, Unit 4",
+     "source_url": "https://www.zillow.com/homes/1500-Dustin-Drive-Normal,-IL-61761_rb/",
+     "evidence": "Unit 4 at 1500 Dustin Drive, Normal, IL 61761 is available now on Young America Realty's AppFolio feed, and the Zillow rental page is that same unit. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "76acd462-c1ae-492c-a4a8-064cba6b581d",
+     "domain": "yarealty.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_days",
+     "value": "50",
+     "source_url": "https://www.zillow.com/homes/1500-Dustin-Drive-Normal,-IL-61761_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-16 minus listed 2026-08-27"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "4",
+    "7",
+    "8",
+    "08",
+    "10",
+    "16",
+    "25",
+    "27",
+    "30",
+    "50",
+    "70",
+    "78",
+    "601",
+    "1500",
+    "2026",
+    "61761"
+   ],
+   "body": ""
+  },
+  "94e5ca88-3ca9-4451-96a6-a55211850ebd": {
+   "record_id": "94e5ca88-3ca9-4451-96a6-a55211850ebd",
+   "account_id": "ddd77179-9a72-4ce6-9736-a7aa30fe19bf",
+   "first_name": "Dawn",
+   "job_title": "Chief Financial Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "kohner.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at Fairmont",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "ddd77179-9a72-4ce6-9736-a7aa30fe19bf",
+     "domain": "kohner.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Zillow's Fairmont building page lists 15 available units, including studios from $755 available now. Kohner's own site names the community and does not publish unit-level dates."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "ddd77179-9a72-4ce6-9736-a7aa30fe19bf",
+     "domain": "kohner.com",
+     "found_at": "2026-10-16",
+     "expires_at": "2026-10-18",
+     "name": "listing_name",
+     "value": "the studio at Fairmont",
+     "source_url": "https://www.zillow.com/apartments/saint-louis-mo/fairmont/5hJjB9/",
+     "evidence": "Kohner Properties lists Fairmont Apartments at 7 Maryland Plaza on kohner.com. Realtor.com's Fairmont page says Managed By Kohner Properties, and Zillow shows studios available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "7",
+    "15",
+    "755"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "38d7580c-a332-4a91-91f3-c682e178a272",
+    "bbecf841-950c-4c45-93fd-210f2ce69d34",
+    "2c8492bf-99af-4114-b1c4-4c16c0f7eac4",
+    "f32c65f4-cbcc-43f9-95ca-f8d0030ec876",
+    "c4059e7a-4891-4c32-a220-50f1363dee45",
+    "b897604b-1674-41ac-b288-b2fba6616a1d",
+    "3589c2d2-8df7-4f0f-951f-38fe85c279e3",
+    "7d3b2bdc-7327-4de7-a55e-361a410e26ff",
+    "a08bf164-4218-4fd4-b48c-b31bf24ffb22",
+    "beae7e3a-6007-44b1-8029-f464a4a9ab8a"
+   ],
+   [
+    "a64a7c51-e3ae-4aa5-be7b-1602f6bcbb62",
+    "30da7810-823d-43e3-9f4c-807d31a23474",
+    "033e867e-bb8c-4e00-a067-07ba8b143f46",
+    "f5caebbd-231e-482a-bb75-c44056bd0030",
+    "c266c025-09ef-495b-a558-2fddce8da90a",
+    "94e5ca88-3ca9-4451-96a6-a55211850ebd"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "516052dd-a755-4b0e-a9ab-9142c393667e",
+   "reason": "openers:held",
+   "detail": "row 2 (completepropertymanagement.co.uk): pick is held"
+  },
+  {
+   "id": "992552c0-f87d-4aaa-8ec0-4b29ce6bf995",
+   "reason": "openers:held",
+   "detail": "row 3 (rentrrc.com): pick is held"
+  },
+  {
+   "id": "7d9e3633-a146-45ce-ad88-2ffce5cfebe8",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (structureproperties.com): lane content"
+  },
+  {
+   "id": "b428f003-230e-40b6-aee5-e5b7406183a3",
+   "reason": "openers:not_sales",
+   "detail": "row 8 (legacyre.com): lane content"
+  },
+  {
+   "id": "172d4797-1ac1-42f7-90a4-22c1489c2d99",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (danielmanagement.com): lane content"
+  },
+  {
+   "id": "7364054c-cf0c-43a6-bf7d-62b9b387e41d",
+   "reason": "openers:not_sales",
+   "detail": "row 13 (structureproperties.com): lane content"
+  },
+  {
+   "id": "d6adcbb2-f37f-4d9a-9ecd-f362329742b8",
+   "reason": "openers:not_sales",
+   "detail": "row 17 (grcrealty.com): lane content"
+  },
+  {
+   "id": "3726161c-9b27-48d2-b81a-ecd61bd58909",
+   "reason": "openers:held",
+   "detail": "row 18 (cilker.com): pick is held"
+  },
+  {
+   "id": "54052ab5-e657-4a7b-9f45-ecfb2bccb5eb",
+   "reason": "openers:held",
+   "detail": "row 19 (awimc.com): pick is held"
+  },
+  {
+   "id": "8161b5a3-dfdf-4086-91b1-6bbbfdf2a15b",
+   "reason": "openers:not_sales",
+   "detail": "row 20 (shippyproperties.com): lane content"
+  },
+  {
+   "id": "e4a0347c-ec19-482b-b272-f56ddc8b5b6a",
+   "reason": "openers:held",
+   "detail": "row 22 (axiomproperties.com): pick is held"
+  },
+  {
+   "id": "54dca2cf-0fdc-4799-83c7-a50e0d999772",
+   "reason": "openers:not_email",
+   "detail": "row 24 (guardianassetmgt.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "579611e0-1df3-43a1-9e10-fdaede0efdc8",
+   "reason": "openers:not_email",
+   "detail": "row 25 (prd.net): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "06f37509-ca72-4762-b76e-19fbec145f1d",
+   "reason": "openers:not_email",
+   "detail": "row 26 (guardianassetmgt.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "607e4353-e721-40f3-afda-77e1237d082d",
+   "reason": "openers:not_sales",
+   "detail": "row 27 (shippyproperties.com): lane content"
+  },
+  {
+   "id": "a032bf1f-5a68-482d-acb9-cb700824a423",
+   "reason": "openers:not_sales",
+   "detail": "row 28 (axiomproperties.com): lane content"
+  },
+  {
+   "id": "24c3fcb7-1c66-480f-b9c1-61c31da0c18a",
+   "reason": "openers:held",
+   "detail": "row 29 (structureproperties.com): pick is held"
+  },
+  {
+   "id": "2e6f9538-6df1-4ab4-b4ab-fda5002d94d5",
+   "reason": "openers:not_sales",
+   "detail": "row 30 (grcrealty.com): lane content"
+  },
+  {
+   "id": "8394b885-3e07-4c19-a4ee-79ddf41d8497",
+   "reason": "openers:not_sales",
+   "detail": "row 31 (grcrealty.com): lane content"
+  },
+  {
+   "id": "34e3acae-2da9-4ca1-ac27-fcaca0d6c3ff",
+   "reason": "openers:held",
+   "detail": "row 33 (grcrealty.com): pick is held"
+  },
+  {
+   "id": "c815ecab-42f3-4d19-b1e0-1d26e70f651a",
+   "reason": "openers:held",
+   "detail": "row 34 (crmresidential.com): pick is held"
+  },
+  {
+   "id": "67e6eac1-5495-4a01-8275-52a1ee3c0488",
+   "reason": "openers:not_sales",
+   "detail": "row 36 (legacyre.com): lane content"
+  },
+  {
+   "id": "749c9dac-8c94-47f9-bf50-3936ddaaf653",
+   "reason": "openers:not_sales",
+   "detail": "row 37 (crmresidential.com): lane content"
+  },
+  {
+   "id": "bc04dc2e-50d0-4974-a064-92bebbc0c5c2",
+   "reason": "openers:not_sales",
+   "detail": "row 38 (livingny.com): lane content"
+  },
+  {
+   "id": "31b1e1b7-b4e5-44c2-b495-00f61bce738c",
+   "reason": "openers:not_email",
+   "detail": "row 39 (brodersachse.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "5e199d67-3001-4eef-add0-39b4238add4f",
+   "reason": "openers:held",
+   "detail": "row 40 (yarealty.com): pick is held"
+  },
+  {
+   "id": "e8f1c97d-d329-41ec-8c37-1220d2a51e0e",
+   "reason": "openers:held",
+   "detail": "row 41 (danielmanagement.com): pick is held"
+  },
+  {
+   "id": "5f037817-8b81-49c1-9be9-d09039d13e71",
+   "reason": "openers:not_sales",
+   "detail": "row 44 (crmresidential.com): lane content"
+  }
+ ]
+}
