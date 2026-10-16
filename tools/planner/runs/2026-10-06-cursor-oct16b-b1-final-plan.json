@@ -320,7 +320,7 @@
    "facts": true,
    "fell_back": 3,
    "no_row_fits": 0,
-   "facts_pending": 2,
+   "facts_pending": 0,
    "landed": [
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
@@ -1517,7 +1517,10 @@
    "company_domain": "indusmgmt.com",
    "job_title": "Leasing Consultant",
    "head_row": 11,
-   "vars": {},
+   "vars": {
+    "listing_name": "unit 223 at Cantera"
+   },
+   "vars_expire": "2026-10-18",
    "use_cases": [
     "intro"
    ],
@@ -1830,7 +1833,10 @@
    "company_domain": "stokleyproperties.net",
    "job_title": "Leasing Agent",
    "head_row": 11,
-   "vars": {},
+   "vars": {
+    "listing_name": "1331A Sunshine Dr"
+   },
+   "vars_expire": "2026-10-18",
    "use_cases": [
     "intro"
    ],
@@ -2838,11 +2844,12 @@
  "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
  "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
  "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
- "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16b-b1-final-contact.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16b-b1-final2-contact.json",
  "facts_paths": [
   "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings2-facts.json",
   "tools/finder/runs/2026-10-16-cursor-oct16b-b1-presence-presence-facts.json"
  ],
- "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16b-b1-final-facts-needed.json",
- "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16b-b1-final-presence-needed.json"
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16b-b1-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16b-b1-final2-presence-needed.json"
 }

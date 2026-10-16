@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-16-cursor-oct16b-b1-listings2-listings-ingest",
+ "label": "cursor-oct16b-b1-listings2-listings-ingest",
+ "started": "2026-10-16T20:40:47Z",
+ "ended": "2026-10-16T20:40:47Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-16-cursor-oct16b-b1-listings2",
+  "today": "2026-10-16",
+  "facts_path": "/workspace/tools/research/runs/2026-10-16-cursor-oct16b-b1-listings2-facts.json",
+  "facts_written": 5,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 1,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "2ac62e06-a60d-4958-8317-11fa172482c5",
+    "domain": "indusmgmt.com",
+    "name": "Indus Communities",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "a4b40ce5-d933-48db-b71e-16047aa97783",
+    "domain": "stokleyproperties.net",
+    "name": "Stokley Properties, Inc.",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}
