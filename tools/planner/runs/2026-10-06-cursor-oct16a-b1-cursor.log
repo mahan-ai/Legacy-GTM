@@ -463,3 +463,29 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-16T17:17:09Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct16a-b1-c7-input.json --label cursor-oct16a-b1-c7 --cap-usd 0.40 --apply   [2026-10-16T17:17:09Z]
+[contact] WARNING: findymail did not answer 4 lookup(s) (4 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 4  passed 4  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 4  passed 0  stopped 4  BALANCED
+finders  arrived 4  passed 1  stopped 3  BALANCED
+verify  arrived 1  passed 1  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 4  passed 1  stopped 3  BALANCED
+write  arrived 4  passed 4  stopped 0  BALANCED
+queue  arrived 1  passed 1  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  d3b3b5b8-2f53-4736-9635-a5bdbcf42122
+  convention:not_verified  (3)  a5fe3220-ef5b-4c26-8efb-25cf392f67b0, 3589c2d2-8df7-4f0f-951f-38fe85c279e3, 50d1c71a-04c2-44a9-89c2-09e514abac05
+-- finders stopped, by reason --
+  finder:not_found  (3)  d3b3b5b8-2f53-4736-9635-a5bdbcf42122, a5fe3220-ef5b-4c26-8efb-25cf392f67b0, 50d1c71a-04c2-44a9-89c2-09e514abac05
+-- outcome stopped, by reason --
+  contact:not_found  (3)  a5fe3220-ef5b-4c26-8efb-25cf392f67b0, d3b3b5b8-2f53-4736-9635-a5bdbcf42122, 50d1c71a-04c2-44a9-89c2-09e514abac05
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct16a-b1-uncovered-facts-needed.json --label cursor-oct16a-b1-listings2   [2026-10-16T17:18:18Z]
+run 2026-10-16-cursor-oct16a-b1-listings2
+/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b1-listings2/prompts/listings-01.md
+listings  arrived 1  passed 1  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b1-listings2-listings-prepare.json
+[exit 0]
