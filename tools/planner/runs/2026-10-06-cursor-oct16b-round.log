@@ -317,3 +317,7 @@ ledger: balanced — 619 rows in, 0 queued, 624 stopped with a reason
 batch_log: 58 rows (53 batches, 10 days) written to Batches!A1:Y59
 batch_log: Daily: 16 days; totals People contacted 1720, Emails sent 1642, Accounts used 1181, Accounts selected 1122, People found 8192, Contacted at searched accounts 1588, New conversations 9; reached to date 897, In-ICP 1667, never picked 214; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M17 + Daily!O1:O2
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T20:03:56Z]
+[exit 0]
+[2026-10-16T20:03:57Z] bank done; commit: committed and pushed to main
