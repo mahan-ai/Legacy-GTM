@@ -1,0 +1,39 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "d89a60ac-b2cc-43b5-b297-a3d74b94c7cb",
+      "domain": "theshermanagencyinc.com",
+      "name": "The Sherman Agency",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://tsagency.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "tsagency.appfolio.com/listings said no vacancies on 2026-10-16. theshermanagencyinc.com/residential-vacancies/ had one listing, 350 Detroit St #209, a condo for sale at $649,000. Homepage featured availabilities were commercial leases, including 7501 York Street.",
+      "unknowns": "The WordPress listings API returned a Cloudflare block, so a client-side rent filter on the residential page could not be re-queried. No monthly residential rental was in the HTML."
+    },
+    {
+      "account_id": "fd8b67f4-4bc3-4764-b230-b063a23b98fa",
+      "domain": "bristolurban.com",
+      "name": "Bristol Urban Apartments",
+      "listing_model": "apartment-community",
+      "live_listings": 43,
+      "feed_url": "https://bristolequities.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 212 at Gainsboro",
+        "address_full": "1809 SE Hawthorne Blvd #212, Portland, OR 97214",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://bristolequities.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio card is offered by Bristol Urban Apartments, names Gainsboro, and Gainsboro is on bristolurban.com/our-properties."
+      },
+      "evidence": "bristolequities.appfolio.com/listings showed 43 Portland and Vancouver units on 2026-10-16. Unit 212 at Gainsboro, 1809 SE Hawthorne Blvd, Portland, OR 97214, is a studio at $1,449, available now.",
+      "unknowns": "No per-unit listed date on the AppFolio cards. This is an apartment-community feed, so days were not taken from Zillow."
+    }
+  ]
+}

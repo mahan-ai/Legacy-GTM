@@ -1,0 +1,105 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "61e3ad2a-2629-4762-9454-9670c910b106",
+      "domain": "yalemanagementservices.com",
+      "name": "Yale Management Services",
+      "listing_model": "per-address",
+      "live_listings": 150,
+      "feed_url": "https://yale.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "10051 Pinewood Ave #204",
+        "address_full": "10051 Pinewood Ave #204, Tujunga, CA 91042",
+        "days": 51,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-26",
+        "source_url": "https://www.zillow.com/homes/10051-Pinewood-Ave-204-Tujunga,-CA-91042_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the Yale AppFolio feed today at $1,650, and the Zillow description uses Yale's specials wording (base rent, deposit with approved credit, no showings fee)."
+      },
+      "evidence": "yale.appfolio.com/listings showed 150 units on 2026-10-16, including 10051 Pinewood Ave #204, Tujunga at $1,650. Zillow's price history for that unit in Tujunga has latest Listed for rent on 2026-08-26, which is 51 days before 2026-10-16.",
+      "unknowns": "Two feed rows posted just after Pinewood (14828 Rayen St #201 and 7004 1/2 Beverly Blvd) were not dated. The next one that was dated, 1201 W Mission Rd #32 in Alhambra, was listed 2026-08-04 (73 days) and was not used. 10356 Commerce Ave #211 was also listed 2026-08-26."
+    },
+    {
+      "account_id": "9d36dfb7-f341-4fa6-b293-5b0a9865dc7c",
+      "domain": "mlpropgroup.com",
+      "name": "ML Property Group",
+      "listing_model": "apartment-community",
+      "live_listings": 9,
+      "feed_url": "https://mlpropgroup.com/en/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Foxwood Apartments",
+        "address_full": "3852 McElroy Road, Doraville, GA 30340",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.foxwoodapthomes.com/floorplans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Foxwood is linked from ML Property Group's communities page, and the Foxwood site carries the ML Property Group logo."
+      },
+      "evidence": "mlpropgroup.com/en/communities/ links 28 community sites. Foxwood's floor-plan page marks the 1x1 (1 bed, 1 bath, 875 sqft) InStock starting at $1,425. Honeytree and Gwinnett Station also showed in-stock floor plans the same way.",
+      "unknowns": "No per-unit listed date on these community sites. Availability was checked on three of the 28 communities, not all of them."
+    },
+    {
+      "account_id": "c0bcbe1d-66f0-4815-8bc7-7ab966ade421",
+      "domain": "partnershippm.com",
+      "name": "Partnership Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.partnershippm.com/communities-search-results/",
+      "category": "none",
+      "listing": null,
+      "evidence": "partnershippm.com is a directory of apartment communities (Sweetbriar, Belle Haven, and many others) with resident portals, not a unit or floor-plan feed. bellehavensc.com/models returned no floor-plan inventory. An Apartments.com Sweetbriar page did not name Partnership and still carried an April move-in special, so it was not used.",
+      "unknowns": "Could not find a public page that shows a specific Partnership unit or floor plan open today."
+    },
+    {
+      "account_id": "8bf7ed31-de31-4a3f-a8a5-e46417a14334",
+      "domain": "sinatraandcompany.com",
+      "name": "Sinatra & Co.",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://apartments.sinatraandcompany.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at MidCity Apartments",
+        "address_full": "1665 Main Street, Buffalo, NY 14209",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://apartments.sinatraandcompany.com/apartments/ny/buffalo/scre-mid-city-llc/default",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "MidCity is on Sinatra's RentCafe site (apartments.sinatraandcompany.com), and Zillow lists the building's open units by Sinatra and Company Real Estate."
+      },
+      "evidence": "The MidCity RentCafe page showed 2 one-beds from $1,625 and 2 two-beds from $1,799 available at 1665 Main Street, Buffalo, NY 14209. The RentCafe search also lists many other Sinatra communities; only MidCity's floor plans were confirmed open.",
+      "unknowns": "No per-unit listed date on the RentCafe page. Other communities on the search page were not checked unit by unit."
+    },
+    {
+      "account_id": "8ee342f4-edbd-478a-8229-9082f2bf6b7c",
+      "domain": "rentpure.com",
+      "name": "PURE Property Management",
+      "listing_model": "per-address",
+      "live_listings": 28,
+      "feed_url": "https://purepmscch.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "437 Watershed Dr",
+        "address_full": "437 Watershed Dr, Goose Creek, SC 29445",
+        "days": 59,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-18",
+        "source_url": "https://www.zillow.com/homes/437-Watershed-Dr-Goose-Creek,-SC-29445_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the PURE South Carolina AppFolio feed today, and the Zillow description names Pure HomeRiver Property Management with the same $2,099 base rent."
+      },
+      "evidence": "rentpure.com redirects to PURE Property Management. purepmscch.appfolio.com/listings showed 28 homes on 2026-10-16, including 437 Watershed Dr, Goose Creek. Zillow price history (city Goose Creek) has latest Listed for rent on 2026-08-18, which is 59 days before 2026-10-16. Older rows on that feed were 70 or more days (628 Constant Dr listed 2026-07-29; 484 Pender Woods Dr and 253 Catawba Branch Way listed 2026-08-07) and were not used.",
+      "unknowns": "purepm.appfolio.com had no vacancies. San Diego and Oregon listings on search.rentpure.com were not dated, so another office could have an older home still under 70 days. 1402 Camp Rd #1B did not resolve to a rental page."
+    }
+  ]
+}

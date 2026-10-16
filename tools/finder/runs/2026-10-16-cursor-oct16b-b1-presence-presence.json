@@ -1,0 +1,67 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-b1-presence-presence",
+ "label": "cursor-oct16b-b1-presence-presence",
+ "started": "2026-10-16T20:04:35Z",
+ "ended": "2026-10-16T20:05:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "presence",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 64.702
+  }
+ ],
+ "cost": {
+  "cap_usd": 0.25,
+  "spent_usd": 0.012,
+  "by_kind": {
+   "presence_profile": 0.012,
+   "presence_post": 0.0001,
+   "presence_comment": 0.0
+  },
+  "total_usd": 0.012
+ },
+ "timings": {
+  "total_seconds": 64.702,
+  "by_stage": {
+   "presence": 64.702
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "needed_file": "tools/planner/runs/2026-10-06-cursor-oct16b-b1-p2-presence-needed.json",
+  "today": "2026-10-16",
+  "facts_path": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-b1-presence-presence-facts.json",
+  "verdicts": {
+   "strong": 2,
+   "weak": 1,
+   "left": 0
+  },
+  "cached": 0,
+  "read": 3,
+  "activity_read": 1,
+  "rows": [
+   {
+    "record_id": "6d4f68de-ebfb-41bb-8beb-02c6f072d9dc",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "93cb50ec-af1e-4e8f-a746-28227a5099cc",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "f0d696c4-e5d1-4e92-940d-d5541fc91dcf",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   }
+  ],
+  "failed_profile_run": false
+ }
+}

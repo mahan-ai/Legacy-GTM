@@ -1,0 +1,115 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "660f888d-6882-422f-9a99-dccdf2a33cfd",
+      "domain": "ymprealestate.com",
+      "name": "YMP Real Estate Management, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 72,
+      "feed_url": "https://oakgrove-ymprealestate.securecafe.com/onlineleasing/oak-grove4/availableunits.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit C-322 at Oak Grove",
+        "address_full": "15401 NE 6th Ave, Unit C-322, Miami, FL 33162",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://oakgrove-ymprealestate.securecafe.com/onlineleasing/oak-grove4/availableunits.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "ymprealestate.com links Oak Grove online leasing to oakgrove-ymprealestate.securecafe.com, and that RentCafe page lists apartment #C-322, a 1-bedroom, at $1,500. The firm's multifamily page gives Oak Grove as 15401 NE 6th Ave, Miami, FL 33162."
+      },
+      "evidence": "The Oak Grove RentCafe availability table, linked from YMP's site, shows unit C-322 (1 bed, 672 sq ft, $1,500) with a date available of 10/18/2026. Palo Verde, Park Towers, and Riverside Palms RentCafe pages on the same ymprealestate subdomains also show open apartments. No per-unit listed-for-rent date.",
+      "unknowns": "72 is the unit rows read on those four RentCafe pages; Oak Grove and Park Towers tables may continue past the extract, and Boardwalk at Inverrary, Branson Creek Commons, Center Court, Grand Court Lakes, Landmark Towers, and Park at Hurstbourne were not opened. The 10/18/2026 figure is a move-in date, not a list date."
+    },
+    {
+      "account_id": "a4618e00-eada-49b2-becd-dbc84eb09ca0",
+      "domain": "metricpropertymanagement.com",
+      "name": "Metric Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 135,
+      "feed_url": "https://metricpropertymanagement.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 338 at Windy Hill",
+        "address_full": "1049 Windy Hill Road, Unit 338, Kyle, TX 78640",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://metricpropertymanagement.appfolio.com/listings/detail/844fde29-daba-4619-8069-9bf132faae8f",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Unit 338 is on metricpropertymanagement.appfolio.com, and the firm's communities page lists Windy Hill Apartment at 1049 Windy Hill Road, Kyle, TX 78640. The listing copy calls it a 2-bedroom apartment at Windy Hill, $1,185, available now."
+      },
+      "evidence": "Metric's AppFolio feed shows 135 unit cards at its Austin-area communities, including Windy Hill unit 338 (2 bed / 2 bath, 971 sq ft, $1,185, available now). Apartment-community units have no per-unit listed-for-rent date.",
+      "unknowns": "Two cards at 411 Brazos St, Austin, are listed at $0 and were not used. Did not pull Zillow price history for individual units."
+    },
+    {
+      "account_id": "c0b44640-9a60-4270-b8ec-6c6cc76e0432",
+      "domain": "northstarmgmt.net",
+      "name": "NorthStar Management & Consulting",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://northstarmgmt.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 226 at Metro Tucson Apartments",
+        "address_full": "3985 N Stone Avenue, Unit 226, Tucson, AZ 85705",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://northstarmgmt.appfolio.com/listings/detail/5477f8b8-09d8-4f42-bf26-694e9683eedc",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "northstarmgmt.net redirects to northstarmanagementaz.com (Tucson). The matching AppFolio at northstarmgmt.appfolio.com lists unit 226 at 3985 N Stone Avenue as a 2-bed at Metro Tucson Apartments, $1,075, available now."
+      },
+      "evidence": "NorthStar's AppFolio feed has two Tucson apartment units today: Metro Tucson Apartments unit 226 and Equinox on Prince unit 59. Both are community units with no listed-for-rent date. An unrelated northstar.appfolio.com feed in Alabama was not used.",
+      "unknowns": "The firm's vacancies page at northstarmanagementaz.com did not render listing cards in the HTML. No Zillow listed-for-rent date was pulled for these units."
+    },
+    {
+      "account_id": "515f3c6d-97c1-4be1-8f29-a34360f95ea3",
+      "domain": "hmre.net",
+      "name": "Henderson Property Management & Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 43,
+      "feed_url": "https://henderson.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "630 South Whitcomb Street",
+        "address_full": "630 South Whitcomb Street, Fort Collins, CO 80521",
+        "days": 51,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-26",
+        "source_url": "https://www.zillow.com/homes/630-South-Whitcomb-Street-Fort-Collins,-CO-80521_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Henderson's AppFolio lists 630 South Whitcomb Street, Fort Collins, CO 80521 at $2,595, 3 bed / 2 bath. The Zillow rental for that address is a house for rent and says it is professionally managed by Henderson Management and Real Estate, LLC, with base rent $2,595."
+      },
+      "evidence": "Zillow price history for 630 S Whitcomb St, Fort Collins, CO 80521 shows the latest Listed for rent on 8/26/2026 at $2,695, which is 51 days before 2026-10-16. The page city matches. 2837 Urban Pl, Berthoud, was also listed for rent on 8/26/2026. 2387 Harding Park Ct's latest Listed for rent is 7/9/2026 (99 days) and was not used.",
+      "unknowns": "Among rentals that returned a Zillow price history, Whitcomb and Urban Place are tied as the oldest under 70 days. Several feed addresses (including 2718 5th St SW, 2330 S Colorado Ave, 1123 Laporte Ave, and the Davidson Drive units) resolved to a sale or building page, or were not opened, so their list dates are unknown. The feed has 45 cards; the Boise Summit office suite and the $0 roommate add-on at 100 Mock Lane were not counted."
+    },
+    {
+      "account_id": "6e939831-07a2-4362-9382-164d9d3d513f",
+      "domain": "baypropertygroup.com",
+      "name": "Bay Property Group",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://baypropertygroup.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "1810 Canyon Oak Ct",
+        "address_full": "1810 Canyon Oak Ct, San Mateo, CA 94402",
+        "days": 15,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-01",
+        "source_url": "https://www.zillow.com/homes/1810-Canyon-Oak-Ct-San-Mateo,-CA-94402_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Bay Property Group's AppFolio lists 1810 Canyon Oak Ct, San Mateo, CA 94402 at $6,895, 3 bed / 2.5 bath. The Zillow house-for-rent page for that address lists at $6,895 and the description names Bay Property Group."
+      },
+      "evidence": "Zillow price history for 1810 Canyon Oak Ct, San Mateo, CA 94402 shows the latest Listed for rent on 10/1/2026 at $6,895, which is 15 days before 2026-10-16. The page city matches. Newer dated rentals on the same feed include 829 Masonic Ave #5 (listed 10/7/2026) and 931 Chestnut St #B (listed 10/13/2026).",
+      "unknowns": "15 days is under the 30-day window. 37232 Yolo Terrace, Fremont, was listed for rent on 7/22/2026 (86 days) and was not used. HotPads says 3263 Belmont was listed Feb 28 with no year and shows $2,275, which does not match the feed's $2,450, so it was not used. 2511 7th Ave #4 and 3738 Grand Ave did not resolve to those units' rental price histories."
+    }
+  ]
+}

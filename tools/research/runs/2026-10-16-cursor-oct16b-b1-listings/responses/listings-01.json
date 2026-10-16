@@ -1,0 +1,115 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "7ff7f199-25d6-45d4-ad87-7897cda7f175",
+      "domain": "rhmrealestategroup.com",
+      "name": "RHM Real Estate Group",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://www.rcqalive.com/apartments/oh/parma/6900-lofts/default.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 402 at 6900 Lofts",
+        "address_full": "6900 State Road, Parma, OH 44134",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rcqalive.com/apartments/oh/parma/6900-lofts/default.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "RentCafe floor-plan table updated today says property managed by RHM Real Estate Group; RHM's own case study says it manages 6900 Lofts in Parma."
+      },
+      "evidence": "RentCafe for 6900 Lofts lists unit 402, a 1-bed/1-bath at $940, availability Now, and says prices were updated today. The same table also shows unit 416 ($1,125, Now) and unit 319 ($1,145, Now).",
+      "unknowns": "A row labeled WAIT is also marked available now; it was not used as the named listing. The 3-bed floor plan heading had no unit rows in the extract. Surfside Towers is a community RHM says it manages, but the case study gives no city and no current vacancy page was found."
+    },
+    {
+      "account_id": "d84eb937-ff18-4646-9efb-64753085bfb5",
+      "domain": "communityrootshousing.org",
+      "name": "Community Roots Housing",
+      "listing_model": "apartment-community",
+      "live_listings": 17,
+      "feed_url": "https://communityrootshousing.org/find-apartment/",
+      "category": "no_days",
+      "listing": {
+        "name": "the $1,100 studio at Africatown Plaza",
+        "address_full": "1100 23rd Avenue, Seattle, WA 98122",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://communityrootshousing.org/find-apartment/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Find an Apartment vacancy grid on communityrootshousing.org lists this floor plan under Community Roots Housing's Africatown Plaza building."
+      },
+      "evidence": "The apartment finder, loaded from the site's marker listing on 2026-10-16, shows a Studio 1 Bath at Africatown Plaza for $1,100, 50% AMI, minimum income $26,400. Sixteen other floor plans at their buildings also have rents filled in; empty slots were left blank.",
+      "unknowns": "No per-unit listed date. These are income-restricted apartments (AMI caps), not a HUD waitlist. Unit numbers are not shown, only floor plan, rent, and AMI."
+    },
+    {
+      "account_id": "e3b88278-31d3-49c8-95f3-e69a6dbcbb77",
+      "domain": "standardmanagement.com",
+      "name": "Standard Asset Management & Investments",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://www.rentcafe.com/apartments/nv/las-vegas/sunset-pointe-apartments/default.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 2012 at Sunset Pointe Apartments",
+        "address_full": "2255 East Sunset Road, Las Vegas, NV 89119",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentcafe.com/apartments/nv/las-vegas/sunset-pointe-apartments/default.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Standard's portfolio lists Sunset Pointe at this address as owned and operated; sunsetpointevegas.com says it is managed by Standard Management Co with listings on RentCafe."
+      },
+      "evidence": "RentCafe, marked updated today, shows Catalina Island unit 2012 (2 bed / 2 bath) available Now, and unit 2143 also Now. The community site names Standard Management Co as manager.",
+      "unknowns": "The RentCafe extract did not print the manager line; attribution is the community site plus the firm's portfolio at the same address. Other units show availability dates of Jun 19, Jun 23, Jun 29, Jul 9, and Jul 16 with no year. No per-unit days."
+    },
+    {
+      "account_id": "f44803a3-e4a2-42e5-84a7-8650c5b7b825",
+      "domain": "pabstkinney.com",
+      "name": "Pabst, Kinney & Associates, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 63,
+      "feed_url": "https://pabstkinney.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "6226 Greenleaf Ave #E",
+        "address_full": "6226 Greenleaf Ave #E, Whittier, CA 90601",
+        "days": 65,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-12",
+        "source_url": "https://www.zillow.com/homes/6226-Greenleaf-Ave-APT-E-Whittier,-CA-90601_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "AppFolio listing today is 6226 Greenleaf Avenue #E, Whittier, CA 90601, $2,250, 2 bd/1 ba, available now. Zillow's description names Pabst, Kinney & Associates, Inc., and the rent after the 9/28/2026 price change is $2,250."
+      },
+      "evidence": "Zillow price history for 6226 Greenleaf Ave APT E, Whittier, CA 90601 shows the latest Listed for rent row on 8/12/2026 at $2,325, then price changes on 8/28/2026 and 9/28/2026 to $2,250. 2026-10-16 minus 2026-08-12 is 65 days. The page is an apartment for rent in Whittier.",
+      "unknowns": "Dated a sample of the 63 AppFolio listings, not every address. Among dated ones still under 70 days, this was the oldest. 6529 Walnut Ave's latest Listed for rent was 8/6/2026 (71 days) and was not used. The Zillow days-on-Zillow counter read 64 and was ignored."
+    },
+    {
+      "account_id": "507b0313-8c7a-4c33-9eb3-6652915775c5",
+      "domain": "argo.com",
+      "name": "Argo Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://www.argoresidential.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "562 West End Avenue #12E",
+        "address_full": "562 West End Avenue #12E, New York, NY 10024",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.argoresidential.com/listing/562-west-end-avenue-12e",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Argo Residential listing, agent Lian Lebret at lianl@argo.com. The site footer is 50 West 17th Street and info@argo.com, the same office as Argo Real Estate."
+      },
+      "evidence": "On 2026-10-16 the Argo Residential listings index (67 cards, 12 pages) included two For Rent listings: 562 West End Avenue #12E at $3,650 (1 bed) and 67 East 11th Street #515 at $6,995. The 12E page says Listing Type For Rent and has no list date.",
+      "unknowns": "No Listed-for-rent date. The Zillow page for 562 W End Ave APT 12E was not an active rental. StreetEasy and HotPads fetches returned no page. The other 65 index cards are for-sale and were not used."
+    }
+  ]
+}
