@@ -71,11 +71,11 @@
  "next": "contact2",
  "current": "contact2",
  "contact": {
-  "rounds": 7,
+  "rounds": 8,
   "rounds_attempted": 6,
-  "spend": 1.047,
+  "spend": 1.0471,
   "found": 40,
-  "failed": 43,
+  "failed": 44,
   "by_round": [
    {
     "round": 1,
@@ -174,6 +174,20 @@
      "catch_all_cap": 0,
      "api_error": 0
     }
+   },
+   {
+    "round": 8,
+    "picks": 1,
+    "cap": 0.1,
+    "spend": 0.0001,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 1,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
    }
   ],
   "notes": [],
@@ -187,8 +201,8 @@
  },
  "summary": {},
  "created": "2026-10-16T15:57:48Z",
- "updated": "2026-10-16T17:24:31Z",
+ "updated": "2026-10-16T17:25:09Z",
  "p2_picks": 56,
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct16a-b4-uncovered-facts-needed.json",
- "uncovered": 1
+ "uncovered": 0
 }

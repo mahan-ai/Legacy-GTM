@@ -510,3 +510,44 @@ attio writes skipped: 0
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T17:24:31Z]
 [commit: committed and pushed to main]   [2026-10-16T17:24:31Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-16T17:24:33Z]
+[commit: committed and pushed to main]   [2026-10-16T17:24:33Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct16a-b4-c8-input.json --label cursor-oct16a-b4-c8 --cap-usd 0.10 --apply   [2026-10-16T17:24:33Z]
+[contact] WARNING: findymail did not answer 1 lookup(s) (1 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 0  stopped 1  BALANCED
+finders  arrived 1  passed 0  stopped 1  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 0  stopped 1  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  fd48ec70-c97f-474d-a509-88ba59974cb2
+-- finders stopped, by reason --
+  finder:not_found  (1)  fd48ec70-c97f-474d-a509-88ba59974cb2
+-- outcome stopped, by reason --
+  contact:not_found  (1)  fd48ec70-c97f-474d-a509-88ba59974cb2
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-16-cursor-oct16a-b4-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct16a-b4-final-plan.json --label cursor-oct16a-b4-openers   [2026-10-16T17:25:09Z]
+run 2026-10-16-cursor-oct16a-b4-openers
+/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-02.md
+/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-openers/prompts/openers-03.md
+openers  arrived 41  passed 21  stopped 20  BALANCED
+-- openers stopped, by reason --
+  openers:held  (10)  4b57c4b5-969d-4474-9a56-41a25252529f, 7d9c1152-1456-45d9-bb99-80e8d976495c, 2924d72b-d806-4877-a12f-bb07555e41db, 7f25a040-285f-4856-acaf-a1bb640f9e5f, 9866fa56-049f-451c-8d7c-15c3d140d07b
+  openers:not_sales  (10)  fba2022f-3c59-4159-908c-bf5d4adf0db7, 8433bca1-a197-477a-93fa-8418342487b7, cae6ffcb-6867-47d4-920c-71b1ad4ef528, 23b5dd71-e426-4fff-a13b-76c3334a1880, da0ce0d2-237e-429f-96c4-65129c569071
+report /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b4-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct16a-b4-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct16a-b4-final-research-emailable.json   [2026-10-16T17:25:09Z]
+hookable: 10 of 10 -> tools/planner/runs/2026-10-06-cursor-oct16a-b4-final-research-emailable.json Email 10
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct16a-b4-final-research-emailable.json --label cursor-oct16a-b4-hooks --max-searches 600 --batch-size 5   [2026-10-16T17:25:09Z]

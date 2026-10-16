@@ -1,0 +1,386 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16a-b2-c6-contact",
+ "label": "cursor-oct16a-b2-c6-contact",
+ "started": "2026-10-16T17:22:58Z",
+ "ended": "2026-10-16T17:24:50Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "2d67d314-db3d-4891-9026-d57fb9c53565",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "fac19ddd-fb1e-448f-bbba-10668e600dcf",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 38.389
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "2d67d314-db3d-4891-9026-d57fb9c53565",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "fac19ddd-fb1e-448f-bbba-10668e600dcf",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "2d67d314-db3d-4891-9026-d57fb9c53565",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "fac19ddd-fb1e-448f-bbba-10668e600dcf",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    }
+   ],
+   "seconds": 14.651
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.602
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "2d67d314-db3d-4891-9026-d57fb9c53565",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "fac19ddd-fb1e-448f-bbba-10668e600dcf",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 2.692
+  },
+  {
+   "name": "write",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.458
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.251
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0261,
+  "by_kind": {
+   "catch_all_probe": 0.0181,
+   "verify": 0.0081,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0261
+ },
+ "timings": {
+  "total_seconds": 78.043,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 38.389,
+   "finders": 14.651,
+   "verify": 10.602,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 2.692,
+   "write": 1.458,
+   "queue": 10.251
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct16a-b2-c6-input.json",
+  "today": "2026-10-16",
+  "rows": [
+   {
+    "record_id": "2d67d314-db3d-4891-9026-d57fb9c53565",
+    "account_id": "625a581c-8459-4461-a39e-d169ff41d202",
+    "domain": "davlyninvestments.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "fac19ddd-fb1e-448f-bbba-10668e600dcf",
+    "account_id": "7cfc456f-f40a-4150-89df-6de8610fc476",
+    "domain": "amcpropertyservices.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "534fd1f2-fe72-4216-b014-62b87b2a5795",
+    "account_id": "95b1dff4-43b4-44e6-96e3-0d24d804484d",
+    "domain": "westhomepmc.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "psaenz@westhomepmc.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "psaenz@westhomepmc.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-16"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "2d67d314-db3d-4891-9026-d57fb9c53565",
+   "fac19ddd-fb1e-448f-bbba-10668e600dcf"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0261,
+   "by_kind": {
+    "catch_all_probe": 0.0181,
+    "verify": 0.0081,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "davlyninvestments.com": "No",
+   "amcpropertyservices.com": "No",
+   "westhomepmc.com": "No"
+  },
+  "catch_all_control": {
+   "davlyninvestments.com": {
+    "addresses": [
+     "ekmlberkpgfy@davlyninvestments.com",
+     "bjbdaybgqbxc@davlyninvestments.com",
+     "stkzoxaqnygs@davlyninvestments.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "amcpropertyservices.com": {
+    "addresses": [
+     "iljpoiibkgim@amcpropertyservices.com",
+     "twbbgldkddpm@amcpropertyservices.com",
+     "ruikokburvcg@amcpropertyservices.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "westhomepmc.com": {
+    "addresses": [
+     "dlwyglwzjdcc@westhomepmc.com",
+     "daylsfsmrmda@westhomepmc.com",
+     "hgwixhlxtiye@westhomepmc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "davlyninvestments.com": "flast",
+   "amcpropertyservices.com": "first",
+   "westhomepmc.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 2
+   },
+   "prospeo": {
+    "400 not_found": 2
+   },
+   "anymailfinder": {
+    "200 not_found": 2
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}
