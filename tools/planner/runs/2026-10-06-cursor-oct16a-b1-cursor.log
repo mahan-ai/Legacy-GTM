@@ -321,3 +321,25 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-16T17:14:21Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct16a-b1-c5-input.json --label cursor-oct16a-b1-c5 --cap-usd 0.50 --apply   [2026-10-16T17:14:21Z]
+[contact] WARNING: findymail did not answer 5 lookup(s) (5 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 5  passed 5  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 5  passed 0  stopped 5  BALANCED
+finders  arrived 5  passed 0  stopped 5  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 5  passed 0  stopped 5  BALANCED
+write  arrived 5  passed 5  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  69e29b39-f73e-437f-baf2-1b1464e4664e
+  convention:not_verified  (4)  91385f19-1f7b-4aee-b4d8-25abc75cf903, 200ea331-7153-4bee-938d-c674898caaaa, 7902aed9-d79d-4f81-b7ad-dfea4a92f4d5, a9bb6edd-0754-404a-a53a-157a789c74ff
+-- finders stopped, by reason --
+  finder:not_found  (5)  69e29b39-f73e-437f-baf2-1b1464e4664e, 91385f19-1f7b-4aee-b4d8-25abc75cf903, 200ea331-7153-4bee-938d-c674898caaaa, 7902aed9-d79d-4f81-b7ad-dfea4a92f4d5, a9bb6edd-0754-404a-a53a-157a789c74ff
+-- outcome stopped, by reason --
+  contact:not_found  (5)  91385f19-1f7b-4aee-b4d8-25abc75cf903, 200ea331-7153-4bee-938d-c674898caaaa, 69e29b39-f73e-437f-baf2-1b1464e4664e, 7902aed9-d79d-4f81-b7ad-dfea4a92f4d5, a9bb6edd-0754-404a-a53a-157a789c74ff
+[exit 0]
+[plan lock: waited 9s]   [2026-10-16T17:15:21Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct16a-b1-cohort.txt --date 2026-10-06 --today 2026-10-16 --label cursor-oct16a-b1-r5 --facts /workspace/tools/research/runs/2026-10-16-cursor-oct16a-b1-listings-facts.json --facts tools/finder/runs/2026-10-16-cursor-oct16a-b1-presence-presence-facts.json   [2026-10-16T17:15:21Z]
