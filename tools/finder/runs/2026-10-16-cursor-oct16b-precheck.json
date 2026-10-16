@@ -1,0 +1,892 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-16-cursor-oct16b-precheck",
+ "label": "cursor-oct16b-precheck",
+ "started": "2026-10-16T19:43:41Z",
+ "ended": "2026-10-16T19:45:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 66,
+   "passed": 65,
+   "stopped": [
+    {
+     "id": "acct:215-management-inc.ueniweb.com",
+     "reason": "account:no_domain",
+     "detail": "215-management-inc.ueniweb.com"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 65,
+   "passed": 64,
+   "stopped": [
+    {
+     "id": "acct:orsidny.com",
+     "reason": "identity:unverified",
+     "detail": "site: New York Full Service Property Management Company; neither the attio name nor a site name shares a word with 'orsidny'"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:pabstkinney.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Pabst Kinney and Associates, Inc."
+    },
+    {
+     "id": "acct:rentpure.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> PURE Property Management Company"
+    },
+    {
+     "id": "acct:oxforddevelopment.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Oxford Development Company"
+    },
+    {
+     "id": "acct:ymprealestate.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> YMP Real Estate"
+    },
+    {
+     "id": "acct:universitypartners.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> University Partners"
+    },
+    {
+     "id": "acct:kelleycp.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Kelley Commercial Partners Arkansas's Premier Commercial Real Estate Firm"
+    },
+    {
+     "id": "acct:realatlas.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Atlas Real Estate"
+    },
+    {
+     "id": "acct:ohioequities.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> NAI Ohio Equities"
+    },
+    {
+     "id": "acct:ticommunities.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> TI Communities"
+    },
+    {
+     "id": "acct:birchstoneres.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Birchstone Residential"
+    },
+    {
+     "id": "acct:hotelmc.net",
+     "reason": "identity:name_fix",
+     "detail": "None -> Hotel Management & Consulting"
+    },
+    {
+     "id": "acct:singlesourceproperty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> SingleSource Property Solutions"
+    },
+    {
+     "id": "acct:12oaks.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> 12 Oaks Senior Living"
+    },
+    {
+     "id": "acct:rosevalleymanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Rose Valley Management"
+    },
+    {
+     "id": "acct:terrus.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Terrus Real Estate Group"
+    },
+    {
+     "id": "acct:northterrace.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> North Terrace Property Management"
+    },
+    {
+     "id": "acct:reszi.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Live Reszi"
+    },
+    {
+     "id": "acct:theshermanagencyinc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> The Sherman Agency"
+    },
+    {
+     "id": "acct:phoac.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Property Advantage"
+    },
+    {
+     "id": "acct:bristolurban.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Vintage Apartments with an Urban Feel"
+    },
+    {
+     "id": "acct:rhoresidential.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> RHO Residential"
+    },
+    {
+     "id": "acct:cwdrealestate.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> CWD Real Estate Investment"
+    },
+    {
+     "id": "acct:topangamanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Topanga Management Company"
+    },
+    {
+     "id": "acct:macphersonspm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> MacPherson\u2019s Real Estate"
+    },
+    {
+     "id": "acct:thepivotalcompanies.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Pivotal"
+    },
+    {
+     "id": "acct:roysebrinkmeyer.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Royse + Brinkmeyer"
+    },
+    {
+     "id": "acct:matrixgroupinc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Matrix Group, Inc."
+    },
+    {
+     "id": "acct:carydale.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Carydale"
+    },
+    {
+     "id": "acct:wcpm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> West Coast Property Management"
+    },
+    {
+     "id": "acct:ebrpha.org",
+     "reason": "identity:name_fix",
+     "detail": "None -> EBRPHA"
+    },
+    {
+     "id": "acct:lexingtonpmc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Lexington Property Management"
+    },
+    {
+     "id": "acct:titanrei.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Titan Property Management"
+    },
+    {
+     "id": "acct:guidepm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Guide Property Services"
+    },
+    {
+     "id": "acct:sofosrealty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Sofos Realty Corporation"
+    },
+    {
+     "id": "acct:acepm.net",
+     "reason": "identity:name_fix",
+     "detail": "None -> ACE Property Management, Inc."
+    },
+    {
+     "id": "acct:greenresidential.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Green Residential"
+    },
+    {
+     "id": "acct:olivereg.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Olive Real Estate Group"
+    }
+   ],
+   "seconds": 41.93
+  },
+  {
+   "name": "icp",
+   "arrived": 64,
+   "passed": 54,
+   "stopped": [
+    {
+     "id": "acct:oxforddevelopment.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"We\u2019ve been developing real estate for more than 60 years.\""
+    },
+    {
+     "id": "acct:kelleycp.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Arkansas's premier commercial real estate firm\""
+    },
+    {
+     "id": "acct:ohioequities.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"expert commercial real estate brokerage and property management services.\""
+    },
+    {
+     "id": "acct:hotelmc.net",
+     "reason": "icp:out_commercial",
+     "detail": "\"Hotel Management and Consulting, HMC is a people-focused, award-winning hotel property management company.\""
+    },
+    {
+     "id": "acct:singlesourceproperty.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"SingleSource is a nationwide service provider to many of the largest loan origination, servicing, and secondary entities.\""
+    },
+    {
+     "id": "acct:12oaks.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"provides third-party management and consulting services to senior living communities.\""
+    },
+    {
+     "id": "acct:matrixgroupinc.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Matrix Group, Inc. is a privately owned, full-service commercial real estate company\""
+    },
+    {
+     "id": "acct:ebrpha.org",
+     "reason": "icp:out_not_pm",
+     "detail": "\"We\u2019re a public agency working to make affordable housing a reality for every family in East Baton Rouge Parish.\""
+    },
+    {
+     "id": "acct:sofosrealty.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Hawaii Commercial Real Estate and Property Management.\""
+    },
+    {
+     "id": "acct:olivereg.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Olive Real Estate Group is a trusted leader in Colorado Springs commercial real estate, delivering results across office, industrial, retail, land & investments.\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:rhmrealestategroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:communityrootshousing.org",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:standardmanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:pabstkinney.com",
+     "reason": "icp:in_icp",
+     "detail": "\"services over 300 apartment buildings, 150 homes and condos\""
+    },
+    {
+     "id": "acct:argo.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:yalemanagementservices.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:mlpropgroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:partnershippm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:indusmgmt.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:sinatraandcompany.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:rentpure.com",
+     "reason": "icp:in_icp",
+     "detail": "\"the nation\u2019s largest third-party property management company for single-family rental (SFR) properties.\""
+    },
+    {
+     "id": "acct:ymprealestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"acquisition and management of both multifamily and commercial properties\""
+    },
+    {
+     "id": "acct:stuartco.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:universitypartners.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing student housing communities\""
+    },
+    {
+     "id": "acct:realatlas.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management, Rentals, Brokerage, Real Estate Investing\""
+    },
+    {
+     "id": "acct:ticommunities.com",
+     "reason": "icp:in_icp",
+     "detail": "\"TI Communities manages leasing apartments near me\""
+    },
+    {
+     "id": "acct:birchstoneres.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management Services\""
+    },
+    {
+     "id": "acct:unitedpropertymgt.com",
+     "reason": "icp:unclear",
+     "detail": "reply was not a JSON object: '{\"verdict\": \"unclear\", \"evidence\": \"\\x08\\x00\\x00\\x00\\x00\\x00\\x00\\x03z8(^\\'O(o[\"}'"
+    },
+    {
+     "id": "acct:rosevalleymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage innovative, high quality high-rise, mid-rise, and garden-style apartment communities across the US.\""
+    },
+    {
+     "id": "acct:cisnj.com",
+     "reason": "icp:in_icp",
+     "detail": "\"development, construction, & management company\""
+    },
+    {
+     "id": "acct:terrus.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Rentals\""
+    },
+    {
+     "id": "acct:altmancos.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in the acquisition, development, construction, property management, and asset management of exceptional rental apartment communities\""
+    },
+    {
+     "id": "acct:abbeyresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"At Abbey Residential we are dedicated to providing the best in apartment homes.\""
+    },
+    {
+     "id": "acct:genesisproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multifamily development and property management firm\""
+    },
+    {
+     "id": "acct:metricpropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:northstarmgmt.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:hmre.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:baypropertygroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:innovativerealtyfl.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:rizepm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:stokleyproperties.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:novapn.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:northterrace.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializes in leasing and managing quality apartments and homes\""
+    },
+    {
+     "id": "acct:reszi.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Professionally managed single-family rental homes\""
+    },
+    {
+     "id": "acct:theshermanagencyinc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:phoac.com",
+     "reason": "icp:in_icp",
+     "detail": "\"expert investment property management\""
+    },
+    {
+     "id": "acct:bristolurban.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Bristol Urban Apartments offers professional and experienced property management in Portland, OR and Vancouver, WA.\""
+    },
+    {
+     "id": "acct:rhoresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multifamily property management company\""
+    },
+    {
+     "id": "acct:cwdrealestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"investing to turn floors four through ten into 140 apartments\""
+    },
+    {
+     "id": "acct:topangamanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"developing and managing student housing communities\""
+    },
+    {
+     "id": "acct:macphersonspm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing residential properties\""
+    },
+    {
+     "id": "acct:thepivotalcompanies.com",
+     "reason": "icp:in_icp",
+     "detail": "\"expert property operations & consulting for Student, Multifamily, & Military Housing\""
+    },
+    {
+     "id": "acct:roysebrinkmeyer.com",
+     "reason": "icp:in_icp",
+     "detail": "\"a resident-focused, community-involved property management company.\""
+    },
+    {
+     "id": "acct:carydale.com",
+     "reason": "icp:in_icp",
+     "detail": "\"A family-owned property management company.\""
+    },
+    {
+     "id": "acct:wcpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential and commercial properties. Management, maintenance, and marketing.\""
+    },
+    {
+     "id": "acct:mccawpm.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:lexingtonpmc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of single family investment properties\""
+    },
+    {
+     "id": "acct:titanrei.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Titan Property Management delivers hands-on, professional Sacramento property management for residential and commercial investment properties throughout the region.\""
+    },
+    {
+     "id": "acct:guidepm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"leading Northwest real estate consultant and property management firm\""
+    },
+    {
+     "id": "acct:preferredmgt.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:bayshoreprop.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:acepm.net",
+     "reason": "icp:in_icp",
+     "detail": "\"managing residences\""
+    },
+    {
+     "id": "acct:propadvantage.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:greenresidential.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Single-Family Property Management\""
+    }
+   ],
+   "seconds": 44.696
+  }
+ ],
+ "cost": {
+  "total_usd": 0.009125,
+  "llm_usd": 0.009125,
+  "accounts": 65
+ },
+ "timings": {
+  "total_seconds": 86.626,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 41.93,
+   "icp": 44.696
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/workspace/tools/finder/runs/2026-10-16-cursor-oct16b-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 27,
+    "write": 37,
+    "unverified": 1
+   },
+   "linkedin_actions": {
+    "keep": 65
+   },
+   "name_changes": [
+    {
+     "domain": "pabstkinney.com",
+     "old": null,
+     "new": "Pabst Kinney and Associates, Inc.",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "rentpure.com",
+     "old": null,
+     "new": "PURE Property Management Company",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "oxforddevelopment.com",
+     "old": null,
+     "new": "Oxford Development Company",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "ymprealestate.com",
+     "old": null,
+     "new": "YMP Real Estate",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "universitypartners.com",
+     "old": null,
+     "new": "University Partners",
+     "source": "title"
+    },
+    {
+     "domain": "kelleycp.com",
+     "old": null,
+     "new": "Kelley Commercial Partners Arkansas's Premier Commercial Real Estate Firm",
+     "source": "title"
+    },
+    {
+     "domain": "realatlas.com",
+     "old": null,
+     "new": "Atlas Real Estate",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "ohioequities.com",
+     "old": null,
+     "new": "NAI Ohio Equities",
+     "source": "title"
+    },
+    {
+     "domain": "ticommunities.com",
+     "old": null,
+     "new": "TI Communities",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "birchstoneres.com",
+     "old": null,
+     "new": "Birchstone Residential",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "hotelmc.net",
+     "old": null,
+     "new": "Hotel Management & Consulting",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "singlesourceproperty.com",
+     "old": null,
+     "new": "SingleSource Property Solutions",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "12oaks.com",
+     "old": null,
+     "new": "12 Oaks Senior Living",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "rosevalleymanagement.com",
+     "old": null,
+     "new": "Rose Valley Management",
+     "source": "json_ld"
+    },
+    {
+     "domain": "terrus.com",
+     "old": null,
+     "new": "Terrus Real Estate Group",
+     "source": "title"
+    },
+    {
+     "domain": "northterrace.com",
+     "old": null,
+     "new": "North Terrace Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "reszi.com",
+     "old": null,
+     "new": "Live Reszi",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "theshermanagencyinc.com",
+     "old": null,
+     "new": "The Sherman Agency",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "phoac.com",
+     "old": null,
+     "new": "Property Advantage",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "bristolurban.com",
+     "old": null,
+     "new": "Vintage Apartments with an Urban Feel",
+     "source": "title"
+    },
+    {
+     "domain": "rhoresidential.com",
+     "old": null,
+     "new": "RHO Residential",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "cwdrealestate.com",
+     "old": null,
+     "new": "CWD Real Estate Investment",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "topangamanagement.com",
+     "old": null,
+     "new": "Topanga Management Company",
+     "source": "json_ld"
+    },
+    {
+     "domain": "macphersonspm.com",
+     "old": null,
+     "new": "MacPherson\u2019s Real Estate",
+     "source": "title"
+    },
+    {
+     "domain": "thepivotalcompanies.com",
+     "old": null,
+     "new": "Pivotal",
+     "source": "title"
+    },
+    {
+     "domain": "roysebrinkmeyer.com",
+     "old": null,
+     "new": "Royse + Brinkmeyer",
+     "source": "title"
+    },
+    {
+     "domain": "matrixgroupinc.com",
+     "old": null,
+     "new": "Matrix Group, Inc.",
+     "source": "json_ld"
+    },
+    {
+     "domain": "carydale.com",
+     "old": null,
+     "new": "Carydale",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "wcpm.com",
+     "old": null,
+     "new": "West Coast Property Management",
+     "source": "json_ld"
+    },
+    {
+     "domain": "ebrpha.org",
+     "old": null,
+     "new": "EBRPHA",
+     "source": "title"
+    },
+    {
+     "domain": "lexingtonpmc.com",
+     "old": null,
+     "new": "Lexington Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "titanrei.com",
+     "old": null,
+     "new": "Titan Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "guidepm.com",
+     "old": null,
+     "new": "Guide Property Services",
+     "source": "title"
+    },
+    {
+     "domain": "sofosrealty.com",
+     "old": null,
+     "new": "Sofos Realty Corporation",
+     "source": "title"
+    },
+    {
+     "domain": "acepm.net",
+     "old": null,
+     "new": "ACE Property Management, Inc.",
+     "source": "title"
+    },
+    {
+     "domain": "greenresidential.com",
+     "old": null,
+     "new": "Green Residential",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "olivereg.com",
+     "old": null,
+     "new": "Olive Real Estate Group",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [
+    {
+     "domain": "orsidny.com",
+     "attio_name": null,
+     "site_name": "New York Full Service Property Management Company",
+     "detail": "neither the attio name nor a site name shares a word with 'orsidny'"
+    }
+   ],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 20,
+    "site_name": 35,
+    "none": 1,
+    "linkedin": 7,
+    "site_name+linkedin": 2
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 44,
+   "verdicts": {
+    "in_icp": 31,
+    "unclear": 3,
+    "out_not_pm": 4,
+    "out_commercial": 6
+   },
+   "not_asked": {
+    "icp_status set": 15,
+    "no text": 5
+   },
+   "out": [
+    {
+     "domain": "oxforddevelopment.com",
+     "verdict": "out_not_pm",
+     "evidence": "We\u2019ve been developing real estate for more than 60 years."
+    },
+    {
+     "domain": "kelleycp.com",
+     "verdict": "out_commercial",
+     "evidence": "Arkansas's premier commercial real estate firm"
+    },
+    {
+     "domain": "ohioequities.com",
+     "verdict": "out_commercial",
+     "evidence": "expert commercial real estate brokerage and property management services."
+    },
+    {
+     "domain": "hotelmc.net",
+     "verdict": "out_commercial",
+     "evidence": "Hotel Management and Consulting, HMC is a people-focused, award-winning hotel property management company."
+    },
+    {
+     "domain": "singlesourceproperty.com",
+     "verdict": "out_not_pm",
+     "evidence": "SingleSource is a nationwide service provider to many of the largest loan origination, servicing, and secondary entities."
+    },
+    {
+     "domain": "12oaks.com",
+     "verdict": "out_not_pm",
+     "evidence": "provides third-party management and consulting services to senior living communities."
+    },
+    {
+     "domain": "matrixgroupinc.com",
+     "verdict": "out_commercial",
+     "evidence": "Matrix Group, Inc. is a privately owned, full-service commercial real estate company"
+    },
+    {
+     "domain": "ebrpha.org",
+     "verdict": "out_not_pm",
+     "evidence": "We\u2019re a public agency working to make affordable housing a reality for every family in East Baton Rouge Parish."
+    },
+    {
+     "domain": "sofosrealty.com",
+     "verdict": "out_commercial",
+     "evidence": "Hawaii Commercial Real Estate and Property Management."
+    },
+    {
+     "domain": "olivereg.com",
+     "verdict": "out_commercial",
+     "evidence": "Olive Real Estate Group is a trusted leader in Colorado Springs commercial real estate, delivering results across office, industrial, retail, land & investments."
+    }
+   ],
+   "usd": 0.009125,
+   "cap_usd": 0.5
+  }
+ }
+}

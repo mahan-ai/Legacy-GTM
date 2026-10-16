@@ -1,0 +1,12 @@
+{
+ "at": "2026-10-16T19:46:13Z",
+ "label": "cursor-oct16b",
+ "plan_date": "2026-10-06",
+ "in_icp": 1667,
+ "never_picked": 214,
+ "never_picked_by_band": {
+  "51-250": 59,
+  "11-50": 155
+ },
+ "definition": "never_picked = accounts pick_accounts would return (its own gate), uncapped, not in any earlier cohort/final plan/finder accounts CSV (used_ids); a pick writes it after its own cohorts"
+}
