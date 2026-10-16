@@ -192,15 +192,15 @@
      11,
      12
     ],
-    "size": 14,
+    "size": 12,
     "rows": [
      {
       "row": 11,
       "name": "sales/Leasing/L1/Agent/11-250/intro",
       "status": "Live",
       "share": 70.0,
-      "quota": 10,
-      "assigned": 10
+      "quota": 8,
+      "assigned": 8
      },
      {
       "row": 12,
@@ -216,8 +216,8 @@
   "channels": {
    "Email": {
     "remaining": 430,
-    "assigned_live": 47,
-    "kept": 47,
+    "assigned_live": 45,
+    "kept": 45,
     "trimmed": 0
    },
    "LinkedIn": {
@@ -229,9 +229,9 @@
   },
   "walk": {
    "facts": true,
-   "fell_back": 5,
+   "fell_back": 4,
    "no_row_fits": 0,
-   "facts_pending": 1,
+   "facts_pending": 0,
    "landed": [
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
@@ -297,13 +297,7 @@
      "head": "sales/Leasing/L1/Agent/11-250/intro",
      "row": "sales/Leasing/L1/Agent/11-250/intro",
      "status": "Live",
-     "count": 9
-    },
-    {
-     "head": "sales/Leasing/L1/Agent/11-250/intro",
-     "row": "content/Leasing/L1/Agent/11-250/advice",
-     "status": "Live",
-     "count": 1
+     "count": 8
     },
     {
      "head": "content/Leasing/L1/Agent/11-250/advice",
@@ -325,11 +319,11 @@
     "none": 101
    },
    "chosen": {
-    "Email": 47,
+    "Email": 45,
     "LinkedIn": 0
    },
    "picks": {
-    "Email": 47,
+    "Email": 45,
     "LinkedIn": 0
    },
    "presence_needed": 18
@@ -513,10 +507,9 @@
    "last_touch": "2026-06-22",
    "benched_emailable": 1,
    "distinct_slices": 0,
-   "fillable": 2,
-   "bank_candidates": 7,
+   "fillable": 1,
+   "bank_candidates": 6,
    "levels_with_candidates": [
-    "L1",
     "L4"
    ],
    "people_found_at": "2026-10-16"
@@ -811,10 +804,9 @@
    "last_touch": "2026-06-20",
    "benched_emailable": 1,
    "distinct_slices": 0,
-   "fillable": 2,
-   "bank_candidates": 4,
+   "fillable": 1,
+   "bank_candidates": 3,
    "levels_with_candidates": [
-    "L1",
     "L4"
    ],
    "people_found_at": "2026-10-16"
@@ -1692,7 +1684,10 @@
    "company_domain": "thelighthousegroup.net",
    "job_title": "President & CEO",
    "head_row": 2,
-   "vars": {},
+   "vars": {
+    "listing_name": "the Lily 1-bed at Watermarc"
+   },
+   "vars_expire": "2026-10-18",
    "use_cases": [
     "slow-listing"
    ],
@@ -1860,42 +1855,6 @@
   },
   {
    "slice_derived": true,
-   "record_id": "d95694ab-a3e8-40e7-9255-c4c72077f57e",
-   "account_id": "7cfc456f-f40a-4150-89df-6de8610fc476",
-   "name": "Yareli Aguilar",
-   "email": "",
-   "verification": null,
-   "verified_on": null,
-   "slice": "Leasing/L1/content",
-   "function": "Leasing",
-   "level": "L1",
-   "persona": "Leasing agent",
-   "employee_range": "11-50",
-   "sub_niches": [],
-   "lane": "content",
-   "channel": "Email",
-   "linkedin": "https://www.linkedin.com/in/ACwAADokScIBQtzTTR0yibRQD5J_Lq4eFvSoaek",
-   "tried_use_cases": [],
-   "campaign_row": 12,
-   "campaign_ids": [
-    "4091660"
-   ],
-   "use_case": "advice",
-   "needs_contact": true,
-   "persona_source": "record",
-   "company_domain": "amcpropertyservices.com",
-   "job_title": "Leasing Specialist",
-   "head_row": 12,
-   "vars": {},
-   "use_cases": [
-    "advice"
-   ],
-   "segment_key": "Property Management / no-sub / 11-50 / IC / Leasing / no-track",
-   "hold": false,
-   "queued": false
-  },
-  {
-   "slice_derived": true,
    "record_id": "c64f9977-93a6-4dbb-80e5-53c0540fc503",
    "account_id": "aa310ce0-0ed4-42ba-915b-560e54ae0cda",
    "name": "Thanos Polizos",
@@ -2014,47 +1973,6 @@
    "segment_key": "Property Management / PM - General / 11-50 / Manager / Leasing / no-track",
    "hold": false,
    "queued": true
-  },
-  {
-   "slice_derived": true,
-   "record_id": "102ef62d-4660-4f42-a703-c37d402a9955",
-   "account_id": "625a581c-8459-4461-a39e-d169ff41d202",
-   "name": "Amanda Horn",
-   "email": "",
-   "verification": null,
-   "verified_on": null,
-   "slice": "Leasing/L1/sales",
-   "function": "Leasing",
-   "level": "L1",
-   "persona": "Leasing agent",
-   "employee_range": "51-250",
-   "sub_niches": [
-    "PM - General"
-   ],
-   "lane": "sales",
-   "channel": "Email",
-   "linkedin": "https://www.linkedin.com/in/ACwAACkcadoBw7Db4fU3vagUdCUz5ASPsQV11ok",
-   "tried_use_cases": [],
-   "campaign_row": 11,
-   "campaign_ids": [
-    "4091659"
-   ],
-   "use_case": "intro",
-   "needs_contact": true,
-   "persona_source": "record",
-   "company_domain": "davlyninvestments.com",
-   "job_title": "Leasing Professional",
-   "head_row": 11,
-   "vars": {
-    "listing_name": "Scripps Poway Villas"
-   },
-   "vars_expire": "2026-10-18",
-   "use_cases": [
-    "intro"
-   ],
-   "segment_key": "Property Management / PM - General / 51-250 / IC / Leasing / no-track",
-   "hold": false,
-   "queued": false
   },
   {
    "slice_derived": true,
@@ -2407,7 +2325,7 @@
    "persona_source": "record",
    "company_domain": "zeller.us",
    "job_title": "Leasing and Marketing Associate",
-   "head_row": 11,
+   "head_row": 12,
    "vars": {},
    "use_cases": [
     "advice"
@@ -2813,10 +2731,11 @@
  "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
  "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
  "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
- "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b2-final-contact.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b2-final2-contact.json",
  "facts_paths": [
-  "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b2-listings-facts.json"
+  "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b2-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-16-cursor-oct16a-b2-listings2-facts.json"
  ],
- "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b2-final-facts-needed.json",
- "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b2-final-presence-needed.json"
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b2-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct16a-b2-final2-presence-needed.json"
 }
