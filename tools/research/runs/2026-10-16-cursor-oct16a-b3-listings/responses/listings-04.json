@@ -1,0 +1,105 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "2d665494-1e1f-46a5-be5e-9ac4bc1aa308",
+      "domain": "dukeproperties.com",
+      "name": "Duke Properties",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://www.dukeproperties.com/vacancies",
+      "category": "none",
+      "listing": null,
+      "evidence": "Duke Properties (119 West 23rd Street, New York) loads unit vacancies from AppFolio database dukeproperties. On 2026-10-16 https://dukeproperties.appfolio.com/listings said there were no available properties, and the vacancies page showed no apartment cards. A previously indexed detail URL for 1329 Hancock Street 1R returns the site 404.",
+      "unknowns": "The vacancies widget is client-rendered, so a browser session could still differ from the AppFolio feed. No other live Duke unit page was found."
+    },
+    {
+      "account_id": "4d8f08dd-b4fb-4e1c-b783-6a43c9f52619",
+      "domain": "omnikeytexas.com",
+      "name": "OmniKey Property Management",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://www.omnikeytexas.com/available-rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "821 W Day St",
+        "address_full": "821 W Day St, Unit 823, Denison, TX 75020",
+        "days": 65,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-12",
+        "source_url": "https://www.zillow.com/homes/821-W-Day-St-Denison,-TX-75020_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "ShowMojo gallery fffcb75062 embedded on OmniKey's available-rentals page lists 821 W Day St unit 823 as a 1-bed, 719 sqft apartment. The Zillow rental is the same 1-bed, 719 sqft home and repeats that ShowMojo description, including the ShowMojo scheduling link."
+      },
+      "evidence": "Zillow price history for 821 W Day St, Denison, TX 75020 shows the latest Listed for rent on 2026-08-12 ($975), then a price change to $900 on 2026-09-25. Today 2026-10-16 minus 2026-08-12 is 65 days. ShowMojo still shows the unit at $1,000.",
+      "unknowns": "Not every ShowMojo address had a Zillow rental page. 620 E Sears St matches the feed at $1,150 but its latest Listed for rent is 2026-07-23 (85 days), so it was not used. 505 N Morris St #5 is listed 2026-06-12 (126 days) and was not used."
+    },
+    {
+      "account_id": "57e95407-8e07-4046-9477-dc0bc0487f53",
+      "domain": "allviewrealestate.com",
+      "name": "AllView Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 16,
+      "feed_url": "https://allview.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "25652 Rimgate Dr",
+        "address_full": "25652 Rimgate Drive, Unit 5D, Lake Forest, CA 92630",
+        "days": 38,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-08",
+        "source_url": "https://www.zillow.com/homes/25652-Rimgate-Dr-Lake-Forest,-CA-92630_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "AllView's AppFolio feed lists 25652 Rimgate Drive, Unit 5D, Lake Forest, CA 92630 at $2,800, 2 bed / 1 bath. The Zillow page is that unit, rent $2,800, and the description says to contact AllView Real Estate."
+      },
+      "evidence": "Zillow price history shows Listed for rent on 2026-09-08 at $2,800 after an earlier rental was removed on 2026-08-10. Today 2026-10-16 minus 2026-09-08 is 38 days. Among dated AllView rentals still under 70 days, this was the oldest.",
+      "unknowns": "Seven AppFolio rows had no bed count (Marguerite Parkway, Orange Ave, 17th St) and were treated as commercial. 80 Calle De Los Ninos was listed for rent on 2026-07-24 (84 days) and was not used. A few unit URLs resolved to the wrong city."
+    },
+    {
+      "account_id": "69abda08-1811-4a97-9e2f-7967518baae8",
+      "domain": "linnemannrealty.com",
+      "name": "Linnemann Realty",
+      "listing_model": "mixed",
+      "live_listings": 117,
+      "feed_url": "https://linnemann.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2910 Woodlands Dr",
+        "address_full": "2910 Woodlands Dr, Killeen, TX 76549",
+        "days": 55,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-22",
+        "source_url": "https://www.zillow.com/homes/2910-Woodlands-Dr-Killeen,-TX-76549_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Linnemann AppFolio lists 2910 Woodlands Dr, Killeen, TX 76549 at $1,450, available 10/18/26. The Zillow house-for-rent page shows $1,450, available Sun Oct 18 2026, and says the home is available through Linnemann Realty."
+      },
+      "evidence": "Latest Zillow Listed for rent row is 2026-08-22 at $1,450. Today 2026-10-16 minus that date is 55 days. It was the oldest dated residential Linnemann listing still under 70 days.",
+      "unknowns": "The feed has 143 rows; 26 have no bed count and look commercial. 607 Hogan Dr, Harker Heights, was listed for rent on 2026-04-06 (193 days) and was not used. Not every residential address was opened on Zillow."
+    },
+    {
+      "account_id": "740da5e5-85b7-4080-87c0-9cc5369428a8",
+      "domain": "fiorecompanies.com",
+      "name": "Fiore",
+      "listing_model": "mixed",
+      "live_listings": 1,
+      "feed_url": "https://fiorecompanies.com/property/lakepoint-commons-apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 11 at Lakepoint Commons Apartments",
+        "address_full": "2705 University Avenue, Madison, WI 53705",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://fiorecompanies.com/residential/lakepoint-commons-apartments/unit-11/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Fiore's Lakepoint Commons Apartments page lists Unit 11 as the available residential unit, and the unit page gives market rent $1750, 1 bedroom, 840 SF, at 2705 University Avenue."
+      },
+      "evidence": "On 2026-10-16 Fiore's own pages showed only Unit 11 available at Lakepoint Commons Apartments, available 11/09/2026. That date is a move-in date, not a list date. The Zillow building page is off market and has no Listed for rent row.",
+      "unknowns": "No list date was found. The rest of Fiore's portfolio pages are commercial space and were not used."
+    }
+  ]
+}

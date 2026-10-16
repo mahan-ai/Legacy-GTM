@@ -1,0 +1,95 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "f4c0a5b2-3c8c-4f5a-bfc8-57adc949234c",
+      "domain": "founders3.com",
+      "name": "Founders 3 Management Company",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://founders3.com/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 101 at Streetcar Flats",
+        "address_full": "828 N Broadway, Milwaukee, WI 53202",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/streetcar-flats-milwaukee-wi/hlm9wk0/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Streetcar Flats is on the Founders 3 apartments directory, and ApartmentHomeLiving lists the community as professionally managed by Founders 3."
+      },
+      "evidence": "Apartments.com shows Streetcar Flats A3 studio unit 101, 430 sq ft, $1,175, available now. Founders 3's apartments page lists Streetcar Flats in Milwaukee. No listed date is shown.",
+      "unknowns": "The apartments.com extract read did not itself print the manager name. Other Founders 3 communities on founders3.com/apartments/ were not checked for vacancies, so the live count is this verified unit only. Founders 3 also brokers commercial space; this listing is residential."
+    },
+    {
+      "account_id": "d598c165-5df4-4e9e-988a-241dcdacf2a7",
+      "domain": "jamico.com",
+      "name": "Jamico Properties",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://showmojo.com/c55a151049/l",
+      "category": "with_days",
+      "listing": {
+        "name": "13640 Chadron Ave #10",
+        "address_full": "13640 Chadron Ave #10, Hawthorne, CA 90250",
+        "days": 45,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-01",
+        "source_url": "https://www.zillow.com/homes/13640-S-Chadron-Ave-Hawthorne,-CA-90250_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "ShowMojo's Jamico Properties feed lists 13640 Chadron Avenue - 10 today, and the Zillow description matches that ad, including the $1,000 off the second month special and jamico.com resident-benefits language."
+      },
+      "evidence": "Zillow price history for 13640 Chadron Ave #10, Hawthorne, CA 90250 shows the latest Listed for rent on 2026-09-01 at $1,755, which is 45 days before 2026-10-16. The Zillow days-on-Zillow counter (44) was not used. The same unit is on Jamico's ShowMojo feed.",
+      "unknowns": "Other ShowMojo units did not resolve to a matching Zillow rental page. 921 Cedar Ave #9, Long Beach, was listed for rent on 2026-04-14 (over 70 days) and was not used. The 20 figure is distinct street lines parsed from the ShowMojo page, which may undercount units."
+    },
+    {
+      "account_id": "ec94c0fa-6f2b-4fcd-8e53-b767909f3a67",
+      "domain": "bellevueliving.com",
+      "name": "Bellevue Living",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.bellevueliving.com/communities",
+      "category": "none",
+      "listing": null,
+      "evidence": "bellevueliving.com/communities is a map of apartment homes and does not name a community or an available unit in the page text. The investors page says the firm has owned and managed Sunbelt communities, and 2021 posts name Bellevue at The Bluffs and Bellevue at Avondale, without a current vacancy.",
+      "unknowns": "Could not read community names off the map, and did not find a current floor plan marked available. Bellevue, Washington properties managed by AvalonBay are a different firm."
+    },
+    {
+      "account_id": "f66b0922-97d1-4f39-84f4-a11774db456a",
+      "domain": "classleasing.com",
+      "name": "CLASS",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.classleasing.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "classleasing.com describes CLASS as a third-party apartment leasing company that sends specialists to other owners' communities. The site has no rental inventory of its own.",
+      "unknowns": "No AppFolio, Buildium, or available-rentals feed was found for this domain."
+    },
+    {
+      "account_id": "0574cb27-a454-4f1d-8c0a-a74c39c5308e",
+      "domain": "scott-properties.com",
+      "name": "Scott Properties Group",
+      "listing_model": "mixed",
+      "live_listings": 67,
+      "feed_url": "https://scottproperties.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1808 Franklin Canyon Drive",
+        "address_full": "1808 Franklin Canyon Drive, Beverly Hills, CA 90210",
+        "days": 64,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-13",
+        "source_url": "https://www.zillow.com/homes/1808-Franklin-Canyon-Dr-Beverly-Hills,-CA-90210_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The same 4-bed, 4,335 sq ft Beverly Hills house, with the same description, is on Scott Properties Group's AppFolio listings, which the firm's site links as its owner portal and rental feed."
+      },
+      "evidence": "Zillow price history for 1808 Franklin Canyon Dr, Beverly Hills, CA 90210 shows the latest Listed for rent on 2026-08-13 at $10,500, then price changes on 2026-09-15 and 2026-10-02. That list date is 64 days before 2026-10-16. The 1-day Zillow counter was not used. The address was on scottproperties.appfolio.com/listings today.",
+      "unknowns": "The 67 figure is address nodes on the AppFolio page and may include repeated markup. Other AppFolio addresses did not resolve to a matching Zillow rental page, so an older listing under 70 days could have been missed. Scott also markets a few communities on scottpropertiesrentals.com; those were not dated."
+    }
+  ]
+}

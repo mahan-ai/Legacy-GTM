@@ -1,0 +1,49 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "b11b42ee-da25-480e-a776-eb554dc2b04a",
+      "domain": "ehmgmt.com",
+      "name": "Emerald Housing Management, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 6,
+      "feed_url": "https://www.ehmgmt.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Belle Meade Apartments",
+        "address_full": "7209 Old Clinton Pike, Knoxville, TN 37921",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.ehmgmt.com/belle-meade-apartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Belle Meade page says the community is professionally managed by Emerald Housing Management LLC and lists a 1-bedroom from $685 a month, matching Emerald's property record."
+      },
+      "evidence": "Emerald publishes apartment communities, not scattered homes. Belle Meade's page lists 1-bedroom and 2-bedroom floor plans with starting rents. An active property announcement offers one month free at move-in through 2026-11-30. No per-unit list date exists.",
+      "unknowns": "No specific vacant unit number was published. The directory has 31 communities; six have a move-in special running through 2026-11-30. Income restrictions apply at Belle Meade, and the page does not say whether a 1-bedroom is vacant today or on a waitlist."
+    },
+    {
+      "account_id": "d8a8af89-250b-4a27-92db-7724d51b4c55",
+      "domain": "doorby.com",
+      "name": "Doorby Property Management",
+      "listing_model": "per-address",
+      "live_listings": 51,
+      "feed_url": "https://doorby.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1930 Ivy St",
+        "address_full": "1930 Ivy Street, Chattanooga, TN 37404",
+        "days": 60,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-17",
+        "source_url": "https://www.zillow.com/homes/1930-Ivy-St-Chattanooga,-TN-37404_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Doorby's AppFolio feed lists 1930 Ivy Street, Chattanooga, TN 37404 at $1,695. The Zillow house-for-rent page shows $1,695 and says it is professionally managed by Doorby Property Management."
+      },
+      "evidence": "Zillow price history shows Listed for rent on 2026-08-17 at $1,750 and a price change to $1,695 on 2026-08-27. Today 2026-10-16 minus 2026-08-17 is 60 days. It was the oldest dated Doorby rental still under 70 days.",
+      "unknowns": "Not all 51 feed addresses were opened. 814 N Germantown Rd was listed for rent on 2026-06-26 (112 days), 940 Signal Rd on 2026-07-14 (94 days), and 1601 Arlington Ave on 2026-05-29 (140 days); those were not used."
+    }
+  ]
+}
