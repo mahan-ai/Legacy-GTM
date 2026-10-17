@@ -14,7 +14,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-16T19:38:36Z",
- "updated": "2026-10-17T06:59:16Z",
+ "updated": "2026-10-17T07:02:21Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct16b-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct16b-b2-cursor-state.json"
@@ -358,7 +358,7 @@
  },
  "dispatch": {
   "b1": {
-   "status": "dispatching",
+   "status": "done",
    "gate": {
     "ok": true,
     "checks": [
@@ -411,13 +411,19 @@
     "holds": {},
     "drafts": []
    },
-   "report": null,
-   "at": "2026-10-17T06:59:16Z",
+   "report": "tools/ingest/runs/2026-10-17-cursor-oct16b-b1-dispatch.json",
+   "at": "2026-10-17T07:02:21Z",
    "approved": 38,
    "flipped": 38,
    "approved_at": "2026-10-17T06:58:03Z",
    "dry_report": "tools/ingest/runs/2026-10-17-cursor-oct16b-b1-dispatch-dry-check.json",
-   "dispatch_started": 1792220356.7061915
+   "dispatch_started": 1792220356.7061915,
+   "pushed": 46,
+   "held": 0,
+   "held_by_reason": {},
+   "balanced": true,
+   "day": "2026-10-17",
+   "error": null
   },
   "b2": {
    "status": "dry",
