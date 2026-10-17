@@ -101,3 +101,88 @@ Key files:
 - /private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/83df51df-a750-4a64-80c1-9b6275797037/scratchpad/rows.json
 
 Source: workflow cursor-agent-performance-eval (run wf_7c43d5d1-216), lenses reliability / quality (incl. a 12-fact Exa fact-check) / efficiency / early outcomes; the synthesizer re-checked the key numbers.
+
+---
+
+## Addendum: cursor-oct16b (2026-10-17)
+
+**Answer:** No, the 10-16 evaluation did not include oct16b. It was committed at 19:53Z, 15 min after oct16b launched. Adding oct16b doesn't change the verdict. Cursor is still the steadier runner and still looser with facts. One thing is now clearer: every person the report left for you to decide was sent.
+
+## What oct16b adds
+- **It ran cleanly.** Both batches sent, 90 people in total (b1 46 of 46, b2 44 of 48). No failed stages and no re-sent prompts. One VM ran the whole round, including the 9h39 wait overnight.
+- **Fewer hooks overstated the facts.** 1 of 22 did (Tammy Caudle), and the judge rewrote it.
+- **The writer still doesn't re-check listings.** 0 of 56 openers looked at their listing again on the day they were written.
+- **New miss: a nonprofit housing account got emails.** 2 people at Community Roots Housing were sent lines about an income-restricted (50% AMI) studio at Africatown Plaza.
+  - The report never flagged it. Attio already had the account as "In ICP", so the pre-check skipped it.
+  - "Out" is my reading of the run files. I did not check it on the web.
+- **Small code bug.** The step that auto-rejects rule-breakers ran but caught 0 people.
+  - It only reads hold reasons that start with a label and a colon. The judge wrote "Deceased." and "Gone from the company." instead.
+  - No harm this time: both people had no hook, so the send step held them anyway.
+
+## Scorecard: before and after oct16b
+
+| Measure | Evaluation (to oct16a) | With oct16b | Claude Code |
+|---|---|---|---|
+| Batches sent | 12 of 12 | 14 of 14 | 11 of 11 |
+| People sent | 490 | 580 | 451 |
+| Re-sent prompts / failed stages / lost VMs | 0 / 0 / 0 (161 prompts) | 0 / 0 / 0 (189 prompts) | 4 batches needed a rescue |
+| Rounds that ran hands-off | 2 of 3 | 3 of 4 | 1 of 4 |
+| Reliability score (my judgment) | 8.4 | 8.8 | 6.5 |
+| Hooks that overstate the source | 11/151 (7.3%) | 12/173 (6.9%) | 1/84 (1.2%) |
+| Listing re-checked on writing day | 13/268 (5%) | 13/324 (4.0%) | 50/181 (28%) |
+| Report said Out, still sent | 7 | 7 (0 new) | n/a |
+| Judge pass / rewrite / hold | 64.2 / 28.5 / 7.3% | 63.6 / 28.9 / 7.5% | 64.3 / 28.6 / 7.1% |
+| Launch to all in review | 2h18 (4 batches) | 1h36 (2 batches) | 66.5 min (1 batch) |
+| First listings job, median | 16.7 min | 16.5 min | 6.1 min |
+| Tokens per person (ESTIMATE) | 110–225k | 100–195k (oct16b alone 75–127k) | 150–210k |
+| Vendor cost per person | ~$0.08 | $0.078 (oct16b $6.91 / 90 = $0.077) | ~$0.08 |
+
+- Running half as many batches cut round time by only 31%.
+- Each AI wave seems to have a minimum: about 15 min for the first wave, and 5–7 min for a wave with only one job.
+
+## Were flagged people held or sent?
+**They were sent.** The hard stops were held. Everyone marked "Luka decides" went out on your "All approved".
+
+| Group | People | Result |
+|---|---|---|
+| Borderline or unclear accounts (Argo, Partnership, Sherman, unitedpropertymgt, Terrus, Pivotal) | 12 | all sent |
+| Email domain differs from the account (Aleman, Rosenthal) | 2 | both sent |
+| Judge holds: Mark Moody (deceased), Joel Altman (sold the firm) | 2 | held |
+| No email (Justin Wilson) or no opener (Nathan Martinez) | 2 | held |
+| Out by the ICP rule but never flagged (Community Roots) | 2 | sent |
+
+- You approved at 06:57Z, 9h39 after the report was written. So this was not an early approval.
+- You approved all 75 drafts and rejected none.
+
+## Do any recommendations change?
+- **Overall verdict: no change.** Cursor runs the daily round. Claude Code builds and fixes the tools.
+- **Call #2 (hold "Luka decides" people until you confirm them): stronger case.** All 14 went out on "All approved".
+- **Fix 1 (the senior/nonprofit check): widen it.**
+  - Also scan the listing text for "income-restricted" or "AMI".
+  - Run it even when Attio already says In ICP.
+  - That would have stopped the 2 Community Roots emails.
+- **Fix 2 (writer re-checks the listing on writing day): more important now.** 0 of 56 openers were re-checked.
+- **Fix 5 (split listings jobs evenly): keep it for tokens, drop the time saving.**
+  - Smaller jobs roughly halved tokens per firm.
+  - They did not save time: jobs of 10 firms or fewer took 15.4 min, against 14.4 min with 22.
+- **New fix 8:** the auto-reject should read the whole judge reason, not just a leading label. About 30 min (ESTIMATE).
+- **Everything else stands:** fixes 3, 4, 6 and 7, and calls 1 and 3–6.
+
+**Watch today:** InboxKit's 143 mailboxes were prepaid only until 10-17 17:28Z, and auto top-up is off. I did not check whether they were renewed.
+
+**Too early to judge:** replies, since these emails went out this morning.
+
+**I re-checked these myself:**
+- 90 sent (46 + 44), from the two dispatch files.
+- The 14 flagged people who were sent and the 4 who were held, by matching the final plans against the send step's holds.
+- The judge mix of 13 pass / 7 rewrite / 2 hold, and the 1 overstated hook, from the judge files.
+- The approval and report times, and the auto-reject code.
+
+Files:
+- /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct16b-round-report.md
+- /Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-cursor-oct16b-round-state.json
+- /Users/lukaeric/.superset/projects/gtm-hub/tools/ingest/runs/2026-10-17-cursor-oct16b-b2-dispatch.json
+- /Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-16-cursor-oct16b-b1-hooks/responses/judge-01.json
+- /Users/lukaeric/.superset/projects/gtm-hub/context/process/workflows/batch-cursor/round_report.py (`hold_rules`, line 505)
+
+Source: workflow cursor-eval-addendum-oct16b (run wf_6152a50c-c37).
