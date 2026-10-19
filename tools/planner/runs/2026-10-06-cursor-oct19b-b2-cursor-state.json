@@ -42,6 +42,12 @@
    "host": "cursor:b82483f8-4302-4c24-b318-9a2f7fbc6c1e",
    "pid": 47015,
    "ended": "2026-10-19T18:23:36Z"
+  },
+  "hooks-write": {
+   "status": "running",
+   "started": "2026-10-19T18:30:13Z",
+   "host": "cursor:b82483f8-4302-4c24-b318-9a2f7fbc6c1e",
+   "pid": 51287
   }
  },
  "facts": [
@@ -67,25 +73,9 @@
    "ingested": true
   }
  ],
- "tasks": [
-  {
-   "kind": "openers",
-   "prompts": [
-    "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers/prompts/openers-01.md",
-    "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers/prompts/openers-02.md"
-   ]
-  },
-  {
-   "kind": "identify",
-   "prompts": [
-    "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/identify-01.md",
-    "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/identify-02.md",
-    "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/identify-03.md"
-   ]
-  }
- ],
+ "tasks": [],
  "next": "hooks-write",
- "current": "contact2",
+ "current": "hooks-write",
  "contact": {
   "rounds": 6,
   "rounds_attempted": 6,
@@ -189,7 +179,7 @@
  },
  "summary": {},
  "created": "2026-10-19T17:18:35Z",
- "updated": "2026-10-19T18:23:36Z",
+ "updated": "2026-10-19T18:30:13Z",
  "p2_picks": 44,
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct19b-b2-uncovered-facts-needed.json",
  "uncovered": 0,
