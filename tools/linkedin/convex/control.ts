@@ -100,7 +100,7 @@ import { Id, Doc } from "./_generated/dataModel";
 import { localDateKey, seatDayKey } from "./timezones";
 import { getAccount, loadConfigFromEnv } from "./unipile";
 import { validateSeat, RAMP_CAPS } from "./pacing";
-import { bodyHash, preflightNote, seatDescriptorFromDoc } from "./sequence";
+import { bodyHash, preflightNote, seatDescriptorFromDoc, TERMINAL_STATES } from "./sequence";
 import { SEAT_STOPS } from "./reasons";
 import type { SeatStop } from "./reasons";
 import {
@@ -4034,5 +4034,152 @@ export const amendStepText = internalMutation({
       `amendStepText ${enrollment.enrollmentId} ${args.stepId} by ${args.by} (${step.bodyHash} -> ${newHash}): approval=${JSON.stringify(args.approval)} reason=${args.reason}`,
     );
     return { changed: true, enrollmentId: enrollment.enrollmentId, bodyHash: newHash };
+  },
+});
+
+// ---------------------------------------------------------------------------
+// reopenCancelledInvite (2026-10-19 c): puts back ONE enrollment that an
+// operator cancelled (`sequence:order_cancelled`) after its invite had already
+// gone out, so the pending invite is not wasted. JJ Bistricer and Craig D
+// Hanson were cancelled for a sensitive opener while their invites were
+// pending; a fresh order cannot help (it would start `planned` and try to
+// re-invite, which Unipile refuses). The row returns to `invite_sent` with
+// its ORIGINAL `inviteSentAt`, so the 7-day accept window (tick.ts
+// closeAcceptWindows) and the 21-business-day withdraw keep counting from the
+// real invite, and accept detection (detect.ts, provider-id join) treats it
+// like any other invite_sent row. The m1 text (and its bodyHash) is replaced
+// with the Luka-approved text. `orderImmutableHash` is never patched.
+//
+// Refuses: a non-human `by`, a blank approval or text, a row never invited,
+// a row still live, a row that ended for any reason but an operator cancel
+// (replied, unsubscribed, do-not-contact, withdrawn, accepted), another live
+// enrollment for the same person (the duplicate-profile rule), any outbox
+// row for m1/m2/m3/withdraw, a withdrawn or otherwise resolved invitation,
+// and a suppressed person. Logs one `runs` row (kind "reopen").
+// ---------------------------------------------------------------------------
+const REOPEN_LATER_STEPS = ["m1", "m2", "m3", "withdraw"] as const;
+const REOPEN_PERSON_SCAN_CAP = 20;
+
+export const reopenCancelledInvite = internalMutation({
+  args: {
+    orderKey: v.string(),
+    m1Text: v.string(),
+    by: v.string(),
+    approval: v.string(),
+    reason: v.string(),
+  },
+  returns: v.object({
+    enrollmentId: v.string(),
+    state: v.string(),
+    inviteSentAt: v.number(),
+    oldM1BodyHash: v.string(),
+    m1BodyHash: v.string(),
+  }),
+  handler: async (ctx, args) => {
+    const refuse = (why: string): never => {
+      throw new Error(`reopenCancelledInvite: refused, ${why}`);
+    };
+    requireNamedHuman(args.by, "reopenCancelledInvite");
+    if (args.approval.trim() === "") refuse("approval must quote Luka's words");
+    if (args.m1Text.trim() === "") refuse("the new m1 text is empty");
+    const enrollment = await ctx.db
+      .query("enrollments")
+      .withIndex("by_orderKey", (q) => q.eq("orderKey", args.orderKey))
+      .unique();
+    if (!enrollment) throw new Error(`reopenCancelledInvite: no enrollment for orderKey ${args.orderKey}`);
+    const id = enrollment.enrollmentId;
+    if (enrollment.inviteSentAt === undefined) refuse(`${id} was never invited (no inviteSentAt)`);
+    const inviteSentAt = enrollment.inviteSentAt as number;
+    if (enrollment.endedAt === undefined) refuse(`${id} has not ended (${enrollment.state})`);
+    if (enrollment.stopReason !== "sequence:order_cancelled" || enrollment.state !== "unreachable") {
+      refuse(`${id} ended as ${enrollment.state} (${enrollment.stopReason ?? "no stopReason"}), not an operator cancel`);
+    }
+    if (enrollment.acceptDetectedAt !== undefined) refuse(`${id} was accepted`);
+    if (enrollment.replyDetectedAt !== undefined) refuse(`${id} has a reply`);
+    if (enrollment.withdrawnAt !== undefined) refuse(`${id}'s invite was withdrawn`);
+    if (enrollment.m1SentAt !== undefined) refuse(`${id} already sent m1`);
+    const m1 = enrollment.steps.find((s) => s.stepId === "m1");
+    if (!m1) refuse(`${id} has no m1 step`);
+
+    // Duplicate-profile rule (orders.ts step c): one live enrollment per person.
+    const others = await ctx.db
+      .query("enrollments")
+      .withIndex("by_personId_and_state", (q) => q.eq("personId", enrollment.personId))
+      .take(REOPEN_PERSON_SCAN_CAP);
+    const live = others.find((e) => e._id !== enrollment._id && e.endedAt === undefined && !TERMINAL_STATES.includes(e.state));
+    if (live) refuse(`${enrollment.personId} already has a live enrollment ${live.enrollmentId} (${live.state})`);
+
+    for (const stepId of REOPEN_LATER_STEPS) {
+      const actionKey = `${enrollment.campaignId}#${enrollment.personId}#${stepId}`;
+      const row = await ctx.db
+        .query("outbox")
+        .withIndex("by_actionKey", (q) => q.eq("actionKey", actionKey))
+        .first();
+      if (row) refuse(`${actionKey} has an outbox row (${row.state})`);
+    }
+
+    if (enrollment.providerId !== undefined) {
+      const providerId = enrollment.providerId;
+      const observed = await ctx.db
+        .query("observedInvitations")
+        .withIndex("by_seat_and_invitedUserId", (q) => q.eq("seatId", enrollment.seatId).eq("invitedUserId", providerId))
+        .unique();
+      if (observed?.resolution !== undefined || observed?.acceptConfirmedAt !== undefined) {
+        refuse(`the invitation is no longer pending (${observed?.resolution ?? "accept confirmed"})`);
+      }
+    }
+
+    const suppression = await ctx.db
+      .query("suppressions")
+      .withIndex("by_personId", (q) => q.eq("personId", enrollment.personId))
+      .unique();
+    if (suppression && (suppression.state === "suppressed" || suppression.localHold)) {
+      refuse(`${enrollment.personId} is suppressed (${[...suppression.reasons, suppression.localHoldReason ?? ""].filter(Boolean).join(", ")})`);
+    }
+
+    const now = Date.now();
+    const oldHash = (m1 as { bodyHash: string }).bodyHash;
+    const newHash = bodyHash(args.m1Text);
+    const steps = enrollment.steps.map((s) => (s.stepId === "m1" ? { ...s, text: args.m1Text, bodyHash: newHash } : s));
+    await ctx.db.patch("enrollments", enrollment._id, {
+      state: "invite_sent",
+      stateSince: now,
+      updatedAt: now,
+      steps,
+      endedAt: undefined,
+      stopReason: undefined,
+      terminalOutcome: undefined,
+      terminalReason: undefined,
+      nextStepId: undefined,
+      nextDueAt: undefined,
+    });
+    await ctx.db.insert("runs", {
+      runId: `reopen:${sanitizeRunIdPart(id)}:by=${sanitizeRunIdPart(args.by)}:${now}`,
+      kind: "reopen",
+      seatId: enrollment.seatId,
+      startedAt: now,
+      endedAt: now,
+      stages: [
+        {
+          name: "reopen",
+          arrived: 1,
+          passed: 1,
+          stops: [],
+          flags: [
+            {
+              id: `${id}#m1`,
+              reason: "reopen:cancelled_invite",
+              detail: `by=${args.by} inviteSentAt=${inviteSentAt} oldHash=${oldHash} newHash=${newHash} approval=${JSON.stringify(args.approval)} reason=${JSON.stringify(args.reason)}`,
+            },
+          ],
+          seconds: 0,
+        },
+      ],
+      applied: true,
+      balanced: true,
+      expiresAt: now + AMEND_RUN_TTL_MS,
+    });
+    console.log(`reopenCancelledInvite ${id} by ${args.by} (m1 ${oldHash} -> ${newHash}): approval=${JSON.stringify(args.approval)} reason=${args.reason}`);
+    return { enrollmentId: id, state: "invite_sent", inviteSentAt, oldM1BodyHash: oldHash, m1BodyHash: newHash };
   },
 });
