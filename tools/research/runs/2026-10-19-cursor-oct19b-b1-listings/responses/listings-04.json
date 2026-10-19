@@ -1,0 +1,51 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "517b4aa6-81e7-45ad-a9fc-198697579788",
+      "domain": "premierpropertyma.com",
+      "name": "Premier Property Solutions, LLC",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://pc1.managebuilding.com/Resident/public/home",
+      "category": "none",
+      "listing": null,
+      "evidence": "Premier Property Solutions, LLC (190 High Street, Boston) has a Buildium portal at pc1.managebuilding.com whose public page is only a rental search and lists no units. The firm's rentals page (premierpropertyma.com/rentals/renting-apartments-boston) is a request form and says the database includes other private landlords.",
+      "unknowns": "ldjdev.managebuilding.com shows Boston apartments and premier204.managebuilding.com shows Winnipeg apartments; neither portal is on this firm's domain, so those units were not attributed. No AppFolio or other own-unit feed was found."
+    },
+    {
+      "account_id": "5c7e5f4a-5c3e-4674-9caf-97294a4ef7fb",
+      "domain": "halesinc.com",
+      "name": "Hales Property Management, Inc.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://halesinc.managebuilding.com/Resident/public/rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "halesinc.com redirects to halespropertymanagement.com, Hales Property Management, Inc., a Chicago condo-association manager. Its Buildium rentals page says there are no available rentals at this time.",
+      "unknowns": "No second listings feed (AppFolio, RentCafe, or an apartments page) was found beyond the empty Buildium rentals page."
+    },
+    {
+      "account_id": "c2761025-6dd5-4b8f-93df-60e4f8c126f2",
+      "domain": "m2regroup.com",
+      "name": "M2 Property Group, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 16,
+      "feed_url": "https://www.m2regroup.com/managed-properties.html",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Abney Lake",
+        "address_full": "3451 Sherburne Lane, Indianapolis, IN 46222",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.m2regroup.com/properties/abney-lake",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "M2 Property Group's managed-properties page links to Abney Lake, and the community page on m2regroup.com advertises one-bedroom apartments at $799 with the first month free, plus a move-in-by-October-31 half-off special on select one- and two-bedroom garden homes."
+      },
+      "evidence": "m2regroup.com/managed-properties.html lists 16 apartment and townhome communities, with RentCafe floor-plan links. Abney Lake's own page is offering the one-bedroom at $799 and a first-month-free special as of 2026-10-19. No per-unit listed date is published.",
+      "unknowns": "RentCafe floor-plan pages returned 403, so a specific unit number was not opened. Availability at the other 15 communities was not checked one by one."
+    }
+  ]
+}

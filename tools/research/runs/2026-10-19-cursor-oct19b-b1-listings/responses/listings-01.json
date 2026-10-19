@@ -1,0 +1,115 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "0c284b22-3acb-43a5-8fcd-763f5603b796",
+      "domain": "teammetro.net",
+      "name": "Weichert, Realtors - Team Metro",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "",
+      "category": "with_days",
+      "listing": {
+        "name": "101 McEntire Ave",
+        "address_full": "101 McEntire Ave, Morganton, NC 28655",
+        "days": 55,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-25",
+        "source_url": "https://www.zillow.com/homes/101-McEntire-Ave-Morganton,-NC-28655_rb/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "Zumper lists this active $1,800 rental with contact Kim Smith, Weichert, Realtors - Team Metro. RentHop lists the same home by Kim Smith, whose address on the firm's RentHop page is kim@teammetro.net. Zillow price history shows Listed for rent on 8/25/2026 at $1,800 with no later removal."
+      },
+      "evidence": "Zillow for 101 McEntire Ave, Morganton, NC 28655 shows the latest Listed for rent on 2026-08-25 at $1,800; 2026-10-19 minus that date is 55 days. The firm's own site is Cloudflare-blocked and has no public rental feed; Zumper still shows the listing Active under Weichert, Realtors - Team Metro.",
+      "unknowns": "Could not open teammetro.net listings. 525 12th St SW units 26 and 30 (MLS 4408953 and 4408940, Victoria Lyford / Weichert, Realtors - Team Metro) show a 2026-07-29 list date, 82 days, so they were not used; unit 26 also appeared as leased."
+    },
+    {
+      "account_id": "7165b654-5ab0-4cc8-b76b-6a5a96524790",
+      "domain": "bayareapropertymanagement.com",
+      "name": "Bay Area Property Management",
+      "listing_model": "per-address",
+      "live_listings": 11,
+      "feed_url": "https://bayarea.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "10048 N 52nd St",
+        "address_full": "10048 N 52nd St, Temple Terrace, FL 33617",
+        "days": 47,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/10048-N-52nd-St-Temple-Terrace,-FL-33617_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address and $2,200 rent match the 4-bedroom townhouse on Bay Area Property Management's AppFolio feed (database bayarea), seen today."
+      },
+      "evidence": "Zillow price history for 10048 N 52nd St, Temple Terrace, FL 33617 shows Listed for rent on 2026-09-02 at $2,200 and no later removal; 2026-10-19 minus that date is 47 days. The same address and rent are on https://bayarea.appfolio.com/listings today.",
+      "unknowns": "5008 S Macdill Ave unit 1 had no matching Zillow rental page (two URLs resolved to the wrong city). 8626 Hunters Key Cir (listed 2026-07-30, 81 days) and 5508 Pokeweed Ct (listed 2026-07-20, 91 days) are over 70 days and were not used."
+    },
+    {
+      "account_id": "beddfd54-7afb-4295-9f1a-1b94554dd4e8",
+      "domain": "townehousing.com",
+      "name": "Towne Housing Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 17,
+      "feed_url": "https://townehousingrealestate.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "364 Fargo Ave",
+        "address_full": "364 Fargo Ave #2, Buffalo, NY 14213",
+        "days": 48,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-01",
+        "source_url": "https://www.zillow.com/homes/364-Fargo-Ave-APT-2-Buffalo,-NY-14213_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Unit 2 and the $1,295 rent match Towne Housing Real Estate's Buildium listing 364 Fargo Avenue - 2 - Upper, whose description names the firm, seen today."
+      },
+      "evidence": "Zillow for 364 Fargo Ave #2, Buffalo, NY 14213 shows Listed for rent on 2026-09-01 and a 2026-10-10 price change to $1,295, with no later relist; 2026-10-19 minus 2026-09-01 is 48 days. That unit is on the Buildium feed today at $1,295, available 10/1/2026.",
+      "unknowns": "70 Harvey Ave, Lockport (listed 2026-08-06, 74 days) and 1811 Weston Ave #3, Niagara Falls (listed 2026-08-07, 73 days) are 70+ days and were not used. 215 Allen St #1 had no Zillow rental price history. May-available units such as 144 Lovering Ave were not dated on Zillow."
+    },
+    {
+      "account_id": "c4f84286-e833-4812-b9f4-6a67eb583f81",
+      "domain": "tandcmanagement.com",
+      "name": "T&C Management",
+      "listing_model": "per-address",
+      "live_listings": 34,
+      "feed_url": "https://tcmanagement.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "8217 Bell Ave",
+        "address_full": "8217 Bell Ave SE, Albuquerque, NM 87108",
+        "days": null,
+        "days_signal": null,
+        "listed_date": "2026-10-02",
+        "source_url": "https://www.zillow.com/homes/8217-Bell-Ave-Albuquerque,-NM-87108_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Address and $850 rent match T&C Management's AppFolio feed (database tcmanagement), seen today. ShowMeTheRent and Rentler name the contact T & C Management, LLC."
+      },
+      "evidence": "Zillow for 8217 Bell Ave SE, Albuquerque, NM 87108 shows Listed for rent on 2026-10-02 at $850, which is 17 days before 2026-10-19, under the 30-day floor. The same house is on https://tcmanagement.appfolio.com/listings today at $850.",
+      "unknowns": "The other 33 AppFolio units were not each given a Zillow listed-for-rent date. 1424 Amherst and 6723 Bell Ave did not return a rental price history (6723 resolved to the wrong city)."
+    },
+    {
+      "account_id": "d3598afd-ae72-4c6a-bde4-de4c5a468995",
+      "domain": "coastlinerea.com",
+      "name": "Coastline Real Estate Advisors",
+      "listing_model": "apartment-community",
+      "live_listings": 44,
+      "feed_url": "https://coastlinerea.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at The Marina City Club",
+        "address_full": "4344 Promenade Way #203, Marina Del Rey, CA 90292",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://coastlinerea.appfolio.com/listings/detail/ca1a6baa-9fbe-4f1d-9981-622228dbcb83",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Unit 203 is on Coastline Real Estate Advisors' own AppFolio feed today, titled The Marina City Club – Apartments, 2 bed / 2 bath, $5,100."
+      },
+      "evidence": "The AppFolio feed today lists 77 items, of which 44 are residential apartments across communities such as The Marina City Club, Viva Apartments, and Garfield, and 33 are marina slips. Unit 203 at 4344 Promenade Way is a 2-bed apartment available 10/31/26.",
+      "unknowns": "No per-unit days were taken; this is an apartment-community operator. Marina slips on the same feed were excluded as non-residential."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "d14bd4b3-ed58-4c6e-82bb-e4c941ac7ab6",
+      "domain": "goodlifemgmt.com",
+      "name": "Good Life Property Management",
+      "listing_model": "per-address",
+      "live_listings": 64,
+      "feed_url": "https://goodlifepm.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "849 22nd St Unit 3",
+        "address_full": "849 22nd St Unit 3, San Diego, CA 92102",
+        "days": 13,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-06",
+        "source_url": "https://www.zillow.com/homes/849-22nd-Street-San-Diego,-CA-92102_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the Good Life AppFolio feed today as 849 22nd St - Unit 3, San Diego, CA 92102, studio, rent $2,050. Zillow resolves to that unit in San Diego and the latest Listed for rent row is 10/6/2026 at $2,050."
+      },
+      "evidence": "goodlifepm.appfolio.com/listings showed 64 residential rentals on 2026-10-19. The oldest Zillow Listed-for-rent date that matched a feed address and rent was 849 22nd St Unit 3 on 10/6/2026 (13 days). 4041 Highland Ave matched the feed at $1,595 and was listed 10/7/2026 (12 days).",
+      "unknowns": "Several other live feed addresses (including 12229 Juniper Way, 7340 W Point Ave, 3477 Aveley Pl, and 17351 4S Ranch Pkwy) are for rent on Zillow or Zumper, but the fetched pages did not include a Listed-for-rent row or a Days on market figure, so none of those was dated into the 30-69 day window."
+    },
+    {
+      "account_id": "38925aca-72fc-4c55-a9f8-d650faa4b880",
+      "domain": "lattahomes.com",
+      "name": "LATTA Real Estate Services, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 11,
+      "feed_url": "https://lattahomes.com/availability/",
+      "category": "with_days",
+      "listing": {
+        "name": "1101 NW Willow Dr",
+        "address_full": "1101 NW Willow Dr, Grain Valley, MO 64029",
+        "days": 53,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-27",
+        "source_url": "https://www.zillow.com/homes/1101-NW-Willow-Dr-Grain-Valley,-MO-64029_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Latta's Rent Manager availability feed lists 1101 NW Willow Dr, Grain Valley, MO 64029, 3 bd/2 ba, 1135 sqft, $1,375, status Available. The Zillow rental page is that address in Grain Valley, 3 bed/2 bath/1135 sqft, latest Listed for rent 8/27/2026, and a 10/6/2026 price change to $1,375."
+      },
+      "evidence": "The availability page's Rent Manager feed returned 11 units on 2026-10-19. Zillow price history for 1101 NW Willow Dr shows Listed for rent on 8/27/2026, which is 53 days before 2026-10-19. 12500 E 40th St S APT C was listed 9/28/2026 (21 days) and 623 NE Swann Cir was listed 9/29/2026 (20 days).",
+      "unknowns": "2115 Highridge Dr APT B is on the Latta feed at $1,250, but its Zillow page lists it for rent on 6/3/2026 (138 days) at $1,075, so it was not used. 102 E Linden Ave #B is Coming Soon and 405 W 30th St #101A is Application Pending."
+    },
+    {
+      "account_id": "5cd0dc5c-3d00-412c-9327-21f18b24cc84",
+      "domain": "first-interstate.com",
+      "name": "First Interstate Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://121larchmere.com/floor-plans/",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at 121 Larchmere",
+        "address_full": "12201 Larchmere Blvd, Cleveland, OH 44120",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://121larchmere.com/floor-plans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "First Interstate Properties lists 121 Larchmere on its own residential page (first-interstate.com/residential/121-larchmere/). The community floor-plan page, checked 2026-10-19, shows the S studio (535 sq ft, from $1,465) with only 1 left."
+      },
+      "evidence": "The firm site presents apartment communities, including 121 Larchmere, University East Apartments, and One University Circle. On 121larchmere.com/floor-plans/ the studio shows Only 1 Left, the A 1-bed shows 4 Available, the C 2-bed shows 5 Available, and the C1 2-bed shows Only 1 Left.",
+      "unknowns": "The community leasing site does not print First Interstate's name, and a Village Green page also carries 121 Larchmere with different rents, so on-site management versus a third-party manager was not confirmed. No per-unit listed date was available."
+    },
+    {
+      "account_id": "df73065c-cf67-4f28-aa9a-86b4ea7f1f78",
+      "domain": "nelsonasc.com",
+      "name": "Nelson & Associates, Inc.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://nelsonasc.com/portfolio/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Nelson & Associates, Inc. (Mason, OH) manages affordable housing and tells applicants to call the property. Cambridge House Apartments and Whitmore Arms Apartments, two communities linked from the portfolio, are described as 100% project-based HUD Section 8 and do not list a vacant unit.",
+      "unknowns": "Not every community in the Indiana, Ohio, and Florida portfolios was opened. No public unit-level vacancy feed was found."
+    },
+    {
+      "account_id": "e2091f90-9ecf-414d-84cf-7c8ecb32c03e",
+      "domain": "threaltyinc.com",
+      "name": "T&H Realty Services",
+      "listing_model": "per-address",
+      "live_listings": 117,
+      "feed_url": "https://www.threaltyinc.com/indianapolis-houses-for-rent/",
+      "category": "with_days",
+      "listing": {
+        "name": "4348 Crittenden Ave",
+        "address_full": "4348 Crittenden Ave, Indianapolis, IN 46205",
+        "days": 60,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-20",
+        "source_url": "https://www.zillow.com/homes/4348-Crittenden-Ave-Indianapolis,-IN-46205_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "T&H's Tenant Turner feed (customer 16614, embedded on the Available Homes page) lists 4348 Crittenden Avenue, Indianapolis, IN 46205, activated 8/20/2026, rent $900, titled Meridian Kessler 1-Bedroom Cozy Duplex. The Zillow rental page is that Indianapolis address, uses the same description, and the latest Listed for rent row is 8/20/2026, with later price changes to $900."
+      },
+      "evidence": "The Tenant Turner JSON had 117 listings on 2026-10-19. Among those activated under 70 days, 4348 Crittenden Ave is the oldest, and Zillow's latest Listed for rent row is 8/20/2026, 60 days before 2026-10-19. The next older feed dates are 8/10/2026 (70 days) at 415 North Walcott Street.",
+      "unknowns": "Zillow was not rechecked for every listing activated more than 70 days ago. 1152 Evans Ave in Noblesville did not return a rental price history."
+    }
+  ]
+}
