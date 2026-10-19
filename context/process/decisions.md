@@ -822,3 +822,38 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **Copy:** in `context/strategy/linkedin-copy-2026-10.md`. m1 is the approved sales m1 plus one persona problem line before the Carroll proof (problem first). m2 is the five-step hamburger with offer-pack facts only, no opt-out line.
 - **Voice:** "we" is Nairon, which Filip works with. The `-filip-` clause in `SALES_RULES` (write.py), v5 `HOOK_RULES` and the Cursor hook writer/judge: speaks as Filip, never "my podcast", never "my cofounder", never Luka's or Mahan's story, provenance always online (googling, linkedin, an article), never local ("driving through").
 - **Capacity:** filip-main 6 invites/day (from 0; applies from the next seat day). Campaigns-tab row Live, Share % 15; Luka's and Mahan's LinkedIn rows stay at 25 each (luka 10/day, mahan 10/day).
+
+## 2026-10-19 — LinkedIn calls after the bug hunt (Luka)
+
+Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the question tool.
+
+**Seat routing: equal per sender.**
+- Luka chose "Equal per sender".
+- Applied to Campaigns rows 13/14 (4.5 each) and 17/18/21/22 (4 each), so luka and mahan each total 25.
+- mahan's mentorship engine campaign is still Draft. Its leads wait until Luka activates it.
+
+**Accept-rate brake: off.**
+- Luka: "no need for now. need to let 300 requests since then".
+- The halt stays off (`ACCEPT_RATE_ENFORCED=false`). The low-rate Slack flag is also quiet until a seat has sent 300 engine invites counted from 2026-10-19.
+
+**Send window: stay on Dubai time, open later.**
+- Luka: "keep dubai but expand the window, later in dubai time", then "Until 02:00 Dubai".
+- Seats stay Asia/Dubai. Their allowed hours now run to 02:00 Dubai (22:00 UTC).
+
+**Caps: 10/day per seat.**
+- Luka chose "Raise to 10/day".
+- luka-main and mahan-main moved 6 → 10 (control:setSeatDailyInvites, by luka). A change made after the window opens only applies from the next day.
+
+**Filip: sales lane.**
+- Luka chose "Sales lane, 6/day".
+- His no-note sales copy goes to Luka for approval first. The seat goes 0 → 6 only after his campaign exists.
+
+**Schottenstein: Out.**
+- Luka chose "Out".
+- Kyle Kraner's order is cancelled, and the company is set to Out - Commercial in Attio.
+
+**Go on the small items.**
+- Luka: "Fix Stephanie's message, Write 7 new openers, Dispatch guard".
+- Stephanie: "on the podcast my cofounder Luka hosts" becomes "on our podcast".
+- The 7 replacement hooks go to Luka for approval before they are queued.
+- The dispatch guard warns when a batch's LinkedIn leads were never queued. It never blocks.
