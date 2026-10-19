@@ -33,6 +33,7 @@ import {
   type StandingFacts,
 } from "./alerts";
 import { PROXY_MISMATCH_PAUSE } from "./seats";
+import { ACCEPT_RATE_REVIEW_AFTER_INVITES, ACCEPT_RATE_REVIEW_FROM } from "./governor";
 
 const modules = import.meta.glob("./**/*.ts");
 
@@ -883,6 +884,19 @@ describe("standingAlerts", () => {
     expect(gated).toEqual([]);
   });
 
+  test("2026-10-19 (b): accept_rate_collapse is held until the seat has sent 300 engine invites since 10-19", () => {
+    const seat = seatDoc({ governState: "active", acceptRate30d: 0.09, acceptDenominator30d: 31, pendingInvites: 260 }) as any;
+    const kinds = (n: number, seatId = "seat-1") =>
+      standingAlerts(baseFacts({ seats: [seat], acceptReviewInvites: [{ seatId, invites: n }] })).map((a) => a.kind);
+    expect(ACCEPT_RATE_REVIEW_AFTER_INVITES).toBe(300);
+    expect(ACCEPT_RATE_REVIEW_FROM).toBe(Date.UTC(2026, 9, 19));
+    expect(kinds(0)).not.toContain("accept_rate_collapse");
+    expect(kinds(299)).not.toContain("accept_rate_collapse");
+    expect(kinds(299)).toContain("pending_invites_high"); // only the accept alert is held
+    expect(kinds(300)).toContain("accept_rate_collapse");
+    expect(kinds(0, "other-seat")).toContain("accept_rate_collapse"); // another seat's count never holds this one
+  });
+
   test("a day cap hit AFTER mid-afternoon local time raises nothing", () => {
     // 2026-09-19T21:00:00Z is 17:00 local in America/New_York — after 15:00.
     const capHitAt = Date.parse("2026-09-19T21:00:00.000Z");
@@ -991,6 +1005,37 @@ describe("sweepStandingAlerts — the end-to-end wiring loadStandingFacts -> sta
 
     await t.action(SWEEP_REF, { now: FIXED_NOW + 30 * 60_000 });
     expect(calls).toHaveLength(1); // gated for 24h
+  });
+
+  test("2026-10-19 (b): loadStandingFacts counts only engine invites sent since 10-19, and the sweep holds the accept alert", async () => {
+    const t = newT();
+    const now = Date.UTC(2026, 9, 21, 12);
+    const seatId = await t.run((ctx) =>
+      ctx.db.insert("seats", seatDoc({ seatId: "luka-main", label: "luka-main", acceptRate30d: 0.09, acceptDenominator30d: 31, healthCheckedAt: now })),
+    );
+    const ev = (chargeAt: number, source: string, outcome: string) =>
+      t.run((ctx) =>
+        ctx.db.insert("actionEvents", {
+          seatId, actionType: "invite", reservedAt: chargeAt, chargeAt, chargeBasis: "begin_send",
+          source, cost: 1, outcome, fence: 0,
+        } as any),
+      );
+    await ev(Date.UTC(2026, 9, 19, 14), "machine", "sent");
+    await ev(Date.UTC(2026, 9, 20, 14), "machine", "sent");
+    await ev(Date.UTC(2026, 9, 20, 15), "human", "sent");
+    await ev(Date.UTC(2026, 9, 20, 16), "machine", "dry_run");
+    await ev(Date.UTC(2026, 9, 18, 14), "machine", "sent"); // before the epoch
+    const facts = await t.query(makeFunctionReference<"query">("alerts:loadStandingFacts"), { now });
+    expect(facts.acceptReviewInvites).toEqual([{ seatId: "luka-main", invites: 2 }]);
+    // Without the hold this seat WOULD raise the accept alert (the test is not vacuous).
+    expect(standingAlerts({ ...facts, now, acceptReviewInvites: undefined }).map((a) => a.kind)).toContain("accept_rate_collapse");
+
+    const { fn, calls } = fetchStub([SLACK_OK, SLACK_OK, SLACK_OK]);
+    vi.stubGlobal("fetch", fn);
+    await t.action(SWEEP_REF, { now });
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs.map((r) => r.runId).filter((id) => id.includes("accept_rate_collapse"))).toEqual([]);
+    expect(calls.every((c) => !String(c.init?.body).includes("accept"))).toBe(true);
   });
 
   test("a healthy fleet with no standing conditions posts nothing and records nothing", async () => {

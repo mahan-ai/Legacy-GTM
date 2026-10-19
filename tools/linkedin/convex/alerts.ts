@@ -153,10 +153,10 @@ import { internalAction, internalMutation, internalQuery, env } from "./_generat
 import type { ActionCtx, QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import schema from "./schema";
-import { localDateKey, zonedFields } from "./timezones";
+import { localDateKey, seatDayKey, zonedFields } from "./timezones";
 import { SENDING_SWEEP_AGE_MS } from "./sequence";
 import { evaluateSeatAlerts, expectedProxyCountryOf } from "./seats";
-import { ACCEPT_RATE_ENFORCED } from "./governor";
+import { ACCEPT_RATE_ENFORCED, ACCEPT_RATE_REVIEW_AFTER_INVITES, ACCEPT_RATE_REVIEW_FROM } from "./governor";
 import { ATTIO_BASE } from "./suppression";
 
 // ---------------------------------------------------------------------------
@@ -759,7 +759,14 @@ export type StandingFacts = {
   pollFailures?: PollFailingFact[];
   /** `${kind}:${rowId}` of every alert delivered in the last ALERT_REPEAT_MS. */
   recentAlertKeys?: string[];
+  /** 2026-10-19 (b): engine invites each seat has sent since
+   * ACCEPT_RATE_REVIEW_FROM, capped at ACCEPT_RATE_REVIEW_AFTER_INVITES. A
+   * seat listed below the cap posts no accept_rate_collapse. Absent (older
+   * callers, tests) = no hold, the alert posts as before. */
+  acceptReviewInvites?: AcceptReviewFact[];
 };
+
+export type AcceptReviewFact = { seatId: string; invites: number };
 
 export type StandingCondition = { kind: AlertKind; rowId: string; detail: string };
 
@@ -785,7 +792,10 @@ export function standingAlerts(facts: StandingFacts): StandingCondition[] {
   // re-deriving §4.7's seven alerts, unit instruction F) plus the
   // uncertain-attempt condition, which is a plain field read.
   for (const seat of facts.seats) {
+    const reviewInvites = facts.acceptReviewInvites?.find((f) => f.seatId === seat.seatId)?.invites;
+    const acceptAlertHeld = reviewInvites !== undefined && reviewInvites < ACCEPT_RATE_REVIEW_AFTER_INVITES;
     for (const a of evaluateSeatAlerts(seat, facts.now)) {
+      if (a.id === "alert:accept_rate_floor" && acceptAlertHeld) continue; // Luka 2026-10-19: 300 invites first
       if (a.id === "alert:seat_disconnected") {
         out.push({ kind: "seat_disconnected", rowId: seat.seatId, detail: a.detail });
       } else if (a.id === "alert:seat_errored_proxy") {
@@ -808,9 +818,12 @@ export function standingAlerts(facts: StandingFacts): StandingCondition[] {
 
   // A day cap hit before mid-afternoon, in the SEAT'S OWN ZONE — never UTC.
   for (const hit of facts.dayCapHits) {
-    const hour = zonedFields(hit.capHitAt, hit.timezone).hour;
+    // Hours of the SEAT day (2026-10-19): a cap hit at 00:30 seat-local in
+    // the 00:00-02:00 tail is hour 24 of the day before, never "early".
+    const dateKey = seatDayKey(hit.capHitAt, hit.timezone);
+    const sameDate = dateKey === localDateKey(hit.capHitAt, hit.timezone);
+    const hour = zonedFields(hit.capHitAt, hit.timezone).hour + (sameDate ? 0 : 24);
     if (hour < MID_AFTERNOON_HOUR) {
-      const dateKey = localDateKey(hit.capHitAt, hit.timezone);
       out.push({
         kind: "day_cap_early",
         rowId: `${hit.seatId}:${dateKey}`,
@@ -860,7 +873,7 @@ export function alertKeyOfRunId(runId: string): string | null {
  * the latest `consumedAt` among them. Read-only, best-effort — see OPEN
  * ISSUE 5. */
 async function dayCapHitForSeat(ctx: QueryCtx, seat: Doc<"seats">, now: number): Promise<SeatDayCapFact | null> {
-  const dateKey = localDateKey(now, seat.timezone);
+  const dateKey = seatDayKey(now, seat.timezone);
   const plans = await ctx.db
     .query("dayPlans")
     .withIndex("by_seat_and_localDate_and_revision", (q) => q.eq("seatId", seat._id).eq("localDate", dateKey))
@@ -884,6 +897,11 @@ async function dayCapHitForSeat(ctx: QueryCtx, seat: Doc<"seats">, now: number):
 const stuckSendingReturns = v.object({ id: v.string(), seatId: v.optional(v.id("seats")), sendingAt: v.number() });
 const needsHumanReturns = v.object({ id: v.string(), table: v.union(v.literal("outbox"), v.literal("enrollments")) });
 const pollFailingReturns = v.object({ seatId: v.string(), type: v.string(), lastAt: v.number() });
+const acceptReviewReturns = v.object({ seatId: v.string(), invites: v.number() });
+// Bounded read for the 300-invite review count: every invite actionEvent on
+// the seat since ACCEPT_RATE_REVIEW_FROM (dry runs and failures included,
+// filtered after), so 1000 rows covers 300 sends with room to spare.
+const ACCEPT_REVIEW_SCAN_CAP = 1000;
 const POLL_TYPES_FOR_ALERTS = ["poll_invites", "poll_relations", "poll_messages"] as const;
 const dayCapHitReturns = v.object({ seatId: v.string(), timezone: v.string(), capHitAt: v.number() });
 
@@ -896,6 +914,7 @@ export const loadStandingFacts = internalQuery({
     needsHumanRows: v.array(needsHumanReturns),
     pollFailures: v.array(pollFailingReturns),
     recentAlertKeys: v.array(v.string()),
+    acceptReviewInvites: v.array(acceptReviewReturns),
   }),
   handler: async (ctx, args) => {
     const seats = await ctx.db.query("seats").withIndex("by_seatId").take(ALERTS_SEAT_SCAN_CAP);
@@ -953,7 +972,19 @@ export const loadStandingFacts = internalQuery({
       if (key !== null) recentAlertKeys.push(key);
     }
 
-    return { seats, dayCapHits, stuckSendingOutbox, needsHumanRows, pollFailures, recentAlertKeys };
+    const acceptReviewInvites: AcceptReviewFact[] = [];
+    for (const seat of seats) {
+      const rows = await ctx.db
+        .query("actionEvents")
+        .withIndex("by_seat_and_actionType_and_chargeAt", (q) =>
+          q.eq("seatId", seat._id).eq("actionType", "invite").gte("chargeAt", ACCEPT_RATE_REVIEW_FROM),
+        )
+        .take(ACCEPT_REVIEW_SCAN_CAP);
+      const sent = rows.filter((e) => e.source === "machine" && e.outcome === "sent").length;
+      acceptReviewInvites.push({ seatId: seat.seatId, invites: Math.min(sent, ACCEPT_RATE_REVIEW_AFTER_INVITES) });
+    }
+
+    return { seats, dayCapHits, stuckSendingOutbox, needsHumanRows, pollFailures, recentAlertKeys, acceptReviewInvites };
   },
 });
 
@@ -967,6 +998,7 @@ const LOAD_STANDING_FACTS_REF = makeFunctionReference<
     needsHumanRows: NeedsHumanFact[];
     pollFailures: PollFailingFact[];
     recentAlertKeys: string[];
+    acceptReviewInvites: AcceptReviewFact[];
   }
 >("alerts:loadStandingFacts");
 

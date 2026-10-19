@@ -97,10 +97,10 @@ import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import { internalAction, internalMutation, internalQuery, MutationCtx, QueryCtx } from "./_generated/server";
 import { Id, Doc } from "./_generated/dataModel";
-import { localDateKey } from "./timezones";
+import { localDateKey, seatDayKey } from "./timezones";
 import { getAccount, loadConfigFromEnv } from "./unipile";
 import { validateSeat, RAMP_CAPS } from "./pacing";
-import { bodyHash, seatDescriptorFromDoc } from "./sequence";
+import { bodyHash, preflightNote, seatDescriptorFromDoc } from "./sequence";
 import { SEAT_STOPS } from "./reasons";
 import type { SeatStop } from "./reasons";
 import {
@@ -1292,7 +1292,7 @@ export const status = internalQuery({
         notesAllowed: seatSendsNotes(seat),
         caps: seat.caps,
         humanReserve: seat.humanReserve,
-        localDate: localDateKey(now, seat.timezone),
+        localDate: seatDayKey(now, seat.timezone),
         drawnCapToday: null,
         dayPlanRevision: null,
         pendingInvites: seat.pendingInvites,
@@ -3431,7 +3431,7 @@ export const setSeatDailyInvites = internalMutation({
     // because a redraw scatters slots across the WHOLE day's window and the
     // ones already in the past would all fire at once (a burst spaced only
     // by the 90-second floor, exactly the pattern pacing exists to avoid).
-    const localDate = localDateKey(now, seat.timezone);
+    const localDate = seatDayKey(now, seat.timezone);
     const current = await ctx.db
       .query("dayPlans")
       .withIndex("by_seat_and_localDate_and_revision", (q) => q.eq("seatId", seat._id).eq("localDate", localDate))
@@ -3943,5 +3943,96 @@ export const amendStepCasing = internalMutation({
     await ctx.db.patch("enrollments", enrollment._id, { steps, updatedAt: Date.now() });
     console.log(`amendStepCasing ${enrollment.enrollmentId} ${args.stepId} by ${args.by}: ${args.reason}`);
     return { changed: true, enrollmentId: enrollment.enrollmentId };
+  },
+});
+
+// ---------------------------------------------------------------------------
+// amendStepText (2026-10-19 b): a Luka-approved copy edit to ONE unsent step
+// (P5: Stephanie Haefner's m1 said "my cofounder Luka hosts" twice). Unlike
+// amendStepCasing, any text change is allowed, so it needs two things on the
+// record: a named human `by` and `approval`, Luka's own quoted words. The
+// same refusals: the step has an outbox row (claimed, sending, sent,
+// released, anything), or the enrollment has ended. An invite note must
+// still pass the note preflight. Recomputes bodyHash; logs one `runs` row
+// (kind "amend", 90-day TTL like every run) plus a console line.
+// `orderImmutableHash` is never patched (schema.ts), so a re-POST of the
+// original order still replays idempotently and does not undo the edit.
+// ---------------------------------------------------------------------------
+const AMEND_RUN_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+
+export const amendStepText = internalMutation({
+  args: {
+    orderKey: v.string(),
+    stepId: v.string(),
+    text: v.string(),
+    by: v.string(),
+    approval: v.string(),
+    reason: v.string(),
+  },
+  returns: v.object({ changed: v.boolean(), enrollmentId: v.string(), bodyHash: v.string() }),
+  handler: async (ctx, args) => {
+    requireNamedHuman(args.by, "amendStepText");
+    if (args.approval.trim() === "") throw new Error("amendStepText: refused, approval must quote Luka's words");
+    if (args.text.trim() === "") throw new Error("amendStepText: refused, the new text is empty");
+    const enrollment = await ctx.db
+      .query("enrollments")
+      .withIndex("by_orderKey", (q) => q.eq("orderKey", args.orderKey))
+      .unique();
+    if (!enrollment) throw new Error(`amendStepText: no enrollment for orderKey ${args.orderKey}`);
+    if (
+      enrollment.endedAt !== undefined ||
+      enrollment.state === "replied" ||
+      (TERMINAL_ENROLLMENT_OUTCOMES as readonly string[]).includes(enrollment.state)
+    ) {
+      throw new Error(`amendStepText: enrollment ${enrollment.enrollmentId} has ended (${enrollment.state})`);
+    }
+    const step = enrollment.steps.find((s) => s.stepId === args.stepId);
+    if (!step) throw new Error(`amendStepText: no step ${args.stepId} on ${enrollment.enrollmentId}`);
+    const actionKey = `${enrollment.campaignId}#${enrollment.personId}#${args.stepId}`;
+    const outbox = await ctx.db
+      .query("outbox")
+      .withIndex("by_actionKey", (q) => q.eq("actionKey", actionKey))
+      .first();
+    if (outbox) throw new Error(`amendStepText: refused, ${actionKey} already has an outbox row (${outbox.state})`);
+    if (args.stepId === "invite" && !preflightNote(args.text).ok) {
+      throw new Error("amendStepText: refused, the invite note fails the note preflight (too long)");
+    }
+    const newHash = bodyHash(args.text);
+    if (step.text === args.text) return { changed: false, enrollmentId: enrollment.enrollmentId, bodyHash: step.bodyHash };
+    const now = Date.now();
+    const steps = enrollment.steps.map((s) =>
+      s.stepId === args.stepId ? { ...s, text: args.text, bodyHash: newHash } : s,
+    );
+    await ctx.db.patch("enrollments", enrollment._id, { steps, updatedAt: now });
+    await ctx.db.insert("runs", {
+      runId: `amend:${sanitizeRunIdPart(enrollment.enrollmentId)}:${args.stepId}:by=${sanitizeRunIdPart(args.by)}:${now}`,
+      kind: "amend",
+      seatId: enrollment.seatId,
+      startedAt: now,
+      endedAt: now,
+      stages: [
+        {
+          name: "amend",
+          arrived: 1,
+          passed: 1,
+          stops: [],
+          flags: [
+            {
+              id: `${enrollment.enrollmentId}#${args.stepId}`,
+              reason: "amend:approved_copy_edit",
+              detail: `by=${args.by} oldHash=${step.bodyHash} newHash=${newHash} approval=${JSON.stringify(args.approval)} reason=${JSON.stringify(args.reason)}`,
+            },
+          ],
+          seconds: 0,
+        },
+      ],
+      applied: true,
+      balanced: true,
+      expiresAt: now + AMEND_RUN_TTL_MS,
+    });
+    console.log(
+      `amendStepText ${enrollment.enrollmentId} ${args.stepId} by ${args.by} (${step.bodyHash} -> ${newHash}): approval=${JSON.stringify(args.approval)} reason=${args.reason}`,
+    );
+    return { changed: true, enrollmentId: enrollment.enrollmentId, bodyHash: newHash };
   },
 });

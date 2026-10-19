@@ -87,7 +87,7 @@ import { makeFunctionReference } from "convex/server";
 import type { Id, Doc } from "./_generated/dataModel";
 import { drawDayPlan, DAY_MS, DEFAULT_CAMPAIGN_WINDOW } from "./pacing";
 import type { CampaignWindow } from "./pacing";
-import { DEFAULT_ZONE, localDateKey } from "./timezones";
+import { DEFAULT_ZONE, seatDayKey } from "./timezones";
 import { TERMINAL_ENROLLMENT_OUTCOMES } from "./seats";
 import { seatDescriptorFromDoc } from "./sequence";
 
@@ -392,7 +392,7 @@ export const drawAllSeats = internalMutation({
     const now = Date.now();
     const seatDocs = await ctx.db.query("seats").take(SEAT_SCAN_CAP);
     for (const seatDoc of seatDocs) {
-      const localDate = localDateKey(now, seatDoc.timezone);
+      const localDate = seatDayKey(now, seatDoc.timezone);
       try {
         // One badly-configured seat must never block the safety-net draw
         // for every other seat in the same 30-minute pass (PRD line 1269's

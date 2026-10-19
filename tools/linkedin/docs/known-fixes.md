@@ -1,6 +1,6 @@
 # tools/linkedin known fixes
 
-Covers: the 2026-10-19 bug-hunt fixes, the 2026-10-09 providerId-resolution and
+Covers: the 2026-10-19 bug-hunt fixes and the (b) follow-ups, the 2026-10-09 providerId-resolution and
 m-step-delay-direction bugfix write-ups, and the WPU11 review-fix passes (2026-09-19).
 Moved verbatim from tools/linkedin/CLAUDE.md on 2026-10-10; the rules an
 agent needs every turn stay in that file.
@@ -68,6 +68,40 @@ agent needs every turn stay in that file.
   `orderAcceptedAt`), so the 19 luka orders from 10-09 with no `nextDueAt` go first and are
   backfilled as walked. They are the oldest planned rows, inside the recovery scan's 25, so no
   migration is needed. Test: tick.test "C5".
+
+## LinkedIn engine changes, 2026-10-19 (b): Luka's calls 2 and 3, and P5's verb
+
+- **Send window to 02:00 Dubai (call 3).** Luka: "keep dubai but expand the window, later in
+  dubai time". `timezones.ts` `SEAT_SANITY` is now 07:00-26:00 seat-local (420-1560), so a
+  Dubai seat reaches 22:00 UTC instead of 19:00. Seats stay on Asia/Dubai. Usable hours per
+  US weekday (DST / standard): Eastern 8/8, Central 8/7, Mountain 7/6, Pacific 6/5 (were
+  6/5, 5/4, 4/3, 3/2). The 00:00-02:00 tail belongs to the seat day BEFORE it:
+  `seatDayKey(now, zone)` is the one mapping from an instant to its seat day, and every
+  "today" lookup uses it (plan draw `plan.ts`, governor clock + `nextSeatDayStart` for
+  next-day defers, `pacing.nextOpenAfter`, `sequence.dueAt`/`sendableNow`/business-day walk,
+  `orders` capacity, `control:status` + `setSeatDailyInvites`, `report`, alerts' day-plan read
+  and `day_cap_early` hour). So one plan per seat day, the seat weekday/holiday check is the
+  seat day's (Saturday 01:00 Dubai is Friday, active), and each recipient date is still
+  checked against its own weekday: nothing on a US Saturday or Sunday. `instantFromLocal`
+  takes minutes past 24:00. `assertSanityRange` refuses a range that would overlap the next
+  seat day. Caps are rolling 24h/7d, so no day-boundary change there. Poll cooldown seeds and
+  the retired ramp date keep the calendar date (no window meaning). Tests: window.test (15),
+  timezones.test (the PRD §7.5 table stays asserted on the old 07:00-23:00 range, plus the new
+  table).
+- **Accept-rate alert held for 300 invites (call 2).** Luka: "no need for now. need to let
+  300 requests since then". `ACCEPT_RATE_ENFORCED` stays false. `governor.ts`
+  `ACCEPT_RATE_REVIEW_FROM = 2026-10-19 00:00 UTC`, `ACCEPT_RATE_REVIEW_AFTER_INVITES = 300`:
+  `alerts.loadStandingFacts` counts each seat's invite actionEvents since then that are
+  `machine` + `sent` (1000-row bounded read, capped at 300), and `standingAlerts` drops that
+  seat's `accept_rate_collapse` below 300. The rate is still computed, flagged on decisions and
+  shown in `control:status` (`alert:accept_rate_floor` stays in its alerts list). Tests:
+  alerts.test "2026-10-19 (b)" x2.
+- **`control:amendStepText` (for P5 and other approved copy edits).** One unsent step, any text
+  change. Needs a named human `by` and a non-empty `approval` (Luka's quoted words). Refuses
+  after any outbox row for the step, an ended or terminal enrollment, an empty text, or an invite
+  note over the preflight. Recomputes bodyHash, never touches `orderImmutableHash`, logs one
+  `runs` row (kind `amend`, approval in the flag detail) plus a console line.
+  `amendStepCasing` is unchanged. Tests: amend.test "amendStepText" x7.
 
 ## Two live bugs fixed 2026-10-09 (read before touching send.ts / tick.ts)
 

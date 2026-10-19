@@ -175,8 +175,33 @@ export const DEFAULT_CAMPAIGN_WINDOW: CampaignWindow = {
   days: [1, 2, 3, 4, 5],
 };
 
-// 07:00-23:00 seat-local (decisions.md 2026-09-17 19:40; PRD §2.3, §7.5).
-export const SEAT_SANITY: SanityRange = { startMinute: 420, endMinute: 1380 };
+// 07:00 seat-local to 02:00 the next seat-local morning (Luka 2026-10-19:
+// "keep dubai but expand the window, later in dubai time"). Was 07:00-23:00
+// (decisions.md 2026-09-17 19:40; PRD §2.3, §7.5), which capped a Dubai seat
+// at 19:00 UTC. 1560 = 26:00: an endMinute past 1440 runs past seat-local
+// midnight and still belongs to the SAME seat day (one plan, one weekday
+// check, one holiday check) — 00:00-02:00 Dubai on a Saturday is Friday's
+// seat day, Friday's US afternoon. `seatDayKey` below is the one place that
+// maps an instant to its seat day.
+export const SEAT_SANITY: SanityRange = { startMinute: 420, endMinute: 1560 };
+
+/** A sanity range is a start in [0, 1440) and an end after it, at most one
+ * day later, and never running into the NEXT seat day's start (end - 1440 <=
+ * start), so two seat days can never overlap. */
+export function assertSanityRange(r: SanityRange): void {
+  const ok =
+    Number.isInteger(r.startMinute) && Number.isInteger(r.endMinute) &&
+    r.startMinute >= 0 && r.startMinute < 1440 &&
+    r.endMinute > r.startMinute && r.endMinute - 1440 <= r.startMinute;
+  if (!ok) throw new RangeError(`bad seat sanity range: ${JSON.stringify(r)}`);
+}
+
+/** Seat-local minute of day at which one seat day hands over to the next:
+ * midnight for a range ending by 24:00, else the range's end on the next
+ * calendar day (02:00 for 07:00-26:00). */
+export function seatDayRolloverMinute(sanity: SanityRange): number {
+  return Math.max(0, sanity.endMinute - 1440);
+}
 
 export function applyWindowDefaults(
   w: Partial<CampaignWindow> | null | undefined,
@@ -302,6 +327,13 @@ function dateKeyParts(dateKey: string): [number, number, number] {
  */
 export function instantFromLocal(dateKey: string, minuteOfDay: number, zone: string): number {
   assertIanaZone(zone);
+  // A minute past 24:00 (a seat sanity end like 26:00) is that wall time on
+  // the next calendar date, resolved there so the DST round-trip checks
+  // below compare against the real date.
+  if (minuteOfDay >= 1440 || minuteOfDay < 0) {
+    const days = Math.floor(minuteOfDay / 1440);
+    return instantFromLocal(addDaysToDateKey(dateKey, days), minuteOfDay - days * 1440, zone);
+  }
   const [y, mo, d] = dateKeyParts(dateKey);
   const hour = Math.floor(minuteOfDay / 60);
   const minute = minuteOfDay % 60;
@@ -360,6 +392,24 @@ export function addDaysToDateKey(dateKey: string, days: number): string {
   return `${pad4(dt.getUTCFullYear())}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
 }
 
+/** The seat day an instant belongs to: its seat-local date, or the day
+ * before when the local time is before the rollover (00:00-02:00 under
+ * 07:00-26:00). Every "today's plan / today's window" lookup keys off this,
+ * never off a bare `localDateKey(now, seat.timezone)`. With a range ending by
+ * 24:00 it equals `localDateKey`. */
+export function seatDayKey(atMs: number, zone: string, sanity: SanityRange = SEAT_SANITY): string {
+  const key = localDateKey(atMs, zone);
+  const rollover = seatDayRolloverMinute(sanity);
+  if (rollover === 0) return key;
+  const f = zonedFields(atMs, zone);
+  return f.hour * 60 + f.minute < rollover ? addDaysToDateKey(key, -1) : key;
+}
+
+/** The first instant of the seat day after the one `atMs` belongs to. */
+export function nextSeatDayStart(atMs: number, zone: string, sanity: SanityRange = SEAT_SANITY): number {
+  return instantFromLocal(addDaysToDateKey(seatDayKey(atMs, zone, sanity), 1), seatDayRolloverMinute(sanity), zone);
+}
+
 export function weekdayOfDateKey(dateKey: string, zone: string): number {
   // Resolve at local noon to stay well clear of any DST transition that
   // might touch midnight in this zone.
@@ -388,6 +438,7 @@ export function intersectWindows(input: {
   assertIanaZone(seatZone);
   assertIanaZone(recipientZone);
 
+  assertSanityRange(seatSanity);
   if (seatHolidays.includes(seatLocalDate)) return [];
 
   const seatWeekday = weekdayOfDateKey(seatLocalDate, seatZone);
@@ -397,7 +448,11 @@ export function intersectWindows(input: {
   const seatCloseMs = instantFromLocal(seatLocalDate, seatSanity.endMinute, seatZone);
 
   // The three-date sweep is what makes a recipient window that crosses the
-  // seat's midnight work (Eastern 09:00-17:00 is 17:00-01:00 in Dubai).
+  // seat's midnight work (Eastern 09:00-17:00 is 17:00-01:00 in Dubai). The
+  // seat range itself may also run past midnight (07:00-26:00): recipient
+  // date D+1 then still only matters where it overlaps that range. Each
+  // recipient date is checked against ITS OWN weekday, so a Saturday-morning
+  // Dubai minute only ever serves a US Friday.
   const candidateDates = [
     addDaysToDateKey(seatLocalDate, -1),
     seatLocalDate,

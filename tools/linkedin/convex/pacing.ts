@@ -73,13 +73,15 @@ export {
   intersectWindows,
   assertIanaZone,
   localDateKey,
+  seatDayKey,
+  nextSeatDayStart,
   instantFromLocal,
   usableHours,
   isOpenAt,
 } from "./timezones";
 
 import type { CampaignWindow, SanityRange, Interval } from "./timezones";
-import { assertIanaZone, intersectWindows, isOpenAt, localDateKey } from "./timezones";
+import { assertIanaZone, assertSanityRange, intersectWindows, isOpenAt, seatDayKey } from "./timezones";
 
 // ---------------------------------------------------------------------------
 // Constants (PRD §2.3's numbers table; note 02 §(d), §(e.4), §(e.6)).
@@ -270,6 +272,7 @@ export function uniformInt(rng: () => number, lo: number, hi: number): number {
 
 export function validateSeat(seat: SeatDescriptor): void {
   assertIanaZone(seat.timezone);
+  assertSanityRange(seat.sanity);
   if (seat.rampStage !== 1 && seat.rampStage !== 2 && seat.rampStage !== 3 && seat.rampStage !== 4) {
     throw new Error(`validateSeat: rampStage must be 1..4, got ${String(seat.rampStage)}`);
   }
@@ -648,7 +651,9 @@ export function nextOpenAfter(input: {
 
   const cache = new Map<string, readonly Interval[]>();
   function intervalsFor(atMs: number): readonly Interval[] {
-    const key = localDateKey(atMs, input.seat.timezone);
+    // The SEAT DAY, not the calendar date: 00:30 Dubai Saturday is inside
+    // Friday's 07:00-26:00 range (2026-10-19 window widening).
+    const key = seatDayKey(atMs, input.seat.timezone, input.seat.sanity);
     let ivs = cache.get(key);
     if (ivs === undefined) {
       ivs = intersectWindows({
