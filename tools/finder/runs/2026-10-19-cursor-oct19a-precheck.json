@@ -1,0 +1,1316 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-precheck",
+ "label": "cursor-oct19a-precheck",
+ "started": "2026-10-19T13:45:21Z",
+ "ended": "2026-10-19T13:50:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 119,
+   "passed": 118,
+   "stopped": [
+    {
+     "id": "acct:215-management-inc.ueniweb.com",
+     "reason": "account:no_domain",
+     "detail": "215-management-inc.ueniweb.com"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 118,
+   "passed": 117,
+   "stopped": [
+    {
+     "id": "acct:cgcrents.net",
+     "reason": "identity:homepage_unread",
+     "detail": "homepage not read (403); attio name shares no word with 'cgcrents'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:resicap.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> RESICAP"
+    },
+    {
+     "id": "acct:33realty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> 33 Realty"
+    },
+    {
+     "id": "acct:doorstead.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Doorstead"
+    },
+    {
+     "id": "acct:apgcre.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> APG Companies"
+    },
+    {
+     "id": "acct:bettinaequities.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Bettina Equities"
+    },
+    {
+     "id": "acct:perryreid.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Perry Reid Properties"
+    },
+    {
+     "id": "acct:haverkamp-properties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Haverkamp Properties"
+    },
+    {
+     "id": "acct:twobliving.com",
+     "reason": "identity:name_fix",
+     "detail": "2B Living Property Management -> 2B Living"
+    },
+    {
+     "id": "acct:hillpointe.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Hillpointe"
+    },
+    {
+     "id": "acct:propadvantage.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Property Advantage"
+    },
+    {
+     "id": "acct:gofivestarpm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Five Star Property Management"
+    },
+    {
+     "id": "acct:altairre.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Altair Real Estate Services"
+    },
+    {
+     "id": "acct:propertyss.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Property Solutions & Services, Inc."
+    },
+    {
+     "id": "acct:cresten.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Cresten Communities"
+    },
+    {
+     "id": "acct:merlotmgmt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Merlot Management"
+    },
+    {
+     "id": "acct:utahrentals.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Salt Lake County Property Management and Property Managers, Utah"
+    },
+    {
+     "id": "acct:fingermanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Finger Management"
+    },
+    {
+     "id": "acct:optivogroup.net",
+     "reason": "identity:name_fix",
+     "detail": "None -> Optivo Group"
+    },
+    {
+     "id": "acct:falconco.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Falcon Property Company"
+    },
+    {
+     "id": "acct:alopg.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> ALO Property Group"
+    },
+    {
+     "id": "acct:rentplum.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Plum Property Management"
+    },
+    {
+     "id": "acct:tdipropertiesinc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> TDI Properties"
+    },
+    {
+     "id": "acct:columbiahousingsc.org",
+     "reason": "identity:name_fix",
+     "detail": "None -> Columbia Housing"
+    },
+    {
+     "id": "acct:hudsonpeters.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Hudson Peters"
+    },
+    {
+     "id": "acct:ventanaps.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Ventana"
+    },
+    {
+     "id": "acct:keyrenter.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Keyrenter"
+    },
+    {
+     "id": "acct:relocationrealtyinc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Relocation Realty Inc."
+    },
+    {
+     "id": "acct:ucrproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> NAI UCR Properties"
+    },
+    {
+     "id": "acct:sdkapartments.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> SDK Apartments"
+    },
+    {
+     "id": "acct:rentlife.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> RentLife"
+    },
+    {
+     "id": "acct:reedyandcompany.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Reedy & Company Realtors"
+    },
+    {
+     "id": "acct:reedyandcompany.com",
+     "reason": "identity:linkedin_from_homepage",
+     "detail": "https://www.linkedin.com/company/reedy-and-company"
+    },
+    {
+     "id": "acct:trillium-pm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Trillium Prop. Mgmt."
+    },
+    {
+     "id": "acct:jsmliving.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> JSM Living"
+    },
+    {
+     "id": "acct:lmcap.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> LMC"
+    },
+    {
+     "id": "acct:laurelrealestatellc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Laurel Real Estate"
+    },
+    {
+     "id": "acct:vvco.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Van Vlissingen and Co."
+    },
+    {
+     "id": "acct:helloaya.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Aya"
+    },
+    {
+     "id": "acct:falkenberg-gilliam.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Falkenberg Gilliam & Associates"
+    },
+    {
+     "id": "acct:xl-rpm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> NYC Property Management Company XL-RPM"
+    },
+    {
+     "id": "acct:altoonahousing.org",
+     "reason": "identity:name_fix",
+     "detail": "None -> Altoona Housing Authority"
+    },
+    {
+     "id": "acct:parakeetcommunities.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Parakeet Communities"
+    },
+    {
+     "id": "acct:andersoncommercialgroup.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Anderson Commercial Group"
+    },
+    {
+     "id": "acct:truedoorpm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> TrueDoor Property Management"
+    },
+    {
+     "id": "acct:coastalrealtyservices.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Coastal Realty Services"
+    },
+    {
+     "id": "acct:ocfrealty.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> OCF Realty"
+    },
+    {
+     "id": "acct:expressrpm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Real Property Management Express"
+    }
+   ],
+   "seconds": 87.694
+  },
+  {
+   "name": "icp",
+   "arrived": 117,
+   "passed": 98,
+   "stopped": [
+    {
+     "id": "acct:communitycorp.org",
+     "reason": "icp:out_not_pm",
+     "detail": "\"A Santa Monica-based nonprofit organization, Community Corporation of Santa Monica develops, restores, and manages affordable housing for low- and moderate-income individuals and families.\""
+    },
+    {
+     "id": "acct:rawlsrealty.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"With over 60 agents, we are ready to serve you and your family in finding your new home!\""
+    },
+    {
+     "id": "acct:royalshell.com",
+     "reason": "icp:out_str",
+     "detail": "\"largest vacation rental company in Southwest Florida\""
+    },
+    {
+     "id": "acct:apgcre.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"APG - Raleigh Commercial Real Estate, Industrial, Office Brokers\""
+    },
+    {
+     "id": "acct:ilovevacations.com",
+     "reason": "icp:out_str",
+     "detail": "\"help you find the most luxurious vacation rentals around the world!\""
+    },
+    {
+     "id": "acct:padsplit.com",
+     "reason": "icp:out_str",
+     "detail": "\"Weekly, affordable rooms for rent,\""
+    },
+    {
+     "id": "acct:sperrycga.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Commercial Real Estate Brokerage & Advisors | SPERRY\""
+    },
+    {
+     "id": "acct:farbman.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"private third-party commercial property management companies\""
+    },
+    {
+     "id": "acct:merlotmgmt.com",
+     "reason": "icp:out_hoa",
+     "detail": "\"We view management as a partnership between the board and the manager and maintain constant communication with the members on all matters.\""
+    },
+    {
+     "id": "acct:alopg.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"full-spectrum commercial real estate services\""
+    },
+    {
+     "id": "acct:columbiahousingsc.org",
+     "reason": "icp:out_not_pm",
+     "detail": "\"The Columbia Housing Authority provides affordable housing and workforce housing for low to moderate income families and veterans in Columbia, SC, and Cayce, SC.\""
+    },
+    {
+     "id": "acct:hudsonpeters.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Hudson Peters Commercial is a different kind of real estate firm.\""
+    },
+    {
+     "id": "acct:am-property.net",
+     "reason": "icp:out_commercial",
+     "detail": "\"It currently operates approximately 2+ million square feet of office space in Manhattan, New Jersey, and Connecticut.\""
+    },
+    {
+     "id": "acct:lmcap.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"leasing, sales and management of office, medical, industrial and retail properties\""
+    },
+    {
+     "id": "acct:vvco.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Chicagoland's oldest commercial real estate firm.\""
+    },
+    {
+     "id": "acct:altoonahousing.org",
+     "reason": "icp:out_not_pm",
+     "detail": "\"Altoona Housing Authority\""
+    },
+    {
+     "id": "acct:andersoncommercialgroup.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"specializes in asset, facility, and property management for office, retail, and industrial properties.\""
+    },
+    {
+     "id": "acct:iqonhospitality.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"HOTEL PROPERTY MANAGEMENT & SOLUTIONS\""
+    },
+    {
+     "id": "acct:lingerfeltcommonwealth.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"Nexcess\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:legacy-partners.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:belmontmgt.net",
+     "reason": "icp:in_icp",
+     "detail": "\"Affordable Housing Management\""
+    },
+    {
+     "id": "acct:ipgliving.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:resicap.com",
+     "reason": "icp:in_icp",
+     "detail": "\"providing high quality build-to-rent and single-family rental housing\""
+    },
+    {
+     "id": "acct:mediatemanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Mediate Management offers Rental Property Management and Condo Property Management in Boston, Massachusetts.\""
+    },
+    {
+     "id": "acct:home365.co",
+     "reason": "icp:in_icp",
+     "detail": "\"Home365 is a property management company for single-family rentals\""
+    },
+    {
+     "id": "acct:mgrservices.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing commercial rental properties, single-family residential properties, apartment complexes\""
+    },
+    {
+     "id": "acct:33realty.com",
+     "reason": "icp:unclear",
+     "detail": "out_not_pm without a quote on the page ('The investment brokerage continues here')"
+    },
+    {
+     "id": "acct:rentberger.com",
+     "reason": "icp:in_icp",
+     "detail": "\"11,971 Apartments Owned & Managed\""
+    },
+    {
+     "id": "acct:movingmountains.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:dominionra.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Multi-Family & Residential Management\""
+    },
+    {
+     "id": "acct:doorstead.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Doorstead is modern property management for rental owners.\""
+    },
+    {
+     "id": "acct:cabinsforyou.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:buckprop.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Commercial Spaces & Apartments for Rent in Rochester, NY\""
+    },
+    {
+     "id": "acct:livebungalow.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing maintenance requests to making monthly payments\""
+    },
+    {
+     "id": "acct:investmentslimited.com",
+     "reason": "icp:in_icp",
+     "detail": "\"4,200+ Apartments and Homes\""
+    },
+    {
+     "id": "acct:chelseamngt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Showcasing Excellence in Property Management\""
+    },
+    {
+     "id": "acct:tz-m.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We have been committed to offering families affordable and quality community living for more than ten years.\""
+    },
+    {
+     "id": "acct:aubenrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"full-service real estate investment property management company\""
+    },
+    {
+     "id": "acct:wellingtonadvisors.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of our apartment community\""
+    },
+    {
+     "id": "acct:bettinaequities.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Luxury New York City Apartment Rentals\""
+    },
+    {
+     "id": "acct:marshallreddick.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management\""
+    },
+    {
+     "id": "acct:confluenceco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management company\""
+    },
+    {
+     "id": "acct:perryreid.com",
+     "reason": "icp:in_icp",
+     "detail": "\"experts in multifamily apartment management\""
+    },
+    {
+     "id": "acct:cgpinc.com",
+     "reason": "icp:unclear",
+     "detail": "reply was not a JSON object: '{\"verdict\": \"unclear\", \"evidence\": \"\\x08\\x00\\x00\\x00\\x00\\x00\\x00\\x03v\u01b20\"}'"
+    },
+    {
+     "id": "acct:haverkamp-properties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"As a locally owned and operated property management company\""
+    },
+    {
+     "id": "acct:twobliving.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Management\""
+    },
+    {
+     "id": "acct:sparrow-partners.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of Active Adult apartment homes.\""
+    },
+    {
+     "id": "acct:bricklanedc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"property management services for our residents, commercial tenants, and investors\""
+    },
+    {
+     "id": "acct:hillpointe.com",
+     "reason": "icp:in_icp",
+     "detail": "\"develops, builds, and manages attainable multifamily communities\""
+    },
+    {
+     "id": "acct:yarco.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:ogdenre.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartments\""
+    },
+    {
+     "id": "acct:mdatkinson.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of all Residential property types including single family homes, multi-family apartment buildings\""
+    },
+    {
+     "id": "acct:cmcapt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"View our apartments for rent and commercial properties for rent\""
+    },
+    {
+     "id": "acct:fairfieldmanagement.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:anterra.com",
+     "reason": "icp:in_icp",
+     "detail": "\"35 years of turn-key multi-family real estate services\""
+    },
+    {
+     "id": "acct:hubbellrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Multifamily Management\""
+    },
+    {
+     "id": "acct:brigsllc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We provide condominium and apartment management\""
+    },
+    {
+     "id": "acct:dvoralife.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Jersey City Luxury Rentals & Property Management\""
+    },
+    {
+     "id": "acct:inhproperties.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:crmrentalmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Proud to offer affordable apartments for rent throughout Upstate New York and surrounding states!\""
+    },
+    {
+     "id": "acct:rwselby.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Multifamily Property Management in SoCal and Las Vegas\""
+    },
+    {
+     "id": "acct:brgapartments.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:bayshoreprop.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:acepm.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:propadvantage.com",
+     "reason": "icp:in_icp",
+     "detail": "\"handling tenant placement, maintenance coordination, financial reporting\""
+    },
+    {
+     "id": "acct:greenresidential.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:gofivestarpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializes in long-term property management in San Mateo\""
+    },
+    {
+     "id": "acct:altairre.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:propertyss.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Managing housing to respond to the particular needs of the resident population we are serving\""
+    },
+    {
+     "id": "acct:cresten.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage our own properties to the highest standards, and we can manage your properties as well.\""
+    },
+    {
+     "id": "acct:utahrentals.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Vision Real Estate is a property management company\""
+    },
+    {
+     "id": "acct:fingermanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing Residential Rental Properties, Co-ops, Condos, and HDFC properties throughout New York City and Westchester.\""
+    },
+    {
+     "id": "acct:optivogroup.net",
+     "reason": "icp:in_icp",
+     "detail": "\"Our best property managers care for your rental apartment.\""
+    },
+    {
+     "id": "acct:falconco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We specialize in managing residential single family properties.\""
+    },
+    {
+     "id": "acct:rentplum.com",
+     "reason": "icp:in_icp",
+     "detail": "\"See our extensive collection of homes, apartments, commercial space and storage rentals throughout Missoula, and Western Montana.\""
+    },
+    {
+     "id": "acct:tdipropertiesinc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"value-add multi-family buildings\""
+    },
+    {
+     "id": "acct:ventanaps.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:myhomespot.com",
+     "reason": "icp:in_icp",
+     "detail": "\"HOA, condominium, rental property management and association accounting\""
+    },
+    {
+     "id": "acct:nasassets.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:evansrealty.net",
+     "reason": "icp:in_icp",
+     "detail": "\"Find a rental that truly suits you\""
+    },
+    {
+     "id": "acct:keyrenter.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We focus on maximizing your profits and maintaining your rental property\""
+    },
+    {
+     "id": "acct:relocationrealtyinc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"along residential property management.\""
+    },
+    {
+     "id": "acct:ucrproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"multifamily homes\""
+    },
+    {
+     "id": "acct:sdkapartments.com",
+     "reason": "icp:in_icp",
+     "detail": "\"SDK Apartments provides professional property management services to the NJ, PA and DE area.\""
+    },
+    {
+     "id": "acct:rentlife.com",
+     "reason": "icp:in_icp",
+     "detail": "\"RentLife | Chicago Apartment Leasing & Rentals\""
+    },
+    {
+     "id": "acct:reedyandcompany.com",
+     "reason": "icp:in_icp",
+     "detail": "\"managing an array of real estate assets, from single-family homes and apartment buildings to multi-family communities and commercial spaces\""
+    },
+    {
+     "id": "acct:trillium-pm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We specialize in managing Affordable Housing for Low Income residents\""
+    },
+    {
+     "id": "acct:jsmliving.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartments\""
+    },
+    {
+     "id": "acct:reedermgt.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:laurelrealestatellc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"commercial and multi-family real estate assets\""
+    },
+    {
+     "id": "acct:helloaya.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Aya provides trendy furnished apartments for short & long-term rentals\""
+    },
+    {
+     "id": "acct:flaummgt.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:falkenberg-gilliam.com",
+     "reason": "icp:in_icp",
+     "detail": "\"currently manages senior citizen residential buildings\""
+    },
+    {
+     "id": "acct:xl-rpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"we manage Manhattan and Brooklyn apartments, multi-family rentals, pied-\u00e0-terre and owner-occupied units, as well as retail spaces.\""
+    },
+    {
+     "id": "acct:parakeetcommunities.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Search manufactured homes that are for sale or rent-to-own.\""
+    },
+    {
+     "id": "acct:mbgprop.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:truedoorpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manages over 1200 rental apartment units, homes, and condos\""
+    },
+    {
+     "id": "acct:coastalrealtyservices.com",
+     "reason": "icp:in_icp",
+     "detail": "\"full-service Emerald Coast property management\""
+    },
+    {
+     "id": "acct:ocfrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage over 3,000 unique properties throughout Philadelphia.\""
+    },
+    {
+     "id": "acct:texcenrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Homes for Rent\""
+    },
+    {
+     "id": "acct:weleaseusa.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Our experienced residential property managers provide complete, turnkey solutions that make your life easier.\""
+    },
+    {
+     "id": "acct:spacesmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management Services (Student Housing, Single Family Rentals, and Conventional Multifamily Housing)\""
+    },
+    {
+     "id": "acct:sundance-rentals.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Offering long term property management in Fort Walton Beach & surrounding areas.\""
+    },
+    {
+     "id": "acct:ajbconsulting.biz",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:realestatedirect.net",
+     "reason": "icp:in_icp",
+     "detail": "\"property management for your portfolio of investment properties\""
+    },
+    {
+     "id": "acct:pamtexas.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Professional Asset Management and Sales Inc. (P.A.M.S.) is a full-service real estate sales and property management firm in DFW positioned to help investors build wealth through income property invest\""
+    },
+    {
+     "id": "acct:dwellrealtors.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:tkrmgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We manage in excess of 5,000 apartment in the metropolitan area.\""
+    },
+    {
+     "id": "acct:cambridgemgi.com",
+     "reason": "icp:in_icp",
+     "detail": "\"PAY YOUR RENT ONLINE\""
+    },
+    {
+     "id": "acct:whab.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Managing newly remodeled apartment buildings in many of LA's most popular neighborhoods.\""
+    },
+    {
+     "id": "acct:lchomes.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Carlsbad Property Management\""
+    },
+    {
+     "id": "acct:vesteco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializes in professional property management services of all types of apartment communities throughout the U.S.\""
+    },
+    {
+     "id": "acct:touchstonepm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"serving many multifamily communities for decades\""
+    },
+    {
+     "id": "acct:pristinepm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"providing tenant management, accounting, leasing, maintenance, and renovation services\""
+    },
+    {
+     "id": "acct:nrsrentals.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Single Family + Condo RENTAL MANAGEMENT\""
+    },
+    {
+     "id": "acct:vintagerealestate.net",
+     "reason": "icp:in_icp",
+     "detail": "\"Multi-family Single-family\""
+    },
+    {
+     "id": "acct:expressrpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Providing property management to investors with portfolios of all sizes across the great plains.\""
+    }
+   ],
+   "seconds": 97.545
+  }
+ ],
+ "cost": {
+  "total_usd": 0.021677,
+  "llm_usd": 0.021677,
+  "accounts": 118
+ },
+ "timings": {
+  "total_seconds": 185.239,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 87.694,
+   "icp": 97.545
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 71,
+    "write": 46,
+    "retry": 1
+   },
+   "linkedin_actions": {
+    "keep": 117,
+    "write": 1
+   },
+   "name_changes": [
+    {
+     "domain": "resicap.com",
+     "old": null,
+     "new": "RESICAP",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "33realty.com",
+     "old": null,
+     "new": "33 Realty",
+     "source": "title"
+    },
+    {
+     "domain": "doorstead.com",
+     "old": null,
+     "new": "Doorstead",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "apgcre.com",
+     "old": null,
+     "new": "APG Companies",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "bettinaequities.com",
+     "old": null,
+     "new": "Bettina Equities",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "perryreid.com",
+     "old": null,
+     "new": "Perry Reid Properties",
+     "source": "title"
+    },
+    {
+     "domain": "haverkamp-properties.com",
+     "old": null,
+     "new": "Haverkamp Properties",
+     "source": "title"
+    },
+    {
+     "domain": "twobliving.com",
+     "old": "2B Living Property Management",
+     "new": "2B Living",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "hillpointe.com",
+     "old": null,
+     "new": "Hillpointe",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "propadvantage.com",
+     "old": null,
+     "new": "Property Advantage",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "gofivestarpm.com",
+     "old": null,
+     "new": "Five Star Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "altairre.com",
+     "old": null,
+     "new": "Altair Real Estate Services",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "propertyss.com",
+     "old": null,
+     "new": "Property Solutions & Services, Inc.",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "cresten.com",
+     "old": null,
+     "new": "Cresten Communities",
+     "source": "title"
+    },
+    {
+     "domain": "merlotmgmt.com",
+     "old": null,
+     "new": "Merlot Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "utahrentals.com",
+     "old": null,
+     "new": "Salt Lake County Property Management and Property Managers, Utah",
+     "source": "title"
+    },
+    {
+     "domain": "fingermanagement.com",
+     "old": null,
+     "new": "Finger Management",
+     "source": "title"
+    },
+    {
+     "domain": "optivogroup.net",
+     "old": null,
+     "new": "Optivo Group",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "falconco.com",
+     "old": null,
+     "new": "Falcon Property Company",
+     "source": "title"
+    },
+    {
+     "domain": "alopg.com",
+     "old": null,
+     "new": "ALO Property Group",
+     "source": "json_ld"
+    },
+    {
+     "domain": "rentplum.com",
+     "old": null,
+     "new": "Plum Property Management",
+     "source": "json_ld"
+    },
+    {
+     "domain": "tdipropertiesinc.com",
+     "old": null,
+     "new": "TDI Properties",
+     "source": "title"
+    },
+    {
+     "domain": "columbiahousingsc.org",
+     "old": null,
+     "new": "Columbia Housing",
+     "source": "json_ld"
+    },
+    {
+     "domain": "hudsonpeters.com",
+     "old": null,
+     "new": "Hudson Peters",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "ventanaps.com",
+     "old": null,
+     "new": "Ventana",
+     "source": "title"
+    },
+    {
+     "domain": "keyrenter.com",
+     "old": null,
+     "new": "Keyrenter",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "relocationrealtyinc.com",
+     "old": null,
+     "new": "Relocation Realty Inc.",
+     "source": "json_ld"
+    },
+    {
+     "domain": "ucrproperties.com",
+     "old": null,
+     "new": "NAI UCR Properties",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "sdkapartments.com",
+     "old": null,
+     "new": "SDK Apartments",
+     "source": "title"
+    },
+    {
+     "domain": "rentlife.com",
+     "old": null,
+     "new": "RentLife",
+     "source": "title"
+    },
+    {
+     "domain": "reedyandcompany.com",
+     "old": null,
+     "new": "Reedy & Company Realtors",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "trillium-pm.com",
+     "old": null,
+     "new": "Trillium Prop. Mgmt.",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "jsmliving.com",
+     "old": null,
+     "new": "JSM Living",
+     "source": "title"
+    },
+    {
+     "domain": "lmcap.com",
+     "old": null,
+     "new": "LMC",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "laurelrealestatellc.com",
+     "old": null,
+     "new": "Laurel Real Estate",
+     "source": "title"
+    },
+    {
+     "domain": "vvco.com",
+     "old": null,
+     "new": "Van Vlissingen and Co.",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "helloaya.com",
+     "old": null,
+     "new": "Aya",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "falkenberg-gilliam.com",
+     "old": null,
+     "new": "Falkenberg Gilliam & Associates",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "xl-rpm.com",
+     "old": null,
+     "new": "NYC Property Management Company XL-RPM",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "altoonahousing.org",
+     "old": null,
+     "new": "Altoona Housing Authority",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "parakeetcommunities.com",
+     "old": null,
+     "new": "Parakeet Communities",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "andersoncommercialgroup.com",
+     "old": null,
+     "new": "Anderson Commercial Group",
+     "source": "title"
+    },
+    {
+     "domain": "truedoorpm.com",
+     "old": null,
+     "new": "TrueDoor Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "coastalrealtyservices.com",
+     "old": null,
+     "new": "Coastal Realty Services",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "ocfrealty.com",
+     "old": null,
+     "new": "OCF Realty",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "expressrpm.com",
+     "old": null,
+     "new": "Real Property Management Express",
+     "source": "json_ld"
+    }
+   ],
+   "binned": [],
+   "retry": [
+    {
+     "domain": "cgcrents.net",
+     "attio_name": null,
+     "detail": "homepage not read (403); attio name shares no word with 'cgcrents'; searched again later, not binned (try 1 of 3)"
+    }
+   ],
+   "confirmed_by": {
+    "attio_name": 56,
+    "linkedin": 9,
+    "site_name": 43,
+    "site": 6,
+    "site_name+linkedin": 3,
+    "none": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "reedyandcompany.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/reedy-and-company",
+     "source": "homepage"
+    }
+   ]
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 102,
+   "verdicts": {
+    "in_icp": 77,
+    "out_not_pm": 5,
+    "unclear": 6,
+    "out_str": 3,
+    "out_commercial": 10,
+    "out_hoa": 1
+   },
+   "not_asked": {
+    "no text": 13,
+    "icp_status set": 2
+   },
+   "out": [
+    {
+     "domain": "communitycorp.org",
+     "verdict": "out_not_pm",
+     "evidence": "A Santa Monica-based nonprofit organization, Community Corporation of Santa Monica develops, restores, and manages affordable housing for low- and moderate-income individuals and families."
+    },
+    {
+     "domain": "rawlsrealty.com",
+     "verdict": "out_not_pm",
+     "evidence": "With over 60 agents, we are ready to serve you and your family in finding your new home!"
+    },
+    {
+     "domain": "royalshell.com",
+     "verdict": "out_str",
+     "evidence": "largest vacation rental company in Southwest Florida"
+    },
+    {
+     "domain": "apgcre.com",
+     "verdict": "out_commercial",
+     "evidence": "APG - Raleigh Commercial Real Estate, Industrial, Office Brokers"
+    },
+    {
+     "domain": "ilovevacations.com",
+     "verdict": "out_str",
+     "evidence": "help you find the most luxurious vacation rentals around the world!"
+    },
+    {
+     "domain": "padsplit.com",
+     "verdict": "out_str",
+     "evidence": "Weekly, affordable rooms for rent,"
+    },
+    {
+     "domain": "sperrycga.com",
+     "verdict": "out_commercial",
+     "evidence": "Commercial Real Estate Brokerage & Advisors | SPERRY"
+    },
+    {
+     "domain": "farbman.com",
+     "verdict": "out_commercial",
+     "evidence": "private third-party commercial property management companies"
+    },
+    {
+     "domain": "merlotmgmt.com",
+     "verdict": "out_hoa",
+     "evidence": "We view management as a partnership between the board and the manager and maintain constant communication with the members on all matters."
+    },
+    {
+     "domain": "alopg.com",
+     "verdict": "out_commercial",
+     "evidence": "full-spectrum commercial real estate services"
+    },
+    {
+     "domain": "columbiahousingsc.org",
+     "verdict": "out_not_pm",
+     "evidence": "The Columbia Housing Authority provides affordable housing and workforce housing for low to moderate income families and veterans in Columbia, SC, and Cayce, SC."
+    },
+    {
+     "domain": "hudsonpeters.com",
+     "verdict": "out_commercial",
+     "evidence": "Hudson Peters Commercial is a different kind of real estate firm."
+    },
+    {
+     "domain": "am-property.net",
+     "verdict": "out_commercial",
+     "evidence": "It currently operates approximately 2+ million square feet of office space in Manhattan, New Jersey, and Connecticut."
+    },
+    {
+     "domain": "lmcap.com",
+     "verdict": "out_commercial",
+     "evidence": "leasing, sales and management of office, medical, industrial and retail properties"
+    },
+    {
+     "domain": "vvco.com",
+     "verdict": "out_commercial",
+     "evidence": "Chicagoland's oldest commercial real estate firm."
+    },
+    {
+     "domain": "altoonahousing.org",
+     "verdict": "out_not_pm",
+     "evidence": "Altoona Housing Authority"
+    },
+    {
+     "domain": "andersoncommercialgroup.com",
+     "verdict": "out_commercial",
+     "evidence": "specializes in asset, facility, and property management for office, retail, and industrial properties."
+    },
+    {
+     "domain": "iqonhospitality.com",
+     "verdict": "out_commercial",
+     "evidence": "HOTEL PROPERTY MANAGEMENT & SOLUTIONS"
+    },
+    {
+     "domain": "lingerfeltcommonwealth.com",
+     "verdict": "out_not_pm",
+     "evidence": "Nexcess"
+    }
+   ],
+   "usd": 0.021677,
+   "cap_usd": 0.5
+  }
+ }
+}
