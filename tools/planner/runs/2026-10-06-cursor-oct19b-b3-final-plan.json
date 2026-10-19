@@ -1,0 +1,170 @@
+{
+ "date": "2026-10-06",
+ "accounts_requested": 1,
+ "accounts_suggested": 114,
+ "cohort_path": "tools/planner/runs/2026-10-06-cursor-oct19b-b3-cohort.txt",
+ "cohort_ids": [
+  "09776dc8-baf7-4c36-99dd-5e154214249b"
+ ],
+ "what_if_live": false,
+ "what_if_rows": [],
+ "max_per_level": 1,
+ "max_per_level_source": "rules_tab",
+ "size_split": {
+  "targets": null,
+  "picked": {
+   "11-50": 1
+  },
+  "short": []
+ },
+ "daily_totals": {
+  "Email": {
+   "channel": "Email",
+   "label": "Total",
+   "planned": 388,
+   "executed": 102,
+   "remaining": 286,
+   "row": 7,
+   "source": "total_row"
+  },
+  "LinkedIn": {
+   "channel": "LinkedIn",
+   "label": "LinkedIn total",
+   "planned": 12,
+   "executed": 3,
+   "remaining": 9,
+   "row": 14,
+   "source": "total_row"
+  }
+ },
+ "allocation": {
+  "groups": [],
+  "channels": {
+   "Email": {
+    "remaining": 286,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   },
+   "LinkedIn": {
+    "remaining": 9,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   }
+  },
+  "walk": {
+   "facts": true,
+   "fell_back": 0,
+   "no_row_fits": 0,
+   "facts_pending": 0,
+   "landed": []
+  },
+  "channel_split": {
+   "linkedin_remaining": 9,
+   "linkedin_rows_fit": 4,
+   "capable": 0,
+   "lookup_failed_capable": 0,
+   "presence": {
+    "strong": 0,
+    "weak": 0,
+    "left": 0,
+    "none": 4
+   },
+   "chosen": {
+    "Email": 0,
+    "LinkedIn": 0
+   },
+   "picks": {
+    "Email": 0,
+    "LinkedIn": 0
+   },
+   "presence_needed": 4
+  },
+  "l3_first_name": {
+   "09776dc8-baf7-4c36-99dd-5e154214249b": "whoever runs leasing"
+  }
+ },
+ "demand": [
+  {
+   "lane": "podcast",
+   "label": "Podcast",
+   "planned": 70,
+   "executed": 11
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship",
+   "planned": 62,
+   "executed": 11
+  },
+  {
+   "lane": "sales",
+   "label": "Sales",
+   "planned": 210,
+   "executed": 51
+  },
+  {
+   "lane": "content",
+   "label": "Content",
+   "planned": 46,
+   "executed": 29
+  },
+  {
+   "lane": "podcast",
+   "label": "Podcast LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales LinkedIn",
+   "planned": 4,
+   "executed": 3
+  },
+  {
+   "lane": null,
+   "label": "Content LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  }
+ ],
+ "accounts": [
+  {
+   "record_id": "09776dc8-baf7-4c36-99dd-5e154214249b",
+   "name": "M&D CRE",
+   "domain": "mdregroup.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-08-02",
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-19"
+  }
+ ],
+ "picks": [],
+ "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
+ "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
+ "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-contact.json",
+ "facts_paths": [
+  "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json"
+ ],
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-presence-needed.json"
+}

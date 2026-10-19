@@ -222,3 +222,74 @@ accounts by size: 11-50 1
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:08:28Z]
+[commit: committed and pushed to main]   [2026-10-19T18:08:28Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19b-b3-c4-input.json --label cursor-oct19b-b3-c4 --cap-usd 0.10 --apply   [2026-10-19T18:08:28Z]
+[contact] WARNING: findymail did not answer 1 lookup(s) (1 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 0  stopped 1  BALANCED
+finders  arrived 1  passed 0  stopped 1  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 0  stopped 1  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (1)  8f98da97-2a22-4f46-9b74-ed3a94a2a07a
+-- finders stopped, by reason --
+  finder:not_found  (1)  8f98da97-2a22-4f46-9b74-ed3a94a2a07a
+-- outcome stopped, by reason --
+  contact:not_found  (1)  8f98da97-2a22-4f46-9b74-ed3a94a2a07a
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b3-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b3-r4 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json   [2026-10-19T18:09:11Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 1  passed 1  stopped 0  BALANCED
+fill  arrived 7  passed 0  stopped 7  BALANCED
+route  arrived 0  passed 0  stopped 0  BALANCED
+research  arrived 0  passed 0  stopped 0  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:lookup_failed  (6)  27234738-9f44-46dc-aaf0-8f0c73bd15dd, 3a20a9b4-eafb-4093-9757-48faecf2a3da, 4e167633-c192-4066-b575-e3c23c2e8958, 5076ab32-879d-4bec-9c2a-c3f9b375e9fc, 5dabed60-c283-458e-b9c6-4280a2abf332
+  fill:contacted_recently  (1)  e8da30c7-83c2-43ea-a8d5-d9ed63e84cf2
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r4-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r4-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r4-presence-needed.json (4 to read)
+picks by channel: Email 0, LinkedIn 0
+accounts by size: 11-50 1
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b3-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b3-final --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json   [2026-10-19T18:09:29Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 1  passed 1  stopped 0  BALANCED
+fill  arrived 7  passed 0  stopped 7  BALANCED
+route  arrived 0  passed 0  stopped 0  BALANCED
+research  arrived 0  passed 0  stopped 0  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:lookup_failed  (6)  27234738-9f44-46dc-aaf0-8f0c73bd15dd, 3a20a9b4-eafb-4093-9757-48faecf2a3da, 4e167633-c192-4066-b575-e3c23c2e8958, 5076ab32-879d-4bec-9c2a-c3f9b375e9fc, 5dabed60-c283-458e-b9c6-4280a2abf332
+  fill:contacted_recently  (1)  e8da30c7-83c2-43ea-a8d5-d9ed63e84cf2
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-presence-needed.json (4 to read)
+picks by channel: Email 0, LinkedIn 0
+accounts by size: 11-50 1
+applied: False
+attio writes skipped: 0
+[exit 0]
