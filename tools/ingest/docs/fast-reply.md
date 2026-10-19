@@ -911,3 +911,31 @@ tools.ingest.reply_agent backfill-categories --apply`). Not changed by this roll
 doing: the prod zip still ships `tools/ingest/runs/` and
 `fleet_credentials.csv` (mailbox passwords), which nothing at runtime
 reads; `deploy-dev.sh` already leaves both out.
+
+## Booked conversations (Cal.com webhook, 2026-10-19)
+
+Luka: "i'd expect the cal.com event booked to have logged ... very dangerous to send follow ups when meetings are
+booked. i also need a list in attio ... with conversations booked" and "leads can have multiple meetings ... attio
+has meetings object we can use?". Joel Worcester booked as joel@worcester-investments.com; we had emailed
+joel@wc-kc.com, so nothing matched and his chase kept going.
+
+- **Webhook:** Cal.com (user-level webhook `c920bedd…`, triggers created / rescheduled / cancelled, signed with
+  `CAL_WEBHOOK_SECRET`) → `api/cal-webhook.ts` (verifies `X-Cal-Signature-256`) → reply agent kind `booking`
+  (`Agent.handle_booking`). The old n8n webhook (`e7126592…`) is left as it was.
+- **Matching** (`bookings.match_lead`): an attendee's address, else the link's `metadata.lead`, else a full name
+  exactly one thread carries. No match: one line in #alerts.
+- **On the thread:** `bookings` (cancelled ones move to `bookings_cancelled`), chase `Booked` (a cancellation
+  with nothing left booked returns it to Chasing), a 📅 line in the lead's Slack thread, reaction and Attio lead
+  lists refreshed.
+- **Attio:** the booking address is added to the person; the person's row on the **Booked conversations** list
+  (`booked_conversations`: Meeting at, Booking status, Event, Lane, Campaign, Booked with, Booked at, Meeting
+  link, Slack thread; `python3 -m tools.ingest.bookings schema --apply`); the **meeting itself is Attio's own
+  Meetings object** (synced from Luka's calendar) and is linked to the person and company
+  (`bookings.link_meeting`, `PATCH /v2/meetings/{id}` linked_records). A lead can have many meetings. The calendar
+  sync can lag the webhook: the daily digest run re-links (`Agent.link_booked_meetings`).
+- **Chase safety net:** before any touch the chase checks Cal.com by address AND by the lead's full name
+  (`cal.Cal.bookings_by_name`, `Agent._chase_booked_by_name`).
+- **Gap:** team event types (sales `nairon-demo-call`, team 455554) can't take a webhook through the API ("User is
+  not the owner"). Add one by hand in Cal.com (team settings → Webhooks, URL
+  `https://gtm-ingest.vercel.app/api/cal-webhook`, secret = `CAL_WEBHOOK_SECRET`); until then the chase's
+  address + name check still stops follow-ups for demo bookings.
