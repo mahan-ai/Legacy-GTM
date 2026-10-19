@@ -935,7 +935,8 @@ joel@wc-kc.com, so nothing matched and his chase kept going.
   sync can lag the webhook: the daily digest run re-links (`Agent.link_booked_meetings`).
 - **Chase safety net:** before any touch the chase checks Cal.com by address AND by the lead's full name
   (`cal.Cal.bookings_by_name`, `Agent._chase_booked_by_name`).
-- **Gap:** team event types (sales `nairon-demo-call`, team 455554) can't take a webhook through the API ("User is
-  not the owner"). Add one by hand in Cal.com (team settings → Webhooks, URL
-  `https://gtm-ingest.vercel.app/api/cal-webhook`, secret = `CAL_WEBHOOK_SECRET`); until then the chase's
-  address + name check still stops follow-ups for demo bookings.
+- **Team event webhook (closed 2026-10-19):** the API can't create one on a team event ("User is not the owner"),
+  so Luka added it by hand on the Nairon AI team (`https://gtm-ingest.vercel.app/api/cal-webhook`, secret =
+  `CAL_WEBHOOK_SECRET`). Verified 2026-10-19 12:06 UTC: a test demo booking and its cancellation each reached
+  the agent once. A NEW team event type needs the same hand step; Luka's own event types are covered by his
+  user-level webhook.
