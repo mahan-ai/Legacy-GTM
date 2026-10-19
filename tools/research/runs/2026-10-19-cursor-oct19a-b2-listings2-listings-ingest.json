@@ -1,0 +1,79 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-19-cursor-oct19a-b2-listings2-listings-ingest",
+ "label": "cursor-oct19a-b2-listings2-listings-ingest",
+ "started": "2026-10-19T15:28:39Z",
+ "ended": "2026-10-19T15:28:39Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-19-cursor-oct19a-b2-listings2",
+  "today": "2026-10-19",
+  "facts_path": "/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b2-listings2-facts.json",
+  "facts_written": 6,
+  "by_category": {
+   "with_days": 0,
+   "no_days": 2,
+   "none": 2
+  },
+  "accounts": [
+   {
+    "account_id": "c46763f0-d4a6-4a28-a24e-441360473bf9",
+    "domain": "wellingtonadvisors.com",
+    "name": "Wellington Advisors",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "05646a85-0d9e-4284-92ad-6a94753b7158",
+    "domain": "bettinaequities.com",
+    "name": "Bettina Equities",
+    "listing_model": "per-address",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "c5042816-b6f4-4e53-9405-fbcbc6ebff7c",
+    "domain": "tdipropertiesinc.com",
+    "name": "TDI Properties",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "76f39343-c452-40f1-813a-7d7e4305a5b6",
+    "domain": "ventanaps.com",
+    "name": "Ventana Property Services",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}
