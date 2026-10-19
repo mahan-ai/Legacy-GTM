@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-19-cursor-oct19b-b1-listings2",
+ "generated_at": "2026-10-19T18:30:18Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "affe17fc-a429-4b67-b7c7-03e8f5ac2347",
+   "domain": "greenpropertymgt.com",
+   "found_at": "2026-10-19",
+   "expires_at": "2026-10-21",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model mixed; Zillow price history for 28 Gold Ave SW APT 3, Grand Rapids, MI 49504 shows the latest Listed for rent on 8/18/2026 at $1,100, then price changes through 10/10/2026 to $999; 2026-10-19 minus 2026-08-18 is 62 days. That unit is still on greenproperty11.appfolio.com/listings today. Older dated listings (323 Prospect Ave NE Apt 05 listed 7/24/2026, 1016 Fremont Ave NW Unit 2 listed 6/7/2026, 751 Clancy Ave NE Unit 1 listed 6/11/2026, 450 Abbey Mill Dr SE listed 7/7/2026) are 70+ days and were not used. Newer ones (2869 Knapp St NE Ste C listed 9/9/2026, 40 days) are younger."
+  },
+  {
+   "scope": "account",
+   "account_id": "affe17fc-a429-4b67-b7c7-03e8f5ac2347",
+   "domain": "greenpropertymgt.com",
+   "found_at": "2026-10-19",
+   "expires_at": "2026-10-21",
+   "name": "listing_name",
+   "value": "28 Gold Ave SW Apt 03",
+   "source_url": "https://www.zillow.com/homes/28-Gold-Ave-SW-3-Grand-Rapids,-MI-49504_rb/",
+   "evidence": "Same unit, $999 rent, 1 bed/1 bath, 400 sq ft, available 11/1/26, and the same description (including www.livegreenlocal.com) as the live card on greenproperty11.appfolio.com, which livegreenlocal.com embeds. greenpropertymgt.com redirects to that site. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "affe17fc-a429-4b67-b7c7-03e8f5ac2347",
+   "domain": "greenpropertymgt.com",
+   "found_at": "2026-10-19",
+   "expires_at": "2026-10-21",
+   "name": "listing_days",
+   "value": "62",
+   "source_url": "https://www.zillow.com/homes/28-Gold-Ave-SW-3-Grand-Rapids,-MI-49504_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-19 minus listed 2026-08-18"
+  }
+ ]
+}
