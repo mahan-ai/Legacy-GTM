@@ -325,3 +325,6 @@ batch_log: Daily: 19 days; totals People contacted 1915, Emails sent 1833, Accou
 [2026-10-19T18:04:28Z] b1: launched contact (pid 26264, attempt 1)
 [2026-10-19T18:04:28Z] b2: launched contact (pid 26265, attempt 1)
 [2026-10-19T18:04:28Z] b3: launched contact (pid 26266, attempt 1)
+[2026-10-19T18:09:48Z] b3: launched finish (pid 34922, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:09:48Z]
