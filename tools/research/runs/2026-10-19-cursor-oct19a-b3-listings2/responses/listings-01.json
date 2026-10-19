@@ -1,0 +1,83 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "271fcbd7-cfc3-4d56-83a2-4227762dfae2",
+      "domain": "cgpinc.com",
+      "name": "Capital Growth Properties, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 10,
+      "feed_url": "https://cgpincre.com/for-lease/",
+      "category": "none",
+      "listing": null,
+      "evidence": "cgpinc.com redirects to cgpincre.com. The for-lease page lists 10 spaces (flex, retail, lab/medical, and office) and no home or apartment for residents.",
+      "unknowns": "No separate residential rental feed turned up for this domain."
+    },
+    {
+      "account_id": "be37c6fe-40dd-4b8e-8569-9614deca7510",
+      "domain": "bricklanedc.com",
+      "name": "Brick Lane",
+      "listing_model": "mixed",
+      "live_listings": 8,
+      "feed_url": "https://bricklanellc.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "4123 Bonaparte Drive",
+        "address_full": "4123 Bonaparte Drive, North Charleston, SC 29418",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://bricklanellc.appfolio.com/listings/detail/eeb1ba07-441d-4766-973d-d6216644a88f",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Brick Lane PM LLC's AppFolio today (3 bed, $1,220). The same feed lists Frederick Douglass at 1645 North Calhoun St, which bricklanedc.com owns and contacts at frederickdouglass@bricklanedc.com."
+      },
+      "evidence": "AppFolio shows 7 units at 1645 North Calhoun St, Baltimore (Frederick Douglass) and the house at 4123 Bonaparte Drive. Zillow URLs for both addresses resolved to the wrong city, so there is no listed-for-rent date.",
+      "unknowns": "No days figure for Bonaparte or the Calhoun units. The Lamont on bricklanedc.com/listings-1 is a Brick Lane development now managed by Chapman Management and PMI DC Metro, so it was not used."
+    },
+    {
+      "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+      "domain": "ocfrealty.com",
+      "name": "OCF Realty",
+      "listing_model": "mixed",
+      "live_listings": 148,
+      "feed_url": "https://ocf.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2139 Montrose St",
+        "address_full": "2139 Montrose St, Philadelphia, PA 19146",
+        "days": 68,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-12",
+        "source_url": "https://www.zillow.com/homes/2139-Montrose-St-Philadelphia,-PA-19146_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On ocf.appfolio.com and OCF Realty's ShowMojo today at $2,695. Zillow's rental copy matches the ShowMojo listing, and Bright MLS #PAPH2659236 is the source of the price history."
+      },
+      "evidence": "Zillow price history for 2139 Montrose St, Philadelphia, PA 19146 shows the latest Listed for rent on 2026-08-12, which is 68 days before 2026-10-19. Older live OCF homes were 70 days or more (2137 Cross St listed 2026-08-10; 5002 Chestnut St 2026-07-14; 1441 S Bouvier St 2026-07-08; 2231 S Clarion St 2026-07-02).",
+      "unknowns": "A few apartment units on later ShowMojo pages were not each opened on Zillow. 226 S 45th St unit 2 has price changes back to 2026-09-04 with the listed row behind Show more; Coldwell Banker shows Updated 2026-08-06, not a List Date, so it was not used."
+    },
+    {
+      "account_id": "13eda2d9-e699-48f8-8417-51e86f9f1d57",
+      "domain": "texcenrealty.com",
+      "name": "TexCen Realty",
+      "listing_model": "per-address",
+      "live_listings": 34,
+      "feed_url": "https://centexrealty.managebuilding.com/Resident/Public/Rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "7701 Rialto Blvd #125",
+        "address_full": "7701 Rialto Blvd #125, Austin, TX 78735",
+        "days": 67,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-13",
+        "source_url": "https://www.zillow.com/homes/7701-Rialto-Blvd-125-Austin,-TX-78735_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On TexCen Realty's Buildium rentals page today at $1,695. Zillow's description matches that listing (greenbelt, Vista Hills) and the 2026-09-17 price change is $1,695."
+      },
+      "evidence": "Zillow for 7701 Rialto Blvd APT 125, Austin, TX 78735 shows the latest Listed for rent on 2026-08-13, 67 days before 2026-10-19. Other dated TexCen homes were either newer (841 Scenic Cir and 140 Saddle Cove both listed 2026-09-01) or 70+ days (164 Texas Agate Dr listed 2026-08-04; 526 White Steppe Way 2026-07-17).",
+      "unknowns": "No listed-for-rent date for 5116 Heflin Ln (Zillow off market; Zumper has no days-on-market count), 10805 Lanshire Dr B, 107 Lavaca Loop, 7305 Dan-Jean Dr, 4804 Duval Rd unit 12, 18345 Tall Grass Prairie Dr, or 1316 Falconer Way #94."
+    }
+  ]
+}
