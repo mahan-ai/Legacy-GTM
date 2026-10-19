@@ -1,0 +1,425 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b1-find-bayshoreprop-com",
+ "label": "cursor-oct19a-b1-find-bayshoreprop-com",
+ "started": "2026-10-19T13:53:40Z",
+ "ended": "2026-10-19T13:54:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.063
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:bayshoreprop.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/bayshore-prop)"
+    }
+   ],
+   "seconds": 14.6
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:bayshoreprop.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:bayshoreprop.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:bayshoreprop.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 18.296
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:bayshoreprop.com:ACwAACpN1ucBGO9yYqJt4e1EcKVw3TVhrEemgNk",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bayshoreprop.com:ACwAAABu9owBKADX1eM_Qrkvubfuq7d078N1Ocg",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAABu9owBKADX1eM_Qrkvubfuq7d078N1Ocg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAAOHbJ8BkBDHhjR2bfpwvDvGal6q-VJqiLk",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties LLC"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAAOHbJ8BkBDHhjR2bfpwvDvGal6q-VJqiLk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAACHYU2MBLX2Q7_vzDXFODgwdAx06zxn3Ydk",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAACHYU2MBLX2Q7_vzDXFODgwdAx06zxn3Ydk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAADY99e0Br1uE7M-zZeZxW3CyDtirGbVvxUs",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAADY99e0Br1uE7M-zZeZxW3CyDtirGbVvxUs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAAX3rwgBIMJ3_fc44awRP1EDamh7M1JTkVE",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAAX3rwgBIMJ3_fc44awRP1EDamh7M1JTkVE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAEneel8B8FFKmPVxGHvdf81qoBV2Zegayoo",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAEneel8B8FFKmPVxGHvdf81qoBV2Zegayoo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAAHTDNABI2Dyh3WzFS_tEpOqgX5VRhxWeVA",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAAHTDNABI2Dyh3WzFS_tEpOqgX5VRhxWeVA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAACmLYRYBtOY_kjW8YRu4U-Vpd6jrBk5JHTg",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAACmLYRYBtOY_kjW8YRu4U-Vpd6jrBk5JHTg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAE2RYrEBHRnGQhnvp7hlxTUyhj1hXbLKDfE",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAE2RYrEBHRnGQhnvp7hlxTUyhj1hXbLKDfE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAGm-2okBifo8lwH1bF4gjmSisuJHCA9vp-c",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAGm-2okBifo8lwH1bF4gjmSisuJHCA9vp-c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAADx1vo8BJZgdnIPYqw-1fcL9NMckG1QqL_I",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAADx1vo8BJZgdnIPYqw-1fcL9NMckG1QqL_I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAA_4-vUB5Q3yr9TvSI1t3-vjfSAdMjpUyJg",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAA_4-vUB5Q3yr9TvSI1t3-vjfSAdMjpUyJg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAABpWfXEB4e4wNZasf666vljdL_40KraXxIU",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAABpWfXEB4e4wNZasf666vljdL_40KraXxIU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAEmWDN0BX0rEc826LM0BbBGK2vFNXSfYsQI",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAEmWDN0BX0rEc826LM0BbBGK2vFNXSfYsQI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAFoupHoBfBoSYyR0mcWbuwHyxlrijVLrCFk",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAFoupHoBfBoSYyR0mcWbuwHyxlrijVLrCFk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAGGL6EIBkKpFqCkPOyse2J4x4xCgI2ybOUk",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAGGL6EIBkKpFqCkPOyse2J4x4xCgI2ybOUk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAEOkrFABUDHRdxu7mAVOGpFXWjWUiaAhsIY",
+     "reason": "label:company_mismatch",
+     "detail": "Bayshore Properties"
+    },
+    {
+     "id": "li:bayshoreprop.com:ACwAAEOkrFABUDHRdxu7mAVOGpFXWjWUiaAhsIY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.174
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.065,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000449,
+  "total_usd": 0.0794,
+  "accounts_searched": 1,
+  "people": 17,
+  "usd_per_account": 0.0794,
+  "usd_per_person": 0.0047
+ },
+ "timings": {
+  "total_seconds": 48.133,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.063,
+   "linkedin": 14.6,
+   "website": 18.296,
+   "extract": 0.0,
+   "label": 15.174,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-bayshoreprop-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-bayshoreprop-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0794,
+   "by_kind": {
+    "persona_profile": 0.065,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000218,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bayshoreprop.com",
+    "record_id": "f53b16ea-8672-4f64-803b-ee73a4ef5152",
+    "identity": {
+     "attio_name": null,
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bayshore-prop",
+     "linkedin": "https://www.linkedin.com/company/bayshore-prop",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'bayshoreprop'; the company page bayshore-prop does (homepage not read: 403); repair: exa names the page already tried (https://www.linkedin.com/company/bayshore-prop)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 18
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 17,
+    "people_banked": 17,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing agent": 12
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 17,
+   "banked": 17,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing agent": 12
+  },
+  "found_via_counts": {
+   "linkedin": 17
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-bayshoreprop-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

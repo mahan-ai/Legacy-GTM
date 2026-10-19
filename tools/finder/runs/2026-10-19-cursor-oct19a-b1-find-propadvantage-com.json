@@ -1,0 +1,432 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b1-find-propadvantage-com",
+ "label": "cursor-oct19a-b1-find-propadvantage-com",
+ "started": "2026-10-19T13:53:40Z",
+ "ended": "2026-10-19T13:54:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.97
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:propadvantage.com:M",
+     "reason": "linkedin:cached",
+     "detail": "run UqzoskSfvKxksMmwo fetched 2026-10-16T19:48:25Z, $0.0900 billed on 2026-10-16-cursor-oct16b-b1-find-phoac-com, $0 here"
+    }
+   ],
+   "seconds": 0.055
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:propadvantage.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:propadvantage.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:propadvantage.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 24.369
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 28,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:propadvantage.com:ACwAAAvK3Z8BFJPcgts_EFtAsnq6FAbJk5Ly7bI",
+     "reason": "label:not_target",
+     "detail": "Regional Operations Manager - San Diego"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAARfSCABnOjeMcVncgaBmwtjqJYqi2EifVA",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAgp-z0BOwL50I6Yq_AJD-kNO-v8DPo99L8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAABKIjkEB6uqD-zGuqFRRsumdpVOKV85cITg",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAOjLbwBmmkf8zwpbutqtRjXbD99lTSQpW4",
+     "reason": "label:not_target",
+     "detail": "Residential Property Manager"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAYcoy4BA5M9ZCfNeqSaPgwv1vN46casn98",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAANhrG4BL6j6ts4rVynFtb2u1k2k_kLFyno",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAHancoBhFLq3xXYn8FiSJ1rSkS-p2NBe7A",
+     "reason": "label:not_target",
+     "detail": "Office / Property Manager"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAS3FWkB6fRxXjbu_-lEjCYSldg4ZuzqFPU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAJHGmQB9IdQtvoW2uaV7js5c5qxKAgu2Xg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAGPZzEB0VUUDo5_7xc_s6G4maO7LVsIFeU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAABPAM7QB5bhUY2NiW7Ai2ZhgwsLfpxG0v4Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAABPkr3UBxajkhldoFt6Hd6xia6ECWGF4nEk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAPO4MIB34L5n5kYEkxkIphL4NZr6FMK_As",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAK4X-UBosHjWMW8BUAJfWDoraAlKUKDoVI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAGAhbsB4mlqvFxxY2P2WPgzSXXa5HhnUcU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAEAMPi4BWtt8KpdlzOUwcQ5Akq6P1b-UmKc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAADi0tskBEewyu4d3a7W7Fl4v_-4XLsmQK_g",
+     "reason": "label:not_target",
+     "detail": "Administrative Operations Coordinator"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAOiQLcBj0ZfOUZldtbEsA9wqpT5ETr51ts",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAA6siIUB5Z7sHkoymhCNG9apXJcn1fCJ4Lc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAr2bEEBKDcd7YsK-oMZDAmqDLumbqc0UZE",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAADyjB1cBDq-3j0rlDt9nKAxiFat6uqtx7j4",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:propadvantage.com:ACwAAADTOBAB-_sKohbH6J7p_ZtMznAuVIx4_ns",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAgp-z0BOwL50I6Yq_AJD-kNO-v8DPo99L8",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management Inc."
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAYcoy4BA5M9ZCfNeqSaPgwv1vN46casn98",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management, Inc."
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAANhrG4BL6j6ts4rVynFtb2u1k2k_kLFyno",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAS3FWkB6fRxXjbu_-lEjCYSldg4ZuzqFPU",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management Inc."
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAC0te0BlSBa1s4txC4jDtMygVKNSMYz26s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAGPZzEB0VUUDo5_7xc_s6G4maO7LVsIFeU",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAABPAM7QB5bhUY2NiW7Ai2ZhgwsLfpxG0v4Y",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Management Inc."
+    },
+    {
+     "id": "li:propadvantage.com:ACwAABPkr3UBxajkhldoFt6Hd6xia6ECWGF4nEk",
+     "reason": "label:company_mismatch",
+     "detail": "Home Advantage Property Group"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAPO4MIB34L5n5kYEkxkIphL4NZr6FMK_As",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Partners"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAK4X-UBosHjWMW8BUAJfWDoraAlKUKDoVI",
+     "reason": "label:company_mismatch",
+     "detail": "Global Advantage Property"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAGAhbsB4mlqvFxxY2P2WPgzSXXa5HhnUcU",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Mgt"
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAEAMPi4BWtt8KpdlzOUwcQ5Akq6P1b-UmKc",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Services L.L.C."
+    },
+    {
+     "id": "li:propadvantage.com:ACwAAAOiQLcBj0ZfOUZldtbEsA9wqpT5ETr51ts",
+     "reason": "label:company_mismatch",
+     "detail": "Advantage Property Partners"
+    }
+   ],
+   "seconds": 31.802
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:propadvantage.com:ACwAAAM3-SIBXFxqFop-z3di0Kn4CsOh5gjpYcM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAM3-SIBXFxqFop-z3di0Kn4CsOh5gjpYcM -> https://www.linkedin.com/in/j-mott-63b69332"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000721,
+  "total_usd": 0.0077,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0077,
+  "usd_per_person": 0.0013
+ },
+ "timings": {
+  "total_seconds": 57.196,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.97,
+   "linkedin": 0.055,
+   "website": 24.369,
+   "extract": 0.0,
+   "label": 31.802,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-propadvantage-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-propadvantage-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0077,
+   "by_kind": {
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 16,
+    "distinct_rows": 16,
+    "batches": 1,
+    "answered": 16,
+    "retried": 0,
+    "usd": 0.000522,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "propadvantage.com",
+    "record_id": "4c240a2f-43e8-4b00-b77b-642790914d67",
+    "identity": {
+     "attio_name": "Property Advantage",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/property-advantage",
+     "linkedin": "https://www.linkedin.com/company/property-advantage",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 28
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

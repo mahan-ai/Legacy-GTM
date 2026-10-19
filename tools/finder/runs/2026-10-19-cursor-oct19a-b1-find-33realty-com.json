@@ -1,0 +1,501 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b1-find-33realty-com",
+ "label": "cursor-oct19a-b1-find-33realty-com",
+ "started": "2026-10-19T13:53:40Z",
+ "ended": "2026-10-19T13:55:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.804
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.876
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:33realty.com",
+     "reason": "website:redirected",
+     "detail": "bauvista.io"
+    }
+   ],
+   "seconds": 34.258
+  },
+  {
+   "name": "extract",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:33realty.com:0",
+     "reason": "extract:site_email",
+     "detail": "sean@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:1",
+     "reason": "extract:site_email",
+     "detail": "kyle@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:2",
+     "reason": "extract:site_email",
+     "detail": "steve@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:3",
+     "reason": "extract:site_email",
+     "detail": "brian@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:4",
+     "reason": "extract:site_email",
+     "detail": "mpetersen@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:5",
+     "reason": "extract:site_email",
+     "detail": "chet@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:6",
+     "reason": "extract:site_email",
+     "detail": "davis@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:7",
+     "reason": "extract:site_email",
+     "detail": "john@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:8",
+     "reason": "extract:site_email",
+     "detail": "austin@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:9",
+     "reason": "extract:site_email",
+     "detail": "gbenitez@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:10",
+     "reason": "extract:site_email",
+     "detail": "a.giles@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:11",
+     "reason": "extract:site_email",
+     "detail": "dhereck@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:12",
+     "reason": "extract:site_email",
+     "detail": "pgross@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:13",
+     "reason": "extract:site_email",
+     "detail": "gene@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:14",
+     "reason": "extract:site_email",
+     "detail": "dsteinberg@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:15",
+     "reason": "extract:site_email",
+     "detail": "azeitner@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:17",
+     "reason": "extract:site_email",
+     "detail": "george@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:18",
+     "reason": "extract:site_email",
+     "detail": "liam@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:19",
+     "reason": "extract:site_email",
+     "detail": "michael.walker@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:20",
+     "reason": "extract:site_email",
+     "detail": "sgoldman@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:21",
+     "reason": "extract:site_email",
+     "detail": "andrew@bauvista.io"
+    },
+    {
+     "id": "xr:33realty.com:22",
+     "reason": "extract:site_email",
+     "detail": "nageen@bauvista.io"
+    }
+   ],
+   "seconds": 0.038
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:33realty.com:ACwAAADV8xUBShTBD2DNW3aG33-S86gc3roRn4A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:33realty.com:ACwAAAARXCQBmie7OjwAOR8CABLXdqL2g2dyfOs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:33realty.com:ACwAAALlug0BoBd2wxoiGV_SuhUGqx6kIpV0nMQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:33realty.com:ACwAAADJKeQBZ5lXzdnJGLqx-Y2gnZUaGt74fRM",
+     "reason": "label:board_or_advisor",
+     "detail": "Investment Advisor"
+    },
+    {
+     "id": "li:33realty.com:ACwAAAMCtOgBIkEgr_lLUQFdP6SfAWksxcYRe_Q",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "li:33realty.com:ACwAAAQqM8ABjrvoTgQZKx9LDcqTzF0WFSTeeZ4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:33realty.com:ACwAAEoDqD8BNSuXdKHE9RwyWoDxK27Q_7CmBdk",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:33realty.com:brian-mond",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:33realty.com:matt-petersen",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:33realty.com:chet-kondas",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:33realty.com:davis-edgerly",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:john-meyer",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:austin-bol",
+     "reason": "label:board_or_advisor",
+     "detail": "Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:george-benitez",
+     "reason": "label:board_or_advisor",
+     "detail": "Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:aaron-giles",
+     "reason": "label:board_or_advisor",
+     "detail": "Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:dhereck-gomez",
+     "reason": "label:board_or_advisor",
+     "detail": "Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:phillip-gross",
+     "reason": "label:board_or_advisor",
+     "detail": "Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:gene-hart",
+     "reason": "label:board_or_advisor",
+     "detail": "Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:danny-steinberg",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:aaron-zeitner",
+     "reason": "label:board_or_advisor",
+     "detail": "Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:ryan-kissinger",
+     "reason": "label:board_or_advisor",
+     "detail": "Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:george-kokkonas",
+     "reason": "label:board_or_advisor",
+     "detail": "Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:liam-moore",
+     "reason": "label:board_or_advisor",
+     "detail": "Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:michael-walker",
+     "reason": "label:board_or_advisor",
+     "detail": "Investment Advisor"
+    },
+    {
+     "id": "web:33realty.com:scott-goldman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:33realty.com:andrew-smith",
+     "reason": "label:not_target",
+     "detail": "Analyst"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:33realty.com:ACwAAAC8aGABiQW61p-LiuvR4ulitq6zUpPoKYM",
+     "reason": "label:company_mismatch",
+     "detail": "33"
+    },
+    {
+     "id": "li:33realty.com:ACwAAAC8aGABiQW61p-LiuvR4ulitq6zUpPoKYM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:33realty.com:kyle-barron",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 31.686
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:33realty.com:sean-connelly",
+     "reason": "merge:duplicate",
+     "detail": "li:33realty.com:ACwAAAD-F-sBx-O2L2OnDCkcFC0XzXoxWFaoUEo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:33realty.com:ACwAAAU4JtMBIootz1sKamPPxI2ePISrTHuQwlg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAU4JtMBIootz1sKamPPxI2ePISrTHuQwlg -> https://www.linkedin.com/in/oneilljohn3"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000865,
+  "total_usd": 0.0459,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0459,
+  "usd_per_person": 0.0077
+ },
+ "timings": {
+  "total_seconds": 82.662,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.804,
+   "linkedin": 15.876,
+   "website": 34.258,
+   "extract": 0.038,
+   "label": 31.686,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-33realty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-33realty-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-33realty-com-site-email-facts.json",
+  "site_emails": 4,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0459,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.00037,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "33realty.com",
+    "record_id": "5ca306f9-5db8-47b4-b53b-c4a15baf167b",
+    "identity": {
+     "attio_name": "33 Realty",
+     "site_name": "33 Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/33-realty",
+     "linkedin": "https://www.linkedin.com/company/33-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/bauvista-bv",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.bauvista.io/team"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 3,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-33realty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

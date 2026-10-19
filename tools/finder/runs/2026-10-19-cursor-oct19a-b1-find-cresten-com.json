@@ -1,0 +1,340 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b1-find-cresten-com",
+ "label": "cursor-oct19a-b1-find-cresten-com",
+ "started": "2026-10-19T13:54:30Z",
+ "ended": "2026-10-19T13:55:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.217
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:cresten.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/cresten-capital-holdings-llc -> https://www.linkedin.com/company/blue-star-investments"
+    }
+   ],
+   "seconds": 30.475
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 22.438
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.01
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:cresten.com:ACwAAAKYXE4BfgledsR7eGTS-rVMxQTnjfKk0qk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cresten.com:ACwAACA_uiwBjr38AszDuDh9dtf6EnZgXw1IaKI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cresten.com:ACwAADH64GoB-y2VP_mtXLyFQOmOZcYZ4uNpLEw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cresten.com:ACwAADa_ckQBl0uyo7aiZ6tMXw1U5DAGFeb_7Wk",
+     "reason": "label:not_target",
+     "detail": "Facilities Coordinator"
+    },
+    {
+     "id": "li:cresten.com:ACwAACzTNXwBCQ697aHOIl4qyBj-U4SkPdnvwco",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cresten.com:ACwAAAE5IdgB0MdyRU6vkoeJt_Xu8b8Jl3QZucM",
+     "reason": "label:company_mismatch",
+     "detail": "Cresten Capital Holdings"
+    },
+    {
+     "id": "li:cresten.com:ACwAAAE5IdgB0MdyRU6vkoeJt_Xu8b8Jl3QZucM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresten.com:ACwAACOSjNkB3l87pgoTAupe2QU5qIdTlawDo1Q",
+     "reason": "label:company_mismatch",
+     "detail": "Cresten Capital Holdings"
+    },
+    {
+     "id": "li:cresten.com:ACwAACOSjNkB3l87pgoTAupe2QU5qIdTlawDo1Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresten.com:ACwAAAwaIT4BvVkRIWt8ZL87Pl9RA9x1ipHe8zY",
+     "reason": "label:company_mismatch",
+     "detail": "Cresten Capital Holdings"
+    },
+    {
+     "id": "li:cresten.com:ACwAAAwaIT4BvVkRIWt8ZL87Pl9RA9x1ipHe8zY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresten.com:ACwAABkBxv8B07n2gF7W4V3Btp2P0Zr3aVrB-2I",
+     "reason": "label:company_mismatch",
+     "detail": "Cresten Capital Holdings"
+    },
+    {
+     "id": "li:cresten.com:ACwAABkBxv8B07n2gF7W4V3Btp2P0Zr3aVrB-2I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cresten.com:ACwAAAKYXE4BfgledsR7eGTS-rVMxQTnjfKk0qk",
+     "reason": "label:company_mismatch",
+     "detail": "Blue Star Investments"
+    },
+    {
+     "id": "li:cresten.com:ACwAACA_uiwBjr38AszDuDh9dtf6EnZgXw1IaKI",
+     "reason": "label:company_mismatch",
+     "detail": "Blue Star Investments"
+    },
+    {
+     "id": "web:cresten.com:matt-paulson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:cresten.com:rocky-rehfeldt",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 33.099
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:cresten.com:matt-paulson",
+     "reason": "merge:duplicate",
+     "detail": "li:cresten.com:ACwAAAE5IdgB0MdyRU6vkoeJt_Xu8b8Jl3QZucM"
+    },
+    {
+     "id": "web:cresten.com:kevin-tupy",
+     "reason": "merge:duplicate",
+     "detail": "li:cresten.com:ACwAACOSjNkB3l87pgoTAupe2QU5qIdTlawDo1Q"
+    },
+    {
+     "id": "web:cresten.com:erica-mullaly",
+     "reason": "merge:duplicate",
+     "detail": "li:cresten.com:ACwAAAwaIT4BvVkRIWt8ZL87Pl9RA9x1ipHe8zY"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0625,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000853,
+  "total_usd": 0.0704,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0704,
+  "usd_per_person": 0.0117
+ },
+ "timings": {
+  "total_seconds": 86.239,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.217,
+   "linkedin": 30.475,
+   "website": 22.438,
+   "extract": 0.01,
+   "label": 33.099,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-cresten-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-cresten-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0704,
+   "by_kind": {
+    "persona_profile": 0.0625,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000494,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cresten.com",
+    "record_id": "75fe10b2-45b9-487d-b735-2c14abd3a278",
+    "identity": {
+     "attio_name": "Cresten Communities",
+     "site_name": "Cresten Communities",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cresten-capital-holdings-llc",
+     "linkedin": "https://www.linkedin.com/company/blue-star-investments",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/cresten-capital-holdings-llc -> https://www.linkedin.com/company/blue-star-investments",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.cresten.com/team"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "cresten.com",
+     "old": "https://www.linkedin.com/company/cresten-capital-holdings-llc",
+     "new": "https://www.linkedin.com/company/blue-star-investments",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-cresten-com-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}

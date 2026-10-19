@@ -1,0 +1,372 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b1-find-mgrservices-com",
+ "label": "cursor-oct19a-b1-find-mgrservices-com",
+ "started": "2026-10-19T13:53:40Z",
+ "ended": "2026-10-19T13:55:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.72
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.731
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:mgrservices.com",
+     "reason": "website:redirected",
+     "detail": "mgrrealestate.com"
+    },
+    {
+     "id": "site:mgrservices.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 45.3
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.057
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:mgrservices.com:ACwAAAAhxdYBvjHtXbIwwN7bRKUY0YJJ5sXFvpI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAAKnpjABYfBGJqW-YP-BhGYSlDlbPmWxxfo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAAZLP68BAgS6YKtN1IdP_glbOIJyktButXU",
+     "reason": "label:not_target",
+     "detail": "Realtor and Associate to Commercial leasing and sales"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAA1bwnYB2m3zUtXp5r289xZdBJHx5bzgE2c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAAQh3-YBkMMOkHtPv0kyoclWoOvvWltx9Ys",
+     "reason": "label:not_target",
+     "detail": "Commercial Associate Agent"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAAFZ8tEBQ0w8ATdTu7U9w5VCQ9FVxzFQ0nM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAADsIEqcBbkJeiHTGXS_mRasun19wZ00STUs",
+     "reason": "label:not_target",
+     "detail": "Commercial Real Estate Agent"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAAYmzXgBmqKZIwv9EoEA7UT9roLjhQUYW2w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAABf0A9QBMdU_sz0xUMQc-xX5foEE3e_EU3E",
+     "reason": "label:not_target",
+     "detail": "Commercial Real Estate Agent"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAABhvgoBzQCdrK6pMTTxIrFz_KgFHd9y_tM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAACQ0udMBaIKjRj2_x6RmnFJwbxFNWfI1m24",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAABTBwIEBtZkOrjFUxrcmicEVElqZeAnFCRQ",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAAL8-W4BbsZw_tyNeJB2fhxlcXGIr7l63jE",
+     "reason": "label:not_target",
+     "detail": "Real Estate Sales"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAALH5jQBVmSAi5ThsPrWtTXUe26y_qd7e1A",
+     "reason": "label:not_target",
+     "detail": "Commercial Realtor"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAARgUvQBrFhtSRPB5qRajw1k-HBq-ViCfUo",
+     "reason": "label:not_target",
+     "detail": "Realtor/Commercial Associate"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAC6GxtMBIFbBWdgYnc1tzqCdAjFW3_6GzrE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mgrservices.com:dana-rademaker",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "web:mgrservices.com:lynn-yangchana",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mgrservices.com:ACwAAAIC2koBtnBrH_GhOaqUKwfGyDkfi5W_ZD0",
+     "reason": "label:company_mismatch",
+     "detail": "MGR/Commercial Real Estate Services"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAAIC2koBtnBrH_GhOaqUKwfGyDkfi5W_ZD0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAC2xpd4Bz9sQ4JMe2_WQ1XcEqPWWWaqg-4U",
+     "reason": "label:company_mismatch",
+     "detail": "MGR"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAC2xpd4Bz9sQ4JMe2_WQ1XcEqPWWWaqg-4U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.543
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:mgrservices.com:bill-velto",
+     "reason": "merge:duplicate",
+     "detail": "li:mgrservices.com:ACwAAAFHibQBG9iywrK6CCOFr_rJUNgvDMwCs5I"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAC2xpd4Bz9sQ4JMe2_WQ1XcEqPWWWaqg-4U",
+     "reason": "merge:duplicate",
+     "detail": "li:mgrservices.com:ACwAAAYqeIYB6BFbiaK4tpqENuqOY8Gzw9ELRvM"
+    },
+    {
+     "id": "web:mgrservices.com:michael-rademaker",
+     "reason": "merge:duplicate",
+     "detail": "li:mgrservices.com:ACwAAAYqeIYB6BFbiaK4tpqENuqOY8Gzw9ELRvM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mgrservices.com:ACwAAC2xpd4Bz9sQ4JMe2_WQ1XcEqPWWWaqg-4U",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:mgrservices.com:ACwAAAYqeIYB6BFbiaK4tpqENuqOY8Gzw9ELRvM"
+    },
+    {
+     "id": "li:mgrservices.com:ACwAAAYqeIYB6BFbiaK4tpqENuqOY8Gzw9ELRvM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAYqeIYB6BFbiaK4tpqENuqOY8Gzw9ELRvM -> https://www.linkedin.com/in/michaelgrademaker"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0725,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000919,
+  "total_usd": 0.0734,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0734,
+  "usd_per_person": 0.0184
+ },
+ "timings": {
+  "total_seconds": 84.351,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.72,
+   "linkedin": 15.731,
+   "website": 45.3,
+   "extract": 0.057,
+   "label": 22.543,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-mgrservices-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-mgrservices-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0734,
+   "by_kind": {
+    "persona_profile": 0.0725,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000308,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mgrservices.com",
+    "record_id": "42ea627b-9727-4860-929a-4045639383c2",
+    "identity": {
+     "attio_name": "MGR Real Estate",
+     "site_name": "MGR Property Management and Real Estate Services",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mgr-real-estate",
+     "linkedin": "https://www.linkedin.com/company/mgr-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 21
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.MGRRealEstate.com/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-mgrservices-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

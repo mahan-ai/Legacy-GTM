@@ -1,0 +1,317 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b2-find-cabinsforyou-com",
+ "label": "cursor-oct19a-b2-find-cabinsforyou-com",
+ "started": "2026-10-19T13:55:07Z",
+ "ended": "2026-10-19T13:56:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.058
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.7
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:cabinsforyou.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:cabinsforyou.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 26.54
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:cabinsforyou.com:ACwAABtxQKQBWJK6AX5gzqvb5WcYzKysb7Bd1oA",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:cabinsforyou.com:ACwAAGYXPFkBqiBrEA_nb-9SMcpT6We7GAJvG_4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cabinsforyou.com:ACwAAC5BXMYB9U2s3ENITIHETe6v9nLF8cJ_NyE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cabinsforyou.com:ACwAAABZ3BEBUDxxUtxSrByb2FCVDERyZUWJDyw",
+     "reason": "label:not_target",
+     "detail": "Marketing Operations"
+    },
+    {
+     "id": "li:cabinsforyou.com:ACwAABrBmkABuY7RVal7sN5zeSDJszDusXM45c0",
+     "reason": "label:not_target",
+     "detail": "Inspector"
+    },
+    {
+     "id": "li:cabinsforyou.com:ACwAAENcazsBaF5jTxHzUJHQAwGsDuSI__Kizng",
+     "reason": "label:not_target",
+     "detail": "Tennessee Operations Administrator"
+    },
+    {
+     "id": "li:cabinsforyou.com:ACwAADzcTZIBaIxKKiZEBhfIJXmLntnii2gmqDM",
+     "reason": "label:title_noise",
+     "detail": "Owner Relations Director"
+    },
+    {
+     "id": "li:cabinsforyou.com:ACwAABVfsHsBs58JhbDvEeZCIl0HlZMIq9CnMco",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:cabinsforyou.com:ACwAACqbS8gBNSEMvykUItiUZXPgdjgPZEhB170",
+     "reason": "label:not_target",
+     "detail": "TN Operations Manager"
+    },
+    {
+     "id": "li:cabinsforyou.com:ACwAACqeJBYBX9JuF3p87cGJ7pdF-dNX4Skj3Yk",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:cabinsforyou.com:ACwAAAQm698BGp08KJ55qwLXxg23O0BGC4hMky4",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "li:cabinsforyou.com:ACwAABqz3rYBar7qHtkbyiifm15wNHRt0Aqx4kw",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "web:cabinsforyou.com:allyson",
+     "reason": "label:not_target",
+     "detail": "Director of Finance"
+    },
+    {
+     "id": "web:cabinsforyou.com:cassidy",
+     "reason": "label:title_noise",
+     "detail": "Director of Tennessee Owner Relations"
+    },
+    {
+     "id": "web:cabinsforyou.com:jodie",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cabinsforyou.com:julia",
+     "reason": "label:not_target",
+     "detail": "Human Resources Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 23.496
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000772,
+  "total_usd": 0.0678,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0678,
+  "usd_per_person": 0.0097
+ },
+ "timings": {
+  "total_seconds": 65.805,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.058,
+   "linkedin": 15.7,
+   "website": 26.54,
+   "extract": 0.011,
+   "label": 23.496,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-cabinsforyou-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-cabinsforyou-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0678,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000332,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cabinsforyou.com",
+    "record_id": "b8dad50d-1fe1-4bf7-93e0-8635f53b32c4",
+    "identity": {
+     "attio_name": "Cabins For You",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cabins-for-you",
+     "linkedin": "https://www.linkedin.com/company/cabins-for-you",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.cabinsforyou.com/meet-the-team.htm"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 3
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-cabinsforyou-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

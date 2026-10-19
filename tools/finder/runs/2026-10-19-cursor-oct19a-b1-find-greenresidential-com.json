@@ -1,0 +1,412 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b1-find-greenresidential-com",
+ "label": "cursor-oct19a-b1-find-greenresidential-com",
+ "started": "2026-10-19T13:53:40Z",
+ "ended": "2026-10-19T13:55:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.047
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.169
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:greenresidential.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 72.866
+  },
+  {
+   "name": "extract",
+   "arrived": 24,
+   "passed": 24,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.243
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:greenresidential.com:ACwAAAFdruIBT5eITY6nc2JQYCV07enFBsEm2HQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:greenresidential.com:ACwAAD7RznABpwWgyG-Z_XLfaOYJNCOyZ1WavRA",
+     "reason": "label:not_target",
+     "detail": "Transactions Operations Manager"
+    },
+    {
+     "id": "li:greenresidential.com:ACwAABny8IYBmoDRRbH-uTOzQZSo4LrSdY4p-Mw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:greenresidential.com:ACwAAC5b-zYBzUQOkdMSyrjlCuIQGaiBs6OAKQQ",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "li:greenresidential.com:ACwAAE4VFesBsN--064hEvrnKFvJoVjIQuXvKR0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:greenresidential.com:ACwAABwIkBcBQPb8_xXqOUQLCDo-ajsnOvDyuv4",
+     "reason": "label:not_target",
+     "detail": "Property Manager/ Realtor"
+    },
+    {
+     "id": "web:greenresidential.com:alyssa-conley",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Realtor"
+    },
+    {
+     "id": "web:greenresidential.com:clara-paone",
+     "reason": "label:not_target",
+     "detail": "Regional Manager, Realtor"
+    },
+    {
+     "id": "web:greenresidential.com:arianna-lott",
+     "reason": "label:not_target",
+     "detail": "Regional Manager, Realtor"
+    },
+    {
+     "id": "web:greenresidential.com:jeremiah-johnson",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Realtor"
+    },
+    {
+     "id": "web:greenresidential.com:luis-rojo",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Realtor"
+    },
+    {
+     "id": "web:greenresidential.com:adrian-vasquez",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Realtor"
+    },
+    {
+     "id": "web:greenresidential.com:josh-innis",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Realtor"
+    },
+    {
+     "id": "web:greenresidential.com:alex-bradley",
+     "reason": "label:not_target",
+     "detail": "Property Manager, Realtor"
+    },
+    {
+     "id": "web:greenresidential.com:tyler-canale",
+     "reason": "label:not_target",
+     "detail": "Fund Property Manager"
+    },
+    {
+     "id": "web:greenresidential.com:britnee-woodward",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:greenresidential.com:briana-terry",
+     "reason": "label:not_target",
+     "detail": "Office Coordinator"
+    },
+    {
+     "id": "web:greenresidential.com:sophie-poumian",
+     "reason": "label:not_target",
+     "detail": "Transaction Coordinator"
+    },
+    {
+     "id": "web:greenresidential.com:miguel-morales",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:greenresidential.com:harry-green",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "web:greenresidential.com:michael-brown",
+     "reason": "label:not_target",
+     "detail": "Vice President, Realtor"
+    },
+    {
+     "id": "web:greenresidential.com:justin-paone",
+     "reason": "label:board_or_advisor",
+     "detail": "Chief Inspection & Repair Advisor, Licensed Home Inspector"
+    },
+    {
+     "id": "web:greenresidential.com:darryn-clark",
+     "reason": "label:not_target",
+     "detail": "Director of Construction Management"
+    },
+    {
+     "id": "web:greenresidential.com:jorge-lopez",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:greenresidential.com:nathan-vail",
+     "reason": "label:not_target",
+     "detail": "Field Service Inspector"
+    },
+    {
+     "id": "web:greenresidential.com:ephrem-wegayehu",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:greenresidential.com:marc-mcallister",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:greenresidential.com:ACwAABZNP8oBmxAhV29UyNiiyuTzO7OvWSL48Ac",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:greenresidential.com:ACwAAARdEXMBS-qTDFNPhc_1veezkRCyBCMDG7Y",
+     "reason": "label:company_mismatch",
+     "detail": "Green Residential Group"
+    },
+    {
+     "id": "li:greenresidential.com:ACwAAARdEXMBS-qTDFNPhc_1veezkRCyBCMDG7Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:greenresidential.com:tiffany-ferdus",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:greenresidential.com:leon-green",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 24.76
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:greenresidential.com:ACwAAARdEXMBS-qTDFNPhc_1veezkRCyBCMDG7Y",
+     "reason": "merge:duplicate",
+     "detail": "li:greenresidential.com:ACwAABZNP8oBmxAhV29UyNiiyuTzO7OvWSL48Ac"
+    },
+    {
+     "id": "web:greenresidential.com:leon-green",
+     "reason": "merge:duplicate",
+     "detail": "li:greenresidential.com:ACwAABZNP8oBmxAhV29UyNiiyuTzO7OvWSL48Ac"
+    },
+    {
+     "id": "web:greenresidential.com:tiffany-ferdus",
+     "reason": "merge:duplicate",
+     "detail": "li:greenresidential.com:ACwAADtiiC8BjBPlIowdG6UEe4dI98MpTR95eC0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:greenresidential.com:ACwAAARdEXMBS-qTDFNPhc_1veezkRCyBCMDG7Y",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:greenresidential.com:ACwAABZNP8oBmxAhV29UyNiiyuTzO7OvWSL48Ac"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001473,
+  "total_usd": 0.044,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.044,
+  "usd_per_person": 0.0147
+ },
+ "timings": {
+  "total_seconds": 115.085,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 4.047,
+   "linkedin": 13.169,
+   "website": 72.866,
+   "extract": 0.243,
+   "label": 24.76,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-greenresidential-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-greenresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.044,
+   "by_kind": {
+    "persona_profile": 0.0425,
+    "llm_extract": 0.0011,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000348,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "greenresidential.com",
+    "record_id": "4e406a8c-f2fa-4b53-af2a-6273d999d8f1",
+    "identity": {
+     "attio_name": "Green Residential",
+     "site_name": "Green Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/green-residential-group",
+     "linkedin": "https://www.linkedin.com/company/green-residential-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.greenresidential.com/meet-our-team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-greenresidential-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

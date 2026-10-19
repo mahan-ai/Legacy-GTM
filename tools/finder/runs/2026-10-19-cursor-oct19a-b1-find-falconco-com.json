@@ -1,0 +1,294 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b1-find-falconco-com",
+ "label": "cursor-oct19a-b1-find-falconco-com",
+ "started": "2026-10-19T13:54:47Z",
+ "ended": "2026-10-19T13:55:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.524
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.63
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:falconco.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 23.239
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:falconco.com:ACwAACupFPYBRb8Dc_e6O_HPSouoYBjgOqgBSUg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:falconco.com:ACwAAAKHZLsBjRH2_Od8EAzAbqpCIPKAV6OQZPY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:falconco.com:ACwAAAhj3M8BXTeGaKAjgtFzRR2oJm_JFMwV-Vc",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:falconco.com:ACwAABzHXJUB2qgVNa3fq9yKGWcX93IMvsmpc4A",
+     "reason": "label:company_mismatch",
+     "detail": "Falcon Property Management, LLC"
+    },
+    {
+     "id": "li:falconco.com:ACwAABzHXJUB2qgVNa3fq9yKGWcX93IMvsmpc4A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:falconco.com:ACwAAAVr3UcBLmE1UVBHojsfdRfWXO7bb3G9SMU",
+     "reason": "label:company_mismatch",
+     "detail": "Falcon Property Solutions"
+    },
+    {
+     "id": "li:falconco.com:ACwAAAVr3UcBLmE1UVBHojsfdRfWXO7bb3G9SMU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:falconco.com:ACwAACupFPYBRb8Dc_e6O_HPSouoYBjgOqgBSUg",
+     "reason": "label:company_mismatch",
+     "detail": "The Capital Doc"
+    },
+    {
+     "id": "li:falconco.com:ACwAABWDcmYB_OH8zGTeA-3C-pOmf4BNPNQ7Bv0",
+     "reason": "label:company_mismatch",
+     "detail": "Falcon Property Solutions, LLC"
+    },
+    {
+     "id": "li:falconco.com:ACwAABWDcmYB_OH8zGTeA-3C-pOmf4BNPNQ7Bv0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:falconco.com:ACwAAAKHZLsBjRH2_Od8EAzAbqpCIPKAV6OQZPY",
+     "reason": "label:company_mismatch",
+     "detail": "United States Air Force"
+    },
+    {
+     "id": "li:falconco.com:ACwAAApIu1YBfcVD_qPIGQbHagUbHOWCLNffWi0",
+     "reason": "label:company_mismatch",
+     "detail": "Falcon Property Solutions, LLC"
+    },
+    {
+     "id": "li:falconco.com:ACwAAApIu1YBfcVD_qPIGQbHagUbHOWCLNffWi0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.681
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000555,
+  "total_usd": 0.0406,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0406,
+  "usd_per_person": 0.0081
+ },
+ "timings": {
+  "total_seconds": 58.074,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.524,
+   "linkedin": 15.63,
+   "website": 23.239,
+   "extract": 0.0,
+   "label": 18.681,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-falconco-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-falconco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0406,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000268,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "falconco.com",
+    "record_id": "a1422fad-8168-4742-9611-0d6fea8b2f9c",
+    "identity": {
+     "attio_name": "Falcon Property Company",
+     "site_name": "Falcon Property Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/falcon-property-company",
+     "linkedin": "https://www.linkedin.com/company/falcon-property-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/falcon-property-solutions-llc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-falconco-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

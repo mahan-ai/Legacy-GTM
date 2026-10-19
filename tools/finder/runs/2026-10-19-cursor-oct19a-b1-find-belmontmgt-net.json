@@ -1,0 +1,284 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b1-find-belmontmgt-net",
+ "label": "cursor-oct19a-b1-find-belmontmgt-net",
+ "started": "2026-10-19T13:53:40Z",
+ "ended": "2026-10-19T13:54:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.744
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.724
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:belmontmgt.net",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 16.996
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:belmontmgt.net:ACwAAAtKA4IBM7umELbHeg1K4utdOTVhYm5KssM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:belmontmgt.net:ACwAAGPJ6ToBwvvGxT1TF60b60n4PDf_F-xT9Xw",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "li:belmontmgt.net:ACwAAAQ6c7YBtmUPRNQt9iOich4qRlTDEUMKGW8",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:belmontmgt.net:ACwAAAnfF4sB2EneMJdmj2JiHTHkViu0Y9zSjfA",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:belmontmgt.net:ACwAACVVWa0BD92MHRVZO-QVmB1M4i9AOs7_Te8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:belmontmgt.net:ACwAAAnASXoBdLZQtDOaftGzDneqL_yQbGKQU94",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:belmontmgt.net:ACwAAAGyUGUBUG0EyZVbSgjCXCtxPICpATUUgeI",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:belmontmgt.net:ACwAACVVWa0BD92MHRVZO-QVmB1M4i9AOs7_Te8",
+     "reason": "label:company_mismatch",
+     "detail": "Belmont Development Company"
+    },
+    {
+     "id": "li:belmontmgt.net:ACwAACAxYbwBVL1cN7ZlXw1y46zX6Fc7FLha1EY",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 17.54
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:belmontmgt.net:ACwAAAHlknMBtbxtFHU9q3hABCR6tWIy4oZHXQE",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHlknMBtbxtFHU9q3hABCR6tWIy4oZHXQE -> https://www.linkedin.com/in/ryan-hudspeth-92b7a7a"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.055,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000384,
+  "total_usd": 0.0554,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0554,
+  "usd_per_person": 0.0069
+ },
+ "timings": {
+  "total_seconds": 51.004,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.744,
+   "linkedin": 15.724,
+   "website": 16.996,
+   "extract": 0.0,
+   "label": 17.54,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-belmontmgt-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-belmontmgt-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0554,
+   "by_kind": {
+    "persona_profile": 0.055,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.00026,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "belmontmgt.net",
+    "record_id": "d9fd0b15-4421-478d-8ca3-ef1c341caf16",
+    "identity": {
+     "attio_name": "Belmont Management Company",
+     "site_name": "Belmont Management Company",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/belmont-management-company-inc",
+     "linkedin": "https://www.linkedin.com/company/belmont-management-company-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-belmontmgt-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

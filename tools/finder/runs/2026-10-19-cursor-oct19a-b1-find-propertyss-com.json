@@ -1,0 +1,356 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b1-find-propertyss-com",
+ "label": "cursor-oct19a-b1-find-propertyss-com",
+ "started": "2026-10-19T13:54:24Z",
+ "ended": "2026-10-19T13:56:19Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.598
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.144
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:propertyss.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 80.586
+  },
+  {
+   "name": "extract",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.184
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:propertyss.com:ACwAACkUHRQBP47fKfXRxHvLHyvktUQBqG4Lw80",
+     "reason": "label:not_target",
+     "detail": "IT Manager"
+    },
+    {
+     "id": "li:propertyss.com:ACwAACPuDPgBRyUKlCXdZvkSdCtTlLLnc_bQeDY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:propertyss.com:ACwAAAJar8gBkiNwsn14CR9upHabrjY94bmURQI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:propertyss.com:aja-watkins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:propertyss.com:alexander-martinez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:propertyss.com:alice-gramenz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:propertyss.com:allison-leverty",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:propertyss.com:angel-nagan",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:propertyss.com:ben-sargent",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:propertyss.com:bob-vogel",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:propertyss.com:breanna-haman",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:propertyss.com:carrie-paulson",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:propertyss.com:dana-leethompson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:propertyss.com:dustie-penrod",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:propertyss.com:elena-berdichevskaya",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:propertyss.com:eric-wiley",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:propertyss.com:frances-ellis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:propertyss.com:giovanni-swan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:propertyss.com:isaac-braun",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:propertyss.com:jason-cordle",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor / Coordinator"
+    },
+    {
+     "id": "web:propertyss.com:jon-lafontaine",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:propertyss.com:juan-gutierrez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor/Coordinator"
+    }
+   ],
+   "flags": [],
+   "seconds": 16.423
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:propertyss.com:andrew-perry",
+     "reason": "merge:duplicate",
+     "detail": "li:propertyss.com:ACwAABBQ7L4B0pQJvMHRjYbeCbJY59vv62Pdxqo"
+    },
+    {
+     "id": "web:propertyss.com:asher-gavzy",
+     "reason": "merge:duplicate",
+     "detail": "li:propertyss.com:ACwAACUqP3wBgpFyfZr4b1FjOvVNjIFkaVrhV78"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:propertyss.com:ACwAACUqP3wBgpFyfZr4b1FjOvVNjIFkaVrhV78",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACUqP3wBgpFyfZr4b1FjOvVNjIFkaVrhV78 -> https://www.linkedin.com/in/asher-gavzy-7b8998154"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000903,
+  "total_usd": 0.0409,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0409,
+  "usd_per_person": 0.0082
+ },
+ "timings": {
+  "total_seconds": 113.935,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.598,
+   "linkedin": 13.144,
+   "website": 80.586,
+   "extract": 0.184,
+   "label": 16.423,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-propertyss-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-propertyss-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0409,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000221,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "propertyss.com",
+    "record_id": "6f08efff-7053-40c0-99cb-77bb0ae3a7c3",
+    "identity": {
+     "attio_name": "Property Solutions & Services, Inc.",
+     "site_name": "Property Solutions & Services, Inc.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/property-solutions-&-services",
+     "linkedin": "https://www.linkedin.com/company/property-solutions-&-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.propertyss.com/about-us/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5
+  },
+  "found_via_counts": {
+   "linkedin": 3,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b1-find-propertyss-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
