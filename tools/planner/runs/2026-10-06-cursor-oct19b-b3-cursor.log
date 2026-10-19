@@ -314,3 +314,127 @@ batch cursor-oct19b-b3 | stage contact: done | next stage: finish
 contact: 4 rounds, $0.02 of $2.00, 0 found
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run finish   [2026-10-19T18:09:48Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:09:50Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-routing.json --label cursor-oct19b-b3-review --apply   [2026-10-19T18:09:50Z]
+REVIEW   0 picks, 0 personalized rendered, 0 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft
+
+run report: /workspace/tools/ingest/runs/2026-10-19-cursor-oct19b-b3-review.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner.batch_index --batch cursor-oct19b-b3 --plan-date 2026-10-06 --today 2026-10-19 --append   [2026-10-19T18:09:50Z]
+{
+  "batch": "cursor-oct19b-b3",
+  "plan_date": "2026-10-06",
+  "run_date": "2026-10-19",
+  "accounts": [
+    {
+      "record_id": "09776dc8-baf7-4c36-99dd-5e154214249b",
+      "name": "M&D CRE",
+      "domain": "mdregroup.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-08-02",
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 4,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    }
+  ],
+  "account_sizes": {
+    "11-50": 1
+  },
+  "finder": {
+    "searched_accounts": 1,
+    "people_found": 7,
+    "people_per_searched_account": 7.0,
+    "spend_usd": 0.0654
+  },
+  "banked": null,
+  "listing_groups": {
+    "with_days": 0,
+    "no_days": 1,
+    "none": 0,
+    "not_researched": 0
+  },
+  "picks": {
+    "total": 0,
+    "by": {},
+    "by_channel": {
+      "Email": 0,
+      "LinkedIn": 0
+    },
+    "with_email": 0
+  },
+  "share_check": {
+    "groups": [],
+    "walk": {
+      "facts": true,
+      "fell_back": 0,
+      "no_row_fits": 0,
+      "facts_pending": 0,
+      "landed": []
+    }
+  },
+  "contact": {
+    "rounds": 4,
+    "emails_found": 0,
+    "emails_failed": 6,
+    "vendor_errors": 0,
+    "spend_usd": 0.0164
+  },
+  "research": {
+    "openers": {
+      "prompts": 0,
+      "passed": 0,
+      "stopped": 0
+    },
+    "hooks": null
+  },
+  "review": {
+    "rendered": 0,
+    "changed_last_render": 0,
+    "by_reason": {}
+  },
+  "spend_usd": {
+    "finder": 0.0654,
+    "contact": 0.0164,
+    "hooks_exa": null,
+    "total": 0.0818
+  },
+  "minutes_by_step": {
+    "find": 1.32,
+    "bank": null,
+    "listings": 11.95,
+    "contact": 3.9,
+    "openers": 0.0,
+    "hooks": null,
+    "review": 0.0
+  },
+  "run_files": [
+    "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b3-c1-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b3-c2-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b3-c3-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b3-c4-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b3-find-mdregroup-com.json",
+    "tools/ingest/runs/2026-10-19-cursor-oct19b-b3-review.json",
+    "tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-plan.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-listings-ingest.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-listings-prepare.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b3-openers-openers-prepare.json"
+  ]
+}
+appended to context/history/batch-index.jsonl
+[exit 0]
