@@ -41,3 +41,13 @@ run 2026-10-19-cursor-oct19a-b4-listings
 listings  arrived 18  passed 18  stopped 0  BALANCED
 report /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b4-listings-listings-prepare.json
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T14:36:12Z]
+committed and pushed to main
+batch cursor-oct19a-b4 | stage prepare: done | next stage: contact
+contact: 0 rounds, $0.00 of $2.00, 0 found
+TASK listings: 4 prompt file(s)
+  tools/research/runs/2026-10-19-cursor-oct19a-b4-listings/prompts/listings-01.md
+  tools/research/runs/2026-10-19-cursor-oct19a-b4-listings/prompts/listings-02.md
+  tools/research/runs/2026-10-19-cursor-oct19a-b4-listings/prompts/listings-03.md
+  tools/research/runs/2026-10-19-cursor-oct19a-b4-listings/prompts/listings-04.md
