@@ -3,3 +3,124 @@
 [2026-10-19T17:18:35Z] b2: batch state initialised
 [2026-10-19T17:18:35Z] b3: batch state initialised
 [2026-10-19T17:18:35Z] b4: batch state initialised
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/round.py _prepare --state tools/planner/runs/2026-10-06-cursor-oct19b-round-state.json   [2026-10-19T17:18:43Z]
+[2026-10-19T17:18:43Z] launched the round prepare (pid 4112, attempt 1)
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py check --plan-today 2026-10-19 --out tools/planner/runs/2026-10-06-cursor-oct19b-preflight.json --linkedin   [2026-10-19T17:18:43Z]
+secrets: all 10 set
+python: 3.12.3
+time zone: Europe/London (zone data present)
+sheet: oauth helper (read probe ok)
+plan day 2026-10-19, Email: P 388 (Podcast 70, Mentorship 62, Sales 210, Content 46)
+plan day 2026-10-19, LinkedIn: P 12 (Podcast LinkedIn 4, Mentorship LinkedIn 4, Sales LinkedIn 4)
+linkedin engine: ENGINE_URL and ENGINE_FACADE_KEY set
+linkedin engine: 9 of 17 campaigns live; seats sending: filip-main, luka-main, mahan-main
+linkedin engine: dryRun is not readable from here (control:status has no facade route): the box or the laptop runs control:status for dryRun=false
+apify: concurrent runs limit 128
+exa: credits ok
+vendor health: 8 red flag(s)
+  RED FLAG Findymail: 125 calls and 0 finds in the last 24h
+  RED FLAG Findymail: 125 refusals in the last 24h (402 refused ×125)
+  RED FLAG Prospeo: 50 errors in the last 7d (400 error ×50)
+  RED FLAG Icypeas: 1 errors in the last 7d (200 error ×1)
+  RED FLAG Findymail: balance -8,822 credits is under the 500 floor
+  RED FLAG Apify (LinkedIn pulls): balance $14.14 is under the 20 floor ($184.86 of $199 monthly cap used)
+  RED FLAG InboxKit: balance 1 credits is under the 429 floor (auto top-up off)
+  RED FLAG InboxKit: renewal date 2026-10-17 has passed; update the watchlist once it is paid
+  spend guard warns: Findymail has no capacity (balance -8822, has_capacity false): the waterfall skips it
+  spend guard: ok (Apify $14.14 left this cycle)
+git push to main: ok
+check: OK
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-19T17:18:52Z]
+sweep  arrived 11778  passed 0  stopped 11778
+close  arrived 0  passed 0  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-19-sweep-completed.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct19b --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-19T17:19:44Z]
+fresh ranked: 51-250 1, 11-50 84; pre-checking 68
+fresh pool before this pick (uncapped): In-ICP 1632, never picked 85 (51-250 1, 11-50 84)
+batch_log: 66 rows (61 batches, 12 days, 2 kept from the tab) written to Batches!A1:Y67
+batch_log: Daily: 19 days; totals People contacted 1837, Emails sent 1755, Accounts used 1280, Accounts selected 1197, People found 9020, Contacted at searched accounts 1705, New conversations 9; reached to date 960, In-ICP 1653, never picked 104; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M20 + Daily!O1:O2
+account  arrived 68  passed 67  stopped 1  BALANCED
+identity  arrived 67  passed 67  stopped 0  BALANCED
+icp  arrived 67  passed 51  stopped 16  BALANCED
+-- account stopped, by reason --
+  account:no_domain  (1)  acct:215-management-inc.ueniweb.com
+-- icp stopped, by reason --
+  icp:out_str  (3)  acct:techvestor.com, acct:stayfieldtrip.com, acct:wander.com
+  icp:out_commercial  (11)  acct:thehogangroup.com, acct:naimidmichigan.com, acct:ambrosepg.com, acct:horizonpropertiesfl.com, acct:duckworthrealty.com
+  icp:out_not_pm  (2)  acct:estatespace.com, acct:plotify.co.uk
+[identity] names: {'keep': 58, 'write': 9}; linkedin: {'keep': 65, 'none': 2}
+[identity] name  reiprop.com: None -> 'Rei Property Managem' (og_site_name)
+[identity] name  goodlifemgmt.com: None -> 'Good Life Property Management' (og_site_name)
+[identity] name  naimidmichigan.com: None -> 'NAI Mid-Michigan' (og_site_name)
+[identity] name  rentwerx.com: None -> 'RentWerx Property Management' (og_site_name)
+[identity] name  premierpropertyma.com: None -> 'Premier Property Services' (title)
+[identity] name  duckworthrealty.com: 'Concord Companies' -> 'Duckworth Realty' (og_site_name)
+[identity] name  realestatenj.com: None -> 'Cervelli Real Estate & Property Management' (og_site_name)
+[identity] name  navytonavy.com: None -> 'Navy to Navy Property Management' (title)
+[identity] name  classicpm.com: None -> 'Classic Property Management' (og_site_name)
+[identity] icp: {'out_str': 3, 'in_icp': 38, 'out_commercial': 11, 'out_not_pm': 2, 'unclear': 3} asked 57, not asked {'no text': 10}; $0.0120 of $0.50
+[identity] icp  techvestor.com: out_str "Short term rental investment made passive"
+[identity] icp  stayfieldtrip.com: out_str "luxury short-term rental experiences"
+[identity] icp  thehogangroup.com: out_commercial "commercial real estate development, management, leasing."
+[identity] icp  estatespace.com: out_not_pm "AI-powered Physical Asset Management for family offices & advisors."
+[identity] icp  naimidmichigan.com: out_commercial "NAI Mid-Michigan is Mid-Michigan's leader in commercial real estate brokerage services and management."
+[identity] icp  ambrosepg.com: out_commercial "Modern industrial real estate that drives performance & progress"
+[identity] icp  horizonpropertiesfl.com: out_commercial "specializing in leasing and local management of commercial properties throughout the State of Florida"
+[identity] icp  duckworthrealty.com: out_commercial "Tenant Representation Investment Sales Acquisitions Landlord Representation Development"
+[identity] icp  pillarcommercial.com: out_commercial "Pillar Commercial"
+[identity] icp  wander.com: out_str "Luxury Vacation Rentals and Vacation Homes by Wander"
+[identity] icp  caprockre.com: out_commercial "CapRock is a vertically integrated Commercial Real Estate Investment Firm headquartered in Chicago, IL. We specialize in acquiring Amazon Resistant® Retail centers and value-add Multifamily throughout"
+[identity] icp  incommercialre.com: out_commercial "Commercial Real Estate & Investment Solutions"
+[identity] icp  officeequitysolutions.com: out_commercial "Commercial Property Building and Land Development"
+[identity] icp  cbdcos.com: out_commercial "commercial Construction, Brokerage and Management services"
+[identity] icp  plotify.co.uk: out_not_pm "provides coaching, access and services to individuals seeking to build wealth from residential real estate."
+[identity] icp  descogroup.com: out_commercial "The DESCO Group - Commercial Real Estate Development, Property Management, Construction and Brokerage"
+[identity] /workspace/tools/finder/runs/2026-10-19-cursor-oct19b-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   67 accounts, 54 written: 9 company names, 0 company LinkedIn pages, 0 binned (icp_status Unreachable), 54 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                 13  identity:nothing_to_write
+             icp_set         25340c7d-3432-45cf-a20c-8b95571526e9 icp_status - -> Out - STR (out_str)
+             icp_set         7165b654-5ab0-4cc8-b76b-6a5a96524790 icp_status - -> In ICP (in_icp)
+             name            90db0e12-9432-45c3-9b50-a99bbfbcfee8 reiprop.com -> Rei Property Managem
+             icp_set         90db0e12-9432-45c3-9b50-a99bbfbcfee8 icp_status - -> In ICP (in_icp)
+             icp_set         afc4c628-ddd5-4b3e-a7a7-85c54623f53a icp_status - -> In ICP (in_icp)
+             icp_set         affe17fc-a429-4b67-b7c7-03e8f5ac2347 icp_status - -> In ICP (in_icp)
+             icp_set         bb9d5e83-d580-4620-8c15-e137ae1e3bf7 icp_status - -> In ICP (in_icp)
+             icp_set         beddfd54-7afb-4295-9f1a-1b94554dd4e8 icp_status - -> In ICP (in_icp)
+             icp_set         58807e52-981c-4d05-ac45-dba4b9a9d9ec icp_status - -> Out - STR (out_str)
+             icp_set         c4f84286-e833-4812-b9f4-6a67eb583f81 icp_status - -> In ICP (in_icp)
+             icp_set         d3598afd-ae72-4c6a-bde4-de4c5a468995 icp_status - -> In ICP (in_icp)
+             icp_set         57e5c6c2-f6d2-4e01-a71b-04154cc340bc icp_status - -> In ICP (in_icp)
+             icp_set         6e0d17d8-f2d6-49c1-8f50-1b8d4c4b7c15 icp_status - -> Out - Commercial (out_commercial)
+             icp_set         63d104da-b479-4f4e-8dd0-b38716408418 icp_status - -> In ICP (in_icp)
+             icp_set         7e151505-afdf-4748-8c7f-c02b19c7d164 icp_status - -> In ICP (in_icp)
+             name            d14bd4b3-ed58-4c6e-82bb-e4c941ac7ab6 goodlifemgmt.com -> Good Life Property Management
+             icp_set         d14bd4b3-ed58-4c6e-82bb-e4c941ac7ab6 icp_status - -> In ICP (in_icp)
+             icp_set         f1984ae0-2557-41b4-9ade-e9e11512577c icp_status - -> Out - Not PM (out_not_pm)
+             icp_set         38925aca-72fc-4c55-a9f8-d650faa4b880 icp_status - -> In ICP (in_icp)
+             icp_set         5cd0dc5c-3d00-412c-9327-21f18b24cc84 icp_status - -> In ICP (in_icp)
+             ... 43 more in the run report
+
+run report: /workspace/tools/ingest/runs/2026-10-19-cursor-oct19b-precheck.json
+ledger: balanced — 67 accounts in, 13 stopped with a reason
+passing pre-check: 51-250 0, 11-50 51
+b1: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct19b-b1-cohort.txt
+b2: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct19b-b2-cohort.txt
+b3: 1 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct19b-b3-cohort.txt
+b4: 0 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct19b-b4-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct19b-find.txt
+pool after this pick: In-ICP 1632, never picked 34 (51-250 1, 11-50 33) -> tools/planner/runs/2026-10-19-cursor-oct19b-pool.json
+git: pick files committed and pushed to main (10 files)
+batch_log: 66 rows (61 batches, 12 days) written to Batches!A1:Y67
+batch_log: Daily: 19 days; totals People contacted 1879, Emails sent 1797, Accounts used 1331, Accounts selected 1247, People found 9579, Contacted at searched accounts 1747, New conversations 9; reached to date 990, In-ICP 1632, never picked 34; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M20 + Daily!O1:O2
+[exit 0]
