@@ -816,3 +816,9 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **getnairon.com out of every campaign** (its 5 mailboxes at 15-20 % warm-up spam saves since 10-15, reputation 79-85, below the pool's existing 90 % gate). Warm-up stays on so it can recover; it rejoins when reputation is back above 90. Side effect: leads first written from getnairon get their follow-ups from another mailbox.
 - **All 15 campaigns now hold the same 138 senders** (58 Google + 80 Microsoft); removal via `DELETE /campaigns/{id}/email-accounts` with `email_account_ids`, read back per campaign.
 - **Per-mailbox gap 12 min on all 143** (10-12 decision 3): `POST /email-accounts/{id}` `time_to_wait_in_mins`; the single-account GET does not return it, the list read (`minTimeToWaitInMins`) does.
+
+## 2026-10-19 — Filip sales lane live on LinkedIn (Luka: "Sales lane, 6/day", then on the copy: "Approve, go live")
+- **Campaign:** `li/sales/L4/filip/no-note` (engine `li-sales-l4-filip-no-note`, seat filip-main, free LinkedIn so no note). Steps invite 0 / m1 3 / m2 0, default send window, same as Mahan's no-note. Created by `PUT /campaigns/{id}` and activated by luka (read back active/live).
+- **Copy:** in `context/strategy/linkedin-copy-2026-10.md`. m1 is the approved sales m1 plus one persona problem line before the Carroll proof (problem first). m2 is the five-step hamburger with offer-pack facts only, no opt-out line.
+- **Voice:** "we" is Nairon, which Filip works with. The `-filip-` clause in `SALES_RULES` (write.py), v5 `HOOK_RULES` and the Cursor hook writer/judge: speaks as Filip, never "my podcast", never "my cofounder", never Luka's or Mahan's story, provenance always online (googling, linkedin, an article), never local ("driving through").
+- **Capacity:** filip-main 6 invites/day (from 0; applies from the next seat day). Campaigns-tab row Live, Share % 15; Luka's and Mahan's LinkedIn rows stay at 25 each (luka 10/day, mahan 10/day).
