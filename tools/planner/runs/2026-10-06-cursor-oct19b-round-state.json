@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-19T17:18:35Z",
- "updated": "2026-10-19T19:20:31Z",
+ "updated": "2026-10-19T19:20:33Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct19b-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct19b-b2-cursor-state.json",
@@ -536,7 +536,7 @@
    "commit": "committed and pushed to main"
   },
   "b3": {
-   "status": "gate",
+   "status": "stopped",
    "gate": {
     "ok": false,
     "checks": [
@@ -589,11 +589,12 @@
     "drafts": []
    },
    "report": null,
-   "at": "2026-10-19T19:20:31Z",
+   "at": "2026-10-19T19:20:33Z",
    "approved": 0,
    "flipped": 0,
    "approved_at": "2026-10-19T19:20:18Z",
-   "dry_report": "tools/ingest/runs/2026-10-19-cursor-oct19b-b3-dispatch-dry-check-2.json"
+   "dry_report": "tools/ingest/runs/2026-10-19-cursor-oct19b-b3-dispatch-dry-check-2.json",
+   "error": "gate failed: every routed campaign active: no routed campaign; routing bounded to this batch: 0 people on the allowlist"
   }
  },
  "writeback": null,
