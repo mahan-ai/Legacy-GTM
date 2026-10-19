@@ -1057,6 +1057,25 @@ def test_sales_tier() -> None:
         check("JUS-1: a podcast mention is the wrong lane",
               [f.code for f in pod], ['judge:wrong_lane_invite'])
 
+        # JUS-4 (bug hunt 2026-10-19 P1): a sales hook starts its own
+        # paragraph, so a capital first letter is never a finding there;
+        # podcast keeps the lowercase-first rule.
+        cap = "I" + good[1:]
+        check("JUS-4: a capitalised sales hook has no findings",
+              regex_judge(cap, company='Acme Co', domain='acme.com', tier='sales'), [])
+        check("JUS-4: a capitalised podcast hook still fires",
+              [f.code for f in regex_judge("I was reading a piece and would love you on my podcast.",
+                                           company='Acme', domain='acme.com', tier='podcast')],
+              ['judge:capitalised_opener'])
+        check("JUS-4: the sales rules say the sales hook starts with a capital",
+              'its first word starts with a capital' in write.SALES_RULES, True)
+        check("P2: the sensitive-source rule names family, ethnicity and pageants",
+              all(w in write.SENSITIVE_RULE for w in ('religion', 'family-business', 'age',
+                                                       'ethnicity', 'pageants')), True)
+        check("P2: the write task and judge task both carry it",
+              (write.SENSITIVE_RULE in write._TASK, write.SENSITIVE_RULE in judge._TASK),
+              (True, True))
+
         # JUS-2: full prepare + ingest: the judge prompt carries the same
         # sales rules, and a pass verdict on a clean sales hook passes. The
         # tier is blank here, so the upstream lane 'Sales' decides it.
@@ -1109,7 +1128,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all judgment tests passed "
-          "(ANG-1..3, IDE-1..8, TIE-1..3, WRI-1..8, JUD-1..22, WRS-1..2, JUS-1..3)")
+          "(ANG-1..3, IDE-1..8, TIE-1..3, WRI-1..8, JUD-1..22, WRS-1..2, JUS-1..4)")
     return 0
 
 

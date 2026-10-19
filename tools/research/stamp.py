@@ -74,6 +74,25 @@ def lowercase_first(hook: str) -> str:
     return hook[0].lower() + hook[1:]
 
 
+def capitalise_first(hook: str) -> str:
+    """Upper-cases only the opening character ("i was..." -> "I was...");
+    the rest of the hook is left exactly as written, so lowercase proper
+    nouns and a mid-sentence "i" keep their intended looseness. A sales
+    hook (LinkedIn sales pick) starts its own paragraph after
+    "{{first_name}},\n\n", and a sentence start is always a capital (Luka
+    2026-09-03: "Lowercase sentence-starts read broken")."""
+    if not hook:
+        return hook
+    return hook[0].upper() + hook[1:]
+
+
+def stored_hook(tier: str, hook: str) -> str:
+    """The hook as Attio stores it: podcast/mentorship hooks continue the
+    sentence after "{{firstName}}, " (lowercase first character); a sales
+    hook is its own paragraph (capital first character)."""
+    return capitalise_first(hook) if tier == 'sales' else lowercase_first(hook)
+
+
 def stamp_values(entry: dict) -> dict:
     """The four fields a stamped person gets, and nothing else. `tier`
     selects the track ('podcast' -> 'Podcast', 'mentorship' -> 'Mentorship',
@@ -86,7 +105,7 @@ def stamp_values(entry: dict) -> dict:
         raise ValueError(f"stamp_values: unknown tier {tier!r}")
     return {
         'outreach_track': TRACK_BY_TIER[tier],
-        'outreach_hook': lowercase_first(entry.get('hook', '')),
+        'outreach_hook': stored_hook(tier, entry.get('hook', '')),
         'outreach_evidence': entry.get('evidence', ''),
         'hook_status': 'draft',
     }

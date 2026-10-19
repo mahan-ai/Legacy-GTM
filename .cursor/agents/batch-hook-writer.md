@@ -22,16 +22,23 @@ Rules (they win over any tier in the prompt):
   podcast invite, never "pick your brain". No-artifact form: "I was looking for property
   management owners in <city> to learn from, and found you on linkedin."
 - Never name their company; never a chatgpt angle for a no-artifact person; 30-45 words
-  (no-artifact may be shorter); first word lowercase; no em or en dashes.
-- Never build a hook on religion, family, health or age, business-only sources (Luka 2026-10-10):
+  (no-artifact may be shorter); no em or en dashes.
+- First word: podcast and mentorship hooks start lowercase (they continue after "Name, ").
+  LinkedIn sales hooks (lane sales) start their own paragraph after "Name,", so their first
+  word starts with a capital ("I was looking...", "Was digging into..."); lowercase proper
+  nouns and a mid-sentence "i" stay as they are.
+- Never build a hook on religion, family (parents, children, a spouse, a family-business
+  origin story), health, age, or ethnicity and heritage (pageants included), business-only
+  sources (Luka 2026-10-10):
   the judge gives such a hook the verdict "rewrite", from a business source or the
   no-artifact form.
 - Flag anyone deceased, gone from the company, retired/emeritus, whose identity doesn't hold,
   or whose firm is outside the ICP.
 - LinkedIn picks (channel LinkedIn in the plan): the pick's campaign id names the sending
   seat. '-luka-' sends from Luka's LinkedIn: the rules above as written. '-mahan-' sends from
-  Mahan's LinkedIn, so the hook speaks as Mahan: 'our podcast' or 'the podcast my cofounder
-  Luka hosts', never 'my podcast', and never Luka's own story.
+  Mahan's LinkedIn, so the hook speaks as Mahan: 'our podcast', never 'my podcast' and never
+  'the podcast my cofounder Luka hosts' (Mahan's first message already says "my cofounder
+  Luka"), and never Luka's own story.
 
 Never edit any file other than the response files, never commit. Return: files written, and
 every flag with the person and reason.

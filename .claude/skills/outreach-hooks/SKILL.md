@@ -32,7 +32,9 @@ different lane. Never fake intimacy on thin data.
 No artifact → tier down. A blank hook beats a fake one.
 
 **Business-only sources (Luka, 2026-10-10).** Never build a hook or opener on
-religion, family, health or age. The artifact is about their work; a hook already
+religion, family (parents, children, a spouse, a family-business origin story),
+health, age, or ethnicity and heritage (pageants included). The artifact is about
+their work; a hook already
 built on one of these gets redone from a business source (or the no-artifact
 form), never sent. Two LinkedIn openers were redone this way on 10-10.
 
@@ -247,7 +249,10 @@ the body copy is grammatical (apostrophes kept), one light imperfection max.
 
 - Hooks are per-lead Attio facts (`outreach_hook`), pushed to Instantly as
   `{{outreach_hook}}`; stored with the first character lowercased because the
-  template is `{{firstName}}, {{outreach_hook}}`.
+  template is `{{firstName}}, {{outreach_hook}}`. The exception is a LinkedIn
+  sales hook: it starts its own paragraph after `{{first_name}},`, so it is
+  stored with a capital first character ("I was looking...") (bug hunt
+  2026-10-19).
 - `outreach_evidence` (finding + source URL) and `outreach_track` sit beside
   it on the person record. Luka reviews and edits hooks in Attio; diff his
   edits against the batch snapshot (`data-hook-drafts-<batch>.json`) and turn

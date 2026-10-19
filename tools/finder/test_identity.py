@@ -1150,6 +1150,28 @@ def test_icp_unit() -> None:
           ('', 'model error'))
 
 
+def test_icp_prompt_commercial_and_reo() -> None:
+    # bug hunt 2026-10-19 P4: shopping-center / office-only / "commercial real
+    # estate firm" pages are out_commercial (not unclear), bank/servicer REO
+    # managers are out_not_pm, and a firm that also has residential rentals
+    # stays in (Luka 2026-10-08: mixed commercial + residential is in).
+    system = icp_mod.SYSTEM
+    out_c = system[system.index('out_commercial:'):system.index('out_hoa:')]
+    out_n = system[system.index('out_not_pm:'):system.index('unclear:')]
+    in_icp = system[system.index('in_icp:'):system.index('out_commercial:')]
+    check('icp prompt: shopping centers are commercial', 'shopping centers' in out_c, True)
+    check('icp prompt: a commercial real estate firm is out_commercial, not unclear',
+          'commercial real estate' in out_c and 'not unclear' in out_c, True)
+    check('icp prompt: bank / servicer REO managers are out_not_pm',
+          all(w in out_n for w in ('bank', 'servicer', 'REO')), True)
+    check('icp prompt: mixed commercial + residential is still in_icp',
+          'commercial work is in_icp' in in_icp, True)
+    text = 'Schottenstein Property Group. Shopping centers across the Midwest.'
+    check('icp parse: an out_commercial quote on the page stops',
+          icp_mod.parse('{"verdict": "out_commercial", "evidence": "Shopping centers across the Midwest"}',
+                        text)[0], 'out_commercial')
+
+
 def test_identity_command_icp() -> None:
     """The pre-check inside `identity`: asked only for blank accounts that
     passed identity; an out verdict stops the account; everything else
@@ -1291,7 +1313,8 @@ TESTS = (
     test_repair_unit, test_label_account_text, test_find_batch, test_no_budget_no_repair_search,
     test_identity_command, test_binned_batch_cases, test_spelled_rules, test_page_rules,
     test_candidates_2026_10_08, test_retry_in_find, test_unread_history, test_retry_cap_in_find,
-    test_retry_cap_in_identity_command, test_icp_unit, test_identity_command_icp,
+    test_retry_cap_in_identity_command, test_icp_unit, test_icp_prompt_commercial_and_reo,
+    test_identity_command_icp,
     test_name_in_homepage_text,
 )
 

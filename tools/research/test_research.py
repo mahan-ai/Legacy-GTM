@@ -173,7 +173,9 @@ def _run_stamp_fixtures() -> list[str]:
             pass
 
         # STA-7 (2026-10-09): a sales-tier person (LinkedIn sales pick) is
-        # stamped like the other tiers: the hook lowercase-first, the
+        # stamped like the other tiers, except the hook keeps a capital
+        # first letter (it starts its own paragraph after "Name,\n\n";
+        # bug hunt 2026-10-19 P1): the hook capital-first, the
         # evidence, hook_status draft, and outreach_track 'Direct Sale' (the
         # existing option schema.py maps to the sales approach, never a new
         # one). A fake client records the exact merge payload.
@@ -185,8 +187,8 @@ def _run_stamp_fixtures() -> list[str]:
                 self.calls.append((obj, record_id, values))
                 return {'data': {}}
 
-        sales_hook = ('I was looking for property management operators in denver '
-                      'and found you on linkedin.')
+        sales_hook = ('i was looking for property management operators in denver '
+                      'and found you on linkedin, i liked it.')
         state7 = {'people': {'p7': _judged_entry(
             email='p7@example.com', record_id='rec_7', tier='sales', hook=sales_hook,
             evidence='linkedin profile · linkedin.com/in/p7')}}
@@ -195,8 +197,8 @@ def _run_stamp_fixtures() -> list[str]:
         stamp_mod.stamp(_FakeRunDir(td), state7, rec, stage7, apply=True)
         want7 = ('people', 'rec_7', {
             'outreach_track': 'Direct Sale',
-            'outreach_hook': 'i was looking for property management operators in denver '
-                             'and found you on linkedin.',
+            'outreach_hook': 'I was looking for property management operators in denver '
+                             'and found you on linkedin, i liked it.',
             'outreach_evidence': 'linkedin profile · linkedin.com/in/p7',
             'hook_status': 'draft',
         })
@@ -208,6 +210,20 @@ def _run_stamp_fixtures() -> list[str]:
             stage7.balance()
         except LedgerError as e:
             failures.append(f'STA-7: stage did not balance: {e}')
+
+    # STA-8 (bug hunt 2026-10-19 P1): only the sales tier is capital-first;
+    # podcast and mentorship hooks continue "Name, " and stay lowercase-first.
+    # Only the first character moves; proper nouns and a mid-sentence "i"
+    # keep their intended looseness.
+    for tier8, hook8, want8 in (
+        ('sales', 'was digging into the boise market, i noticed hud', 'Was digging into the boise market, i noticed hud'),
+        ('sales', 'Already capital', 'Already capital'),
+        ('podcast', 'I was googling boise operators', 'i was googling boise operators'),
+        ('mentorship', 'Was reading about boise', 'was reading about boise'),
+    ):
+        got8 = stamp_mod.stamp_values({'tier': tier8, 'hook': hook8})['outreach_hook']
+        if got8 != want8:
+            failures.append(f'STA-8: {tier8} {hook8!r} stamped {got8!r}, want {want8!r}')
 
     # STA-6: the CLI's dry run is a preview and never persists 'stamped'
     # (2026-10-06: a dry stamp before --apply left the apply run nobody to
@@ -477,7 +493,7 @@ def main() -> int:
             print(f'  - {f}')
     else:
         print('tools.research.test_research: all green '
-              '(test_spine, test_judgment, test_listings, test_openers, STA-1..7, ACC-1..4)')
+              '(test_spine, test_judgment, test_listings, test_openers, STA-1..8, ACC-1..4)')
     return exit_code
 
 

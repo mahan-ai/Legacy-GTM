@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING
 
 from ..ingest.ledger import LedgerError, Stage  # noqa: F401  (LedgerError: caller's contract)
 from .state import stop_row
-from .write import SALES_RULES, SKILLS_INSTRUCTION
+from .write import SALES_RULES, SENSITIVE_RULE, SKILLS_INSTRUCTION
 
 if TYPE_CHECKING:
     from .state import RunDir
@@ -35,10 +35,11 @@ _TASK = (
     "Judge specificity, voice and diversity across these ten hooks. Return "
     "'pass' when a hook is good as written, or 'rewrite' with a corrected "
     "hook that fixes every listed required fix. Never name the company. No "
-    "em dashes. Lowercase the first word. Return 'hold' (reasons say why) "
+    "em dashes. Lowercase the first word (a sales-tier hook starts with a "
+    "capital instead, see the sales rules). Return 'hold' (reasons say why) "
     "when the person must get no email: the person left or is deceased, the "
     "listing is gone, not theirs, commercial or over 70 days, or the firm is "
-    "outside the ICP."
+    "outside the ICP. " + SENSITIVE_RULE
 )
 
 _SCHEMA = ('{"stage":"judge","batch":__BATCH__,"people":[{"key":"","verdict":"pass|rewrite|hold",'
@@ -166,7 +167,10 @@ def regex_judge(hook: str, *, company: str, domain: str = '', tier: str = '',
     if named:
         findings.append(Finding('judge:company_named', ', '.join(named)))
 
-    if text[:1].isupper():
+    # podcast/mentorship hooks continue "Name, " so a capital reads wrong; a
+    # sales hook is its own paragraph and stamp capitalises it (bug hunt
+    # 2026-10-19 P1), so its case is never a finding.
+    if tier != 'sales' and text[:1].isupper():
         findings.append(Finding('judge:capitalised_opener', text[:1]))
 
     if len(text) > MAX_CHARS:

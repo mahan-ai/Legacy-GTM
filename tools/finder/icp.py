@@ -15,10 +15,14 @@ costs about $0.0002 an account.
     check(...)      -> Verdict(verdict, evidence, detail, usd)
 
 Rules (Luka, 2026-10-08): HOA / community-association, vacation-rental and
-commercial-only firms are out; long-term residential rentals (single-family
+commercial-only firms are out (shopping centers, office, industrial, a
+"commercial real estate firm" that names no residential rentals; bug hunt
+2026-10-19 P4); long-term residential rentals (single-family
 or multifamily, third-party managers and owner-operators) are in. A firm
 that does both is in. Public housing authorities, nonprofit housing
-agencies and senior-living providers are out_not_pm (Luka, 2026-10-08). Fail closed: a reply outside the closed set, an out
+agencies and senior-living providers are out_not_pm (Luka, 2026-10-08), and
+so are banks, servicers and REO (bank-owned home) managers working for them
+(2026-10-19 P4). Fail closed: a reply outside the closed set, an out
 verdict without a quote that is on the page, a failed call, all read
 `unclear` or blank, never out. Nothing here writes anywhere: the verdict
 leaves through the identity CSV and `tools.ingest.run identity --apply`
@@ -51,14 +55,18 @@ SYSTEM = (
     'rental homes or apartment communities. A company that also does sales, association or '
     'commercial work is in_icp when long-term residential rentals are a real part of what it '
     'does.\n'
-    'out_commercial: it manages only commercial property (office, retail, industrial, medical, '
-    'self-storage) and no residential rentals.\n'
+    'out_commercial: it manages only commercial property (office, retail, shopping centers, '
+    'industrial, medical, self-storage) and no residential rentals. A commercial real estate '
+    'firm (leasing, development, tenant improvements, investment) whose page names no '
+    'residential rentals is out_commercial, not unclear.\n'
     'out_hoa: it manages only homeowner, condominium or community associations, not rentals.\n'
     'out_str: it manages only vacation or short-term rentals (nightly or weekly stays, Airbnb or '
     'VRBO hosting).\n'
     'out_not_pm: it does not manage rental property at all (for example a brokerage that only '
     'sells homes, a builder, a lender, a vendor or software company, a law firm, a directory, a '
-    'parked or for-sale domain), or it is a public housing authority, a nonprofit housing '
+    'parked or for-sale domain, a bank, lender or loan servicer, or a firm that manages '
+    'bank-owned or foreclosed (REO) homes for banks and servicers: asset management, property '
+    'preservation or field services), or it is a public housing authority, a nonprofit housing '
     'agency or a senior-living provider, even if it leases homes, or it operates only outside '
     'the United States.\n'
     'unclear: the page does not say enough to decide.\n\n'

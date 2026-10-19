@@ -22,7 +22,7 @@ past-incident write-ups: `tools/research/docs/`. Ledger law
   and `.claude/skills/human-copy/` (`write.py` names the repo path): the one
   source both batch systems read (2026-10-15). Never point a prompt at
   `~/.claude/skills`.
-- **Never a hook or opener on religion, family, health or age**;
+- **Never a hook or opener on religion, family, health, age or ethnicity** (pageants included);
   business-only sources (Luka 2026-10-10; health added 2026-10-16: "fix all
   small open items"). The judge sends such a hook back to "rewrite". The rule
   lives in `.claude/skills/outreach-hooks/SKILL.md`.
@@ -30,7 +30,9 @@ past-incident write-ups: `tools/research/docs/`. Ledger law
   Attio; every other stamp call is dry.
 - `snapshot()` never auto-picks a path and never overwrites an existing
   file — pass `--snapshot` explicitly or nothing is written.
-- Hooks are stored lowercase-first; `hook_status` is lowercase,
+- Hooks are stored lowercase-first, except sales-tier (LinkedIn sales) hooks,
+  stored capital-first: their own paragraph after "Name," (`stamp.stored_hook`,
+  2026-10-19); `hook_status` is lowercase,
   `outreach_track` is title case — the Attio schema defines both exactly,
   don't "normalize" one to match the other.
 - `intake.parse_source` drops `hook`/`angle`/`topic`/`evidence` from a

@@ -120,6 +120,15 @@ TITLE_TABLE = [
     ('Vice President, Finance', (None, 'not_target')),
     ('IT Director', (None, 'not_target')),
     ('Director of Accounting', (None, 'not_target')),
+    # commercial-side heads are not our targets (bug hunt 2026-10-19 P3);
+    # a title that also names the residential side stays a head
+    ('Director of Commercial Leasing', (None, 'not_target')),
+    ('Director of Commercial Operations', (None, 'not_target')),
+    ('VP, Commercial Leasing', (None, 'not_target')),
+    ('Commercial Leasing Director', (None, 'not_target')),
+    ('Director of Commercial and Residential Leasing', ('Head of leasing', 'rule')),
+    ('VP of Operations, Commercial & Multifamily', ('Head of operations', 'rule')),
+    ('Director of Residential Leasing', ('Head of leasing', 'rule')),
     # leasing staff
     ('Leasing Manager', ('Leasing manager', 'rule')),
     ('Senior Leasing Manager', ('Leasing manager', 'rule')),

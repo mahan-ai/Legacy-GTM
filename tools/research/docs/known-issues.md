@@ -53,6 +53,9 @@ agent needs every turn stay in that file.
   variable name changed with the Smartlead migration
   (`tools.ingest.copy_doc.VAR_RENAMES`), but the reason is unchanged, a
   capitalised hook reads as a second sentence, not a continuation.
+  Sales-tier hooks (LinkedIn sales picks) are the exception since
+  2026-10-19: they sit alone after `{{first_name}},\n\n`, so
+  `stamp.stored_hook` capitalises their first character instead.
 
 - **`hook_status`'s options are lowercase** (`none` / `draft` / `approved` /
   `rejected`) **while `outreach_track`'s options are title case** (`Podcast`,

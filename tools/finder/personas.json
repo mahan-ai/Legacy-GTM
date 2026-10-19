@@ -209,10 +209,10 @@
       "level": "L3",
       "role_type": "Leasing",
       "who": "VP / Director / Head of Leasing",
-      "not_included": "",
+      "not_included": "commercial-only heads (\"Director of Commercial Leasing\", \"VP of Commercial Operations\"); a title naming residential, multifamily or apartments too stays (bug hunt 2026-10-19 P3)",
       "include": [
         {
-          "pattern": "^(?!(assistant|associate)\\b)(?=.*\\b(vp|vice president|svp|evp|senior vice president|executive vice president|director|head)\\b).*\\bleasing\\b",
+          "pattern": "^(?!(?=.*\\bcommercial\\b)(?!.*\\b(residential|multifamily|apartments?)\\b))(?!(assistant|associate)\\b)(?=.*\\b(vp|vice president|svp|evp|senior vice president|executive vice president|director|head)\\b).*\\bleasing\\b",
           "check": false
         }
       ],
@@ -234,10 +234,10 @@
       "level": "L3",
       "role_type": "Operations",
       "who": "general operations heads only: VP / SVP / EVP / Director / Head of Operations, regional variants",
-      "not_included": "heads of property management, and heads of every other department",
+      "not_included": "heads of property management, and heads of every other department; commercial-only heads (\"Director of Commercial Leasing\", \"VP of Commercial Operations\"); a title naming residential, multifamily or apartments too stays (bug hunt 2026-10-19 P3)",
       "include": [
         {
-          "pattern": "^(?!(assistant|associate)\\b)(?=.*\\b(vp|vice president|svp|evp|senior vice president|executive vice president|director|head)\\b).*\\boperations\\b",
+          "pattern": "^(?!(?=.*\\bcommercial\\b)(?!.*\\b(residential|multifamily|apartments?)\\b))(?!(assistant|associate)\\b)(?=.*\\b(vp|vice president|svp|evp|senior vice president|executive vice president|director|head)\\b).*\\boperations\\b",
           "check": false
         }
       ],
@@ -399,7 +399,8 @@
     "^(?!.*\\b(owner|managing|designated|record)\\b).*\\bbroker\\b"
   ],
   "other_department_heads": [
-    "^(?!(assistant|associate)\\b)(?=.*\\b(vp|vice president|svp|evp|senior vice president|executive vice president|director|head)\\b).*\\b(property management|accounting|finance|marketing|maintenance|facilities|construction|development|acquisitions|asset management|human resources|hr|people|talent|legal|technology|it|compliance|investments)\\b"
+    "^(?!(assistant|associate)\\b)(?=.*\\b(vp|vice president|svp|evp|senior vice president|executive vice president|director|head)\\b).*\\b(property management|accounting|finance|marketing|maintenance|facilities|construction|development|acquisitions|asset management|human resources|hr|people|talent|legal|technology|it|compliance|investments)\\b",
+    "^(?!(assistant|associate)\\b)(?=.*\\b(vp|vice president|svp|evp|senior vice president|executive vice president|director|head)\\b)(?!.*\\b(residential|multifamily|apartments?)\\b).*\\bcommercial\\b"
   ],
   "model_tail_tokens": "\\b(chief|ceo|coo|cfo|cto|cio|cmo|cro|chro|cco|cpo|cdo|clo|cso|cao|cxo|broker)\\b",
   "model_labels": [
@@ -421,6 +422,7 @@
     "company_check": "an include with check true (a bare partner, business owner, operating or regional partner) or a C-suite title with words outside check_vocabulary is C-suite only after the model confirms the company; find stops it label:unchecked when the model cannot answer",
     "model_tail_tokens": "a title that matches model_tail_tokens is never stopped by other_department_heads or not_target_patterns; it goes to the model instead (2026-10-05: an EVP and Chief Financial, Legal and Business Intelligence Officer and a Broker/Manager were real executives the rules dropped)",
     "model_tail": "supervisor, associate and coordinator-style leasing titles are not in the rules; the model decides them",
-    "persona_set": "titles, patterns and priority lists are edits to this file. The five persona names, the seven exclusion reasons and model_labels are a cross-package contract (C1-C7): changing them also needs persona.py, reasons.py, tools/ingest normalize.PERSONAS, tools/planner models.PERSONAS and the Attio persona options, so load_personas refuses a file whose names drift"
+    "persona_set": "titles, patterns and priority lists are edits to this file. The five persona names, the seven exclusion reasons and model_labels are a cross-package contract (C1-C7): changing them also needs persona.py, reasons.py, tools/ingest normalize.PERSONAS, tools/planner models.PERSONAS and the Attio persona options, so load_personas refuses a file whose names drift",
+    "commercial_heads": "a head title naming commercial and none of residential, multifamily or apartments is a commercial-side head: never Head of leasing or Head of operations, and not_target by other_department_heads (bug hunt 2026-10-19 P3: two 'Director of Commercial Leasing/Operations' invites went out)"
   }
 }
