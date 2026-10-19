@@ -647,3 +647,59 @@ TASK judge: 1 prompt file(s)
   tools/research/runs/2026-10-19-cursor-oct19a-b3-hooks/prompts/judge-01.md
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run finish   [2026-10-19T15:52:35Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T15:52:39Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-hooks/responses/judge-01.json --run 2026-10-19-cursor-oct19a-b3-hooks   [2026-10-19T15:52:39Z]
+judge  arrived 10  passed 10  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-openers/responses/openers-01.json /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-openers/responses/openers-02.json /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-openers/responses/openers-03.json --run 2026-10-19-cursor-oct19a-b3-openers   [2026-10-19T15:52:39Z]
+run 2026-10-19-cursor-oct19a-b3-openers
+openers /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-openers-openers.json  (26 passed)
+openers  arrived 49  passed 26  stopped 23  BALANCED
+-- openers stopped, by reason --
+  openers:held  (10)  745b281a-ec99-40fb-b8e6-a7d6c0291e3e, 7abf29ab-68ab-444b-a9f4-40c223530074, e1ce39f8-8144-48b3-a8d7-2bbeb0b261e1, 85870836-a52c-41e8-9a48-c1911967cce4, 8ac87865-6bf3-42a8-8286-eb16526aec21
+  openers:not_sales  (12)  0b640670-90d1-4291-894d-0b8d11a902dd, 2ed8415e-5a3c-4e10-ac04-470e38c1e48b, 76ddbfff-8c64-4b45-98f7-57a8f8b000a8, 1463eced-9419-418b-9082-aa5787a1e4ed, 5b3892c3-a912-46df-91a0-6f72d182b5a9
+  openers:no_email  (1)  dbb01530-e92b-4ee0-9c8b-c3be18fed331
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-19-cursor-oct19a-b3-openers --apply   [2026-10-19T15:52:40Z]
+run 2026-10-19-cursor-oct19a-b3-openers
+  5e7c742f-c23e-4b23-847f-0e12c1e53a12  hook_status=draft  outreach_hook='7701 Rialto Blvd #125 has been up for rent since mid August.'
+  09fb565a-6b43-4fea-8dbf-831737f44fbd  hook_status=draft  outreach_hook='The 1-bed at Arbor Apartments is up for rent in Gainesville.'
+  2c1b42c5-a4e8-40d4-bd01-587b1d559d58  hook_status=draft  outreach_hook='The 2-bed at Pointe Grand Plant City is now leasing.'
+  36e4357b-94fa-48b3-83e5-afae279d7d62  hook_status=draft  outreach_hook='Over in Ames, the 1-bed at West Towne is listed for rent.'
+  09523d85-8742-404d-90c3-bee435e40efa  hook_status=draft  outreach_hook='Up for rent in Ames is the 1-bed at West Towne.'
+  1d452110-f7a4-47b9-a27f-84c6d597237c  hook_status=draft  outreach_hook='Apartment 0632 at Fountains of Denton is listed for rent.'
+  2194efe2-89cb-4b2c-8364-222275216322  hook_status=draft  outreach_hook='Out for rent is the 3-bed at 601 S. Sixth.'
+  45cd5bf7-a724-49ca-bcc1-bf0272dac761  hook_status=draft  outreach_hook='Listed for rent is the 2-bed at Pointe Grand Plant City.'
+  1dbd6c0a-f720-4ab6-86ae-1ef7fb55cfac  hook_status=draft  outreach_hook='At 615 square feet, the 1-bed Amber at Amberlin Pflugerville is available.'
+  67a8e5d2-cb73-4270-9810-c91fb5cb304e  hook_status=draft  outreach_hook='Rent on 155 Robarts Rd is $1,550 a month in Brunswick.'
+  0a866557-dc54-4c52-9af8-6d0288cb055e  hook_status=draft  outreach_hook='2139 Montrose St is a Philadelphia rental.'
+  c35b2cb5-102c-4197-a99d-1e65efe8baf8  hook_status=draft  outreach_hook='Mid August is when 2139 Montrose St went up for rent in Philadelphia.'
+  f0abc619-2a47-494f-b565-789d69a00f57  hook_status=draft  outreach_hook='For rent is the 1-bed Amber at Amberlin Pflugerville.'
+  1942d797-4fb8-46e6-94ec-fe17066504fb  hook_status=draft  outreach_hook='88th Street Apartments is up for rent in Milwaukee.'
+  9e9e9d1d-777b-4add-8c48-dbaa8332039e  hook_status=draft  outreach_hook='Available now in Ames, the 1-bed at West Towne is up for rent.'
+  d5afa0a6-6469-493a-8809-005850bac82b  hook_status=draft  outreach_hook='17 listings are active at Park Place Apartments.'
+  3ec42863-c4c6-4216-bb23-6520292d5af1  hook_status=draft  outreach_hook='Park Place Apartments is leasing at 5522 Baum Blvd.'
+  35714ae2-fb37-4caf-a1c6-a99cde2ffb26  hook_status=draft  outreach_hook='From $900 to $1,379, the 1-bed at Arbor Apartments is listed in Gainesville.'
+  b5259362-a1a5-4cfe-9584-cc86c6deba42  hook_status=draft  outreach_hook='1,170 square feet is the 2-bed at Pointe Grand Plant City.'
+  c411657d-ba89-4421-885f-50e80461fc5f  hook_status=draft  outreach_hook='The studio at John Calvin Manor has only 1 vacant apartment left.'
+  0e810230-deee-4aee-a1d1-646fe4854a5a  hook_status=draft  outreach_hook='Starting at $1,099, apartment 0632 at Fountains of Denton is available.'
+  7a69cf58-adac-4c7c-ac6d-edeb9d2fd4e1  hook_status=draft  outreach_hook="Philadelphia's 2139 Montrose St has been listed since mid August."
+  875d7acd-224a-4979-b672-a774f4a1e7b1  hook_status=draft  outreach_hook='155 Robarts Rd, 2 beds and 1 bath, is for rent in Brunswick.'
+  c6108aed-6361-4c27-b9ad-b50fba1b1b74  hook_status=draft  outreach_hook='Unit 432 at Belmere Luxury Apartments is available starting at $1,265.'
+  5af13b10-d7a3-4eaf-8def-0a1bc8dafbf1  hook_status=draft  outreach_hook='4123 Bonaparte Drive rents for $1,220.'
+  df4be807-771e-40ef-a142-4ea257488cd9  hook_status=draft  outreach_hook='Up to $1,125 is the studio at John Calvin Manor.'
+stamp  arrived 26  passed 26  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-19-cursor-oct19a-b3-hooks --apply   [2026-10-19T15:52:55Z]
+stamp  arrived 10  passed 10  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct19a-b3-final-routing.json --label cursor-oct19a-b3-review --apply   [2026-10-19T15:53:03Z]
