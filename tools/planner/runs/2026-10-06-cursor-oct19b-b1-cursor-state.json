@@ -66,10 +66,11 @@
    "ended": "2026-10-19T18:44:32Z"
   },
   "finish": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-19T18:50:34Z",
    "host": "cursor:b82483f8-4302-4c24-b318-9a2f7fbc6c1e",
-   "pid": 63910
+   "pid": 63910,
+   "ended": "2026-10-19T18:51:59Z"
   }
  },
  "facts": [
@@ -95,8 +96,13 @@
    "ingested": true
   }
  ],
- "tasks": [],
- "next": "finish",
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
  "current": "finish",
  "contact": {
   "rounds": 6,
@@ -199,9 +205,19 @@
   "final_picks": 25,
   "with_email": 17
  },
- "summary": {},
+ "summary": {
+  "final_picks": 25,
+  "with_email": 17,
+  "contact_spend_usd": 0.2847,
+  "contact_rounds": 6,
+  "review_render_tail": "REVIEW   25 picks, 8 personalized rendered, 8 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n              8  review:not_email\n              6  review:not_personalized\n              3  review:missing_variable\n\nrun report: /workspace/tools/ingest/runs/2026-10-19-cursor-oct19b-b1-review.json",
+  "presence": {
+   "ok": true
+  },
+  "linkedin_queue": "approved+queued Rob Taylor sales li-sales-l4-mahan-no-note queued\napproved+queued Steve Welty podcast li-podcast-l4-mahan-no-note queued\napproved+queued Ramie Schneider mentorship li-mentorship-l4-mahan-no-note queued\napproved+queued Hannah Russo sales li-sales-l4-filip-no-note queued\napproved+queued Joelisa pitoniak sales li-sales-l4-mahan-no-note queued\napproved+queued Elizabeth Dulski sales li-sales-l4-luka-no-note queued\nskip Tim R Luten | stamped False | hook False | name 'Tim' 'Luten'\ncursor-oct19b-b1: 6 of 8 LinkedIn picks approved and queued"
+ },
  "created": "2026-10-19T17:18:35Z",
- "updated": "2026-10-19T18:50:34Z",
+ "updated": "2026-10-19T18:51:59Z",
  "p2_picks": 40,
  "presence_facts": "tools/finder/runs/2026-10-19-cursor-oct19b-b1-presence-presence-facts.json",
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct19b-b1-uncovered-facts-needed.json",
@@ -227,5 +243,7 @@
     "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b1-hooks/prompts/judge-01.md"
    ]
   }
- }
+ },
+ "linkedin_queued": true,
+ "linkedin_queue_tail": "approved+queued Rob Taylor sales li-sales-l4-mahan-no-note queued\napproved+queued Steve Welty podcast li-podcast-l4-mahan-no-note queued\napproved+queued Ramie Schneider mentorship li-mentorship-l4-mahan-no-note queued\napproved+queued Hannah Russo sales li-sales-l4-filip-no-note queued\napproved+queued Joelisa pitoniak sales li-sales-l4-mahan-no-note queued\napproved+queued Elizabeth Dulski sales li-sales-l4-luka-no-note queued\nskip Tim R Luten | stamped False | hook False | name 'Tim' 'Luten'\ncursor-oct19b-b1: 6 of 8 LinkedIn picks approved and queued"
 }
