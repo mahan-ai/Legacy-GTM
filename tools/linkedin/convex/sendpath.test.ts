@@ -1517,6 +1517,7 @@ describe("sendpath (g) a reply by webhook between step 1 and step 2 (WPU15b)", (
       providerId: "ACoAAprovider1",
       overrides: {
         state: "m1_sent",
+        orderAcceptedAt: T0 - 20 * DAY, // before m1 (2026-10-19 D2 ignores replies older than the order)
         m1SentAt: T0 - 10 * DAY,
         chatId: "chat-1",
         nextStepId: undefined,

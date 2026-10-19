@@ -640,6 +640,224 @@ describe("tick.runSlot", () => {
     expect(enrollment?.state).toBe("accept_window_closed");
   });
 
+  test("2026-10-19 S2: an invite past its 7-day accept window closes and gets its withdraw due date; a younger one stays invite_sent", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    const now = Date.now();
+    const sent = (personId: string, inviteSentAt: number) => {
+      const doc = enrollmentDoc(seatId, {
+        enrollmentId: `camp-1#${personId}`,
+        personId,
+        state: "invite_sent",
+        inviteSentAt,
+        invitationId: `inv-${personId}`,
+      });
+      delete doc.nextStepId;
+      delete doc.nextDueAt;
+      return doc;
+    };
+    const oldId: Id<"enrollments"> = await t.run((ctx) => ctx.db.insert("enrollments", sent("person-old", now - 8 * DAY)));
+    const youngId: Id<"enrollments"> = await t.run((ctx) => ctx.db.insert("enrollments", sent("person-young", now - 3 * DAY)));
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.reserved).toBe(false); // the withdraw is weeks away; nothing else is due
+
+    const old = await t.run((ctx) => ctx.db.get("enrollments", oldId));
+    expect(old?.state).toBe("accept_window_closed");
+    expect(old?.nextStepId).toBe("withdraw");
+    expect(old?.withdrawDueAt).toBeGreaterThan(now + 10 * DAY); // 21 business days from the invite
+    expect(old?.nextDueAt).toBe(old?.withdrawDueAt);
+    const young = await t.run((ctx) => ctx.db.get("enrollments", youngId));
+    expect(young?.state).toBe("invite_sent");
+    expect(young?.nextDueAt).toBeUndefined();
+  });
+
+  test("2026-10-19 S3: an invite reserve hands the governor the seat's real accept cohort; below the floor it flags, not halts", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId)));
+    const now = Date.now();
+    for (let i = 0; i < 30; i++) {
+      await t.run((ctx) =>
+        ctx.db.insert("observedInvitations", {
+          seatId,
+          invitedUserId: `member-${i}`,
+          firstSeenAt: now - 10 * DAY,
+          sentAt: now - 10 * DAY,
+          lastSeenPendingAt: now - 10 * DAY,
+          coverageAtLastSeen: "full",
+          ...(i < 3 ? { acceptConfirmedAt: now - 9 * DAY } : {}),
+        }),
+      );
+    }
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.reserved).toBe(true); // ACCEPT_RATE_ENFORCED is false: no halt
+
+    const decisions = await t.run((ctx) => ctx.db.query("decisions").collect());
+    const invite = decisions.find((d) => d.actionType === "invite");
+    expect(invite?.snapshot.acceptDenominator).toBe(30);
+    expect(invite?.snapshot.acceptRate).toBeCloseTo(0.1);
+  });
+
+  // 2026-10-19 capacity fixes ------------------------------------------------
+  function sentEvent(seatId: Id<"seats">, actionType: string, at: number, completedAt: number) {
+    return {
+      seatId,
+      actionType,
+      reservedAt: at,
+      chargeAt: at,
+      chargeBasis: "begin_send",
+      resolvedAt: completedAt,
+      completedAt,
+      source: "machine",
+      cost: 1,
+      outcome: "sent",
+      actionKey: `camp-1#someone-${at}#${actionType === "invite" ? "invite" : "m1"}`,
+      fence: 1,
+    } as any;
+  }
+
+  async function scheduledRunSlots(t: T) {
+    return await t.run(async (ctx) =>
+      (await ctx.db.system.query("_scheduled_functions").collect()).filter((r) => r.name === "tick:runSlot" && r.state.kind === "pending"),
+    );
+  }
+
+  test("2026-10-19 C1: a slot blocked only by yesterday's sends (rolling day cap) stays open and re-runs when the oldest ages out", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId)));
+    const now = Date.now();
+    await t.run((ctx) => ctx.db.insert("actionEvents", sentEvent(seatId, "invite", now - 23 * 3_600_000, now - 23 * 3_600_000 + 5000)));
+    await t.run((ctx) => ctx.db.insert("actionEvents", sentEvent(seatId, "invite", now - 22 * 3_600_000, now - 22 * 3_600_000 + 5000)));
+    const planId = await t.run((ctx) =>
+      ctx.db.insert("dayPlans", dayPlanDoc(seatId, { drawnCap: 2, windowClose: new Date(now + 3 * 3_600_000).toISOString() })),
+    );
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.reserved).toBe(false);
+    expect(result.stop).toBe("govern:day_cap_spent");
+
+    const slot = await t.run((ctx) => ctx.db.get("slots", slotId));
+    expect(slot?.state).toBe("open");
+    expect(slot?.at).toBe(now - 23 * 3_600_000 + DAY); // the oldest send's age-out
+    const jobs = await scheduledRunSlots(t);
+    expect(jobs.map((j) => j.scheduledTime)).toEqual([now + 3_600_000]);
+  });
+
+  test("2026-10-19 C1: when the wait ends after today's window closes, the slot still expires as before", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId)));
+    const now = Date.now();
+    await t.run((ctx) => ctx.db.insert("actionEvents", sentEvent(seatId, "invite", now - 3_600_000, now - 3_600_000 + 5000)));
+    const planId = await t.run((ctx) =>
+      ctx.db.insert("dayPlans", dayPlanDoc(seatId, { drawnCap: 1, windowClose: new Date(now + 3 * 3_600_000).toISOString() })),
+    );
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    await t.mutation(RUN_SLOT_REF, { slotId });
+    const slot = await t.run((ctx) => ctx.db.get("slots", slotId));
+    expect(slot?.state).toBe("expired");
+    expect(slot?.expiredReason).toBe("govern:day_cap_spent");
+  });
+
+  test("2026-10-19 C2: a slot that lands inside the 90s gap after the previous send's finish re-runs when the gap clears", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId)));
+    const now = Date.now();
+    await t.run((ctx) => ctx.db.insert("actionEvents", sentEvent(seatId, "invite", now - 60_000, now - 30_000)));
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId, { windowClose: new Date(now + 3 * 3_600_000).toISOString() })));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.stop).toBe("govern:min_gap");
+    const slot = await t.run((ctx) => ctx.db.get("slots", slotId));
+    expect(slot?.state).toBe("open");
+    expect(slot?.at).toBe(now - 30_000 + 90_000);
+  });
+
+  test("2026-10-19 C3: an m1 that takes a slot adds one replacement slot later the same day", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    const now = Date.now();
+    await t.run((ctx) =>
+      ctx.db.insert(
+        "enrollments",
+        enrollmentDoc(seatId, { state: "connected", acceptDetectedAt: now - 10 * DAY, invitationId: "inv-1", nextStepId: "m1", nextDueAt: now - 1000 }),
+      ),
+    );
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId, { windowClose: new Date(now + 3 * 3_600_000).toISOString() })));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.reserved).toBe(true);
+    const slots = await t.run((ctx) => ctx.db.query("slots").withIndex("by_plan_and_index", (q) => q.eq("planId", planId)).collect());
+    expect(slots.map((x) => [x.index, x.state])).toEqual([
+      [0, "consumed"],
+      [1, "open"],
+    ]);
+    expect(slots[1].at).toBe(now + 180_000);
+    expect(slots[1].jobId).toBeDefined();
+  });
+
+  test("2026-10-19 C5: an old order with no nextDueAt (recovered) is walked before a newer due order", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-new");
+    await seedSuppressionClear(t, "person-old");
+    const now = Date.now();
+    await t.run((ctx) =>
+      ctx.db.insert(
+        "enrollments",
+        enrollmentDoc(seatId, { enrollmentId: "camp-1#person-new", personId: "person-new", orderKey: "order-new", orderAcceptedAt: now - 2000 }),
+      ),
+    );
+    const old = enrollmentDoc(seatId, {
+      enrollmentId: "camp-1#person-old",
+      personId: "person-old",
+      orderKey: "order-old",
+      orderAcceptedAt: now - 10 * DAY,
+      providerId: "provider-old",
+    });
+    delete old.nextStepId;
+    delete old.nextDueAt;
+    await t.run((ctx) => ctx.db.insert("enrollments", old));
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.reserved).toBe(true);
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").collect());
+    expect(outbox.map((o) => o.actionKey)).toEqual(["camp-1#person-old#invite"]);
+  });
+
   test("recovery scan: a connected row given no nextDueAt (e.g. an accept detected without recomputing the due queue) is still found and m1 is reserved, backfilling nextDueAt", async () => {
     const t = newT();
     await seedGlobalControl(t);

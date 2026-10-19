@@ -381,7 +381,11 @@ export const acceptSourceValidator = v.union(
 // The two enrollment states in which an accept is still awaited (schema.ts's
 // `enrollments.state` union) — the fallback scan's own state list, and the
 // only states `resolveAccept` may promote to "connected".
-export const ACCEPT_AWAITING_STATES = ["invite_sent", "invite_indeterminate"] as const;
+// `accept_window_closed` (2026-10-19 S2): the tick now closes windows, and
+// PRD 12 §5.3 `late_accept_resumes: true` says an accept before the withdraw
+// still starts m1. Left out, a late accept would be recorded but the row
+// would stay closed and get withdrawn.
+export const ACCEPT_AWAITING_STATES = ["invite_sent", "invite_indeterminate", "accept_window_closed"] as const;
 
 // Bounded read cap for the fallback per-state scan in `joinByProviderId`.
 // Never `.collect()`.
@@ -428,11 +432,59 @@ async function findEnrollmentByPersonAndSeat(
   return rows.find((row) => row.seatId === seatId) ?? null;
 }
 
+// 2026-10-19 D3/D4/D5: the join by a LinkedIn member's provider id, on THIS
+// seat, through indexes that already exist (enrollments carries its one
+// allowed fourth index already; PRD §3.3). First the seat's observed
+// invitation (one unique lookup), then the seat's own recent invite
+// actionEvents, which carry the classic provider id (`targetProviderId`,
+// stored by send.ts when the invite resolves) and the exact actionKey.
+// Replaces scans that read the oldest 200 invite_sent rows of every seat
+// (D4) or 500 rows per seat by the wrong index (D5).
+export const INVITE_EVENT_JOIN_SCAN_CAP = 500;
+
+async function enrollmentForActionKey(
+  ctx: QueryCtx | MutationCtx,
+  seatId: Id<"seats">,
+  actionKey: string,
+): Promise<Doc<"enrollments"> | null> {
+  const personId = personIdFromActionKey(actionKey);
+  const enrollmentKey = enrollmentIdFromActionKey(actionKey);
+  if (personId === null || enrollmentKey === null) return null;
+  const rows = await ctx.db
+    .query("enrollments")
+    .withIndex("by_personId_and_state", (q) => q.eq("personId", personId))
+    .take(ENROLLMENT_BY_PERSON_SCAN_CAP);
+  return rows.find((row) => row.enrollmentId === enrollmentKey && row.seatId === seatId) ?? null;
+}
+
+export async function findEnrollmentByProviderOnSeat(
+  ctx: QueryCtx | MutationCtx,
+  seatId: Id<"seats">,
+  providerId: string,
+): Promise<Doc<"enrollments"> | null> {
+  const observed = await findObservedInvitation(ctx, seatId, providerId);
+  if (observed?.actionKey) {
+    const hit = await enrollmentForActionKey(ctx, seatId, observed.actionKey);
+    if (hit) return hit;
+  }
+  const invites = await ctx.db
+    .query("actionEvents")
+    .withIndex("by_seat_and_actionType_and_chargeAt", (q) => q.eq("seatId", seatId).eq("actionType", "invite"))
+    .order("desc")
+    .take(INVITE_EVENT_JOIN_SCAN_CAP);
+  const event = invites.find((e) => e.source === "machine" && e.targetProviderId === providerId && e.actionKey !== undefined);
+  return event?.actionKey ? await enrollmentForActionKey(ctx, seatId, event.actionKey) : null;
+}
+
 async function scanAwaitingEnrollments(
   ctx: QueryCtx | MutationCtx,
   seatId: Id<"seats">,
   providerId: string,
 ): Promise<Doc<"enrollments"> | null> {
+  // D4: the per-seat provider-id join first; the cross-seat state scan
+  // below only ever saw the oldest ACCEPT_JOIN_SCAN_CAP rows of all seats.
+  const bySeat = await findEnrollmentByProviderOnSeat(ctx, seatId, providerId);
+  if (bySeat && (ACCEPT_AWAITING_STATES as readonly string[]).includes(bySeat.state)) return bySeat;
   for (const state of ACCEPT_AWAITING_STATES) {
     const rows = await ctx.db
       .query("enrollments")
@@ -565,7 +617,13 @@ export const resolveAccept = internalMutation({
 
     if (enrollment && enrollment.endedAt === undefined) {
       if (enrollment.acceptDetectedAt === undefined) {
-        const isAwaiting = (ACCEPT_AWAITING_STATES as readonly string[]).includes(enrollment.state);
+        // A closed-window row whose withdraw is in flight is left to that
+        // attempt (send.record expects the row still closed).
+        const seat = await ctx.db.get("seats", args.seatId);
+        const withdrawInFlight =
+          enrollment.state === "accept_window_closed" &&
+          seat?.activeAttemptActionKey === `${enrollment.campaignId}#${enrollment.personId}#withdraw`;
+        const isAwaiting = (ACCEPT_AWAITING_STATES as readonly string[]).includes(enrollment.state) && !withdrawInFlight;
         await ctx.db.patch("enrollments", enrollment._id, {
           acceptDetectedAt: args.observedAt,
           acceptSource: args.source,
@@ -573,6 +631,11 @@ export const resolveAccept = internalMutation({
             ? { relationCreatedAt: args.relationCreatedAt }
             : {}),
           ...(isAwaiting ? { state: "connected" as const, stateSince: args.now } : {}),
+          // A late accept drops the withdraw schedule; the tick's recovery
+          // scan then computes m1 from acceptDetectedAt.
+          ...(isAwaiting && enrollment.state === "accept_window_closed"
+            ? { nextStepId: undefined, nextDueAt: undefined, withdrawDueAt: undefined }
+            : {}),
           updatedAt: args.now,
         });
         wrote = true;
@@ -682,6 +745,12 @@ export const resolveReply = internalMutation({
     }
 
     if (enrollment.endedAt !== undefined) {
+      return { wrote: false, stop: null };
+    }
+
+    // 2026-10-19 D2: a message from before this order (old chat history
+    // with someone already in the seat's inbox) is not a reply to us.
+    if (args.observedAt < enrollment.orderAcceptedAt) {
       return { wrote: false, stop: null };
     }
 
@@ -805,6 +874,12 @@ export const attributeMessage = internalMutation({
         holdCleared: clears,
         stop: null,
       };
+    }
+
+    // 2026-10-19 D2: a human message from before this order is old history,
+    // not a takeover of this sequence.
+    if (message.sentAt < enrollment.orderAcceptedAt) {
+      return { patched: true, enrollmentId: enrollment._id, holdSet: false, holdCleared: false, stop: null };
     }
 
     // args.verdict === "human" -> treat exactly like a reply (PRD §6.7).
@@ -994,6 +1069,7 @@ export async function foldChatMessages(
     cutoff: number;
     now: number;
     enrollmentId?: Id<"enrollments">;
+    attendeeProviderId?: string;
   },
 ): Promise<void> {
   const { now } = input;
@@ -1015,6 +1091,7 @@ export async function foldChatMessages(
     now,
     ...(input.eventId !== undefined ? { eventId: input.eventId } : {}),
     ...(input.enrollmentId !== undefined ? { enrollmentId: input.enrollmentId } : {}),
+    ...(input.attendeeProviderId !== undefined ? { attendeeProviderId: input.attendeeProviderId } : {}),
   });
 
   for (const item of applied.outbound) {

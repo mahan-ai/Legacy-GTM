@@ -99,12 +99,13 @@ import { decide } from "./governor";
 import { makeRng, uniformInt, SEAT_SANITY, localDateKey } from "./pacing";
 import type { SeatDescriptor } from "./pacing";
 import { readControl, SEAT_SCAN_CAP, RECONCILE_HORIZON_MS } from "./control";
-import { recordPendingInvites } from "./seats";
+import { recordPendingInvites, refreshAcceptRate } from "./seats";
 import * as unipile from "./unipile";
 import {
   classifyObservedInvitation,
   classifyOutbound,
   enrollmentIdFromActionKey,
+  findEnrollmentByProviderOnSeat,
   foldChatMessages,
   personIdFromActionKey,
 } from "./detect";
@@ -219,6 +220,13 @@ if (POLL_SEAT_SCAN_CAP > SEAT_SCAN_CAP) {
 // set rather than one indexed lookup. Bounded reads, never `.collect()`.
 const INVITE_WALK_PAGE_CAP = 10;
 const MESSAGES_CHAT_WALK_PAGE_CAP = 10;
+// 2026-10-19 D1: a seat's first messages poll had no `after`, walked the
+// 10 x 20 chat cap on luka and mahan, ended "partial" and so never set
+// lastCompletedAt: every 30 minutes it re-read the same 200 chats (about 420
+// reads an hour on two real accounts). The first poll now starts 14 days
+// back, and hitting the cap still moves the high-water mark (the chats past
+// the cap are the oldest ones; a real read failure still holds the mark).
+export const MESSAGES_FIRST_POLL_LOOKBACK_MS = 14 * 24 * 60 * 60 * 1000;
 const PENDING_SCAN_CAP = 1000;
 const OUTBOX_JOIN_SCAN_CAP = 500;
 const ENROLLMENT_SCAN_CAP = 500;
@@ -818,6 +826,8 @@ export const applyInvitations = internalMutation({
         pollState: { ...seat.pollState, poll_invites: { ...prior, coverage: "partial" } },
       });
     }
+    // 2026-10-19 S3: keep the seat's 30-day accept rate current.
+    await refreshAcceptRate(ctx, args.seatId, args.now);
 
     await ctx.db.patch("actionEvents", args.eventId, {
       outcome: "sent",
@@ -968,6 +978,8 @@ export const applyMessages = internalMutation({
     // (send.ts's pre-send refresh). Trusted only if it really owns this
     // chat on this seat; otherwise the scan below joins exactly as before.
     enrollmentId: v.optional(v.id("enrollments")),
+    // 2026-10-19 D3/D5: the chat's other party (Unipile `attendee_provider_id`).
+    attendeeProviderId: v.optional(v.string()),
   },
   returns: v.object({
     inserted: v.number(),
@@ -987,6 +999,13 @@ export const applyMessages = internalMutation({
     if (args.enrollmentId !== undefined) {
       const known = await ctx.db.get("enrollments", args.enrollmentId);
       if (known !== null && known.seatId === args.seatId && known.chatId === args.chatId) enrollment = known;
+    }
+    // 2026-10-19 D3/D5: join on the attendee's provider id. chatId is only
+    // set at m1, so a prospect who wrote before m1 (a reply to the pending
+    // invite) was never attributed; and the chatId scan below read 500 rows
+    // per seat off the due-queue index; it stays only as the fallback.
+    if (enrollment === null && args.attendeeProviderId !== undefined) {
+      enrollment = await findEnrollmentByProviderOnSeat(ctx, args.seatId, args.attendeeProviderId);
     }
     if (enrollment === null) {
       const candidateEnrollments = await ctx.db
@@ -1193,11 +1212,15 @@ export const completeMessagesPoll = internalMutation({
     eventId: v.id("actionEvents"),
     now: v.number(),
     coverage: v.union(v.literal("full"), v.literal("partial")),
+    // 2026-10-19 D1: true when nothing failed to read (a "partial" from the
+    // chat page cap alone still advances the mark). Absent = old rule.
+    advanceMark: v.optional(v.boolean()),
   },
   returns: v.null(),
   handler: async (ctx, args) => {
     const seat = await ctx.db.get("seats", args.seatId);
     if (!seat) throw new Error(`completeMessagesPoll: no seat ${args.seatId}`);
+    const advance = args.coverage === "full" || args.advanceMark === true;
     const prior = pollStateOf(seat, "poll_messages");
     await ctx.db.patch("seats", args.seatId, {
       pollState: {
@@ -1208,10 +1231,9 @@ export const completeMessagesPoll = internalMutation({
         // applyInvitations already applies to its own cursor. Advancing it
         // anyway would silently skip exactly the messages this cycle
         // never actually saw.
-        poll_messages:
-          args.coverage === "full"
-            ? { ...prior, lastPolledAt: args.now, lastCompletedAt: args.now, coverage: "full" }
-            : { ...prior, lastPolledAt: args.now, coverage: "partial" },
+        poll_messages: advance
+          ? { ...prior, lastPolledAt: args.now, lastCompletedAt: args.now, coverage: args.coverage }
+          : { ...prior, lastPolledAt: args.now, coverage: "partial" },
       },
     });
     await ctx.db.patch("actionEvents", args.eventId, {
@@ -1348,6 +1370,11 @@ async function runInvitesPoll(
       break;
     }
     for (const raw of page.data.items) {
+      // 2026-10-19 S1: Unipile returns some sent invitations with
+      // `invited_user_id: null` (luka-main, items[206..226]). One such row
+      // failed applyInvitations' validator and lost the whole poll, every
+      // run since 10-08. A row with no id can never join anything: skip it.
+      if (typeof raw.invited_user_id !== "string" || raw.invited_user_id === "") continue;
       items.push({ id: raw.id, invitedUserId: raw.invited_user_id, sentAt: Date.parse(raw.parsed_datetime) });
     }
     cursor = page.data.cursor ?? undefined;
@@ -1444,8 +1471,9 @@ async function runMessagesPoll(
   now: number,
 ): Promise<void> {
   const eventId = decision.eventId as Id<"actionEvents">;
-  const after = decision.lastSeenAt !== null ? toIso(decision.lastSeenAt) : undefined;
-  const cutoff = decision.lastSeenAt ?? 0;
+  const since = decision.lastSeenAt ?? now - MESSAGES_FIRST_POLL_LOOKBACK_MS;
+  const after = toIso(since);
+  const cutoff = since;
 
   // Walk the chats cursor chain, bounded, instead of reading only the
   // first MESSAGES_CHAT_CAP-sized page and silently dropping the rest — a
@@ -1455,6 +1483,7 @@ async function runMessagesPoll(
   const chats: unipile.Chat[] = [];
   let cursor: string | undefined;
   let coverage: "full" | "partial" = "full";
+  let readFailed = false; // D1: only a real failure holds the high-water mark
   let pageCount = 0;
 
   while (pageCount < MESSAGES_CHAT_WALK_PAGE_CAP) {
@@ -1475,6 +1504,7 @@ async function runMessagesPoll(
       // A later page failed: what was already read is real and gets
       // processed below, but this cycle did not see every changed chat.
       coverage = "partial";
+      readFailed = true;
       break;
     }
     chats.push(...chatsPage.data.items);
@@ -1490,12 +1520,21 @@ async function runMessagesPoll(
       // poll — but this chat's messages genuinely were not seen this
       // cycle, so this run is not "full" coverage either.
       coverage = "partial";
+      readFailed = true;
       continue;
     }
-    await foldChatMessages(ctx, { seatId, eventId, chatId: chat.id, messages: msgPage.data.items, cutoff, now });
+    await foldChatMessages(ctx, {
+      seatId,
+      eventId,
+      chatId: chat.id,
+      messages: msgPage.data.items,
+      cutoff,
+      now,
+      ...(chat.attendee_provider_id ? { attendeeProviderId: chat.attendee_provider_id } : {}),
+    });
   }
 
-  await ctx.runMutation(internal.poll.completeMessagesPoll, { seatId, eventId, now, coverage });
+  await ctx.runMutation(internal.poll.completeMessagesPoll, { seatId, eventId, now, coverage, advanceMark: !readFailed });
 }
 
 // `foldChatMessages` (store, then detect, for one chat) moved to ./detect in

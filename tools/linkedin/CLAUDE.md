@@ -20,6 +20,9 @@ Seat onboarding runbook, Unipile v1 API reference, and past bugfix write-ups:
   reserve), 25 messages/day, 30 profile views/day, a 90s send gap. Any halt
   (checkpoint, 429/422, status flip, accept rate <15%) requires
   `control:release` with a named human — there is no ramp-back.
+- Accept-rate floor is flag-only by default: `governor.ts` `ACCEPT_RATE_ENFORCED = false`
+  flags `govern:cap_held_low_accept` and Slack-alerts below 20%; set it `true` and deploy
+  to halve below 20% and halt below 15% (Luka's call, open since 2026-10-19).
 - Every control verb's `by` must name a real human; `agent`/`engine`/
   `swarm`/`system`/empty are refused.
 - A seat's proxy country is checked hourly; a mismatch auto-pauses that

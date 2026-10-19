@@ -477,12 +477,17 @@ export const cancel = internalMutation({
         // ended it originally.
         return { tombstoned: false, enrollmentId: enrollment.enrollmentId, state: enrollment.state, changed: false };
       }
-      const terminal = terminalStateForCancelCode(args.code);
+      // 2026-10-19 P7: an operator's own cancel read as "unreachable" (3 live
+      // rows, all Luka's). It is recorded as outcome "cancelled", and an
+      // order cancelled before anything went out ends "never_sent" (the
+      // state transition() already uses for an untouched lead).
+      const cancelled = args.code === "sequence:order_cancelled";
+      const terminal = cancelled && enrollment.state === "planned" ? "never_sent" : terminalStateForCancelCode(args.code);
       await ctx.db.patch("enrollments", enrollment._id, {
         state: terminal,
         stateSince: args.now,
         updatedAt: args.now,
-        terminalOutcome: terminal,
+        terminalOutcome: cancelled ? "cancelled" : terminal,
         terminalReason: args.detail ?? args.code,
         stopReason: args.code,
         endedAt: args.now,

@@ -926,7 +926,9 @@ describe("12. cancel's CANCEL_CODE_TERMINAL_STATE covers every real code with it
     ["sequence:do_not_contact", "unreachable"],
     ["sequence:channel_window_open", "unreachable"],
     ["sequence:abandoned_uncertain", "unreachable"],
-    ["sequence:order_cancelled", "unreachable"],
+    // 2026-10-19 P7: a freshly created (planned) order cancelled by an
+    // operator ends never_sent with outcome "cancelled", not "unreachable".
+    ["sequence:order_cancelled", "never_sent"],
   ];
 
   for (const [code, expectedState] of CASES) {
@@ -950,6 +952,27 @@ describe("12. cancel's CANCEL_CODE_TERMINAL_STATE covers every real code with it
       expect(row?.state).toBe(expectedState);
     });
   }
+
+  test("2026-10-19 P7: an operator-cancelled order records terminalOutcome 'cancelled'; after an invite went out it stays unreachable", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedCampaign(t, seatId);
+    const a = orderInput({ orderKey: "order-p7-a" });
+    const b = orderInput({ orderKey: "order-p7-b", personId: "person-p7-b", orderImmutableHash: "hash-p7-b" });
+    await t.mutation(ORDERS_CREATE_REF, { order: a, now: FIXED_NOW });
+    await t.mutation(ORDERS_CREATE_REF, { order: b, now: FIXED_NOW });
+    await t.run(async (ctx) => {
+      const row = (await ctx.db.query("enrollments").withIndex("by_orderKey", (q) => q.eq("orderKey", "order-p7-b")).take(1))[0];
+      await ctx.db.patch("enrollments", row._id, { state: "invite_sent", inviteSentAt: FIXED_NOW });
+    });
+    for (const orderKey of ["order-p7-a", "order-p7-b"]) {
+      await t.mutation(ORDERS_CANCEL_REF, { orderKey, code: "sequence:order_cancelled", by: "luka", now: FIXED_NOW + 1000 });
+    }
+    const rows = await t.run((ctx) => ctx.db.query("enrollments").collect());
+    const byKey = new Map(rows.map((r) => [r.orderKey, r]));
+    expect(byKey.get("order-p7-a")).toMatchObject({ state: "never_sent", terminalOutcome: "cancelled" });
+    expect(byKey.get("order-p7-b")).toMatchObject({ state: "unreachable", terminalOutcome: "cancelled" });
+  });
 
   test("two of the OLD map's keys — sequence:invite_withdrawn and sequence:unreachable — are not real CANCEL_CODES and are gone from the map", async () => {
     // engine_client.CANCEL_CODES (tools/linkedin/engine_client.py) is the

@@ -132,6 +132,8 @@ export const RECONCILE_INDETERMINATE_LEG_CAP = 10;
 // AT MOST ONE scheduled job per pass — the poll's total scheduled-job
 // budget is 2 (its own continuation + this one).
 export const RECONCILE_MIRROR_CAP = 1;
+// Rows read from the repair window before keeping only sends (2026-10-19 A3).
+const MIRROR_WINDOW_SCAN_CAP = 200;
 
 export const FRESHNESS_REPLY_MS = 5 * 60_000;
 export const FRESHNESS_SEAT_HEALTH_MS = 60 * 60_000;
@@ -1272,13 +1274,21 @@ export const repairMirrors = internalMutation({
     const windowStart = args.now - 2 * args.horizonMs;
     const windowEnd = args.now - args.horizonMs;
 
-    const candidates = await ctx.db
-      .query("actionEvents")
-      .withIndex("by_outcome_and_chargeAt", (q) =>
-        q.eq("outcome", "sent").gte("chargeAt", windowStart).lt("chargeAt", windowEnd),
-      )
-      .order("asc")
-      .take(args.cap);
+    // 2026-10-19 A3: only sends have an Attio mirror. The window also holds
+    // every poll's own "sent" actionEvent (no actionKey, ~9 per pass), and
+    // with a cap of 1 oldest-first those took the slot, so a real send was
+    // almost never repaired once the repair was switched on.
+    const candidates = (
+      await ctx.db
+        .query("actionEvents")
+        .withIndex("by_outcome_and_chargeAt", (q) =>
+          q.eq("outcome", "sent").gte("chargeAt", windowStart).lt("chargeAt", windowEnd),
+        )
+        .order("asc")
+        .take(MIRROR_WINDOW_SCAN_CAP)
+    )
+      .filter((e) => e.actionKey !== undefined && (e.actionType === "invite" || e.actionType === "message" || e.actionType === "withdraw"))
+      .slice(0, args.cap);
 
     let scheduled = 0;
     if (args.schedule === true) {

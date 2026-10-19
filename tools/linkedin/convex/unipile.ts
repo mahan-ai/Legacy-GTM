@@ -186,7 +186,8 @@ export type SentInvitation = {
   parsed_datetime: string;
   invitation_text: string | null;
   invited_user: string;
-  invited_user_id: string;
+  // null on some live rows (2026-10-19 S1); poll.ts skips those.
+  invited_user_id: string | null;
   invited_user_public_id: string;
   invited_user_profile_picture_url?: string;
   invited_user_description?: string;

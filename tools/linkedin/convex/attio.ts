@@ -186,6 +186,15 @@ const SLACK_ALERT = makeFunctionReference<
   null
 >("alerts:slack");
 
+// 2026-10-19 A4: the detection path (accept, reply, withdrawn) has no
+// actionEvents row for alerts:slack, so its failures alerted nobody. It
+// raises through alerts:raise keyed by the enrollment instead.
+const ALERT_RAISE = makeFunctionReference<
+  "action",
+  { kind: string; at: number; enrollmentId?: Id<"enrollments"> },
+  null
+>("alerts:raise");
+
 const LOAD_TRANSITION_REF = makeFunctionReference<
   "query",
   { eventId: Id<"actionEvents"> },
@@ -801,6 +810,8 @@ type MirrorRequest = {
   content: string | null;
   /** Present for the send path only — see open issue 2 above. */
   failureEventId: Id<"actionEvents"> | null;
+  /** The detection path's alert key when there is no actionEvents id. */
+  failureEnrollmentId?: Id<"enrollments">;
 };
 
 function logLine(fields: Record<string, unknown>): void {
@@ -817,6 +828,12 @@ async function runMirror(ctx: ActionCtx, req: MirrorRequest): Promise<void> {
     // attach an alert to.
     if (SCHEDULE_DOWNSTREAM && failureEventId) {
       await ctx.scheduler.runAfter(0, SLACK_ALERT, { eventId: failureEventId, kind: "attio_mirror_failed" });
+    } else if (SCHEDULE_DOWNSTREAM && req.failureEnrollmentId) {
+      await ctx.scheduler.runAfter(0, ALERT_RAISE, {
+        kind: "attio_mirror_failed",
+        at: Date.now(),
+        enrollmentId: req.failureEnrollmentId,
+      });
     }
   }
 
@@ -1075,6 +1092,7 @@ export const mirrorEvent = internalAction({
       occurredAtMs: args.occurredAt,
       content: args.content ?? null,
       failureEventId: null,
+      failureEnrollmentId: args.enrollmentId,
     });
     return null;
   },

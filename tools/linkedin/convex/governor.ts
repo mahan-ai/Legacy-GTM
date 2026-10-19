@@ -171,6 +171,13 @@ import type { GovernFlag, GovernStop } from "./reasons";
 const ACCEPT_RATE_HALT = 0.15;
 const ACCEPT_RATE_HALVE = 0.2;
 const ACCEPT_RATE_FLAG_ONLY = 0.25;
+// THE ACCEPT-RATE ENFORCEMENT SWITCH (2026-10-19 S3, Luka's call 2 is open).
+// The cohort is now wired (tick.ts feeds observedInvitations), so the floor
+// can actually fire. While this is false a below-floor rate only flags
+// `govern:cap_held_low_accept`, and seats.ts raises alert:accept_rate_floor
+// to Slack; nothing halves or halts. Set it true (one line, then deploy) to
+// enforce the PRD row: halve the day cap below 20%, halt below 15%.
+export const ACCEPT_RATE_ENFORCED = false;
 const SEAT_LOCK_RETRY_MS = 5000; // I6's own gate, group 6(a)
 const NEAR_WEEK_LIMIT_MARGIN = 5;
 
@@ -220,6 +227,8 @@ export type GovernorInput = {
     invitations: readonly InvitationRow[];
     checkpointCooldownUntil: number | null;
     pollCooldownUntil: number | null;
+    /** Overrides ACCEPT_RATE_ENFORCED (tests only). */
+    acceptRateEnforced?: boolean;
   };
   /** The seat's activeAttemptId is set (PRD §2.2 I6). */
   seatAttemptInFlight: boolean;
@@ -561,11 +570,12 @@ function runBudgetHealthRhythm(
     // from an accept-rate halt keep inviting with no floor at all. The
     // 30-invitation denominator (acceptRate's own floor) still protects a
     // brand-new seat from gating on noise.
+    const enforced = health.acceptRateEnforced ?? ACCEPT_RATE_ENFORCED;
     if (rate.value !== null && (seat.state === "active" || seat.state === "ramping")) {
-      if (rate.value < ACCEPT_RATE_HALT) {
+      if (enforced && rate.value < ACCEPT_RATE_HALT) {
         return { kind: "stop", verdict: "halt", reason: "govern:accept_rate_floor", nextEligibleAt: null, snapshot: snap, flags };
       }
-      if (rate.value < ACCEPT_RATE_HALVE) {
+      if (enforced && rate.value < ACCEPT_RATE_HALVE) {
         dayCap = Math.floor(dayCap / 2);
         snap = { ...snap, dayCap };
         if (dayUsed + cost > dayCap) {

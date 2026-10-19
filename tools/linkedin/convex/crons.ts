@@ -54,7 +54,10 @@ import { internal } from "./_generated/api";
 const crons = cronJobs();
 
 crons.interval("draw day plans", { minutes: 30 }, internal.plan.drawAllSeats, {});
-crons.interval("poll unipile", { minutes: 30 }, internal.poll.run, {});
+// 2026-10-19 A3: `{}` left reconcile's Attio mirror repair switched off
+// (scheduleMirrors defaults to false), so a failed accept/reply mirror was
+// never retried. The poll's own pass now schedules the repair.
+crons.interval("poll unipile", { minutes: 30 }, internal.poll.run, { scheduleMirrors: true });
 crons.cron("sweep expired", "17 3 * * *", internal.sweep.run, {});
 crons.cron("daily report", "5 4 * * *", internal.report.daily, {});
 

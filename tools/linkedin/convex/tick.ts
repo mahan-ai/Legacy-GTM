@@ -43,11 +43,10 @@
 //     `delayBusinessDays`); the copy-validation half of `loadSequence`
 //     (note length, variable binding, …) is WPU8/WPU9's ingestion path, not
 //     this unit's.
-//   - `health.invitations` (the accept-rate cohort) is left empty here —
-//     wiring it from `observedInvitations` needs its own bounded query and
-//     was left for the unit that owns accept-rate reporting end to end;
-//     with an empty cohort `acceptRate()`'s denominator floor (30) simply
-//     never clears, so the accept-rate gates are inert rather than wrong.
+//   - RESOLVED 2026-10-19 (S3) — `health.invitations` (the accept-rate
+//     cohort) is read from `observedInvitations` by seats.ts
+//     `loadAcceptCohort` on every invite reserve; whether a low rate halts
+//     or only flags is governor.ts `ACCEPT_RATE_ENFORCED`.
 //   - `health.checkpointCooldownUntil`/`pollCooldownUntil`: no field on
 //     `seats` carries either yet, so both are passed `null`.
 //   - the seat's holiday calendar (`seat.holidayCalendarId`) is not
@@ -74,7 +73,7 @@ import type { MutationCtx, QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { makeFunctionReference } from "convex/server";
 import { readControl, readSuppressionVerdict } from "./control";
-import { bumpFence } from "./seats";
+import { bumpFence, loadAcceptCohort } from "./seats";
 import {
   SENDING_STATE_FOR,
   actionKeyOf,
@@ -87,6 +86,7 @@ import {
   messageStepsFromCampaignSteps,
   nextStepFor,
   seatDescriptorFromDoc,
+  transition,
   type EnrollmentState,
   type SequenceDefinition,
   type StepId,
@@ -99,8 +99,10 @@ import { stageForReason } from "./send";
 import {
   DAY_MS,
   DEFAULT_CAMPAIGN_WINDOW,
+  MIN_GAP_SECONDS,
   WINDOW_ROW_CAP as PACING_WINDOW_ROW_CAP,
   isReadAction,
+  oldestAgeOutAt,
   type ActionType,
   type CampaignWindow,
   type DayPlan,
@@ -112,6 +114,26 @@ import {
 // RECORD_REF: `_generated/api.d.ts` has no `send` entry yet and this unit
 // may not regenerate it. Same wire name as `internal.send.run`.
 const SEND_RUN_REF = makeFunctionReference<"action", { eventId: Id<"actionEvents">; attemptId: string; fence: number }, null>("send:run");
+// This file's own runSlot, for a slot re-armed later the same day (C1/C3).
+const RUN_SLOT_SELF_REF = makeFunctionReference<"mutation", { slotId: Id<"slots"> }, unknown>("tick:runSlot");
+
+// 2026-10-19 C1/C2: a slot the governor deferred was expired and lost. The
+// invite day cap is a rolling 24h and the send window sits at the same hours
+// every day, so yesterday's sends blocked today's first slots (6 lost
+// 10-12..10-16); and slots are spaced 90s from their START while the
+// governor wants 90s from the previous send's FINISH (1 lost). A slot
+// deferred for either reason now stays open and re-runs at the instant the
+// governor would allow it (the oldest counted send ages out, or the gap
+// clears), if that is still before today's window close.
+const RETRYABLE_DEFERS: ReadonlySet<string> = new Set(["govern:day_cap_spent", "govern:ramp_cap_spent", "govern:min_gap"]);
+
+/** C3: the gap after `now` at which a message's replacement slot runs. */
+const REPLACEMENT_SLOT_DELAY_MS = 2 * MIN_GAP_SECONDS * 1000;
+
+async function rearmSlot(ctx: MutationCtx, slot: Doc<"slots">, at: number): Promise<void> {
+  const jobId = await ctx.scheduler.runAt(at, RUN_SLOT_SELF_REF, { slotId: slot._id });
+  await ctx.db.patch("slots", slot._id, { at, jobId });
+}
 
 export const SELECT_SCAN_CAP = 50;
 export const WINDOW_ROW_CAP = PACING_WINDOW_ROW_CAP; // pacing.WINDOW_ROW_CAP
@@ -143,6 +165,42 @@ const RECOVERY_STATES: readonly EnrollmentState[] = ["planned", "connected", "m1
 // The states whose next step is a message (m1/m2/m3): walked first.
 const MESSAGE_STATES: readonly EnrollmentState[] = ["connected", "m1_sent", "m2_sent"];
 
+// 2026-10-19 S2: nothing ever moved a row out of `invite_sent`, so the
+// 21-business-day withdraw (`nextStepFor`'s accept_window_closed branch) was
+// unreachable and every unanswered invite stayed pending forever. Each tick
+// now closes the accept window (`invite_sent` -> `accept_window_closed`, PRD
+// 12 §5.3) on rows whose invite is `accept.window_days` calendar days old;
+// the recovery scan below then backfills the withdraw due date, and the
+// withdraw itself runs as an ordinary governed slot. The flip writes nothing
+// to LinkedIn, so it closes rows of every seat (a paused seat's rows must not
+// sit at the head of this scan forever). Oldest rows first.
+export const ACCEPT_CHECK_DAYS = 7; // PRD 12 §5.2 `window_days: 7` (ACCEPT_CHECK_DAYS)
+const ACCEPT_WINDOW_SCAN_CAP = 100;
+
+async function closeAcceptWindows(ctx: MutationCtx, now: number): Promise<void> {
+  const rows = await ctx.db
+    .query("enrollments")
+    .withIndex("by_state_and_nextDueAt", (q) => q.eq("state", "invite_sent"))
+    .take(ACCEPT_WINDOW_SCAN_CAP);
+  const campaigns = new Map<string, Doc<"campaigns"> | null>();
+  for (const row of rows) {
+    if (row.inviteSentAt === undefined || row.endedAt !== undefined) continue;
+    if (!campaigns.has(row.campaignId)) campaigns.set(row.campaignId, await loadCampaignByCampaignId(ctx, row.campaignId));
+    const campaign = campaigns.get(row.campaignId);
+    if (!campaign) continue;
+    if (now < row.inviteSentAt + definitionFromCampaign(campaign).accept.windowDays * DAY_MS) continue;
+    const t = transition(row.state, { kind: "accept_window_closed" });
+    if (!t) continue;
+    await ctx.db.patch("enrollments", row._id, {
+      state: t.to,
+      stateSince: now,
+      updatedAt: now,
+      nextStepId: undefined,
+      nextDueAt: undefined,
+    });
+  }
+}
+
 const NINETY_DAYS_MS = 90 * DAY_MS;
 const SEVEN_DAYS_MS = 7 * DAY_MS;
 const WRITE_ACTION_TYPES: readonly ActionType[] = ["invite", "message", "profile_view", "withdraw"];
@@ -160,7 +218,9 @@ function definitionFromCampaign(campaign: Doc<"campaigns">): SequenceDefinition 
     variant: campaign.variant,
     seat: campaign.seatId as unknown as string,
     request: { maxChars: 300 },
-    accept: { windowDays: 4, withdrawAfterDays: 21, lateAcceptResumes: false },
+    // PRD 12 §5.2's accept block (2026-10-19 S2: this was a 4-day / no-resume
+    // placeholder nothing read; the tick's window close now reads it).
+    accept: { windowDays: ACCEPT_CHECK_DAYS, withdrawAfterDays: 21, lateAcceptResumes: true },
     // Each m-step waits the PREVIOUS step's delayAfterDays (2026-10-09; see
     // sequence.ts `messageStepsFromCampaignSteps`).
     steps: messageStepsFromCampaignSteps(campaign.steps),
@@ -508,6 +568,10 @@ export const runSlot = internalMutation({
 
     const seatDescriptor = seatDescriptorFromDoc(seat);
 
+    // 4b. close due accept windows (2026-10-19 S2), before the recovery scan
+    // reads accept_window_closed rows.
+    await closeAcceptWindows(ctx, now);
+
     // 5. the oldest ELIGIBLE enrollment.
     const dueCandidates = await ctx.db
       .query("enrollments")
@@ -553,7 +617,13 @@ export const runSlot = internalMutation({
       return true;
     });
     const isMessageRow = (row: Doc<"enrollments">): boolean => (MESSAGE_STATES as readonly string[]).includes(row.state);
-    const candidates = [...walk.filter(isMessageRow), ...walk.filter((row) => !isMessageRow(row))];
+    // 2026-10-19 C5: a recovered row (no nextDueAt) used to be walked after
+    // every due row, so 19 luka orders from 10-09 (the day-one bug) waited
+    // behind every newer order and were never backfilled. Invites and
+    // withdrawals are now walked together by age: due time, or the order's
+    // own time for a row that has none yet.
+    const age = (row: Doc<"enrollments">): number => row.nextDueAt ?? row.orderAcceptedAt;
+    const candidates = [...walk.filter(isMessageRow), ...walk.filter((row) => !isMessageRow(row)).sort((a, b) => age(a) - age(b))];
 
     let chosen: Doc<"enrollments"> | null = null;
     let chosenStepId: StepId | null = null;
@@ -792,7 +862,14 @@ export const runSlot = internalMutation({
       windows,
       totals,
       recipient: { zone: enrollment.recipientTimezone, tzSource: enrollment.recipientTzSource, campaignWindow },
-      health: { pendingInvites: seat.pendingInvites, invitations: [], checkpointCooldownUntil: null, pollCooldownUntil: null },
+      // 2026-10-19 S3: the real cohort (was `[]`, so the floor never fired).
+      // Only an invite reads it; ACCEPT_RATE_ENFORCED decides flag vs halt.
+      health: {
+        pendingInvites: seat.pendingInvites,
+        invitations: actionType === "invite" ? await loadAcceptCohort(ctx, seat._id, now) : [],
+        checkpointCooldownUntil: null,
+        pollCooldownUntil: null,
+      },
       seatAttemptInFlight: false,
     };
     const decision = decide(governInput);
@@ -841,7 +918,25 @@ export const runSlot = internalMutation({
 
     if (blocking !== null) {
       const decision = blocking;
-      await ctx.db.patch("slots", slot._id, { state: "expired", expiredReason: decision.reason ?? "govern:no_window_today" });
+      // C1/C2: re-arm instead of expiring when the wait ends before today's
+      // window closes (see RETRYABLE_DEFERS).
+      let retryAt: number | null = null;
+      if (decision.verdict === "defer" && decision.reason !== null && RETRYABLE_DEFERS.has(decision.reason)) {
+        if (decision.reason === "govern:min_gap") {
+          retryAt = decision.nextEligibleAt;
+        } else {
+          const blockedType = decision.actionType as ActionType;
+          const rows = [...(perType[blockedType] ?? []), ...pinnedForSeat.filter((r) => r.actionType === blockedType)].map(actionRowFromDoc);
+          retryAt = oldestAgeOutAt(rows, { at: now, windowMs: DAY_MS, actionType: blockedType });
+        }
+        const inToday = planDoc !== null && !planDoc.superseded && retryAt !== null && retryAt > now && retryAt < Date.parse(planDoc.windowClose);
+        if (!inToday) retryAt = null;
+      }
+      if (retryAt !== null) {
+        await rearmSlot(ctx, slot, retryAt);
+      } else {
+        await ctx.db.patch("slots", slot._id, { state: "expired", expiredReason: decision.reason ?? "govern:no_window_today" });
+      }
       await writeSlotRun(ctx, {
         slotId: slot._id,
         seatId: seat._id,
@@ -940,6 +1035,26 @@ export const runSlot = internalMutation({
     });
 
     await ctx.db.patch("slots", slot._id, { state: "consumed", consumedBy: eventId, consumedAt: now });
+
+    // 2026-10-19 C3: slots are drawn from the invite number, so an m1/m2/m3
+    // that takes one costs the day an invite. Add one slot back, a little
+    // later the same day (inside today's window, else none).
+    if (actionType === "message" && planDoc !== null && !planDoc.superseded && plan !== null) {
+      const at = now + REPLACEMENT_SLOT_DELAY_MS;
+      if (at < Date.parse(planDoc.windowClose)) {
+        const nextIndex = plan.slots.reduce((max, s) => Math.max(max, s.index), -1) + 1;
+        const replacementId = await ctx.db.insert("slots", {
+          planId: planDoc._id,
+          seatId: seat._id,
+          index: nextIndex,
+          at,
+          state: "open",
+          expiresAt: at + NINETY_DAYS_MS,
+        });
+        const replacement = await ctx.db.get("slots", replacementId);
+        if (replacement) await rearmSlot(ctx, replacement, at);
+      }
+    }
 
     await ctx.db.patch("enrollments", enrollment._id, {
       state: SENDING_STATE_FOR[stepId],

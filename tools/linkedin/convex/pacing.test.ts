@@ -204,6 +204,14 @@ describe("validateSeat", () => {
     expect(drawDayPlan(drawInput({ seat: seat({ dayMax: 1 }) })).drawnCap).toBe(1);
   });
 
+  test("2026-10-19 C4: the drawn cap rounds to nearest — a planner number of 6 draws 5 or 6, never 4", () => {
+    const caps = new Set<number>();
+    for (let i = 0; i < 200; i++) {
+      caps.add(drawDayPlan(drawInput({ seat: seat({ dayMax: 6 }), seed: `c4-${i}` })).drawnCap);
+    }
+    expect([...caps].sort()).toEqual([5, 6]);
+  });
+
   test("humanReserve must be >= 0", () => {
     expect(() => validateSeat(seat({ humanReserve: -1 }))).toThrow();
     expect(() => validateSeat(seat({ humanReserve: 0 }))).not.toThrow();

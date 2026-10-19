@@ -235,11 +235,19 @@ describe("renderAlert — the five PRD §9.4 texts", () => {
   });
 
   test("accept_rate_collapse", () => {
-    const text = renderAlert("accept_rate_collapse", { seatName: "mahan-throwaway", pct: 18, n: 6, time: "t" });
+    const text = renderAlert("accept_rate_collapse", { seatName: "mahan-throwaway", pct: 18, n: 6, time: "t", acceptRateEnforced: true });
     expect(text.startsWith(":chart_with_downwards_trend:")).toBe(true);
     expect(text).toContain("rolling 30-day accept rate is `18`% over `6` invitations, under the 20% floor");
     expect(text).toContain("halved to `6`/day until it recovers (§2.3)");
     expect(text).toContain("under 15% the seat halts automatically");
+  });
+
+  test("2026-10-19 S3: accept_rate_collapse while ACCEPT_RATE_ENFORCED is off says flag only, never a halved cap or a halt", () => {
+    const text = renderAlert("accept_rate_collapse", { seatName: "luka-main", pct: 9, n: 31, time: "t" });
+    expect(text).toContain("accept rate is `9`% over `31` invitations, under the 20% floor");
+    expect(text).toContain("Flag only");
+    expect(text).not.toContain("halved to");
+    expect(text).not.toContain("halts automatically");
   });
 
   test("two_seat_incident", () => {
@@ -277,7 +285,7 @@ describe("renderAlert — the five PRD §9.4 texts", () => {
   test("accept_rate_collapse from a seat row's acceptRate30d 0.14 over acceptDenominator30d 37", () => {
     const seat = seatDoc({ acceptRate30d: 0.14, acceptDenominator30d: 37, governState: "active" }) as any;
     const pct = Math.round(seat.acceptRate30d * 100);
-    const text = renderAlert("accept_rate_collapse", { seatName: seat.seatId, pct, n: seat.acceptDenominator30d, time: "t" });
+    const text = renderAlert("accept_rate_collapse", { seatName: seat.seatId, pct, n: seat.acceptDenominator30d, time: "t", acceptRateEnforced: true });
     expect(text.startsWith(":chart_with_downwards_trend:")).toBe(true);
     expect(text).toContain("rolling 30-day accept rate is `14`% over `37` invitations, under the 20% floor");
     expect(text).toContain("under 15% the seat halts automatically");
@@ -719,7 +727,7 @@ describe("SLACK_BOT_TOKEN never leaks", () => {
 // ===========================================================================
 
 describe("ALERT_KINDS / ALERT_SEVERITY", () => {
-  test("ALERT_KINDS is sorted and has exactly the eighteen named kinds (15 + the 2026-10-08 three)", () => {
+  test("ALERT_KINDS is sorted and has exactly the twenty-three named kinds (15 + the 2026-10-08 three + the 2026-10-19 five)", () => {
     const expected = [
       "accept_rate_collapse",
       "attio_mirror_failed",
@@ -728,6 +736,8 @@ describe("ALERT_KINDS / ALERT_SEVERITY", () => {
       "indeterminate",
       "ledger_unbalanced",
       "penalty",
+      "pending_invites_high",
+      "poll_failing",
       "prospect_accepted",
       "prospect_replied",
       "ramp_step_passed",
@@ -736,7 +746,10 @@ describe("ALERT_KINDS / ALERT_SEVERITY", () => {
       "run_raised",
       "seat_blocked_uncertain",
       "seat_disconnected",
+      "seat_dormant",
       "seat_errored",
+      "seat_halt_unattended",
+      "seat_locked",
       "seat_proxy_mismatch",
       "two_seat_incident",
     ];
@@ -846,6 +859,30 @@ describe("standingAlerts", () => {
     expect(out[0].rowId).toBe("seat-1:2026-09-19");
   });
 
+  test("2026-10-19 A2: seat alerts that only showed in control:status now raise sweep conditions", () => {
+    const seat = seatDoc({
+      governState: "active",
+      acceptRate30d: 0.09,
+      acceptDenominator30d: 31,
+      pendingInvites: 260,
+    }) as any;
+    const kinds = standingAlerts(baseFacts({ seats: [seat] })).map((a) => a.kind);
+    expect(kinds).toContain("accept_rate_collapse");
+    expect(kinds).toContain("pending_invites_high");
+  });
+
+  test("2026-10-19 A1/A2: a once-a-day kind already delivered for that row in the last 24h is not raised again", () => {
+    const seat = seatDoc({ governState: "active", acceptRate30d: 0.09, acceptDenominator30d: 31 }) as any;
+    const pollFailures = [{ seatId: "seat-1", type: "poll_invites", lastAt: FIXED_NOW }];
+    const fresh = standingAlerts(baseFacts({ seats: [seat], pollFailures }));
+    expect(fresh.map((a) => a.kind).sort()).toEqual(["accept_rate_collapse", "poll_failing"]);
+    expect(fresh.find((a) => a.kind === "poll_failing")?.rowId).toBe("seat-1:poll_invites");
+    const gated = standingAlerts(
+      baseFacts({ seats: [seat], pollFailures, recentAlertKeys: ["accept_rate_collapse:seat-1", "poll_failing:seat-1:poll_invites"] }),
+    );
+    expect(gated).toEqual([]);
+  });
+
   test("a day cap hit AFTER mid-afternoon local time raises nothing", () => {
     // 2026-09-19T21:00:00Z is 17:00 local in America/New_York — after 15:00.
     const capHitAt = Date.parse("2026-09-19T21:00:00.000Z");
@@ -922,6 +959,38 @@ describe("sweepStandingAlerts — the end-to-end wiring loadStandingFacts -> sta
       runId: `alert:seat_disconnected:seat-c:${FIXED_NOW}#ratelimited;retry_after=30s`,
       applied: false,
     });
+  });
+
+  test("2026-10-19 A1: three failed invite polls in a row on one seat post one poll_failing alert, and the next sweep within 24h posts nothing", async () => {
+    const t = newT();
+    const seatId = await t.run((ctx) => ctx.db.insert("seats", seatDoc({ seatId: "luka-main", label: "luka-main" })));
+    for (let i = 1; i <= 3; i++) {
+      await t.run((ctx) =>
+        ctx.db.insert("actionEvents", {
+          seatId,
+          actionType: "poll_invites",
+          reservedAt: FIXED_NOW - i * 3_600_000,
+          chargeAt: FIXED_NOW - i * 3_600_000,
+          chargeBasis: "reserved",
+          source: "machine",
+          cost: 1,
+          outcome: "failed",
+          fence: 0,
+          errorType: "ArgumentValidationError: items[226].invitedUserId null",
+        } as any),
+      );
+    }
+    const { fn, calls } = fetchStub([SLACK_OK, SLACK_OK]);
+    vi.stubGlobal("fetch", fn);
+
+    await t.action(SWEEP_REF, { now: FIXED_NOW });
+    expect(calls).toHaveLength(1);
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs.map((r) => r.runId)).toEqual([`alert:poll_failing:luka-main:poll_invites:${FIXED_NOW}`]);
+    expect(JSON.parse(String(calls[0].init?.body)).text).toContain("poll_invites");
+
+    await t.action(SWEEP_REF, { now: FIXED_NOW + 30 * 60_000 });
+    expect(calls).toHaveLength(1); // gated for 24h
   });
 
   test("a healthy fleet with no standing conditions posts nothing and records nothing", async () => {

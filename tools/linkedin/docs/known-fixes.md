@@ -1,9 +1,73 @@
 # tools/linkedin known fixes
 
-Covers: the 2026-10-09 providerId-resolution and m-step-delay-direction
-bugfix write-ups, and the WPU11 review-fix passes (2026-09-19).
+Covers: the 2026-10-19 bug-hunt fixes, the 2026-10-09 providerId-resolution and
+m-step-delay-direction bugfix write-ups, and the WPU11 review-fix passes (2026-09-19).
 Moved verbatim from tools/linkedin/CLAUDE.md on 2026-10-10; the rules an
 agent needs every turn stay in that file.
+
+## LinkedIn bug hunt fixes, 2026-10-19 (plan: context/research/linkedin-bug-hunt-2026-10-19.md)
+
+- **S1 invite poll died on a null id.** Unipile returns some sent invitations with
+  `invited_user_id: null`; one such row failed `applyInvitations`' validator, so luka-main's
+  invite poll failed every run since 10-08 and pendingInvites stayed 0 (S4). `poll.ts`
+  `runInvitesPoll` now skips rows with no id. Test: poll.test "S1".
+- **S2 invites were never withdrawn.** Nothing moved a row out of `invite_sent`, so the
+  21-business-day withdraw was unreachable. `tick.ts` `closeAcceptWindows` flips rows whose
+  invite is 7 calendar days old (PRD 12 §5.2 `window_days: 7`) to `accept_window_closed`
+  each tick; the recovery scan backfills `withdrawDueAt`, and the withdraw runs as an
+  ordinary governed slot (it shares invite slots, `governor.ts`). The two synthetic
+  definitions now carry the PRD's accept block (`7 / 21 / late_accept_resumes: true`), and
+  `detect.ts` promotes a late accept from `accept_window_closed` to `connected` (dropping the
+  withdraw schedule) unless that row's withdraw is in flight. Tests: tick.test "S2",
+  detect.test "S2" x2.
+- **S3 accept-rate brake was inert.** The governor got `invitations: []` and the seat's
+  `acceptRate30d` was written once. `seats.ts` `loadAcceptCohort` reads 30 days of
+  observedInvitations (with accept times) into the invite reserve, and `refreshAcceptRate`
+  updates the seat on every invite poll. Enforcement is behind `governor.ts`
+  `ACCEPT_RATE_ENFORCED` (false: flag `govern:cap_held_low_accept` plus the Slack
+  `accept_rate_collapse` alert, worded "flag only"). Tests: governor.test "S3", poll.test
+  "S3", tick.test "S3", alerts.test "S3".
+- **A1 poll failures never alerted.** The standing sweep now raises `poll_failing` when a
+  poll's last 3 actionEvents on a seat all failed. Test: alerts.test "A1".
+- **A2 seat alerts never reached Slack.** accept-rate floor, unattended halt, dormancy,
+  checkpoint/send-halt, pending 250 and locked now map into the sweep. The sweep re-posts every
+  30 minutes (261 seat_disconnected posts so far), so these new kinds post at most once per
+  row per 24h (read from delivered alert runs). Tests: alerts.test "A2", "A1/A2".
+- **A3 mirror repair was off.** The poll cron passed `{}`; it now passes
+  `scheduleMirrors: true`. With a cap of 1, the repair window's oldest row was almost always a
+  poll's own actionEvent, so `repairMirrors` now keeps only invite/message/withdraw rows.
+  Tests: crons.test "A3", reconcile.test "A3".
+- **A4 detection mirror failures were silent.** Accept/reply/withdrawn mirrors have no
+  actionEvents id; a failure now schedules `alerts:raise` keyed by the enrollment. Test:
+  attio.test "A4".
+- **D1 messages poll never completed.** The first poll had no `after` and ended on the
+  10 x 20 chat cap, so `lastCompletedAt` never set and every pass re-read 200 chats. The first
+  poll starts at now - 14 days; the cap alone still advances the mark (a real read failure
+  still holds it). Test: poll.test "D1".
+- **D2 old history could stop a sequence.** `resolveReply` and a `human` outbound verdict now
+  ignore messages dated before the order. Tests: detect.test "D2" x2 (two fixtures moved
+  their order date before m1).
+- **D3/D4/D5 joins.** `detect.ts` `findEnrollmentByProviderOnSeat` joins a member's provider id
+  on one seat through existing indexes (observedInvitations, then the seat's invite
+  actionEvents, which carry `targetProviderId` and the actionKey). The accept join uses it
+  before the old cross-seat scan of 200 rows (D4); the messages poll passes the chat's
+  `attendee_provider_id`, so a prospect who writes before m1 is attributed (D3) and the join
+  no longer depends on the 500-row chatId scan, now only a fallback (D5). No new index: the
+  enrollments index cap is PRD §3.3's. Tests: detect.test "D4", poll.test "D3/D5".
+- **P7 cancelled showed as unreachable.** `orders.cancel` with `sequence:order_cancelled`
+  records `terminalOutcome: "cancelled"`, and ends a still-planned row `never_sent`. The 3
+  existing rows are unchanged. Test: orders.test "P7".
+- **C1/C2 deferred slots were thrown away.** A slot deferred by the rolling day cap or the 90s
+  gap now stays open and re-runs when the oldest send ages out or the gap clears, if before
+  today's window close. Tests: tick.test "C1" x2, "C2".
+- **C3 messages used invite slots.** A reserved m1/m2/m3 adds one replacement slot 3 minutes
+  later, inside today's window. Test: tick.test "C3".
+- **C4 cap draw was floored.** 80-100% of dayMax now rounds to nearest (6 draws 5 or 6); 0 stays
+  0 and a positive number floors at 1. Test: pacing.test "C4".
+- **C5 recovered rows starved.** Invites and withdrawals are walked by age (`nextDueAt`, else
+  `orderAcceptedAt`), so the 19 luka orders from 10-09 with no `nextDueAt` go first and are
+  backfilled as walked. They are the oldest planned rows, inside the recovery scan's 25, so no
+  migration is needed. Test: tick.test "C5".
 
 ## Two live bugs fixed 2026-10-09 (read before touching send.ts / tick.ts)
 

@@ -1034,6 +1034,28 @@ describe("F11 dedupe and repair", () => {
     expect(secondRoundRequests.some((r) => r.method === "POST" && /\/records$/.test(r.path))).toBe(false);
   });
 
+  test("2026-10-19 A4: a failed detection-path mirror (an accept) schedules alerts:raise keyed by the enrollment", async () => {
+    const t = newT();
+    const { enrollmentId, campaignId } = await seedBase(t);
+    const fake = makeFakeAttio({
+      campaign_enrollments: [enrollmentRow("enr-attio-1", { campaign_name: campaignId })],
+      people: [attioRow("attio-person-1", {})],
+      createResponses: [{ status: 500 }],
+    });
+    install(fake);
+
+    await t.action(MIRROR_EVENT_REF, { providerEventId: "unipile-evt-a4", enrollmentId, transition: "accepted", occurredAt: FIXED_NOW });
+
+    expect(fake.state.linkedin_activities).toHaveLength(0);
+    const raised = await t.run(async (ctx) =>
+      (await ctx.db.system.query("_scheduled_functions").collect()).filter((r) => r.name === "alerts:raise"),
+    );
+    expect(raised).toHaveLength(1);
+    const args = (raised[0].args as Record<string, unknown>[])[0];
+    expect(args.kind).toBe("attio_mirror_failed");
+    expect(args.enrollmentId).toBe(enrollmentId);
+  });
+
   test("mirrorEvent invoked twice with the same providerEventId writes exactly one activity row", async () => {
     const t = newT();
     const { enrollmentId, campaignId } = await seedBase(t);

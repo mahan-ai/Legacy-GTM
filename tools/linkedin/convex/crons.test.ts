@@ -39,6 +39,10 @@ describe("structural", () => {
     expect(names).toEqual(["draw day plans", "poll unipile", "sweep expired", "daily report"]);
   });
 
+  test("2026-10-19 A3: the poll cron turns the reconciler's Attio mirror repair on", () => {
+    expect(CRONS_SOURCE).toContain('internal.poll.run, { scheduleMirrors: true }');
+  });
+
   test("no crons.hourly, crons.daily, crons.weekly or crons.monthly", () => {
     expect(CRONS_SOURCE).not.toContain("crons.hourly");
     expect(CRONS_SOURCE).not.toContain("crons.daily");

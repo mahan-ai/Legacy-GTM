@@ -617,6 +617,45 @@ describe("joinByProviderId — the join by provider_id (PRD §6.4)", () => {
 // CONVEX — resolveAccept (mandatory proofs 1, 2, 7)
 // ===========================================================================
 
+describe("2026-10-19 D4: the accept join is per seat, by provider id", () => {
+  test("an accept is joined even when 201 older invite_sent rows of another seat fill the old cross-seat scan", async () => {
+    const t = newT();
+    const other = await seedSeat(t, { seatId: "seat-other" });
+    const seatId = await seedSeat(t);
+    await t.run(async (ctx) => {
+      for (let i = 0; i < 201; i++) {
+        await ctx.db.insert("enrollments", enrollmentDoc(other, { providerId: `provider-other-${i}`, state: "invite_sent" }));
+      }
+    });
+    const target = await seedEnrollment(t, seatId, { providerId: "provider-late-d4", personId: "person-d4", state: "invite_sent" });
+    await t.run((ctx) =>
+      ctx.db.insert("actionEvents", {
+        seatId,
+        actionType: "invite",
+        reservedAt: FIXED_NOW - 86_400_000,
+        chargeAt: FIXED_NOW - 86_400_000,
+        chargeBasis: "begin_send",
+        source: "machine",
+        cost: 1,
+        outcome: "sent",
+        actionKey: "camp-1#person-d4#invite",
+        fence: 1,
+        targetProviderId: "provider-late-d4",
+      } as any),
+    );
+
+    const result = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-late-d4",
+      source: "relations_poll",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    expect(result.enrollmentId).toBe(target);
+    expect((await t.run((ctx) => ctx.db.get("enrollments", target)))!.state).toBe("connected");
+  });
+});
+
 describe("resolveAccept — one write, ranked sources, never resurrecting an ended enrollment", () => {
   test("MANDATORY: webhook, then relations_poll, then already_connected — exactly one acceptDetectedAt at the relations_poll's observedAt, source upgraded, timestamp unmoved", async () => {
     const t = newT();
@@ -820,6 +859,37 @@ describe("resolveAccept — one write, ranked sources, never resurrecting an end
     const enrollment = await t.run((ctx) => ctx.db.get("enrollments", result.enrollmentId!));
     expect(enrollment!.state).toBe("m1_sent"); // untouched — was already past invite_*
     expect(enrollment!.acceptDetectedAt).toBe(FIXED_NOW);
+  });
+
+  test("2026-10-19 S2: a late accept on accept_window_closed resumes to connected and drops the withdraw schedule", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const id = await seedEnrollment(t, seatId, {
+      providerId: "provider-late",
+      state: "accept_window_closed",
+      nextStepId: "withdraw",
+      nextDueAt: FIXED_NOW + 20 * 86_400_000,
+      withdrawDueAt: FIXED_NOW + 20 * 86_400_000,
+    });
+    await t.mutation(RESOLVE_ACCEPT_REF, { seatId, providerId: "provider-late", source: "relations_poll", observedAt: FIXED_NOW, now: FIXED_NOW });
+    const row = await t.run((ctx) => ctx.db.get("enrollments", id));
+    expect(row!.state).toBe("connected");
+    expect(row!.nextDueAt).toBeUndefined();
+    expect(row!.withdrawDueAt).toBeUndefined();
+  });
+
+  test("2026-10-19 S2: an accept while that row's withdraw is in flight records the accept but leaves the row to the attempt", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const id = await seedEnrollment(t, seatId, { providerId: "provider-wd", state: "accept_window_closed" });
+    const row0 = await t.run((ctx) => ctx.db.get("enrollments", id));
+    await t.run((ctx) =>
+      ctx.db.patch("seats", seatId, { activeAttemptActionKey: `${row0!.campaignId}#${row0!.personId}#withdraw` } as any),
+    );
+    await t.mutation(RESOLVE_ACCEPT_REF, { seatId, providerId: "provider-wd", source: "relations_poll", observedAt: FIXED_NOW, now: FIXED_NOW });
+    const row = await t.run((ctx) => ctx.db.get("enrollments", id));
+    expect(row!.state).toBe("accept_window_closed");
+    expect(row!.acceptDetectedAt).toBe(FIXED_NOW);
   });
 
   for (const state of ACCEPT_AWAITING_STATES) {
@@ -1137,6 +1207,32 @@ describe("mirrorWithdrawn — the declared seam poll.ts's withdrawn branch will 
 // CONVEX — attributeMessage (mandatory proofs 4 (partial), 6, 7 (partial))
 // ===========================================================================
 
+describe("2026-10-19 D2: resolveReply ignores a message older than the order", () => {
+  test("an inbound message dated before orderAcceptedAt writes nothing; one after it stops the sequence", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, { state: "invite_sent", orderAcceptedAt: FIXED_NOW });
+    const old = await t.mutation(RESOLVE_REPLY_REF, {
+      enrollmentId,
+      messageId: "msg-history",
+      chatId: "chat-h",
+      observedAt: FIXED_NOW - 200 * 86_400_000,
+      now: FIXED_NOW + 1000,
+    });
+    expect(old.wrote).toBe(false);
+    expect((await t.run((ctx) => ctx.db.get("enrollments", enrollmentId)))!.state).toBe("invite_sent");
+    const fresh = await t.mutation(RESOLVE_REPLY_REF, {
+      enrollmentId,
+      messageId: "msg-new",
+      chatId: "chat-h",
+      observedAt: FIXED_NOW + 500,
+      now: FIXED_NOW + 1000,
+    });
+    expect(fresh.wrote).toBe(true);
+    await cancelAll(t, await scheduledMirrorEventJobs(t));
+  });
+});
+
 describe("attributeMessage — the F4 conclusion, and the mirror of a reply", () => {
   test("MANDATORY: a 'human' verdict ends the enrollment as replied and clears nextDueAt", async () => {
     const t = newT();
@@ -1148,7 +1244,7 @@ describe("attributeMessage — the F4 conclusion, and the mirror of a reply", ()
       nextDueAt: FIXED_NOW + 100_000,
     });
     const messageId = "msg-human";
-    await seedMessage(t, seatId, { messageId, enrollmentId, isSender: true, messageType: "MESSAGE" });
+    await seedMessage(t, seatId, { messageId, enrollmentId, isSender: true, messageType: "MESSAGE", sentAt: FIXED_NOW + 100 });
 
     const now = FIXED_NOW + 500;
     const result = await t.mutation(ATTRIBUTE_MESSAGE_REF, {
@@ -1173,6 +1269,18 @@ describe("attributeMessage — the F4 conclusion, and the mirror of a reply", ()
     );
     expect(message!.source).toBe("human");
     expect(message!.attributionResolvedAt).toBe(now);
+  });
+
+  test("2026-10-19 D2: a human outbound message from before the order never ends the enrollment", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, { state: "invite_sent" });
+    await seedMessage(t, seatId, { messageId: "msg-old-human", enrollmentId, isSender: true, sentAt: FIXED_NOW - 90 * 86_400_000 });
+    const result = await t.mutation(ATTRIBUTE_MESSAGE_REF, { messageId: "msg-old-human", verdict: "human", now: FIXED_NOW + 500 });
+    expect(result.stop).toBeNull();
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment!.state).toBe("invite_sent");
+    expect(enrollment!.endedAt).toBeUndefined();
   });
 
   test("MANDATORY: an ended enrollment is never resurrected — 'human' patches the message only", async () => {

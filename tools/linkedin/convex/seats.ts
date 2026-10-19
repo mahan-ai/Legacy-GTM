@@ -131,7 +131,8 @@
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { localDateKey, assertIanaZone } from "./timezones";
-import { PENDING_ALARM, PENDING_STOP, INVITE_DAY_CEILING } from "./pacing";
+import { PENDING_ALARM, PENDING_STOP, INVITE_DAY_CEILING, ACCEPT_WINDOW_DAYS, DAY_MS, acceptRate } from "./pacing";
+import type { InvitationRow } from "./pacing";
 import type { UnipileErrorCode } from "./errors";
 import { seatPresenceOf } from "./unipile";
 import type { SeatPresence, UnipileAccount, UnipileResult } from "./unipile";
@@ -1472,6 +1473,40 @@ export async function clearActiveAttemptIf(
     updatedAt: at,
   });
   return { cleared: true, currentAttemptId: null };
+}
+
+// 2026-10-19 S3: the accept-rate cohort, read from observedInvitations
+// (every invitation the seat sent in the trailing 30 days, with its accept
+// time). The governor's `health.invitations` and the seat's
+// acceptRate30d/acceptDenominator30d both come from here; before this the
+// governor got `[]` and the seat fields were written once at registration.
+const ACCEPT_COHORT_SCAN_CAP = 2000;
+
+export async function loadAcceptCohort(
+  ctx: QueryCtx | MutationCtx,
+  seatId: Id<"seats">,
+  now: number,
+): Promise<InvitationRow[]> {
+  const rows = await ctx.db
+    .query("observedInvitations")
+    .withIndex("by_seat_and_sentAt", (q) => q.eq("seatId", seatId).gt("sentAt", now - ACCEPT_WINDOW_DAYS * DAY_MS))
+    .take(ACCEPT_COHORT_SCAN_CAP);
+  return rows.map((row) => ({
+    invitationId: row.invitedUserId,
+    sentAt: row.sentAt,
+    acceptedAt: row.acceptConfirmedAt ?? null,
+    withdrawnAt: row.resolution === "withdrawn" ? (row.resolvedAt ?? null) : null,
+  }));
+}
+
+/** Refreshes the seat's acceptRate30d/acceptDenominator30d, which
+ * evaluateSeatAlerts' alert:accept_rate_floor reads. */
+export async function refreshAcceptRate(ctx: MutationCtx, seatId: Id<"seats">, now: number): Promise<void> {
+  const rate = acceptRate(await loadAcceptCohort(ctx, seatId, now), now);
+  await ctx.db.patch("seats", seatId, {
+    acceptRate30d: rate.denominator > 0 ? rate.numerator / rate.denominator : 0,
+    acceptDenominator30d: rate.denominator,
+  });
 }
 
 /** Raises no halt — the 350 ceiling (PENDING_STOP) is the governor's

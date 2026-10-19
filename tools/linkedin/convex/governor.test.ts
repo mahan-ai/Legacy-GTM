@@ -10,7 +10,7 @@
 // business week a loop over timestamps and not a timer (PRD §3.10).
 import { afterEach, describe, expect, it } from "vitest";
 
-import { GovernorInputError, decide, peek, reserveDecision } from "./governor";
+import { ACCEPT_RATE_ENFORCED, GovernorInputError, decide, peek, reserveDecision } from "./governor";
 import type { Decision, GovernorInput } from "./governor";
 import { GOVERN_DEFERS_WITHOUT_TIME, GOVERN_STOPS } from "./reasons";
 import { MIN_GAP_SECONDS, drawDayPlan } from "./pacing";
@@ -355,6 +355,7 @@ describe("invariants", () => {
             ],
             checkpointCooldownUntil: null,
             pollCooldownUntil: null,
+            acceptRateEnforced: true,
           },
         }),
       },
@@ -575,10 +576,10 @@ describe("invariants", () => {
     const base = Array.from({ length: 30 }, (_, i) => invitation({ sentAt: now - (8 + i) * DAY_MS }));
     const grown = [...base, invitation({ sentAt: now - 1 * DAY_MS })];
     const before = tPeek(
-      makeInput({ now, health: { pendingInvites: 0, invitations: base, checkpointCooldownUntil: null, pollCooldownUntil: null } }),
+      makeInput({ now, health: { pendingInvites: 0, invitations: base, checkpointCooldownUntil: null, pollCooldownUntil: null, acceptRateEnforced: true } }),
     );
     const after = tPeek(
-      makeInput({ now, health: { pendingInvites: 0, invitations: grown, checkpointCooldownUntil: null, pollCooldownUntil: null } }),
+      makeInput({ now, health: { pendingInvites: 0, invitations: grown, checkpointCooldownUntil: null, pollCooldownUntil: null, acceptRateEnforced: true } }),
     );
     expect(after.snapshot.acceptDenominator).toBeGreaterThanOrEqual(before.snapshot.acceptDenominator);
   });
@@ -1149,7 +1150,7 @@ describe("accept rate", () => {
     const d = tPeek(
       makeInput({
         now,
-        health: { pendingInvites: 0, invitations: invitationsWithRate(0.1, 30), checkpointCooldownUntil: null, pollCooldownUntil: null },
+        health: { pendingInvites: 0, invitations: invitationsWithRate(0.1, 30), checkpointCooldownUntil: null, pollCooldownUntil: null, acceptRateEnforced: true },
       }),
     );
     expect(d.verdict).toBe("halt");
@@ -1167,18 +1168,33 @@ describe("accept rate", () => {
         seat,
         plan,
         windows: { rows, atCap: false, asOf: 0 },
-        health: { pendingInvites: 0, invitations: invitationsWithRate(0.18, 30), checkpointCooldownUntil: null, pollCooldownUntil: null },
+        health: { pendingInvites: 0, invitations: invitationsWithRate(0.18, 30), checkpointCooldownUntil: null, pollCooldownUntil: null, acceptRateEnforced: true },
       }),
     );
     expect(d.verdict).toBe("defer");
     expect(d.reason).toBe("govern:day_cap_spent");
   });
 
+  it("2026-10-19 S3: with ACCEPT_RATE_ENFORCED at its default (false) a 10% rate only flags, never halts or halves", () => {
+    expect(ACCEPT_RATE_ENFORCED).toBe(false);
+    const d = tPeek(
+      makeInput({
+        now,
+        health: { pendingInvites: 0, invitations: invitationsWithRate(0.1, 30), checkpointCooldownUntil: null, pollCooldownUntil: null },
+      }),
+    );
+    expect(d.verdict).toBe("allow");
+    expect(d.flags).toContain("govern:cap_held_low_accept");
+    expect(d.snapshot.acceptRate).toBeCloseTo(0.1);
+    const healthy = tPeek(makeInput({ now, health: { pendingInvites: 0, invitations: invitationsWithRate(0.4, 30), checkpointCooldownUntil: null, pollCooldownUntil: null } }));
+    expect(d.snapshot.dayCap).toBe(healthy.snapshot.dayCap); // not halved
+  });
+
   it("below 0.25 flags only, does not block the send", () => {
     const d = tPeek(
       makeInput({
         now,
-        health: { pendingInvites: 0, invitations: invitationsWithRate(0.22, 30), checkpointCooldownUntil: null, pollCooldownUntil: null },
+        health: { pendingInvites: 0, invitations: invitationsWithRate(0.22, 30), checkpointCooldownUntil: null, pollCooldownUntil: null, acceptRateEnforced: true },
       }),
     );
     expect(d.verdict).toBe("allow");
@@ -1195,7 +1211,7 @@ describe("accept rate", () => {
       makeInput({
         now,
         seat,
-        health: { pendingInvites: 0, invitations: invitationsWithRate(0.05, 40), checkpointCooldownUntil: null, pollCooldownUntil: null },
+        health: { pendingInvites: 0, invitations: invitationsWithRate(0.05, 40), checkpointCooldownUntil: null, pollCooldownUntil: null, acceptRateEnforced: true },
       }),
     );
     expect(d.verdict).toBe("halt");
@@ -1244,7 +1260,7 @@ describe("accept rate", () => {
     const d = tPeek(
       makeInput({
         now,
-        health: { pendingInvites: 0, invitations: invitationsWithRate(0.0, 29), checkpointCooldownUntil: null, pollCooldownUntil: null },
+        health: { pendingInvites: 0, invitations: invitationsWithRate(0.0, 29), checkpointCooldownUntil: null, pollCooldownUntil: null, acceptRateEnforced: true },
       }),
     );
     expect(d.verdict).toBe("allow");
@@ -1256,12 +1272,12 @@ describe("accept rate", () => {
       .slice(0, 3)
       .concat(base.slice(3).map((inv) => ({ ...inv, withdrawnAt: now - DAY_MS }))); // withdraw the 27 non-accepts
     const before = tPeek(
-      makeInput({ now, health: { pendingInvites: 0, invitations: base, checkpointCooldownUntil: null, pollCooldownUntil: null } }),
+      makeInput({ now, health: { pendingInvites: 0, invitations: base, checkpointCooldownUntil: null, pollCooldownUntil: null, acceptRateEnforced: true } }),
     );
     const after = tPeek(
       makeInput({
         now,
-        health: { pendingInvites: 0, invitations: withdrawnBacklogCleared, checkpointCooldownUntil: null, pollCooldownUntil: null },
+        health: { pendingInvites: 0, invitations: withdrawnBacklogCleared, checkpointCooldownUntil: null, pollCooldownUntil: null, acceptRateEnforced: true },
       }),
     );
     // Both must still halt: marking rows withdrawn (without deleting them

@@ -156,6 +156,7 @@ import schema from "./schema";
 import { localDateKey, zonedFields } from "./timezones";
 import { SENDING_SWEEP_AGE_MS } from "./sequence";
 import { evaluateSeatAlerts, expectedProxyCountryOf } from "./seats";
+import { ACCEPT_RATE_ENFORCED } from "./governor";
 import { ATTIO_BASE } from "./suppression";
 
 // ---------------------------------------------------------------------------
@@ -166,6 +167,13 @@ export const ALERTS_OUTBOX_SCAN_CAP = 200;
 export const ALERTS_ENROLLMENT_SCAN_CAP = 200;
 export const ALERTS_DAY_PLAN_SCAN_CAP = 5;
 export const ALERTS_SLOT_SCAN_CAP = 50;
+// 2026-10-19 A1: a poll on one seat that failed this many times in a row.
+export const POLL_FAILING_RUN = 3;
+// 2026-10-19 A1/A2: the sweep runs every 30 minutes and has no memory, so a
+// standing condition re-posts every pass (261 seat_disconnected posts so
+// far). The kinds below post at most once per row per 24h.
+export const ALERT_REPEAT_MS = 24 * 60 * 60 * 1000;
+export const ALERTS_RUN_SCAN_CAP = 3000;
 
 // ===========================================================================
 // B. THE CLOSED ALERT VOCABULARY
@@ -179,6 +187,8 @@ export const ALERT_KINDS = [
   "indeterminate",
   "ledger_unbalanced",
   "penalty",
+  "pending_invites_high",
+  "poll_failing",
   // 2026-10-08: the two prospect pings (a LinkedIn reply, an accepted
   // invite), the LinkedIn twin of the email positive-reply alert, and the
   // proxy-country hold on a real seat.
@@ -190,7 +200,10 @@ export const ALERT_KINDS = [
   "run_raised",
   "seat_blocked_uncertain",
   "seat_disconnected",
+  "seat_dormant",
   "seat_errored",
+  "seat_halt_unattended",
+  "seat_locked",
   "seat_proxy_mismatch",
   "two_seat_incident",
 ] as const;
@@ -209,7 +222,9 @@ export const ALERT_SEVERITY: Record<AlertKind, "page" | "notify" | "escalate"> =
   day_cap_early: "notify", // an anomaly worth same-day attention, not a halt
   indeterminate: "page", // a charged, uncertain send blocks the seat's one write lane
   ledger_unbalanced: "escalate", // a ledger-law violation surfaced by the daily report, not a live hazard
+  pending_invites_high: "notify", // seats.ts ALERT_META["alert:pending_invites_250"] = notify
   penalty: "notify", // informational: a penalty charge already happened
+  poll_failing: "page", // 2026-10-19 A1: detection is blind on that seat until fixed
   prospect_accepted: "notify", // good news: a prospect accepted an invite
   prospect_replied: "notify", // good news that needs a human answer, like the email positive reply
   ramp_step_passed: "notify", // a deliberate positive signal, not an incident
@@ -218,6 +233,9 @@ export const ALERT_SEVERITY: Record<AlertKind, "page" | "notify" | "escalate"> =
   run_raised: "notify", // the generic bucket for a raise() with no more specific kind
   seat_blocked_uncertain: "page", // the seat's one write lane is stuck until reconciled
   seat_disconnected: "page", // seats.ts ALERT_META["alert:seat_disconnected"] = page
+  seat_dormant: "notify", // seats.ts ALERT_META["alert:dormancy_day3"] = notify
+  seat_halt_unattended: "escalate", // seats.ts ALERT_META["alert:halt_unattended"] = escalate
+  seat_locked: "page", // seats.ts ALERT_META["alert:seat_locked"] = page
   seat_errored: "notify", // seats.ts ALERT_META["alert:seat_errored_proxy"] = notify
   seat_proxy_mismatch: "page", // seats.ts ALERT_META["alert:proxy_country_mismatch"] = page: a real seat's writes are held
   two_seat_incident: "page", // §9.5's all-seats halt: the highest urgency in the vocabulary
@@ -248,6 +266,8 @@ export type AlertFacts = {
   /** seat_proxy_mismatch: the seat's own expected country (lower-case;
    * per seat since 2026-10-08, "ae" for a seat with no setting). */
   expectedProxyCountry?: string;
+  /** accept_rate_collapse: overrides governor.ts ACCEPT_RATE_ENFORCED (tests). */
+  acceptRateEnforced?: boolean;
   // Free text a caller (raise()'s own `detail` argument, in particular) may
   // carry. renderAlert NEVER reads this field, for ANY kind, including the
   // "unknown kind" fallback below — it is exactly the field that might
@@ -291,6 +311,15 @@ export function renderAlert(kind: string, facts: AlertFacts): string {
     }
 
     case "accept_rate_collapse":
+      // 2026-10-19 S3: while ACCEPT_RATE_ENFORCED is off the engine only
+      // flags, so the text must not promise a halved cap or a halt.
+      if (!(facts.acceptRateEnforced ?? ACCEPT_RATE_ENFORCED)) {
+        return (
+          `:chart_with_downwards_trend: LinkedIn engine, seat \`${f(facts.seatName)}\`'s rolling 30-day ` +
+          `accept rate is \`${f(facts.pct)}\`% over \`${f(facts.n)}\` invitations, under the 20% floor. ` +
+          `Flag only: the engine is not halving or halting this seat (ACCEPT_RATE_ENFORCED is off until Luka decides).`
+        );
+      }
       // The PRD text itself reuses `<n>` for both the invitation
       // denominator and the halved daily cap — rendered verbatim, so both
       // spots read from the same `facts.n`.
@@ -319,6 +348,37 @@ export function renderAlert(kind: string, facts: AlertFacts): string {
         `\`${f(facts.expectedProxyCountry ?? "ae").toUpperCase()}\` again. ` +
         `<@${facts.owner ?? "Luka"}>: no VPN on this account; the operator fixes the proxy country ` +
         `(tools/linkedin/CLAUDE.md, "Proxy not in the seat's country"), or you reconnect from your normal network.`
+      );
+
+    // 2026-10-19 A1/A2: conditions that used to show only in control:status.
+    case "poll_failing":
+      return (
+        `:warning: LinkedIn engine, the \`${f(facts.code)}\` poll on seat \`${f(facts.seatName)}\` has failed ` +
+        `${POLL_FAILING_RUN} times in a row (last at \`${f(facts.time)}\`). Accepts, replies or pending ` +
+        `invites on this seat are not being seen. Check the poll's actionEvents errorType.`
+      );
+
+    case "seat_halt_unattended":
+      return (
+        `:hourglass: LinkedIn engine, seat \`${f(facts.seatName)}\` has been halted (\`${f(facts.code)}\`) ` +
+        `for more than a day with no release. <@${facts.owner ?? "Luka"}>: look, then \`control:release\` or leave it.`
+      );
+
+    case "seat_dormant":
+      return (
+        `:zzz: LinkedIn engine, seat \`${f(facts.seatName)}\` has made no LinkedIn write in \`${f(facts.n)}\` days.`
+      );
+
+    case "pending_invites_high":
+      return (
+        `:warning: LinkedIn engine, seat \`${f(facts.seatName)}\` has \`${f(facts.n)}\` pending invitations ` +
+        `(alarm 250, sending stops at 350).`
+      );
+
+    case "seat_locked":
+      return (
+        `:lock: LinkedIn engine, seat \`${f(facts.seatName)}\` reads as locked in Unipile at \`${f(facts.time)}\`. ` +
+        `<@${facts.owner ?? "Luka"}>: open LinkedIn on this account and check for a banner.`
       );
 
     case "ramp_step_passed":
@@ -687,6 +747,7 @@ export const MID_AFTERNOON_HOUR = 15;
 export type SeatDayCapFact = { seatId: string; timezone: string; capHitAt: number };
 export type StuckSendingFact = { id: string; seatId?: Id<"seats">; sendingAt: number };
 export type NeedsHumanFact = { id: string; table: "outbox" | "enrollments" };
+export type PollFailingFact = { seatId: string; type: string; lastAt: number };
 
 export type StandingFacts = {
   now: number;
@@ -694,9 +755,26 @@ export type StandingFacts = {
   dayCapHits: SeatDayCapFact[];
   stuckSendingOutbox: StuckSendingFact[];
   needsHumanRows: NeedsHumanFact[];
+  /** 2026-10-19 A1: polls whose last POLL_FAILING_RUN attempts all failed. */
+  pollFailures?: PollFailingFact[];
+  /** `${kind}:${rowId}` of every alert delivered in the last ALERT_REPEAT_MS. */
+  recentAlertKeys?: string[];
 };
 
 export type StandingCondition = { kind: AlertKind; rowId: string; detail: string };
+
+// 2026-10-19 A2: seat alerts evaluateSeatAlerts raised that only ever showed
+// in control:status. Each posts at most once per seat per ALERT_REPEAT_MS.
+const SEAT_ALERT_TO_KIND: Partial<Record<string, AlertKind>> = {
+  "alert:accept_rate_floor": "accept_rate_collapse",
+  "alert:halt_unattended": "seat_halt_unattended",
+  "alert:dormancy_day3": "seat_dormant",
+  "alert:checkpoint_outside_connect": "checkpoint_or_rate_signal",
+  "alert:send_halt_signal": "checkpoint_or_rate_signal",
+  "alert:pending_invites_250": "pending_invites_high",
+  "alert:seat_locked": "seat_locked",
+};
+const ONCE_A_DAY_KINDS: ReadonlySet<string> = new Set<string>([...Object.values(SEAT_ALERT_TO_KIND), "poll_failing"] as string[]);
 
 /** PURE. Evaluates the five standing conditions from already-fetched facts
  * — no ctx, no clock, no fetch (unit instruction F). */
@@ -714,6 +792,9 @@ export function standingAlerts(facts: StandingFacts): StandingCondition[] {
         out.push({ kind: "seat_errored", rowId: seat.seatId, detail: a.detail });
       } else if (a.id === "alert:proxy_country_mismatch") {
         out.push({ kind: "seat_proxy_mismatch", rowId: seat.seatId, detail: a.detail });
+      } else {
+        const kind = SEAT_ALERT_TO_KIND[a.id];
+        if (kind !== undefined) out.push({ kind, rowId: seat.seatId, detail: a.detail });
       }
     }
     if (seat.activeAttemptState === "uncertain") {
@@ -755,7 +836,23 @@ export function standingAlerts(facts: StandingFacts): StandingCondition[] {
     out.push({ kind: "row_needs_human", rowId: row.id, detail: `table=${row.table}` });
   }
 
-  return out;
+  // 2026-10-19 A1: a poll failing run after run on one seat (luka-main's
+  // invite poll failed 172 times over 11 days with nobody told).
+  for (const p of facts.pollFailures ?? []) {
+    out.push({ kind: "poll_failing", rowId: `${p.seatId}:${p.type}`, detail: `lastAt=${new Date(p.lastAt).toISOString()}` });
+  }
+
+  const recent = new Set(facts.recentAlertKeys ?? []);
+  return out.filter((c) => !(ONCE_A_DAY_KINDS.has(c.kind) && recent.has(`${c.kind}:${c.rowId}`)));
+}
+
+/** `alert:<kind>:<rowId>:<at>` (delivered runs carry no `#error` suffix) ->
+ * `<kind>:<rowId>`. rowId may itself contain ':'. */
+export function alertKeyOfRunId(runId: string): string | null {
+  if (!runId.startsWith("alert:") || runId.includes("#")) return null;
+  const rest = runId.slice("alert:".length);
+  const cut = rest.lastIndexOf(":");
+  return cut > 0 ? rest.slice(0, cut) : null;
 }
 
 /** A seat's cap is "hit" when its latest non-superseded day plan for
@@ -786,6 +883,8 @@ async function dayCapHitForSeat(ctx: QueryCtx, seat: Doc<"seats">, now: number):
 
 const stuckSendingReturns = v.object({ id: v.string(), seatId: v.optional(v.id("seats")), sendingAt: v.number() });
 const needsHumanReturns = v.object({ id: v.string(), table: v.union(v.literal("outbox"), v.literal("enrollments")) });
+const pollFailingReturns = v.object({ seatId: v.string(), type: v.string(), lastAt: v.number() });
+const POLL_TYPES_FOR_ALERTS = ["poll_invites", "poll_relations", "poll_messages"] as const;
 const dayCapHitReturns = v.object({ seatId: v.string(), timezone: v.string(), capHitAt: v.number() });
 
 export const loadStandingFacts = internalQuery({
@@ -795,6 +894,8 @@ export const loadStandingFacts = internalQuery({
     dayCapHits: v.array(dayCapHitReturns),
     stuckSendingOutbox: v.array(stuckSendingReturns),
     needsHumanRows: v.array(needsHumanReturns),
+    pollFailures: v.array(pollFailingReturns),
+    recentAlertKeys: v.array(v.string()),
   }),
   handler: async (ctx, args) => {
     const seats = await ctx.db.query("seats").withIndex("by_seatId").take(ALERTS_SEAT_SCAN_CAP);
@@ -827,14 +928,46 @@ export const loadStandingFacts = internalQuery({
       ...needsHumanEnrollments.map((r) => ({ id: String(r._id), table: "enrollments" as const })),
     ];
 
-    return { seats, dayCapHits, stuckSendingOutbox, needsHumanRows };
+    const pollFailures: PollFailingFact[] = [];
+    for (const seat of seats) {
+      for (const type of POLL_TYPES_FOR_ALERTS) {
+        const last = await ctx.db
+          .query("actionEvents")
+          .withIndex("by_seat_and_actionType_and_chargeAt", (q) => q.eq("seatId", seat._id).eq("actionType", type))
+          .order("desc")
+          .take(POLL_FAILING_RUN);
+        if (last.length === POLL_FAILING_RUN && last.every((e) => e.outcome === "failed")) {
+          pollFailures.push({ seatId: seat.seatId, type, lastAt: last[0].chargeAt });
+        }
+      }
+    }
+
+    const recentRuns = await ctx.db
+      .query("runs")
+      .withIndex("by_startedAt", (q) => q.gte("startedAt", args.now - ALERT_REPEAT_MS))
+      .take(ALERTS_RUN_SCAN_CAP);
+    const recentAlertKeys: string[] = [];
+    for (const r of recentRuns) {
+      if (r.kind !== ALERT_RUN_KIND || !r.applied) continue;
+      const key = alertKeyOfRunId(r.runId);
+      if (key !== null) recentAlertKeys.push(key);
+    }
+
+    return { seats, dayCapHits, stuckSendingOutbox, needsHumanRows, pollFailures, recentAlertKeys };
   },
 });
 
 const LOAD_STANDING_FACTS_REF = makeFunctionReference<
   "query",
   { now: number },
-  { seats: Doc<"seats">[]; dayCapHits: SeatDayCapFact[]; stuckSendingOutbox: StuckSendingFact[]; needsHumanRows: NeedsHumanFact[] }
+  {
+    seats: Doc<"seats">[];
+    dayCapHits: SeatDayCapFact[];
+    stuckSendingOutbox: StuckSendingFact[];
+    needsHumanRows: NeedsHumanFact[];
+    pollFailures: PollFailingFact[];
+    recentAlertKeys: string[];
+  }
 >("alerts:loadStandingFacts");
 
 /** Reads through loadStandingFacts, renders, posts once per condition, and
@@ -887,6 +1020,18 @@ export async function runStandingAlertsSweep(ctx: ActionCtx, now: number): Promi
       owner: ownerDisplay(seat?.owner),
       proxyCountry: seat?.proxyCountry,
       expectedProxyCountry: seat ? expectedProxyCountryOf(seat) : undefined,
+      // 2026-10-19 A1/A2 facts for the seat-alert texts.
+      code: c.kind === "poll_failing" ? c.rowId.slice(c.rowId.indexOf(":") + 1) : seat?.haltedReason,
+      checkpointType: seat?.haltedReason,
+      pct: c.kind === "accept_rate_collapse" && seat ? Math.round(seat.acceptRate30d * 100) : undefined,
+      n:
+        c.kind === "accept_rate_collapse"
+          ? seat?.acceptDenominator30d
+          : c.kind === "pending_invites_high"
+            ? seat?.pendingInvites
+            : c.kind === "seat_dormant"
+              ? Number(c.detail.replace(/^.*=/, ""))
+              : undefined,
     });
     const result = await postAndRecord(ctx, text, record);
     if (result.status === 429) rateLimited = result;

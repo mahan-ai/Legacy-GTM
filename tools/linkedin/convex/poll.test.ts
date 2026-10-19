@@ -425,6 +425,24 @@ describe("2. applyInvitations", () => {
     return d.eventId;
   }
 
+  test("2026-10-19 S3: an invitations poll refreshes the seat's 30-day accept rate from observedInvitations", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { acceptRate30d: 0, acceptDenominator30d: 0 });
+    for (let i = 0; i < 30; i++) {
+      await seedObservedInvitation(t, seatId, {
+        invitedUserId: `member-${i}`,
+        sentAt: FIXED_NOW - 10 * DAY,
+        ...(i < 3 ? { acceptConfirmedAt: FIXED_NOW - 9 * DAY, resolution: "accepted", resolvedAt: FIXED_NOW - 9 * DAY } : {}),
+      });
+    }
+    await seedObservedInvitation(t, seatId, { invitedUserId: "member-old", sentAt: FIXED_NOW - 40 * DAY }); // outside 30 days
+    const eventId = await decideAndGetEventId(t, seatId, FIXED_NOW);
+    await t.mutation(internal.poll.applyInvitations, { seatId, eventId, items: [], cursor: null, coverage: "partial", now: FIXED_NOW });
+    const seat = await getSeat(t, seatId);
+    expect(seat?.acceptDenominator30d).toBe(30);
+    expect(seat?.acceptRate30d).toBeCloseTo(0.1);
+  });
+
   test("re-running the SAME invitation poll writes zero new rows; firstSeenAt is byte-identical", async () => {
     const t = newT();
     const seatId = await seedSeat(t);
@@ -1461,6 +1479,129 @@ describe("3. run()", () => {
     expect(scheduled.filter((r) => r.name === "alerts:sweepStandingAlerts")).toHaveLength(0);
   });
 
+  test("2026-10-19 S1: a sent invitation with invited_user_id null is skipped, the rest of the page still lands", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const invite = (id: string, userId: string | null) => ({
+      object: "InvitationSent",
+      id,
+      date: "Sent today",
+      parsed_datetime: iso(FIXED_NOW - HOUR),
+      invitation_text: null,
+      invited_user: "Someone",
+      invited_user_id: userId,
+      invited_user_public_id: `pub-${id}`,
+    });
+    const fake = new FakeUnipile({
+      "invites_null_id.json": {
+        status: 200,
+        headers: {},
+        body: page([invite("inv-1", "member-1"), invite("inv-2", null), invite("inv-3", "member-3")]),
+        _source: "synthetic",
+      },
+      "relations_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      "chats_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+    });
+    fake.on("GET", "/users/invite/sent", "invites_null_id.json");
+    fake.on("GET", "/users/relations", "relations_empty.json");
+    fake.on("GET", "/chats?", "chats_empty.json");
+    vi.stubGlobal("fetch", fake.fetch);
+
+    await t.action(internal.poll.run, { now: FIXED_NOW, skipReconcile: true });
+
+    const observed = await countRows(t, "observedInvitations");
+    expect(observed.map((r) => r.invitedUserId).sort()).toEqual(["member-1", "member-3"]);
+    const events = (await countRows(t, "actionEvents")).filter((e) => e.actionType === "poll_invites");
+    expect(events.map((e) => e.outcome)).toEqual(["sent"]);
+    const seat = await getSeat(t, seatId);
+    expect(seat?.pendingInvites).toBe(2);
+  });
+
+  test("2026-10-19 D3/D5: a prospect who writes before m1 (no chatId yet) is joined by the chat's attendee provider id and stops the sequence", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    // 501 newer-indexed rows on the same seat: the old chatId scan (500 rows
+    // off by_seat_and_nextDueAt) is not what finds the prospect.
+    await t.run(async (ctx) => {
+      for (let i = 0; i < 501; i++) {
+        await ctx.db.insert("enrollments", enrollmentDoc(seatId, { enrollmentId: `camp-1#filler-${i}`, personId: `filler-${i}`, nextDueAt: 1 }));
+      }
+    });
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      enrollmentId: "camp-1#person-d3",
+      personId: "person-d3",
+      state: "invite_sent",
+      providerId: "ACoAA-prospect-d3",
+      orderAcceptedAt: FIXED_NOW - 5 * DAY,
+    });
+    await t.run((ctx) =>
+      ctx.db.insert("actionEvents", {
+        seatId,
+        actionType: "invite",
+        reservedAt: FIXED_NOW - 4 * DAY,
+        chargeAt: FIXED_NOW - 4 * DAY,
+        chargeBasis: "begin_send",
+        source: "machine",
+        cost: 1,
+        outcome: "sent",
+        actionKey: "camp-1#person-d3#invite",
+        fence: 1,
+        targetProviderId: "ACoAA-prospect-d3",
+      } as any),
+    );
+    const chat = {
+      object: "Chat",
+      id: "chat-d3",
+      account_id: "acc-1",
+      account_type: "LINKEDIN",
+      provider_id: "p",
+      attendee_provider_id: "ACoAA-prospect-d3",
+      timestamp: iso(FIXED_NOW - 10 * MIN),
+      type: 0,
+      folder: [],
+      name: null,
+      muted_until: null,
+      unread: 1,
+      unread_count: 1,
+      archived: 0,
+      read_only: 0,
+      pinned: 0,
+    };
+    const msg = {
+      object: "Message",
+      id: "msg-d3",
+      chat_id: "chat-d3",
+      account_id: "acc-1",
+      is_sender: 0,
+      message_type: "MESSAGE",
+      text: "saw your invite, what is this about?",
+      timestamp: iso(FIXED_NOW - 10 * MIN),
+      seen: 0,
+      delivered: 1,
+      hidden: 0,
+      deleted: 0,
+      edited: 0,
+      is_event: 0,
+    };
+    const fake = new FakeUnipile({
+      "invites_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      "relations_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      "chats.json": { status: 200, headers: {}, body: page([chat]), _source: "synthetic" },
+      "msgs.json": { status: 200, headers: {}, body: page([msg]), _source: "synthetic" },
+    });
+    fake.on("GET", "/users/invite/sent", "invites_empty.json");
+    fake.on("GET", "/users/relations", "relations_empty.json");
+    fake.on("GET", "/chats?", "chats.json");
+    fake.on("GET", "/chats/chat-d3/messages", "msgs.json");
+    vi.stubGlobal("fetch", fake.fetch);
+
+    await t.action(internal.poll.run, { now: FIXED_NOW, skipReconcile: true });
+
+    const enrollment = await getEnrollment(t, enrollmentId);
+    expect(enrollment?.state).toBe("replied");
+    expect(enrollment?.replyMessageId).toBe("msg-d3");
+  });
+
   test("the run report balances on every stage", async () => {
     const t = newT();
     await seedSeat(t);
@@ -1578,6 +1719,49 @@ describe("3. run()", () => {
 
     const seat = await getSeat(t, seatId);
     expect(seat?.pollState.poll_messages?.coverage).toBe("full");
+    expect(seat?.pollState.poll_messages?.lastCompletedAt).toBe(FIXED_NOW);
+  });
+
+  test("2026-10-19 D1: a seat's first messages poll reads from now - 14 days, and hitting the chat page cap still advances the mark", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const chat = {
+      object: "Chat",
+      id: "chat-x",
+      account_id: "acc-1",
+      account_type: "LINKEDIN",
+      provider_id: "p",
+      attendee_provider_id: "member-x",
+      timestamp: iso(FIXED_NOW),
+      type: 0,
+      folder: [],
+      name: null,
+      muted_until: null,
+      unread: 0,
+      unread_count: 0,
+      archived: 0,
+      read_only: 0,
+      pinned: 0,
+    };
+    const fake = new FakeUnipile({
+      "invites_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      "relations_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      // Every page carries a cursor: the walk always ends on the page cap.
+      "chats_endless.json": { status: 200, headers: {}, body: page([chat], "more"), _source: "synthetic" },
+      "messages_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+    });
+    fake.on("GET", "/users/invite/sent", "invites_empty.json");
+    fake.on("GET", "/users/relations", "relations_empty.json");
+    fake.on("GET", "/chats?", "chats_endless.json");
+    fake.on("GET", "/chats/chat-x/messages", "messages_empty.json");
+    vi.stubGlobal("fetch", fake.fetch);
+
+    await t.action(internal.poll.run, { now: FIXED_NOW, skipReconcile: true });
+
+    const firstChats = fake.calls.find((c) => c.url.includes("/chats?"));
+    expect(decodeURIComponent(firstChats!.url)).toContain(`after=${iso(FIXED_NOW - 14 * DAY)}`);
+    const seat = await getSeat(t, seatId);
+    expect(seat?.pollState.poll_messages?.coverage).toBe("partial");
     expect(seat?.pollState.poll_messages?.lastCompletedAt).toBe(FIXED_NOW);
   });
 

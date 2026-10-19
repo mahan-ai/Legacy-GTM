@@ -188,7 +188,8 @@ function definitionFromCampaign(campaign: Doc<"campaigns">): SequenceDefinition 
     variant: campaign.variant,
     seat: campaign.seatId as unknown as string,
     request: { maxChars: 300 },
-    accept: { windowDays: 4, withdrawAfterDays: 21, lateAcceptResumes: false },
+    // PRD 12 §5.2's accept block, same as tick.ts (2026-10-19 S2).
+    accept: { windowDays: 7, withdrawAfterDays: 21, lateAcceptResumes: true },
     // Each m-step waits the PREVIOUS step's delayAfterDays (2026-10-09; see
     // sequence.ts `messageStepsFromCampaignSteps`).
     steps: messageStepsFromCampaignSteps(campaign.steps),

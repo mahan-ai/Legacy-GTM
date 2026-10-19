@@ -1484,6 +1484,18 @@ describe("4. the Attio mirror repair (second-pass G4/G9)", () => {
     expect(capped.scheduled).toBe(RECONCILE_MIRROR_CAP);
     expect(capped.candidates).toEqual([oldest]);
   });
+
+  test("2026-10-19 A3: an older poll actionEvent in the window never takes the one repair slot from a send", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedActionEvent(t, seatId, { outcome: "sent", actionType: "poll_invites", actionKey: undefined, chargeAt: FIXED_NOW - 58 * MIN });
+    await seedActionEvent(t, seatId, { outcome: "sent", actionType: "profile_view", chargeAt: FIXED_NOW - 57 * MIN });
+    const invite = await seedActionEvent(t, seatId, { outcome: "sent", actionKey: "camp-1#p9#invite", chargeAt: FIXED_NOW - 40 * MIN });
+
+    const r = await t.mutation(REPAIR_MIRRORS_REF, { now: FIXED_NOW, horizonMs: HORIZON, cap: RECONCILE_MIRROR_CAP, schedule: true });
+    expect(r.candidates).toEqual([invite]);
+    expect(r.scheduled).toBe(1);
+  });
 });
 
 // ===========================================================================

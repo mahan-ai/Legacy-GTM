@@ -478,7 +478,7 @@ export function drawDayPlan(input: {
 
   const rng = makeRng(seed);
 
-  // (2) the drawn cap: 80 to 100% of dayMax, floored, floor 1. This draw is
+  // (2) the drawn cap: 80 to 100% of dayMax, rounded, floor 1. This draw is
   // invite-specific (PRD §2.3's "daily quota randomisation" row and the
   // cold-seat ramp are both about invites; message and profile_view use
   // their configured dayMax directly, with no draw of their own — see
@@ -490,7 +490,9 @@ export function drawDayPlan(input: {
   if (seat.caps.invite.dayMax === 0) {
     return emptyPlan({ seat, localDate, seed, drawnAt, drawnCap: 0 });
   }
-  const drawnCap = Math.max(1, Math.floor((seat.caps.invite.dayMax * pct) / 100));
+  // Rounded to nearest, not floored (2026-10-19 C4): floored, 6 x 80-100%
+  // gave 6 only 1 day in 21 and averaged 81% of the planner's number.
+  const drawnCap = Math.max(1, Math.round((seat.caps.invite.dayMax * pct) / 100));
 
   // (3) the base intersection: seat zone/date/sanity/activeDays/holidays x
   // recipient zone x campaign window. An empty result is a real answer,
