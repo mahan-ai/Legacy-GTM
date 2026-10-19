@@ -39,7 +39,10 @@ Rules (they win over any tier in the prompt):
   seat. '-luka-' sends from Luka's LinkedIn: the rules above as written. '-mahan-' sends from
   Mahan's LinkedIn, so the hook speaks as Mahan: 'our podcast', never 'my podcast' and never
   'the podcast my cofounder Luka hosts' (Mahan's first message already says "my cofounder
-  Luka"), and never Luka's own story.
+  Luka"), and never Luka's own story. '-filip-' sends from Filip's LinkedIn (sales lane
+  only), so the hook speaks as Filip: never 'my podcast', never 'my cofounder', never Luka's
+  or Mahan's story, and the provenance is always online (googling, linkedin, an article),
+  never a local one like 'driving through' or 'here in <city>'.
 
 The judge's own rules, on top of the block above:
 - No discovery verbs (human-copy).

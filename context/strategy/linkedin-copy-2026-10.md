@@ -1,6 +1,6 @@
 # LinkedIn copy · Oct 2026 · APPROVED
 
-Shorter LinkedIn rewrite of the approved October email copy (`campaign-copy-2026-10.md`). Luka approved all 12 sections on 2026-10-08 ("other than that its live"). This is `copy_doc.LINKEDIN_COPY_DOC`; `linkedin-sequences-2026-09-16.md` is kept as history only.
+Shorter LinkedIn rewrite of the approved October email copy (`campaign-copy-2026-10.md`). Luka approved all 12 sections on 2026-10-08 ("other than that its live"), and the 13th, `li/sales/L4/filip/no-note`, on 2026-10-19. This is `copy_doc.LINKEDIN_COPY_DOC`; `linkedin-sequences-2026-09-16.md` is kept as history only.
 Every lane: message 1 after they accept, one follow-up 3 days later, no sign-off. `{{outreach_hook}}` is the one personalized line; word counts below exclude it and `{{first_name}}`.
 The 50/50 note test: each lane and sender has a `/no-note` section (blank connection request) and a `/note` section (a short note). The two differ only in the request. Each section is its own Campaigns-tab row and its own engine campaign, with the same Share %, so the planner splits people evenly and each person gets exactly one request (`tools/planner/docs/channel-split.md`, "The 50/50 note test").
 Each `## ` heading is the join key: the Campaigns-tab row name, the engine campaign name and this heading are the same string.
@@ -476,6 +476,55 @@ Want me to send a short video of it booking a tour?
 Want to start with two or three listings?
 ```
 - chars: 213 | words: 39
+- variables: first_name
+
+---
+
+## li/sales/L4/filip/no-note
+
+**Lane:** sales · **Sender:** Filip (filip-main, free LinkedIn, so no note) · **Targets:** L4 C-suite, L3 Head of leasing / Head of operations
+
+**Ask:** A short video of it booking a tour, then a free 30-day start on two or three listings.
+
+**Approved:** yes
+**Approved by:** Luka, 2026-10-19
+
+**Request**
+```
+(blank, no note, plain connection request)
+```
+- chars: 0 | words: 0
+- variables: none
+
+**Message 1**
+```
+{{first_name}},
+
+{{outreach_hook}}
+
+When a renter calls about one of your listings at night and nobody picks up, they move on to the next one, and your unit sits a little longer.
+
+Carroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.
+
+For 30 days, free, we'll set up one like it that answers every call and books the tour on your calendar. Anything it can't answer goes to your team.
+
+Want me to send a short video of it booking a tour?
+```
+- chars: 488 | words: 88 (fixed copy; the hook adds 30 to 45 words)
+- variables: first_name, outreach_hook
+
+**Message 2 (+3 days)**
+```
+{{first_name}}, one more thing on the free 30 days. It takes about an hour on your side.
+
+At Nairon we start leasing teams by:
+- going live 48 hours after you say yes
+- answering every call on up to 10 listings, once you swap the number and share your tour calendar
+- sending anything it can't answer to your team, and you see every conversation
+
+Want to start with two or three listings?
+```
+- chars: 388 | words: 71
 - variables: first_name
 
 ---
