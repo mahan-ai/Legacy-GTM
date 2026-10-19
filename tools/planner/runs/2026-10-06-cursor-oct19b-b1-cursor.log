@@ -157,3 +157,53 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-19T18:10:51Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19b-b1-c2-input.json --label cursor-oct19b-b1-c2 --cap-usd 0.70 --apply   [2026-10-19T18:10:51Z]
+[contact] WARNING: findymail did not answer 4 lookup(s) (4 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 7  passed 7  stopped 0  BALANCED
+recheck  arrived 1  passed 1  stopped 0  BALANCED
+convention  arrived 6  passed 2  stopped 4  BALANCED
+finders  arrived 4  passed 0  stopped 4  BALANCED
+verify  arrived 2  passed 2  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 7  passed 2  stopped 5  BALANCED
+write  arrived 7  passed 7  stopped 0  BALANCED
+queue  arrived 2  passed 2  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  df4eba85-c1bc-4fdc-8b51-2d8fbad5c986
+  convention:not_verified  (3)  caa6c31e-7b45-4ada-b750-61d139fbfe6e, b029c0ec-76f8-4770-b729-750de98da43e, ae4a0390-579c-4a06-a635-983895834967
+-- finders stopped, by reason --
+  finder:not_found  (4)  df4eba85-c1bc-4fdc-8b51-2d8fbad5c986, caa6c31e-7b45-4ada-b750-61d139fbfe6e, b029c0ec-76f8-4770-b729-750de98da43e, ae4a0390-579c-4a06-a635-983895834967
+-- outcome stopped, by reason --
+  contact:not_found  (4)  caa6c31e-7b45-4ada-b750-61d139fbfe6e, df4eba85-c1bc-4fdc-8b51-2d8fbad5c986, b029c0ec-76f8-4770-b729-750de98da43e, ae4a0390-579c-4a06-a635-983895834967
+  contact:email_taken  (1)  cbb958e1-a07f-4106-8af7-cce486c3d66e
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b1-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b1-r2 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b1-listings-facts.json --facts tools/finder/runs/2026-10-19-cursor-oct19b-b1-presence-presence-facts.json   [2026-10-19T18:14:04Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 25  stopped 0  BALANCED
+fill  arrived 102  passed 26  stopped 76  BALANCED
+route  arrived 26  passed 26  stopped 0  BALANCED
+research  arrived 13  passed 0  stopped 13  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:contacted_recently  (25)  01c48775-425e-4173-b976-f06b024b82fd, 3b1f49dd-e74b-4e0f-a241-47b5266ab8f5, a602ee6e-2394-48ac-88d2-275645ffad17, 91cb08a9-88c4-4dac-bd0d-feeff83ab5c6, 93b8ab85-56d6-4d79-9192-21f9b6f73c49
+  fill:level_taken  (21)  ccb64014-fe93-4668-a6e0-18a324a896ea, ee3ec1d5-6b3f-4a15-ad96-f39d4eba7c9e, 3d9adedc-0fed-499d-b988-3b8246785d7a, 4944c69f-1cb1-41a5-b485-34c2ede789d5, 677ebc55-db0a-438d-8512-848f3e222bc1
+  fill:lookup_failed  (23)  1466d187-2034-4c3e-a478-52897e8383bf, cbb958e1-a07f-4106-8af7-cce486c3d66e, 577c462d-c692-43b3-a837-bb61975249d3, d44145e5-4f98-4688-b933-6353efa8d339, 55dca630-ece0-4077-a965-ebc8e4c64fe6
+  fill:no_persona  (4)  278b8268-1b41-41bf-ba8f-c7599386b76a, bf511620-17a9-4db6-9621-7d2c13816cc7, edbab2f2-55c0-436e-82c5-4376756f7c4c, efc184c7-826e-4410-98e9-7741c532808c
+  fill:left_company  (2)  99301264-8cdd-4bcb-a47f-dac11359aecf, 67aa5809-0bd1-433f-9171-c2fefb23131d
+  fill:replied  (1)  a59df8e3-f08e-47c6-a8cc-06670e899b9a
+-- research stopped, by reason --
+  research:hook_pending  (13)  3808222d-7473-42ba-a207-a27205f31a0c, 6502421e-1e87-48b9-8f6b-1d6432bc43e2, a699a5d8-6cdd-4295-8ced-b97ee0206367, aacf52e0-42e1-4178-a4d3-a827a837ee13, 4f75a2dc-bc3a-4da5-9991-b5483bce4401
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b1-r2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b1-r2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b1-r2-presence-needed.json (13 to read)
+picks by channel: Email 18, LinkedIn 8
+accounts by size: 11-50 25
+applied: False
+attio writes skipped: 0
+[exit 0]
