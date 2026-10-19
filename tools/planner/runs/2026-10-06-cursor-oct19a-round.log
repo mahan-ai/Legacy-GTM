@@ -497,3 +497,7 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-19T15:45:16Z] b3: launched hooks-judge (pid 82369, attempt 1)
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T15:45:16Z]
+batch_log: 62 rows (57 batches, 11 days, 1 kept from the tab) written to Batches!A1:Y63
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T15:45:26Z]
+[2026-10-19T15:45:26Z] wave 7: 2 jobs, 2 prompts
