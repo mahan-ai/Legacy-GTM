@@ -1,0 +1,582 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-19-cursor-oct19b-b1-openers",
+ "label": "cursor-oct19b-b1-openers",
+ "started": "2026-10-19T18:30:44Z",
+ "today": "2026-10-19",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct19b-b1-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-19-cursor-oct19b-b1-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "01bd370f-59d2-4158-a2f0-f67385d51994": {
+   "record_id": "01bd370f-59d2-4158-a2f0-f67385d51994",
+   "account_id": "d14bd4b3-ed58-4c6e-82bb-e4c941ac7ab6",
+   "first_name": "Christian",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "goodlifemgmt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "849 22nd St Unit 3",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d14bd4b3-ed58-4c6e-82bb-e4c941ac7ab6",
+     "domain": "goodlifemgmt.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; goodlifepm.appfolio.com/listings showed 64 residential rentals on 2026-10-19. The oldest Zillow Listed-for-rent date that matched a feed address and rent was 849 22nd St Unit 3 on 10/6/2026 (13 days). 4041 Highland Ave matched the feed at $1,595 and was listed 10/7/2026 (12 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d14bd4b3-ed58-4c6e-82bb-e4c941ac7ab6",
+     "domain": "goodlifemgmt.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "849 22nd St Unit 3",
+     "source_url": "https://www.zillow.com/homes/849-22nd-Street-San-Diego,-CA-92102_rb/",
+     "evidence": "On the Good Life AppFolio feed today as 849 22nd St - Unit 3, San Diego, CA 92102, studio, rent $2,050. Zillow resolves to that unit in San Diego and the latest Listed for rent row is 10/6/2026 at $2,050. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "6",
+    "7",
+    "10",
+    "12",
+    "13",
+    "19",
+    "22",
+    "64",
+    "050",
+    "595",
+    "849",
+    "2026",
+    "4041",
+    "92102"
+   ],
+   "body": ""
+  },
+  "ed6b28a7-af6f-4c21-8da0-d54a3b9ac7f5": {
+   "record_id": "ed6b28a7-af6f-4c21-8da0-d54a3b9ac7f5",
+   "account_id": "c4f84286-e833-4812-b9f4-6a67eb583f81",
+   "first_name": "Christal",
+   "job_title": "In-house Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "tandcmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "8217 Bell Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c4f84286-e833-4812-b9f4-6a67eb583f81",
+     "domain": "tandcmanagement.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow for 8217 Bell Ave SE, Albuquerque, NM 87108 shows Listed for rent on 2026-10-02 at $850, which is 17 days before 2026-10-19, under the 30-day floor. The same house is on https://tcmanagement.appfolio.com/listings today at $850."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c4f84286-e833-4812-b9f4-6a67eb583f81",
+     "domain": "tandcmanagement.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "8217 Bell Ave",
+     "source_url": "https://www.zillow.com/homes/8217-Bell-Ave-Albuquerque,-NM-87108_rb/",
+     "evidence": "Address and $850 rent match T&C Management's AppFolio feed (database tcmanagement), seen today. ShowMeTheRent and Rentler name the contact T & C Management, LLC. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "02",
+    "10",
+    "17",
+    "19",
+    "30",
+    "850",
+    "2026",
+    "8217",
+    "87108"
+   ],
+   "body": ""
+  },
+  "c56d5f21-97fc-49af-876b-8779f111a10a": {
+   "record_id": "c56d5f21-97fc-49af-876b-8779f111a10a",
+   "account_id": "c2761025-6dd5-4b8f-93df-60e4f8c126f2",
+   "first_name": "Cheyanne",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "m2regroup.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Abney Lake",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c2761025-6dd5-4b8f-93df-60e4f8c126f2",
+     "domain": "m2regroup.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; m2regroup.com/managed-properties.html lists 16 apartment and townhome communities, with RentCafe floor-plan links. Abney Lake's own page is offering the one-bedroom at $799 and a first-month-free special as of 2026-10-19. No per-unit listed date is published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c2761025-6dd5-4b8f-93df-60e4f8c126f2",
+     "domain": "m2regroup.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 1-bed at Abney Lake",
+     "source_url": "https://www.m2regroup.com/properties/abney-lake",
+     "evidence": "M2 Property Group's managed-properties page links to Abney Lake, and the community page on m2regroup.com advertises one-bedroom apartments at $799 with the first month free, plus a move-in-by-October-31 half-off special on select one- and two-bedroom garden homes. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "10",
+    "16",
+    "19",
+    "31",
+    "799",
+    "2026"
+   ],
+   "body": ""
+  },
+  "b079d3ac-ea7a-446e-87b2-2ceecfaa6989": {
+   "record_id": "b079d3ac-ea7a-446e-87b2-2ceecfaa6989",
+   "account_id": "e2091f90-9ecf-414d-84cf-7c8ecb32c03e",
+   "first_name": "Max",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "threaltyinc.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "4348 Crittenden Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e2091f90-9ecf-414d-84cf-7c8ecb32c03e",
+     "domain": "threaltyinc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; The Tenant Turner JSON had 117 listings on 2026-10-19. Among those activated under 70 days, 4348 Crittenden Ave is the oldest, and Zillow's latest Listed for rent row is 8/20/2026, 60 days before 2026-10-19. The next older feed dates are 8/10/2026 (70 days) at 415 North Walcott Street."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e2091f90-9ecf-414d-84cf-7c8ecb32c03e",
+     "domain": "threaltyinc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "4348 Crittenden Ave",
+     "source_url": "https://www.zillow.com/homes/4348-Crittenden-Ave-Indianapolis,-IN-46205_rb/",
+     "evidence": "T&H's Tenant Turner feed (customer 16614, embedded on the Available Homes page) lists 4348 Crittenden Avenue, Indianapolis, IN 46205, activated 8/20/2026, rent $900, titled Meridian Kessler 1-Bedroom Cozy Duplex. The Zillow rental page is that Indianapolis address, uses the same description, and the latest Listed for rent row is 8/20/2026, with later price changes to $900. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "e2091f90-9ecf-414d-84cf-7c8ecb32c03e",
+     "domain": "threaltyinc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_days",
+     "value": "60",
+     "source_url": "https://www.zillow.com/homes/4348-Crittenden-Ave-Indianapolis,-IN-46205_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-19 minus listed 2026-08-20"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "8",
+    "08",
+    "10",
+    "19",
+    "20",
+    "60",
+    "70",
+    "117",
+    "415",
+    "900",
+    "2026",
+    "4348",
+    "16614",
+    "46205"
+   ],
+   "body": ""
+  },
+  "fcd233e2-d759-48be-aa4e-429f66d25a38": {
+   "record_id": "fcd233e2-d759-48be-aa4e-429f66d25a38",
+   "account_id": "7e151505-afdf-4748-8c7f-c02b19c7d164",
+   "first_name": "Erin",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "portpropmgt.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Apartment 7 at 105 Forest Avenue",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "7e151505-afdf-4748-8c7f-c02b19c7d164",
+     "domain": "portpropmgt.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Port Property is an apartment operator in Portland, South Portland, and Biddeford. The Maine apartments page linked 90 unit URLs today, including Apartment 7 at 105 Forest Avenue. Apartment communities, so no per-unit days were used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "7e151505-afdf-4748-8c7f-c02b19c7d164",
+     "domain": "portpropmgt.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "Apartment 7 at 105 Forest Avenue",
+     "source_url": "https://www.portproperty.com/view-all-rentals/105-forest-avenue/105-forest-avenue-apartment-7/",
+     "evidence": "portpropmgt.com redirects to portproperty.com. Port Property's Maine apartments index links this unit, and the unit page lists Apartment 7 at 105 Forest Ave, Portland, ME 04101, one bedroom, $1,700, available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "7",
+    "90",
+    "105",
+    "700",
+    "04101"
+   ],
+   "body": ""
+  },
+  "bf7ff016-2372-47f0-a31c-8e36a7fc14c8": {
+   "record_id": "bf7ff016-2372-47f0-a31c-8e36a7fc14c8",
+   "account_id": "affe17fc-a429-4b67-b7c7-03e8f5ac2347",
+   "first_name": "Martin",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "greenpropertymgt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "28 Gold Ave SW Apt 03",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "affe17fc-a429-4b67-b7c7-03e8f5ac2347",
+     "domain": "greenpropertymgt.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Zillow price history for 28 Gold Ave SW APT 3, Grand Rapids, MI 49504 shows the latest Listed for rent on 8/18/2026 at $1,100, then price changes through 10/10/2026 to $999; 2026-10-19 minus 2026-08-18 is 62 days. That unit is still on greenproperty11.appfolio.com/listings today. Older dated listings (323 Prospect Ave NE Apt 05 listed 7/24/2026, 1016 Fremont Ave NW Unit 2 listed 6/7/2026, 751 Clancy Ave NE Unit 1 listed 6/11/2026, 450 Abbey Mill Dr SE listed 7/7/2026) are 70+ days and were not used. Newer ones (2869 Knapp St NE Ste C listed 9/9/2026, 40 days) are younger."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "affe17fc-a429-4b67-b7c7-03e8f5ac2347",
+     "domain": "greenpropertymgt.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "28 Gold Ave SW Apt 03",
+     "source_url": "https://www.zillow.com/homes/28-Gold-Ave-SW-3-Grand-Rapids,-MI-49504_rb/",
+     "evidence": "Same unit, $999 rent, 1 bed/1 bath, 400 sq ft, available 11/1/26, and the same description (including www.livegreenlocal.com) as the live card on greenproperty11.appfolio.com, which livegreenlocal.com embeds. greenpropertymgt.com redirects to that site. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "affe17fc-a429-4b67-b7c7-03e8f5ac2347",
+     "domain": "greenpropertymgt.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_days",
+     "value": "62",
+     "source_url": "https://www.zillow.com/homes/28-Gold-Ave-SW-3-Grand-Rapids,-MI-49504_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-19 minus listed 2026-08-18"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "6",
+    "7",
+    "8",
+    "9",
+    "03",
+    "05",
+    "08",
+    "10",
+    "11",
+    "18",
+    "19",
+    "24",
+    "26",
+    "28",
+    "40",
+    "62",
+    "70",
+    "100",
+    "323",
+    "400",
+    "450",
+    "751",
+    "999",
+    "1016",
+    "2026",
+    "2869",
+    "49504"
+   ],
+   "body": ""
+  },
+  "3207ca35-254f-4481-b1ee-14202e552792": {
+   "record_id": "3207ca35-254f-4481-b1ee-14202e552792",
+   "account_id": "e2091f90-9ecf-414d-84cf-7c8ecb32c03e",
+   "first_name": "Scott",
+   "job_title": "President & Chief Operating Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "threaltyinc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "4348 Crittenden Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e2091f90-9ecf-414d-84cf-7c8ecb32c03e",
+     "domain": "threaltyinc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; The Tenant Turner JSON had 117 listings on 2026-10-19. Among those activated under 70 days, 4348 Crittenden Ave is the oldest, and Zillow's latest Listed for rent row is 8/20/2026, 60 days before 2026-10-19. The next older feed dates are 8/10/2026 (70 days) at 415 North Walcott Street."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e2091f90-9ecf-414d-84cf-7c8ecb32c03e",
+     "domain": "threaltyinc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "4348 Crittenden Ave",
+     "source_url": "https://www.zillow.com/homes/4348-Crittenden-Ave-Indianapolis,-IN-46205_rb/",
+     "evidence": "T&H's Tenant Turner feed (customer 16614, embedded on the Available Homes page) lists 4348 Crittenden Avenue, Indianapolis, IN 46205, activated 8/20/2026, rent $900, titled Meridian Kessler 1-Bedroom Cozy Duplex. The Zillow rental page is that Indianapolis address, uses the same description, and the latest Listed for rent row is 8/20/2026, with later price changes to $900. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "e2091f90-9ecf-414d-84cf-7c8ecb32c03e",
+     "domain": "threaltyinc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_days",
+     "value": "60",
+     "source_url": "https://www.zillow.com/homes/4348-Crittenden-Ave-Indianapolis,-IN-46205_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-19 minus listed 2026-08-20"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "8",
+    "08",
+    "10",
+    "19",
+    "20",
+    "60",
+    "70",
+    "117",
+    "415",
+    "900",
+    "2026",
+    "4348",
+    "16614",
+    "46205"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "01bd370f-59d2-4158-a2f0-f67385d51994",
+    "ed6b28a7-af6f-4c21-8da0-d54a3b9ac7f5",
+    "c56d5f21-97fc-49af-876b-8779f111a10a",
+    "b079d3ac-ea7a-446e-87b2-2ceecfaa6989",
+    "fcd233e2-d759-48be-aa4e-429f66d25a38",
+    "bf7ff016-2372-47f0-a31c-8e36a7fc14c8",
+    "3207ca35-254f-4481-b1ee-14202e552792"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "e305ffb2-1159-4fa2-9d33-bf2b14b45b05",
+   "reason": "openers:not_sales",
+   "detail": "row 2 (threaltyinc.com): lane content"
+  },
+  {
+   "id": "3808222d-7473-42ba-a207-a27205f31a0c",
+   "reason": "openers:not_email",
+   "detail": "row 5 (islandreal.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "6502421e-1e87-48b9-8f6b-1d6432bc43e2",
+   "reason": "openers:not_email",
+   "detail": "row 6 (teammetro.net): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "a699a5d8-6cdd-4295-8ced-b97ee0206367",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (escapetoblueridge.com): lane content"
+  },
+  {
+   "id": "aacf52e0-42e1-4178-a4d3-a827a837ee13",
+   "reason": "openers:held",
+   "detail": "row 8 (m2regroup.com): pick is held"
+  },
+  {
+   "id": "a9108762-ec86-4923-b521-ac9eb97ba40b",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (lattahomes.com): lane content"
+  },
+  {
+   "id": "4d4538d4-0208-4e2b-a3dd-6c3ac8b82102",
+   "reason": "openers:held",
+   "detail": "row 12 (premierpropertyma.com): pick is held"
+  },
+  {
+   "id": "e4765539-05a3-47b9-9ee9-23cd4bdac56d",
+   "reason": "openers:not_sales",
+   "detail": "row 14 (halesinc.com): lane content"
+  },
+  {
+   "id": "4f75a2dc-bc3a-4da5-9991-b5483bce4401",
+   "reason": "openers:held",
+   "detail": "row 15 (goodlifemgmt.com): pick is held"
+  },
+  {
+   "id": "7f666ea6-c149-4559-9141-764f5ecb730f",
+   "reason": "openers:not_sales",
+   "detail": "row 17 (islandreal.com): lane content"
+  },
+  {
+   "id": "03e1c66f-a9d0-4f79-a5e8-f62340a2ad4b",
+   "reason": "openers:held",
+   "detail": "row 18 (first-interstate.com): pick is held"
+  },
+  {
+   "id": "e7f36b93-623c-40e9-bdb0-4cae99a17b54",
+   "reason": "openers:not_sales",
+   "detail": "row 19 (nelsonasc.com): lane content"
+  },
+  {
+   "id": "9efeb227-4337-412f-a0e9-6cb3c9ffe83b",
+   "reason": "openers:held",
+   "detail": "row 20 (escapetoblueridge.com): pick is held"
+  },
+  {
+   "id": "47aa11a9-ddae-4f68-80b2-f93427d4a32e",
+   "reason": "openers:not_email",
+   "detail": "row 21 (first-interstate.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "c366f3ee-1cac-4230-b002-7db63b938e1c",
+   "reason": "openers:held",
+   "detail": "row 22 (islandreal.com): pick is held"
+  },
+  {
+   "id": "519986b3-5106-4941-9306-2ecd78730c0f",
+   "reason": "openers:not_email",
+   "detail": "row 23 (townehousing.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "78df4cff-4ba1-4148-adb4-62b9fd70ef73",
+   "reason": "openers:not_email",
+   "detail": "row 24 (townehousing.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "81efb227-b08d-48c5-a2e5-2dff9a99dc95",
+   "reason": "openers:not_email",
+   "detail": "row 25 (tandcmanagement.com): LinkedIn pick, its copy uses only the hook"
+  }
+ ],
+ "ingested_at": "2026-10-19T18:50:37Z"
+}

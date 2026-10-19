@@ -1,0 +1,270 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b1-find-escapetoblueridge-com",
+ "label": "cursor-oct19b-b1-find-escapetoblueridge-com",
+ "started": "2026-10-19T17:27:21Z",
+ "ended": "2026-10-19T17:28:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.955
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.113
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:escapetoblueridge.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:escapetoblueridge.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 31.464
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:escapetoblueridge.com:ACwAACSgJhYBKai0811TE5W9c-bwVUOO2vT1-zg",
+     "reason": "label:title_noise",
+     "detail": "Owner Services Specialist"
+    },
+    {
+     "id": "li:escapetoblueridge.com:ACwAAAX5wJ0BsFT2Bqvc4fzJg9Gv5CWflpjaXOg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:escapetoblueridge.com:ACwAAEnj_mgB8iF-NsNkeirfOd2O_i_-V4_N0yc",
+     "reason": "label:title_noise",
+     "detail": "Owner Support Specialist"
+    },
+    {
+     "id": "li:escapetoblueridge.com:ACwAAAFlaBwBb7vHntThv-YA9Ev7VxdLP3ooyp8",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 5.48
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:escapetoblueridge.com:ernie-white",
+     "reason": "merge:duplicate",
+     "detail": "li:escapetoblueridge.com:ACwAAAAXrZQBe4vkb__xPazPoVEimh2MmI_vnMY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:escapetoblueridge.com:ACwAAAAXrZQBe4vkb__xPazPoVEimh2MmI_vnMY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAAXrZQBe4vkb__xPazPoVEimh2MmI_vnMY -> https://www.linkedin.com/in/erniemwhite"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000437,
+  "total_usd": 0.0424,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0424,
+  "usd_per_person": 0.0106
+ },
+ "timings": {
+  "total_seconds": 51.016,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.955,
+   "linkedin": 13.113,
+   "website": 31.464,
+   "extract": 0.004,
+   "label": 5.48,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-escapetoblueridge-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-escapetoblueridge-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0424,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000101,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "escapetoblueridge.com",
+    "record_id": "74110844-8334-4d84-9932-1d30ebbfba9e",
+    "identity": {
+     "attio_name": "Escape to Blue Ridge",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/escape-to-blue-ridge",
+     "linkedin": "https://www.linkedin.com/company/escape-to-blue-ridge",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "http://escapetoblueridge.com/about-us"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-escapetoblueridge-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

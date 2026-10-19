@@ -21,22 +21,142 @@
   "research": "tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-research.json",
   "emailable": "tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-research-emailable.json"
  },
- "stages": {},
- "facts": [],
- "listings": [],
- "tasks": [],
- "next": "prepare",
- "current": null,
- "contact": {
-  "rounds": 0,
-  "rounds_attempted": 0,
-  "spend": 0.0,
-  "found": 0,
-  "failed": 0,
-  "by_round": [],
-  "notes": []
+ "stages": {
+  "prepare": {
+   "status": "done",
+   "started": "2026-10-19T17:51:58Z",
+   "host": "cursor:b82483f8-4302-4c24-b318-9a2f7fbc6c1e",
+   "pid": 13378,
+   "ended": "2026-10-19T17:52:39Z"
+  },
+  "contact": {
+   "status": "done",
+   "started": "2026-10-19T18:04:28Z",
+   "host": "cursor:b82483f8-4302-4c24-b318-9a2f7fbc6c1e",
+   "pid": 26266,
+   "ended": "2026-10-19T18:09:43Z"
+  },
+  "finish": {
+   "status": "done",
+   "started": "2026-10-19T18:09:48Z",
+   "host": "cursor:b82483f8-4302-4c24-b318-9a2f7fbc6c1e",
+   "pid": 34922,
+   "ended": "2026-10-19T18:09:50Z"
+  }
  },
- "summary": {},
+ "facts": [
+  "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json"
+ ],
+ "listings": [
+  {
+   "run_id": "2026-10-19-cursor-oct19b-b3-listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings/prompts/listings-01.md"
+   ],
+   "ingested": true
+  }
+ ],
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
+ "current": "finish",
+ "contact": {
+  "rounds": 4,
+  "rounds_attempted": 4,
+  "spend": 0.0164,
+  "found": 0,
+  "failed": 6,
+  "by_round": [
+   {
+    "round": 1,
+    "picks": 2,
+    "cap": 0.2,
+    "spend": 0.0061,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 2,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 2,
+    "picks": 2,
+    "cap": 0.2,
+    "spend": 0.0061,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 2,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 3,
+    "picks": 1,
+    "cap": 0.1,
+    "spend": 0.0021,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 1,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   },
+   {
+    "round": 4,
+    "picks": 1,
+    "cap": 0.1,
+    "spend": 0.0021,
+    "outcomes": {
+     "found_verified": 0,
+     "found_catch_all": 0,
+     "not_found": 1,
+     "invalid": 0,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   }
+  ],
+  "notes": [],
+  "replanned": 4,
+  "f1_done": true,
+  "round_started": 4,
+  "round_started_at": "2026-10-19T18:08:26Z",
+  "rounds_closed": true,
+  "final_picks": 0,
+  "with_email": 0
+ },
+ "summary": {
+  "final_picks": 0,
+  "with_email": 0,
+  "contact_spend_usd": 0.0164,
+  "contact_rounds": 4,
+  "review_render_tail": "REVIEW   0 picks, 0 personalized rendered, 0 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n\nrun report: /workspace/tools/ingest/runs/2026-10-19-cursor-oct19b-b3-review.json"
+ },
  "created": "2026-10-19T17:18:35Z",
- "updated": "2026-10-19T17:18:35Z"
+ "updated": "2026-10-19T18:09:50Z",
+ "p2_picks": 2,
+ "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct19b-b3-uncovered-facts-needed.json",
+ "uncovered": 0,
+ "writes": {
+  "openers": {
+   "run_id": "2026-10-19-cursor-oct19b-b3-openers",
+   "prompts": []
+  },
+  "hooks": {
+   "run_id": null,
+   "identify": []
+  }
+ }
 }

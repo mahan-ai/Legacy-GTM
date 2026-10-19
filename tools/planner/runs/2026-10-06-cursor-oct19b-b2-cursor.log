@@ -1,0 +1,1449 @@
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run prepare   [2026-10-19T17:51:58Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T17:52:02Z]
+committed and pushed to main
+[plan lock: waited 11s]   [2026-10-19T17:52:12Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b2-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b2-p2   [2026-10-19T17:52:12Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 23  stopped 2  BALANCED
+fill  arrived 134  passed 44  stopped 90  BALANCED
+route  arrived 44  passed 44  stopped 0  BALANCED
+research  arrived 9  passed 0  stopped 9  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (2)  6ad173b5-3280-4eee-bb89-5b7be916f6c1, b677d3ce-5b97-4e76-bdfe-60c6e2d3bbdd
+-- fill stopped, by reason --
+  fill:contacted_recently  (22)  74179ea3-adc6-4098-b613-7275922b3ea6, cebeda9e-b89f-47c0-a47f-288104cb7459, 633200bb-356a-4c65-9bdd-02135eac4843, a6140c3e-4a1e-4ae5-a94a-f09ac3d77834, e3ac9751-7796-4445-b748-b2db98b7ab88
+  fill:level_taken  (63)  f7b937bb-8694-49a4-9822-4bb948199dfe, c9406864-6d7f-4431-b0fd-48e8dd2f02e1, de4f9159-6e4e-4d2d-a727-edd5da9a9165, 0a946e75-36da-4b8c-9c6b-4f178222edf0, c414e8d3-7d3c-4146-91c5-79ebe6d12ba3
+  fill:no_persona  (2)  5f33629a-9d03-44c4-bb24-d4cb01c699ce, ccfc8866-6630-45f5-9e67-7191709f68dd
+  fill:person_suppressed  (2)  266caec5-eab8-4485-aed5-532b27d815ec, da6c5379-9170-4fce-bbc1-53af4a67b571
+  fill:replied  (1)  2f0ae38f-f2f6-4ade-a50c-22c3df0a1b87
+-- research stopped, by reason --
+  research:hook_pending  (9)  47e422ab-41d6-437f-866a-80ce1f64b534, 64edf9c0-eda0-4ec4-b5d6-360924f332ae, 493398da-21a9-4bc2-bd59-60c81a7e475f, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 65c6baa2-c8b7-48bf-9c7e-3b262fd84eb6
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-p2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-p2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-p2-presence-needed.json (27 to read)
+picks by channel: Email 44, LinkedIn 0
+accounts by size: 11-50 23
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct19b-b2-p2-facts-needed.json --label cursor-oct19b-b2-listings   [2026-10-19T17:52:26Z]
+run 2026-10-19-cursor-oct19b-b2-listings
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings/prompts/listings-01.md
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings/prompts/listings-02.md
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings/prompts/listings-03.md
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings/prompts/listings-04.md
+listings  arrived 17  passed 17  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-listings-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T17:52:29Z]
+committed and pushed to main
+batch cursor-oct19b-b2 | stage prepare: done | next stage: contact
+contact: 0 rounds, $0.00 of $2.00, 0 found
+TASK listings: 4 prompt file(s)
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-listings/prompts/listings-01.md
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-listings/prompts/listings-02.md
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-listings/prompts/listings-03.md
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-listings/prompts/listings-04.md
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run contact   [2026-10-19T18:04:28Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:04:30Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research listings ingest /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings/responses/listings-01.json /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings/responses/listings-02.json /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings/responses/listings-03.json /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings/responses/listings-04.json --run 2026-10-19-cursor-oct19b-b2-listings   [2026-10-19T18:04:30Z]
+facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-facts.json  (32 facts: with_days 4, no_days 7, none 6)
+listings  arrived 17  passed 17  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-listings-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b2-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b2-f1 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-facts.json   [2026-10-19T18:04:30Z]
+batch_log: 66 rows (61 batches, 12 days) written to Batches!A1:Y67
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 23  stopped 2  BALANCED
+fill  arrived 134  passed 44  stopped 90  BALANCED
+route  arrived 44  passed 44  stopped 0  BALANCED
+research  arrived 12  passed 0  stopped 12  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (2)  6ad173b5-3280-4eee-bb89-5b7be916f6c1, b677d3ce-5b97-4e76-bdfe-60c6e2d3bbdd
+-- fill stopped, by reason --
+  fill:contacted_recently  (22)  74179ea3-adc6-4098-b613-7275922b3ea6, cebeda9e-b89f-47c0-a47f-288104cb7459, 633200bb-356a-4c65-9bdd-02135eac4843, a6140c3e-4a1e-4ae5-a94a-f09ac3d77834, e3ac9751-7796-4445-b748-b2db98b7ab88
+  fill:level_taken  (63)  f7b937bb-8694-49a4-9822-4bb948199dfe, c9406864-6d7f-4431-b0fd-48e8dd2f02e1, de4f9159-6e4e-4d2d-a727-edd5da9a9165, 0a946e75-36da-4b8c-9c6b-4f178222edf0, c414e8d3-7d3c-4146-91c5-79ebe6d12ba3
+  fill:no_persona  (2)  5f33629a-9d03-44c4-bb24-d4cb01c699ce, ccfc8866-6630-45f5-9e67-7191709f68dd
+  fill:person_suppressed  (2)  266caec5-eab8-4485-aed5-532b27d815ec, da6c5379-9170-4fce-bbc1-53af4a67b571
+  fill:replied  (1)  2f0ae38f-f2f6-4ade-a50c-22c3df0a1b87
+-- research stopped, by reason --
+  research:hook_pending  (12)  47e422ab-41d6-437f-866a-80ce1f64b534, 64edf9c0-eda0-4ec4-b5d6-360924f332ae, 493398da-21a9-4bc2-bd59-60c81a7e475f, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 65c6baa2-c8b7-48bf-9c7e-3b262fd84eb6
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-f1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-f1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-f1-presence-needed.json (27 to read)
+picks by channel: Email 44, LinkedIn 0
+accounts by size: 11-50 23
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:04:45Z]
+[commit: committed and pushed to main]   [2026-10-19T18:04:45Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19b-b2-f1-contact.json --label cursor-oct19b-b2-c1 --cap-usd 2.00 --apply   [2026-10-19T18:04:45Z]
+batch_log: Daily: 19 days; totals People contacted 1915, Emails sent 1833, Accounts used 1331, Accounts selected 1247, People found 9579, Contacted at searched accounts 1783, New conversations 9; reached to date 1002, In-ICP 1632, never picked 34; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M20 + Daily!O1:O2
+[contact] WARNING: findymail did not answer 18 lookup(s) (18 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 44  passed 43  stopped 1  BALANCED
+recheck  arrived 3  passed 3  stopped 0  BALANCED
+convention  arrived 40  passed 22  stopped 18  BALANCED
+finders  arrived 18  passed 6  stopped 12  BALANCED
+verify  arrived 28  passed 28  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 43  passed 28  stopped 15  BALANCED
+write  arrived 44  passed 44  stopped 0  BALANCED
+queue  arrived 28  passed 28  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (1)  68d678ee-5bc1-409d-b892-5fab135c1408
+-- convention stopped, by reason --
+  convention:no_pattern  (6)  3efd1af6-9e10-44f2-8358-469215fb8c2d, 057c610d-7e93-48eb-b6ac-4201ddfd953b, eb0be144-b8bc-4a6f-ab44-e74033fd227c, 65c6baa2-c8b7-48bf-9c7e-3b262fd84eb6, e775eb68-55e6-416a-98db-92d496f9452c
+  convention:not_verified  (12)  64edf9c0-eda0-4ec4-b5d6-360924f332ae, a432ba0c-92a6-441e-86e6-189a8aab5b88, d71dece4-f22a-40e4-9ca7-2acd599b4419, 33cd7259-31ba-4b3e-8890-a1620d74d614, 0850dbf7-06b0-4cd7-8661-62d96b9b7625
+-- finders stopped, by reason --
+  finder:not_found  (12)  3efd1af6-9e10-44f2-8358-469215fb8c2d, 057c610d-7e93-48eb-b6ac-4201ddfd953b, eb0be144-b8bc-4a6f-ab44-e74033fd227c, a432ba0c-92a6-441e-86e6-189a8aab5b88, 33cd7259-31ba-4b3e-8890-a1620d74d614
+-- outcome stopped, by reason --
+  contact:not_found  (12)  3efd1af6-9e10-44f2-8358-469215fb8c2d, a432ba0c-92a6-441e-86e6-189a8aab5b88, 33cd7259-31ba-4b3e-8890-a1620d74d614, 057c610d-7e93-48eb-b6ac-4201ddfd953b, 0850dbf7-06b0-4cd7-8661-62d96b9b7625
+  contact:email_taken  (3)  4c7337fd-fc29-4f51-a74d-b8b7d4adac41, 4fb823bb-9bde-47be-bd31-fffc6467de74, d7f8d6b6-4d64-42c6-a9d3-3674eb518a8d
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b2-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b2-r1 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-facts.json   [2026-10-19T18:07:59Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 23  stopped 2  BALANCED
+fill  arrived 134  passed 37  stopped 97  BALANCED
+route  arrived 37  passed 37  stopped 0  BALANCED
+research  arrived 11  passed 0  stopped 11  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (2)  6ad173b5-3280-4eee-bb89-5b7be916f6c1, b677d3ce-5b97-4e76-bdfe-60c6e2d3bbdd
+-- fill stopped, by reason --
+  fill:contacted_recently  (22)  74179ea3-adc6-4098-b613-7275922b3ea6, cebeda9e-b89f-47c0-a47f-288104cb7459, 633200bb-356a-4c65-9bdd-02135eac4843, a6140c3e-4a1e-4ae5-a94a-f09ac3d77834, e3ac9751-7796-4445-b748-b2db98b7ab88
+  fill:lookup_failed  (16)  8369483d-ea3c-4065-b4e3-ea712d1c1623, 10b715cd-1da4-44fb-907c-fbd8ce9d163b, 4fb823bb-9bde-47be-bd31-fffc6467de74, d7f8d6b6-4d64-42c6-a9d3-3674eb518a8d, 0850dbf7-06b0-4cd7-8661-62d96b9b7625
+  fill:level_taken  (54)  f7b937bb-8694-49a4-9822-4bb948199dfe, de4f9159-6e4e-4d2d-a727-edd5da9a9165, 0a946e75-36da-4b8c-9c6b-4f178222edf0, c414e8d3-7d3c-4146-91c5-79ebe6d12ba3, e31a99e2-c377-469e-ac20-dd71629fea6d
+  fill:no_persona  (2)  5f33629a-9d03-44c4-bb24-d4cb01c699ce, ccfc8866-6630-45f5-9e67-7191709f68dd
+  fill:person_suppressed  (2)  266caec5-eab8-4485-aed5-532b27d815ec, da6c5379-9170-4fce-bbc1-53af4a67b571
+  fill:replied  (1)  2f0ae38f-f2f6-4ade-a50c-22c3df0a1b87
+-- research stopped, by reason --
+  research:hook_pending  (11)  64edf9c0-eda0-4ec4-b5d6-360924f332ae, 78283289-48f1-433d-be54-17c5fa94a12b, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 471532d4-9f6e-4f88-957b-2a700ddc7b2a, 3650aa22-ab21-4f3f-8720-3e56c19912b0
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r1-presence-needed.json (27 to read)
+picks by channel: Email 37, LinkedIn 0
+accounts by size: 11-50 23
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:08:16Z]
+[commit: committed and pushed to main]   [2026-10-19T18:08:16Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19b-b2-c2-input.json --label cursor-oct19b-b2-c2 --cap-usd 0.90 --apply   [2026-10-19T18:08:16Z]
+[contact] WARNING: findymail did not answer 5 lookup(s) (5 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 9  passed 8  stopped 1  BALANCED
+recheck  arrived 2  passed 0  stopped 2  BALANCED
+convention  arrived 8  passed 3  stopped 5  BALANCED
+finders  arrived 5  passed 0  stopped 5  BALANCED
+verify  arrived 3  passed 3  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 8  passed 3  stopped 5  BALANCED
+write  arrived 9  passed 9  stopped 0  BALANCED
+queue  arrived 3  passed 3  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (1)  406c8c0d-a983-48df-8e17-c3b7187f0093
+-- recheck stopped, by reason --
+  verify:invalid  (2)  7c983b3f-3a63-4430-8099-b9016d133ac6, ba023e55-672d-4f0d-9018-43088495949d
+-- convention stopped, by reason --
+  convention:not_verified  (5)  7051ed0f-0b10-4b94-a1c1-3b0f79fcbb9e, 960b6548-a9e9-4499-a9b2-fc1ea600aa4d, a8d8d40d-eec5-43dd-bfbf-51bd7c000390, c9406864-6d7f-4431-b0fd-48e8dd2f02e1, 02a62503-7b9a-4619-b617-538fca4a857e
+-- finders stopped, by reason --
+  finder:not_found  (5)  7051ed0f-0b10-4b94-a1c1-3b0f79fcbb9e, 960b6548-a9e9-4499-a9b2-fc1ea600aa4d, a8d8d40d-eec5-43dd-bfbf-51bd7c000390, c9406864-6d7f-4431-b0fd-48e8dd2f02e1, 02a62503-7b9a-4619-b617-538fca4a857e
+-- outcome stopped, by reason --
+  contact:not_found  (5)  7051ed0f-0b10-4b94-a1c1-3b0f79fcbb9e, 960b6548-a9e9-4499-a9b2-fc1ea600aa4d, a8d8d40d-eec5-43dd-bfbf-51bd7c000390, c9406864-6d7f-4431-b0fd-48e8dd2f02e1, 02a62503-7b9a-4619-b617-538fca4a857e
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b2-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b2-r2 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-facts.json   [2026-10-19T18:09:50Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 23  stopped 2  BALANCED
+fill  arrived 134  passed 37  stopped 97  BALANCED
+route  arrived 37  passed 37  stopped 0  BALANCED
+research  arrived 11  passed 0  stopped 11  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (2)  6ad173b5-3280-4eee-bb89-5b7be916f6c1, b677d3ce-5b97-4e76-bdfe-60c6e2d3bbdd
+-- fill stopped, by reason --
+  fill:contacted_recently  (22)  74179ea3-adc6-4098-b613-7275922b3ea6, cebeda9e-b89f-47c0-a47f-288104cb7459, 633200bb-356a-4c65-9bdd-02135eac4843, a6140c3e-4a1e-4ae5-a94a-f09ac3d77834, e3ac9751-7796-4445-b748-b2db98b7ab88
+  fill:lookup_failed  (22)  8369483d-ea3c-4065-b4e3-ea712d1c1623, c9406864-6d7f-4431-b0fd-48e8dd2f02e1, 10b715cd-1da4-44fb-907c-fbd8ce9d163b, 4fb823bb-9bde-47be-bd31-fffc6467de74, d7f8d6b6-4d64-42c6-a9d3-3674eb518a8d
+  fill:level_taken  (48)  f7b937bb-8694-49a4-9822-4bb948199dfe, 0a946e75-36da-4b8c-9c6b-4f178222edf0, c414e8d3-7d3c-4146-91c5-79ebe6d12ba3, e31a99e2-c377-469e-ac20-dd71629fea6d, 53a281d0-4100-46ba-ae55-96bef4ee2cc6
+  fill:no_persona  (2)  5f33629a-9d03-44c4-bb24-d4cb01c699ce, ccfc8866-6630-45f5-9e67-7191709f68dd
+  fill:person_suppressed  (2)  266caec5-eab8-4485-aed5-532b27d815ec, da6c5379-9170-4fce-bbc1-53af4a67b571
+  fill:replied  (1)  2f0ae38f-f2f6-4ade-a50c-22c3df0a1b87
+-- research stopped, by reason --
+  research:hook_pending  (11)  64edf9c0-eda0-4ec4-b5d6-360924f332ae, 78283289-48f1-433d-be54-17c5fa94a12b, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 471532d4-9f6e-4f88-957b-2a700ddc7b2a, 3650aa22-ab21-4f3f-8720-3e56c19912b0
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r2-presence-needed.json (27 to read)
+picks by channel: Email 37, LinkedIn 0
+accounts by size: 11-50 23
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:10:05Z]
+[commit: committed and pushed to main]   [2026-10-19T18:10:05Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19b-b2-c3-input.json --label cursor-oct19b-b2-c3 --cap-usd 0.60 --apply   [2026-10-19T18:10:05Z]
+[contact] WARNING: findymail did not answer 3 lookup(s) (3 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 6  passed 4  stopped 2  BALANCED
+recheck  arrived 1  passed 1  stopped 0  BALANCED
+convention  arrived 3  passed 0  stopped 3  BALANCED
+finders  arrived 3  passed 1  stopped 2  BALANCED
+verify  arrived 1  passed 1  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 4  passed 2  stopped 2  BALANCED
+write  arrived 6  passed 6  stopped 0  BALANCED
+queue  arrived 2  passed 2  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (2)  ada615ed-7bae-471a-8338-d864e80c2966, ccbc5c76-81d3-491b-be1d-3d3dc9b479ae
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  aa0ae6c2-1aea-4c3f-95e4-09a7e03443a5
+  convention:not_verified  (2)  b129abed-c714-4789-bf1f-b8bf8fd3f29c, de4f9159-6e4e-4d2d-a727-edd5da9a9165
+-- finders stopped, by reason --
+  finder:not_found  (2)  b129abed-c714-4789-bf1f-b8bf8fd3f29c, de4f9159-6e4e-4d2d-a727-edd5da9a9165
+-- outcome stopped, by reason --
+  contact:not_found  (2)  b129abed-c714-4789-bf1f-b8bf8fd3f29c, de4f9159-6e4e-4d2d-a727-edd5da9a9165
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b2-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b2-r3 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-facts.json   [2026-10-19T18:11:39Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 23  stopped 2  BALANCED
+fill  arrived 134  passed 37  stopped 97  BALANCED
+route  arrived 37  passed 37  stopped 0  BALANCED
+research  arrived 11  passed 0  stopped 11  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (2)  6ad173b5-3280-4eee-bb89-5b7be916f6c1, b677d3ce-5b97-4e76-bdfe-60c6e2d3bbdd
+-- fill stopped, by reason --
+  fill:contacted_recently  (22)  74179ea3-adc6-4098-b613-7275922b3ea6, cebeda9e-b89f-47c0-a47f-288104cb7459, 633200bb-356a-4c65-9bdd-02135eac4843, a6140c3e-4a1e-4ae5-a94a-f09ac3d77834, e3ac9751-7796-4445-b748-b2db98b7ab88
+  fill:lookup_failed  (26)  8369483d-ea3c-4065-b4e3-ea712d1c1623, c9406864-6d7f-4431-b0fd-48e8dd2f02e1, de4f9159-6e4e-4d2d-a727-edd5da9a9165, 10b715cd-1da4-44fb-907c-fbd8ce9d163b, 4fb823bb-9bde-47be-bd31-fffc6467de74
+  fill:level_taken  (44)  f7b937bb-8694-49a4-9822-4bb948199dfe, c414e8d3-7d3c-4146-91c5-79ebe6d12ba3, e31a99e2-c377-469e-ac20-dd71629fea6d, 53a281d0-4100-46ba-ae55-96bef4ee2cc6, 5f9477bf-7e68-4145-9078-d29eb0388765
+  fill:no_persona  (2)  5f33629a-9d03-44c4-bb24-d4cb01c699ce, ccfc8866-6630-45f5-9e67-7191709f68dd
+  fill:person_suppressed  (2)  266caec5-eab8-4485-aed5-532b27d815ec, da6c5379-9170-4fce-bbc1-53af4a67b571
+  fill:replied  (1)  2f0ae38f-f2f6-4ade-a50c-22c3df0a1b87
+-- research stopped, by reason --
+  research:hook_pending  (11)  64edf9c0-eda0-4ec4-b5d6-360924f332ae, 78283289-48f1-433d-be54-17c5fa94a12b, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 471532d4-9f6e-4f88-957b-2a700ddc7b2a, 3650aa22-ab21-4f3f-8720-3e56c19912b0
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r3-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r3-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r3-presence-needed.json (27 to read)
+picks by channel: Email 37, LinkedIn 0
+accounts by size: 11-50 23
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:11:56Z]
+[commit: committed and pushed to main]   [2026-10-19T18:11:56Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19b-b2-c4-input.json --label cursor-oct19b-b2-c4 --cap-usd 0.40 --apply   [2026-10-19T18:11:56Z]
+[contact] WARNING: findymail did not answer 4 lookup(s) (4 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 4  passed 4  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 4  passed 0  stopped 4  BALANCED
+finders  arrived 4  passed 0  stopped 4  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 4  passed 0  stopped 4  BALANCED
+write  arrived 4  passed 4  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (4)  7b41ded4-5e22-438c-9219-b6446c83f990, 7bd9daa0-afe0-4d26-861a-a341040dd952, 8cc70658-7b45-436e-a476-3dcaf64d02a7, 0a946e75-36da-4b8c-9c6b-4f178222edf0
+-- finders stopped, by reason --
+  finder:not_found  (4)  7b41ded4-5e22-438c-9219-b6446c83f990, 7bd9daa0-afe0-4d26-861a-a341040dd952, 8cc70658-7b45-436e-a476-3dcaf64d02a7, 0a946e75-36da-4b8c-9c6b-4f178222edf0
+-- outcome stopped, by reason --
+  contact:not_found  (4)  7b41ded4-5e22-438c-9219-b6446c83f990, 7bd9daa0-afe0-4d26-861a-a341040dd952, 8cc70658-7b45-436e-a476-3dcaf64d02a7, 0a946e75-36da-4b8c-9c6b-4f178222edf0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b2-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b2-r4 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-facts.json   [2026-10-19T18:12:56Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 23  stopped 2  BALANCED
+fill  arrived 134  passed 35  stopped 99  BALANCED
+route  arrived 35  passed 35  stopped 0  BALANCED
+research  arrived 11  passed 0  stopped 11  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (2)  6ad173b5-3280-4eee-bb89-5b7be916f6c1, b677d3ce-5b97-4e76-bdfe-60c6e2d3bbdd
+-- fill stopped, by reason --
+  fill:lookup_failed  (30)  0a946e75-36da-4b8c-9c6b-4f178222edf0, 8369483d-ea3c-4065-b4e3-ea712d1c1623, c9406864-6d7f-4431-b0fd-48e8dd2f02e1, de4f9159-6e4e-4d2d-a727-edd5da9a9165, 10b715cd-1da4-44fb-907c-fbd8ce9d163b
+  fill:contacted_recently  (22)  74179ea3-adc6-4098-b613-7275922b3ea6, cebeda9e-b89f-47c0-a47f-288104cb7459, 633200bb-356a-4c65-9bdd-02135eac4843, a6140c3e-4a1e-4ae5-a94a-f09ac3d77834, e3ac9751-7796-4445-b748-b2db98b7ab88
+  fill:level_taken  (42)  f7b937bb-8694-49a4-9822-4bb948199dfe, e31a99e2-c377-469e-ac20-dd71629fea6d, 53a281d0-4100-46ba-ae55-96bef4ee2cc6, 5f9477bf-7e68-4145-9078-d29eb0388765, 72a6cf23-0d74-4611-a9de-5bf2eb514f67
+  fill:no_persona  (2)  5f33629a-9d03-44c4-bb24-d4cb01c699ce, ccfc8866-6630-45f5-9e67-7191709f68dd
+  fill:person_suppressed  (2)  266caec5-eab8-4485-aed5-532b27d815ec, da6c5379-9170-4fce-bbc1-53af4a67b571
+  fill:replied  (1)  2f0ae38f-f2f6-4ade-a50c-22c3df0a1b87
+-- research stopped, by reason --
+  research:hook_pending  (11)  64edf9c0-eda0-4ec4-b5d6-360924f332ae, 78283289-48f1-433d-be54-17c5fa94a12b, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 471532d4-9f6e-4f88-957b-2a700ddc7b2a, 3650aa22-ab21-4f3f-8720-3e56c19912b0
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r4-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r4-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r4-presence-needed.json (27 to read)
+picks by channel: Email 35, LinkedIn 0
+accounts by size: 11-50 23
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:13:14Z]
+[commit: committed and pushed to main]   [2026-10-19T18:13:14Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19b-b2-c5-input.json --label cursor-oct19b-b2-c5 --cap-usd 0.20 --apply   [2026-10-19T18:13:14Z]
+[contact] WARNING: findymail did not answer 2 lookup(s) (2 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 2  passed 2  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 2  passed 0  stopped 2  BALANCED
+finders  arrived 2  passed 0  stopped 2  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 2  passed 0  stopped 2  BALANCED
+write  arrived 2  passed 2  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (2)  f47675cd-5c24-4aa0-82b2-0530effdfba6, c414e8d3-7d3c-4146-91c5-79ebe6d12ba3
+-- finders stopped, by reason --
+  finder:not_found  (2)  f47675cd-5c24-4aa0-82b2-0530effdfba6, c414e8d3-7d3c-4146-91c5-79ebe6d12ba3
+-- outcome stopped, by reason --
+  contact:not_found  (2)  f47675cd-5c24-4aa0-82b2-0530effdfba6, c414e8d3-7d3c-4146-91c5-79ebe6d12ba3
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b2-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b2-r5 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-facts.json   [2026-10-19T18:14:26Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 23  stopped 2  BALANCED
+fill  arrived 134  passed 34  stopped 100  BALANCED
+route  arrived 34  passed 34  stopped 0  BALANCED
+research  arrived 11  passed 0  stopped 11  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (2)  6ad173b5-3280-4eee-bb89-5b7be916f6c1, b677d3ce-5b97-4e76-bdfe-60c6e2d3bbdd
+-- fill stopped, by reason --
+  fill:lookup_failed  (32)  0a946e75-36da-4b8c-9c6b-4f178222edf0, 8369483d-ea3c-4065-b4e3-ea712d1c1623, c414e8d3-7d3c-4146-91c5-79ebe6d12ba3, c9406864-6d7f-4431-b0fd-48e8dd2f02e1, de4f9159-6e4e-4d2d-a727-edd5da9a9165
+  fill:contacted_recently  (22)  74179ea3-adc6-4098-b613-7275922b3ea6, cebeda9e-b89f-47c0-a47f-288104cb7459, 633200bb-356a-4c65-9bdd-02135eac4843, a6140c3e-4a1e-4ae5-a94a-f09ac3d77834, e3ac9751-7796-4445-b748-b2db98b7ab88
+  fill:level_taken  (41)  f7b937bb-8694-49a4-9822-4bb948199dfe, 53a281d0-4100-46ba-ae55-96bef4ee2cc6, 5f9477bf-7e68-4145-9078-d29eb0388765, 72a6cf23-0d74-4611-a9de-5bf2eb514f67, 4215548b-d8f9-42d5-b57a-e4e9832e3c0b
+  fill:no_persona  (2)  5f33629a-9d03-44c4-bb24-d4cb01c699ce, ccfc8866-6630-45f5-9e67-7191709f68dd
+  fill:person_suppressed  (2)  266caec5-eab8-4485-aed5-532b27d815ec, da6c5379-9170-4fce-bbc1-53af4a67b571
+  fill:replied  (1)  2f0ae38f-f2f6-4ade-a50c-22c3df0a1b87
+-- research stopped, by reason --
+  research:hook_pending  (11)  64edf9c0-eda0-4ec4-b5d6-360924f332ae, 78283289-48f1-433d-be54-17c5fa94a12b, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 471532d4-9f6e-4f88-957b-2a700ddc7b2a, 3650aa22-ab21-4f3f-8720-3e56c19912b0
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r5-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r5-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r5-presence-needed.json (27 to read)
+picks by channel: Email 34, LinkedIn 0
+accounts by size: 11-50 23
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:14:47Z]
+[commit: committed and pushed to main]   [2026-10-19T18:14:47Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19b-b2-c6-input.json --label cursor-oct19b-b2-c6 --cap-usd 0.10 --apply   [2026-10-19T18:14:47Z]
+[contact] WARNING: findymail did not answer 1 lookup(s) (1 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 0  stopped 1  BALANCED
+finders  arrived 1  passed 0  stopped 1  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 0  stopped 1  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (1)  e31a99e2-c377-469e-ac20-dd71629fea6d
+-- finders stopped, by reason --
+  finder:not_found  (1)  e31a99e2-c377-469e-ac20-dd71629fea6d
+-- outcome stopped, by reason --
+  contact:not_found  (1)  e31a99e2-c377-469e-ac20-dd71629fea6d
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b2-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b2-r6 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-facts.json   [2026-10-19T18:15:33Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 23  stopped 2  BALANCED
+fill  arrived 134  passed 33  stopped 101  BALANCED
+route  arrived 33  passed 33  stopped 0  BALANCED
+research  arrived 11  passed 0  stopped 11  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (2)  6ad173b5-3280-4eee-bb89-5b7be916f6c1, b677d3ce-5b97-4e76-bdfe-60c6e2d3bbdd
+-- fill stopped, by reason --
+  fill:lookup_failed  (33)  0a946e75-36da-4b8c-9c6b-4f178222edf0, 8369483d-ea3c-4065-b4e3-ea712d1c1623, c414e8d3-7d3c-4146-91c5-79ebe6d12ba3, c9406864-6d7f-4431-b0fd-48e8dd2f02e1, de4f9159-6e4e-4d2d-a727-edd5da9a9165
+  fill:contacted_recently  (22)  74179ea3-adc6-4098-b613-7275922b3ea6, cebeda9e-b89f-47c0-a47f-288104cb7459, 633200bb-356a-4c65-9bdd-02135eac4843, a6140c3e-4a1e-4ae5-a94a-f09ac3d77834, e3ac9751-7796-4445-b748-b2db98b7ab88
+  fill:level_taken  (41)  f7b937bb-8694-49a4-9822-4bb948199dfe, 53a281d0-4100-46ba-ae55-96bef4ee2cc6, 5f9477bf-7e68-4145-9078-d29eb0388765, 72a6cf23-0d74-4611-a9de-5bf2eb514f67, 4215548b-d8f9-42d5-b57a-e4e9832e3c0b
+  fill:no_persona  (2)  5f33629a-9d03-44c4-bb24-d4cb01c699ce, ccfc8866-6630-45f5-9e67-7191709f68dd
+  fill:person_suppressed  (2)  266caec5-eab8-4485-aed5-532b27d815ec, da6c5379-9170-4fce-bbc1-53af4a67b571
+  fill:replied  (1)  2f0ae38f-f2f6-4ade-a50c-22c3df0a1b87
+-- research stopped, by reason --
+  research:hook_pending  (11)  64edf9c0-eda0-4ec4-b5d6-360924f332ae, 78283289-48f1-433d-be54-17c5fa94a12b, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 471532d4-9f6e-4f88-957b-2a700ddc7b2a, 3650aa22-ab21-4f3f-8720-3e56c19912b0
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r6-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r6-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-r6-presence-needed.json (27 to read)
+picks by channel: Email 33, LinkedIn 0
+accounts by size: 11-50 23
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b2-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b2-final --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-facts.json   [2026-10-19T18:15:59Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 23  stopped 2  BALANCED
+fill  arrived 134  passed 33  stopped 101  BALANCED
+route  arrived 33  passed 33  stopped 0  BALANCED
+research  arrived 11  passed 0  stopped 11  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (2)  6ad173b5-3280-4eee-bb89-5b7be916f6c1, b677d3ce-5b97-4e76-bdfe-60c6e2d3bbdd
+-- fill stopped, by reason --
+  fill:lookup_failed  (33)  0a946e75-36da-4b8c-9c6b-4f178222edf0, 8369483d-ea3c-4065-b4e3-ea712d1c1623, c414e8d3-7d3c-4146-91c5-79ebe6d12ba3, c9406864-6d7f-4431-b0fd-48e8dd2f02e1, de4f9159-6e4e-4d2d-a727-edd5da9a9165
+  fill:contacted_recently  (22)  74179ea3-adc6-4098-b613-7275922b3ea6, cebeda9e-b89f-47c0-a47f-288104cb7459, 633200bb-356a-4c65-9bdd-02135eac4843, a6140c3e-4a1e-4ae5-a94a-f09ac3d77834, e3ac9751-7796-4445-b748-b2db98b7ab88
+  fill:level_taken  (41)  f7b937bb-8694-49a4-9822-4bb948199dfe, 53a281d0-4100-46ba-ae55-96bef4ee2cc6, 5f9477bf-7e68-4145-9078-d29eb0388765, 72a6cf23-0d74-4611-a9de-5bf2eb514f67, 4215548b-d8f9-42d5-b57a-e4e9832e3c0b
+  fill:no_persona  (2)  5f33629a-9d03-44c4-bb24-d4cb01c699ce, ccfc8866-6630-45f5-9e67-7191709f68dd
+  fill:person_suppressed  (2)  266caec5-eab8-4485-aed5-532b27d815ec, da6c5379-9170-4fce-bbc1-53af4a67b571
+  fill:replied  (1)  2f0ae38f-f2f6-4ade-a50c-22c3df0a1b87
+-- research stopped, by reason --
+  research:hook_pending  (11)  64edf9c0-eda0-4ec4-b5d6-360924f332ae, 78283289-48f1-433d-be54-17c5fa94a12b, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 471532d4-9f6e-4f88-957b-2a700ddc7b2a, 3650aa22-ab21-4f3f-8720-3e56c19912b0
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-presence-needed.json (27 to read)
+picks by channel: Email 33, LinkedIn 0
+accounts by size: 11-50 23
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:16:31Z]
+[commit: committed and pushed to main]   [2026-10-19T18:16:31Z]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct19b-b2-uncovered-facts-needed.json --label cursor-oct19b-b2-listings2   [2026-10-19T18:16:31Z]
+run 2026-10-19-cursor-oct19b-b2-listings2
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings2/prompts/listings-01.md
+listings  arrived 1  passed 1  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings2-listings-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:16:33Z]
+committed and pushed to main
+batch cursor-oct19b-b2 | stage contact: done | next stage: contact2
+contact: 6 rounds, $0.40 of $2.00, 33 found
+TASK listings: 1 prompt file(s)
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-listings2/prompts/listings-01.md
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run contact2   [2026-10-19T18:22:52Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:22:54Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research listings ingest /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings2/responses/listings-01.json --run 2026-10-19-cursor-oct19b-b2-listings2   [2026-10-19T18:22:54Z]
+facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings2-facts.json  (2 facts: with_days 0, no_days 1, none 0)
+listings  arrived 1  passed 1  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings2-listings-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b2-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b2-final2 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-facts.json --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings2-facts.json   [2026-10-19T18:22:55Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 23  stopped 2  BALANCED
+fill  arrived 134  passed 33  stopped 101  BALANCED
+route  arrived 33  passed 33  stopped 0  BALANCED
+research  arrived 11  passed 0  stopped 11  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (2)  6ad173b5-3280-4eee-bb89-5b7be916f6c1, b677d3ce-5b97-4e76-bdfe-60c6e2d3bbdd
+-- fill stopped, by reason --
+  fill:lookup_failed  (33)  0a946e75-36da-4b8c-9c6b-4f178222edf0, 8369483d-ea3c-4065-b4e3-ea712d1c1623, c414e8d3-7d3c-4146-91c5-79ebe6d12ba3, c9406864-6d7f-4431-b0fd-48e8dd2f02e1, de4f9159-6e4e-4d2d-a727-edd5da9a9165
+  fill:contacted_recently  (22)  74179ea3-adc6-4098-b613-7275922b3ea6, cebeda9e-b89f-47c0-a47f-288104cb7459, 633200bb-356a-4c65-9bdd-02135eac4843, a6140c3e-4a1e-4ae5-a94a-f09ac3d77834, e3ac9751-7796-4445-b748-b2db98b7ab88
+  fill:level_taken  (41)  f7b937bb-8694-49a4-9822-4bb948199dfe, 53a281d0-4100-46ba-ae55-96bef4ee2cc6, 5f9477bf-7e68-4145-9078-d29eb0388765, 72a6cf23-0d74-4611-a9de-5bf2eb514f67, 4215548b-d8f9-42d5-b57a-e4e9832e3c0b
+  fill:no_persona  (2)  5f33629a-9d03-44c4-bb24-d4cb01c699ce, ccfc8866-6630-45f5-9e67-7191709f68dd
+  fill:person_suppressed  (2)  266caec5-eab8-4485-aed5-532b27d815ec, da6c5379-9170-4fce-bbc1-53af4a67b571
+  fill:replied  (1)  2f0ae38f-f2f6-4ade-a50c-22c3df0a1b87
+-- research stopped, by reason --
+  research:hook_pending  (11)  64edf9c0-eda0-4ec4-b5d6-360924f332ae, 78283289-48f1-433d-be54-17c5fa94a12b, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 471532d4-9f6e-4f88-957b-2a700ddc7b2a, 3650aa22-ab21-4f3f-8720-3e56c19912b0
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-final2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-final2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b2-final2-presence-needed.json (27 to read)
+picks by channel: Email 33, LinkedIn 0
+accounts by size: 11-50 23
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:23:13Z]
+[commit: committed and pushed to main]   [2026-10-19T18:23:13Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-plan.json --label cursor-oct19b-b2-openers   [2026-10-19T18:23:13Z]
+run 2026-10-19-cursor-oct19b-b2-openers
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers/prompts/openers-02.md
+openers  arrived 33  passed 14  stopped 19  BALANCED
+-- openers stopped, by reason --
+  openers:held  (11)  64edf9c0-eda0-4ec4-b5d6-360924f332ae, 78283289-48f1-433d-be54-17c5fa94a12b, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 471532d4-9f6e-4f88-957b-2a700ddc7b2a, 3650aa22-ab21-4f3f-8720-3e56c19912b0
+  openers:not_sales  (8)  279a3c1c-c63d-4f53-8a06-ac7f28a6a781, 0e885e1c-8b4d-4622-b5d9-24fcc6bfa22d, 493398da-21a9-4bc2-bd59-60c81a7e475f, 2aec5f19-fca3-4152-804d-9d4ef2b69316, 3243633d-a850-45a1-81e7-a58cb3edf70d
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-research-emailable.json   [2026-10-19T18:23:13Z]
+hookable: 11 of 11 -> tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-research-emailable.json Email 11
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-research-emailable.json --label cursor-oct19b-b2-hooks --max-searches 600 --batch-size 5   [2026-10-19T18:23:13Z]
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/identify-01.md
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/identify-02.md
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/identify-03.md
+intake  arrived 11  passed 11  stopped 0  BALANCED
+discover  arrived 11  passed 11  stopped 0  BALANCED
+exa: $0.15 total, $0.014/person (target $0.20), not adapted
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:23:38Z]
+committed and pushed to main
+batch cursor-oct19b-b2 | stage contact2: done | next stage: hooks-write
+contact: 6 rounds, $0.40 of $2.00, 33 found
+TASK openers: 2 prompt file(s)
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-openers/prompts/openers-01.md
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-openers/prompts/openers-02.md
+TASK identify: 3 prompt file(s)
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/identify-01.md
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/identify-02.md
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/identify-03.md
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run hooks-write   [2026-10-19T18:30:13Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:30:15Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research ingest identify /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/responses/identify-01.json /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/responses/identify-02.json /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/responses/identify-03.json --run 2026-10-19-cursor-oct19b-b2-hooks   [2026-10-19T18:30:15Z]
+identify  arrived 11  passed 11  stopped 0  BALANCED
+tier  arrived 11  passed 11  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare write --run 2026-10-19-cursor-oct19b-b2-hooks   [2026-10-19T18:30:16Z]
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/write-01.md
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/write-02.md
+exa: $0.15 total, $0.014/person (target $0.20), not adapted
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:30:20Z]
+committed and pushed to main
+batch cursor-oct19b-b2 | stage hooks-write: done | next stage: hooks-judge
+contact: 6 rounds, $0.40 of $2.00, 33 found
+TASK write: 2 prompt file(s)
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/write-01.md
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/write-02.md
+batch_log: 66 rows (61 batches, 12 days) written to Batches!A1:Y67
+batch_log: Daily: 19 days; totals People contacted 1915, Emails sent 1833, Accounts used 1331, Accounts selected 1247, People found 9579, Contacted at searched accounts 1783, New conversations 9; reached to date 1002, In-ICP 1632, never picked 34; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M20 + Daily!O1:O2
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run hooks-judge   [2026-10-19T18:38:16Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:38:18Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research ingest write /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/responses/write-01.json /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/responses/write-02.json --run 2026-10-19-cursor-oct19b-b2-hooks   [2026-10-19T18:38:18Z]
+write  arrived 11  passed 11  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare judge --run 2026-10-19-cursor-oct19b-b2-hooks   [2026-10-19T18:38:19Z]
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/judge-01.md
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/judge-02.md
+exa: $0.15 total, $0.014/person (target $0.20), not adapted
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:38:22Z]
+committed and pushed to main
+batch cursor-oct19b-b2 | stage hooks-judge: done | next stage: finish
+contact: 6 rounds, $0.40 of $2.00, 33 found
+TASK judge: 2 prompt file(s)
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/judge-01.md
+  tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/judge-02.md
+batch_log: 66 rows (61 batches, 12 days) written to Batches!A1:Y67
+batch_log: Daily: 19 days; totals People contacted 1915, Emails sent 1833, Accounts used 1331, Accounts selected 1247, People found 9579, Contacted at searched accounts 1783, New conversations 9; reached to date 1002, In-ICP 1632, never picked 34; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M20 + Daily!O1:O2
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run finish   [2026-10-19T18:44:29Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:44:35Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/responses/judge-01.json /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/responses/judge-02.json --run 2026-10-19-cursor-oct19b-b2-hooks   [2026-10-19T18:44:35Z]
+judge  arrived 11  passed 7  stopped 4  BALANCED
+-- judge stopped, by reason --
+  judge:hold  (4)  5443ae9f-8c99-4e4e-bc14-437c9b86ca95, 64edf9c0-eda0-4ec4-b5d6-360924f332ae, 6b50731d-da6e-475b-a1b3-68004ed4f7e5, 954a52a4-94ae-49eb-bbba-c5c30454bf5f
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers/responses/openers-01.json /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers/responses/openers-02.json --run 2026-10-19-cursor-oct19b-b2-openers   [2026-10-19T18:44:35Z]
+run 2026-10-19-cursor-oct19b-b2-openers
+openers /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers-openers.json  (14 passed)
+openers  arrived 33  passed 14  stopped 19  BALANCED
+-- openers stopped, by reason --
+  openers:held  (11)  64edf9c0-eda0-4ec4-b5d6-360924f332ae, 78283289-48f1-433d-be54-17c5fa94a12b, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 471532d4-9f6e-4f88-957b-2a700ddc7b2a, 3650aa22-ab21-4f3f-8720-3e56c19912b0
+  openers:not_sales  (8)  279a3c1c-c63d-4f53-8a06-ac7f28a6a781, 0e885e1c-8b4d-4622-b5d9-24fcc6bfa22d, 493398da-21a9-4bc2-bd59-60c81a7e475f, 2aec5f19-fca3-4152-804d-9d4ef2b69316, 3243633d-a850-45a1-81e7-a58cb3edf70d
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-19-cursor-oct19b-b2-openers --apply   [2026-10-19T18:44:35Z]
+run 2026-10-19-cursor-oct19b-b2-openers
+  47e422ab-41d6-437f-866a-80ce1f64b534  hook_status=draft  outreach_hook='63 Hopkins Ave #6 is for rent at $1,895 in Jersey City.'
+  d71dece4-f22a-40e4-9ca7-2acd599b4419  hook_status=draft  outreach_hook='A Measure O studio at $1,750, 219 Fern St is listed.'
+  aa0ae6c2-1aea-4c3f-95e4-09a7e03443a5  hook_status=draft  outreach_hook='Ashford Court Apartments in Houston is ask for price.'
+  97a6062b-4b07-40d6-982e-a381872d4d4e  hook_status=draft  outreach_hook='1420 S Redondo Blvd #2 is up for rent over in Los Angeles.'
+  65c6baa2-c8b7-48bf-9c7e-3b262fd84eb6  hook_status=draft  outreach_hook='Available now at $2,299 is Unit 4116 at Flyway Crossings.'
+  12e22ad5-3703-4596-b865-606dc0d4dae3  hook_status=draft  outreach_hook='In Westborough, the 1-bedroom at 3 Milk Street is available.'
+  dcbd1aa3-dc41-41db-a696-c6bde7df4a93  hook_status=draft  outreach_hook='743 Hathaway Dr #107D is a $950 1-bedroom in Colorado Springs.'
+  e775eb68-55e6-416a-98db-92d496f9452c  hook_status=draft  outreach_hook='1 to 3 bedrooms are for rent at Woodstone Apartments in Kalamazoo.'
+  7c983b3f-3a63-4430-8099-b9016d133ac6  hook_status=draft  outreach_hook='Mid August is when 6521 Regina Dr went up for rent in Fort Worth.'
+  ba023e55-672d-4f0d-9018-43088495949d  hook_status=draft  outreach_hook='6521 Regina Dr is a Fort Worth rental.'
+  4191b1bd-1b93-4dfb-9b91-1880afd5ce44  hook_status=draft  outreach_hook='Since mid August, 1420 S Redondo Blvd #2 has been for rent in Los Angeles.'
+  4459bb05-3240-4af1-ac1f-8ffb0f61964f  hook_status=draft  outreach_hook='5 Boone St in Buffalo is at $1,050, down from $1,100.'
+  b21a5ac4-30cc-4b6c-9015-550511a1c966  hook_status=draft  outreach_hook='Nichols Square Apartments starts at $644 in Bay City.'
+  c5761a56-2f9f-421d-a081-41da9a049651  hook_status=draft  outreach_hook='Jersey City has 63 Hopkins Ave #6 for rent at $1,895.'
+stamp  arrived 14  passed 14  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-19-cursor-oct19b-b2-hooks --apply   [2026-10-19T18:44:43Z]
+stamp  arrived 7  passed 7  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-routing.json --label cursor-oct19b-b2-review --apply   [2026-10-19T18:44:48Z]
+REVIEW   33 picks, 21 personalized rendered, 21 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft
+              8  review:not_personalized
+              4  review:missing_variable
+
+run report: /workspace/tools/ingest/runs/2026-10-19-cursor-oct19b-b2-review.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner.batch_index --batch cursor-oct19b-b2 --plan-date 2026-10-06 --today 2026-10-19 --append   [2026-10-19T18:45:18Z]
+{
+  "batch": "cursor-oct19b-b2",
+  "plan_date": "2026-10-06",
+  "run_date": "2026-10-19",
+  "accounts": [
+    {
+      "record_id": "cebbdb18-7ce0-46f3-9fff-16936dd865d9",
+      "name": "GWR Management",
+      "domain": "gwrmanagementco.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Residential - Multifamily"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-28",
+      "benched_emailable": 3,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 3,
+      "levels_with_candidates": [
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "ed9970b9-f694-438e-9fb5-bf9b674103bc",
+      "name": "Cervelli Real Estate & Property Management",
+      "domain": "realestatenj.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-28",
+      "benched_emailable": 4,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 5,
+      "levels_with_candidates": [
+        "L1",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "fd399adf-d4ed-4a90-8c1c-29d5428d4d95",
+      "name": "akersellis.com",
+      "domain": "akersellis.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-28",
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 3,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "026c27b7-9a14-4e5d-8c0b-87a69537a769",
+      "name": "Golden Bee",
+      "domain": "goldenbeeproperties.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-29",
+      "benched_emailable": 4,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 6,
+      "levels_with_candidates": [
+        "L1",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "28a6f3b1-7c14-4387-93e9-aad8258ee285",
+      "name": "Brown Commercial Group",
+      "domain": "browncommercialgroup.com",
+      "employee_range": "11-50",
+      "sub_niches": [],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-29",
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "65550e0f-ee66-469f-956a-c3e07a3504d0",
+      "name": "Dasa Properties, LLC",
+      "domain": "dasaproperties.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-29",
+      "benched_emailable": 3,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "e3b283f9-1e88-40db-8733-fed3cfabad82",
+      "name": "Specialized 247 Property Management",
+      "domain": "specialized247.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Residential - Single Family"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-29",
+      "benched_emailable": 3,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 4,
+      "levels_with_candidates": [
+        "L1",
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "04454caf-c864-420f-8af4-3cbc9ed9ea49",
+      "name": "HALO Realty, LLC",
+      "domain": "halorealestate.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-30",
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 0,
+      "bank_candidates": 0,
+      "levels_with_candidates": [],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "5cc7004d-4421-4d8e-91ad-5b73a46383ba",
+      "name": "Bridger Properties",
+      "domain": "bridger-properties.com",
+      "employee_range": "11-50",
+      "sub_niches": [],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-30",
+      "benched_emailable": 4,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 8,
+      "levels_with_candidates": [
+        "L1",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "f65a227d-4fbc-46d5-8297-0dc57286ca64",
+      "name": "AvenueWest Managed Corporate Housing",
+      "domain": "avenuewest.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-30",
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "2c6f2234-8181-475e-af65-e6f02d690322",
+      "name": "American Capital Realty Group",
+      "domain": "amcapla.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Residential - Single Family",
+        "Residential - Multifamily"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-31",
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "d6327ce7-02f4-441d-ab72-b8474fee68bf",
+      "name": "Stonegate Group, LLC",
+      "domain": "stonegatellc.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-31",
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "ee55a2be-fb07-46aa-a8ac-c328897f844c",
+      "name": "Capitol Companies",
+      "domain": "capitolcorp.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-31",
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 3,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "f44c418d-961e-4702-a4e3-c6593f485707",
+      "name": "Aborn Powers, Inc.",
+      "domain": "abornpowers.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-31",
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 0,
+      "bank_candidates": 0,
+      "levels_with_candidates": [],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "fa29f0e2-0606-4a92-8565-317aee0229b4",
+      "name": "Classic Property Management",
+      "domain": "classicpm.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-31",
+      "benched_emailable": 4,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 7,
+      "levels_with_candidates": [
+        "L1",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "ffb9f254-5bb9-45eb-bec2-d4779d14c1a2",
+      "name": "Gemstone Management",
+      "domain": "gemstonemgt.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-07-31",
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 7,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "01ed046d-e861-43f3-9e44-8a42e3aa17e3",
+      "name": "Radius Properties",
+      "domain": "radiuspm.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-08-01",
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "2b4f1411-d05b-458f-960a-649396c6e149",
+      "name": "Winfield Property Management",
+      "domain": "winfieldliving.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Residential - Multifamily"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-08-01",
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "3be3ec4e-0f6f-4583-b907-45e8c8cfa8dc",
+      "name": "Asterra",
+      "domain": "asterra.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-08-01",
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 6,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "66dd6149-ad23-4e7a-97fc-e23e1a51122b",
+      "name": "Anderson Christie, Inc.",
+      "domain": "andersonchristie.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-08-01",
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "746cf1ab-914c-4d7b-95d7-81d6bbd0cd2a",
+      "name": "Choice New York Companies",
+      "domain": "choicenewyork.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Residential - Multifamily",
+        "Commercial / Retail"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-08-01",
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "a415f381-bdf1-4c21-a7a1-88d8ef9ce727",
+      "name": "J. Fisher Companies",
+      "domain": "jfisherco.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-08-01",
+      "benched_emailable": 5,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 11,
+      "levels_with_candidates": [
+        "L1",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    },
+    {
+      "record_id": "a4aba644-ce3e-49dc-8314-83dacd4435d2",
+      "name": "Gardner Group Of Michigan",
+      "domain": "gardnermi.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-08-01",
+      "benched_emailable": 3,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 4,
+      "levels_with_candidates": [
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    }
+  ],
+  "account_sizes": {
+    "11-50": 23
+  },
+  "finder": {
+    "searched_accounts": 25,
+    "people_found": 145,
+    "people_per_searched_account": 5.8,
+    "spend_usd": 1.0829
+  },
+  "banked": null,
+  "listing_groups": {
+    "with_days": 4,
+    "no_days": 8,
+    "none": 6,
+    "not_researched": 5
+  },
+  "picks": {
+    "total": 33,
+    "by": {
+      "sales": {
+        "L4": 7,
+        "L1": 2,
+        "L3": 5
+      },
+      "podcast": {
+        "L4": 4,
+        "L3": 3
+      },
+      "mentorship": {
+        "L4": 4
+      },
+      "content": {
+        "L1": 4,
+        "L4": 4
+      }
+    },
+    "by_channel": {
+      "Email": 33,
+      "LinkedIn": 0
+    },
+    "with_email": 33
+  },
+  "share_check": {
+    "groups": [
+      {
+        "persona": "C-suite",
+        "size": 19,
+        "rows": [
+          {
+            "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+            "status": "Live",
+            "share": 50.0,
+            "quota": 9,
+            "assigned": 9
+          },
+          {
+            "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+            "status": "Live",
+            "share": 20.0,
+            "quota": 4,
+            "assigned": 4
+          },
+          {
+            "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+            "status": "Live",
+            "share": 20.0,
+            "quota": 4,
+            "assigned": 4
+          },
+          {
+            "row": "content/Leasing/L4/C-suite/11-250/advice",
+            "status": "Live",
+            "share": 10.0,
+            "quota": 2,
+            "assigned": 2
+          }
+        ]
+      },
+      {
+        "persona": "Head of operations",
+        "size": 8,
+        "rows": [
+          {
+            "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+            "status": "Live",
+            "share": 90.0,
+            "quota": 7,
+            "assigned": 7
+          },
+          {
+            "row": "podcast/Leasing/L3/Head/11-250/guest-invite",
+            "status": "Live",
+            "share": 10.0,
+            "quota": 1,
+            "assigned": 1
+          }
+        ]
+      },
+      {
+        "persona": "Leasing agent",
+        "size": 6,
+        "rows": [
+          {
+            "row": "sales/Leasing/L1/Agent/11-250/intro",
+            "status": "Live",
+            "share": 70.0,
+            "quota": 4,
+            "assigned": 4
+          },
+          {
+            "row": "content/Leasing/L1/Agent/11-250/advice",
+            "status": "Live",
+            "share": 30.0,
+            "quota": 2,
+            "assigned": 2
+          }
+        ]
+      }
+    ],
+    "walk": {
+      "facts": true,
+      "fell_back": 6,
+      "no_row_fits": 0,
+      "facts_pending": 0,
+      "landed": [
+        {
+          "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "status": "Live",
+          "count": 7
+        },
+        {
+          "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "row": "content/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 2
+        },
+        {
+          "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "status": "Live",
+          "count": 4
+        },
+        {
+          "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 4
+        },
+        {
+          "head": "content/Leasing/L4/C-suite/11-250/advice",
+          "row": "content/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 2
+        },
+        {
+          "head": "sales/Leasing/L3/Head/11-250/slow-listing",
+          "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+          "status": "Live",
+          "count": 5
+        },
+        {
+          "head": "sales/Leasing/L3/Head/11-250/slow-listing",
+          "row": "podcast/Leasing/L3/Head/11-250/guest-invite",
+          "status": "Live",
+          "count": 2
+        },
+        {
+          "head": "podcast/Leasing/L3/Head/11-250/guest-invite",
+          "row": "podcast/Leasing/L3/Head/11-250/guest-invite",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L1/Agent/11-250/intro",
+          "row": "sales/Leasing/L1/Agent/11-250/intro",
+          "status": "Live",
+          "count": 2
+        },
+        {
+          "head": "sales/Leasing/L1/Agent/11-250/intro",
+          "row": "content/Leasing/L1/Agent/11-250/advice",
+          "status": "Live",
+          "count": 2
+        },
+        {
+          "head": "content/Leasing/L1/Agent/11-250/advice",
+          "row": "content/Leasing/L1/Agent/11-250/advice",
+          "status": "Live",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "contact": {
+    "rounds": 6,
+    "emails_found": 33,
+    "emails_failed": 33,
+    "vendor_errors": 0,
+    "spend_usd": 0.3959
+  },
+  "research": {
+    "openers": {
+      "prompts": 2,
+      "passed": 14,
+      "stopped": 19
+    },
+    "hooks": {
+      "people_by_status": {
+        "stopped": 4,
+        "stamped": 7
+      },
+      "exa_usd": 0.154
+    }
+  },
+  "review": {
+    "rendered": 21,
+    "changed_last_render": 21,
+    "by_reason": {
+      "review:missing_variable": 4,
+      "review:not_personalized": 8
+    }
+  },
+  "spend_usd": {
+    "finder": 1.0829,
+    "contact": 0.3959,
+    "hooks_exa": 0.154,
+    "total": 1.6328
+  },
+  "minutes_by_step": {
+    "find": 11.67,
+    "bank": null,
+    "listings": 30.48,
+    "contact": 10.8,
+    "openers": 21.5,
+    "hooks": null,
+    "review": 0.5
+  },
+  "run_files": [
+    "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-facts.json",
+    "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-listings2-facts.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-c1-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-c2-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-c3-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-c4-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-c5-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-c6-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-abornpowers-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-akersellis-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-amcapla-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-andersonchristie-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-asterra-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-avenuewest-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-bridger-properties-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-browncommercialgroup-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-capitolcorp-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-choicenewyork-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-classicpm-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-dasaproperties-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-gardnermi-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-gemstonemgt-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-goldenbeeproperties-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-gwrmanagementco-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-halorealestate-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-jfisherco-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-navytonavy-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-radiuspm-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-realestatenj-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-specialized247-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-stonegatellc-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-wdinvest-com.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-winfieldliving-com.json",
+    "tools/ingest/runs/2026-10-19-cursor-oct19b-b2-review.json",
+    "tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-plan.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/state.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-all-facts.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-facts.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-listings-ingest.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-listings-prepare.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b2-listings2-facts.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b2-listings2-listings-ingest.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b2-listings2-listings-prepare.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b2-openers-openers-ingest.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b2-openers-openers-prepare.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b2-openers-openers-stamp.json"
+  ]
+}
+appended to context/history/batch-index.jsonl
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:45:21Z]
+committed and pushed to main
+batch cursor-oct19b-b2 | stage finish: done | next stage: None
+contact: 6 rounds, $0.40 of $2.00, 33 found
+TASK report: 0 prompt file(s)

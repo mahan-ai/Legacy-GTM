@@ -1,0 +1,355 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-stonegatellc-com",
+ "label": "cursor-oct19b-b2-find-stonegatellc-com",
+ "started": "2026-10-19T17:29:26Z",
+ "ended": "2026-10-19T17:30:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.79
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.615
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 44.995
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:stonegatellc.com:0",
+     "reason": "extract:site_email",
+     "detail": "smcgrath@stonegatellc.com"
+    },
+    {
+     "id": "xr:stonegatellc.com:1",
+     "reason": "extract:site_email",
+     "detail": "dcalivas@stonegatellc.com"
+    },
+    {
+     "id": "xr:stonegatellc.com:2",
+     "reason": "extract:site_email",
+     "detail": "tabugov@stonegatellc.com"
+    },
+    {
+     "id": "xr:stonegatellc.com:3",
+     "reason": "extract:site_email",
+     "detail": "dchilders@stonegatellc.com"
+    },
+    {
+     "id": "xr:stonegatellc.com:4",
+     "reason": "extract:site_email",
+     "detail": "ccostello@stonegatellc.com"
+    },
+    {
+     "id": "xr:stonegatellc.com:5",
+     "reason": "extract:site_email",
+     "detail": "tkudakova@stonegatellc.com"
+    },
+    {
+     "id": "xr:stonegatellc.com:6",
+     "reason": "extract:site_email",
+     "detail": "jmcgrath@stonegatellc.com"
+    },
+    {
+     "id": "xr:stonegatellc.com:7",
+     "reason": "extract:site_email",
+     "detail": "npolymeros@stonegatellc.com"
+    },
+    {
+     "id": "xr:stonegatellc.com:8",
+     "reason": "extract:site_email",
+     "detail": "jramirez@stonegatellc.com"
+    },
+    {
+     "id": "xr:stonegatellc.com:9",
+     "reason": "extract:site_email",
+     "detail": "rsilva@stonegatellc.com"
+    },
+    {
+     "id": "xr:stonegatellc.com:10",
+     "reason": "extract:site_email",
+     "detail": "mwaggett@stonegatellc.com"
+    },
+    {
+     "id": "xr:stonegatellc.com:11",
+     "reason": "extract:site_email",
+     "detail": "tesswatt@stonegatellc.com"
+    }
+   ],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:stonegatellc.com:ACwAACXEAUoB9kmGsBXO9eR_ZjfmLkzokQWZrYI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonegatellc.com:tatiana-abugov",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:stonegatellc.com:dayna-childers",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:stonegatellc.com:caroline-costello",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:stonegatellc.com:tetiana-kudakova",
+     "reason": "label:not_target",
+     "detail": "Staff Accountant"
+    },
+    {
+     "id": "web:stonegatellc.com:james-mcgrath",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:stonegatellc.com:nicholas-polymeros",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:stonegatellc.com:rob-silva",
+     "reason": "label:not_target",
+     "detail": "Maintenance"
+    },
+    {
+     "id": "web:stonegatellc.com:meg-waggett",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:stonegatellc.com:tess-watt",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stonegatellc.com:ACwAAAZYlSUBCLwjioiXljjA63PON3pZ-YHEke0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.73
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:stonegatellc.com:sean-mcgrath",
+     "reason": "merge:duplicate",
+     "detail": "li:stonegatellc.com:ACwAAAZYlSUBCLwjioiXljjA63PON3pZ-YHEke0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stonegatellc.com:ACwAAAZYlSUBCLwjioiXljjA63PON3pZ-YHEke0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAZYlSUBCLwjioiXljjA63PON3pZ-YHEke0 -> https://www.linkedin.com/in/sean-mcgrath-9717a52b"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000765,
+  "total_usd": 0.0283,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0283,
+  "usd_per_person": 0.0071
+ },
+ "timings": {
+  "total_seconds": 78.149,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.79,
+   "linkedin": 15.615,
+   "website": 44.995,
+   "extract": 0.019,
+   "label": 16.73,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-stonegatellc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-stonegatellc-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-stonegatellc-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0283,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.00023,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "stonegatellc.com",
+    "record_id": "d6327ce7-02f4-441d-ab72-b8474fee68bf",
+    "identity": {
+     "attio_name": "Stonegate Group, LLC",
+     "site_name": "Stonegate LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/stonegate-group",
+     "linkedin": "https://www.linkedin.com/company/stonegate-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://stonegatellc.com/our-team/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-stonegatellc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,446 @@
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run prepare   [2026-10-19T17:51:58Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T17:52:03Z]
+committed and pushed to main
+[plan lock: waited 23s]   [2026-10-19T17:52:26Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b3-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b3-p2   [2026-10-19T17:52:26Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 1  passed 1  stopped 0  BALANCED
+fill  arrived 7  passed 2  stopped 5  BALANCED
+route  arrived 2  passed 2  stopped 0  BALANCED
+research  arrived 0  passed 0  stopped 0  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:contacted_recently  (1)  e8da30c7-83c2-43ea-a8d5-d9ed63e84cf2
+  fill:level_taken  (4)  4e167633-c192-4066-b575-e3c23c2e8958, 5076ab32-879d-4bec-9c2a-c3f9b375e9fc, 8f98da97-2a22-4f46-9b74-ed3a94a2a07a, 5dabed60-c283-458e-b9c6-4280a2abf332
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-p2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-p2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-p2-presence-needed.json (4 to read)
+picks by channel: Email 2, LinkedIn 0
+accounts by size: 11-50 1
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct19b-b3-p2-facts-needed.json --label cursor-oct19b-b3-listings   [2026-10-19T17:52:39Z]
+run 2026-10-19-cursor-oct19b-b3-listings
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings/prompts/listings-01.md
+listings  arrived 1  passed 1  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-listings-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T17:52:41Z]
+committed and pushed to main
+batch cursor-oct19b-b3 | stage prepare: done | next stage: contact
+contact: 0 rounds, $0.00 of $2.00, 0 found
+TASK listings: 1 prompt file(s)
+  tools/research/runs/2026-10-19-cursor-oct19b-b3-listings/prompts/listings-01.md
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run contact   [2026-10-19T18:04:28Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:04:35Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research listings ingest /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings/responses/listings-01.json --run 2026-10-19-cursor-oct19b-b3-listings   [2026-10-19T18:04:35Z]
+facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json  (2 facts: with_days 0, no_days 1, none 0)
+listings  arrived 1  passed 1  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-listings-ingest.json
+[exit 0]
+[plan lock: waited 19s]   [2026-10-19T18:04:55Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b3-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b3-f1 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json   [2026-10-19T18:04:55Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 1  passed 1  stopped 0  BALANCED
+fill  arrived 7  passed 2  stopped 5  BALANCED
+route  arrived 2  passed 2  stopped 0  BALANCED
+research  arrived 0  passed 0  stopped 0  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:contacted_recently  (1)  e8da30c7-83c2-43ea-a8d5-d9ed63e84cf2
+  fill:level_taken  (4)  4e167633-c192-4066-b575-e3c23c2e8958, 5076ab32-879d-4bec-9c2a-c3f9b375e9fc, 8f98da97-2a22-4f46-9b74-ed3a94a2a07a, 5dabed60-c283-458e-b9c6-4280a2abf332
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-f1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-f1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-f1-presence-needed.json (4 to read)
+picks by channel: Email 2, LinkedIn 0
+accounts by size: 11-50 1
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:05:17Z]
+[commit: committed and pushed to main]   [2026-10-19T18:05:17Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19b-b3-f1-contact.json --label cursor-oct19b-b3-c1 --cap-usd 0.20 --apply   [2026-10-19T18:05:17Z]
+[contact] WARNING: findymail did not answer 2 lookup(s) (2 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 2  passed 2  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 2  passed 0  stopped 2  BALANCED
+finders  arrived 2  passed 0  stopped 2  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 2  passed 0  stopped 2  BALANCED
+write  arrived 2  passed 2  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (2)  3a20a9b4-eafb-4093-9757-48faecf2a3da, 27234738-9f44-46dc-aaf0-8f0c73bd15dd
+-- finders stopped, by reason --
+  finder:not_found  (2)  3a20a9b4-eafb-4093-9757-48faecf2a3da, 27234738-9f44-46dc-aaf0-8f0c73bd15dd
+-- outcome stopped, by reason --
+  contact:not_found  (2)  3a20a9b4-eafb-4093-9757-48faecf2a3da, 27234738-9f44-46dc-aaf0-8f0c73bd15dd
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b3-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b3-r1 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json   [2026-10-19T18:06:08Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 1  passed 1  stopped 0  BALANCED
+fill  arrived 7  passed 2  stopped 5  BALANCED
+route  arrived 2  passed 2  stopped 0  BALANCED
+research  arrived 0  passed 0  stopped 0  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:lookup_failed  (2)  27234738-9f44-46dc-aaf0-8f0c73bd15dd, 3a20a9b4-eafb-4093-9757-48faecf2a3da
+  fill:contacted_recently  (1)  e8da30c7-83c2-43ea-a8d5-d9ed63e84cf2
+  fill:level_taken  (2)  5076ab32-879d-4bec-9c2a-c3f9b375e9fc, 8f98da97-2a22-4f46-9b74-ed3a94a2a07a
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r1-presence-needed.json (4 to read)
+picks by channel: Email 2, LinkedIn 0
+accounts by size: 11-50 1
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:06:25Z]
+[commit: committed and pushed to main]   [2026-10-19T18:06:25Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19b-b3-c2-input.json --label cursor-oct19b-b3-c2 --cap-usd 0.20 --apply   [2026-10-19T18:06:25Z]
+[contact] WARNING: findymail did not answer 2 lookup(s) (2 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 2  passed 2  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 2  passed 0  stopped 2  BALANCED
+finders  arrived 2  passed 0  stopped 2  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 2  passed 0  stopped 2  BALANCED
+write  arrived 2  passed 2  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (2)  4e167633-c192-4066-b575-e3c23c2e8958, 5dabed60-c283-458e-b9c6-4280a2abf332
+-- finders stopped, by reason --
+  finder:not_found  (2)  4e167633-c192-4066-b575-e3c23c2e8958, 5dabed60-c283-458e-b9c6-4280a2abf332
+-- outcome stopped, by reason --
+  contact:not_found  (2)  4e167633-c192-4066-b575-e3c23c2e8958, 5dabed60-c283-458e-b9c6-4280a2abf332
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b3-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b3-r2 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json   [2026-10-19T18:07:13Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 1  passed 1  stopped 0  BALANCED
+fill  arrived 7  passed 1  stopped 6  BALANCED
+route  arrived 1  passed 1  stopped 0  BALANCED
+research  arrived 0  passed 0  stopped 0  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:lookup_failed  (4)  27234738-9f44-46dc-aaf0-8f0c73bd15dd, 3a20a9b4-eafb-4093-9757-48faecf2a3da, 4e167633-c192-4066-b575-e3c23c2e8958, 5dabed60-c283-458e-b9c6-4280a2abf332
+  fill:contacted_recently  (1)  e8da30c7-83c2-43ea-a8d5-d9ed63e84cf2
+  fill:level_taken  (1)  8f98da97-2a22-4f46-9b74-ed3a94a2a07a
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r2-presence-needed.json (4 to read)
+picks by channel: Email 1, LinkedIn 0
+accounts by size: 11-50 1
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:07:28Z]
+[commit: committed and pushed to main]   [2026-10-19T18:07:28Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19b-b3-c3-input.json --label cursor-oct19b-b3-c3 --cap-usd 0.10 --apply   [2026-10-19T18:07:28Z]
+[contact] WARNING: findymail did not answer 1 lookup(s) (1 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 0  stopped 1  BALANCED
+finders  arrived 1  passed 0  stopped 1  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 0  stopped 1  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (1)  5076ab32-879d-4bec-9c2a-c3f9b375e9fc
+-- finders stopped, by reason --
+  finder:not_found  (1)  5076ab32-879d-4bec-9c2a-c3f9b375e9fc
+-- outcome stopped, by reason --
+  contact:not_found  (1)  5076ab32-879d-4bec-9c2a-c3f9b375e9fc
+[exit 0]
+[plan lock: waited 6s]   [2026-10-19T18:08:14Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b3-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b3-r3 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json   [2026-10-19T18:08:14Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 1  passed 1  stopped 0  BALANCED
+fill  arrived 7  passed 1  stopped 6  BALANCED
+route  arrived 1  passed 1  stopped 0  BALANCED
+research  arrived 0  passed 0  stopped 0  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:lookup_failed  (5)  27234738-9f44-46dc-aaf0-8f0c73bd15dd, 3a20a9b4-eafb-4093-9757-48faecf2a3da, 4e167633-c192-4066-b575-e3c23c2e8958, 5076ab32-879d-4bec-9c2a-c3f9b375e9fc, 5dabed60-c283-458e-b9c6-4280a2abf332
+  fill:contacted_recently  (1)  e8da30c7-83c2-43ea-a8d5-d9ed63e84cf2
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r3-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r3-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r3-presence-needed.json (4 to read)
+picks by channel: Email 1, LinkedIn 0
+accounts by size: 11-50 1
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:08:28Z]
+[commit: committed and pushed to main]   [2026-10-19T18:08:28Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19b-b3-c4-input.json --label cursor-oct19b-b3-c4 --cap-usd 0.10 --apply   [2026-10-19T18:08:28Z]
+[contact] WARNING: findymail did not answer 1 lookup(s) (1 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 0  stopped 1  BALANCED
+finders  arrived 1  passed 0  stopped 1  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 0  stopped 1  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (1)  8f98da97-2a22-4f46-9b74-ed3a94a2a07a
+-- finders stopped, by reason --
+  finder:not_found  (1)  8f98da97-2a22-4f46-9b74-ed3a94a2a07a
+-- outcome stopped, by reason --
+  contact:not_found  (1)  8f98da97-2a22-4f46-9b74-ed3a94a2a07a
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b3-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b3-r4 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json   [2026-10-19T18:09:11Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 1  passed 1  stopped 0  BALANCED
+fill  arrived 7  passed 0  stopped 7  BALANCED
+route  arrived 0  passed 0  stopped 0  BALANCED
+research  arrived 0  passed 0  stopped 0  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:lookup_failed  (6)  27234738-9f44-46dc-aaf0-8f0c73bd15dd, 3a20a9b4-eafb-4093-9757-48faecf2a3da, 4e167633-c192-4066-b575-e3c23c2e8958, 5076ab32-879d-4bec-9c2a-c3f9b375e9fc, 5dabed60-c283-458e-b9c6-4280a2abf332
+  fill:contacted_recently  (1)  e8da30c7-83c2-43ea-a8d5-d9ed63e84cf2
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r4-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r4-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-r4-presence-needed.json (4 to read)
+picks by channel: Email 0, LinkedIn 0
+accounts by size: 11-50 1
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b3-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b3-final --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json   [2026-10-19T18:09:29Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 1  passed 1  stopped 0  BALANCED
+fill  arrived 7  passed 0  stopped 7  BALANCED
+route  arrived 0  passed 0  stopped 0  BALANCED
+research  arrived 0  passed 0  stopped 0  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:lookup_failed  (6)  27234738-9f44-46dc-aaf0-8f0c73bd15dd, 3a20a9b4-eafb-4093-9757-48faecf2a3da, 4e167633-c192-4066-b575-e3c23c2e8958, 5076ab32-879d-4bec-9c2a-c3f9b375e9fc, 5dabed60-c283-458e-b9c6-4280a2abf332
+  fill:contacted_recently  (1)  e8da30c7-83c2-43ea-a8d5-d9ed63e84cf2
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-presence-needed.json (4 to read)
+picks by channel: Email 0, LinkedIn 0
+accounts by size: 11-50 1
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:09:43Z]
+[commit: committed and pushed to main]   [2026-10-19T18:09:43Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json --people tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-plan.json --label cursor-oct19b-b3-openers   [2026-10-19T18:09:43Z]
+run 2026-10-19-cursor-oct19b-b3-openers
+0 prompts written: every person stopped (see ledger)
+openers  arrived 0  passed 0  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-openers-openers-prepare.json
+[exit 1]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-research-emailable.json   [2026-10-19T18:09:43Z]
+hookable: 0 of 0 -> tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-research-emailable.json 
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:09:45Z]
+committed and pushed to main
+batch cursor-oct19b-b3 | stage contact: done | next stage: finish
+contact: 4 rounds, $0.02 of $2.00, 0 found
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run finish   [2026-10-19T18:09:48Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:09:50Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-routing.json --label cursor-oct19b-b3-review --apply   [2026-10-19T18:09:50Z]
+REVIEW   0 picks, 0 personalized rendered, 0 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft
+
+run report: /workspace/tools/ingest/runs/2026-10-19-cursor-oct19b-b3-review.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner.batch_index --batch cursor-oct19b-b3 --plan-date 2026-10-06 --today 2026-10-19 --append   [2026-10-19T18:09:50Z]
+{
+  "batch": "cursor-oct19b-b3",
+  "plan_date": "2026-10-06",
+  "run_date": "2026-10-19",
+  "accounts": [
+    {
+      "record_id": "09776dc8-baf7-4c36-99dd-5e154214249b",
+      "name": "M&D CRE",
+      "domain": "mdregroup.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "PM - General"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": "2026-08-02",
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 4,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-19"
+    }
+  ],
+  "account_sizes": {
+    "11-50": 1
+  },
+  "finder": {
+    "searched_accounts": 1,
+    "people_found": 7,
+    "people_per_searched_account": 7.0,
+    "spend_usd": 0.0654
+  },
+  "banked": null,
+  "listing_groups": {
+    "with_days": 0,
+    "no_days": 1,
+    "none": 0,
+    "not_researched": 0
+  },
+  "picks": {
+    "total": 0,
+    "by": {},
+    "by_channel": {
+      "Email": 0,
+      "LinkedIn": 0
+    },
+    "with_email": 0
+  },
+  "share_check": {
+    "groups": [],
+    "walk": {
+      "facts": true,
+      "fell_back": 0,
+      "no_row_fits": 0,
+      "facts_pending": 0,
+      "landed": []
+    }
+  },
+  "contact": {
+    "rounds": 4,
+    "emails_found": 0,
+    "emails_failed": 6,
+    "vendor_errors": 0,
+    "spend_usd": 0.0164
+  },
+  "research": {
+    "openers": {
+      "prompts": 0,
+      "passed": 0,
+      "stopped": 0
+    },
+    "hooks": null
+  },
+  "review": {
+    "rendered": 0,
+    "changed_last_render": 0,
+    "by_reason": {}
+  },
+  "spend_usd": {
+    "finder": 0.0654,
+    "contact": 0.0164,
+    "hooks_exa": null,
+    "total": 0.0818
+  },
+  "minutes_by_step": {
+    "find": 1.32,
+    "bank": null,
+    "listings": 11.95,
+    "contact": 3.9,
+    "openers": 0.0,
+    "hooks": null,
+    "review": 0.0
+  },
+  "run_files": [
+    "/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b3-c1-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b3-c2-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b3-c3-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b3-c4-contact.json",
+    "tools/finder/runs/2026-10-19-cursor-oct19b-b3-find-mdregroup-com.json",
+    "tools/ingest/runs/2026-10-19-cursor-oct19b-b3-review.json",
+    "tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-plan.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-listings-ingest.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-listings-prepare.json",
+    "tools/research/runs/2026-10-19-cursor-oct19b-b3-openers-openers-prepare.json"
+  ]
+}
+appended to context/history/batch-index.jsonl
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:09:52Z]
+committed and pushed to main
+batch cursor-oct19b-b3 | stage finish: done | next stage: None
+contact: 4 rounds, $0.02 of $2.00, 0 found
+TASK report: 0 prompt file(s)

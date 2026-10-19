@@ -1,0 +1,420 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b1-c3-contact",
+ "label": "cursor-oct19b-b1-c3-contact",
+ "started": "2026-10-19T18:14:22Z",
+ "ended": "2026-10-19T18:17:25Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "ee4bffbc-5f0e-4ab5-8a5c-3c0d4799313e",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "c56d5f21-97fc-49af-876b-8779f111a10a",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "d76855fe-2594-4262-add9-693f77df8f2a",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "d76855fe-2594-4262-add9-693f77df8f2a",
+     "reason": "convention:pattern_learned",
+     "detail": "first"
+    }
+   ],
+   "seconds": 25.796
+  },
+  {
+   "name": "finders",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "ee4bffbc-5f0e-4ab5-8a5c-3c0d4799313e",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "d76855fe-2594-4262-add9-693f77df8f2a",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "ee4bffbc-5f0e-4ab5-8a5c-3c0d4799313e",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "c56d5f21-97fc-49af-876b-8779f111a10a",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "d76855fe-2594-4262-add9-693f77df8f2a",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    }
+   ],
+   "seconds": 86.222
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.108
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "ee4bffbc-5f0e-4ab5-8a5c-3c0d4799313e",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "d76855fe-2594-4262-add9-693f77df8f2a",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 19.844
+  },
+  {
+   "name": "write",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.428
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.111
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0421,
+  "by_kind": {
+   "catch_all_probe": 0.0181,
+   "verify": 0.0041,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.02
+  },
+  "found": 1,
+  "usd_per_found": 0.0421
+ },
+ "timings": {
+  "total_seconds": 152.509,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 25.796,
+   "finders": 86.222,
+   "verify": 8.108,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 19.844,
+   "write": 1.428,
+   "queue": 11.111
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct19b-b1-c3-input.json",
+  "today": "2026-10-19",
+  "rows": [
+   {
+    "record_id": "ee4bffbc-5f0e-4ab5-8a5c-3c0d4799313e",
+    "account_id": "517b4aa6-81e7-45ad-a9fc-198697579788",
+    "domain": "premierpropertyma.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "c56d5f21-97fc-49af-876b-8779f111a10a",
+    "account_id": "c2761025-6dd5-4b8f-93df-60e4f8c126f2",
+    "domain": "m2regroup.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "cheyanne.camp@m2regroup.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.03,
+    "writes": {
+     "email_addresses": [
+      "cheyanne.camp@m2regroup.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "d76855fe-2594-4262-add9-693f77df8f2a",
+    "account_id": "63d104da-b479-4f4e-8dd0-b38716408418",
+    "domain": "azaripm.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "ee4bffbc-5f0e-4ab5-8a5c-3c0d4799313e",
+   "d76855fe-2594-4262-add9-693f77df8f2a"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0421,
+   "by_kind": {
+    "catch_all_probe": 0.0181,
+    "verify": 0.0041,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.02
+   }
+  },
+  "catch_all": {
+   "premierpropertyma.com": "No",
+   "m2regroup.com": "No",
+   "azaripm.com": "No"
+  },
+  "catch_all_control": {
+   "premierpropertyma.com": {
+    "addresses": [
+     "drupkuxtiqyl@premierpropertyma.com",
+     "kztbnnstnsos@premierpropertyma.com",
+     "bibdobmvvyio@premierpropertyma.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "m2regroup.com": {
+    "addresses": [
+     "nywysiiajywg@m2regroup.com",
+     "xuiqnusokvec@m2regroup.com",
+     "svlaormhteuy@m2regroup.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "azaripm.com": {
+    "addresses": [
+     "xpzaamqqdppq@azaripm.com",
+     "tzhcibyztkdf@azaripm.com",
+     "kzianvcpouem@azaripm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "m2regroup.com": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 3
+   },
+   "prospeo": {
+    "400 not_found": 3
+   },
+   "anymailfinder": {
+    "200 found": 1,
+    "200 not_found": 2
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

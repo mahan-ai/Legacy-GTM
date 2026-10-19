@@ -1,0 +1,95 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "ffb9f254-5bb9-45eb-bec2-d4779d14c1a2",
+      "domain": "gemstonemgt.com",
+      "name": "Gemstone Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.ashfordcourtapts.com/floor-plans",
+      "category": "no_days",
+      "listing": {
+        "name": "Ashford Court Apartments",
+        "address_full": "12777 Ashford Point, Houston, TX 77082",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.ashfordcourtapts.com/floor-plans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Ashford Court floor-plans page is copyright Gemstone Management LLC and its Apply Now link is gemstonem.twa.rentmanager.com propertyID=12; 713apts.com lists it as managed by Gemstone Mgmt."
+      },
+      "evidence": "On 2026-10-19 the Ashford Court site at 12777 Ashford Point, Houston, TX 77082 showed floor plans and an apply link on Gemstone's Rent Manager portal. The page says Ask For Price, so there is no list date.",
+      "unknowns": "Gemstone's own site projects are unnamed and both Rent Manager portals are login-only. No per-unit vacancy or listed date was on the community page. Other communities they manage were not found."
+    },
+    {
+      "account_id": "01ed046d-e861-43f3-9e44-8a42e3aa17e3",
+      "domain": "radiuspm.com",
+      "name": "Radius Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "radiuspm.com redirects to notfound.apts247.info (site no longer active). The company tied to careers@radiuspm.com is Radius Properties in Fort Lee, NJ; guessed AppFolio subdomains were not their listings.",
+      "unknowns": "No current public rental feed, community site, or vacant unit attributed to this Radius Properties was found."
+    },
+    {
+      "account_id": "2b4f1411-d05b-458f-960a-649396c6e149",
+      "domain": "winfieldliving.com",
+      "name": "Winfield Property Management",
+      "listing_model": "mixed",
+      "live_listings": 130,
+      "feed_url": "https://winfieldpm.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 4116 at Flyway Crossings",
+        "address_full": "4116 S 174th E Ave, Tulsa, OK 74134",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://winfieldpm.appfolio.com/listings/detail/ff5b41da-627c-406f-a8f3-3f423f34f7e6",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "winfieldliving.com links to winfieldpm.appfolio.com; that feed lists 4116 S 174th E Ave available now at $2,299, 3 bed, and Zillow's Flyway Crossings page shows Unit 4116 at the same rent."
+      },
+      "evidence": "On 2026-10-19 Winfield's AppFolio feed had 130 rental listings across its Tulsa-area communities, including Unit 4116 at Flyway Crossings available now. Zillow shows that unit available Oct 1 at $2,299 but no Listed-for-rent date.",
+      "unknowns": "Zillow homes URLs for 3505 Oakhill Dr, 4116 S 174th E Ave, and 1411 S Quaker Ave resolved to the wrong city or a sale page, so no rental price history was read. Available-now dates on AppFolio are move-in dates, not list dates."
+    },
+    {
+      "account_id": "3be3ec4e-0f6f-4583-b907-45e8c8cfa8dc",
+      "domain": "asterra.com",
+      "name": "Asterra",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://asterra.com/commercial/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Asterra's commercial feed lists office, retail, industrial, flex, and land for sale or lease (109 listing URLs in the sitemap). Sampled pages such as 135 Mourning Dove Ln, 608 Morrow St, and 5619 Lakeshore Blvd are office or land, not homes for rent.",
+      "unknowns": "asterra.appfolio.com/listings returned no vacancies but showed no company name, so it may not be this firm. No residential rental was found on asterra.com."
+    },
+    {
+      "account_id": "746cf1ab-914c-4d7b-95d7-81d6bbd0cd2a",
+      "domain": "choicenewyork.com",
+      "name": "Choice New York Companies",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "http://choice.realtymx.com/index.cfm?cat=118&page=searchArea",
+      "category": "with_days",
+      "listing": {
+        "name": "88 Linden Boulevard #3H",
+        "address_full": "88 Linden Boulevard #3H, Brooklyn, NY 11226",
+        "days": 37,
+        "days_signal": "other",
+        "listed_date": "2026-09-12",
+        "source_url": "https://www.cityrealty.com/nyc/prospect-lefferts-gardens/88-linden-boulevard/74553",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Choice New York RealtyMX listing ID 3462 is the exclusive $3,000 rental at 88 Linden Boulevard #3H (agent Rodolfo Perez); CityRealty shows that same unit active at $3,000."
+      },
+      "evidence": "CityRealty, fetched 2026-10-19, lists Apt 3H at $3,000 as listed on Sep 12, 2026 (37 days) and Apt 8D as listed Sep 24, 2026 (25 days). Coldwell Banker shows the same Sep 24, 2026 MLS Listed row for #8D. The #3H page was still on Choice's RealtyMX feed today. 2026-10-19 minus 2026-09-12 is 37 days.",
+      "unknowns": "Only the Brooklyn RealtyMX results page was inventoried (five exclusive rentals). 393 Weirfield Street #702 had no list date. Zillow's 88 Linden Blvd page is the building, with no unit rental history. CityRealty is not one of the named MLS mirrors; the sister unit's date matched Coldwell Banker."
+    }
+  ]
+}

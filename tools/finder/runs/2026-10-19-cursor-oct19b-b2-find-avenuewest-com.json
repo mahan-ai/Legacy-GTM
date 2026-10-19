@@ -1,0 +1,263 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-avenuewest-com",
+ "label": "cursor-oct19b-b2-find-avenuewest-com",
+ "started": "2026-10-19T17:29:14Z",
+ "ended": "2026-10-19T17:30:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.385
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.703
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:avenuewest.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 26.638
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:avenuewest.com:ACwAACPSDsgBg5OWkeOXE9jEocxL82I4FmA9-BU",
+     "reason": "label:not_target",
+     "detail": "Property Coordinator"
+    },
+    {
+     "id": "li:avenuewest.com:ACwAAAO6TCkBZek2JJ4eTQI4IaDykDcoQUGK1iE",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:avenuewest.com:ACwAAAC8AXsBkyhsdk_9_CUMpd0OoX4I607KUIg",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:avenuewest.com:ACwAAAcbn3wBk3HXzEEpUYQhNRKnAs7zMNVXQ1o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:avenuewest.com:ACwAAAO6TCkBZek2JJ4eTQI4IaDykDcoQUGK1iE",
+     "reason": "label:company_mismatch",
+     "detail": "AvenueWest Colorado Springs"
+    },
+    {
+     "id": "li:avenuewest.com:ACwAAAC8AXsBkyhsdk_9_CUMpd0OoX4I607KUIg",
+     "reason": "label:company_mismatch",
+     "detail": "AvenueWest Northern Colorado"
+    }
+   ],
+   "seconds": 17.338
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:avenuewest.com:ACwAAAQuRRQBcr_c7HCdcy1nze-eTwJG3y2CC0Y",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAQuRRQBcr_c7HCdcy1nze-eTwJG3y2CC0Y -> https://www.linkedin.com/in/angela-healy-avenuewest"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000475,
+  "total_usd": 0.0355,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0355,
+  "usd_per_person": 0.0118
+ },
+ "timings": {
+  "total_seconds": 55.064,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.385,
+   "linkedin": 10.703,
+   "website": 26.638,
+   "extract": 0.0,
+   "label": 17.338,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-avenuewest-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-avenuewest-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0355,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000255,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "avenuewest.com",
+    "record_id": "f65a227d-4fbc-46d5-8297-0dc57286ca64",
+    "identity": {
+     "attio_name": "AvenueWest Managed Corporate Housing",
+     "site_name": "AvenueWest",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/avenuewest-corporate-housing",
+     "linkedin": "https://www.linkedin.com/company/avenuewest-corporate-housing",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/876765",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-avenuewest-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

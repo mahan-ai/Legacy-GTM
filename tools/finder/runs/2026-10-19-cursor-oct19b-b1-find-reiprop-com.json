@@ -1,0 +1,319 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b1-find-reiprop-com",
+ "label": "cursor-oct19b-b1-find-reiprop-com",
+ "started": "2026-10-19T17:27:21Z",
+ "ended": "2026-10-19T17:28:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.423
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:reiprop.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 9.591
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:reiprop.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:reiprop.com",
+     "reason": "website:redirected",
+     "detail": "reipropertymanagement.com"
+    }
+   ],
+   "seconds": 17.797
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:reiprop.com:ACwAACSFuRYBNKpoTPBybDX3qO_AIBBeWrYsn4w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:reiprop.com:ACwAACe_UhkBxRBbcCIX7vCsHU2_l6IYtpjtNS4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:reiprop.com:ACwAAAYsAj4B9g9fynZcqS-vi8Uw_O_MYqENOfs",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:reiprop.com:ACwAABQtcrQBFeKePTnYKtu7HEWO8miO2FSMg4Y",
+     "reason": "label:company_mismatch",
+     "detail": "REI Property Management, LLC"
+    },
+    {
+     "id": "li:reiprop.com:ACwAABQtcrQBFeKePTnYKtu7HEWO8miO2FSMg4Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reiprop.com:ACwAAAAc_8kBiuqBM0ujitWzlA1K6TadUAhewdU",
+     "reason": "label:company_mismatch",
+     "detail": "REI Real Estate & Property Management"
+    },
+    {
+     "id": "li:reiprop.com:ACwAAAAc_8kBiuqBM0ujitWzlA1K6TadUAhewdU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reiprop.com:ACwAACe_UhkBxRBbcCIX7vCsHU2_l6IYtpjtNS4",
+     "reason": "label:company_mismatch",
+     "detail": "Transit Private Car Service, Inc"
+    },
+    {
+     "id": "li:reiprop.com:ACwAAAGEumMBLhHAPUoJz0a9IRy8MLcp0TIyV3c",
+     "reason": "label:company_mismatch",
+     "detail": "REI Real Estate & Property Management"
+    },
+    {
+     "id": "li:reiprop.com:ACwAAAGEumMBLhHAPUoJz0a9IRy8MLcp0TIyV3c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reiprop.com:ACwAAAmj3rwBHjb9lPfJUluw8fI6pdmXEjclJJw",
+     "reason": "label:company_mismatch",
+     "detail": "REI Real Estate and Property Management"
+    },
+    {
+     "id": "li:reiprop.com:ACwAAAmj3rwBHjb9lPfJUluw8fI6pdmXEjclJJw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.48
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:reiprop.com:ACwAAAmj3rwBHjb9lPfJUluw8fI6pdmXEjclJJw",
+     "reason": "merge:duplicate",
+     "detail": "li:reiprop.com:ACwAABQtcrQBFeKePTnYKtu7HEWO8miO2FSMg4Y"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:reiprop.com:ACwAAAmj3rwBHjb9lPfJUluw8fI6pdmXEjclJJw",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:reiprop.com:ACwAABQtcrQBFeKePTnYKtu7HEWO8miO2FSMg4Y"
+    },
+    {
+     "id": "li:reiprop.com:ACwAABQtcrQBFeKePTnYKtu7HEWO8miO2FSMg4Y",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABQtcrQBFeKePTnYKtu7HEWO8miO2FSMg4Y -> https://www.linkedin.com/in/laura-rajavuori-3101b846"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000433,
+  "total_usd": 0.0449,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0449,
+  "usd_per_person": 0.015
+ },
+ "timings": {
+  "total_seconds": 46.291,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.423,
+   "linkedin": 9.591,
+   "website": 17.797,
+   "extract": 0.0,
+   "label": 18.48,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-reiprop-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-reiprop-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0449,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "exa_company": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000284,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "reiprop.com",
+    "record_id": "90db0e12-9432-45c3-9b50-a99bbfbcfee8",
+    "identity": {
+     "attio_name": "Rei Property Managem",
+     "site_name": "Rei Property Managem",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rei-property-management-llc",
+     "linkedin": "https://www.linkedin.com/company/rei-property-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-reiprop-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

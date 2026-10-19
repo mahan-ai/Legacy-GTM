@@ -1,0 +1,280 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b1-find-rei-pm-net",
+ "label": "cursor-oct19b-b1-find-rei-pm-net",
+ "started": "2026-10-19T17:27:21Z",
+ "ended": "2026-10-19T17:27:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.751
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.232
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:rei-pm.net",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:rei-pm.net",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:rei-pm.net",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 1.55
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:rei-pm.net:ACwAABkrZBYB-0MYSEwLScauwNzpWAv66yTzJ80",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rei-pm.net:ACwAAByf2F4BQIVYrZASqVQXPK9pxpaKhjr-d8U",
+     "reason": "label:company_mismatch",
+     "detail": "REI Property and Asset Management"
+    },
+    {
+     "id": "li:rei-pm.net:ACwAAByf2F4BQIVYrZASqVQXPK9pxpaKhjr-d8U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:rei-pm.net:ACwAAAFiRAYB3neLn6MN65wDOel76sleFZzB9Tg",
+     "reason": "label:company_mismatch",
+     "detail": "REI Property and Asset Management"
+    },
+    {
+     "id": "li:rei-pm.net:ACwAAAFiRAYB3neLn6MN65wDOel76sleFZzB9Tg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 16.191
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:rei-pm.net:ACwAAAFiRAYB3neLn6MN65wDOel76sleFZzB9Tg",
+     "reason": "merge:duplicate",
+     "detail": "li:rei-pm.net:ACwAAByf2F4BQIVYrZASqVQXPK9pxpaKhjr-d8U"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rei-pm.net:ACwAAAFiRAYB3neLn6MN65wDOel76sleFZzB9Tg",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rei-pm.net:ACwAAByf2F4BQIVYrZASqVQXPK9pxpaKhjr-d8U"
+    },
+    {
+     "id": "li:rei-pm.net:ACwAAByf2F4BQIVYrZASqVQXPK9pxpaKhjr-d8U",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAByf2F4BQIVYrZASqVQXPK9pxpaKhjr-d8U -> https://www.linkedin.com/in/arthur-stueck-a329377"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000228,
+  "total_usd": 0.0302,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0302,
+  "usd_per_person": 0.0151
+ },
+ "timings": {
+  "total_seconds": 31.724,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.751,
+   "linkedin": 13.232,
+   "website": 1.55,
+   "extract": 0.0,
+   "label": 16.191,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-rei-pm-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-rei-pm-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0302,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "exa_search": 0.0,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000228,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "rei-pm.net",
+    "record_id": "ecb7c780-93e3-4513-b0bc-f1ff5fc2e517",
+    "identity": {
+     "attio_name": "REI Property & Asset Management, Inc.",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rei-property-&-asset-management-inc-",
+     "linkedin": "https://www.linkedin.com/company/rei-property-&-asset-management-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-rei-pm-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

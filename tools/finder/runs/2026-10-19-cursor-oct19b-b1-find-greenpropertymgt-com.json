@@ -1,0 +1,275 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b1-find-greenpropertymgt-com",
+ "label": "cursor-oct19b-b1-find-greenpropertymgt-com",
+ "started": "2026-10-19T17:27:21Z",
+ "ended": "2026-10-19T17:28:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.687
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:greenpropertymgt.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:greenpropertymgt.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 1.141
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:greenpropertymgt.com",
+     "reason": "website:redirected",
+     "detail": "livegreenlocal.com"
+    }
+   ],
+   "seconds": 39.936
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.022
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:greenpropertymgt.com:jason-holmes",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager & Licensed Builder"
+    },
+    {
+     "id": "web:greenpropertymgt.com:bruce-craigie",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:greenpropertymgt.com:jill-odonnell",
+     "reason": "label:not_target",
+     "detail": "Senior Commercial Property Manager"
+    },
+    {
+     "id": "web:greenpropertymgt.com:blake-roush",
+     "reason": "label:not_target",
+     "detail": "Senior Residential Property Manager"
+    },
+    {
+     "id": "web:greenpropertymgt.com:jody-betsch",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:greenpropertymgt.com:mike-green",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:greenpropertymgt.com:alaina-green",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    }
+   ],
+   "flags": [],
+   "seconds": 5.442
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000513,
+  "total_usd": 0.0075,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0075,
+  "usd_per_person": 0.0037
+ },
+ "timings": {
+  "total_seconds": 47.228,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.687,
+   "linkedin": 1.141,
+   "website": 39.936,
+   "extract": 0.022,
+   "label": 5.442,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-greenpropertymgt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-greenpropertymgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0075,
+   "by_kind": {
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 8.4e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "greenpropertymgt.com",
+    "record_id": "affe17fc-a429-4b67-b7c7-03e8f5ac2347",
+    "identity": {
+     "attio_name": "Green Property Management LLC",
+     "site_name": "Green Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": null,
+     "linkedin_source": null,
+     "linkedin_action": "none",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.livegreenlocal.com/about"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "none": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

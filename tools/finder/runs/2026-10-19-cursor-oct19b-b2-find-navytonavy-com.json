@@ -1,0 +1,416 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-navytonavy-com",
+ "label": "cursor-oct19b-b2-find-navytonavy-com",
+ "started": "2026-10-19T17:29:24Z",
+ "ended": "2026-10-19T17:30:49Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.511
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:navytonavy.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 20.093
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:navytonavy.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 47.212
+  },
+  {
+   "name": "extract",
+   "arrived": 23,
+   "passed": 23,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:navytonavy.com:0",
+     "reason": "extract:site_email",
+     "detail": "mario@navytonavy.com"
+    },
+    {
+     "id": "xr:navytonavy.com:7",
+     "reason": "extract:site_email",
+     "detail": "bailey@navytonavy.com"
+    },
+    {
+     "id": "xr:navytonavy.com:12",
+     "reason": "extract:site_email",
+     "detail": "joanna@navytonavy.com"
+    },
+    {
+     "id": "xr:navytonavy.com:14",
+     "reason": "extract:site_email",
+     "detail": "kathy@navytonavy.com"
+    },
+    {
+     "id": "xr:navytonavy.com:15",
+     "reason": "extract:site_email",
+     "detail": "nelson@navytonavy.com"
+    },
+    {
+     "id": "xr:navytonavy.com:16",
+     "reason": "extract:site_email",
+     "detail": "christy@navytonavy.com"
+    },
+    {
+     "id": "xr:navytonavy.com:17",
+     "reason": "extract:site_email",
+     "detail": "vanessa@navytonavy.com"
+    },
+    {
+     "id": "xr:navytonavy.com:18",
+     "reason": "extract:site_email",
+     "detail": "marianne@navytonavy.com"
+    },
+    {
+     "id": "xr:navytonavy.com:19",
+     "reason": "extract:site_email",
+     "detail": "lori@navytonavy.com"
+    },
+    {
+     "id": "xr:navytonavy.com:20",
+     "reason": "extract:site_email",
+     "detail": "mary@navytonavy.com"
+    },
+    {
+     "id": "xr:navytonavy.com:21",
+     "reason": "extract:site_email",
+     "detail": "michael@navytonavy.com"
+    }
+   ],
+   "seconds": 0.191
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:navytonavy.com:ACwAACV2B5wBIV9xGoJzR6fnGQ9VMqJTy0tjv2A",
+     "reason": "label:board_or_advisor",
+     "detail": "Member Board Of Directors"
+    },
+    {
+     "id": "li:navytonavy.com:ACwAACauSaEBkbfTT6u3-uDobL4mLwyFXjtt1ks",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "web:navytonavy.com:mario-gonzalez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:navytonavy.com:melanie-warden",
+     "reason": "label:not_target",
+     "detail": "Office Manager/Bookkeeper"
+    },
+    {
+     "id": "web:navytonavy.com:rebecca-fuhrmann",
+     "reason": "label:not_target",
+     "detail": "Assistant Bookkeeper"
+    },
+    {
+     "id": "web:navytonavy.com:kadee-faurote",
+     "reason": "label:not_target",
+     "detail": "Office Administrator"
+    },
+    {
+     "id": "web:navytonavy.com:marcy-camacho",
+     "reason": "label:not_target",
+     "detail": "Admin Assistant"
+    },
+    {
+     "id": "web:navytonavy.com:ant-stroud",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:navytonavy.com:shannon-smith",
+     "reason": "label:not_target",
+     "detail": "Business Development Manager / Realtor"
+    },
+    {
+     "id": "web:navytonavy.com:bailey-jordan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:navytonavy.com:staci-chavez",
+     "reason": "label:not_target",
+     "detail": "Property Manager / Realtor"
+    },
+    {
+     "id": "web:navytonavy.com:jennifer-bray",
+     "reason": "label:not_target",
+     "detail": "Realtor / Property Manager"
+    },
+    {
+     "id": "web:navytonavy.com:ron-elliott",
+     "reason": "label:not_target",
+     "detail": "Realtor / Property Manager"
+    },
+    {
+     "id": "web:navytonavy.com:keiera-roberts",
+     "reason": "label:not_target",
+     "detail": "Realtor / Property Manager"
+    },
+    {
+     "id": "web:navytonavy.com:joanna-bradford",
+     "reason": "label:not_target",
+     "detail": "Pensacola's Business Development Manager / Realtor"
+    },
+    {
+     "id": "web:navytonavy.com:alicia-lee",
+     "reason": "label:not_target",
+     "detail": "Realtor / Property Manager"
+    },
+    {
+     "id": "web:navytonavy.com:kathy-jordan",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:navytonavy.com:nelson-ortega",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:navytonavy.com:christy-pintar",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:navytonavy.com:vanessa-hernandez",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:navytonavy.com:marianne-mareesbach",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:navytonavy.com:lori-favre",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:navytonavy.com:mary-henton",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:navytonavy.com:michael-jordan",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:navytonavy.com:dee-carroll",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:navytonavy.com:ACwAACauSaEBkbfTT6u3-uDobL4mLwyFXjtt1ks",
+     "reason": "label:company_mismatch",
+     "detail": "Navy to Navy Homes"
+    }
+   ],
+   "seconds": 15.892
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001002,
+  "total_usd": 0.033,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.033,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 83.899,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.511,
+   "linkedin": 20.093,
+   "website": 47.212,
+   "extract": 0.191,
+   "label": 15.892,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-navytonavy-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-navytonavy-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.033,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "exa_company": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000247,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "navytonavy.com",
+    "record_id": "6ad173b5-3280-4eee-bb89-5b7be916f6c1",
+    "identity": {
+     "attio_name": "Navy to Navy Property Management",
+     "site_name": "Navy to Navy Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/navy-to-navy-homes",
+     "linkedin": "https://www.linkedin.com/company/navy-to-navy-homes",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.navytonavy.com/about"
+    ],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-navytonavy-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

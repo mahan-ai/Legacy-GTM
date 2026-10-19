@@ -1,0 +1,238 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-19-cursor-oct19b-b1-review",
+ "label": "cursor-oct19b-b1-review",
+ "started": "2026-10-19T18:50:52Z",
+ "ended": "2026-10-19T18:51:11Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 25,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "3808222d-7473-42ba-a207-a27205f31a0c",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-filip-no-note"
+    },
+    {
+     "id": "6502421e-1e87-48b9-8f6b-1d6432bc43e2",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-mahan-no-note"
+    },
+    {
+     "id": "4f75a2dc-bc3a-4da5-9991-b5483bce4401",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-mahan-no-note"
+    },
+    {
+     "id": "03e1c66f-a9d0-4f79-a5e8-f62340a2ad4b",
+     "reason": "review:not_email",
+     "detail": "li-mentorship-l4-mahan-no-note"
+    },
+    {
+     "id": "47aa11a9-ddae-4f68-80b2-f93427d4a32e",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-filip-no-note"
+    },
+    {
+     "id": "519986b3-5106-4941-9306-2ecd78730c0f",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-mahan-no-note"
+    },
+    {
+     "id": "78df4cff-4ba1-4148-adb4-62b9fd70ef73",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-no-note"
+    },
+    {
+     "id": "81efb227-b08d-48c5-a2e5-2dff9a99dc95",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-note"
+    },
+    {
+     "id": "e305ffb2-1159-4fa2-9d33-bf2b14b45b05",
+     "reason": "review:not_personalized",
+     "detail": "4091656"
+    },
+    {
+     "id": "a699a5d8-6cdd-4295-8ced-b97ee0206367",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "a9108762-ec86-4923-b521-ac9eb97ba40b",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "4d4538d4-0208-4e2b-a3dd-6c3ac8b82102",
+     "reason": "review:missing_variable",
+     "detail": "4d4538d4-0208-4e2b-a3dd-6c3ac8b82102 outreach_hook"
+    },
+    {
+     "id": "e4765539-05a3-47b9-9ee9-23cd4bdac56d",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "7f666ea6-c149-4559-9141-764f5ecb730f",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "e7f36b93-623c-40e9-bdb0-4cae99a17b54",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "9efeb227-4337-412f-a0e9-6cb3c9ffe83b",
+     "reason": "review:missing_variable",
+     "detail": "9efeb227-4337-412f-a0e9-6cb3c9ffe83b outreach_hook"
+    },
+    {
+     "id": "c366f3ee-1cac-4230-b002-7db63b938e1c",
+     "reason": "review:missing_variable",
+     "detail": "c366f3ee-1cac-4230-b002-7db63b938e1c outreach_hook"
+    }
+   ],
+   "flags": [],
+   "seconds": 18.286
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 18.286,
+  "by_stage": {
+   "review": 18.286
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 25,
+   "rendered": 8,
+   "written": 8,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_email": 8,
+    "review:not_personalized": 6,
+    "review:missing_variable": 3
+   },
+   "renders": [
+    {
+     "record_id": "01bd370f-59d2-4158-a2f0-f67385d51994",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "849 22nd St Unit 3",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-21"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: 849 22nd St Unit 3\n\nHi Christian,\n\n849 22nd St Unit 3 is up for rent over in San Diego.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 849 22nd St Unit 3\n\nHi Christian,\n\n849 22nd St Unit 3 is up for rent over in San Diego.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "ed6b28a7-af6f-4c21-8da0-d54a3b9ac7f5",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "8217 Bell Ave",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-21"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: 8217 Bell Ave\n\nHi Christal,\n\n8217 Bell Ave is listed for rent in Albuquerque.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 8217 Bell Ave\n\nHi Christal,\n\n8217 Bell Ave is listed for rent in Albuquerque.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "c56d5f21-97fc-49af-876b-8779f111a10a",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bed at Abney Lake",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-21"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: the 1-bed at Abney Lake\n\nHi Cheyanne,\n\nThe 1-bed at Abney Lake is for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: the 1-bed at Abney Lake\n\nHi Cheyanne,\n\nThe 1-bed at Abney Lake is for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "aacf52e0-42e1-4178-a4d3-a827a837ee13",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Max, i was on chatgpt asking who staffs a renovation so the lease up actually finishes, and your bio came up, the part about building the team on each project. Want to go deeper on that on my podcast?\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: guest on my podcast?\n\nHi Max, i was on chatgpt asking who staffs a renovation so the lease up actually finishes, and your bio came up, the part about building the team on each project. Want to go deeper on that on my podcast?\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "b079d3ac-ea7a-446e-87b2-2ceecfaa6989",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "4348 Crittenden Ave",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-21"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 4348 Crittenden Ave\n\nHi Max,\n\n4348 Crittenden Ave is an Indianapolis rental.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 4348 Crittenden Ave\n\nHi Max,\n\n4348 Crittenden Ave is an Indianapolis rental.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "fcd233e2-d759-48be-aa4e-429f66d25a38",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "Apartment 7 at 105 Forest Avenue",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-21"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: Apartment 7 at 105 Forest Avenue\n\nHi Erin,\n\nApartment 7 at 105 Forest Avenue is available now in Portland.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: Apartment 7 at 105 Forest Avenue\n\nHi Erin,\n\nApartment 7 at 105 Forest Avenue is available now in Portland.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "bf7ff016-2372-47f0-a31c-8e36a7fc14c8",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "28 Gold Ave SW Apt 03",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-21"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 28 Gold Ave SW Apt 03\n\nHi Martin,\n\n28 Gold Ave SW Apt 03 is at $999, down from $1,100.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 28 Gold Ave SW Apt 03\n\nHi Martin,\n\n28 Gold Ave SW Apt 03 is at $999, down from $1,100.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "3207ca35-254f-4481-b1ee-14202e552792",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "4348 Crittenden Ave",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-21"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 4348 Crittenden Ave\n\nHi Scott,\n\nSince mid August, 4348 Crittenden Ave has been for rent in Indianapolis.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 4348 Crittenden Ave\n\nHi Scott,\n\nSince mid August, 4348 Crittenden Ave has been for rent in Indianapolis.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    }
+   ]
+  }
+ }
+}

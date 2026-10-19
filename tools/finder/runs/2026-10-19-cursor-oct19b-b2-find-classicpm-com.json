@@ -1,0 +1,368 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-classicpm-com",
+ "label": "cursor-oct19b-b2-find-classicpm-com",
+ "started": "2026-10-19T17:29:32Z",
+ "ended": "2026-10-19T17:30:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.189
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 16.936
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:classicpm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 32.504
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:classicpm.com:0",
+     "reason": "extract:site_email",
+     "detail": "640-2064laurietinsley@classicpm.com"
+    },
+    {
+     "id": "xr:classicpm.com:1",
+     "reason": "extract:site_email",
+     "detail": "640-2064johnshearer@classicpm.com"
+    },
+    {
+     "id": "xr:classicpm.com:2",
+     "reason": "extract:site_email",
+     "detail": "640-2064melissashearer@classicpm.com"
+    },
+    {
+     "id": "xr:classicpm.com:3",
+     "reason": "extract:site_email",
+     "detail": "1244kyeshanesbitt@classicpm.com"
+    }
+   ],
+   "seconds": 0.028
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:classicpm.com:ACwAAAy1MfMBxjHSJLu7TfxWkzFo0Gyzp8kQSxU",
+     "reason": "label:not_target",
+     "detail": "Independent Travel Agent"
+    },
+    {
+     "id": "li:classicpm.com:ACwAABV_aAUBBZgCaiugiTyvxz38f3qVE9eK7UE",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "li:classicpm.com:ACwAABlKOy0B-P4AhZDkf9cJHoT2Z1-2N5vUnsc",
+     "reason": "label:not_target",
+     "detail": "Corporate Operations Manager"
+    },
+    {
+     "id": "li:classicpm.com:ACwAAARG4d0B1e3FXwvNzTHCJQ2oWOwpjohjKIA",
+     "reason": "label:not_target",
+     "detail": "EVP - Marketing and Education - Classic Property Management AAMC"
+    },
+    {
+     "id": "web:classicpm.com:kyesha-nesbitt",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:classicpm.com:dana-tatum",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:classicpm.com:millicent-robertsreagins",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:classicpm.com:ACwAAAF5ln8B9zDq4e94VCk35_wCIwS6yJsK8ps",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:classicpm.com:ACwAABQJJTwBe1FzQnhlXJy67dbsUiUz8LyH-p4",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:classicpm.com:ACwAAAJbJ74By-uBF6Ksp-aAH1Z79l1Lfs7kZr8",
+     "reason": "label:company_mismatch",
+     "detail": "Classic Property Management AAMC\u00ae Classic Real Estate Services"
+    },
+    {
+     "id": "li:classicpm.com:ACwAAAJbJ74By-uBF6Ksp-aAH1Z79l1Lfs7kZr8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:classicpm.com:ACwAAAjxKEUBnjhNvYOI-2RPrjNh859ltmgiVk0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:classicpm.com:ACwAAB64J3gB8EzJmG3D-ZuM7Mfs8sAXI_6R7Vg",
+     "reason": "label:company_mismatch",
+     "detail": "Classic Property Management AAMC\u00ae Classic Real Estate Services"
+    },
+    {
+     "id": "li:classicpm.com:ACwAAB64J3gB8EzJmG3D-ZuM7Mfs8sAXI_6R7Vg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:classicpm.com:ACwAAADgPNYBmXUvFeNpXOxS_Sc_2sl9eeZfUR8",
+     "reason": "label:company_mismatch",
+     "detail": "Classic Property Management AAMC\u00ae Classic Real Estate Services"
+    },
+    {
+     "id": "li:classicpm.com:ACwAAADgPNYBmXUvFeNpXOxS_Sc_2sl9eeZfUR8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:classicpm.com:ACwAAAJge0gBbn8s9QK9YI7Kn8xeLH7omfQnR0E",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:classicpm.com:john-shearer",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:classicpm.com:melissa-shearer",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 24.841
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:classicpm.com:melissa-shearer",
+     "reason": "merge:duplicate",
+     "detail": "li:classicpm.com:ACwAAAF5ln8B9zDq4e94VCk35_wCIwS6yJsK8ps"
+    },
+    {
+     "id": "web:classicpm.com:john-shearer",
+     "reason": "merge:duplicate",
+     "detail": "li:classicpm.com:ACwAABQJJTwBe1FzQnhlXJy67dbsUiUz8LyH-p4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:classicpm.com:laurie-tinsley",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/laurie-knight-tinsley-mpm-pcam-506b084"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000874,
+  "total_usd": 0.0509,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0509,
+  "usd_per_person": 0.0057
+ },
+ "timings": {
+  "total_seconds": 74.499,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.189,
+   "linkedin": 16.936,
+   "website": 32.504,
+   "extract": 0.028,
+   "label": 24.841,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-classicpm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-classicpm-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-classicpm-com-site-email-facts.json",
+  "site_emails": 3,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0509,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000355,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "classicpm.com",
+    "record_id": "fa29f0e2-0606-4a92-8565-317aee0229b4",
+    "identity": {
+     "attio_name": "Classic Property Management",
+     "site_name": "Classic Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/classic-pm",
+     "linkedin": "https://www.linkedin.com/company/classic-pm",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.classicpm.com/about-us/our-team/"
+    ],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 3,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 3,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "website": 1,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-classicpm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

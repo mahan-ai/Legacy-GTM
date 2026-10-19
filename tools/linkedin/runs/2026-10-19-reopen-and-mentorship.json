@@ -1,0 +1,142 @@
+{
+ "date": "2026-10-19",
+ "deployment": "dev fine-ladybug-452 (live, dryRun off)",
+ "approval": {
+  "verb": "Luka 2026-10-19 (question tool): \"Build a reopen command\"",
+  "hooks": "Luka 2026-10-19 (question tool): hooks 5-7 \"all approved\" (approval pack #6 JJ, #7 Craig)",
+  "mentorship": "Luka 2026-10-19 (question tool): \"Activate it\""
+ },
+ "code": {
+  "verb": "control:reopenCancelledInvite (tools/linkedin/convex/control.ts)",
+  "tests": "reopen.test.ts 17; full vitest 30 files / 1325 tests green; tsc clean",
+  "doc": "tools/linkedin/docs/known-fixes.md 2026-10-19 (c)"
+ },
+ "backup": {
+  "snapshotExport": "convex export hung >10 min (no output), killed",
+  "fallback": "~/backups/linkedin-engine/2026-10-19c-tables-predeploy/ (15 tables via npx convex data --limit 10000; largest decisions 6178, none hit 10000; orderTombstones empty)"
+ },
+ "deploy": "./tools/linkedin/deploy/deploy.sh --deploy from worktree li-reopen; .env/.env.local symlinks removed after",
+ "reopened": {
+  "JJ Bistricer": {
+   "enrollmentId": "li-podcast-l4-luka-note#f5f0ca9d-c0d5-4a96-8e94-f335736e6792",
+   "orderKey": "5a9b2d416ef68b607bf77f29f24ca2690e2eab535182cf66ed0d416cd9e0e816",
+   "by": "luka",
+   "approval": "Luka 2026-10-19 (question tool): hooks 5-7 \"all approved\"; reopen: \"Build a reopen command\"",
+   "reason": "sensitive opener redone on a business-only source (approval pack #6/#7); invite already pending from luka-main",
+   "oldM1": "JJ, i was on chatgpt asking about brooklyn family landlords and an old wsj interview with you and your dad came up, about taking part of the portfolio public. Would you talk about going public as a family business on my podcast?\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?",
+   "newM1": "JJ, was digging into downtown brooklyn's early condo conversions and an old real deal piece had you riding out 2008 at belltel lofts, betting real estate always comes back. Would love to have you on my podcast to talk about holding a project through a crash.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?",
+   "readBack": {
+    "rows": 1,
+    "_id": "js73t6gmc55g05t2ktxkxm5cx18fz7k9",
+    "state": "invite_sent",
+    "inviteSentAt": 1791913339740,
+    "inviteSentAtUtc": "2026-10-13T17:42:19.740000Z",
+    "inviteSentAtUnchanged": true,
+    "invitationId": "7515829287065649153",
+    "endedAt": null,
+    "stopReason": null,
+    "terminalOutcome": null,
+    "nextStepId": null,
+    "nextDueAt": null,
+    "withdrawDueAt": null,
+    "m1MatchesPack": true,
+    "m1BodyHash": "c404f327",
+    "otherStepsByteIdentical": true,
+    "orderImmutableHashUnchanged": true,
+    "liveEnrollmentsForPerson": [
+     [
+      "li-podcast-l4-luka-note",
+      "invite_sent"
+     ]
+    ]
+   }
+  },
+  "Craig D Hanson": {
+   "enrollmentId": "li-sales-l4-luka-no-note#e693857f-944d-4f71-998f-5946282f9dea",
+   "orderKey": "169f73be8d58ea7d8da6612187519943c1410896e248d433af6d9647821503e3",
+   "by": "luka",
+   "approval": "Luka 2026-10-19 (question tool): hooks 5-7 \"all approved\"; reopen: \"Build a reopen command\"",
+   "reason": "sensitive opener redone on a business-only source (approval pack #6/#7); invite already pending from luka-main",
+   "oldM1": "Craig,\n\ni was googling property management folks in wichita and your personal site came up, starting in the family business at 12, maintenance first, and ending up the one running the place.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that answers every call and books the tour on your calendar. Anything it can't answer goes to your team.\n\nWant me to send a short video of it booking a tour?",
+   "newM1": "Craig,\n\nYour talk on culture by design, not default came up when i was googling wichita property managers and the teams behind them. Pretty rare to hear someone running apartments put it that plainly.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that answers every call and books the tour on your calendar. Anything it can't answer goes to your team.\n\nWant me to send a short video of it booking a tour?",
+   "readBack": {
+    "rows": 1,
+    "_id": "js7847cxya4gw08ef5s67njsbh8fzr3r",
+    "state": "invite_sent",
+    "inviteSentAt": 1791656033132,
+    "inviteSentAtUtc": "2026-10-10T18:13:53.132000Z",
+    "inviteSentAtUnchanged": true,
+    "invitationId": "7514750064976846848",
+    "endedAt": null,
+    "stopReason": null,
+    "terminalOutcome": null,
+    "nextStepId": null,
+    "nextDueAt": null,
+    "withdrawDueAt": null,
+    "m1MatchesPack": true,
+    "m1BodyHash": "4baa3315",
+    "otherStepsByteIdentical": true,
+    "orderImmutableHashUnchanged": true,
+    "liveEnrollmentsForPerson": [
+     [
+      "li-sales-l4-luka-no-note",
+      "invite_sent"
+     ]
+    ]
+   }
+  }
+ },
+ "attio": {
+  "JJ Bistricer": {
+   "enrollments": [
+    {
+     "campaign_name": "li/podcast/L4/luka/note",
+     "outcome": "Active",
+     "channel": "LinkedIn",
+     "ended_date": null
+    }
+   ],
+   "person": {
+    "outreach_hook": "was digging into downtown brooklyn's early condo conversions and an old real deal piece had you riding out 2008 at belltel lofts, betting real estate always comes back. Would love to have you on my podcast to talk about holding a project through a crash.",
+    "hook_status": "approved"
+   },
+   "consistent": "Attio outcome Active on the same campaign_name, engine row now invite_sent (non-terminal): consistent"
+  },
+  "Craig D Hanson": {
+   "enrollments": [
+    {
+     "campaign_name": "li/sales/L4/luka/no-note",
+     "outcome": "Active",
+     "channel": "LinkedIn",
+     "ended_date": null
+    }
+   ],
+   "person": {
+    "outreach_hook": "Your talk on culture by design, not default came up when i was googling wichita property managers and the teams behind them. Pretty rare to hear someone running apartments put it that plainly.",
+    "hook_status": "approved"
+   },
+   "consistent": "Attio outcome Active on the same campaign_name, engine row now invite_sent (non-terminal): consistent"
+  }
+ },
+ "mentorshipActivation": {
+  "campaignId": "li-mentorship-l4-mahan-no-note",
+  "seat": "mahan-main (kh706g52rxbb72p0v0f68qpcd58f05n5)",
+  "copyCheck": "context/strategy/linkedin-copy-2026-10.md section li/mentorship/L4/mahan/no-note, Approved: yes, Luka 2026-10-08; copy_doc --linkedin --validate: 12 campaigns clean, delays [0,3,0] = engine steps invite 0 / m1 3 / m2 0; name = heading; copyApprovedAt 1791478637071 same as the 3 campaigns activated 2026-10-15",
+  "method": "engine_client.activate_campaign(live=True, by='luka') as on 2026-10-15",
+  "before": {
+   "status": "draft",
+   "live": false
+  },
+  "after": {
+   "status": "active",
+   "live": true,
+   "updatedBy": "luka",
+   "updatedAt": 1792432407372
+  },
+  "enrollmentsInCampaign": 0
+ },
+ "notes": [
+  "Craig's invite is from 2026-10-10 (9 days): the next luka-main slot's closeAcceptWindows moves him to accept_window_closed with the withdraw 21 business days from 10-10; a late accept still resumes to m1 (S2).",
+  "JJ's invite is from 2026-10-13: his accept window closes 2026-10-20 17:42 UTC."
+ ]
+}

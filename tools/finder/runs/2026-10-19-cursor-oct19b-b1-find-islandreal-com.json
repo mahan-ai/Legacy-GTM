@@ -1,0 +1,345 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b1-find-islandreal-com",
+ "label": "cursor-oct19b-b1-find-islandreal-com",
+ "started": "2026-10-19T17:27:21Z",
+ "ended": "2026-10-19T17:29:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.868
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:islandreal.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 13.998
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:islandreal.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:islandreal.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 57.85
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "xr:islandreal.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Logan / General Manager"
+    },
+    {
+     "id": "xr:islandreal.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Tiffany / Director of Marketing for Sales & Vacation Rentals"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.018
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:islandreal.com:ACwAAAhVjPMBJ9uToqLmxbmSO8CXkzjZs9IeRMw",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:islandreal.com:ACwAAAP-IJIBad_roJF4CaUTWnIWT7PWzCS_T3E",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:islandreal.com:ACwAAAUulfkBRIE6SkQ4-P-zkWdSdT4wU7fdDaE",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "li:islandreal.com:ACwAAARt8NkBd6X2WixX4FPE9n8c-ptoMxkp6YE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:islandreal.com:ACwAAAQLljEBN3ucRZoFHJNGudgaJ19bvq2XnjU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:islandreal.com:karen-astor",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:islandreal.com:rod-washington",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:islandreal.com:ACwAAADscHwBJBgWkaMFFU--9JNOSYr4vu5HwGY",
+     "reason": "label:company_mismatch",
+     "detail": "Island Real Estate of Anna Maria Island, Inc"
+    },
+    {
+     "id": "li:islandreal.com:ACwAAADscHwBJBgWkaMFFU--9JNOSYr4vu5HwGY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:islandreal.com:ACwAAAP-IJIBad_roJF4CaUTWnIWT7PWzCS_T3E",
+     "reason": "label:company_mismatch",
+     "detail": "Island Real Estate, Anna Maria Island, INC."
+    },
+    {
+     "id": "li:islandreal.com:ACwAAAQLljEBN3ucRZoFHJNGudgaJ19bvq2XnjU",
+     "reason": "label:company_mismatch",
+     "detail": "Anna Maria Island Realty"
+    },
+    {
+     "id": "web:islandreal.com:larry-chatt",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:islandreal.com:jodi-nichols",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:islandreal.com:cheryl-hindle",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 23.815
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:islandreal.com:larry-chatt",
+     "reason": "merge:duplicate",
+     "detail": "li:islandreal.com:ACwAAADscHwBJBgWkaMFFU--9JNOSYr4vu5HwGY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:islandreal.com:ACwAAADscHwBJBgWkaMFFU--9JNOSYr4vu5HwGY",
+     "reason": "merge:name_variant",
+     "detail": "Larry Chatt (web:islandreal.com:larry-chatt)"
+    },
+    {
+     "id": "web:islandreal.com:jodi-nichols",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/jodinichols"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.014,
+  "llm_usd": 0.001169,
+  "total_usd": 0.0502,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0502,
+  "usd_per_person": 0.0126
+ },
+ "timings": {
+  "total_seconds": 96.549,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.868,
+   "linkedin": 13.998,
+   "website": 57.85,
+   "extract": 0.018,
+   "label": 23.815,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-islandreal-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-islandreal-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0502,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000373,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "islandreal.com",
+    "record_id": "0475aaa9-3409-418f-9852-c090ec271ac8",
+    "identity": {
+     "attio_name": "ISLAND REAL ESTATE VACATIONS LLC",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/island-real-estate-of-anna-maria-island-inc",
+     "linkedin": "https://www.linkedin.com/company/island-real-estate-of-anna-maria-island-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.islandreal.com/about-us"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-islandreal-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

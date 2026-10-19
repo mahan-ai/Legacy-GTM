@@ -1,0 +1,536 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-c3-contact",
+ "label": "cursor-oct19b-b2-c3-contact",
+ "started": "2026-10-19T18:10:05Z",
+ "ended": "2026-10-19T18:11:39Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "ada615ed-7bae-471a-8338-d864e80c2966",
+     "reason": "contact:short_last_name",
+     "detail": "last name 'N': no vendor can match it; not looked up, stamped so the slot is refilled"
+    },
+    {
+     "id": "ccbc5c76-81d3-491b-be1d-3d3dc9b479ae",
+     "reason": "contact:short_last_name",
+     "detail": "last name 'A': no vendor can match it; not looked up, stamped so the slot is refilled"
+    }
+   ],
+   "flags": [
+    {
+     "id": "b63c68b7-84c7-45b2-be55-4ea2be995b7e",
+     "reason": "contact:pending_on_file",
+     "detail": "sharonreynolds@classicpm.com (no grade)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.357
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "aa0ae6c2-1aea-4c3f-95e4-09a7e03443a5",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "b129abed-c714-4789-bf1f-b8bf8fd3f29c",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "de4f9159-6e4e-4d2d-a727-edd5da9a9165",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 23.284
+  },
+  {
+   "name": "finders",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "b129abed-c714-4789-bf1f-b8bf8fd3f29c",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "de4f9159-6e4e-4d2d-a727-edd5da9a9165",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "aa0ae6c2-1aea-4c3f-95e4-09a7e03443a5",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "b129abed-c714-4789-bf1f-b8bf8fd3f29c",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "de4f9159-6e4e-4d2d-a727-edd5da9a9165",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    }
+   ],
+   "seconds": 14.816
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.023
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "b129abed-c714-4789-bf1f-b8bf8fd3f29c",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "de4f9159-6e4e-4d2d-a727-edd5da9a9165",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.124
+  },
+  {
+   "name": "write",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.909
+  },
+  {
+   "name": "queue",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.69
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0222,
+  "by_kind": {
+   "catch_all_probe": 0.0001,
+   "verify": 0.0022,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.02
+  },
+  "found": 1,
+  "usd_per_found": 0.0222
+ },
+ "timings": {
+  "total_seconds": 76.203,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 8.357,
+   "convention": 23.284,
+   "finders": 14.816,
+   "verify": 8.023,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 1.124,
+   "write": 7.909,
+   "queue": 12.69
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct19b-b2-c3-input.json",
+  "today": "2026-10-19",
+  "rows": [
+   {
+    "record_id": "ada615ed-7bae-471a-8338-d864e80c2966",
+    "account_id": "2c6f2234-8181-475e-af65-e6f02d690322",
+    "domain": "amcapla.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:short_last_name",
+    "detail": "last name 'N': no vendor can match it; not looked up, stamped so the slot is refilled",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "b129abed-c714-4789-bf1f-b8bf8fd3f29c",
+    "account_id": "2b4f1411-d05b-458f-960a-649396c6e149",
+    "domain": "winfieldliving.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "ccbc5c76-81d3-491b-be1d-3d3dc9b479ae",
+    "account_id": "01ed046d-e861-43f3-9e44-8a42e3aa17e3",
+    "domain": "radiuspm.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:short_last_name",
+    "detail": "last name 'A': no vendor can match it; not looked up, stamped so the slot is refilled",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "de4f9159-6e4e-4d2d-a727-edd5da9a9165",
+    "account_id": "cebbdb18-7ce0-46f3-9fff-16936dd865d9",
+    "domain": "gwrmanagementco.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "aa0ae6c2-1aea-4c3f-95e4-09a7e03443a5",
+    "account_id": "ffb9f254-5bb9-45eb-bec2-d4779d14c1a2",
+    "domain": "gemstonemgt.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jgoldberger@gemstonemgt.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.028,
+    "writes": {
+     "email_addresses": [
+      "jgoldberger@gemstonemgt.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "b63c68b7-84c7-45b2-be55-4ea2be995b7e",
+    "account_id": "fa29f0e2-0606-4a92-8565-317aee0229b4",
+    "domain": "classicpm.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "sharonreynolds@classicpm.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 2,
+   "found_catch_all": 0,
+   "not_found": 4,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "ada615ed-7bae-471a-8338-d864e80c2966",
+   "b129abed-c714-4789-bf1f-b8bf8fd3f29c",
+   "ccbc5c76-81d3-491b-be1d-3d3dc9b479ae",
+   "de4f9159-6e4e-4d2d-a727-edd5da9a9165"
+  ],
+  "rechecked": {
+   "picks": 1,
+   "still_sendable": 1,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 1,
+   "used": 1,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0222,
+   "by_kind": {
+    "catch_all_probe": 0.0001,
+    "verify": 0.0022,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.02
+   }
+  },
+  "catch_all": {
+   "winfieldliving.com": "No",
+   "gwrmanagementco.com": "No",
+   "gemstonemgt.com": "No",
+   "classicpm.com": "No"
+  },
+  "catch_all_control": {
+   "winfieldliving.com": {
+    "addresses": [
+     "cfqjzupypznz@winfieldliving.com",
+     "binljubiouyq@winfieldliving.com",
+     "hthkfxpzuhoy@winfieldliving.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "gwrmanagementco.com": {
+    "addresses": [
+     "jyvqvvwgwhle@gwrmanagementco.com",
+     "cnfpyruoygdj@gwrmanagementco.com",
+     "fbwlfbdqbuad@gwrmanagementco.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "gemstonemgt.com": {
+    "addresses": [
+     "ksvltqoulsbc@gemstonemgt.com",
+     "uvcafcptlrjt@gemstonemgt.com",
+     "eixsymoiqggl@gemstonemgt.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "classicpm.com": {
+    "addresses": [
+     "fvteakezouel@classicpm.com",
+     "hkidugrhunyi@classicpm.com",
+     "hvoqrhvqvbpb@classicpm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "gemstonemgt.com",
+    "record_id": "ffb9f254-5bb9-45eb-bec2-d4779d14c1a2",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "winfieldliving.com": "firstlast",
+   "gwrmanagementco.com": "flast",
+   "classicpm.com": "firstlast",
+   "gemstonemgt.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 3
+   },
+   "prospeo": {
+    "400 not_found": 3
+   },
+   "anymailfinder": {
+    "200 found": 1,
+    "200 not_found": 2
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-19-cursor-oct19b-b3-dispatch-dry-check",
+ "label": "cursor-oct19b-b3-dispatch-dry-check",
+ "started": "2026-10-19T19:04:27Z",
+ "ended": "2026-10-19T19:04:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "dispatch",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "route",
+   "input": "dispatch",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "instantly_pushes": 0
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "dispatch": 0.0,
+   "route": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "provider": "smartlead",
+  "routed": 0,
+  "pushed": 0,
+  "exhausted_use_cases": 0,
+  "already_enrolled": 0,
+  "unrouted_people": 0,
+  "held_missing_variables": 0,
+  "held_preflight": 0,
+  "held_fact_expired": 0,
+  "held_review": 0,
+  "already_in_instantly": 0,
+  "already_in_campaign": 0,
+  "batch_people": 0,
+  "not_in_batch": 0,
+  "picks_not_in_queue": [],
+  "scope": "batch",
+  "throttled": {
+   "smartlead": 0
+  },
+  "ratelimit_min_remaining": {
+   "smartlead": 164
+  },
+  "max_push": null,
+  "capped": 0,
+  "lead_cap": null,
+  "capacity": {
+   "checked": true,
+   "inboxes": 143,
+   "healthy": 143,
+   "paused": 0,
+   "errored": 0,
+   "daily_send_capacity": 740,
+   "all_healthy_capacity": 790,
+   "healthy_in_live_campaigns": 138
+  },
+  "preflight": {
+   "ok": true,
+   "campaigns": {},
+   "leads": {
+    "checked": 0,
+    "skipped": "no campaign passed pre-flight; queue not read",
+    "failures": [],
+    "flags": [],
+    "membership_checked": false,
+    "lead_cap": null,
+    "gates_checked": false
+   },
+   "lead_cap": null,
+   "capacity": {
+    "checked": true,
+    "inboxes": 143,
+    "healthy": 143,
+    "paused": 0,
+    "errored": 0,
+    "daily_send_capacity": 740,
+    "all_healthy_capacity": 790,
+    "healthy_in_live_campaigns": 138
+   },
+   "seats": null
+  },
+  "planner_writeback": {
+   "called": false,
+   "reason": "no campaign passed pre-flight"
+  },
+  "needs_activation": [],
+  "campaign_channel_conflicts": {},
+  "enrollments_created": 0,
+  "invitations_sent": 0,
+  "invitations_sent_note": null,
+  "suppression_push": null
+ }
+}

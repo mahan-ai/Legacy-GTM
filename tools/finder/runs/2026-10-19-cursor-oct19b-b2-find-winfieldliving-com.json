@@ -1,0 +1,359 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-winfieldliving-com",
+ "label": "cursor-oct19b-b2-find-winfieldliving-com",
+ "started": "2026-10-19T17:29:46Z",
+ "ended": "2026-10-19T17:30:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.234
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.745
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.014
+  },
+  {
+   "name": "extract",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.053
+  },
+  {
+   "name": "label",
+   "arrived": 30,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:winfieldliving.com:ACwAAAVUCK8BIZ3gMxh1o7CINMm9hhSU8WZpcdQ",
+     "reason": "label:not_target",
+     "detail": "Director of Operations And Business Development"
+    },
+    {
+     "id": "li:winfieldliving.com:ACwAAAfUUv4Br0G1x8eFWbM8mo1FatmvMHciwSI",
+     "reason": "label:not_target",
+     "detail": "Marketing Executive"
+    },
+    {
+     "id": "web:winfieldliving.com:anne-trees",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:winfieldliving.com:cara-andrukaitis",
+     "reason": "label:not_target",
+     "detail": "Director of Strategic Development"
+    },
+    {
+     "id": "web:winfieldliving.com:tina-martinez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:winfieldliving.com:brook-myers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:winfieldliving.com:araceli-rodriguez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:winfieldliving.com:john-suder",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:winfieldliving.com:roberto-carlos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:winfieldliving.com:gary-mares",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:winfieldliving.com:courtney-hill",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:winfieldliving.com:tiffany-weygandt",
+     "reason": "label:not_target",
+     "detail": "Recruiting & Onboarding Coordinator"
+    },
+    {
+     "id": "web:winfieldliving.com:connie-stockton",
+     "reason": "label:not_target",
+     "detail": "Corporate Admin. Assistant"
+    },
+    {
+     "id": "web:winfieldliving.com:janie-easley",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:winfieldliving.com:sheila-piasecki",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:winfieldliving.com:april-little",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:winfieldliving.com:shannon-atchley",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:winfieldliving.com:lisa-mcneil",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:winfieldliving.com:stephanie-newstrom",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:winfieldliving.com:briseida-dethlefs",
+     "reason": "label:not_target",
+     "detail": "Office Coordinator"
+    },
+    {
+     "id": "web:winfieldliving.com:lissette-barajas",
+     "reason": "label:not_target",
+     "detail": "Payroll & Benefits Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:winfieldliving.com:ACwAAAvJRa8B6PVYqAaooaZe43bDYDq2Qj1CmZs",
+     "reason": "label:company_mismatch",
+     "detail": "Winfield Property Mgt"
+    },
+    {
+     "id": "li:winfieldliving.com:ACwAAAvJRa8B6PVYqAaooaZe43bDYDq2Qj1CmZs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.271
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:winfieldliving.com:loretta-rankins",
+     "reason": "merge:duplicate",
+     "detail": "li:winfieldliving.com:ACwAAAvJRa8B6PVYqAaooaZe43bDYDq2Qj1CmZs"
+    },
+    {
+     "id": "li:winfieldliving.com:ACwAAGtWYkoB5gvbZ7PJq_DOwu_tRejI4KsrSb8",
+     "reason": "merge:duplicate",
+     "detail": "li:winfieldliving.com:ACwAACPRkekB-QM2fXdCD8fRgTvAFqSlYamEFvU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:winfieldliving.com:ACwAAGtWYkoB5gvbZ7PJq_DOwu_tRejI4KsrSb8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:winfieldliving.com:ACwAACPRkekB-QM2fXdCD8fRgTvAFqSlYamEFvU"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000811,
+  "total_usd": 0.0433,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0433,
+  "usd_per_person": 0.0062
+ },
+ "timings": {
+  "total_seconds": 66.317,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.234,
+   "linkedin": 15.745,
+   "website": 37.014,
+   "extract": 0.053,
+   "label": 13.271,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-winfieldliving-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-winfieldliving-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0433,
+   "by_kind": {
+    "persona_profile": 0.0425,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000209,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "winfieldliving.com",
+    "record_id": "2b4f1411-d05b-458f-960a-649396c6e149",
+    "identity": {
+     "attio_name": "Winfield Property Management",
+     "site_name": "Winfieldliving",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/winfieldpropertymanagement",
+     "linkedin": "https://www.linkedin.com/company/winfieldpropertymanagement",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.winfieldliving.com/about-us"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 1,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-winfieldliving-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

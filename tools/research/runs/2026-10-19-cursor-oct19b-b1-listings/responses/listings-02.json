@@ -1,0 +1,85 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "0475aaa9-3409-418f-9852-c090ec271ac8",
+      "domain": "islandreal.com",
+      "name": "Island Real Estate",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.islandreal.com/about-us/annual-rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "islandreal.com is Island Real Estate in Holmes Beach, FL. The public rentals board (https://www.islandreal.com/rentals/results.cfm) is nightly and monthly vacation stays, and the annual-rentals page tells people to call rather than listing a current lease. No AppFolio board exists at islandreal.appfolio.com.",
+      "unknowns": "annamariaannualrentals.com still names Golden Charmer as available October 1st with no address or year; the same site's 2019 post marks that home rented. Vacation-cabin inventory was not counted."
+    },
+    {
+      "account_id": "57e5c6c2-f6d2-4e01-a71b-04154cc340bc",
+      "domain": "brownstonepropertygroup.com",
+      "name": "Brownstone Property Group",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://brownstonemgt.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "1552 Pacific Street",
+        "address_full": "1552 Pacific Street #2, Brooklyn, NY 11213",
+        "days": 3,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-16",
+        "source_url": "https://www.zillow.com/homes/1552-Pacific-Street-Brooklyn,-NY-11213_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Brownstone's AppFolio board at brownstonemgt.appfolio.com lists 1552 Pacific Street - 2, Brooklyn, NY 11213 at $4,250, 3 bed / 1 bath, available 11/1/26. Zillow's page for that address is the same unit and rent, city Brooklyn."
+      },
+      "evidence": "The AppFolio feed has two real apartments today; the other is 34 Tompkins Place BSE, Brooklyn, NY 11231 at $5,200. Zillow's latest Listed for rent row is 10/16/2026 for both, which is 3 days as of 2026-10-19, under the 30-day floor. The $0 cards on the feed are application forms, not homes.",
+      "unknowns": "Zillow labels 34 Tompkins Place as APT 1 while the feed says BSE; the rent and garden-apartment description match, and it is the same age, so it was not used."
+    },
+    {
+      "account_id": "ecb7c780-93e3-4513-b0bc-f1ff5fc2e517",
+      "domain": "rei-pm.net",
+      "name": "REI Property & Asset Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.reipm-host.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "rei-pm.net is the receptionist address for REI Property & Asset Management at 2A Ives Street, Danbury, CT (reipm-host.com). The site's services are community association and commercial property management, with no rentals page. reipm.appfolio.com and rei-pm.appfolio.com are not found.",
+      "unknowns": "A directory page says the firm also does residential management. No public apartment or house rental attributed to this Danbury firm was found."
+    },
+    {
+      "account_id": "74110844-8334-4d84-9932-1d30ebbfba9e",
+      "domain": "escapetoblueridge.com",
+      "name": "Escape to Blue Ridge",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.escapetoblueridge.com/all-properties",
+      "category": "none",
+      "listing": null,
+      "evidence": "escapetoblueridge.com is Escape to Blue Ridge, a North Georgia cabin manager. The all-properties page is a catalog of named cabins with nightly price ranges, and the Castle Ridge page is a guest stay (3 bedrooms, pets, Blue Ridge). escapetoblueridge.appfolio.com is not found.",
+      "unknowns": "The property-management and about pages returned 403, so a separate long-term lease program on those URLs was not read. Cabin inventory was not fully counted."
+    },
+    {
+      "account_id": "7e151505-afdf-4748-8c7f-c02b19c7d164",
+      "domain": "portpropmgt.com",
+      "name": "Port Property",
+      "listing_model": "apartment-community",
+      "live_listings": 90,
+      "feed_url": "https://www.portproperty.com/maine-apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "Apartment 7 at 105 Forest Avenue",
+        "address_full": "105 Forest Ave, Portland, ME 04101",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.portproperty.com/view-all-rentals/105-forest-avenue/105-forest-avenue-apartment-7/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "portpropmgt.com redirects to portproperty.com. Port Property's Maine apartments index links this unit, and the unit page lists Apartment 7 at 105 Forest Ave, Portland, ME 04101, one bedroom, $1,700, available now."
+      },
+      "evidence": "Port Property is an apartment operator in Portland, South Portland, and Biddeford. The Maine apartments page linked 90 unit URLs today, including Apartment 7 at 105 Forest Avenue. Apartment communities, so no per-unit days were used.",
+      "unknowns": "The 90 count is unique unit URLs on the Maine apartments page, which may omit units only on other city views. No listed-for-rent date was pulled."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "a415f381-bdf1-4c21-a7a1-88d8ef9ce727",
+      "domain": "jfisherco.com",
+      "name": "J. Fisher Companies",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "jfisherco.com describes a developer that also offers property management, and the portfolio pages for Shoreline, Windsor, and Union Apartments do not list vacancies. No AppFolio listings subdomain was theirs.",
+      "unknowns": "Shoreline's own site and Zillow show open units at 882 W Foxboro Dr, North Salt Lake, but neither page names J. Fisher as manager. A Windsor Salt Lake City listing names JF Capital Group, a different firm. No live vacancy was attributed to J. Fisher Companies."
+    },
+    {
+      "account_id": "a4aba644-ce3e-49dc-8314-83dacd4435d2",
+      "domain": "gardnermi.com",
+      "name": "Gardner Management Company",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://gardnermi.com/status/for-rent/",
+      "category": "no_days",
+      "listing": {
+        "name": "Woodstone Apartments",
+        "address_full": "Greenleaf Circle, Parkview Hills, Kalamazoo, MI 49008",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://gardnermi.com/property/woodstone-apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Gardner Management Company's for-rent archive lists one property, Woodstone Apartments, and the property page is on gardnermi.com."
+      },
+      "evidence": "On 2026-10-19 gardnermi.com/status/for-rent/ showed one rental, Woodstone Apartments in Parkview Hills, Kalamazoo, MI 49008, 1-3 bedrooms. The page has no listed date. Barrington Shores on the same site is for sale.",
+      "unknowns": "No street number. Floor-plan blurbs on the page are placeholder text. gardner.appfolio.com is Brooklyn Center, MN and gardnermanagement.appfolio.com is Fort Walton Beach, FL, so those feeds were not used."
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-browncommercialgroup-com",
+ "label": "cursor-oct19b-b2-find-browncommercialgroup-com",
+ "started": "2026-10-19T17:28:44Z",
+ "ended": "2026-10-19T17:40:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 81.315
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.114
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:browncommercialgroup.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:browncommercialgroup.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 558.179
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.02
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:browncommercialgroup.com:ACwAAAHvxVAB1XUs21WFQ9Ru1pBi0EAnPMGMR-4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:browncommercialgroup.com:ACwAAB2UmcUBq9PSaFN4xznK7f6nLHe7zstggy8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:browncommercialgroup.com:ACwAAAUyJCcBA0h_LsPS7mXjoFCQtUo4tgFdNxo",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales"
+    },
+    {
+     "id": "web:browncommercialgroup.com:barb-angell",
+     "reason": "label:not_target",
+     "detail": "Sales Operations Manager"
+    },
+    {
+     "id": "web:browncommercialgroup.com:cathy-fulgham",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:browncommercialgroup.com:candace-scurto",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:browncommercialgroup.com:collin-tyrrell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:browncommercialgroup.com:jim-pietrarosso",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:browncommercialgroup.com:luke-dummitt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:browncommercialgroup.com:mason-hezner",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:browncommercialgroup.com:matt-hanson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:browncommercialgroup.com:pat-crowley",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:browncommercialgroup.com:ACwAAAKQtnoB5PcZUtNSKVQpirgtDTu3qFXukyE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:browncommercialgroup.com:ACwAAAHvxVAB1XUs21WFQ9Ru1pBi0EAnPMGMR-4",
+     "reason": "label:company_mismatch",
+     "detail": "Covenant Commercial Realty"
+    },
+    {
+     "id": "li:browncommercialgroup.com:ACwAAAEbp8gBcR5GmhHSyN_LDDwKiZH_pLkG0bw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:browncommercialgroup.com:mike-antonelli",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:browncommercialgroup.com:trinity-scurto",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 28.625
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:browncommercialgroup.com:mike-antonelli",
+     "reason": "merge:duplicate",
+     "detail": "li:browncommercialgroup.com:ACwAAAKQtnoB5PcZUtNSKVQpirgtDTu3qFXukyE"
+    },
+    {
+     "id": "web:browncommercialgroup.com:dan-brown",
+     "reason": "merge:duplicate",
+     "detail": "li:browncommercialgroup.com:ACwAAAHTcXwBrq7tdcrlwwL1_rZ-9iCzM77n3fA"
+    },
+    {
+     "id": "web:browncommercialgroup.com:trinity-scurto",
+     "reason": "merge:duplicate",
+     "detail": "li:browncommercialgroup.com:ACwAAAEbp8gBcR5GmhHSyN_LDDwKiZH_pLkG0bw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:browncommercialgroup.com:ACwAAAHTcXwBrq7tdcrlwwL1_rZ-9iCzM77n3fA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHTcXwBrq7tdcrlwwL1_rZ-9iCzM77n3fA -> https://www.linkedin.com/in/dan-brown-sior-278314a"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000946,
+  "total_usd": 0.0429,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0429,
+  "usd_per_person": 0.0143
+ },
+ "timings": {
+  "total_seconds": 681.253,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 81.315,
+   "linkedin": 13.114,
+   "website": 558.179,
+   "extract": 0.02,
+   "label": 28.625,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-browncommercialgroup-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-browncommercialgroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0429,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.00049,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "browncommercialgroup.com",
+    "record_id": "28a6f3b1-7c14-4387-93e9-aad8258ee285",
+    "identity": {
+     "attio_name": "Brown Commercial Group",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/brown-commercial-group",
+     "linkedin": "https://www.linkedin.com/company/brown-commercial-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://browncommercialgroup.com/meet-our-team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-browncommercialgroup-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
