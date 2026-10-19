@@ -185,3 +185,6 @@ queue  arrived 3  passed 3  stopped 0  BALANCED
   contact:not_found  (4)  3e942e01-2643-4c4c-a536-db4217743db6, ad709a04-9238-404d-aa9e-cc5cf899a235, 622da421-a816-40b4-adf3-53d268857192, cc2f46ff-3439-4f78-8d22-3f2be317db36
   contact:invalid  (1)  d6dc4807-495b-40b6-80f6-130b94be0c18
 [exit 0]
+[plan lock: waited 21s]   [2026-10-19T15:01:27Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19a-b4-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19a-b4-r2 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b4-listings-facts.json   [2026-10-19T15:01:27Z]
