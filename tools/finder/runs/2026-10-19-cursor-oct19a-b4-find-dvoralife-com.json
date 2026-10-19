@@ -1,0 +1,295 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-find-dvoralife-com",
+ "label": "cursor-oct19a-b4-find-dvoralife-com",
+ "started": "2026-10-19T13:59:36Z",
+ "ended": "2026-10-19T14:00:49Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.059
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.671
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:dvoralife.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 28.17
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:dvoralife.com:ACwAAACOPi8B9t1lvJXPV0ozD8G2VN5lCKkWmWc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dvoralife.com:ACwAACp1nKsBGpVUWhQmBwLyvoOaq-X2XG9W6ts",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dvoralife.com:ACwAAAMfXc8BGn-1h1r9tFnRbZ1zrRhwyuhtrTU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dvoralife.com:ACwAABSX-DkBsSBXKCyDT8lxb7olPOInVuSBzpg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dvoralife.com:ACwAAAb4HXoBnDduEjACEKdimVAmWw0JpyXGF_g",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dvoralife.com:ACwAAARjLXEBgNmSwhYm0QWThpqkWqU-rsOnFE0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:dvoralife.com:ACwAABcpol0BVTkxuGklc0pbjOKhGApxnoFsnJY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dvoralife.com:tal-shuster",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dvoralife.com:ACwAAAHjRx4BjPkSY8jFOhYKexdysQuxmkt4bhI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dvoralife.com:ACwAAARjLXEBgNmSwhYm0QWThpqkWqU-rsOnFE0",
+     "reason": "label:company_mismatch",
+     "detail": "Hair By Dvora"
+    }
+   ],
+   "seconds": 27.832
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:dvoralife.com:eyal-shuster",
+     "reason": "merge:duplicate",
+     "detail": "li:dvoralife.com:ACwAAAGkJgYBo4bt0AY_Gm2D3u9f10bkmKdeH0k"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dvoralife.com:ACwAAAGkJgYBo4bt0AY_Gm2D3u9f10bkmKdeH0k",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAGkJgYBo4bt0AY_Gm2D3u9f10bkmKdeH0k -> https://www.linkedin.com/in/eyal-shuster-63227a9"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000727,
+  "total_usd": 0.0677,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0677,
+  "usd_per_person": 0.0075
+ },
+ "timings": {
+  "total_seconds": 71.738,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.059,
+   "linkedin": 15.671,
+   "website": 28.17,
+   "extract": 0.006,
+   "label": 27.832,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-dvoralife-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-dvoralife-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0677,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000364,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dvoralife.com",
+    "record_id": "8171f432-0866-48ae-8c6d-9f2852ade876",
+    "identity": {
+     "attio_name": "Dvora Life",
+     "site_name": "DVORA",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dvoralife",
+     "linkedin": "https://www.linkedin.com/company/dvoralife",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://dvoralife.com/team"
+    ],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 8,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-dvoralife-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,427 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b3-find-texcenrealty-com",
+ "label": "cursor-oct19a-b3-find-texcenrealty-com",
+ "started": "2026-10-19T13:59:25Z",
+ "ended": "2026-10-19T14:00:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.208
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.096
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:texcenrealty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 38.806
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:texcenrealty.com:0",
+     "reason": "extract:site_email",
+     "detail": "david@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:1",
+     "reason": "extract:site_email",
+     "detail": "jamie@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:2",
+     "reason": "extract:site_email",
+     "detail": "amy@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:3",
+     "reason": "extract:site_email",
+     "detail": "sheila@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:4",
+     "reason": "extract:site_email",
+     "detail": "susie@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:6",
+     "reason": "extract:site_email",
+     "detail": "lori@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:7",
+     "reason": "extract:site_email",
+     "detail": "greg@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:8",
+     "reason": "extract:site_email",
+     "detail": "jstrelec@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:9",
+     "reason": "extract:site_email",
+     "detail": "brittany@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:10",
+     "reason": "extract:site_email",
+     "detail": "blewright@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:11",
+     "reason": "extract:site_email",
+     "detail": "kcherry@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:12",
+     "reason": "extract:site_email",
+     "detail": "mandy@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:13",
+     "reason": "extract:site_email",
+     "detail": "ronda@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:14",
+     "reason": "extract:site_email",
+     "detail": "savannah@texcenrealty.com"
+    },
+    {
+     "id": "xr:texcenrealty.com:15",
+     "reason": "extract:site_email",
+     "detail": "stefani@texcenrealty.com"
+    }
+   ],
+   "seconds": 0.106
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:texcenrealty.com:ACwAAGGIqqsBliKKhI1L7x-JP632y1j3fC8P7nU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:texcenrealty.com:ACwAAAKxQ6EB-MPMYZLr4ZAHCri_noWGb204uPw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:texcenrealty.com:jamie-strelec",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:texcenrealty.com:amy-hauser",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:texcenrealty.com:sheila-braitkrus",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:texcenrealty.com:susie-leggett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:texcenrealty.com:laura-morgan",
+     "reason": "label:not_target",
+     "detail": "Bookkeeping Assistant / Utilities Coordinator"
+    },
+    {
+     "id": "web:texcenrealty.com:lori-padilla",
+     "reason": "label:not_target",
+     "detail": "Agent, Policy and Process Specialist"
+    },
+    {
+     "id": "web:texcenrealty.com:greg-stahl",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager - South Division, Real Estate Agent"
+    },
+    {
+     "id": "web:texcenrealty.com:james-strelec",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager - North Division, Real Estate Agent"
+    },
+    {
+     "id": "web:texcenrealty.com:brittany-rutherford",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent, Property Manager"
+    },
+    {
+     "id": "web:texcenrealty.com:bryan-lewright",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent, Property Manager"
+    },
+    {
+     "id": "web:texcenrealty.com:kathleen-cherry",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:texcenrealty.com:mandy-calvert",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent, Property Manager"
+    },
+    {
+     "id": "web:texcenrealty.com:ronda-whitcanack",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent, Property Manager"
+    },
+    {
+     "id": "web:texcenrealty.com:savannah-olson",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent, Property Manager"
+    },
+    {
+     "id": "web:texcenrealty.com:stefani-murrie",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent, Property Manager"
+    },
+    {
+     "id": "web:texcenrealty.com:sunshine-moreno",
+     "reason": "label:not_target",
+     "detail": "Property Management Assistant for James Strelec"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:texcenrealty.com:ACwAAAUnwR8BgQUtA8LNnqedubYwyepDjp0C_Yc",
+     "reason": "label:company_mismatch",
+     "detail": "TexCen Realty"
+    },
+    {
+     "id": "li:texcenrealty.com:ACwAAAUnwR8BgQUtA8LNnqedubYwyepDjp0C_Yc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:texcenrealty.com:ACwAAAKxQ6EB-MPMYZLr4ZAHCri_noWGb204uPw",
+     "reason": "label:company_mismatch",
+     "detail": "Centex Realty"
+    },
+    {
+     "id": "web:texcenrealty.com:david-mozingo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 29.343
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:texcenrealty.com:david-mozingo",
+     "reason": "merge:duplicate",
+     "detail": "li:texcenrealty.com:ACwAAAUnwR8BgQUtA8LNnqedubYwyepDjp0C_Yc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:texcenrealty.com:ACwAAAUnwR8BgQUtA8LNnqedubYwyepDjp0C_Yc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAUnwR8BgQUtA8LNnqedubYwyepDjp0C_Yc -> https://www.linkedin.com/in/davidmozingo"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001202,
+  "total_usd": 0.0287,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0287,
+  "usd_per_person": 0.0287
+ },
+ "timings": {
+  "total_seconds": 81.559,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.208,
+   "linkedin": 13.096,
+   "website": 38.806,
+   "extract": 0.106,
+   "label": 29.343,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-texcenrealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-texcenrealty-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-texcenrealty-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0287,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000437,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "texcenrealty.com",
+    "record_id": "13eda2d9-e699-48f8-8417-51e86f9f1d57",
+    "identity": {
+     "attio_name": "Texcen Realty, Sales, Leasing And Property Management",
+     "site_name": "TexCen Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/texcen-realty",
+     "linkedin": "https://www.linkedin.com/company/texcen-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/1218867",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://texcenrealty.com/staff/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-texcenrealty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

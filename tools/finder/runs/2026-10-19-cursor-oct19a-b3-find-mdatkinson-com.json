@@ -1,0 +1,366 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b3-find-mdatkinson-com",
+ "label": "cursor-oct19a-b3-find-mdatkinson-com",
+ "started": "2026-10-19T13:57:44Z",
+ "ended": "2026-10-19T13:59:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.7
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.665
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 55.88
+  },
+  {
+   "name": "extract",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 30,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:mdatkinson.com:ACwAAAnbIagBf741AbqjgbW6o4fsHCyvFp8wRY8",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "li:mdatkinson.com:ACwAABi2HtIB3caGkIsc1WmOtiFUyQdqjsi5nyk",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "li:mdatkinson.com:ACwAAAf25dQB6CLWlhAi8UV_PLCjaE3Lh8QIkAM",
+     "reason": "label:title_noise",
+     "detail": "Assistant To The President"
+    },
+    {
+     "id": "li:mdatkinson.com:ACwAAAwlYpIBNtRjwJ3rzTpJTHQrdkAOWrMtcEQ",
+     "reason": "label:not_target",
+     "detail": "Commercial Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:dan-kremers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mdatkinson.com:josh-finch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mdatkinson.com:kem-thurman",
+     "reason": "label:not_target",
+     "detail": "Vice President of Commercial Properties"
+    },
+    {
+     "id": "web:mdatkinson.com:jeanie-chiu",
+     "reason": "label:not_target",
+     "detail": "Vice President of Commercial Properties"
+    },
+    {
+     "id": "web:mdatkinson.com:george-stearns",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:mdatkinson.com:jeanette-martinez",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:katie-alvarezccamnd",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:schzelle-beltran",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:brad-haggard",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:vanessa-perez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:jeff-katz",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:tara-bratcher",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:michelle-higgins",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:tawni-rice",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:rita-oxford",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:darwin-smock",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:tj-rockey",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:jenn-elmore",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:tess-mallory",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:cynthia-arellano",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:mdatkinson.com:tami-silva",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:mdatkinson.com:tricia-delgado",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.046
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:mdatkinson.com:chris-gnekow",
+     "reason": "merge:duplicate",
+     "detail": "li:mdatkinson.com:ACwAAAMFXLMBUelEv2LwaksQf5bFf-fl6vY8E0Y"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mdatkinson.com:ACwAAAMFXLMBUelEv2LwaksQf5bFf-fl6vY8E0Y",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAMFXLMBUelEv2LwaksQf5bFf-fl6vY8E0Y -> https://www.linkedin.com/in/chris-gnekow-583b8214"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000917,
+  "total_usd": 0.0334,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0334,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 78.31,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.7,
+   "linkedin": 10.665,
+   "website": 55.88,
+   "extract": 0.019,
+   "label": 11.046,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-mdatkinson-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-mdatkinson-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0334,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000136,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mdatkinson.com",
+    "record_id": "376af13c-d991-410f-92bd-6cac397ad242",
+    "identity": {
+     "attio_name": "M.d. Atkinson Company",
+     "site_name": "M.D. Atkinson Company, Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/md-atkinson",
+     "linkedin": "https://www.linkedin.com/company/md-atkinson",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.mdatkinson.com/about/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-mdatkinson-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

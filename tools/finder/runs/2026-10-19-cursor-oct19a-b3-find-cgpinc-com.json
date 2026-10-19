@@ -1,0 +1,304 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b3-find-cgpinc-com",
+ "label": "cursor-oct19a-b3-find-cgpinc-com",
+ "started": "2026-10-19T13:57:06Z",
+ "ended": "2026-10-19T13:58:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.166
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.375
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:cgpinc.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:cgpinc.com",
+     "reason": "website:redirected",
+     "detail": "cgpincre.com"
+    },
+    {
+     "id": "site:cgpinc.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:cgpinc.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 25.078
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:cgpinc.com:ACwAAAQ0nK0BCpviRZhrNTVU4AMyCO8U02pLjCs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cgpinc.com:ACwAAAE1_HkB5W2T5NOyG_4FXF5mw_2py4MBA-s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cgpinc.com:ACwAAAbwkToB5nnF7Et3G1_ma3L-kN6pRFRRxUE",
+     "reason": "label:not_target",
+     "detail": "Web Designer / Accounting"
+    },
+    {
+     "id": "li:cgpinc.com:ACwAAAI1F7cBW-urLfXRra2XN37m_9vHdVPHYmE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cgpinc.com:ACwAAAJ7VYMBw0ZgpvhcwNACOUBg3xFBFVjrX-U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cgpinc.com:ACwAAAQ8MNcBOsvlKjJSpb9tFgzfpUCKB27Hf7Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cgpinc.com:ACwAAAGPvesBvOC5Qyk3ohK0z-J9L-LZB-szHOA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cgpinc.com:ACwAAAB-tJgBgWcXSm-mN9Ko4T5O8l8DeTj33k8",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cgpinc.com:ACwAAAE1_HkB5W2T5NOyG_4FXF5mw_2py4MBA-s",
+     "reason": "label:company_mismatch",
+     "detail": "Visual Evidence , INC"
+    },
+    {
+     "id": "li:cgpinc.com:ACwAAAJ7Q9cBg9lDQIbn3qgENadzA63F1Sn3CNI",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:cgpinc.com:ACwAAAB-tJgBgWcXSm-mN9Ko4T5O8l8DeTj33k8",
+     "reason": "label:company_mismatch",
+     "detail": "Horological Society of New York"
+    }
+   ],
+   "seconds": 33.875
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:cgpinc.com:ACwAAAHZ1qYB0T4j9NGAI-Nly4mP1C1JgZNxFic",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHZ1qYB0T4j9NGAI-Nly4mP1C1JgZNxFic -> https://www.linkedin.com/in/john-michaelsen-91a496a"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001277,
+  "total_usd": 0.0513,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0513,
+  "usd_per_person": 0.0128
+ },
+ "timings": {
+  "total_seconds": 81.494,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 4.166,
+   "linkedin": 18.375,
+   "website": 25.078,
+   "extract": 0.0,
+   "label": 33.875,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-cgpinc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-cgpinc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0513,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000435,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cgpinc.com",
+    "record_id": "271fcbd7-cfc3-4d56-83a2-4227762dfae2",
+    "identity": {
+     "attio_name": "Capital Growth Properties, Inc.",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/capital-growth-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/capital-growth-properties-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-cgpinc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

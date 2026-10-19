@@ -1,0 +1,316 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-find-realestatedirect-net",
+ "label": "cursor-oct19a-b4-find-realestatedirect-net",
+ "started": "2026-10-19T14:00:44Z",
+ "ended": "2026-10-19T14:02:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.408
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.186
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:realestatedirect.net",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 67.065
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "xr:realestatedirect.net:2",
+     "reason": "extract:title_not_near_name",
+     "detail": "Lyndsey Neel / managers"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.044
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:realestatedirect.net:ACwAAAtrr_oB4yvAoYZ95MxBImGYZ076wtf_dMg",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:realestatedirect.net:ACwAAAIOadMBsQnog209qPvI7GQq9Jq81sScXB4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:realestatedirect.net:ACwAABB3Dy8BSTOCnB0LEGYn1muId2ZVvv7jv4Y",
+     "reason": "label:not_target",
+     "detail": "REALTOR"
+    },
+    {
+     "id": "li:realestatedirect.net:ACwAAAAxNpoB6DizBu0AlHriJo14q1QyQyZteaY",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:realestatedirect.net:ACwAAAQ4rsYBoLjDU5A0I0VHewTDnmc92igGVwg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:realestatedirect.net:ACwAAB51ixQBqHMqHHM7tx5v39nyGf4P-4KSumg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:realestatedirect.net:ACwAAAqrr6QBAQbkcTjxC-T490x4I3urIJPaPRk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:realestatedirect.net:frank-schrader",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realestatedirect.net:jennifer-marin",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:realestatedirect.net:ACwAAAIOadMBsQnog209qPvI7GQq9Jq81sScXB4",
+     "reason": "label:company_mismatch",
+     "detail": "Brevard Home Buyers"
+    },
+    {
+     "id": "li:realestatedirect.net:ACwAAAFT9fQBVrAfkZfzalfXmlDNPMuQA4B0Zvk",
+     "reason": "label:company_mismatch",
+     "detail": "Real Estate Direct and Real Estate Direct Property Management"
+    },
+    {
+     "id": "li:realestatedirect.net:ACwAAAFT9fQBVrAfkZfzalfXmlDNPMuQA4B0Zvk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:realestatedirect.net:ACwAAAQ4rsYBoLjDU5A0I0VHewTDnmc92igGVwg",
+     "reason": "label:company_mismatch",
+     "detail": "Direct Real Estate Group"
+    },
+    {
+     "id": "li:realestatedirect.net:ACwAAB51ixQBqHMqHHM7tx5v39nyGf4P-4KSumg",
+     "reason": "label:company_mismatch",
+     "detail": "Direct Real Estate Marketing "
+    },
+    {
+     "id": "li:realestatedirect.net:ACwAAAqrr6QBAQbkcTjxC-T490x4I3urIJPaPRk",
+     "reason": "label:company_mismatch",
+     "detail": "M&M Mobility, Inc, DBA Careavan Transport"
+    }
+   ],
+   "seconds": 22.18
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:realestatedirect.net:ACwAAAI3eFIBmieJoyhZm3AHORZr9nYFe8BaZG8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAI3eFIBmieJoyhZm3AHORZr9nYFe8BaZG8 -> https://www.linkedin.com/in/lauraperryman"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000933,
+  "total_usd": 0.0434,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0434,
+  "usd_per_person": 0.0217
+ },
+ "timings": {
+  "total_seconds": 102.883,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.408,
+   "linkedin": 13.186,
+   "website": 67.065,
+   "extract": 0.044,
+   "label": 22.18,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-realestatedirect-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-realestatedirect-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0434,
+   "by_kind": {
+    "persona_profile": 0.0425,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.00029,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "realestatedirect.net",
+    "record_id": "82babd51-0978-4a9d-aa0d-abb41d93959c",
+    "identity": {
+     "attio_name": "Real Estate Direct",
+     "site_name": "Real Estate Direct",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/real-estate-direct-property-management",
+     "linkedin": "https://www.linkedin.com/company/real-estate-direct-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://realestatedirect.net/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-realestatedirect-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

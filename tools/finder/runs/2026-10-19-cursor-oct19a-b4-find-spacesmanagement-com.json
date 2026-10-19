@@ -1,0 +1,373 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-find-spacesmanagement-com",
+ "label": "cursor-oct19a-b4-find-spacesmanagement-com",
+ "started": "2026-10-19T14:00:10Z",
+ "ended": "2026-10-19T14:01:47Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.093
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.473
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.051
+  },
+  {
+   "name": "extract",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.071
+  },
+  {
+   "name": "label",
+   "arrived": 39,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:spacesmanagement.com:ACwAAF4BMWsBxUatBSapXXo4YXF7Cfwh_VDBbm0",
+     "reason": "label:not_target",
+     "detail": "Sales and Leasing Intern"
+    },
+    {
+     "id": "li:spacesmanagement.com:ACwAACEQQskBlXlkxXMpw5h2-xkGkSH1x5_X7fA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:spacesmanagement.com:ACwAAAbYBGwB7A21SLKQsyiuWiZMrcUaasbN8t4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:spacesmanagement.com:ACwAAENDG4MBa2qkXtvwl7PQ5d7bh30EL46yQD0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:spacesmanagement.com:ACwAACcdE7EBoKE7YidKfNnXaqO5Tl5dj_qfJAA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:spacesmanagement.com:ACwAADegW_IBqQ1o34i7EY6ruEOAgs3ZhR0mvK0",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    },
+    {
+     "id": "li:spacesmanagement.com:ACwAAEKcq3wBRgtXV5WUrBPYJBdcU1rO_wBKb6U",
+     "reason": "label:not_target",
+     "detail": "Area Property Manager "
+    },
+    {
+     "id": "web:spacesmanagement.com:yazmin-matos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:spacesmanagement.com:mel-priess",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:spacesmanagement.com:nikki-vanluvender",
+     "reason": "label:not_target",
+     "detail": "Association Accounting Manager"
+    },
+    {
+     "id": "web:spacesmanagement.com:angela-jones",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    },
+    {
+     "id": "web:spacesmanagement.com:brooke-herring",
+     "reason": "label:not_target",
+     "detail": "On-Site Community Association Manager, Realtor"
+    },
+    {
+     "id": "web:spacesmanagement.com:denise-reach",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:spacesmanagement.com:evelyn-perez",
+     "reason": "label:not_target",
+     "detail": "Area Property Manager"
+    },
+    {
+     "id": "web:spacesmanagement.com:latangie-miller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:spacesmanagement.com:payton-robinson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:spacesmanagement.com:tanda-jackson",
+     "reason": "label:not_target",
+     "detail": "Property Manager at Watercress"
+    },
+    {
+     "id": "web:spacesmanagement.com:tommy-ford",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "web:spacesmanagement.com:wade-farris",
+     "reason": "label:not_target",
+     "detail": "Property Manager Support Specialist"
+    },
+    {
+     "id": "web:spacesmanagement.com:nicki-hall",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:spacesmanagement.com:jennifer-dunn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:spacesmanagement.com:johnnie-learomanowski",
+     "reason": "label:not_target",
+     "detail": "Property Manager Crimson Place"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:spacesmanagement.com:ACwAACEQQskBlXlkxXMpw5h2-xkGkSH1x5_X7fA",
+     "reason": "label:company_mismatch",
+     "detail": "Nolan Real Estate Services"
+    }
+   ],
+   "seconds": 21.464
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:spacesmanagement.com:andy-turner",
+     "reason": "merge:duplicate",
+     "detail": "li:spacesmanagement.com:ACwAAADt074BzX77Xuj7z9Hwj8ee4GD8j-ldO4k"
+    },
+    {
+     "id": "web:spacesmanagement.com:steve-case",
+     "reason": "merge:duplicate",
+     "detail": "li:spacesmanagement.com:ACwAADI_EJYB4X6_9r-glBo72tPk55URFeWE4bc"
+    },
+    {
+     "id": "web:spacesmanagement.com:macy-donaldson",
+     "reason": "merge:duplicate",
+     "detail": "li:spacesmanagement.com:ACwAAD8vNCEBVCZ7FoEcLOPfZ0OiN80nuxi8SoY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:spacesmanagement.com:ACwAAD8vNCEBVCZ7FoEcLOPfZ0OiN80nuxi8SoY",
+     "reason": "merge:persona_conflict",
+     "detail": "Leasing manager vs Leasing agent"
+    },
+    {
+     "id": "li:spacesmanagement.com:ACwAAADt074BzX77Xuj7z9Hwj8ee4GD8j-ldO4k",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAADt074BzX77Xuj7z9Hwj8ee4GD8j-ldO4k -> https://www.linkedin.com/in/andy-turner-9922775"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.065,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000862,
+  "total_usd": 0.0659,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0659,
+  "usd_per_person": 0.0047
+ },
+ "timings": {
+  "total_seconds": 71.153,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.093,
+   "linkedin": 18.473,
+   "website": 31.051,
+   "extract": 0.071,
+   "label": 21.464,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-spacesmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-spacesmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0659,
+   "by_kind": {
+    "persona_profile": 0.065,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000305,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "spacesmanagement.com",
+    "record_id": "59009238-5b7b-4877-b762-2ee256794906",
+    "identity": {
+     "attio_name": "Spaces Management",
+     "site_name": "Spaces Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/spaces-management-associations",
+     "linkedin": "https://www.linkedin.com/company/spaces-management-associations",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 18
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://spacesmanagement.com/our-team/"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 8,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-spacesmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

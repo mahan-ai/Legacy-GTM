@@ -1,0 +1,331 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b3-find-bricklanedc-com",
+ "label": "cursor-oct19a-b3-find-bricklanedc-com",
+ "started": "2026-10-19T13:57:11Z",
+ "ended": "2026-10-19T13:58:26Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.365
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.638
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.484
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:bricklanedc.com:ACwAABe5TiQBrA6dSLCixvNtxG7zq-0k5nvYi08",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bricklanedc.com:ACwAAAXde00Bxa_fIk_zUJydLPvRD4ii5njMeo0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bricklanedc.com:ACwAADhLn8YBUWuzututWKs7O_qRgG1o4V9IIbk",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management Operations"
+    },
+    {
+     "id": "li:bricklanedc.com:ACwAAACi28sBqvUuOwusdmFpgUNFUqKTHKbV36E",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:bricklanedc.com:ACwAACQeiNwB6n-NqHM2ZURybCimt6H4WRyzDkE",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:bricklanedc.com:ACwAAAW2ZJ0BHmU5lJO0aRnl0u6Q_R0zX_yxjew",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Development"
+    },
+    {
+     "id": "li:bricklanedc.com:ACwAABNBxC4BKcl61CeG5WN8aVR66z3UaMHJKWo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:bricklanedc.com:melissa-jeffers",
+     "reason": "label:not_target",
+     "detail": "vice president of asset management finance"
+    },
+    {
+     "id": "web:bricklanedc.com:patrick-fendrick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bricklanedc.com:jordan-snow",
+     "reason": "label:not_target",
+     "detail": "Senior Vice president of Development"
+    },
+    {
+     "id": "web:bricklanedc.com:ryan-murray",
+     "reason": "label:not_target",
+     "detail": "Senior Development Analyst"
+    },
+    {
+     "id": "web:bricklanedc.com:whittney-nicholson",
+     "reason": "label:not_target",
+     "detail": "vice president of asset management operations"
+    },
+    {
+     "id": "web:bricklanedc.com:courtney-habberstad",
+     "reason": "label:not_target",
+     "detail": "vice president of Human Resources & operations"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bricklanedc.com:ACwAAAXde00Bxa_fIk_zUJydLPvRD4ii5njMeo0",
+     "reason": "label:company_mismatch",
+     "detail": "Brick Lane Pie Factory"
+    },
+    {
+     "id": "li:bricklanedc.com:ACwAABNBxC4BKcl61CeG5WN8aVR66z3UaMHJKWo",
+     "reason": "label:company_mismatch",
+     "detail": "Gold Brick Investments LLC"
+    }
+   ],
+   "seconds": 26.192
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:bricklanedc.com:erik-kudla",
+     "reason": "merge:duplicate",
+     "detail": "li:bricklanedc.com:ACwAAAEWCrUBMofG4E0Cs-T9RKi8jJ6j2DmS1z4"
+    },
+    {
+     "id": "web:bricklanedc.com:jeff-gross",
+     "reason": "merge:duplicate",
+     "detail": "li:bricklanedc.com:ACwAAAEOxj8BVtezJ3Zo3wIFDbR7UVXhFVcJuBA"
+    },
+    {
+     "id": "web:bricklanedc.com:craig-barry",
+     "reason": "merge:duplicate",
+     "detail": "li:bricklanedc.com:ACwAAABhmtwBVb2ivOh2FkkgegsH_Pay4WvwhTQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bricklanedc.com:ACwAAAEOxj8BVtezJ3Zo3wIFDbR7UVXhFVcJuBA",
+     "reason": "merge:name_variant",
+     "detail": "JEFF GROSS (web:bricklanedc.com:jeff-gross)"
+    },
+    {
+     "id": "li:bricklanedc.com:ACwAAAEWCrUBMofG4E0Cs-T9RKi8jJ6j2DmS1z4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAEWCrUBMofG4E0Cs-T9RKi8jJ6j2DmS1z4 -> https://www.linkedin.com/in/erik-kudla-bb11286"
+    },
+    {
+     "id": "li:bricklanedc.com:ACwAAABhmtwBVb2ivOh2FkkgegsH_Pay4WvwhTQ",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAABhmtwBVb2ivOh2FkkgegsH_Pay4WvwhTQ -> https://www.linkedin.com/in/craig-barry-9101852"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000795,
+  "total_usd": 0.0208,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0208,
+  "usd_per_person": 0.0042
+ },
+ "timings": {
+  "total_seconds": 72.686,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.365,
+   "linkedin": 10.638,
+   "website": 35.484,
+   "extract": 0.007,
+   "label": 26.192,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-bricklanedc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-bricklanedc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0208,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000374,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bricklanedc.com",
+    "record_id": "be37c6fe-40dd-4b8e-8569-9614deca7510",
+    "identity": {
+     "attio_name": "Brick Lane LLC",
+     "site_name": "Brick Lane",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/brick-lane-llc",
+     "linkedin": "https://www.linkedin.com/company/brick-lane-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.bricklanedc.com/team-1"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-bricklanedc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

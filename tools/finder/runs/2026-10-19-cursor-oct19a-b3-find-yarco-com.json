@@ -1,0 +1,365 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b3-find-yarco-com",
+ "label": "cursor-oct19a-b3-find-yarco-com",
+ "started": "2026-10-19T13:57:31Z",
+ "ended": "2026-10-19T13:58:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.434
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.685
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:yarco.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 31.37
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:yarco.com:ACwAAAcbKF8Bwe9dD-L5jKWHhpsH5T-AtnAImII",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Chief Financial Officer"
+    },
+    {
+     "id": "li:yarco.com:ACwAAAC3AnEBF5e23QhIeuC_EMyPcsKzYobb7PU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yarco.com:ACwAAEaOQEsBYIcZfxsLf70rZcrq71_7Ce_e9z4",
+     "reason": "label:not_target",
+     "detail": "Operations & Communications Coordinator"
+    },
+    {
+     "id": "li:yarco.com:ACwAAAEQt-gB7LqLlgilxVEIJ0OpBKH1phauMd0",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President/Director of Property Management"
+    },
+    {
+     "id": "li:yarco.com:ACwAAEz0pqoB3MjirCLlTxKgo7jLx6lsZy4oQ-M",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Chief Executive Officer"
+    },
+    {
+     "id": "li:yarco.com:ACwAAAQKCm0BiEZgaiSE9hIKuRQJ4rzhH4Wl3JA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yarco.com:ACwAAAHTi6MBXpzUEjFjZd2KfaiQVGyEVUwlpl0",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources | Vice President"
+    },
+    {
+     "id": "li:yarco.com:ACwAAACr-YIB5lxyizNnwumkpUUWGb96HB9ppuA",
+     "reason": "label:not_target",
+     "detail": "Vice President and Regional Property Manager"
+    },
+    {
+     "id": "li:yarco.com:ACwAAAea5ZsBrdHYR1OyB3biywgeEA94WrAQwKY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yarco.com:ACwAAEZNbw4BxwswLrDoigbn7r5pRXrAo8qYuGU",
+     "reason": "label:not_target",
+     "detail": "Corporate Accountant"
+    },
+    {
+     "id": "web:yarco.com:clifton-cohn",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:yarco.com:mickey-carlson",
+     "reason": "label:not_target",
+     "detail": "Vice President, Director of Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:yarco.com:ACwAAAF5AJgB7VXh2noZ3MyhRCXe0WG00f-nyIk",
+     "reason": "label:company_mismatch",
+     "detail": "Yarco Companies, Inc."
+    },
+    {
+     "id": "li:yarco.com:ACwAAAF5AJgB7VXh2noZ3MyhRCXe0WG00f-nyIk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yarco.com:ACwAAAlWzlgBszqn8pyR3xtrtO38z3QyNmMPu6k",
+     "reason": "label:company_mismatch",
+     "detail": "Yarco"
+    },
+    {
+     "id": "li:yarco.com:ACwAAAlWzlgBszqn8pyR3xtrtO38z3QyNmMPu6k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yarco.com:ACwAAAeeE-sBLyPTEdwpdYA11KRQtaLOjBxkW50",
+     "reason": "label:company_mismatch",
+     "detail": "Yarco Companies, Inc."
+    },
+    {
+     "id": "li:yarco.com:ACwAAAeeE-sBLyPTEdwpdYA11KRQtaLOjBxkW50",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yarco.com:ACwAAARL7f4B1T6O4IzwOHNXwBqE2XS4_4UP6Bc",
+     "reason": "label:company_mismatch",
+     "detail": "Yarco Company, Inc."
+    },
+    {
+     "id": "li:yarco.com:ACwAAARL7f4B1T6O4IzwOHNXwBqE2XS4_4UP6Bc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yarco.com:ACwAABGQAbgBH__w9MJzmanTCYjqGQjsOnNd_94",
+     "reason": "label:company_mismatch",
+     "detail": "Yarco Companies, Inc."
+    },
+    {
+     "id": "li:yarco.com:ACwAABGQAbgBH__w9MJzmanTCYjqGQjsOnNd_94",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 19.346
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:yarco.com:jonathan-cohn",
+     "reason": "merge:duplicate",
+     "detail": "li:yarco.com:ACwAAAF5AJgB7VXh2noZ3MyhRCXe0WG00f-nyIk"
+    },
+    {
+     "id": "web:yarco.com:fred-arreguin",
+     "reason": "merge:duplicate",
+     "detail": "li:yarco.com:ACwAAARL7f4B1T6O4IzwOHNXwBqE2XS4_4UP6Bc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:yarco.com:ACwAAAF5AJgB7VXh2noZ3MyhRCXe0WG00f-nyIk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAF5AJgB7VXh2noZ3MyhRCXe0WG00f-nyIk -> https://www.linkedin.com/in/jonathancohn"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000631,
+  "total_usd": 0.0776,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0776,
+  "usd_per_person": 0.0071
+ },
+ "timings": {
+  "total_seconds": 61.843,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.434,
+   "linkedin": 10.685,
+   "website": 31.37,
+   "extract": 0.007,
+   "label": 19.346,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-yarco-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-yarco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0776,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000287,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "yarco.com",
+    "record_id": "06a00167-3a69-44db-b3e9-f4677fac8950",
+    "identity": {
+     "attio_name": "Yarco Property Management",
+     "site_name": "The Yarco Companies",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/yarco-companies-inc-",
+     "linkedin": "https://www.linkedin.com/company/yarco-companies-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 20
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.yarco.com/content/property-management"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 8,
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-yarco-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

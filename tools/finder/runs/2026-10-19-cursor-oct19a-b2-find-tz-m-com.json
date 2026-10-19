@@ -1,0 +1,283 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b2-find-tz-m-com",
+ "label": "cursor-oct19a-b2-find-tz-m-com",
+ "started": "2026-10-19T13:55:37Z",
+ "ended": "2026-10-19T13:56:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.091
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.135
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.292
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:tz-m.com:ACwAAAhzW_gBlWI5vugoJABIwTj_A6xlsM7FMGA",
+     "reason": "label:not_target",
+     "detail": "Support Community Manager"
+    },
+    {
+     "id": "li:tz-m.com:ACwAACfrjEIBbRNT2esFEaFlKgI8Ar6VBwNQXEE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tz-m.com:ACwAACgNoTgB6EJr63xZBpZjBEhLmcuEKVg8Etw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:tz-m.com:brenda-ferguson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tz-m.com:sandra-ulloa",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tz-m.com:ACwAACgNoTgB6EJr63xZBpZjBEhLmcuEKVg8Etw",
+     "reason": "label:company_mismatch",
+     "detail": "Alef Construction & Remodeling, LLC"
+    }
+   ],
+   "seconds": 13.38
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:tz-m.com:lucas-grassano",
+     "reason": "merge:duplicate",
+     "detail": "li:tz-m.com:ACwAAAFd8ZYBilrwvSB-UleeVWLxu5rzKhzr96w"
+    },
+    {
+     "id": "web:tz-m.com:adam-hendry",
+     "reason": "merge:duplicate",
+     "detail": "li:tz-m.com:ACwAAAFCgScB6Uf3ZLRtJxeHC6NCRf7ugpmrx44"
+    },
+    {
+     "id": "web:tz-m.com:christina-alletto",
+     "reason": "merge:duplicate",
+     "detail": "li:tz-m.com:ACwAAAhb3YsB1n56JNEOj6W57avpgRTtbFlVPls"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tz-m.com:ACwAAAhb3YsB1n56JNEOj6W57avpgRTtbFlVPls",
+     "reason": "merge:name_variant",
+     "detail": "Christina Alletto (web:tz-m.com:christina-alletto)"
+    },
+    {
+     "id": "li:tz-m.com:ACwAAAFCgScB6Uf3ZLRtJxeHC6NCRf7ugpmrx44",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAFCgScB6Uf3ZLRtJxeHC6NCRf7ugpmrx44 -> https://www.linkedin.com/in/adam-hendry-3470b37"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000553,
+  "total_usd": 0.0406,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0406,
+  "usd_per_person": 0.0081
+ },
+ "timings": {
+  "total_seconds": 59.91,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.091,
+   "linkedin": 13.135,
+   "website": 33.292,
+   "extract": 0.011,
+   "label": 13.38,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-tz-m-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-tz-m-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0406,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000179,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tz-m.com",
+    "record_id": "33b9defb-84f5-40c9-9366-b9109d6d4cd0",
+    "identity": {
+     "attio_name": "Tzadik Management",
+     "site_name": "Tzadik Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/tzadik-consulting",
+     "linkedin": "https://www.linkedin.com/company/tzadik-consulting",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'tzm'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://tz-m.com/about-us/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-tz-m-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

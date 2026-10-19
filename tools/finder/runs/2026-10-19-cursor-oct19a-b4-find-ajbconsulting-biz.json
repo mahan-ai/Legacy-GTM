@@ -1,0 +1,278 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-find-ajbconsulting-biz",
+ "label": "cursor-oct19a-b4-find-ajbconsulting-biz",
+ "started": "2026-10-19T14:00:19Z",
+ "ended": "2026-10-19T14:01:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.212
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.458
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:ajbconsulting.biz",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 40.427
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.026
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:ajbconsulting.biz:ACwAAAaNJZUBupzzFCojwr6UuAA-deIdAT73Dew",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ajbconsulting.biz:ACwAAAuuEoMB-UCDbXKspvHGLQv-5bGAvKI4DfE",
+     "reason": "label:not_target",
+     "detail": "VP of Sales and Client Partnerships"
+    },
+    {
+     "id": "li:ajbconsulting.biz:ACwAAARG1MMBD9wMo6MwPcw-vvUToMW5-Gy4gqw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:ajbconsulting.biz:kathy-hagen",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ajbconsulting.biz:ACwAAASAW5ABKcf0dkeyrUQc9v0p_H0kjZa8N6Y",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:ajbconsulting.biz:todd-trumbo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.085
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:ajbconsulting.biz:aj-beedie",
+     "reason": "merge:duplicate",
+     "detail": "li:ajbconsulting.biz:ACwAAAAyTn4B4ql_szvZVcdLfEdglsdsZbza80s"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ajbconsulting.biz:ACwAAAAyTn4B4ql_szvZVcdLfEdglsdsZbza80s",
+     "reason": "merge:name_variant",
+     "detail": "AJ Beedie (web:ajbconsulting.biz:aj-beedie)"
+    },
+    {
+     "id": "li:ajbconsulting.biz:ACwAAAAyTn4B4ql_szvZVcdLfEdglsdsZbza80s",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAAyTn4B4ql_szvZVcdLfEdglsdsZbza80s -> https://www.linkedin.com/in/albert-beedie-b1212b1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001276,
+  "total_usd": 0.0363,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0363,
+  "usd_per_person": 0.0091
+ },
+ "timings": {
+  "total_seconds": 81.208,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.212,
+   "linkedin": 18.458,
+   "website": 40.427,
+   "extract": 0.026,
+   "label": 22.085,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-ajbconsulting-biz-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-ajbconsulting-biz-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0363,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000288,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ajbconsulting.biz",
+    "record_id": "6eb3ef5a-de43-4f6f-8939-85d771394739",
+    "identity": {
+     "attio_name": "Ajb Consulting",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ajb-consulting",
+     "linkedin": "https://www.linkedin.com/company/ajb-consulting",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ajbconsulting.biz/about"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-ajbconsulting-biz-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

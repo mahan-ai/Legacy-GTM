@@ -1,0 +1,305 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b3-find-laurelrealestatellc-com",
+ "label": "cursor-oct19a-b3-find-laurelrealestatellc-com",
+ "started": "2026-10-19T13:58:21Z",
+ "ended": "2026-10-19T13:59:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.24
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:laurelrealestatellc.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 15.344
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 29.882
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.031
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:laurelrealestatellc.com:ACwAADLe-YQBbAhueJr-Jcmf9ezj1fp5eTTp17w",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management"
+    },
+    {
+     "id": "li:laurelrealestatellc.com:ACwAADbm2M8Bj_N9JDAMdJ34aCAjs2xy4rYmRl8",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to the Principal/President"
+    },
+    {
+     "id": "li:laurelrealestatellc.com:ACwAABaqfhYBZPE8NfpiGO7mIvCmwFr7sJb08JE",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:laurelrealestatellc.com:ACwAAAPHzFABRW6sYw14GvMDgLz5t_pSOBs0c-o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:laurelrealestatellc.com:chris-durkin",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:laurelrealestatellc.com:tom-belan",
+     "reason": "label:not_target",
+     "detail": "Financial Controller"
+    },
+    {
+     "id": "web:laurelrealestatellc.com:jon-schoenberger",
+     "reason": "label:not_target",
+     "detail": "Vice President, People and Culture"
+    },
+    {
+     "id": "web:laurelrealestatellc.com:andrew-sherry",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:laurelrealestatellc.com:chris-crusan",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:laurelrealestatellc.com:zack-conley",
+     "reason": "label:not_target",
+     "detail": "Project and Facilities Director"
+    },
+    {
+     "id": "web:laurelrealestatellc.com:susan-shepler",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:laurelrealestatellc.com:cara-burwell",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:laurelrealestatellc.com:ACwAAAFBJhsBHteFSXCgFQxDshUBxn2xbu0IWZE",
+     "reason": "label:company_mismatch",
+     "detail": "Laurel Real Estate Services, LLC"
+    },
+    {
+     "id": "li:laurelrealestatellc.com:ACwAAAFBJhsBHteFSXCgFQxDshUBxn2xbu0IWZE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 6.903
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000645,
+  "total_usd": 0.0401,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0401,
+  "usd_per_person": 0.0134
+ },
+ "timings": {
+  "total_seconds": 52.4,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.24,
+   "linkedin": 15.344,
+   "website": 29.882,
+   "extract": 0.031,
+   "label": 6.903,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-laurelrealestatellc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-laurelrealestatellc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0401,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000117,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "laurelrealestatellc.com",
+    "record_id": "47ac2163-284c-4542-989e-ea254193aa73",
+    "identity": {
+     "attio_name": "Laurel Real Estate",
+     "site_name": "Laurel Real Estate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/laurel-real-estate-services-llc",
+     "linkedin": "https://www.linkedin.com/company/laurel-real-estate-services-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.laurelrealestatellc.com/team"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of leasing": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of leasing": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-laurelrealestatellc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

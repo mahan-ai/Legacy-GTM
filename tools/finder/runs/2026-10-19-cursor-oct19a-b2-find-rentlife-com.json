@@ -1,0 +1,325 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b2-find-rentlife-com",
+ "label": "cursor-oct19a-b2-find-rentlife-com",
+ "started": "2026-10-19T13:56:49Z",
+ "ended": "2026-10-19T13:58:23Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.319
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.17
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rentlife.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 54.805
+  },
+  {
+   "name": "extract",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.101
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "li:rentlife.com:ACwAAA39BEMBH0ZLEgRahE-y5FKbMmXhVAYX6x4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentlife.com:emiliano-wohlwend",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentlife.com:facundo-barbosa",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentlife.com:matias-perez",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:rentlife.com:miguel-gabuni",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "web:rentlife.com:kevin-lauron",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:rentlife.com:katie-thornton",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.919
+  },
+  {
+   "name": "merge",
+   "arrived": 30,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "web:rentlife.com:melissa-molinemiller",
+     "reason": "merge:duplicate",
+     "detail": "li:rentlife.com:ACwAAAF6uykBSoOyNnqttgvaJGZXwkbnq2UsTMQ"
+    },
+    {
+     "id": "web:rentlife.com:harry-kellogg",
+     "reason": "merge:duplicate",
+     "detail": "li:rentlife.com:ACwAADYwwJ8BuTvHRI2RNrCeEjFj_9CwLnNlfjc"
+    },
+    {
+     "id": "web:rentlife.com:miranda-andrew",
+     "reason": "merge:duplicate",
+     "detail": "li:rentlife.com:ACwAABk7hu8Buv1SGmdSZyx85DepDdJ5GJ2Nsu8"
+    },
+    {
+     "id": "li:rentlife.com:ACwAAAIdNdoBvt8fO6xq3qhJLyGITSzR5tZfflo",
+     "reason": "merge:duplicate",
+     "detail": "li:rentlife.com:ACwAAD6NPioB4mRH6AmarP7_-ASahc3kWfppxAc"
+    },
+    {
+     "id": "web:rentlife.com:megan-mastro",
+     "reason": "merge:duplicate",
+     "detail": "li:rentlife.com:ACwAAD6NPioB4mRH6AmarP7_-ASahc3kWfppxAc"
+    },
+    {
+     "id": "web:rentlife.com:kyleigh-thornton",
+     "reason": "merge:duplicate",
+     "detail": "li:rentlife.com:ACwAAGDVP50B2yn-pG1g7LEDnYcZCKi5TI07UKI"
+    },
+    {
+     "id": "web:rentlife.com:agnieszka-burnat",
+     "reason": "merge:duplicate",
+     "detail": "li:rentlife.com:ACwAABBfSIcBMWedl55e5GzkvyjdO3sFNTSz6HA"
+    },
+    {
+     "id": "web:rentlife.com:katie-thornton",
+     "reason": "merge:duplicate",
+     "detail": "li:rentlife.com:ACwAABzsqR4BQ4qLJrabLN0aO72d1jz6gTnytvM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentlife.com:ACwAAAIdNdoBvt8fO6xq3qhJLyGITSzR5tZfflo",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rentlife.com:ACwAAD6NPioB4mRH6AmarP7_-ASahc3kWfppxAc"
+    },
+    {
+     "id": "li:rentlife.com:ACwAABk7hu8Buv1SGmdSZyx85DepDdJ5GJ2Nsu8",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Leasing agent"
+    },
+    {
+     "id": "li:rentlife.com:ACwAABzsqR4BQ4qLJrabLN0aO72d1jz6gTnytvM",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Leasing agent"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 22,
+   "passed": 22,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.055,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00123,
+  "total_usd": 0.0562,
+  "accounts_searched": 1,
+  "people": 22,
+  "usd_per_account": 0.0562,
+  "usd_per_person": 0.0026
+ },
+ "timings": {
+  "total_seconds": 92.315,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.319,
+   "linkedin": 13.17,
+   "website": 54.805,
+   "extract": 0.101,
+   "label": 23.919,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-rentlife-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-rentlife-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0562,
+   "by_kind": {
+    "persona_profile": 0.055,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000353,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rentlife.com",
+    "record_id": "b7bff907-d5e3-4f9e-8460-71e3ec266ffa",
+    "identity": {
+     "attio_name": "RentLife",
+     "site_name": "RentLife",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rentlife-llc",
+     "linkedin": "https://www.linkedin.com/company/rentlife-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rentlife.com/about"
+    ],
+    "people_found": 22,
+    "people_banked": 22,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 19
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 22,
+   "banked": 22,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 19
+  },
+  "found_via_counts": {
+   "linkedin, website": 7,
+   "website": 10,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-rentlife-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

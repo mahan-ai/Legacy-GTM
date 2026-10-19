@@ -1,0 +1,274 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-find-touchstonepm-com",
+ "label": "cursor-oct19a-b4-find-touchstonepm-com",
+ "started": "2026-10-19T14:01:26Z",
+ "ended": "2026-10-19T14:02:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.228
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.836
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 19.809
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "xr:touchstonepm.com:0",
+     "reason": "extract:title_not_near_name",
+     "detail": "Joel Delgado / Co-Founder & Director of Operations"
+    },
+    {
+     "id": "xr:touchstonepm.com:1",
+     "reason": "extract:title_not_near_name",
+     "detail": "Luz Delgado / Co-Founder & Director of Resident Experience"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:touchstonepm.com:ACwAAACC1AQBpYcuOLVoRxtUpg2vYLvJz3tkf_I",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:touchstonepm.com:ACwAAGBtDzQBlZ4zL9jkZr1-JOGW-Nh3WayduYY",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:touchstonepm.com:ACwAAAXF20ABWwPGuQbtIEXLn54AU0-3tlyS-JQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:touchstonepm.com:ACwAAACC1AQBpYcuOLVoRxtUpg2vYLvJz3tkf_I",
+     "reason": "label:company_mismatch",
+     "detail": "Stonewood Realty"
+    },
+    {
+     "id": "li:touchstonepm.com:ACwAAAqqhowBVC51x82oKnF1hH_OPyAWch8KlyM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.215
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:touchstonepm.com:ACwAACsWTmQBc-jwd9KNoj4jIrkGAYvxN7TwGxQ",
+     "reason": "merge:duplicate",
+     "detail": "li:touchstonepm.com:ACwAAAqqhowBVC51x82oKnF1hH_OPyAWch8KlyM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:touchstonepm.com:ACwAACsWTmQBc-jwd9KNoj4jIrkGAYvxN7TwGxQ",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:touchstonepm.com:ACwAAAqqhowBVC51x82oKnF1hH_OPyAWch8KlyM"
+    },
+    {
+     "id": "li:touchstonepm.com:ACwAAAqqhowBVC51x82oKnF1hH_OPyAWch8KlyM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAqqhowBVC51x82oKnF1hH_OPyAWch8KlyM -> https://www.linkedin.com/in/joel-delgado-6b0112182"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000487,
+  "total_usd": 0.033,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.033,
+  "usd_per_person": 0.033
+ },
+ "timings": {
+  "total_seconds": 42.091,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.228,
+   "linkedin": 10.836,
+   "website": 19.809,
+   "extract": 0.003,
+   "label": 11.215,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-touchstonepm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-touchstonepm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.033,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000171,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "touchstonepm.com",
+    "record_id": "cde44340-0efd-49cb-a446-cc216b72b6c7",
+    "identity": {
+     "attio_name": "Touchstone Property Management",
+     "site_name": "Touchstone Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/touchstone-property-management-dallas-texas-dfw",
+     "linkedin": "https://www.linkedin.com/company/touchstone-property-management-dallas-texas-dfw",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-touchstonepm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

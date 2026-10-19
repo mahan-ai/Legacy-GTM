@@ -1,0 +1,679 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b3-find-ocfrealty-com",
+ "label": "cursor-oct19a-b3-find-ocfrealty-com",
+ "started": "2026-10-19T13:59:15Z",
+ "ended": "2026-10-19T14:01:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.635
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.151
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:ocfrealty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 74.557
+  },
+  {
+   "name": "extract",
+   "arrived": 78,
+   "passed": 78,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.545
+  },
+  {
+   "name": "label",
+   "arrived": 94,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:ocfrealty.com:ACwAAAvwoN0BfjAVfi_ZtZX1Ow-C593BQNxjMdg",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Chief Executive Officer"
+    },
+    {
+     "id": "li:ocfrealty.com:ACwAAADeV-ABVWBKdLV3eJihlhpYr9oVSJj3PZM",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:ocfrealty.com:ACwAAA2Znb4BrNAfWUIpkDefo4YGrXzZl5bGM_M",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant To COO/Office Manager"
+    },
+    {
+     "id": "li:ocfrealty.com:ACwAAAQvlrMBoTsx8SXpObR1TTn-b9SUIDaI6fA",
+     "reason": "label:not_target",
+     "detail": "Property Manager & VP of Finance and Operations"
+    },
+    {
+     "id": "li:ocfrealty.com:ACwAACrXumABUyfToPB0yRPJAG4taw-CfVUApPI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ocfrealty.com:ACwAAARZH64BAFzGmBLlFRnAD8UqHgvcwOMVV-E",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:ocfrealty.com:ACwAAApG6AEB_kXtpMJHSmBoHpJer9ujtkE86eg",
+     "reason": "label:not_target",
+     "detail": "Director Of Business Development"
+    },
+    {
+     "id": "li:ocfrealty.com:ACwAAAEzKzwBLcqs2snksQ-Ps5vcHLSjsyA_kDQ",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:ocfrealty.com:ACwAACl9RXgBD0ZBDzFGDDw7B5G-6W78JUZGMV4",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent & New Construction/Development Specialist"
+    },
+    {
+     "id": "li:ocfrealty.com:ACwAAEBok-oBNk60GRrDc2yfkrtc_hNnG-nXzdQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ocfrealty.com:ACwAACOSUDUB3eHtX9Yfz2ph4A3MWXOUQH3YVQY",
+     "reason": "label:not_target",
+     "detail": "Commercial Realtor"
+    },
+    {
+     "id": "li:ocfrealty.com:ACwAABMQETgBN_ZHaGe2nsMJzgr_NJt2gqEdJKI",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:fred-ritter",
+     "reason": "label:not_target",
+     "detail": "VP of Sales Recruitment & Marketing"
+    },
+    {
+     "id": "web:ocfrealty.com:patrick-curtin",
+     "reason": "label:not_target",
+     "detail": "Director of Sales Recruitment and Development"
+    },
+    {
+     "id": "web:ocfrealty.com:alexander-groomes",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:ocfrealty.com:jennifer-kupprion",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:ocfrealty.com:ashley-stanley",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "web:ocfrealty.com:marissa-speak",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:ocfrealty.com:richard-vandeusen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:patrick-fahy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:ethan-carhuapoma",
+     "reason": "label:not_target",
+     "detail": "Creative Assistant"
+    },
+    {
+     "id": "web:ocfrealty.com:bill-kamman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:elise-feibush",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:evan-celini",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:nicolas-suarez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:alena-gulledge",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:kayla-harmon",
+     "reason": "label:not_target",
+     "detail": "Move-in Coordinator"
+    },
+    {
+     "id": "web:ocfrealty.com:robert-peiffer",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:ocfrealty.com:sean-scott",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:ocfrealty.com:donal-taylordavis",
+     "reason": "label:not_target",
+     "detail": "Accounting Clerk"
+    },
+    {
+     "id": "web:ocfrealty.com:layla-muhammad",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:ocfrealty.com:aj-alessandrini",
+     "reason": "label:not_target",
+     "detail": "Property Management Coordinator"
+    },
+    {
+     "id": "web:ocfrealty.com:evan-mcdonald",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:ocfrealty.com:asia-norton",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:ocfrealty.com:allison-boucher",
+     "reason": "label:title_noise",
+     "detail": "Receptionist/Administrative Assistant"
+    },
+    {
+     "id": "web:ocfrealty.com:alyssa-cataag",
+     "reason": "label:title_noise",
+     "detail": "Receptionist/Administrative Assistant"
+    },
+    {
+     "id": "web:ocfrealty.com:anthony-couvillion",
+     "reason": "label:title_noise",
+     "detail": "Receptionist/Administrative Assistant"
+    },
+    {
+     "id": "web:ocfrealty.com:dandrea-durham",
+     "reason": "label:not_target",
+     "detail": "Property Management Assistant"
+    },
+    {
+     "id": "web:ocfrealty.com:yanira-rosario",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:andre-martin",
+     "reason": "label:not_target",
+     "detail": "Inspector"
+    },
+    {
+     "id": "web:ocfrealty.com:tim-mitchell",
+     "reason": "label:not_target",
+     "detail": "Inspector"
+    },
+    {
+     "id": "web:ocfrealty.com:nick-sanchez",
+     "reason": "label:not_target",
+     "detail": "Inspector"
+    },
+    {
+     "id": "web:ocfrealty.com:leo-alberez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:ocfrealty.com:james-sharp",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:ocfrealty.com:jamil-adams",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:ocfrealty.com:vivian-welsh",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:ocfrealty.com:eddie-caban",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:ocfrealty.com:thomas-ristine",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:victor-ziegler",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:ethan-crake",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:makenna-green",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ocfrealty.com:victoria-adan",
+     "reason": "label:not_target",
+     "detail": "Sales Success Manager"
+    },
+    {
+     "id": "web:ocfrealty.com:jamie-fredrick",
+     "reason": "label:not_target",
+     "detail": "Transaction Coordinator"
+    },
+    {
+     "id": "web:ocfrealty.com:matt-robertson",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:julie-robertson",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:liz-scott",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:kevin-mcgettigan",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:dava-costello",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:anna-washburn",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:alona-richardson",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:cliff-lasky",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:asher-chancey",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:gregg-kravitz",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:jenn-gabel",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:scott-scuderi",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:jay-edwards",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:maurice-mccarthy",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:morgan-rodriguez",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:jeff-silva",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:jacqueline-silvasteuer",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:jamie-silva",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:stephen-ronald",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:jonathan-schweizer",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:darcy-scollin",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:mitchell-zitomer",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:lori-dodson",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:david-nehmad",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:justin-spadafora",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:pat-venziale",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:sofia-petroski",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:leia-rapattoni",
+     "reason": "label:not_target",
+     "detail": "Agent Concierge"
+    },
+    {
+     "id": "web:ocfrealty.com:michele-iannella",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:ocfrealty.com:gianna-iannella",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ocfrealty.com:ACwAAB4l8g8BtOgL3ZiPB8wPynThXsBoMgxpJ_A",
+     "reason": "label:model",
+     "detail": "Head of leasing"
+    }
+   ],
+   "seconds": 40.626
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:ocfrealty.com:ori-feibush",
+     "reason": "merge:duplicate",
+     "detail": "li:ocfrealty.com:ACwAAAlboNUBKXegRFoT-LoOpftB_iGEHjuF3ug"
+    },
+    {
+     "id": "web:ocfrealty.com:james-decker",
+     "reason": "merge:duplicate",
+     "detail": "li:ocfrealty.com:ACwAAAXeIxEB_oOuyAh2v-UTyHvfUQNE4zxs9eo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ocfrealty.com:ACwAAAXeIxEB_oOuyAh2v-UTyHvfUQNE4zxs9eo",
+     "reason": "merge:persona_conflict",
+     "detail": "Head of leasing vs Leasing manager"
+    },
+    {
+     "id": "li:ocfrealty.com:ACwAAAu-JhoBWvvVyn0ZNg4bt-3T7GeLlU1mHN4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAu-JhoBWvvVyn0ZNg4bt-3T7GeLlU1mHN4 -> https://www.linkedin.com/in/brookesaylor"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001635,
+  "total_usd": 0.0616,
+  "accounts_searched": 1,
+  "people": 9,
+  "usd_per_account": 0.0616,
+  "usd_per_person": 0.0068
+ },
+ "timings": {
+  "total_seconds": 129.515,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.635,
+   "linkedin": 13.151,
+   "website": 74.557,
+   "extract": 0.545,
+   "label": 40.626,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-ocfrealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-ocfrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0616,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0011,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000496,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ocfrealty.com",
+    "record_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+    "identity": {
+     "attio_name": "OCF Realty",
+     "site_name": "OCF Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ocf-realty",
+     "linkedin": "https://www.linkedin.com/company/ocf-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.ocfrealty.com/our-team/"
+    ],
+    "people_found": 9,
+    "people_banked": 9,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 2,
+     "Head of operations": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 9,
+   "banked": 9,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 2,
+   "Head of operations": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 2,
+   "website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-ocfrealty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

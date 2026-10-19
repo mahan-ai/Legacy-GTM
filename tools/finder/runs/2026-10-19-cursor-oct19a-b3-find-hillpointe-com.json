@@ -1,0 +1,606 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b3-find-hillpointe-com",
+ "label": "cursor-oct19a-b3-find-hillpointe-com",
+ "started": "2026-10-19T13:57:16Z",
+ "ended": "2026-10-19T14:00:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.073
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 112.03
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:hillpointe.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 27.053
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.016
+  },
+  {
+   "name": "label",
+   "arrived": 124,
+   "passed": 63,
+   "stopped": [
+    {
+     "id": "li:hillpointe.com:ACwAAAWAAm0BJOyqm_dOBNsGrODmBtuk8dzWuGc",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Marketing, Customer Experience & Centralized Operations"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAqyswgBTwW5DDlQmem5PeOpo3XidB6sXU4",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAQ7_4wBhC-UEBKJJkzY8-Uu1myZbxH_xD8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAB8OppkB4U39SMYBDOcPHN1U1VEtdhjGjOU",
+     "reason": "label:not_target",
+     "detail": "Regional Vice President of Property Management"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAACFnFUABobTGhe4eVxQOjTPBDdpPZ1GOsi4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAADfS5SwB3gjZ1b3CVCIO7SIE1u_ccDvbkOI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAABDqdKwBExyBwxPgluGu9_X71ybXCHt4X4w",
+     "reason": "label:not_target",
+     "detail": "Regional Vice President of Property Management"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAl1TUEBHMP1nIbOeGLQt8sP6SOoPcReGPI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAABeEBTUB12cXeh1YzN4tiXYQ3Zv8OA8t38U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAC0exC8BDZ1CywqKbSRG-8vfAcpj7S_A0Bg",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAGEYscwB1Q6X55MdaJbi9oYJ2Iz5mMAgg8s",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAABUQPH8BjcORNQOYkJ2tnjA7jEjU8uxC3WU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Corporate and Event Marketing"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAuO43cBR8YItOAehSa56J3z7Uw7Aton61w",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development, South Region"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAqR6eoBDrMoTONgNylwOmpANhaAKbGjZxk",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAB8Z6oQBrALGPKYDTw9dUaa3cpBFQwMsnaw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAABq3tjEBITCHcWzb1QkuGzZYXA35CQPLsbA",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAABzhhwQB7HQYGx6eYd0_4Kc6yRI3U1FR3ac",
+     "reason": "label:not_target",
+     "detail": "Business Manager, Marketing & Centralized Operations"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAABmZsggBdoOBxUbU_3wx-CTLlGj9se_fkB8",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAEN_HkBXntLilGPJveTs4iodOj-nZ95SJU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Maintenance Centralizations"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAADssJy0BkF_eKtR5QVgKaOPhXD9JnqLpTdI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAfLa9IBTkqPpBsmnqO301xtB8OWh0whTIA",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management Accounting"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAACNfTTwBA8rD4aHGS_d3xKSd3eSlwA4gdcc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAFxMptwBYFV94xDYZ5wkUGW35h7xCLxomeM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAB-D3LYBKA66cvdGo2MIakLp7SEfi-c10Fo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAACbkpDgB1Y_Kb6PhCG--ZbJSaS9D55v6YO8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAH5RAYBapJxIJtkNQx-4JWMzdguBkzb4ak",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAA3ehVQBxp825YVX6Sz5OtAOfnZV5YXNPmg",
+     "reason": "label:not_target",
+     "detail": "Vice President, Learning & Development"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAE6hAQBdSGLCtfwgeeQnZJS8P-zHzWzO78",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAfH45QB-AkW5d_K5iK34mPKRidLiGgTXz8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAFov14QBnKIEcDvVlzx04Y6j_fBP-4nMTrw",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAACjvFN8B0qIvcFz6vOGxbq8MbVVrQ8z3100",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAACUCyRUBmQFPWCV_EKV2rzWeD01atDFH4_4",
+     "reason": "label:not_target",
+     "detail": "Engineering Operations Manager"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAADEq55UBM-vWU2bq1TJZP7KuWF-acR8gcLo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAADA1nmkBtBxMn7po28O4QSla0w-rmtO-aDA",
+     "reason": "label:not_target",
+     "detail": "Senior Fund Operations Analyst"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAFoLLzIBPvNP1lf0zhQlbJU3PVxfEJbUq0E",
+     "reason": "label:not_target",
+     "detail": "Leasing Sales Manager"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAENCfcBvjehhxw0T7iqg60vU1lENLGPqKg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAdjuioBSWvuxxCkZIvfowcujLZDDqxje-U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAACe39JMBvHxgxEC68fE89HooYQGHcKsoDI4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAABPGHqYByA4qLdDsKWaqYfDOLeqLyiPyUNI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAACW7jwQBsg_qOsmq2uL7UFgr27xqfX5PquM",
+     "reason": "label:not_target",
+     "detail": "Regional Vice President of Construction "
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAGYkViABKv1RQ192R_BoQfVowe51MlOEW5Q",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAGIOBiIBY2G6P1HI7Mvh9mGGwPS1f4bEBV4",
+     "reason": "label:not_target",
+     "detail": "Vice President of Hillpointe Construction"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAC7ffCQBkowS1-v2ZHmPc_EHp7GoVinJq-U",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAA9CB7wBPyMpT-aC-O0x-rVHdJUaejZIiZs",
+     "reason": "label:not_target",
+     "detail": "Sales Manager"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAADD68KMBb0cY4vF2QgHZBwl8NmOVGOx9Hgw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAADIIxwQB9KVNy2nSzRbJtxUQb7LFCcM_rG8",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAFcSWJ8BgrZfputdLAQuDez0TheF9-_l0_c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAADsggIIBafOLO2Pe6LrlBDWmc-aVVrwrFCI",
+     "reason": "label:not_target",
+     "detail": "Facilities Service Technician/ Maintenance"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAADu_oDQBWDFvx1dx6VNAvPl_S9goLWxlh_Y",
+     "reason": "label:not_target",
+     "detail": "Full Stack Engineer"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAD07t8kBgl6_AuFhyUlRvXnSTJe2fnCzQ5A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAABoTgGEBAL775YHJ-l8r51Kls1iInZGUphs",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAe3aqcBG4SZjcb_Bmq49jEETkP8H0-L2lY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAGBc2n4BFUdNac6Yfu7MxWUvyqoKG3nt68s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAEca25oBHcU9pbqgs0Kd9Iau61tUTc9BCLY",
+     "reason": "label:not_target",
+     "detail": "Junior Development Analyst"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAA_S9TQBD9XGx_9OQTFaTojfxDT-X5cNSEI",
+     "reason": "label:not_target",
+     "detail": "Front End Engineer"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAFFhS88BJJxZc_cSb8ch9TCe1RyezJ77w1Q",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAFShwgMBJYQA8kMXCNTrOP2cE-zqozZKiU8",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician- HVAC tech"
+    },
+    {
+     "id": "web:hillpointe.com:jeff-goll",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Head of Capital Markets"
+    },
+    {
+     "id": "web:hillpointe.com:seth-coleman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hillpointe.com:amy-jimenez",
+     "reason": "label:not_target",
+     "detail": "Head of Culture and Talent"
+    },
+    {
+     "id": "web:hillpointe.com:josh-draughn",
+     "reason": "label:not_target",
+     "detail": "Senior VP, Marketing & Centralized Operations"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hillpointe.com:ACwAADImgnoBv_jFavdJph6JVxL5pMVnVVu6-ok",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAADeDDfwBQvUbz_RBGiXLnoK3SXMpgnDr27s",
+     "reason": "label:model_disagreed",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAADrTXPsBJU8dT2cydGxxVYpAy4CVSotNb8M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAfELnIB5AR-ggs82nvVvKKX7dlcIqy-7V4",
+     "reason": "label:company_mismatch",
+     "detail": "Hillpointe Enterprises"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAfELnIB5AR-ggs82nvVvKKX7dlcIqy-7V4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 40.618
+  },
+  {
+   "name": "merge",
+   "arrived": 63,
+   "passed": 59,
+   "stopped": [
+    {
+     "id": "web:hillpointe.com:levi-cortez",
+     "reason": "merge:duplicate",
+     "detail": "li:hillpointe.com:ACwAAB67g1UBPU3YNQ85IR9IeUiphRj4bfXbFm8"
+    },
+    {
+     "id": "web:hillpointe.com:kelly-mahoney",
+     "reason": "merge:duplicate",
+     "detail": "li:hillpointe.com:ACwAAA8Nj0IBQO-UO285pYftOK7-LuL1J_Rr1h0"
+    },
+    {
+     "id": "web:hillpointe.com:gabe-shibly",
+     "reason": "merge:duplicate",
+     "detail": "li:hillpointe.com:ACwAAAM6dYkBhP5jkgHxFrK2abSTQfl8myu22Ps"
+    },
+    {
+     "id": "web:hillpointe.com:steven-campisi",
+     "reason": "merge:duplicate",
+     "detail": "li:hillpointe.com:ACwAAAOpHXEBUKuxSHyNDAJFpfYkaajdU3dpG64"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hillpointe.com:ACwAAAM6dYkBhP5jkgHxFrK2abSTQfl8myu22Ps",
+     "reason": "merge:name_variant",
+     "detail": "Gabe Shibly (web:hillpointe.com:gabe-shibly)"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAA8Nj0IBQO-UO285pYftOK7-LuL1J_Rr1h0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAA8Nj0IBQO-UO285pYftOK7-LuL1J_Rr1h0 -> https://www.linkedin.com/in/kelly-mahoney-9966b170"
+    },
+    {
+     "id": "li:hillpointe.com:ACwAAAOpHXEBUKuxSHyNDAJFpfYkaajdU3dpG64",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAOpHXEBUKuxSHyNDAJFpfYkaajdU3dpG64 -> https://www.linkedin.com/in/steven-campisi-cfa-b5569818"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "cap",
+   "arrived": 59,
+   "passed": 59,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.31,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001056,
+  "total_usd": 0.3181,
+  "accounts_searched": 1,
+  "people": 59,
+  "usd_per_account": 0.3181,
+  "usd_per_person": 0.0054
+ },
+ "timings": {
+  "total_seconds": 179.792,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.073,
+   "linkedin": 112.03,
+   "website": 27.053,
+   "extract": 0.016,
+   "label": 40.618,
+   "merge": 0.002,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-hillpointe-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-hillpointe-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.3181,
+   "by_kind": {
+    "persona_profile": 0.31,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 26,
+    "distinct_rows": 26,
+    "batches": 1,
+    "answered": 26,
+    "retried": 0,
+    "usd": 0.000669,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hillpointe.com",
+    "record_id": "d580943f-4463-4e9f-8732-c2c85bfe58e3",
+    "identity": {
+     "attio_name": "Hillpointe",
+     "site_name": "Hillpointe",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hillpointe",
+     "linkedin": "https://www.linkedin.com/company/hillpointe",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 116
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://hillpointe.com/team"
+    ],
+    "people_found": 59,
+    "people_banked": 59,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of leasing": 1,
+     "Head of operations": 4,
+     "Leasing manager": 18,
+     "Leasing agent": 30
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 59,
+   "banked": 59,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of leasing": 1,
+   "Head of operations": 4,
+   "Leasing manager": 18,
+   "Leasing agent": 30
+  },
+  "found_via_counts": {
+   "linkedin": 55,
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-hillpointe-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

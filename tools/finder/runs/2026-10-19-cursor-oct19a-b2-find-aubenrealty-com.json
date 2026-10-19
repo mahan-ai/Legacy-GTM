@@ -1,0 +1,273 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b2-find-aubenrealty-com",
+ "label": "cursor-oct19a-b2-find-aubenrealty-com",
+ "started": "2026-10-19T13:55:47Z",
+ "ended": "2026-10-19T13:57:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.691
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.201
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:aubenrealty.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:aubenrealty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 49.39
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:aubenrealty.com:ACwAABYlqUMBsm-1RhMrSJToTblu2JMU_D5fSRw",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:aubenrealty.com:ACwAAAM2J9gB3oJ6OSuVXMpe5hILqxZjkOHvouo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:aubenrealty.com:ACwAABCXveABu-Hmnn-gMofn59KDQKn6OYg19J0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:aubenrealty.com:ACwAAA9_D-QBL1DBbAm_TKVd2CVXHabwoKViDo0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:aubenrealty.com:ACwAABIF9kwBBTPW3IUFmcZJwG04oA1X3w6DK0A",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:aubenrealty.com:ACwAAAJt54UBVY0qffQsE5h6z-zE9Tcv78_aXjk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.334
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:aubenrealty.com:ACwAAAHXgUYBk-dVAKYDzxo8Vzu6caMvCjlGTAc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHXgUYBk-dVAKYDzxo8Vzu6caMvCjlGTAc -> https://www.linkedin.com/in/tyson-schuetze-31a422a"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000798,
+  "total_usd": 0.0458,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0458,
+  "usd_per_person": 0.0092
+ },
+ "timings": {
+  "total_seconds": 76.616,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.691,
+   "linkedin": 13.201,
+   "website": 49.39,
+   "extract": 0.0,
+   "label": 13.334,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-aubenrealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-aubenrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0458,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000186,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "aubenrealty.com",
+    "record_id": "90dadb8a-da92-4295-9409-f0b03c699a6f",
+    "identity": {
+     "attio_name": "Auben Realty",
+     "site_name": "Auben Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/auben-realty",
+     "linkedin": "https://www.linkedin.com/company/auben-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-aubenrealty-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

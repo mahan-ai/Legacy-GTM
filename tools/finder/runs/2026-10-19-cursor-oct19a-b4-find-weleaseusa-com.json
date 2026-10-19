@@ -1,0 +1,297 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-find-weleaseusa-com",
+ "label": "cursor-oct19a-b4-find-weleaseusa-com",
+ "started": "2026-10-19T14:00:03Z",
+ "ended": "2026-10-19T14:01:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.842
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.19
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:weleaseusa.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 35.598
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:weleaseusa.com:3",
+     "reason": "extract:site_email",
+     "detail": "dina@weleaseusa.com"
+    }
+   ],
+   "seconds": 0.052
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:weleaseusa.com:ACwAAEP8HIIBmifNVsL23LpELB36C_Q7FWshCDM",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:weleaseusa.com:yuliana-nogales",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:weleaseusa.com:dina-king",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:weleaseusa.com:shannon-jay",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:weleaseusa.com:ACwAAAMCxMYBKYFh5nlRbAtV4xP7hdZggEkMivw",
+     "reason": "label:company_mismatch",
+     "detail": "WeLeaseUSA"
+    },
+    {
+     "id": "li:weleaseusa.com:ACwAAAMCxMYBKYFh5nlRbAtV4xP7hdZggEkMivw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:weleaseusa.com:ACwAAANYCywBgJrUFhqIevaD-Vrh73t_5eR-7VA",
+     "reason": "label:company_mismatch",
+     "detail": "WeLeaseUSA"
+    },
+    {
+     "id": "li:weleaseusa.com:ACwAAANYCywBgJrUFhqIevaD-Vrh73t_5eR-7VA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 12.931
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:weleaseusa.com:billy-colestock",
+     "reason": "merge:duplicate",
+     "detail": "li:weleaseusa.com:ACwAAAMCxMYBKYFh5nlRbAtV4xP7hdZggEkMivw"
+    },
+    {
+     "id": "web:weleaseusa.com:yesenia-nogales",
+     "reason": "merge:duplicate",
+     "detail": "li:weleaseusa.com:ACwAAANYCywBgJrUFhqIevaD-Vrh73t_5eR-7VA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:weleaseusa.com:ACwAAAMCxMYBKYFh5nlRbAtV4xP7hdZggEkMivw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAMCxMYBKYFh5nlRbAtV4xP7hdZggEkMivw -> https://www.linkedin.com/in/billycolestock"
+    },
+    {
+     "id": "li:weleaseusa.com:ACwAAANYCywBgJrUFhqIevaD-Vrh73t_5eR-7VA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAANYCywBgJrUFhqIevaD-Vrh73t_5eR-7VA -> https://www.linkedin.com/in/yesenianogales"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000617,
+  "total_usd": 0.0281,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0281,
+  "usd_per_person": 0.014
+ },
+ "timings": {
+  "total_seconds": 62.613,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.842,
+   "linkedin": 13.19,
+   "website": 35.598,
+   "extract": 0.052,
+   "label": 12.931,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-weleaseusa-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-weleaseusa-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0281,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000163,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "weleaseusa.com",
+    "record_id": "380de30b-f945-41fd-9976-5b38d44cf44c",
+    "identity": {
+     "attio_name": "Welease Property Management",
+     "site_name": "WeLease Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/weleaseusa",
+     "linkedin": "https://www.linkedin.com/company/weleaseusa",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://weleaseusa.com/about-us/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-weleaseusa-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

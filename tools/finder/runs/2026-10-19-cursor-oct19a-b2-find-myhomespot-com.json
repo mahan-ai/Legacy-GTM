@@ -1,0 +1,452 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b2-find-myhomespot-com",
+ "label": "cursor-oct19a-b2-find-myhomespot-com",
+ "started": "2026-10-19T13:56:01Z",
+ "ended": "2026-10-19T13:57:45Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.316
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.706
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:myhomespot.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 58.157
+  },
+  {
+   "name": "extract",
+   "arrived": 27,
+   "passed": 27,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:myhomespot.com:4",
+     "reason": "extract:site_email",
+     "detail": "mary@myhomespot.com"
+    },
+    {
+     "id": "xr:myhomespot.com:5",
+     "reason": "extract:site_email",
+     "detail": "kimber@myhomespot.com"
+    },
+    {
+     "id": "xr:myhomespot.com:7",
+     "reason": "extract:site_email",
+     "detail": "lanie@myhomespot.com"
+    },
+    {
+     "id": "xr:myhomespot.com:12",
+     "reason": "extract:site_email",
+     "detail": "angie@myhomespot.com"
+    },
+    {
+     "id": "xr:myhomespot.com:14",
+     "reason": "extract:site_email",
+     "detail": "raiza@myhomespot.com"
+    },
+    {
+     "id": "xr:myhomespot.com:18",
+     "reason": "extract:site_email",
+     "detail": "john@myhomespot.com"
+    },
+    {
+     "id": "xr:myhomespot.com:20",
+     "reason": "extract:site_email",
+     "detail": "ron@myhomespot.com"
+    },
+    {
+     "id": "xr:myhomespot.com:21",
+     "reason": "extract:site_email",
+     "detail": "bryan@myhomespot.com"
+    },
+    {
+     "id": "xr:myhomespot.com:23",
+     "reason": "extract:site_email",
+     "detail": "nikki@myhomespot.com"
+    },
+    {
+     "id": "xr:myhomespot.com:24",
+     "reason": "extract:site_email",
+     "detail": "otis@myhomespot.com"
+    },
+    {
+     "id": "xr:myhomespot.com:25",
+     "reason": "extract:site_email",
+     "detail": "william@myhomespot.com"
+    }
+   ],
+   "seconds": 0.184
+  },
+  {
+   "name": "label",
+   "arrived": 32,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:myhomespot.com:ACwAABpeRAEB4MRGXFOeSYPkWaqFGkDIXMNaxPk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:myhomespot.com:ACwAAFWydksBM8YUA93KLAYjErJQ7pcgeW-lbns",
+     "reason": "label:board_or_advisor",
+     "detail": "model"
+    },
+    {
+     "id": "li:myhomespot.com:ACwAAAOHvcQBuc5uAjfYk-73lK0vGLn2pmStBIo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:myhomespot.com:ACwAAA9yicABZo-F-YrRKuFbvOjDDr6nwYOU82Y",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:myhomespot.com:dustin-lewis",
+     "reason": "label:not_target",
+     "detail": "VP of Finance"
+    },
+    {
+     "id": "web:myhomespot.com:paige-hollis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:myhomespot.com:casey-hunley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:myhomespot.com:mary-bersalona",
+     "reason": "label:not_target",
+     "detail": "G/L Accountant \u00b7 CPA, MBA"
+    },
+    {
+     "id": "web:myhomespot.com:kimber-hadley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:myhomespot.com:tina-mcintosh",
+     "reason": "label:not_target",
+     "detail": "A/R Accountant"
+    },
+    {
+     "id": "web:myhomespot.com:lanie-bas",
+     "reason": "label:not_target",
+     "detail": "A/P Accountant \u00b7 CPA"
+    },
+    {
+     "id": "web:myhomespot.com:faye-saenger",
+     "reason": "label:not_target",
+     "detail": "Community Manager \u00b7 CAM60809"
+    },
+    {
+     "id": "web:myhomespot.com:pat-kelley",
+     "reason": "label:not_target",
+     "detail": "Community Manager \u00b7 CAM50468"
+    },
+    {
+     "id": "web:myhomespot.com:johnny-weir",
+     "reason": "label:not_target",
+     "detail": "Community Manager \u00b7 CAM60693"
+    },
+    {
+     "id": "web:myhomespot.com:shane-saenger",
+     "reason": "label:not_target",
+     "detail": "Community Manager \u00b7 CAM66616"
+    },
+    {
+     "id": "web:myhomespot.com:angie-sandusky",
+     "reason": "label:not_target",
+     "detail": "Community Manager \u00b7 CAM54995"
+    },
+    {
+     "id": "web:myhomespot.com:allison-sims",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:myhomespot.com:raiza-baluran",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Mr. Dorsey"
+    },
+    {
+     "id": "web:myhomespot.com:brandon-schupp",
+     "reason": "label:not_target",
+     "detail": "Community Manager \u00b7 CAM61545"
+    },
+    {
+     "id": "web:myhomespot.com:james-booth",
+     "reason": "label:not_target",
+     "detail": "Community Compliance Inspector"
+    },
+    {
+     "id": "web:myhomespot.com:taryn-shoemaker",
+     "reason": "label:not_target",
+     "detail": "Asst Community Manager"
+    },
+    {
+     "id": "web:myhomespot.com:john-nickell",
+     "reason": "label:not_target",
+     "detail": "On-Site Maintenance"
+    },
+    {
+     "id": "web:myhomespot.com:favion-gonzalez",
+     "reason": "label:not_target",
+     "detail": "On-Site Maintenance"
+    },
+    {
+     "id": "web:myhomespot.com:ron-wilson",
+     "reason": "label:not_target",
+     "detail": "On-Site Maintenance"
+    },
+    {
+     "id": "web:myhomespot.com:bryan-london",
+     "reason": "label:not_target",
+     "detail": "Off-Site Maintenance"
+    },
+    {
+     "id": "web:myhomespot.com:jennifer-beckham",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:myhomespot.com:nikki-scroggins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:myhomespot.com:otis-davis",
+     "reason": "label:not_target",
+     "detail": "Off-Site Maintenance"
+    },
+    {
+     "id": "web:myhomespot.com:william-scott",
+     "reason": "label:not_target",
+     "detail": "On-Site Maintenance"
+    },
+    {
+     "id": "web:myhomespot.com:jazz-marie",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:myhomespot.com:glenn-dorsey",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.682
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:myhomespot.com:glenn-dorsey",
+     "reason": "merge:duplicate",
+     "detail": "li:myhomespot.com:ACwAAALaYukBOBUlGFUL_dLDr_JNfwfiT2rfF-I"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:myhomespot.com:ACwAAALaYukBOBUlGFUL_dLDr_JNfwfiT2rfF-I",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAALaYukBOBUlGFUL_dLDr_JNfwfiT2rfF-I -> https://www.linkedin.com/in/glenn-dorsey-6b504414"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001587,
+  "total_usd": 0.0341,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0341,
+  "usd_per_person": 0.0341
+ },
+ "timings": {
+  "total_seconds": 102.045,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.316,
+   "linkedin": 15.706,
+   "website": 58.157,
+   "extract": 0.184,
+   "label": 27.682,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-myhomespot-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-myhomespot-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0341,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0011,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000449,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "myhomespot.com",
+    "record_id": "bc51ac05-b98b-44e2-a8d5-3f0cbe4149a3",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Pensacola HOA & Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/myhomespot.com",
+     "linkedin": "https://www.linkedin.com/company/myhomespot.com",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'myhomespot'; the company page myhomespot-com does",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://myhomespot.com/company/contact-us/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-myhomespot-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

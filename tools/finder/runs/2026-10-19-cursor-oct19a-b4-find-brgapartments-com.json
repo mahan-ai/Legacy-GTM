@@ -1,0 +1,420 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-find-brgapartments-com",
+ "label": "cursor-oct19a-b4-find-brgapartments-com",
+ "started": "2026-10-19T13:59:59Z",
+ "ended": "2026-10-19T14:01:26Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.269
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.434
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:brgapartments.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:brgapartments.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    },
+    {
+     "id": "site:brgapartments.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 35.569
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.068
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:brgapartments.com:ACwAAAnTFc0BDNEpEEHtjEj3KERrYt0Wlwh98CY",
+     "reason": "label:board_or_advisor",
+     "detail": "Executive Chairman"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAAPcnbsBOMR_4wAv8LDuI2ZHYvqayY67kso",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAACZpabUBqc9ZJ5msBNINiI1I83DUIzRe1tE",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAARITrEBby-X50HMDTsx-kIQLCiv4kYqkE0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAADZtVnIBvIfWd5G7IKrCq2oSS4O_vidNEbk",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAA_vDioB36cORosppb7o9jlhDBOhwgF-FeQ",
+     "reason": "label:not_target",
+     "detail": "Creative Brand and Marketing Specialist"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAACk1SGcBiej8wl7upB89cp7EMNELELZTehY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAAPBsgIBy_ZQsSqyMwgtKeqolsHv2dNQcZI",
+     "reason": "label:not_target",
+     "detail": "Resident Property Manager"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAB8OGwYBJT6_WNlElKtwFdEYtB7CSQv2vJ4",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:brgapartments.com:bob-kohlman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brgapartments.com:robby-croswell",
+     "reason": "label:not_target",
+     "detail": "Vice President of Business Development & Sales Agent"
+    },
+    {
+     "id": "web:brgapartments.com:stephanie-carle",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:brgapartments.com:mike-markus",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:brgapartments.com:kelley-holcomb",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brgapartments.com:jessica-stevens",
+     "reason": "label:not_target",
+     "detail": "Director of Business Systems and Technology"
+    },
+    {
+     "id": "web:brgapartments.com:gerry-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:brgapartments.com:ACwAAAJZdusBWxFgv2mx78TLJBWjyADHgWZYhBI",
+     "reason": "label:company_mismatch",
+     "detail": "BRG Realty Consultants LLC"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAAJZdusBWxFgv2mx78TLJBWjyADHgWZYhBI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAAeQSB4BFNN40NKi188A-FtgbyNoJt8uT8A",
+     "reason": "label:company_mismatch",
+     "detail": "BRG Realty"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAAeQSB4BFNN40NKi188A-FtgbyNoJt8uT8A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAAHDOqYBUgr_nGBmgE852-vi6FgTJcRrmOI",
+     "reason": "label:company_mismatch",
+     "detail": "BRG Realty Group, LLC"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAAHDOqYBUgr_nGBmgE852-vi6FgTJcRrmOI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAAG--_ABxHlJZiWYKiKwRDpbm62rWLR5DJs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAABaJGUBn7ZpXNlqYSU0qlTVXIftitbChMs",
+     "reason": "label:company_mismatch",
+     "detail": "BRG Realty Group, LLC"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAABaJGUBn7ZpXNlqYSU0qlTVXIftitbChMs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAAKp-wEBONSd6W_KxVcX_bEJ15dAHiozE7Y",
+     "reason": "label:company_mismatch",
+     "detail": "BRG Realty Group"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAAKp-wEBONSd6W_KxVcX_bEJ15dAHiozE7Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:brgapartments.com:andrew-giannella",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 36.186
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:brgapartments.com:bruce-hellman",
+     "reason": "merge:duplicate",
+     "detail": "li:brgapartments.com:ACwAAAeQSB4BFNN40NKi188A-FtgbyNoJt8uT8A"
+    },
+    {
+     "id": "web:brgapartments.com:andrew-giannella",
+     "reason": "merge:duplicate",
+     "detail": "li:brgapartments.com:ACwAAAHDOqYBUgr_nGBmgE852-vi6FgTJcRrmOI"
+    },
+    {
+     "id": "web:brgapartments.com:donbrunner",
+     "reason": "merge:duplicate",
+     "detail": "li:brgapartments.com:ACwAAAG--_ABxHlJZiWYKiKwRDpbm62rWLR5DJs"
+    },
+    {
+     "id": "web:brgapartments.com:alex-parlin",
+     "reason": "merge:duplicate",
+     "detail": "li:brgapartments.com:ACwAAABaJGUBn7ZpXNlqYSU0qlTVXIftitbChMs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:brgapartments.com:ACwAAAG--_ABxHlJZiWYKiKwRDpbm62rWLR5DJs",
+     "reason": "merge:name_variant",
+     "detail": "M Don Brunner (web:brgapartments.com:donbrunner)"
+    },
+    {
+     "id": "li:brgapartments.com:ACwAAAG--_ABxHlJZiWYKiKwRDpbm62rWLR5DJs",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAG--_ABxHlJZiWYKiKwRDpbm62rWLR5DJs -> https://www.linkedin.com/in/don-brunner-3549889"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.07,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001066,
+  "total_usd": 0.0781,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0781,
+  "usd_per_person": 0.006
+ },
+ "timings": {
+  "total_seconds": 85.527,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.269,
+   "linkedin": 13.434,
+   "website": 35.569,
+   "extract": 0.068,
+   "label": 36.186,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-brgapartments-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-brgapartments-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0781,
+   "by_kind": {
+    "persona_profile": 0.07,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000472,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "brgapartments.com",
+    "record_id": "ef38c845-64e0-4288-9608-ded9e62e4b37",
+    "identity": {
+     "attio_name": "Brg Apartments",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/brg-realty-group-llc",
+     "linkedin": "https://www.linkedin.com/company/brg-realty-group-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 20
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.brgapartments.com/managementteam"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 6,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "website": 2,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-brgapartments-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

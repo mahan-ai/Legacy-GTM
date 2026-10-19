@@ -1,0 +1,280 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b2-find-relocationrealtyinc-com",
+ "label": "cursor-oct19a-b2-find-relocationrealtyinc-com",
+ "started": "2026-10-19T13:56:40Z",
+ "ended": "2026-10-19T13:58:23Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.509
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.629
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 69.513
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "xr:relocationrealtyinc.com:3",
+     "reason": "extract:title_not_near_name",
+     "detail": "Tasha Karamipour Alam / part-time receptionist"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.019
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:relocationrealtyinc.com:ACwAAAMhWKMBUmLZKnJC_HCmcB8U38RM_Q3NcH8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:relocationrealtyinc.com:james-bilderback",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:relocationrealtyinc.com:daryl-bilderback",
+     "reason": "label:not_target",
+     "detail": "Director of Information Technology"
+    },
+    {
+     "id": "web:relocationrealtyinc.com:sushila-poddar",
+     "reason": "label:not_target",
+     "detail": "accountant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:relocationrealtyinc.com:ACwAAAesQM0Ba9snf2YCnQOYHjyn5byCH-7Puv8",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:relocationrealtyinc.com:ACwAAAbobEkBLxjVgPrUq0djZJz5iA6ULmaNW_Y",
+     "reason": "label:company_mismatch",
+     "detail": "InterLink Relocation Resource, Rental Relocation, Relocation Realty Inc."
+    },
+    {
+     "id": "li:relocationrealtyinc.com:ACwAAAbobEkBLxjVgPrUq0djZJz5iA6ULmaNW_Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.879
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:relocationrealtyinc.com:linda-bilderback",
+     "reason": "merge:duplicate",
+     "detail": "li:relocationrealtyinc.com:ACwAAANCsLMB9lgZp7vqtyjXpG_9jI3g2brPZkU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:relocationrealtyinc.com:ACwAAANCsLMB9lgZp7vqtyjXpG_9jI3g2brPZkU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAANCsLMB9lgZp7vqtyjXpG_9jI3g2brPZkU -> https://www.linkedin.com/in/linda-bilderback-4973a016"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00103,
+  "total_usd": 0.036,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.036,
+  "usd_per_person": 0.0072
+ },
+ "timings": {
+  "total_seconds": 101.549,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.509,
+   "linkedin": 15.629,
+   "website": 69.513,
+   "extract": 0.019,
+   "label": 14.879,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-relocationrealtyinc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-relocationrealtyinc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.036,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000207,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "relocationrealtyinc.com",
+    "record_id": "f3380347-b6f0-47f0-b1d0-4961b09944fc",
+    "identity": {
+     "attio_name": "Relocation Realty Inc.",
+     "site_name": "Relocation Realty Inc.",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/relocation-realty",
+     "linkedin": "https://www.linkedin.com/company/relocation-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://relocationrealtyinc.com/index.php/company/leadership",
+     "https://relocationrealtyinc.com/index.php/company/property-management-team"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-relocationrealtyinc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

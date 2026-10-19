@@ -1,0 +1,480 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b3-find-anterra-com",
+ "label": "cursor-oct19a-b3-find-anterra-com",
+ "started": "2026-10-19T13:58:00Z",
+ "ended": "2026-10-19T13:59:43Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.666
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.655
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 62.94
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "li:anterra.com:ACwAABwB218BpWtpzOMrYGXbXhIQ6ss5Vc4M8Qw",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:anterra.com:ACwAABQDLsoBLoWq_bO4RdeUpnV0X9Hsy229YL4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:anterra.com:erik-janush",
+     "reason": "label:not_target",
+     "detail": "VP of Construction"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:anterra.com:ACwAAAULZJEBFwUIInFSRlzsYwUhItGLpgjfba4",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAAULZJEBFwUIInFSRlzsYwUhItGLpgjfba4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAA0k8hIBNho9JDXoXPmxmRDuA2CtfhjHsbg",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAA0k8hIBNho9JDXoXPmxmRDuA2CtfhjHsbg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAANekx4B8dP8jXYE_3f_JBFYMZ_7dV3cabU",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAANekx4B8dP8jXYE_3f_JBFYMZ_7dV3cabU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAC_bfVQBwqO-AKRaAk4x4VbZmdAVV3oy4nI",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAC_bfVQBwqO-AKRaAk4x4VbZmdAVV3oy4nI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAGcxgY8BJ6s-VVPVyq3fPmOVWYUPeF0RxKU",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAGcxgY8BJ6s-VVPVyq3fPmOVWYUPeF0RxKU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAABfkksBW0ttPq-cAZax75E0raEJrpdDVWo",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAABfkksBW0ttPq-cAZax75E0raEJrpdDVWo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAFdM7rEB16w_1Cqax8mS6bTER20SiS1jKp0",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAFdM7rEB16w_1Cqax8mS6bTER20SiS1jKp0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAABHCgNgB_hHpynl5pt-wv6rLzf4UN8UnbKA",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAABHCgNgB_hHpynl5pt-wv6rLzf4UN8UnbKA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAE3ELq0B1Vb5-Dfeq8HUlj76SMqSVTQvqlQ",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAE3ELq0B1Vb5-Dfeq8HUlj76SMqSVTQvqlQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAENVHHQB5Vji3351nrZ2ZYn-srXIT_IKxM4",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAENVHHQB5Vji3351nrZ2ZYn-srXIT_IKxM4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAABL6st4BuTTRFtRLlhV4ErzWI1MfPwzyCtM",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAABL6st4BuTTRFtRLlhV4ErzWI1MfPwzyCtM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAEwn_6sBFVNSoTFS6pMGyfCqqshUfa4HDBE",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAEwn_6sBFVNSoTFS6pMGyfCqqshUfa4HDBE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAACWQMoQB3hfeQF1OV2U1n-T4AEuIy4iiUas",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAACWQMoQB3hfeQF1OV2U1n-T4AEuIy4iiUas",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAAHeqBgBMRCDJ4_-VqtzNZQAq4czX_Ohpeo",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAAHeqBgBMRCDJ4_-VqtzNZQAq4czX_Ohpeo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAERjQ7cBts0m-32TFKPitTiuY4k327hSExY",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAERjQ7cBts0m-32TFKPitTiuY4k327hSExY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAACetF7QB1ml8eM7CGVE7OYCOUsRLEZ5XsE4",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAACetF7QB1ml8eM7CGVE7OYCOUsRLEZ5XsE4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAFzFD9gBnF8hMoHjvIjM_153Uzgf112dK90",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAFzFD9gBnF8hMoHjvIjM_153Uzgf112dK90",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAACSFAsUBe08a5Tn5O5VMhA8eYEXYEyv9r6E",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAACSFAsUBe08a5Tn5O5VMhA8eYEXYEyv9r6E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAACXYau4BxttPYvMVzQooPLJU3XxzyPN8F40",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAACXYau4BxttPYvMVzQooPLJU3XxzyPN8F40",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAESBmSwBWcI1v5_OGKMZx_rmacnhAZ8q25g",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAESBmSwBWcI1v5_OGKMZx_rmacnhAZ8q25g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:anterra.com:ACwAAF_WvGABLk8NC8rwAjGg7tBEue4jR6Iy6i0",
+     "reason": "label:company_mismatch",
+     "detail": "Anterra Management Corporation"
+    },
+    {
+     "id": "li:anterra.com:ACwAAF_WvGABLk8NC8rwAjGg7tBEue4jR6Iy6i0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.313
+  },
+  {
+   "name": "merge",
+   "arrived": 24,
+   "passed": 21,
+   "stopped": [
+    {
+     "id": "web:anterra.com:susan-field",
+     "reason": "merge:duplicate",
+     "detail": "li:anterra.com:ACwAAAULZJEBFwUIInFSRlzsYwUhItGLpgjfba4"
+    },
+    {
+     "id": "web:anterra.com:stephen-hansen",
+     "reason": "merge:duplicate",
+     "detail": "li:anterra.com:ACwAAA0k8hIBNho9JDXoXPmxmRDuA2CtfhjHsbg"
+    },
+    {
+     "id": "web:anterra.com:jon-shopay",
+     "reason": "merge:duplicate",
+     "detail": "li:anterra.com:ACwAAABfkksBW0ttPq-cAZax75E0raEJrpdDVWo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:anterra.com:ACwAAABfkksBW0ttPq-cAZax75E0raEJrpdDVWo",
+     "reason": "merge:name_variant",
+     "detail": "Jon Shopay (web:anterra.com:jon-shopay)"
+    },
+    {
+     "id": "li:anterra.com:ACwAAABfkksBW0ttPq-cAZax75E0raEJrpdDVWo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAABfkksBW0ttPq-cAZax75E0raEJrpdDVWo -> https://www.linkedin.com/in/jdshopay"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0775,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000761,
+  "total_usd": 0.0783,
+  "accounts_searched": 1,
+  "people": 21,
+  "usd_per_account": 0.0783,
+  "usd_per_person": 0.0037
+ },
+ "timings": {
+  "total_seconds": 102.583,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.666,
+   "linkedin": 15.655,
+   "website": 62.94,
+   "extract": 0.008,
+   "label": 20.313,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-anterra-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-anterra-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0783,
+   "by_kind": {
+    "persona_profile": 0.0775,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000318,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "anterra.com",
+    "record_id": "1d70ccde-51f1-4a6d-bff2-8cf1124154fc",
+    "identity": {
+     "attio_name": "Anterra Management",
+     "site_name": "Anterra",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/anterra-management-corp",
+     "linkedin": "https://www.linkedin.com/company/anterra-management-corp",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 23
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.anterra.com/team/"
+    ],
+    "people_found": 21,
+    "people_banked": 21,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing agent": 16
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 21,
+   "banked": 21,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing agent": 16
+  },
+  "found_via_counts": {
+   "linkedin": 18,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-anterra-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

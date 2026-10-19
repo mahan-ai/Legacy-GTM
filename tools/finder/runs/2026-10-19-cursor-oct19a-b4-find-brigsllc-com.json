@@ -1,0 +1,302 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-find-brigsllc-com",
+ "label": "cursor-oct19a-b4-find-brigsllc-com",
+ "started": "2026-10-19T13:59:32Z",
+ "ended": "2026-10-19T14:01:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.083
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.076
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:brigsllc.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 50.173
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.061
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:brigsllc.com:ACwAAAMx8ncB2LKnW8VulfMYNcmqLV_5rXzgCiY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:brigsllc.com:ACwAAARiXzUBRxWqfcR13KLL2UL5MfefYxNVx5Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:brigsllc.com:ACwAAAKm_lQBHoBKfVAPeHzF0SyY5C1ZonoXmiI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:brigsllc.com:ACwAAAcs6pwBixq6QkXGE8rJpRRbq04YS7y-8N8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:brigsllc.com:ACwAADZCKjYBrfXq4dH5jrkP8tO57msxhrFI7hw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:brigsllc.com:ACwAABEIrugBcXtK1j5NzknI91aV_bdCMStPN10",
+     "reason": "label:not_target",
+     "detail": "Operations & Data Coordinator | BRIGS LLC (New England, Remote)"
+    },
+    {
+     "id": "li:brigsllc.com:ACwAAEDJ8IUBnmoCEPvzJ7RaLxSgjYrNXhMssmU",
+     "reason": "label:title_noise",
+     "detail": "HR Business Partner"
+    },
+    {
+     "id": "web:brigsllc.com:david-battaglia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brigsllc.com:scott-lapointe",
+     "reason": "label:not_target",
+     "detail": "Maintenance Director, Salem, NH"
+    },
+    {
+     "id": "web:brigsllc.com:laura-bastarache",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brigsllc.com:dan-scarry",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 28.136
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:brigsllc.com:scott-wolf",
+     "reason": "merge:duplicate",
+     "detail": "li:brigsllc.com:ACwAAADKfaQB8is7Tj0AMobBvSScVBsQEZBSfH0"
+    },
+    {
+     "id": "web:brigsllc.com:andy-mirsky",
+     "reason": "merge:duplicate",
+     "detail": "li:brigsllc.com:ACwAAABjA6UBix63p_bBdQg3sk9hz8XHuYmu5Rw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:brigsllc.com:ACwAAADKfaQB8is7Tj0AMobBvSScVBsQEZBSfH0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAADKfaQB8is7Tj0AMobBvSScVBsQEZBSfH0 -> https://www.linkedin.com/in/scott-wolf-79853b4"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001147,
+  "total_usd": 0.0436,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0436,
+  "usd_per_person": 0.0145
+ },
+ "timings": {
+  "total_seconds": 86.529,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.083,
+   "linkedin": 8.076,
+   "website": 50.173,
+   "extract": 0.061,
+   "label": 28.136,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-brigsllc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-brigsllc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0436,
+   "by_kind": {
+    "persona_profile": 0.0425,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000343,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "brigsllc.com",
+    "record_id": "637eed40-246f-423e-b7bb-71e3982a5113",
+    "identity": {
+     "attio_name": "Brigs",
+     "site_name": "Brigs LLC",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/brigs-llc",
+     "linkedin": "https://www.linkedin.com/company/brigs-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://brigsllc.com/",
+     "https://brigsllc.com/resources/meet-the-team-andy-mirsky/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-brigsllc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

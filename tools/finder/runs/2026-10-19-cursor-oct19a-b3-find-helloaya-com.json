@@ -1,0 +1,299 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b3-find-helloaya-com",
+ "label": "cursor-oct19a-b3-find-helloaya-com",
+ "started": "2026-10-19T13:58:23Z",
+ "ended": "2026-10-19T13:59:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.948
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:helloaya.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/big-apple-living)"
+    }
+   ],
+   "seconds": 16.964
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.037
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:helloaya.com:ACwAAC3bZiYBl5GJEdxrJS7atdixN7Scw6Fvzd8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:helloaya.com:ACwAAACmAloBvv9H7cPNCK3YcxwcW6a58sSMyro",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:helloaya.com:ACwAAEJM6EcBRsIltTkNZ3cj9lnryjwT23ivj_w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:helloaya.com:gil-gibli",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:helloaya.com:charlene-phung",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:helloaya.com:omar-sanchez",
+     "reason": "label:not_target",
+     "detail": "Controller \u2013 Finance & Legal Department"
+    },
+    {
+     "id": "web:helloaya.com:daniel-reyes",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:helloaya.com:ACwAAATWrYMBT4A9Yd8ypw38Wb--JoJAsgt4BYY",
+     "reason": "label:company_mismatch",
+     "detail": "Aya - Live Together"
+    },
+    {
+     "id": "li:helloaya.com:ACwAAATWrYMBT4A9Yd8ypw38Wb--JoJAsgt4BYY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:helloaya.com:ACwAACK5U68BdDBWiwwaSVXfWNOMlTCepqWhSgc",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:helloaya.com:alexandra-sotelo",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 11.732
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:helloaya.com:amir-shriki",
+     "reason": "merge:duplicate",
+     "detail": "li:helloaya.com:ACwAAATWrYMBT4A9Yd8ypw38Wb--JoJAsgt4BYY"
+    },
+    {
+     "id": "web:helloaya.com:alexandra-sotelo",
+     "reason": "merge:duplicate",
+     "detail": "li:helloaya.com:ACwAACK5U68BdDBWiwwaSVXfWNOMlTCepqWhSgc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000484,
+  "total_usd": 0.04,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.04,
+  "usd_per_person": 0.0133
+ },
+ "timings": {
+  "total_seconds": 65.688,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.948,
+   "linkedin": 16.964,
+   "website": 35.037,
+   "extract": 0.007,
+   "label": 11.732,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-helloaya-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-helloaya-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.04,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "exa_company": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.00018,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "helloaya.com",
+    "record_id": "7f04bbb9-bfff-4f9f-8e4f-35df774d338a",
+    "identity": {
+     "attio_name": "Aya",
+     "site_name": "Aya",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/big-apple-living",
+     "linkedin": "https://www.linkedin.com/company/big-apple-living",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/big-apple-living)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://helloaya.com/about-us/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-helloaya-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

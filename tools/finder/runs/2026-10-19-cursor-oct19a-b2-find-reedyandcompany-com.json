@@ -1,0 +1,343 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b2-find-reedyandcompany-com",
+ "label": "cursor-oct19a-b2-find-reedyandcompany-com",
+ "started": "2026-10-19T13:56:53Z",
+ "ended": "2026-10-19T13:57:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.588
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:reedyandcompany.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 14.837
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:reedyandcompany.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 23.714
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:reedyandcompany.com:ACwAACYUwL8B4K70siWYev9DcBkmfP98OEO6kW4",
+     "reason": "label:not_target",
+     "detail": "Superintendent"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAAFcVuWABIL7VXWeOnlnfsi1MY5eWpMwC-90",
+     "reason": "label:not_target",
+     "detail": "Maintenance Administrative and Operations Supervisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:reedyandcompany.com:ACwAAA2af2cBwdLHkvWxyclpjtUyW4a77deT48M",
+     "reason": "label:company_mismatch",
+     "detail": "Reedy & Company"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAAA2af2cBwdLHkvWxyclpjtUyW4a77deT48M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAAAXJVbIB4V17R9GMNuv_ctM_cnmrNNq8zy0",
+     "reason": "label:company_mismatch",
+     "detail": "Reedy and Company"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAAAXJVbIB4V17R9GMNuv_ctM_cnmrNNq8zy0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAAA9vO0kB7o1PmgAVLnp1j-RTpbh59DSnkAs",
+     "reason": "label:company_mismatch",
+     "detail": "Reedy and Company,LLC"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAAA9vO0kB7o1PmgAVLnp1j-RTpbh59DSnkAs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAABbwXzgBwaeq12S_WvRk-b6F50nW2Col4EM",
+     "reason": "label:company_mismatch",
+     "detail": "Reedy & Company"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAABbwXzgBwaeq12S_WvRk-b6F50nW2Col4EM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAACAYeaEBHKaQt9DPzBMLfhLsb4-kSHk3Q38",
+     "reason": "label:company_mismatch",
+     "detail": "Reedy and Company,LLC"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAACAYeaEBHKaQt9DPzBMLfhLsb4-kSHk3Q38",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAAECQnk0B84H7gFkSy-WEiGcxy0Fw2n3iJSI",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAAAfFx_QBCpypvTuTRYxUDc5PmIQiSdsI9Rk",
+     "reason": "label:company_mismatch",
+     "detail": "Reedy & Company"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAAAfFx_QBCpypvTuTRYxUDc5PmIQiSdsI9Rk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAACYaO7kBUx77cCxVrw602y4LXuvIyGYElIw",
+     "reason": "label:company_mismatch",
+     "detail": "Reedy and Company Realtors, LLC"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAACYaO7kBUx77cCxVrw602y4LXuvIyGYElIw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAAEOkBMkBWKHP-NmECvK0cSyEDjsvsB2KJ24",
+     "reason": "label:company_mismatch",
+     "detail": "Reedy & Company"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAAEOkBMkBWKHP-NmECvK0cSyEDjsvsB2KJ24",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAABGa57IB5LEVDvgxZM48te1jPyuIwYeCN8I",
+     "reason": "label:company_mismatch",
+     "detail": "Reedy and Company"
+    },
+    {
+     "id": "li:reedyandcompany.com:ACwAABGa57IB5LEVDvgxZM48te1jPyuIwYeCN8I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.837
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000672,
+  "total_usd": 0.0577,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0577,
+  "usd_per_person": 0.0058
+ },
+ "timings": {
+  "total_seconds": 62.976,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.588,
+   "linkedin": 14.837,
+   "website": 23.714,
+   "extract": 0.0,
+   "label": 23.837,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-reedyandcompany-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-reedyandcompany-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0577,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000315,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "reedyandcompany.com",
+    "record_id": "cb89b503-0cce-43ed-985e-14c550db7b98",
+    "identity": {
+     "attio_name": "Reedy & Company Realtors",
+     "site_name": "Reedy & Company Realtors",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/reedy-and-company",
+     "linkedin": "https://www.linkedin.com/company/reedy-and-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-reedyandcompany-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

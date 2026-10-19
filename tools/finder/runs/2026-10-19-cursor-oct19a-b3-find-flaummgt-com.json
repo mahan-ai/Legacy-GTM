@@ -1,0 +1,377 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b3-find-flaummgt-com",
+ "label": "cursor-oct19a-b3-find-flaummgt-com",
+ "started": "2026-10-19T13:58:24Z",
+ "ended": "2026-10-19T14:00:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:flaummgt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Flaum Management Company"
+    }
+   ],
+   "seconds": 0.166
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:flaummgt.com:M:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:flaummgt.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/flaum-management-company-inc. -> https://www.linkedin.com/company/flaum-management-company-inc"
+    }
+   ],
+   "seconds": 28.911
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.9
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.024
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:flaummgt.com:ACwAAASrVO0B3sPEpZL53gRGbLpZbfwgvYeb4OY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:flaummgt.com:ACwAAAD-CKMBvWYxTwRQ68sRbePh9D_fNJ8sHFU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:flaummgt.com:ACwAAAKZsKEBkRVLzgE4VQr9U1gDVTjuyZ2jY7U",
+     "reason": "label:title_noise",
+     "detail": "Assistant to CEO"
+    },
+    {
+     "id": "li:flaummgt.com:ACwAAAL6wjkBXqk4He96bhVUTbJGc6lVXa3Yi24",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:flaummgt.com:ACwAACg9580BYzOQ0GdGLo82Zivndi8a87QxBUk",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent"
+    },
+    {
+     "id": "web:flaummgt.com:loren-flaum",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:flaummgt.com:michael-palumbo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:flaummgt.com:darren-ressler",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:flaummgt.com:scottburdett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:flaummgt.com:justin-merriam",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:flaummgt.com:peter-gillett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:flaummgt.com:jerry-griffo",
+     "reason": "label:not_target",
+     "detail": "V.P. Construction & Facilities"
+    },
+    {
+     "id": "web:flaummgt.com:timothy-leathers",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:flaummgt.com:camryn-thayer",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:flaummgt.com:michael-brightful",
+     "reason": "label:not_target",
+     "detail": "Building Superintendent"
+    },
+    {
+     "id": "web:flaummgt.com:jerry-hitchcock",
+     "reason": "label:not_target",
+     "detail": "Construction & Facilities Manager"
+    },
+    {
+     "id": "web:flaummgt.com:sean-taney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:flaummgt.com:samnang-pech",
+     "reason": "label:not_target",
+     "detail": "Accounting Supervisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:flaummgt.com:ACwAAAJDj3ABBWtAfr9IJm7qcYa80o8pNrbvExw",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:flaummgt.com:ACwAAAIQI3cB2m-3Gee7XwNTgdZi5gyW6-eiQTU",
+     "reason": "label:company_mismatch",
+     "detail": "Flaum Management Company, Inc."
+    },
+    {
+     "id": "li:flaummgt.com:ACwAAAIQI3cB2m-3Gee7XwNTgdZi5gyW6-eiQTU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:flaummgt.com:ACwAAAYGq-QBk9eY0u2PFwf0de9_J6gBaQF3JJY",
+     "reason": "label:company_mismatch",
+     "detail": "Flaum Management Company, Inc."
+    },
+    {
+     "id": "li:flaummgt.com:ACwAAAYGq-QBk9eY0u2PFwf0de9_J6gBaQF3JJY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 28.562
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:flaummgt.com:asher-flaum",
+     "reason": "merge:duplicate",
+     "detail": "li:flaummgt.com:ACwAAAYGq-QBk9eY0u2PFwf0de9_J6gBaQF3JJY"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001027,
+  "total_usd": 0.0435,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0435,
+  "usd_per_person": 0.0145
+ },
+ "timings": {
+  "total_seconds": 96.563,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.166,
+   "linkedin": 28.911,
+   "website": 38.9,
+   "extract": 0.024,
+   "label": 28.562,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-flaummgt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-flaummgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0435,
+   "by_kind": {
+    "persona_profile": 0.0425,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000426,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "flaummgt.com",
+    "record_id": "881a498d-88df-4a97-bc87-a2afa3cffbd6",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Flaum Management Company",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/flaum-management-company-inc.",
+     "linkedin": "https://www.linkedin.com/company/flaum-management-company-inc",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'flaummgt'; the site's og_site_name does; homepage links https://www.linkedin.com/company/flaum-management-company-inc; repair: homepage https://www.linkedin.com/company/flaum-management-company-inc. -> https://www.linkedin.com/company/flaum-management-company-inc",
+     "confirmed_by": "site_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://flaummgt.com/about/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [
+    {
+     "domain": "flaummgt.com",
+     "old": null,
+     "new": "Flaum Management Company",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "flaummgt.com",
+     "old": "https://www.linkedin.com/company/flaum-management-company-inc.",
+     "new": "https://www.linkedin.com/company/flaum-management-company-inc",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-flaummgt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

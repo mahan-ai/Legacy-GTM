@@ -1,0 +1,385 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b2-find-buckprop-com",
+ "label": "cursor-oct19a-b2-find-buckprop-com",
+ "started": "2026-10-19T13:55:23Z",
+ "ended": "2026-10-19T13:57:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.129
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.207
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.072
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.03
+  },
+  {
+   "name": "label",
+   "arrived": 38,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "li:buckprop.com:ACwAABxnI5kBRUn7lDBW3L_D4XFOw7Rpee-S9RU",
+     "reason": "label:not_target",
+     "detail": "Reservations/Operations Manager"
+    },
+    {
+     "id": "li:buckprop.com:ACwAAAya3FEBSS6belfRESIk5etzLFoyiYaa0bM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:buckprop.com:ACwAADIhFFYBMaKjB7bnQqgIEK4cXDQyDtiSYgA",
+     "reason": "label:not_target",
+     "detail": "Residential Operations Coordinator"
+    },
+    {
+     "id": "li:buckprop.com:ACwAACrqTRcBDef99wehvhr2m1IjaBZiFfn5bCE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:buckprop.com:ACwAAD2wq-4BR7aiXrfZTUbn1cvP4dFZ_s2mIso",
+     "reason": "label:not_current",
+     "detail": "Retired solicitor and now Property investor"
+    },
+    {
+     "id": "web:buckprop.com:aaron-malbone",
+     "reason": "label:title_noise",
+     "detail": "Vice President of Construction and Development, Partner"
+    },
+    {
+     "id": "web:buckprop.com:chad-mansfield",
+     "reason": "label:not_target",
+     "detail": "Senior Director of Construction"
+    },
+    {
+     "id": "web:buckprop.com:chris-leistman",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities and Risk Management"
+    },
+    {
+     "id": "web:buckprop.com:devin-arguinzoni",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:buckprop.com:len-schloer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buckprop.com:alex-proper",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:buckprop.com:kamilah-curtis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buckprop.com:jared-petrichick",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buckprop.com:olivia-fici",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buckprop.com:tim-ewanow",
+     "reason": "label:not_target",
+     "detail": "Residential Operations Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:buckprop.com:ACwAAAEO84cBuq3guX_LgK-Q6pyvQF1mrfPid3w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:buckprop.com:ACwAAAOX4agBh1gl8gHqomihKTNfre5pWmIY2GQ",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:buckprop.com:ACwAAAQ4RRsBda8tTb9O-3UlyjJ4Qtp1JShPiEM",
+     "reason": "label:company_mismatch",
+     "detail": "Buckingham Properties Lake Tahoe"
+    },
+    {
+     "id": "li:buckprop.com:ACwAAAQ4RRsBda8tTb9O-3UlyjJ4Qtp1JShPiEM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:buckprop.com:ACwAAAEt8bABcOLrUiTEoGLVngJeoXbiS3_O-VI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:buckprop.com:tom-latta",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:buckprop.com:rick-glazer",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:buckprop.com:adam-borrell",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 36.956
+  },
+  {
+   "name": "merge",
+   "arrived": 23,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "web:buckprop.com:tom-latta",
+     "reason": "merge:duplicate",
+     "detail": "li:buckprop.com:ACwAAAEO84cBuq3guX_LgK-Q6pyvQF1mrfPid3w"
+    },
+    {
+     "id": "web:buckprop.com:caitlyn-mckechney",
+     "reason": "merge:duplicate",
+     "detail": "li:buckprop.com:ACwAAAHhBvgB91oxlcmJF7LS8LJDPkFob_pv7a4"
+    },
+    {
+     "id": "web:buckprop.com:ken-glazer",
+     "reason": "merge:duplicate",
+     "detail": "li:buckprop.com:ACwAAAODlM4Bd19_hFyepVX0ba59hzJcvuLsN8E"
+    },
+    {
+     "id": "web:buckprop.com:adam-borrell",
+     "reason": "merge:duplicate",
+     "detail": "li:buckprop.com:ACwAAAOX4agBh1gl8gHqomihKTNfre5pWmIY2GQ"
+    },
+    {
+     "id": "web:buckprop.com:bill-sondericker",
+     "reason": "merge:duplicate",
+     "detail": "li:buckprop.com:ACwAABdJBE4Bml8hpdtnZYTuby1gwcjSCHi3zYE"
+    },
+    {
+     "id": "web:buckprop.com:kyle-ingalls",
+     "reason": "merge:duplicate",
+     "detail": "li:buckprop.com:ACwAAAa3e4cBKXw71CXBiOFjddhcAHVbw51kZ_4"
+    },
+    {
+     "id": "web:buckprop.com:rick-glazer",
+     "reason": "merge:duplicate",
+     "detail": "li:buckprop.com:ACwAAAEt8bABcOLrUiTEoGLVngJeoXbiS3_O-VI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:buckprop.com:ACwAAAODlM4Bd19_hFyepVX0ba59hzJcvuLsN8E",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAODlM4Bd19_hFyepVX0ba59hzJcvuLsN8E -> https://www.linkedin.com/in/ken-glazer-5528b117"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0725,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00108,
+  "total_usd": 0.0736,
+  "accounts_searched": 1,
+  "people": 16,
+  "usd_per_account": 0.0736,
+  "usd_per_person": 0.0046
+ },
+ "timings": {
+  "total_seconds": 91.395,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.129,
+   "linkedin": 13.207,
+   "website": 41.072,
+   "extract": 0.03,
+   "label": 36.956,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-buckprop-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-buckprop-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0736,
+   "by_kind": {
+    "persona_profile": 0.0725,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0006
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000552,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "buckprop.com",
+    "record_id": "ffb55e64-89fa-43a6-8210-06e15b2843ca",
+    "identity": {
+     "attio_name": "Buckingham Properties",
+     "site_name": "Buckingham Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/buckinghamproperties",
+     "linkedin": "https://www.linkedin.com/company/buckinghamproperties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'buckprop'; the site's og_site_name carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 21
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://buckprop.com/about/"
+    ],
+    "people_found": 16,
+    "people_banked": 16,
+    "by_persona": {
+     "C-suite": 11,
+     "Head of operations": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 16,
+   "banked": 16,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 11,
+   "Head of operations": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 9,
+   "linkedin, website": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-buckprop-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

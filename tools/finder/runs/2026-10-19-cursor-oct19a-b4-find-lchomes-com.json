@@ -1,0 +1,295 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-find-lchomes-com",
+ "label": "cursor-oct19a-b4-find-lchomes-com",
+ "started": "2026-10-19T14:01:08Z",
+ "ended": "2026-10-19T14:02:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.799
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.673
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:lchomes.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 57.124
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:lchomes.com:2",
+     "reason": "extract:site_email",
+     "detail": "heidi@lchomes.com"
+    }
+   ],
+   "seconds": 0.04
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:lchomes.com:ACwAABJbgP0BWerJ6zHROt6gWfEwVUiTdGnvsHs",
+     "reason": "label:title_noise",
+     "detail": "Owner/Accounting Manager"
+    },
+    {
+     "id": "web:lchomes.com:lynn-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lchomes.com:heidi-shrigley",
+     "reason": "label:not_target",
+     "detail": "Property Manager/Realtor - Lic #02064351"
+    },
+    {
+     "id": "web:lchomes.com:neely-boyne",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:lchomes.com:jayce-fitch",
+     "reason": "label:not_target",
+     "detail": "Realtor - Lic #02250483"
+    },
+    {
+     "id": "web:lchomes.com:jeff-fitch",
+     "reason": "label:not_target",
+     "detail": "Realtor - Lic #02065663"
+    },
+    {
+     "id": "web:lchomes.com:debbie-orton",
+     "reason": "label:not_target",
+     "detail": "Realtor - Lic #01812122"
+    },
+    {
+     "id": "web:lchomes.com:john-doe",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:lchomes.com:vicky-farinelli",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:lchomes.com:jane-smith",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.77
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:lchomes.com:ACwAABIdLz8BRk4u86VR50i2rdOpLbsiyKIJJbc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABIdLz8BRk4u86VR50i2rdOpLbsiyKIJJbc -> https://www.linkedin.com/in/lynn-smith-62793985"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001258,
+  "total_usd": 0.0288,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0288,
+  "usd_per_person": 0.0072
+ },
+ "timings": {
+  "total_seconds": 87.406,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.799,
+   "linkedin": 10.673,
+   "website": 57.124,
+   "extract": 0.04,
+   "label": 18.77,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-lchomes-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-lchomes-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0288,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.00025,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lchomes.com",
+    "record_id": "b7546717-29ff-4c36-8d65-c6864c7cba20",
+    "identity": {
+     "attio_name": "La Costa Sales & Rentals",
+     "site_name": "La Costa Sales & Rentals, Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/la-costa-sales-&-rentals-inc.",
+     "linkedin": "https://www.linkedin.com/company/la-costa-sales-&-rentals-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lchomes.com/about",
+     "https://www.lchomes.com/our-team"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-lchomes-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

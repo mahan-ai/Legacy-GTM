@@ -1,0 +1,329 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-find-nrsrentals-com",
+ "label": "cursor-oct19a-b4-find-nrsrentals-com",
+ "started": "2026-10-19T14:01:38Z",
+ "ended": "2026-10-19T14:03:06Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.199
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:nrsrentals.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/nrsrentals)"
+    }
+   ],
+   "seconds": 10.963
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:nrsrentals.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 51.549
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.059
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:nrsrentals.com:ACwAACI2BrYBcTGwLroBpyOdJmJXLq4OKT_S0Cg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nrsrentals.com:andrea-bouret",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:nrsrentals.com:gerilyn-smaga",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:nrsrentals.com:latanza-johnson",
+     "reason": "label:not_target",
+     "detail": "Leasing + Property Manager"
+    },
+    {
+     "id": "web:nrsrentals.com:doug-legrand",
+     "reason": "label:not_target",
+     "detail": "Maintenance Director"
+    },
+    {
+     "id": "web:nrsrentals.com:will-perez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nrsrentals.com:ACwAAABrSdgBjyMFnEdIXjFUG6RHiNpxlJtE_90",
+     "reason": "label:company_mismatch",
+     "detail": "NRS Rental Property"
+    },
+    {
+     "id": "li:nrsrentals.com:ACwAAABrSdgBjyMFnEdIXjFUG6RHiNpxlJtE_90",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nrsrentals.com:ACwAABlH0BcBA1G4bPdXBfxLzdaN_r0NtyettDs",
+     "reason": "label:company_mismatch",
+     "detail": "National Rental Services"
+    },
+    {
+     "id": "li:nrsrentals.com:ACwAABlH0BcBA1G4bPdXBfxLzdaN_r0NtyettDs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nrsrentals.com:ACwAAAKbhzsBq_DNMyjPrH0l3ifJisqkl62YPNc",
+     "reason": "label:company_mismatch",
+     "detail": "NRS Rental Property (NRS)"
+    },
+    {
+     "id": "li:nrsrentals.com:ACwAAAKbhzsBq_DNMyjPrH0l3ifJisqkl62YPNc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:nrsrentals.com:ACwAAAWMvyQByRzy1tPjXL8oRgaeTm5YDE-2qw8",
+     "reason": "label:company_mismatch",
+     "detail": "NRS Rental Property"
+    },
+    {
+     "id": "li:nrsrentals.com:ACwAAAWMvyQByRzy1tPjXL8oRgaeTm5YDE-2qw8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.262
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:nrsrentals.com:steven-gouletas",
+     "reason": "merge:duplicate",
+     "detail": "li:nrsrentals.com:ACwAAAKbhzsBq_DNMyjPrH0l3ifJisqkl62YPNc"
+    },
+    {
+     "id": "web:nrsrentals.com:louis-gouletas",
+     "reason": "merge:duplicate",
+     "detail": "li:nrsrentals.com:ACwAAAWMvyQByRzy1tPjXL8oRgaeTm5YDE-2qw8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:nrsrentals.com:ACwAAAKbhzsBq_DNMyjPrH0l3ifJisqkl62YPNc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAKbhzsBq_DNMyjPrH0l3ifJisqkl62YPNc -> https://www.linkedin.com/in/steven-gouletas-76379812"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000979,
+  "total_usd": 0.0405,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0405,
+  "usd_per_person": 0.0067
+ },
+ "timings": {
+  "total_seconds": 83.033,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.199,
+   "linkedin": 10.963,
+   "website": 51.549,
+   "extract": 0.059,
+   "label": 20.262,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-nrsrentals-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-nrsrentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0405,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000275,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nrsrentals.com",
+    "record_id": "d5997b86-9b20-49a5-8667-b92773bd0efe",
+    "identity": {
+     "attio_name": "Nrs Real Estate",
+     "site_name": "NRS Rental Property",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/nrsrentals",
+     "linkedin": "https://www.linkedin.com/company/nrsrentals",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/nrsrentals)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://nrsrentals.com/about/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 3,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 3,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-nrsrentals-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

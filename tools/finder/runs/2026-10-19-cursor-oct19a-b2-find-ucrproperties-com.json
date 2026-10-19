@@ -1,0 +1,341 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b2-find-ucrproperties-com",
+ "label": "cursor-oct19a-b2-find-ucrproperties-com",
+ "started": "2026-10-19T13:56:42Z",
+ "ended": "2026-10-19T13:58:17Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.279
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.68
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 57.997
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.033
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:ucrproperties.com:ACwAAEfACGgBPN0qzx60_k-tKRxDPx-Mrp2bWoo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ucrproperties.com:ACwAAAKRNC0BGlKqU6MR_yKtTzvpL0NFV0KoFKk",
+     "reason": "label:board_or_advisor",
+     "detail": "Commercial Advisor & Broker Associate"
+    },
+    {
+     "id": "web:ucrproperties.com:tom-underwood",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:ucrproperties.com:alex-wilson",
+     "reason": "label:board_or_advisor",
+     "detail": "Commercial Advisor & Broker Associate"
+    },
+    {
+     "id": "web:ucrproperties.com:clayton-kirkland",
+     "reason": "label:board_or_advisor",
+     "detail": "Commercial Advisor & Broker Associate"
+    },
+    {
+     "id": "web:ucrproperties.com:allen-carr",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ucrproperties.com:austin-brown",
+     "reason": "label:board_or_advisor",
+     "detail": "Commercial Advisor & Business Development"
+    },
+    {
+     "id": "web:ucrproperties.com:brandy-clay",
+     "reason": "label:not_target",
+     "detail": "Marketing & Transaction Manager"
+    },
+    {
+     "id": "web:ucrproperties.com:becky-hopkins",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:ucrproperties.com:warren-miconi",
+     "reason": "label:not_target",
+     "detail": "Director of Project & Construction Management"
+    },
+    {
+     "id": "web:ucrproperties.com:lily-katefarrar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ucrproperties.com:randy-howard",
+     "reason": "label:board_or_advisor",
+     "detail": "Commercial Advisor"
+    },
+    {
+     "id": "web:ucrproperties.com:vince-vavrunek",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ucrproperties.com:pace-mcdonald",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:ucrproperties.com:kinkead-dent",
+     "reason": "label:not_target",
+     "detail": "Assistant Project Manager"
+    },
+    {
+     "id": "web:ucrproperties.com:ginnie-clingencraig",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ucrproperties.com:chris-bartholomew",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ucrproperties.com:ACwAAAo7L88BngcQXA-EuaLPDdVeXgv-TtmYYcY",
+     "reason": "label:company_mismatch",
+     "detail": "UCR Properties"
+    },
+    {
+     "id": "li:ucrproperties.com:ACwAAAo7L88BngcQXA-EuaLPDdVeXgv-TtmYYcY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.441
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:ucrproperties.com:ACwAABz88oEBO7SxwDmds6xcrwHJo47ZJKdZ1bk",
+     "reason": "merge:duplicate",
+     "detail": "li:ucrproperties.com:ACwAAAo7L88BngcQXA-EuaLPDdVeXgv-TtmYYcY"
+    },
+    {
+     "id": "web:ucrproperties.com:micah-mccullough",
+     "reason": "merge:duplicate",
+     "detail": "li:ucrproperties.com:ACwAAATOcq4BT6CmF_Mvt_bPJlszltTru_fN9-k"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ucrproperties.com:ACwAABz88oEBO7SxwDmds6xcrwHJo47ZJKdZ1bk",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:ucrproperties.com:ACwAAAo7L88BngcQXA-EuaLPDdVeXgv-TtmYYcY"
+    },
+    {
+     "id": "li:ucrproperties.com:ACwAAATOcq4BT6CmF_Mvt_bPJlszltTru_fN9-k",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAATOcq4BT6CmF_Mvt_bPJlszltTru_fN9-k -> https://www.linkedin.com/in/micahmcculloughccim"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000924,
+  "total_usd": 0.0334,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0334,
+  "usd_per_person": 0.0167
+ },
+ "timings": {
+  "total_seconds": 94.43,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.279,
+   "linkedin": 15.68,
+   "website": 57.997,
+   "extract": 0.033,
+   "label": 20.441,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-ucrproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-ucrproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0334,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000259,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ucrproperties.com",
+    "record_id": "2762bcde-b197-4cd7-b9e3-e4554f4f256c",
+    "identity": {
+     "attio_name": "NAI UCR Properties",
+     "site_name": "NAI UCR Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ucr-properties-llc",
+     "linkedin": "https://www.linkedin.com/company/ucr-properties-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ucrproperties.com/our-company/#who-we-are"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-ucrproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

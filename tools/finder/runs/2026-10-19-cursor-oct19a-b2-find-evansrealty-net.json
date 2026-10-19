@@ -1,0 +1,307 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b2-find-evansrealty-net",
+ "label": "cursor-oct19a-b2-find-evansrealty-net",
+ "started": "2026-10-19T13:56:20Z",
+ "ended": "2026-10-19T13:57:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.14
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:evansrealty.net:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:evansrealty.net:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/evans-realty-management-llc -> https://www.linkedin.com/company/evans-realty-inc.-alabama-"
+    }
+   ],
+   "seconds": 32.627
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:evansrealty.net",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:evansrealty.net",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 10.263
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:evansrealty.net:ACwAADXikhoBZ-yVFk1R65ptCpIvH87dYooeoq0",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:evansrealty.net:ACwAAC5sRU4BjPbsp5KYYzrlz2AaB3NkZeeMmxc",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:evansrealty.net:ACwAAAEtoFoB_ShNs63VX2WgvhDrmATAwguqCK4",
+     "reason": "label:company_mismatch",
+     "detail": "EVANS REALTY, INC. (ALABAMA)"
+    },
+    {
+     "id": "li:evansrealty.net:ACwAAAEtoFoB_ShNs63VX2WgvhDrmATAwguqCK4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:evansrealty.net:ACwAAFLpTZ4BZsQCcFw-WKHj-lZPTxjLLY5PwEw",
+     "reason": "label:company_mismatch",
+     "detail": "EVANS REALTY, INC. (ALABAMA)"
+    },
+    {
+     "id": "li:evansrealty.net:ACwAAFLpTZ4BZsQCcFw-WKHj-lZPTxjLLY5PwEw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:evansrealty.net:ACwAABSXAZ8BieK6WmFFL6ayf6VyqfAK6usRtKM",
+     "reason": "label:company_mismatch",
+     "detail": "EVANS REALTY, INC. (ALABAMA)"
+    },
+    {
+     "id": "li:evansrealty.net:ACwAABSXAZ8BieK6WmFFL6ayf6VyqfAK6usRtKM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:evansrealty.net:ACwAAA6gh-4BuD49ZOaMR5YW4n1Wl1ZAizAd-aI",
+     "reason": "label:company_mismatch",
+     "detail": "Evans Realty"
+    },
+    {
+     "id": "li:evansrealty.net:ACwAAA6gh-4BuD49ZOaMR5YW4n1Wl1ZAizAd-aI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 12.028
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.055,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000175,
+  "total_usd": 0.0692,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0692,
+  "usd_per_person": 0.0173
+ },
+ "timings": {
+  "total_seconds": 55.058,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.14,
+   "linkedin": 32.627,
+   "website": 10.263,
+   "extract": 0.0,
+   "label": 12.028,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-evansrealty-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-evansrealty-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0692,
+   "by_kind": {
+    "persona_profile": 0.055,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000175,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "evansrealty.net",
+    "record_id": "1dccecbd-2a5e-4a34-998f-4b60795f7ff8",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Evans Corporate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/evans-realty-management-llc",
+     "linkedin": "https://www.linkedin.com/company/evans-realty-inc.-alabama-",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'evansrealty'; the company page evans-realty-management-llc does; repair: exa https://www.linkedin.com/company/evans-realty-management-llc -> https://www.linkedin.com/company/evans-realty-inc.-alabama-",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "evansrealty.net",
+     "old": "https://www.linkedin.com/company/evans-realty-management-llc",
+     "new": "https://www.linkedin.com/company/evans-realty-inc.-alabama-",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b2-find-evansrealty-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b3-find-fairfieldmanagement-com",
+ "label": "cursor-oct19a-b3-find-fairfieldmanagement-com",
+ "started": "2026-10-19T13:57:59Z",
+ "ended": "2026-10-19T13:59:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.095
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.724
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:fairfieldmanagement.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:fairfieldmanagement.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 46.97
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:fairfieldmanagement.com:ACwAAAPi91UBVutAJtf7BQ5sYBsCypc_P9VSiuc",
+     "reason": "label:not_target",
+     "detail": "Director of Operations at Fairfield Property Management"
+    },
+    {
+     "id": "li:fairfieldmanagement.com:ACwAAF_xYJ8B4mIaI1QMJyY5CJauaJewcm3P18s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:fairfieldmanagement.com:ACwAAF6fi3cB5ucUVoNj_joqQYUCWFwoqnLBuug",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:fairfieldmanagement.com:ACwAAAAEZFwB2hnIkTJLO1VtayVqiYNBa8i5Zi8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:fairfieldmanagement.com:ACwAAAy2OMIBkdmcS4H48m3vR4nmlaYnF9UW7II",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:fairfieldmanagement.com:ACwAAAKDZB0B25IH4iefLFSIQKVcU4Rr__fl11s",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:fairfieldmanagement.com:grace-dossett",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF HUMAN RESOURCES"
+    },
+    {
+     "id": "web:fairfieldmanagement.com:renee-wiggins",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fairfieldmanagement.com:edward-prokopf",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF MARKETING"
+    },
+    {
+     "id": "web:fairfieldmanagement.com:kimberly-booker",
+     "reason": "label:not_target",
+     "detail": "SENIOR REGIONAL PROPERTY MANAGER"
+    },
+    {
+     "id": "web:fairfieldmanagement.com:chadrecia-mcgaskey",
+     "reason": "label:not_target",
+     "detail": "REGIONAL PROPERTY MANAGER"
+    },
+    {
+     "id": "web:fairfieldmanagement.com:patsy-roberson",
+     "reason": "label:not_target",
+     "detail": "REGIONAL PROPERTY MANAGER"
+    },
+    {
+     "id": "web:fairfieldmanagement.com:raquel-collins",
+     "reason": "label:not_target",
+     "detail": "REGIONAL PROPERTY MANAGER"
+    },
+    {
+     "id": "web:fairfieldmanagement.com:james-perkins",
+     "reason": "label:not_target",
+     "detail": "REGIONAL PROPERTY MANAGER"
+    },
+    {
+     "id": "web:fairfieldmanagement.com:melinda-hite",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF COMPLIANCE"
+    },
+    {
+     "id": "web:fairfieldmanagement.com:cameron-horton",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fairfieldmanagement.com:ACwAADh8VD4BA7-kdIEWcWM6sQAicNkR8FPfVLE",
+     "reason": "label:company_mismatch",
+     "detail": "Fairfield property managemt"
+    },
+    {
+     "id": "li:fairfieldmanagement.com:ACwAADh8VD4BA7-kdIEWcWM6sQAicNkR8FPfVLE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:fairfieldmanagement.com:ACwAAAKDZB0B25IH4iefLFSIQKVcU4Rr__fl11s",
+     "reason": "label:company_mismatch",
+     "detail": "Slumber Parties by Renee Newby"
+    }
+   ],
+   "seconds": 27.744
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "web:fairfieldmanagement.com:edward-taylor",
+     "reason": "merge:duplicate",
+     "detail": "li:fairfieldmanagement.com:ACwAAAFlrfABLSa_7vnbN9LgDwtzW2J6jgZkxIw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fairfieldmanagement.com:ACwAAAFlrfABLSa_7vnbN9LgDwtzW2J6jgZkxIw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAFlrfABLSa_7vnbN9LgDwtzW2J6jgZkxIw -> https://www.linkedin.com/in/edward-taylor-3a8a257"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.075,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001048,
+  "total_usd": 0.083,
+  "accounts_searched": 1,
+  "people": 19,
+  "usd_per_account": 0.083,
+  "usd_per_person": 0.0044
+ },
+ "timings": {
+  "total_seconds": 90.542,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.095,
+   "linkedin": 15.724,
+   "website": 46.97,
+   "extract": 0.008,
+   "label": 27.744,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-fairfieldmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-fairfieldmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.083,
+   "by_kind": {
+    "persona_profile": 0.075,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.0004,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fairfieldmanagement.com",
+    "record_id": "66190b55-bcf6-4506-9020-c756daf0b915",
+    "identity": {
+     "attio_name": "Fairfield Property Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/fairfield-property-management",
+     "linkedin": "https://www.linkedin.com/company/fairfield-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 22
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.fairfieldmanagement.com/leadership",
+     "https://www.fairfieldmanagement.com/team-1-2"
+    ],
+    "people_found": 19,
+    "people_banked": 19,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 12
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 19,
+   "banked": 19,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 12
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 1,
+   "linkedin": 15
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b3-find-fairfieldmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

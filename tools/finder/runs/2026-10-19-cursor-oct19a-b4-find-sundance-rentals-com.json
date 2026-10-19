@@ -1,0 +1,372 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-find-sundance-rentals-com",
+ "label": "cursor-oct19a-b4-find-sundance-rentals-com",
+ "started": "2026-10-19T14:00:19Z",
+ "ended": "2026-10-19T14:01:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.248
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.347
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 72.266
+  },
+  {
+   "name": "extract",
+   "arrived": 24,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "xr:sundance-rentals.com:0",
+     "reason": "extract:title_not_near_name",
+     "detail": "Pamela Cooke Scheel / Owners | Licensed Real Estate Broker"
+    },
+    {
+     "id": "xr:sundance-rentals.com:2",
+     "reason": "extract:incomplete_name",
+     "detail": "Blake / Business Operations Director | Licensed Real Estate Broker"
+    },
+    {
+     "id": "xr:sundance-rentals.com:3",
+     "reason": "extract:incomplete_name",
+     "detail": "Susan / New Business Development Director | Licensed Real Estate Sales Associate"
+    },
+    {
+     "id": "xr:sundance-rentals.com:4",
+     "reason": "extract:title_not_on_page",
+     "detail": "Tricia / Leasing & Renewal Department Director"
+    },
+    {
+     "id": "xr:sundance-rentals.com:5",
+     "reason": "extract:incomplete_name",
+     "detail": "Jessika / Business Operations Assistant"
+    },
+    {
+     "id": "xr:sundance-rentals.com:6",
+     "reason": "extract:incomplete_name",
+     "detail": "April / Business Operations Assistant"
+    },
+    {
+     "id": "xr:sundance-rentals.com:7",
+     "reason": "extract:incomplete_name",
+     "detail": "Rick / Property Manager | Licensed Real Estate Broker Associate"
+    },
+    {
+     "id": "xr:sundance-rentals.com:8",
+     "reason": "extract:incomplete_name",
+     "detail": "Kim / Mary Esther/ Fort Walton Beach Area Property Manager | Licensed Real Estate Sales Associate"
+    },
+    {
+     "id": "xr:sundance-rentals.com:9",
+     "reason": "extract:title_not_on_page",
+     "detail": "Ashley / Navarre/Gulf Breeze/Milton Area Property Manager | Licensed Real Estate Broker Associate"
+    },
+    {
+     "id": "xr:sundance-rentals.com:10",
+     "reason": "extract:title_not_on_page",
+     "detail": "Alisha / Crestview Area Property Manager | Licensed Real Estate Sales Associate"
+    },
+    {
+     "id": "xr:sundance-rentals.com:11",
+     "reason": "extract:title_not_near_name",
+     "detail": "Lauren / Fort Walton Beach Area Property Manager | Licensed Real Estate Sales Associate"
+    },
+    {
+     "id": "xr:sundance-rentals.com:12",
+     "reason": "extract:title_not_on_page",
+     "detail": "Beverly / Niceville/ Freeport/ Valparaiso Area Property Manager | Licensed Real Estate Sales Associate"
+    },
+    {
+     "id": "xr:sundance-rentals.com:13",
+     "reason": "extract:title_not_on_page",
+     "detail": "BRITTANY / Shalimar/ Fort Walton Beach Area Property Manager | Licensed Real Estate Sales Associate"
+    },
+    {
+     "id": "xr:sundance-rentals.com:14",
+     "reason": "extract:title_not_near_name",
+     "detail": "Kaylan / Fort Walton Beach Area Property Manager | Licensed Real Estate Sales Associate"
+    },
+    {
+     "id": "xr:sundance-rentals.com:15",
+     "reason": "extract:incomplete_name",
+     "detail": "Sarah / Maintenance Operations Lead"
+    },
+    {
+     "id": "xr:sundance-rentals.com:16",
+     "reason": "extract:incomplete_name",
+     "detail": "Jovi / Maintenance Coordinator"
+    },
+    {
+     "id": "xr:sundance-rentals.com:17",
+     "reason": "extract:incomplete_name",
+     "detail": "Alyssa / Maintenance Coordinator"
+    },
+    {
+     "id": "xr:sundance-rentals.com:18",
+     "reason": "extract:incomplete_name",
+     "detail": "andy / Maintenance Coordinator"
+    },
+    {
+     "id": "xr:sundance-rentals.com:19",
+     "reason": "extract:incomplete_name",
+     "detail": "KAT / First Impressions Coordinator"
+    },
+    {
+     "id": "xr:sundance-rentals.com:20",
+     "reason": "extract:incomplete_name",
+     "detail": "gabby / Business Development Assistant"
+    },
+    {
+     "id": "xr:sundance-rentals.com:21",
+     "reason": "extract:incomplete_name",
+     "detail": "Abby / Accounting Manager"
+    },
+    {
+     "id": "xr:sundance-rentals.com:22",
+     "reason": "extract:incomplete_name",
+     "detail": "May / Accounting Manager"
+    },
+    {
+     "id": "xr:sundance-rentals.com:23",
+     "reason": "extract:incomplete_name",
+     "detail": "Ruth / Leasing Assistant"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:sundance-rentals.com:ACwAAGxTm-wBQNj1no18rM9oLiBr8GBRQep4gDc",
+     "reason": "label:not_target",
+     "detail": "Maintenance Operations Lead"
+    },
+    {
+     "id": "li:sundance-rentals.com:ACwAADH4NP8BC9_awOuCUAL3LmiWBUHUARVWTWE",
+     "reason": "label:not_target",
+     "detail": "Business Operations Manager"
+    },
+    {
+     "id": "li:sundance-rentals.com:ACwAAF0_NGoBj-SMH7f1ZDDyG05D-tjTFEodYhk",
+     "reason": "label:not_target",
+     "detail": "Property Manager/Operations "
+    },
+    {
+     "id": "web:sundance-rentals.com:matthewscheel",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Sales Associate"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sundance-rentals.com:ACwAABnafnMBivJuSlgE8wpAt-PCn8J9NXCrEnM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 8.519
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:sundance-rentals.com:ACwAABnafnMBivJuSlgE8wpAt-PCn8J9NXCrEnM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABnafnMBivJuSlgE8wpAt-PCn8J9NXCrEnM -> https://www.linkedin.com/in/sundance-rental-management-inc-617318101"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001149,
+  "total_usd": 0.0361,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0361,
+  "usd_per_person": 0.012
+ },
+ "timings": {
+  "total_seconds": 94.388,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.248,
+   "linkedin": 13.347,
+   "website": 72.266,
+   "extract": 0.008,
+   "label": 8.519,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-sundance-rentals-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-sundance-rentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0361,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000101,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sundance-rentals.com",
+    "record_id": "6a10712e-2b4d-4855-a06b-9c3f65e790ae",
+    "identity": {
+     "attio_name": "Sundance Rental Management",
+     "site_name": "Fort Walton Beach Homes",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sundance-rental-management",
+     "linkedin": "https://www.linkedin.com/company/sundance-rental-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.sundance-rentals.com/about"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19a-b4-find-sundance-rentals-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
