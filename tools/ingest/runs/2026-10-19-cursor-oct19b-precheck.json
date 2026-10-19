@@ -1,0 +1,427 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-19-cursor-oct19b-precheck",
+ "label": "cursor-oct19b-precheck",
+ "started": "2026-10-19T17:26:21Z",
+ "ended": "2026-10-19T17:26:55Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "identity",
+   "input": "identity",
+   "arrived": 67,
+   "passed": 54,
+   "stopped": [
+    {
+     "id": "acct:0",
+     "reason": "identity:nothing_to_write",
+     "detail": "0c284b22-3acb-43a5-8fcd-763f5603b796 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:11",
+     "reason": "identity:nothing_to_write",
+     "detail": "0475aaa9-3409-418f-9852-c090ec271ac8 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:14",
+     "reason": "identity:nothing_to_write",
+     "detail": "ecb7c780-93e3-4513-b0bc-f1ff5fc2e517 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:16",
+     "reason": "identity:nothing_to_write",
+     "detail": "74110844-8334-4d84-9932-1d30ebbfba9e name keep, linkedin keep"
+    },
+    {
+     "id": "acct:28",
+     "reason": "identity:nothing_to_write",
+     "detail": "5c7e5f4a-5c3e-4674-9caf-97294a4ef7fb name keep, linkedin keep"
+    },
+    {
+     "id": "acct:29",
+     "reason": "identity:nothing_to_write",
+     "detail": "82bb669c-5e78-4825-bed9-8e9ab3ff0d7a name keep, linkedin keep"
+    },
+    {
+     "id": "acct:35",
+     "reason": "identity:nothing_to_write",
+     "detail": "fd399adf-d4ed-4a90-8c1c-29d5428d4d95 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:37",
+     "reason": "identity:nothing_to_write",
+     "detail": "28a6f3b1-7c14-4387-93e9-aad8258ee285 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:43",
+     "reason": "identity:nothing_to_write",
+     "detail": "5cc7004d-4421-4d8e-91ad-5b73a46383ba name keep, linkedin keep"
+    },
+    {
+     "id": "acct:49",
+     "reason": "identity:nothing_to_write",
+     "detail": "b677d3ce-5b97-4e76-bdfe-60c6e2d3bbdd name keep, linkedin keep"
+    },
+    {
+     "id": "acct:56",
+     "reason": "identity:nothing_to_write",
+     "detail": "01ed046d-e861-43f3-9e44-8a42e3aa17e3 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:58",
+     "reason": "identity:nothing_to_write",
+     "detail": "3be3ec4e-0f6f-4583-b907-45e8c8cfa8dc name keep, linkedin keep"
+    },
+    {
+     "id": "acct:65",
+     "reason": "identity:nothing_to_write",
+     "detail": "09776dc8-baf7-4c36-99dd-5e154214249b name keep, linkedin keep"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:1",
+     "reason": "identity:icp_set",
+     "detail": "25340c7d-3432-45cf-a20c-8b95571526e9 icp_status - -> Out - STR (out_str)"
+    },
+    {
+     "id": "acct:2",
+     "reason": "identity:icp_set",
+     "detail": "7165b654-5ab0-4cc8-b76b-6a5a96524790 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:3",
+     "reason": "identity:name_fixed",
+     "detail": "90db0e12-9432-45c3-9b50-a99bbfbcfee8 reiprop.com -> Rei Property Managem"
+    },
+    {
+     "id": "acct:3",
+     "reason": "identity:icp_set",
+     "detail": "90db0e12-9432-45c3-9b50-a99bbfbcfee8 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:4",
+     "reason": "identity:icp_set",
+     "detail": "afc4c628-ddd5-4b3e-a7a7-85c54623f53a icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:5",
+     "reason": "identity:icp_set",
+     "detail": "affe17fc-a429-4b67-b7c7-03e8f5ac2347 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:6",
+     "reason": "identity:icp_set",
+     "detail": "bb9d5e83-d580-4620-8c15-e137ae1e3bf7 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:7",
+     "reason": "identity:icp_set",
+     "detail": "beddfd54-7afb-4295-9f1a-1b94554dd4e8 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:8",
+     "reason": "identity:icp_set",
+     "detail": "58807e52-981c-4d05-ac45-dba4b9a9d9ec icp_status - -> Out - STR (out_str)"
+    },
+    {
+     "id": "acct:9",
+     "reason": "identity:icp_set",
+     "detail": "c4f84286-e833-4812-b9f4-6a67eb583f81 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:10",
+     "reason": "identity:icp_set",
+     "detail": "d3598afd-ae72-4c6a-bde4-de4c5a468995 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:12",
+     "reason": "identity:icp_set",
+     "detail": "57e5c6c2-f6d2-4e01-a71b-04154cc340bc icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:13",
+     "reason": "identity:icp_set",
+     "detail": "6e0d17d8-f2d6-49c1-8f50-1b8d4c4b7c15 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:15",
+     "reason": "identity:icp_set",
+     "detail": "63d104da-b479-4f4e-8dd0-b38716408418 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:17",
+     "reason": "identity:icp_set",
+     "detail": "7e151505-afdf-4748-8c7f-c02b19c7d164 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:18",
+     "reason": "identity:name_fixed",
+     "detail": "d14bd4b3-ed58-4c6e-82bb-e4c941ac7ab6 goodlifemgmt.com -> Good Life Property Management"
+    },
+    {
+     "id": "acct:18",
+     "reason": "identity:icp_set",
+     "detail": "d14bd4b3-ed58-4c6e-82bb-e4c941ac7ab6 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:19",
+     "reason": "identity:icp_set",
+     "detail": "f1984ae0-2557-41b4-9ade-e9e11512577c icp_status - -> Out - Not PM (out_not_pm)"
+    },
+    {
+     "id": "acct:20",
+     "reason": "identity:icp_set",
+     "detail": "38925aca-72fc-4c55-a9f8-d650faa4b880 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:21",
+     "reason": "identity:icp_set",
+     "detail": "5cd0dc5c-3d00-412c-9327-21f18b24cc84 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:22",
+     "reason": "identity:icp_set",
+     "detail": "df73065c-cf67-4f28-aa9a-86b4ea7f1f78 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:23",
+     "reason": "identity:name_fixed",
+     "detail": "e0c36514-4601-44ad-b111-1be714759ae8 naimidmichigan.com -> NAI Mid-Michigan"
+    },
+    {
+     "id": "acct:23",
+     "reason": "identity:icp_set",
+     "detail": "e0c36514-4601-44ad-b111-1be714759ae8 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:24",
+     "reason": "identity:icp_set",
+     "detail": "e2091f90-9ecf-414d-84cf-7c8ecb32c03e icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:25",
+     "reason": "identity:icp_set",
+     "detail": "077dd3fb-73be-44ac-9d67-34865d41881e icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:26",
+     "reason": "identity:name_fixed",
+     "detail": "1fe39e84-9ffc-4401-8adf-9e02a8d8701a rentwerx.com -> RentWerx Property Management"
+    },
+    {
+     "id": "acct:26",
+     "reason": "identity:icp_set",
+     "detail": "1fe39e84-9ffc-4401-8adf-9e02a8d8701a icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:27",
+     "reason": "identity:name_fixed",
+     "detail": "517b4aa6-81e7-45ad-a9fc-198697579788 premierpropertyma.com -> Premier Property Services"
+    },
+    {
+     "id": "acct:27",
+     "reason": "identity:icp_set",
+     "detail": "517b4aa6-81e7-45ad-a9fc-198697579788 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:30",
+     "reason": "identity:icp_set",
+     "detail": "8b03eb49-df9d-4cc4-952c-1df402311305 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:31",
+     "reason": "identity:icp_set",
+     "detail": "c2761025-6dd5-4b8f-93df-60e4f8c126f2 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:32",
+     "reason": "identity:name_fixed",
+     "detail": "cc305264-9cd0-4de1-b7c9-50b1bd2eb9c8 Concord Companies -> Duckworth Realty"
+    },
+    {
+     "id": "acct:32",
+     "reason": "identity:icp_set",
+     "detail": "cc305264-9cd0-4de1-b7c9-50b1bd2eb9c8 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:33",
+     "reason": "identity:icp_set",
+     "detail": "cebbdb18-7ce0-46f3-9fff-16936dd865d9 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:34",
+     "reason": "identity:name_fixed",
+     "detail": "ed9970b9-f694-438e-9fb5-bf9b674103bc realestatenj.com -> Cervelli Real Estate & Property Management"
+    },
+    {
+     "id": "acct:34",
+     "reason": "identity:icp_set",
+     "detail": "ed9970b9-f694-438e-9fb5-bf9b674103bc icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:36",
+     "reason": "identity:icp_set",
+     "detail": "026c27b7-9a14-4e5d-8c0b-87a69537a769 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:38",
+     "reason": "identity:icp_set",
+     "detail": "5ef26c62-93ef-4e51-a680-f1b61f6942e4 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:39",
+     "reason": "identity:icp_set",
+     "detail": "65550e0f-ee66-469f-956a-c3e07a3504d0 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:40",
+     "reason": "identity:icp_set",
+     "detail": "e3b283f9-1e88-40db-8733-fed3cfabad82 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:41",
+     "reason": "identity:icp_set",
+     "detail": "04454caf-c864-420f-8af4-3cbc9ed9ea49 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:42",
+     "reason": "identity:icp_set",
+     "detail": "31ccdad6-54a3-4723-9b4f-36b2f5977e27 icp_status - -> Out - STR (out_str)"
+    },
+    {
+     "id": "acct:44",
+     "reason": "identity:icp_set",
+     "detail": "85c711df-0723-4fd3-8907-99b46e372e52 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:45",
+     "reason": "identity:icp_set",
+     "detail": "f506c29f-4d97-47dd-aa98-99bc73e4d658 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:46",
+     "reason": "identity:icp_set",
+     "detail": "f65a227d-4fbc-46d5-8297-0dc57286ca64 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:47",
+     "reason": "identity:icp_set",
+     "detail": "2c6f2234-8181-475e-af65-e6f02d690322 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:48",
+     "reason": "identity:name_fixed",
+     "detail": "6ad173b5-3280-4eee-bb89-5b7be916f6c1 navytonavy.com -> Navy to Navy Property Management"
+    },
+    {
+     "id": "acct:48",
+     "reason": "identity:icp_set",
+     "detail": "6ad173b5-3280-4eee-bb89-5b7be916f6c1 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:50",
+     "reason": "identity:icp_set",
+     "detail": "c3a93dc5-02a4-4feb-b615-b3bf1badcfc3 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:51",
+     "reason": "identity:icp_set",
+     "detail": "d6327ce7-02f4-441d-ab72-b8474fee68bf icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:52",
+     "reason": "identity:icp_set",
+     "detail": "ee55a2be-fb07-46aa-a8ac-c328897f844c icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:53",
+     "reason": "identity:icp_set",
+     "detail": "f44c418d-961e-4702-a4e3-c6593f485707 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:54",
+     "reason": "identity:name_fixed",
+     "detail": "fa29f0e2-0606-4a92-8565-317aee0229b4 classicpm.com -> Classic Property Management"
+    },
+    {
+     "id": "acct:54",
+     "reason": "identity:icp_set",
+     "detail": "fa29f0e2-0606-4a92-8565-317aee0229b4 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:55",
+     "reason": "identity:icp_set",
+     "detail": "ffb9f254-5bb9-45eb-bec2-d4779d14c1a2 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:57",
+     "reason": "identity:icp_set",
+     "detail": "2b4f1411-d05b-458f-960a-649396c6e149 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:59",
+     "reason": "identity:icp_set",
+     "detail": "66dd6149-ad23-4e7a-97fc-e23e1a51122b icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:60",
+     "reason": "identity:icp_set",
+     "detail": "746cf1ab-914c-4d7b-95d7-81d6bbd0cd2a icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:61",
+     "reason": "identity:icp_set",
+     "detail": "9b01ee2c-fa75-403c-b91d-b8300e986192 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:62",
+     "reason": "identity:icp_set",
+     "detail": "a415f381-bdf1-4c21-a7a1-88d8ef9ce727 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:63",
+     "reason": "identity:icp_set",
+     "detail": "a4aba644-ce3e-49dc-8314-83dacd4435d2 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:64",
+     "reason": "identity:icp_set",
+     "detail": "db52cb76-c11f-4e18-b2e5-124665dd7491 icp_status - -> Out - Not PM (out_not_pm)"
+    },
+    {
+     "id": "acct:66",
+     "reason": "identity:icp_set",
+     "detail": "245d94a7-46b6-4f35-a6e2-5b5da2245f91 icp_status - -> Out - Commercial (out_commercial)"
+    }
+   ],
+   "seconds": 34.457
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 34.457,
+  "by_stage": {
+   "identity": 34.457
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity": {
+   "accounts": 67,
+   "written": 54,
+   "names_fixed": 9,
+   "linkedins_fixed": 0,
+   "binned": 0,
+   "icp_set": 54,
+   "stale": 0,
+   "by_reason": {
+    "identity:nothing_to_write": 13
+   }
+  },
+  "throttled": {
+   "attio": 0
+  }
+ }
+}

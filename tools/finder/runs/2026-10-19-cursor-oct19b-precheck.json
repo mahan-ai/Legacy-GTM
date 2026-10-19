@@ -1,0 +1,617 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-precheck",
+ "label": "cursor-oct19b-precheck",
+ "started": "2026-10-19T17:23:18Z",
+ "ended": "2026-10-19T17:26:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 68,
+   "passed": 67,
+   "stopped": [
+    {
+     "id": "acct:215-management-inc.ueniweb.com",
+     "reason": "account:no_domain",
+     "detail": "215-management-inc.ueniweb.com"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 67,
+   "passed": 67,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:reiprop.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Rei Property Managem"
+    },
+    {
+     "id": "acct:goodlifemgmt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Good Life Property Management"
+    },
+    {
+     "id": "acct:naimidmichigan.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> NAI Mid-Michigan"
+    },
+    {
+     "id": "acct:rentwerx.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> RentWerx Property Management"
+    },
+    {
+     "id": "acct:premierpropertyma.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Premier Property Services"
+    },
+    {
+     "id": "acct:duckworthrealty.com",
+     "reason": "identity:name_fix",
+     "detail": "Concord Companies -> Duckworth Realty"
+    },
+    {
+     "id": "acct:realestatenj.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Cervelli Real Estate & Property Management"
+    },
+    {
+     "id": "acct:navytonavy.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Navy to Navy Property Management"
+    },
+    {
+     "id": "acct:classicpm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Classic Property Management"
+    }
+   ],
+   "seconds": 83.319
+  },
+  {
+   "name": "icp",
+   "arrived": 67,
+   "passed": 51,
+   "stopped": [
+    {
+     "id": "acct:techvestor.com",
+     "reason": "icp:out_str",
+     "detail": "\"Short term rental investment made passive\""
+    },
+    {
+     "id": "acct:stayfieldtrip.com",
+     "reason": "icp:out_str",
+     "detail": "\"luxury short-term rental experiences\""
+    },
+    {
+     "id": "acct:thehogangroup.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"commercial real estate development, management, leasing.\""
+    },
+    {
+     "id": "acct:estatespace.com",
+     "reason": "icp:out_not_pm",
+     "detail": "\"AI-powered Physical Asset Management for family offices & advisors.\""
+    },
+    {
+     "id": "acct:naimidmichigan.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"NAI Mid-Michigan is Mid-Michigan's leader in commercial real estate brokerage services and management.\""
+    },
+    {
+     "id": "acct:ambrosepg.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Modern industrial real estate that drives performance & progress\""
+    },
+    {
+     "id": "acct:horizonpropertiesfl.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"specializing in leasing and local management of commercial properties throughout the State of Florida\""
+    },
+    {
+     "id": "acct:duckworthrealty.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Tenant Representation Investment Sales Acquisitions Landlord Representation Development\""
+    },
+    {
+     "id": "acct:pillarcommercial.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Pillar Commercial\""
+    },
+    {
+     "id": "acct:wander.com",
+     "reason": "icp:out_str",
+     "detail": "\"Luxury Vacation Rentals and Vacation Homes by Wander\""
+    },
+    {
+     "id": "acct:caprockre.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"CapRock is a vertically integrated Commercial Real Estate Investment Firm headquartered in Chicago, IL. We specialize in acquiring Amazon Resistant\u00ae Retail centers and value-add Multifamily throughout\""
+    },
+    {
+     "id": "acct:incommercialre.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Commercial Real Estate & Investment Solutions\""
+    },
+    {
+     "id": "acct:officeequitysolutions.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Commercial Property Building and Land Development\""
+    },
+    {
+     "id": "acct:cbdcos.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"commercial Construction, Brokerage and Management services\""
+    },
+    {
+     "id": "acct:plotify.co.uk",
+     "reason": "icp:out_not_pm",
+     "detail": "\"provides coaching, access and services to individuals seeking to build wealth from residential real estate.\""
+    },
+    {
+     "id": "acct:descogroup.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"The DESCO Group - Commercial Real Estate Development, Property Management, Construction and Brokerage\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:teammetro.net",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:bayareapropertymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of residential and commercial properties\""
+    },
+    {
+     "id": "acct:reiprop.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Leasing and Property Management for Rental Homes in the greater Minneapolis and St. Paul Twin Cities Area\""
+    },
+    {
+     "id": "acct:anchorrealestatenc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Coastal North Carolina real estate and property management\""
+    },
+    {
+     "id": "acct:greenpropertymgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We specialize in full service property management services to fit your needs as a landlord or homeowner.\""
+    },
+    {
+     "id": "acct:shelterrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"manages more than 700 rental homes, condos and townhomes\""
+    },
+    {
+     "id": "acct:townehousing.com",
+     "reason": "icp:in_icp",
+     "detail": "\"award-winning property management, residential and commercial sales, leasing\""
+    },
+    {
+     "id": "acct:tandcmanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We are a full service property management company with a personal touch.\""
+    },
+    {
+     "id": "acct:coastlinerea.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management Company in El Segundo offers apartments for rent in Southern California.\""
+    },
+    {
+     "id": "acct:islandreal.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:brownstonepropertygroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"serving condominium boards, cooperative boards of directors and rentals\""
+    },
+    {
+     "id": "acct:rei-pm.net",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:azaripm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"provides comprehensive property management services\""
+    },
+    {
+     "id": "acct:escapetoblueridge.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:portpropmgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"we invest in, construct and manage the properties that the workforce in these communities call home.\""
+    },
+    {
+     "id": "acct:goodlifemgmt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We are dedicated to making owning rental property easier for homeowners.\""
+    },
+    {
+     "id": "acct:lattahomes.com",
+     "reason": "icp:in_icp",
+     "detail": "\"professional management and leasing services, together with sales of small residential investment properties\""
+    },
+    {
+     "id": "acct:first-interstate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"full-service real estate development and management company\""
+    },
+    {
+     "id": "acct:nelsonasc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"management of affordable housing\""
+    },
+    {
+     "id": "acct:threaltyinc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Top-rated Indianapolis Property Management Company providing superior service to Investors and Landlords\""
+    },
+    {
+     "id": "acct:rentwerx.com",
+     "reason": "icp:in_icp",
+     "detail": "\"San Antonio & Austin Property Management and Home Rentals.\""
+    },
+    {
+     "id": "acct:premierpropertyma.com",
+     "reason": "icp:in_icp",
+     "detail": "\"provides thoughtful condominium and residential property management\""
+    },
+    {
+     "id": "acct:halesinc.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:korman-realty.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:m2regroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"M2 Property Group is dedicated to managing apartment communities, senior housing, and corporate housing\""
+    },
+    {
+     "id": "acct:gwrmanagementco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"let us help with your apartment rental needs.\""
+    },
+    {
+     "id": "acct:realestatenj.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializes in multifamily buildings, commercial property, and subsidized projects.\""
+    },
+    {
+     "id": "acct:akersellis.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:goldenbeeproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"full-service real estate asset management firm that invests in workforce housing\""
+    },
+    {
+     "id": "acct:browncommercialgroup.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:dasaproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management and Rehab\""
+    },
+    {
+     "id": "acct:specialized247.com",
+     "reason": "icp:in_icp",
+     "detail": "\"trusted by single family rental homeowners and investors to provide more reliable, professional single family asset management in and surrounding areas for residential rental homes.\""
+    },
+    {
+     "id": "acct:halorealestate.com",
+     "reason": "icp:in_icp",
+     "detail": "\"expert residential & commercial property management\""
+    },
+    {
+     "id": "acct:bridger-properties.com",
+     "reason": "icp:unclear",
+     "detail": "reply was not a JSON object: '{\"verdict\": \"unclear\", \"evidence\": \"\\x08\\x00\\x00\\x00\\x00\\x00\\x00}v\u0236sg\\x0f\\x15r:\"}'"
+    },
+    {
+     "id": "acct:avenuewest.com",
+     "reason": "icp:in_icp",
+     "detail": "\"we have a full-service program for managing properties as unfurnished rentals.\""
+    },
+    {
+     "id": "acct:amcapla.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Specializing in residential properties, we manage real estate ranging from single-family homes to large apartment communities\""
+    },
+    {
+     "id": "acct:navytonavy.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Let Us Manage Your Jacksonville Rental Property\""
+    },
+    {
+     "id": "acct:wdinvest.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:stonegatellc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"currently owns and manages in excess of $200 million in commercial, residential, mixed-use, and solar properties.\""
+    },
+    {
+     "id": "acct:capitolcorp.com",
+     "reason": "icp:in_icp",
+     "detail": "\"full-service residential & commercial property & HOA management company\""
+    },
+    {
+     "id": "acct:abornpowers.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Expert care for your property, whether it\u2019s a single-family home, multifamily complex, or commercial building.\""
+    },
+    {
+     "id": "acct:classicpm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"dedicated to the Fort Worth residential property management market.\""
+    },
+    {
+     "id": "acct:gemstonemgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializing in multifamily, apartment, and commercial property management\""
+    },
+    {
+     "id": "acct:radiuspm.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:winfieldliving.com",
+     "reason": "icp:in_icp",
+     "detail": "\"professional multi-family property management\""
+    },
+    {
+     "id": "acct:asterra.com",
+     "reason": "icp:unclear",
+     "detail": "the model could not decide"
+    },
+    {
+     "id": "acct:andersonchristie.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:choicenewyork.com",
+     "reason": "icp:in_icp",
+     "detail": "\"residential multi-family, condo-coop, mixed-use and commercial building management\""
+    },
+    {
+     "id": "acct:jfisherco.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential Units Built & Managed\""
+    },
+    {
+     "id": "acct:gardnermi.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Apartment Management Services\""
+    },
+    {
+     "id": "acct:mdregroup.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    }
+   ],
+   "seconds": 44.437
+  }
+ ],
+ "cost": {
+  "total_usd": 0.011969,
+  "llm_usd": 0.011969,
+  "accounts": 67
+ },
+ "timings": {
+  "total_seconds": 127.756,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 83.319,
+   "icp": 44.437
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 58,
+    "write": 9
+   },
+   "linkedin_actions": {
+    "keep": 65,
+    "none": 2
+   },
+   "name_changes": [
+    {
+     "domain": "reiprop.com",
+     "old": null,
+     "new": "Rei Property Managem",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "goodlifemgmt.com",
+     "old": null,
+     "new": "Good Life Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "naimidmichigan.com",
+     "old": null,
+     "new": "NAI Mid-Michigan",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "rentwerx.com",
+     "old": null,
+     "new": "RentWerx Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "premierpropertyma.com",
+     "old": null,
+     "new": "Premier Property Services",
+     "source": "title"
+    },
+    {
+     "domain": "duckworthrealty.com",
+     "old": "Concord Companies",
+     "new": "Duckworth Realty",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "realestatenj.com",
+     "old": null,
+     "new": "Cervelli Real Estate & Property Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "navytonavy.com",
+     "old": null,
+     "new": "Navy to Navy Property Management",
+     "source": "title"
+    },
+    {
+     "domain": "classicpm.com",
+     "old": null,
+     "new": "Classic Property Management",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 53,
+    "site_name": 8,
+    "linkedin": 3,
+    "site": 1,
+    "site_name+linkedin": 1,
+    "site_text": 1
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 57,
+   "verdicts": {
+    "out_str": 3,
+    "in_icp": 38,
+    "out_commercial": 11,
+    "out_not_pm": 2,
+    "unclear": 3
+   },
+   "not_asked": {
+    "no text": 10
+   },
+   "out": [
+    {
+     "domain": "techvestor.com",
+     "verdict": "out_str",
+     "evidence": "Short term rental investment made passive"
+    },
+    {
+     "domain": "stayfieldtrip.com",
+     "verdict": "out_str",
+     "evidence": "luxury short-term rental experiences"
+    },
+    {
+     "domain": "thehogangroup.com",
+     "verdict": "out_commercial",
+     "evidence": "commercial real estate development, management, leasing."
+    },
+    {
+     "domain": "estatespace.com",
+     "verdict": "out_not_pm",
+     "evidence": "AI-powered Physical Asset Management for family offices & advisors."
+    },
+    {
+     "domain": "naimidmichigan.com",
+     "verdict": "out_commercial",
+     "evidence": "NAI Mid-Michigan is Mid-Michigan's leader in commercial real estate brokerage services and management."
+    },
+    {
+     "domain": "ambrosepg.com",
+     "verdict": "out_commercial",
+     "evidence": "Modern industrial real estate that drives performance & progress"
+    },
+    {
+     "domain": "horizonpropertiesfl.com",
+     "verdict": "out_commercial",
+     "evidence": "specializing in leasing and local management of commercial properties throughout the State of Florida"
+    },
+    {
+     "domain": "duckworthrealty.com",
+     "verdict": "out_commercial",
+     "evidence": "Tenant Representation Investment Sales Acquisitions Landlord Representation Development"
+    },
+    {
+     "domain": "pillarcommercial.com",
+     "verdict": "out_commercial",
+     "evidence": "Pillar Commercial"
+    },
+    {
+     "domain": "wander.com",
+     "verdict": "out_str",
+     "evidence": "Luxury Vacation Rentals and Vacation Homes by Wander"
+    },
+    {
+     "domain": "caprockre.com",
+     "verdict": "out_commercial",
+     "evidence": "CapRock is a vertically integrated Commercial Real Estate Investment Firm headquartered in Chicago, IL. We specialize in acquiring Amazon Resistant\u00ae Retail centers and value-add Multifamily throughout"
+    },
+    {
+     "domain": "incommercialre.com",
+     "verdict": "out_commercial",
+     "evidence": "Commercial Real Estate & Investment Solutions"
+    },
+    {
+     "domain": "officeequitysolutions.com",
+     "verdict": "out_commercial",
+     "evidence": "Commercial Property Building and Land Development"
+    },
+    {
+     "domain": "cbdcos.com",
+     "verdict": "out_commercial",
+     "evidence": "commercial Construction, Brokerage and Management services"
+    },
+    {
+     "domain": "plotify.co.uk",
+     "verdict": "out_not_pm",
+     "evidence": "provides coaching, access and services to individuals seeking to build wealth from residential real estate."
+    },
+    {
+     "domain": "descogroup.com",
+     "verdict": "out_commercial",
+     "evidence": "The DESCO Group - Commercial Real Estate Development, Property Management, Construction and Brokerage"
+    }
+   ],
+   "usd": 0.011969,
+   "cap_usd": 0.5
+  }
+ }
+}
