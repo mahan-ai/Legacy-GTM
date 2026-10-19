@@ -489,3 +489,28 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19a-b1-c7-input.json --label cursor-oct19a-b1-c7 --cap-usd 0.10 --apply   [2026-10-19T15:05:54Z]
 batch_log: 62 rows (57 batches, 11 days, 1 kept from the tab) written to Batches!A1:Y63
 batch_log: Daily: 19 days; totals People contacted 1810, Emails sent 1731, Accounts used 1280, Accounts selected 1172, People found 8811, Contacted at searched accounts 1678, New conversations 9; reached to date 942, In-ICP 1653, never picked 104; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M20 + Daily!O1:O2
+[contact] WARNING: findymail did not answer 1 lookup(s) (1 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 0  stopped 1  BALANCED
+finders  arrived 1  passed 0  stopped 1  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 0  stopped 1  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  d015fc8e-fe6d-4dce-bb01-51bdc3130b54
+-- finders stopped, by reason --
+  finder:not_found  (1)  d015fc8e-fe6d-4dce-bb01-51bdc3130b54
+-- outcome stopped, by reason --
+  contact:not_found  (1)  d015fc8e-fe6d-4dce-bb01-51bdc3130b54
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct19a-b1-uncovered-facts-needed.json --label cursor-oct19a-b1-listings2   [2026-10-19T15:06:29Z]
+run 2026-10-19-cursor-oct19a-b1-listings2
+/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-listings2/prompts/listings-01.md
+listings  arrived 2  passed 2  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-listings2-listings-prepare.json
+[exit 0]
