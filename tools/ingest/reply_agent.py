@@ -3699,10 +3699,14 @@ class Agent:
         who = ", ".join(f"{a.get('name') or ''} <{a.get('email')}>".strip() for a in b.get("attendees") or [])
         lead, how = bookings_mod.match_lead(b, self._all_threads())
         if not lead:
-            note = (f"\U0001F4C5 {b['status']} with no matching lead: {events_mod._mrkdwn(who)} · "
-                    f"{events_mod._mrkdwn(b.get('event') or b.get('title') or '')} · {when} ({how})")
+            first = (b.get("attendees") or [{}])[0]
+            note, blocks = booking_blocks(
+                b["status"], name=first.get("name") or first.get("email") or "someone", company="",
+                event=b.get("event") or b.get("title") or "", when=when,
+                booked_with=", ".join(a["email"] for a in b.get("attendees") or [] if a.get("email")),
+                note=f"\u26A0\uFE0F No lead thread matched ({how})")
             try:
-                self.slack.post(self.config.channel, note, [_section(note)])
+                self.slack.post(self.config.channel, note, blocks)
             except ReplyAgentError as e:
                 self.log(kind="slack_error", error=str(e))
             self.log(kind="booking_unmatched", status=b["status"], why=how)
@@ -3732,6 +3736,17 @@ class Agent:
         self.store.put(key, state)
         if state.get("thread_ts"):
             self._post_in_thread(state, line, [_section(line)])
+        card, card_blocks = booking_blocks(
+            b["status"], name=state.get("lead_name") or lead, company=digest_company(state),
+            event=b.get("event") or b.get("title") or "", when=when,
+            booked_with=", ".join(e for e in record["emails"] if e),
+            lane=lane_of(state.get("campaign_name")) or "",
+            link=slack_thread_link(state.get("channel"), state.get("thread_ts")),
+            note="No follow-ups while it's booked" if b["status"] != "Cancelled" else "The chase picks up again")
+        try:
+            self.slack.post(self.config.channel, card, card_blocks)
+        except ReplyAgentError as e:
+            self.log(kind="slack_error", lead=lead, error=str(e))
         self._chase_refresh(state, force=True)
         self._sync_thread_reaction(state)
         attio = self._booking_to_attio(state, b)
@@ -12224,6 +12239,33 @@ def selftest() -> list[str]:
 DIGEST_TYPES = ("reply draft", "follow-up", "objection", "referral", "unsubscribe?")
 
 
+EVENT_LABELS = {"podcast-guest-call": "Podcast intro call", "nairon-demo-call": "Demo call",
+                "mentor-call": "Mentorship call", "content-advice-call": "Content call"}
+
+
+def booking_blocks(status: str, *, name: str, company: str, event: str, when: str, booked_with: str,
+                   lane: str = "", link: str = "", note: str = "") -> tuple[str, list]:
+    """The #alerts card for a Cal.com booking (Luka, 2026-10-19: "bookings are
+    something we want to celebrate so they need to be slightly bigger"): a
+    header, then who / company / which call / when / booked with, then a
+    context line. A cancellation is one quiet line."""
+    m = events_mod._mrkdwn
+    call = EVENT_LABELS.get(event, event or "a call")
+    who = name + (f" ({company})" if company else "")
+    if status == "Cancelled":
+        text = f"\u274C Call cancelled · {who} · {call} · {when}"
+        return text, [_context(m(text) + (f" · <{link}|open thread>" if link else ""))]
+    head = "\U0001F389 Call booked!" if status == "Booked" else "\U0001F4C5 Call moved"
+    fields = [("Person", name), ("Company", company or "-"), ("Call", call), ("When", when),
+              ("Booked with", booked_with or "-"), ("Lane", lane or "-")]
+    blocks: list = [{"type": "header", "text": {"type": "plain_text", "text": head, "emoji": True}},
+                    {"type": "section", "fields": [{"type": "mrkdwn", "text": f"*{k}*\n{m(v)}"} for k, v in fields]}]
+    tail = " · ".join(x for x in (note, f"<{link}|open thread>" if link else "") if x)
+    if tail:
+        blocks.append(_context(tail))
+    return f"{head} {who} · {call} · {when}", blocks
+
+
 def digest_header(count: int, done: int = 0) -> str:
     if done and done >= count + done:
         return f"✅ Morning: all {done} draft{'' if done == 1 else 's'} done"
@@ -12358,6 +12400,12 @@ def _booking_selftest(make, now: datetime, failures: list[str]) -> None:
            and [b.get("uid") for b in st.get("bookings") or []] == ["bk1"]
            and chase_mod.plan(st, now)["status"] == chase_mod.BOOKED
            and any("booked" in n and "joel@worcester-investments.com" in n for n in notes), failures)
+    cards = [c["body"] for c in f.slack("chat.postMessage") if not c["body"].get("thread_ts")]
+    head = ((cards or [{}])[-1].get("blocks") or [{}])[0]
+    _check("a booking is celebrated in #alerts: header '🎉 Call booked!', fields Person / Company / Call / When / "
+           "Booked with / Lane, a link to the thread",
+           head.get("type") == "header" and "Call booked" in head["text"]["text"]
+           and "Podcast intro call" in json.dumps(cards[-1]) and "open thread" in json.dumps(cards[-1]), failures)
     r2 = a.handle_booking({**hook, "triggerEvent": "BOOKING_CANCELLED"})
     st2 = s.data.get(a.thread_key("joel@wc-kc.com")) or {}
     _check("a cancellation removes it and the chase picks up again",
