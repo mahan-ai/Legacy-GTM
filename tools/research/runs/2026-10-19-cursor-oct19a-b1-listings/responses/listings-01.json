@@ -1,0 +1,95 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "d9fd0b15-4421-478d-8ca3-ef1c341caf16",
+      "domain": "belmontmgt.net",
+      "name": "Belmont Management Company",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.belmontmgt.com/communities/",
+      "category": "none",
+      "listing": null,
+      "evidence": "belmontmgt.net redirects to belmontmgt.com. The communities feed (managementCompany 1741) lists 111 Belmont Management Company Inc. properties, typed LIHTC, USDA Rural Development, or HUD. The Buhrman-Pharr Lofts page shows floor plans and says to contact the office for price; no unit is marked available.",
+      "unknowns": "Did not open every community site. A vacant unit could exist on a property page that was not checked."
+    },
+    {
+      "account_id": "e6ff29b1-5749-409a-b877-0ae3b10052f8",
+      "domain": "ipgliving.com",
+      "name": "Investment Property Group",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.ipgliving.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "unit J-231 at Fieldstone Apartments",
+        "address_full": "Fieldstone Apartments, Fairview, OR 97024",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/fieldstone-apartments-fairview-or/rzfjw62/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "fieldstoneipgliving.com is an IPG community site and uses the same welcome copy as the Apartments.com listing. That page shows unit J-231, 1 bed, 774 sq ft, $1,748, availability Now."
+      },
+      "evidence": "ipgliving.com/searchlisting is a community directory (manufactured-home and affordable multifamily, call-for-details). Fieldstone Apartments in Fairview is the open unit found for this firm.",
+      "unknowns": "The IPG directory page was truncated, so the full community count is unknown. Fieldstone's own site was behind a Cloudflare check, so the unit number was read on Apartments.com rather than on fieldstoneipgliving.com. No per-unit listed date."
+    },
+    {
+      "account_id": "782a33fd-d7d6-4513-8d93-c1026785aeaa",
+      "domain": "resicap.com",
+      "name": "RESICAP",
+      "listing_model": "mixed",
+      "live_listings": 518,
+      "feed_url": "https://resihome.com/search-rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "1303 E Dunbar Dr",
+        "address_full": "1303 E Dunbar Dr, Tempe, AZ 85282",
+        "days": 68,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-12",
+        "source_url": "https://www.zillow.com/homes/1303-E-Dunbar-Dr-Tempe,-AZ-85282_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "RESICAP and ResiHome both use 3475 Piedmont Rd, Suite 1525, Atlanta, GA 30305. The home is Active on the ResiHome search feed today at $2,745, and the Zillow rental page names ResiHome with the same rent after the 10/5/2026 price change. Latest Listed for rent is 8/12/2026 (68 days before 2026-10-19)."
+      },
+      "evidence": "The ResiHome search-feed API returned 518 Active homes today. Older feed records that resolved on Zillow were 70+ days (117 Rockaway Dr S listed 6/29/2026; 145 Aurora Ln listed 8/4/2026; 1470 Vail Aly listed 8/8/2026). 1303 E Dunbar Dr is the oldest dated listing still under 70 days.",
+      "unknowns": "Not every one of the 518 homes was dated. A few addresses between the 8/8/2026 and 8/12/2026 samples did not return a Listed-for-rent row."
+    },
+    {
+      "account_id": "b5fb26eb-98b5-4962-924b-2044b8815780",
+      "domain": "home365.co",
+      "name": "Home365",
+      "listing_model": "per-address",
+      "live_listings": 10,
+      "feed_url": "https://www.home365.co/rentals/",
+      "category": "with_days",
+      "listing": {
+        "name": "605 Hollace Street",
+        "address_full": "605 Hollace Street, Pittsburgh, PA 15219",
+        "days": 61,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-19",
+        "source_url": "https://www.zillow.com/homes/605-Hollace-St-Pittsburgh,-PA-15219_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On home365.co/rentals/ today at $1,390. The Zillow page is titled 605-607 Hollace St but the description names Home365 and the 9/22/2026 price is $1,390, matching the 605 Hollace Street feed rent. Latest Listed for rent is 8/19/2026 (61 days before 2026-10-19)."
+      },
+      "evidence": "The rentals page shows 10 Pittsburgh-area homes. 217 Reifert St was listed 6/8/2026 (133 days) and 553 Norman St has price changes back to 6/22/2026, so both are past 70 days. 953 Hazel Ave was listed 9/1/2026 (48 days), newer than 605 Hollace Street.",
+      "unknowns": "1305 Michael Dr and 128 Charles St had no Zillow rental price history and no Zumper days-on-market figure."
+    },
+    {
+      "account_id": "5ca306f9-5db8-47b4-b53b-c4a15baf167b",
+      "domain": "33realty.com",
+      "name": "33 Realty",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.bauvista.io/33realty",
+      "category": "none",
+      "listing": null,
+      "evidence": "33realty.com redirects to bauvista.io/33realty, which says 33 Realty's property management, leasing, and maintenance divisions were acquired by Evernest in 2025 and the remaining brokerage operates as BAUVISTA. No residential rental feed was found.",
+      "unknowns": "Did not inventory Evernest listings, which are no longer 33 Realty's."
+    }
+  ]
+}

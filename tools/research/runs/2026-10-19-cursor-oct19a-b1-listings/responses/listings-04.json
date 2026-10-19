@@ -1,0 +1,83 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "985e5dbf-e3d6-4bf4-8b4f-04358b59643c",
+      "domain": "fingermanagement.com",
+      "name": "Finger Management Realty LLC",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://fingermanagement.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "Finger Management Realty LLC (Yonkers, NY; co-ops, condos, and HDFC) uses AppFolio database fingermanagement. On 2026-10-19 https://fingermanagement.appfolio.com/listings said no vacancies, and https://www.fingermanagement.com/availability showed 0 of 0 results.",
+      "unknowns": "No residential rental was live on the public feed."
+    },
+    {
+      "account_id": "9b0da623-7bc5-4f82-9e43-925dac2ac579",
+      "domain": "optivogroup.net",
+      "name": "Optivo",
+      "listing_model": "apartment-community",
+      "live_listings": 138,
+      "feed_url": "https://optivogroup.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Villa Pines at Baymeadows",
+        "address_full": "8295 Podrug St, Unit 8, Jacksonville, FL 32217",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://optivogroup.appfolio.com/listings/detail/f88073d8-d2eb-4ee1-80b3-a55f1c2c685a",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Unit 8 is on optivogroup.appfolio.com/listings, titled Welcome to Villa Pines at Baymeadows, studio, $749, available now. Optivo's site is the Jacksonville multiunit manager at this domain."
+      },
+      "evidence": "Optivo (Jacksonville) has 138 units on https://optivogroup.appfolio.com/listings across communities including Villa Pines, Volare, Palm Trace, Seaboard Oaks, and Villas on the Hill. Apartment-community operator, so no per-unit days were taken.",
+      "unknowns": "Individual units were not dated on Zillow."
+    },
+    {
+      "account_id": "a1422fad-8168-4742-9611-0d6fea8b2f9c",
+      "domain": "falconco.com",
+      "name": "Falcon Property Company",
+      "listing_model": "per-address",
+      "live_listings": 6,
+      "feed_url": "https://falcon.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2114 Shawnee Drive",
+        "address_full": "2114 Shawnee Drive, Colorado Springs, CO 80915",
+        "days": 48,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-01",
+        "source_url": "https://www.zillow.com/homes/2114-Shawnee-Drive-Colorado-Springs,-CO-80915_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On falcon.appfolio.com/listings today at $1,635, available now, matching the Zillow rent after the 10/7/2026 price change. An older Zillow removal on this address is sourced to Falcon Property Solutions."
+      },
+      "evidence": "All 6 Falcon AppFolio homes were dated on Zillow. Latest Listed for rent: 2114 Shawnee Dr 9/1/2026 (48 days, now $1,635), 8345 Longleaf Ln 9/24/2026 (25 days), 13382 Positano Point 10/2/2026 (17 days), 6655 Akerman Dr 10/13/2026 (6 days), 7788 Sandy Springs Point 10/15/2026 (4 days), 1890 Monterey Rd APT C 10/15/2026 (4 days). Shawnee is the oldest under 70 days. City on the Zillow page is Colorado Springs.",
+      "unknowns": "The first Zillow URL for 1890 Monterey Rd without the unit opened an off-market building page; the APT C URL is the one used."
+    },
+    {
+      "account_id": "c01cf5f5-67b9-4db8-bad5-3d6d2cf44aa9",
+      "domain": "rentplum.com",
+      "name": "Plum Property Management",
+      "listing_model": "per-address",
+      "live_listings": 18,
+      "feed_url": "https://rentplum.com/properties/?ptype=Residential",
+      "category": "with_days",
+      "listing": {
+        "name": "131 Speedway Avenue",
+        "address_full": "131 Speedway Avenue, Unit 2B, Missoula, MT 59802",
+        "days": 67,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-13",
+        "source_url": "https://www.zillow.com/homes/131-Speedway-Ave-APT-2B-Missoula,-MT-59802_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Plum's residential feed today as Unit 2B, studio, $1,195, matching the Zillow listed rent. Plum's detail page gives Missoula, MT 59802."
+      },
+      "evidence": "Zillow price history for 131 Speedway Ave #2B, Missoula, MT 59802 shows the latest Listed for rent on 8/13/2026 at $1,195. Today minus 8/13/2026 is 67 days. Other dated Plum units were newer (1024 Stephens Ave APT 1 and 430 Minnesota Ave Unit 302 and 2023 S Higgins Unit C at 48 days) or 70+ days (2023 S Higgins Unit F at 109, 420 Minnesota Ave Unit 306 at 76, 541 E Beckwith Ave at 70) and were not selected.",
+      "unknowns": "740 Turner St trailers 27 and 29 showed as for rent on Zillow without a Listed for rent date in the extract. 425 Michigan Ave #207 was off market on Zillow."
+    }
+  ]
+}

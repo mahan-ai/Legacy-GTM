@@ -1,0 +1,105 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "3e746e2c-3f7b-403d-92ee-9f881adf42fc",
+      "domain": "acepm.net",
+      "name": "ACE Property Management, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://acerental.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "ACE Property Management, Inc. (Sunnyvale, CA) points its site at AppFolio database acerental. On 2026-10-19 both https://acerental.appfolio.com/listings and https://acepminc.appfolio.com/listings said no vacancies, and https://www.acepm.net/availability is that same empty AppFolio widget.",
+      "unknowns": "The availability widget is client-rendered; the public AppFolio pages were the check that they have nothing listed."
+    },
+    {
+      "account_id": "54d78e00-44c1-42d7-8b8c-5109eb554c02",
+      "domain": "gofivestarpm.com",
+      "name": "Five Star Property Management",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://fivestarpropertymgmt.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "88 Southgate Street",
+        "address_full": "88 Southgate Street, Redwood City, CA 94062",
+        "days": 69,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-11",
+        "source_url": "https://www.zillow.com/homes/88-Southgate-Street-Redwood-City,-CA-94062_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Only home on fivestarpropertymgmt.appfolio.com/listings today, rent $6,995, matching the Zillow rent after the 9/22/2026 price change."
+      },
+      "evidence": "Zillow price history for 88 Southgate St, Redwood City, CA 94062 shows the latest Listed for rent on 8/11/2026 at $7,895, then price changes down to $6,995 on 9/22/2026. Today minus 8/11/2026 is 69 days. City on the Zillow page is Redwood City.",
+      "unknowns": "No other live listing was on the AppFolio feed."
+    },
+    {
+      "account_id": "69578a9c-f52d-4eb2-91c9-a88de59772c9",
+      "domain": "altairre.com",
+      "name": "Altair Real Estate Services",
+      "listing_model": "apartment-community",
+      "live_listings": 14,
+      "feed_url": "https://www.altairre.com/real-estate/apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Lovell Place",
+        "address_full": "153 East 13th Street, Erie, PA 16503",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.lovellplace.com/erie/moxie-ate-lp-dba-lovell-place/conventional/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Altair's apartments page names Lovell Place as its Erie community, and the Lovell floor-plan page lists 10 one-bedroom units available from $1,067."
+      },
+      "evidence": "https://www.lovellplace.com/erie/moxie-ate-lp-dba-lovell-place/conventional/ shows 1B1B (10 units available, from $1,067), 2B1B (2 units), and 2B2B (2 units). Contact block on lovellplace.com is 153 East 13th Street, Erie, PA 16503. Apartment community, so no per-unit days.",
+      "unknowns": "Did not total open units at Chandlery Corner, University Gate, St. James, or P.J. Considine. A search snippet said Chandlery Corner had 2 one-bed units; that page was not re-fetched."
+    },
+    {
+      "account_id": "75fe10b2-45b9-487d-b735-2c14abd3a278",
+      "domain": "cresten.com",
+      "name": "Cresten Communities",
+      "listing_model": "apartment-community",
+      "live_listings": 149,
+      "feed_url": "https://cresten.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at The Altitude Villas",
+        "address_full": "1864 Fox Road, Unit 102, Rapid City, SD 57702",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://cresten.appfolio.com/listings/detail/fa9d4ba8-8b00-404b-b69e-c5af7423e9f5",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Unit 102 is on cresten.appfolio.com/listings, titled The Altitude Villas 1, 2 bd / 1 ba, $1,295, available now. Cresten's site says it manages these communities."
+      },
+      "evidence": "Cresten Communities (Sioux Falls and Rapid City) has 149 residential units on https://cresten.appfolio.com/listings across communities such as The Altitude, Prairie Towers, and Edgewater. Apartment-community operator, so no per-unit days were taken.",
+      "unknowns": "Individual units were not dated on Zillow."
+    },
+    {
+      "account_id": "94683c0a-957d-46cc-b597-76a82c24bbb0",
+      "domain": "utahrentals.com",
+      "name": "Vision Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 40,
+      "feed_url": "https://www.utahrentals.com/available-rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "11474 S Andover Rd",
+        "address_full": "11474 S Andover Rd, South Jordan, UT 84095",
+        "days": 49,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-31",
+        "source_url": "https://www.zillow.com/homes/11474-S-Andover-Rd-South-Jordan,-UT-84095_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Vision's nesthub feed today as a 3-bed single-family home at $2,449, matching the Zillow rent after the 10/15/2026 price change."
+      },
+      "evidence": "Zillow price history for 11474 S Andover Rd, South Jordan, UT 84095 shows the latest Listed for rent on 8/31/2026 at $2,575 and a price change to $2,449 on 10/15/2026. Today minus 8/31/2026 is 49 days. The feed page says 40 listings. Older dated homes (299 E 3200 N at 120 days, 345 W Park View Ln at 119, 637 N 600 W at 102, 1052 S Virginia Cir at 91, 1073 E 200 S #3 at 84, 42 W Silver Springs Dr at 82, 411 W Main St at 73) are 70+ days and were not selected.",
+      "unknowns": "Student-room listings on the feed (Provo shared rooms around $415–$575) were not dated on Zillow. 3162 Adams Ave, Ogden resolved to an off-market or differently addressed page."
+    }
+  ]
+}
