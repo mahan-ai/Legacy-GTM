@@ -567,3 +567,41 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-19T15:28:56Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19a-b2-c8-input.json --label cursor-oct19a-b2-c8 --cap-usd 0.30 --apply   [2026-10-19T15:28:56Z]
+[contact] WARNING: findymail did not answer 2 lookup(s) (2 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 3  passed 2  stopped 1  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 2  passed 0  stopped 2  BALANCED
+finders  arrived 2  passed 1  stopped 1  BALANCED
+verify  arrived 1  passed 1  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 2  passed 1  stopped 1  BALANCED
+write  arrived 3  passed 3  stopped 0  BALANCED
+queue  arrived 1  passed 1  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (1)  892d730b-1502-4fee-9014-d8cd7fc11800
+-- convention stopped, by reason --
+  convention:not_verified  (2)  194a40fa-4984-46c7-ae8e-b23c93749136, 46adab24-3d87-4732-8849-50843a7aa262
+-- finders stopped, by reason --
+  finder:not_found  (1)  194a40fa-4984-46c7-ae8e-b23c93749136
+-- outcome stopped, by reason --
+  contact:not_found  (1)  194a40fa-4984-46c7-ae8e-b23c93749136
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-19-cursor-oct19a-b2-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct19a-b2-final-plan.json --label cursor-oct19a-b2-openers   [2026-10-19T15:30:05Z]
+run 2026-10-19-cursor-oct19a-b2-openers
+/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b2-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b2-openers/prompts/openers-02.md
+openers  arrived 35  passed 13  stopped 22  BALANCED
+-- openers stopped, by reason --
+  openers:not_sales  (11)  d4a3d882-f4ad-4440-96f8-9d0443f1c949, 5182ede5-e711-4dc0-9544-034ce43811b6, 5fd05937-f639-426d-94c7-f2f1e6f3c6bc, f16624b3-8b3a-4b13-86af-cbf93ccf8dc1, c789ee06-8d94-4a64-ada7-34943780fd82
+  openers:held  (9)  46ce4835-8eb2-476f-8416-a7b4914fba3e, 194a40fa-4984-46c7-ae8e-b23c93749136, 7be0e6fa-96f0-4a21-8788-729022bbd613, 0c912fc0-8f85-41e6-9125-4c116b7453d2, c1b5c38e-7811-4bbc-918d-59aba0231488
+  openers:no_email  (2)  892d730b-1502-4fee-9014-d8cd7fc11800, 46adab24-3d87-4732-8849-50843a7aa262
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b2-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct19a-b2-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct19a-b2-final-research-emailable.json   [2026-10-19T15:30:06Z]
+hookable: 8 of 9 -> tools/planner/runs/2026-10-06-cursor-oct19a-b2-final-research-emailable.json Email 8
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct19a-b2-final-research-emailable.json --label cursor-oct19a-b2-hooks --max-searches 600 --batch-size 5   [2026-10-19T15:30:06Z]

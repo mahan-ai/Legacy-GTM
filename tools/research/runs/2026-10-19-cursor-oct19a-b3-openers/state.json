@@ -1,0 +1,1649 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-19-cursor-oct19a-b3-openers",
+ "label": "cursor-oct19a-b3-openers",
+ "started": "2026-10-19T15:29:53Z",
+ "today": "2026-10-19",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct19a-b3-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-19-cursor-oct19a-b3-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "5e7c742f-c23e-4b23-847f-0e12c1e53a12": {
+   "record_id": "5e7c742f-c23e-4b23-847f-0e12c1e53a12",
+   "account_id": "13eda2d9-e699-48f8-8417-51e86f9f1d57",
+   "first_name": "David",
+   "job_title": "Broker / Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "texcenrealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "7701 Rialto Blvd #125",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "13eda2d9-e699-48f8-8417-51e86f9f1d57",
+     "domain": "texcenrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow for 7701 Rialto Blvd APT 125, Austin, TX 78735 shows the latest Listed for rent on 2026-08-13, 67 days before 2026-10-19. Other dated TexCen homes were either newer (841 Scenic Cir and 140 Saddle Cove both listed 2026-09-01) or 70+ days (164 Texas Agate Dr listed 2026-08-04; 526 White Steppe Way 2026-07-17)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "13eda2d9-e699-48f8-8417-51e86f9f1d57",
+     "domain": "texcenrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "7701 Rialto Blvd #125",
+     "source_url": "https://www.zillow.com/homes/7701-Rialto-Blvd-125-Austin,-TX-78735_rb/",
+     "evidence": "On TexCen Realty's Buildium rentals page today at $1,695. Zillow's description matches that listing (greenbelt, Vista Hills) and the 2026-09-17 price change is $1,695. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "13eda2d9-e699-48f8-8417-51e86f9f1d57",
+     "domain": "texcenrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_days",
+     "value": "67",
+     "source_url": "https://www.zillow.com/homes/7701-Rialto-Blvd-125-Austin,-TX-78735_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-19 minus listed 2026-08-13"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "01",
+    "04",
+    "07",
+    "08",
+    "09",
+    "10",
+    "13",
+    "17",
+    "19",
+    "67",
+    "70",
+    "125",
+    "140",
+    "164",
+    "526",
+    "695",
+    "841",
+    "2026",
+    "7701",
+    "78735"
+   ],
+   "body": ""
+  },
+  "09fb565a-6b43-4fea-8dbf-831737f44fbd": {
+   "record_id": "09fb565a-6b43-4fea-8dbf-831737f44fbd",
+   "account_id": "796e8bbf-be3b-4674-82dc-612bdbbb211d",
+   "first_name": "Rachel",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "cmcapt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Arbor Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "796e8bbf-be3b-4674-82dc-612bdbbb211d",
+     "domain": "cmcapt.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The CMC properties page lists 16 communities with bed counts and rent ranges, including Arbor Apartments at 1-2 bedrooms, $900-$1,379. The Arbor floor-plan page describes the one-bedroom and two-bedroom townhome plans but does not name a vacant unit."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "796e8bbf-be3b-4674-82dc-612bdbbb211d",
+     "domain": "cmcapt.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 1-bed at Arbor Apartments",
+     "source_url": "https://www.cmcapt.com/properties/",
+     "evidence": "cmcapt.com/properties lists Arbor Apartments, 2411 SW 35th Place, Gainesville, FL 32608, as 1-2 bed from $900 to $1,379. The Arbor site says it is professionally managed by Contemporary Management Concepts LLLP. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "16",
+    "35",
+    "379",
+    "900",
+    "2411",
+    "32608"
+   ],
+   "body": ""
+  },
+  "2c1b42c5-a4e8-40d4-bd01-587b1d559d58": {
+   "record_id": "2c1b42c5-a4e8-40d4-bd01-587b1d559d58",
+   "account_id": "d580943f-4463-4e9f-8732-c2c85bfe58e3",
+   "first_name": "Hannah",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "hillpointe.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Pointe Grand Plant City",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d580943f-4463-4e9f-8732-c2c85bfe58e3",
+     "domain": "hillpointe.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; pointegrand.com's Plant City page says modern two-bedroom apartments are open now and now leasing, 2 bedrooms, 2 bathrooms, 1,170 square feet. The contact page lists the community at 3021 Bush Row Loop, Plant City, FL 33566. hillpointe.com/communities lists Pointe Grand communities as the firm's portfolio."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d580943f-4463-4e9f-8732-c2c85bfe58e3",
+     "domain": "hillpointe.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 2-bed at Pointe Grand Plant City",
+     "source_url": "https://pointegrand.com/apartment-rentals/fl/tampa/plant-city/pg-plant-city/",
+     "evidence": "Hillpointe's communities are the Pointe Grand brand. The Pointe Grand Plant City page says 2-bedroom, 2-bath, 1,170-square-foot apartments are now leasing, and the contact page gives 3021 Bush Row Loop, Plant City, FL 33566. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "170",
+    "3021",
+    "33566"
+   ],
+   "body": ""
+  },
+  "36e4357b-94fa-48b3-83e5-afae279d7d62": {
+   "record_id": "36e4357b-94fa-48b3-83e5-afae279d7d62",
+   "account_id": "47c81e1d-981b-4da5-a2db-b8800124b68e",
+   "first_name": "Janeah",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "haverkamp-properties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at West Towne",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "47c81e1d-981b-4da5-a2db-b8800124b68e",
+     "domain": "haverkamp-properties.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Haverkamp's communities page lists 28 communities including West Towne at 4720 Mortensen Road, Ames, IA 50014. College Rentals shows a 1-bedroom available now at West Towne and attributes the property to Haverkamp Properties. HotPads lists units at the same community but prints Listed Apr 3 with no year, so that date was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "47c81e1d-981b-4da5-a2db-b8800124b68e",
+     "domain": "haverkamp-properties.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 1-bed at West Towne",
+     "source_url": "https://www.collegerentals.com/property/west-towne-ames-iowa/36756-219/",
+     "evidence": "West Towne is on Haverkamp Properties' communities page (4720 Mortensen Road, Ames, IA 50014). College Rentals lists Available Now 1-bed through 4-bed units and names Haverkamp Properties Apartments. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "4",
+    "28",
+    "4720",
+    "50014"
+   ],
+   "body": ""
+  },
+  "09523d85-8742-404d-90c3-bee435e40efa": {
+   "record_id": "09523d85-8742-404d-90c3-bee435e40efa",
+   "account_id": "47c81e1d-981b-4da5-a2db-b8800124b68e",
+   "first_name": "Jordan",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "haverkamp-properties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at West Towne",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "47c81e1d-981b-4da5-a2db-b8800124b68e",
+     "domain": "haverkamp-properties.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Haverkamp's communities page lists 28 communities including West Towne at 4720 Mortensen Road, Ames, IA 50014. College Rentals shows a 1-bedroom available now at West Towne and attributes the property to Haverkamp Properties. HotPads lists units at the same community but prints Listed Apr 3 with no year, so that date was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "47c81e1d-981b-4da5-a2db-b8800124b68e",
+     "domain": "haverkamp-properties.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 1-bed at West Towne",
+     "source_url": "https://www.collegerentals.com/property/west-towne-ames-iowa/36756-219/",
+     "evidence": "West Towne is on Haverkamp Properties' communities page (4720 Mortensen Road, Ames, IA 50014). College Rentals lists Available Now 1-bed through 4-bed units and names Haverkamp Properties Apartments. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "4",
+    "28",
+    "4720",
+    "50014"
+   ],
+   "body": ""
+  },
+  "1d452110-f7a4-47b9-a27f-84c6d597237c": {
+   "record_id": "1d452110-f7a4-47b9-a27f-84c6d597237c",
+   "account_id": "1d70ccde-51f1-4a6d-bff2-8cf1124154fc",
+   "first_name": "Breana",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "anterra.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "apartment 0632 at Fountains of Denton",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1d70ccde-51f1-4a6d-bff2-8cf1124154fc",
+     "domain": "anterra.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Fountains of Denton available-units page lists apartment 0632 under floor plan A1, 1 bedroom, 1 bathroom, up to 776 square feet, date available 7/3/2026, starting at $1,099. anterra.com lists the community under Denton. The properties index groups about 45 communities."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1d70ccde-51f1-4a6d-bff2-8cf1124154fc",
+     "domain": "anterra.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "apartment 0632 at Fountains of Denton",
+     "source_url": "https://fountainsofdenton.anterra.com/availableunits",
+     "evidence": "anterra.com/properties lists Fountains of Denton, and the community site is fountainsofdenton.anterra.com. That available-units page shows apartment 0632, floor plan A1, 1 bedroom. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "7",
+    "45",
+    "099",
+    "776",
+    "0632",
+    "2026"
+   ],
+   "body": ""
+  },
+  "2194efe2-89cb-4b2c-8364-222275216322": {
+   "record_id": "2194efe2-89cb-4b2c-8364-222275216322",
+   "account_id": "da36a1a8-6fae-42cd-b24a-7e3b9cec57b8",
+   "first_name": "Sade",
+   "job_title": "Senior Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "jsmliving.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 3-bed at 601 S. Sixth",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "da36a1a8-6fae-42cd-b24a-7e3b9cec57b8",
+     "domain": "jsmliving.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; jsmliving.com/search-available-units shows 601 S. Sixth - Campus Center at $895-$970 per person ($2,685-$2,910 per unit), 3 beds, 2 baths, and 'Immediate Availability for Fall 2026.' The page has 63 View Listing links."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "da36a1a8-6fae-42cd-b24a-7e3b9cec57b8",
+     "domain": "jsmliving.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 3-bed at 601 S. Sixth",
+     "source_url": "https://jsmliving.com/search-available-units",
+     "evidence": "JSM Living's own availability search lists 601 S. Sixth, Campus Center, with a 3-bed rent range and immediate availability for Fall 2026. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "63",
+    "601",
+    "685",
+    "895",
+    "910",
+    "970",
+    "2026"
+   ],
+   "body": ""
+  },
+  "45cd5bf7-a724-49ca-bcc1-bf0272dac761": {
+   "record_id": "45cd5bf7-a724-49ca-bcc1-bf0272dac761",
+   "account_id": "d580943f-4463-4e9f-8732-c2c85bfe58e3",
+   "first_name": "Malyia",
+   "job_title": "Sales And Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "hillpointe.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Pointe Grand Plant City",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d580943f-4463-4e9f-8732-c2c85bfe58e3",
+     "domain": "hillpointe.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; pointegrand.com's Plant City page says modern two-bedroom apartments are open now and now leasing, 2 bedrooms, 2 bathrooms, 1,170 square feet. The contact page lists the community at 3021 Bush Row Loop, Plant City, FL 33566. hillpointe.com/communities lists Pointe Grand communities as the firm's portfolio."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d580943f-4463-4e9f-8732-c2c85bfe58e3",
+     "domain": "hillpointe.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 2-bed at Pointe Grand Plant City",
+     "source_url": "https://pointegrand.com/apartment-rentals/fl/tampa/plant-city/pg-plant-city/",
+     "evidence": "Hillpointe's communities are the Pointe Grand brand. The Pointe Grand Plant City page says 2-bedroom, 2-bath, 1,170-square-foot apartments are now leasing, and the contact page gives 3021 Bush Row Loop, Plant City, FL 33566. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "170",
+    "3021",
+    "33566"
+   ],
+   "body": ""
+  },
+  "1dbd6c0a-f720-4ab6-86ae-1ef7fb55cfac": {
+   "record_id": "1dbd6c0a-f720-4ab6-86ae-1ef7fb55cfac",
+   "account_id": "75f4b224-9bee-4737-9f52-b31b5770b4bf",
+   "first_name": "Matt",
+   "job_title": "Co-founder, Managing Partner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "sparrow-partners.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed Amber at Amberlin Pflugerville",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "75f4b224-9bee-4737-9f52-b31b5770b4bf",
+     "domain": "sparrow-partners.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Amberlin Pflugerville page says 'Apartments Now Available!' and lists the A1 Amber plan as 1 bedroom, 1 bath, 615 square feet, with View Available Units pointing at the community's RentCafe floor-plan page."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "75f4b224-9bee-4737-9f52-b31b5770b4bf",
+     "domain": "sparrow-partners.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 1-bed Amber at Amberlin Pflugerville",
+     "source_url": "https://sparrowliving.com/pflugerville/",
+     "evidence": "sparrow-partners.com says Sparrow Living manages its active-adult communities. The Amberlin Pflugerville page on sparrowliving.com says apartments are now available and lists the A1 Amber 1-bed floor plan with a link to view available units. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "615"
+   ],
+   "body": ""
+  },
+  "67a8e5d2-cb73-4270-9810-c91fb5cb304e": {
+   "record_id": "67a8e5d2-cb73-4270-9810-c91fb5cb304e",
+   "account_id": "e8b14d57-fc7f-4dd3-85de-26e47336b2c3",
+   "first_name": "Jonathan",
+   "job_title": "Chief Investment Officer & Co-Founder",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "parakeetcommunities.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "155 Robarts Rd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e8b14d57-fc7f-4dd3-85de-26e47336b2c3",
+     "domain": "parakeetcommunities.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The for-rent filter on parakeetcommunities.com returned 9 results. 155 Robarts Rd is a rental only, $1,550/mo. Zillow's page for 155 Robarts Rd, Brunswick, GA 31520 is an off-market house record with no Listed for rent row, so no day count was used. Homes marked both for sale and for rent were skipped."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e8b14d57-fc7f-4dd3-85de-26e47336b2c3",
+     "domain": "parakeetcommunities.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "155 Robarts Rd",
+     "source_url": "https://parakeetcommunities.com/search-results/?_status=for-rent",
+     "evidence": "Parakeet's for-rent search lists 155 Robarts Rd, Brunswick, GA 31520 at $1,550 a month, 2 beds, 1 bath, marked For Rent and not also for sale. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "9",
+    "155",
+    "550",
+    "31520"
+   ],
+   "body": ""
+  },
+  "0a866557-dc54-4c52-9af8-6d0288cb055e": {
+   "record_id": "0a866557-dc54-4c52-9af8-6d0288cb055e",
+   "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+   "first_name": "Alexis",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "ocfrealty.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2139 Montrose St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+     "domain": "ocfrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Zillow price history for 2139 Montrose St, Philadelphia, PA 19146 shows the latest Listed for rent on 2026-08-12, which is 68 days before 2026-10-19. Older live OCF homes were 70 days or more (2137 Cross St listed 2026-08-10; 5002 Chestnut St 2026-07-14; 1441 S Bouvier St 2026-07-08; 2231 S Clarion St 2026-07-02)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+     "domain": "ocfrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "2139 Montrose St",
+     "source_url": "https://www.zillow.com/homes/2139-Montrose-St-Philadelphia,-PA-19146_rb/",
+     "evidence": "On ocf.appfolio.com and OCF Realty's ShowMojo today at $2,695. Zillow's rental copy matches the ShowMojo listing, and Bright MLS #PAPH2659236 is the source of the price history. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+     "domain": "ocfrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_days",
+     "value": "68",
+     "source_url": "https://www.zillow.com/homes/2139-Montrose-St-Philadelphia,-PA-19146_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-19 minus listed 2026-08-12"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "02",
+    "07",
+    "08",
+    "10",
+    "12",
+    "14",
+    "19",
+    "68",
+    "70",
+    "695",
+    "1441",
+    "2026",
+    "2137",
+    "2139",
+    "2231",
+    "5002",
+    "19146",
+    "2659236"
+   ],
+   "body": ""
+  },
+  "c35b2cb5-102c-4197-a99d-1e65efe8baf8": {
+   "record_id": "c35b2cb5-102c-4197-a99d-1e65efe8baf8",
+   "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+   "first_name": "Ori",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "ocfrealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2139 Montrose St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+     "domain": "ocfrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Zillow price history for 2139 Montrose St, Philadelphia, PA 19146 shows the latest Listed for rent on 2026-08-12, which is 68 days before 2026-10-19. Older live OCF homes were 70 days or more (2137 Cross St listed 2026-08-10; 5002 Chestnut St 2026-07-14; 1441 S Bouvier St 2026-07-08; 2231 S Clarion St 2026-07-02)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+     "domain": "ocfrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "2139 Montrose St",
+     "source_url": "https://www.zillow.com/homes/2139-Montrose-St-Philadelphia,-PA-19146_rb/",
+     "evidence": "On ocf.appfolio.com and OCF Realty's ShowMojo today at $2,695. Zillow's rental copy matches the ShowMojo listing, and Bright MLS #PAPH2659236 is the source of the price history. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+     "domain": "ocfrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_days",
+     "value": "68",
+     "source_url": "https://www.zillow.com/homes/2139-Montrose-St-Philadelphia,-PA-19146_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-19 minus listed 2026-08-12"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "02",
+    "07",
+    "08",
+    "10",
+    "12",
+    "14",
+    "19",
+    "68",
+    "70",
+    "695",
+    "1441",
+    "2026",
+    "2137",
+    "2139",
+    "2231",
+    "5002",
+    "19146",
+    "2659236"
+   ],
+   "body": ""
+  },
+  "f0abc619-2a47-494f-b565-789d69a00f57": {
+   "record_id": "f0abc619-2a47-494f-b565-789d69a00f57",
+   "account_id": "75f4b224-9bee-4737-9f52-b31b5770b4bf",
+   "first_name": "Patricia",
+   "job_title": "Sales Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "sparrow-partners.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed Amber at Amberlin Pflugerville",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "75f4b224-9bee-4737-9f52-b31b5770b4bf",
+     "domain": "sparrow-partners.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Amberlin Pflugerville page says 'Apartments Now Available!' and lists the A1 Amber plan as 1 bedroom, 1 bath, 615 square feet, with View Available Units pointing at the community's RentCafe floor-plan page."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "75f4b224-9bee-4737-9f52-b31b5770b4bf",
+     "domain": "sparrow-partners.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 1-bed Amber at Amberlin Pflugerville",
+     "source_url": "https://sparrowliving.com/pflugerville/",
+     "evidence": "sparrow-partners.com says Sparrow Living manages its active-adult communities. The Amberlin Pflugerville page on sparrowliving.com says apartments are now available and lists the A1 Amber 1-bed floor plan with a link to view available units. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "615"
+   ],
+   "body": ""
+  },
+  "1942d797-4fb8-46e6-94ec-fe17066504fb": {
+   "record_id": "1942d797-4fb8-46e6-94ec-fe17066504fb",
+   "account_id": "280e1e1a-024f-4f8e-87e9-f6831d6706e0",
+   "first_name": "Ken",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "ogdenre.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "88th Street Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "280e1e1a-024f-4f8e-87e9-f6831d6706e0",
+     "domain": "ogdenre.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; ogdenre.com/apartments-for-rent/ is a Find an Apartment directory of 39 named buildings, including 88th Street Apartments at 4329-4337 N 88th Street, Milwaukee, WI 53222. The page gives a phone for each building and does not show a unit, rent, or listed date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "280e1e1a-024f-4f8e-87e9-f6831d6706e0",
+     "domain": "ogdenre.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "88th Street Apartments",
+     "source_url": "https://ogdenre.com/apartments-for-rent/",
+     "evidence": "Ogden and Company's Find an Apartment page lists 88th Street Apartments at 4329-4337 N 88th Street, Milwaukee, WI 53222. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "39",
+    "88",
+    "4329",
+    "4337",
+    "53222"
+   ],
+   "body": ""
+  },
+  "9e9e9d1d-777b-4add-8c48-dbaa8332039e": {
+   "record_id": "9e9e9d1d-777b-4add-8c48-dbaa8332039e",
+   "account_id": "47c81e1d-981b-4da5-a2db-b8800124b68e",
+   "first_name": "Dave",
+   "job_title": "President \u2013 Haverkamp Properties",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "haverkamp-properties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at West Towne",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "47c81e1d-981b-4da5-a2db-b8800124b68e",
+     "domain": "haverkamp-properties.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Haverkamp's communities page lists 28 communities including West Towne at 4720 Mortensen Road, Ames, IA 50014. College Rentals shows a 1-bedroom available now at West Towne and attributes the property to Haverkamp Properties. HotPads lists units at the same community but prints Listed Apr 3 with no year, so that date was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "47c81e1d-981b-4da5-a2db-b8800124b68e",
+     "domain": "haverkamp-properties.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 1-bed at West Towne",
+     "source_url": "https://www.collegerentals.com/property/west-towne-ames-iowa/36756-219/",
+     "evidence": "West Towne is on Haverkamp Properties' communities page (4720 Mortensen Road, Ames, IA 50014). College Rentals lists Available Now 1-bed through 4-bed units and names Haverkamp Properties Apartments. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "4",
+    "28",
+    "4720",
+    "50014"
+   ],
+   "body": ""
+  },
+  "d5afa0a6-6469-493a-8809-005850bac82b": {
+   "record_id": "d5afa0a6-6469-493a-8809-005850bac82b",
+   "account_id": "47ac2163-284c-4542-989e-ea254193aa73",
+   "first_name": "Michael",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "laurelrealestatellc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Park Place Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "47ac2163-284c-4542-989e-ea254193aa73",
+     "domain": "laurelrealestatellc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Dwellsy's company page says Laurel Real Estate Services LLC is managing 8 buildings and 74 active listings, including Park Place Apartments, 5522 Baum Blvd, Pittsburgh, PA, 17 active listings. Laurel's own site has no public vacancies page."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "47ac2163-284c-4542-989e-ea254193aa73",
+     "domain": "laurelrealestatellc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "Park Place Apartments",
+     "source_url": "https://dwellsy.com/company/502910/laurel-real-estate-services-llc",
+     "evidence": "Dwellsy lists properties for Laurel Real Estate Services LLC at 225 Blvd of the Allies Ste 100a, Pittsburgh, PA 15222, the same office as laurelrealestatellc.com, and shows Park Place Apartments at 5522 Baum Blvd with 17 active listings."
+    }
+   },
+   "allowed_numbers": [
+    "8",
+    "17",
+    "74",
+    "100",
+    "225",
+    "5522",
+    "15222"
+   ],
+   "body": ""
+  },
+  "3ec42863-c4c6-4216-bb23-6520292d5af1": {
+   "record_id": "3ec42863-c4c6-4216-bb23-6520292d5af1",
+   "account_id": "47ac2163-284c-4542-989e-ea254193aa73",
+   "first_name": "Tara",
+   "job_title": "Vice President of Leasing & Marketing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "laurelrealestatellc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Park Place Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "47ac2163-284c-4542-989e-ea254193aa73",
+     "domain": "laurelrealestatellc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Dwellsy's company page says Laurel Real Estate Services LLC is managing 8 buildings and 74 active listings, including Park Place Apartments, 5522 Baum Blvd, Pittsburgh, PA, 17 active listings. Laurel's own site has no public vacancies page."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "47ac2163-284c-4542-989e-ea254193aa73",
+     "domain": "laurelrealestatellc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "Park Place Apartments",
+     "source_url": "https://dwellsy.com/company/502910/laurel-real-estate-services-llc",
+     "evidence": "Dwellsy lists properties for Laurel Real Estate Services LLC at 225 Blvd of the Allies Ste 100a, Pittsburgh, PA 15222, the same office as laurelrealestatellc.com, and shows Park Place Apartments at 5522 Baum Blvd with 17 active listings."
+    }
+   },
+   "allowed_numbers": [
+    "8",
+    "17",
+    "74",
+    "100",
+    "225",
+    "5522",
+    "15222"
+   ],
+   "body": ""
+  },
+  "35714ae2-fb37-4caf-a1c6-a99cde2ffb26": {
+   "record_id": "35714ae2-fb37-4caf-a1c6-a99cde2ffb26",
+   "account_id": "796e8bbf-be3b-4674-82dc-612bdbbb211d",
+   "first_name": "Kim",
+   "job_title": "Vice President of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "cmcapt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Arbor Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "796e8bbf-be3b-4674-82dc-612bdbbb211d",
+     "domain": "cmcapt.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The CMC properties page lists 16 communities with bed counts and rent ranges, including Arbor Apartments at 1-2 bedrooms, $900-$1,379. The Arbor floor-plan page describes the one-bedroom and two-bedroom townhome plans but does not name a vacant unit."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "796e8bbf-be3b-4674-82dc-612bdbbb211d",
+     "domain": "cmcapt.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 1-bed at Arbor Apartments",
+     "source_url": "https://www.cmcapt.com/properties/",
+     "evidence": "cmcapt.com/properties lists Arbor Apartments, 2411 SW 35th Place, Gainesville, FL 32608, as 1-2 bed from $900 to $1,379. The Arbor site says it is professionally managed by Contemporary Management Concepts LLLP. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "16",
+    "35",
+    "379",
+    "900",
+    "2411",
+    "32608"
+   ],
+   "body": ""
+  },
+  "b5259362-a1a5-4cfe-9584-cc86c6deba42": {
+   "record_id": "b5259362-a1a5-4cfe-9584-cc86c6deba42",
+   "account_id": "d580943f-4463-4e9f-8732-c2c85bfe58e3",
+   "first_name": "Nyssa",
+   "job_title": "Vice President of Centralized Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "hillpointe.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Pointe Grand Plant City",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "d580943f-4463-4e9f-8732-c2c85bfe58e3",
+     "domain": "hillpointe.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; pointegrand.com's Plant City page says modern two-bedroom apartments are open now and now leasing, 2 bedrooms, 2 bathrooms, 1,170 square feet. The contact page lists the community at 3021 Bush Row Loop, Plant City, FL 33566. hillpointe.com/communities lists Pointe Grand communities as the firm's portfolio."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "d580943f-4463-4e9f-8732-c2c85bfe58e3",
+     "domain": "hillpointe.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 2-bed at Pointe Grand Plant City",
+     "source_url": "https://pointegrand.com/apartment-rentals/fl/tampa/plant-city/pg-plant-city/",
+     "evidence": "Hillpointe's communities are the Pointe Grand brand. The Pointe Grand Plant City page says 2-bedroom, 2-bath, 1,170-square-foot apartments are now leasing, and the contact page gives 3021 Bush Row Loop, Plant City, FL 33566. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "170",
+    "3021",
+    "33566"
+   ],
+   "body": ""
+  },
+  "c411657d-ba89-4421-885f-50e80461fc5f": {
+   "record_id": "c411657d-ba89-4421-885f-50e80461fc5f",
+   "account_id": "06a00167-3a69-44db-b3e9-f4677fac8950",
+   "first_name": "Karen",
+   "job_title": "Vice President, Management Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "yarco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at John Calvin Manor",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "06a00167-3a69-44db-b3e9-f4677fac8950",
+     "domain": "yarco.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; liveatjohncalvinmanor.com shows the studio (300 sq ft, up to $1,125) and the one-bedroom (450 sq ft, up to $1,350) each with 'Only 1 Vacant Apartment Left!' The page address is 310 Northwest Murray Road, Lee's Summit, MO 64081. yarco.com/search returned no results without JavaScript."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "06a00167-3a69-44db-b3e9-f4677fac8950",
+     "domain": "yarco.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the studio at John Calvin Manor",
+     "source_url": "https://www.liveatjohncalvinmanor.com/",
+     "evidence": "The John Calvin Manor page says it is a member of the Yarco family of apartment communities and flags the studio floor plan as having only 1 vacant apartment left. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "125",
+    "300",
+    "310",
+    "350",
+    "450",
+    "64081"
+   ],
+   "body": ""
+  },
+  "0e810230-deee-4aee-a1d1-646fe4854a5a": {
+   "record_id": "0e810230-deee-4aee-a1d1-646fe4854a5a",
+   "account_id": "1d70ccde-51f1-4a6d-bff2-8cf1124154fc",
+   "first_name": "Susan",
+   "job_title": "VP of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "anterra.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "apartment 0632 at Fountains of Denton",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1d70ccde-51f1-4a6d-bff2-8cf1124154fc",
+     "domain": "anterra.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Fountains of Denton available-units page lists apartment 0632 under floor plan A1, 1 bedroom, 1 bathroom, up to 776 square feet, date available 7/3/2026, starting at $1,099. anterra.com lists the community under Denton. The properties index groups about 45 communities."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1d70ccde-51f1-4a6d-bff2-8cf1124154fc",
+     "domain": "anterra.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "apartment 0632 at Fountains of Denton",
+     "source_url": "https://fountainsofdenton.anterra.com/availableunits",
+     "evidence": "anterra.com/properties lists Fountains of Denton, and the community site is fountainsofdenton.anterra.com. That available-units page shows apartment 0632, floor plan A1, 1 bedroom. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "7",
+    "45",
+    "099",
+    "776",
+    "0632",
+    "2026"
+   ],
+   "body": ""
+  },
+  "7a69cf58-adac-4c7c-ac6d-edeb9d2fd4e1": {
+   "record_id": "7a69cf58-adac-4c7c-ac6d-edeb9d2fd4e1",
+   "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+   "first_name": "Jenn",
+   "job_title": "VP of Sales Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "ocfrealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2139 Montrose St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+     "domain": "ocfrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Zillow price history for 2139 Montrose St, Philadelphia, PA 19146 shows the latest Listed for rent on 2026-08-12, which is 68 days before 2026-10-19. Older live OCF homes were 70 days or more (2137 Cross St listed 2026-08-10; 5002 Chestnut St 2026-07-14; 1441 S Bouvier St 2026-07-08; 2231 S Clarion St 2026-07-02)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+     "domain": "ocfrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "2139 Montrose St",
+     "source_url": "https://www.zillow.com/homes/2139-Montrose-St-Philadelphia,-PA-19146_rb/",
+     "evidence": "On ocf.appfolio.com and OCF Realty's ShowMojo today at $2,695. Zillow's rental copy matches the ShowMojo listing, and Bright MLS #PAPH2659236 is the source of the price history. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+     "domain": "ocfrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_days",
+     "value": "68",
+     "source_url": "https://www.zillow.com/homes/2139-Montrose-St-Philadelphia,-PA-19146_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-19 minus listed 2026-08-12"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "02",
+    "07",
+    "08",
+    "10",
+    "12",
+    "14",
+    "19",
+    "68",
+    "70",
+    "695",
+    "1441",
+    "2026",
+    "2137",
+    "2139",
+    "2231",
+    "5002",
+    "19146",
+    "2659236"
+   ],
+   "body": ""
+  },
+  "875d7acd-224a-4979-b672-a774f4a1e7b1": {
+   "record_id": "875d7acd-224a-4979-b672-a774f4a1e7b1",
+   "account_id": "e8b14d57-fc7f-4dd3-85de-26e47336b2c3",
+   "first_name": "Natalie",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "parakeetcommunities.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "155 Robarts Rd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "e8b14d57-fc7f-4dd3-85de-26e47336b2c3",
+     "domain": "parakeetcommunities.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The for-rent filter on parakeetcommunities.com returned 9 results. 155 Robarts Rd is a rental only, $1,550/mo. Zillow's page for 155 Robarts Rd, Brunswick, GA 31520 is an off-market house record with no Listed for rent row, so no day count was used. Homes marked both for sale and for rent were skipped."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "e8b14d57-fc7f-4dd3-85de-26e47336b2c3",
+     "domain": "parakeetcommunities.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "155 Robarts Rd",
+     "source_url": "https://parakeetcommunities.com/search-results/?_status=for-rent",
+     "evidence": "Parakeet's for-rent search lists 155 Robarts Rd, Brunswick, GA 31520 at $1,550 a month, 2 beds, 1 bath, marked For Rent and not also for sale. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "9",
+    "155",
+    "550",
+    "31520"
+   ],
+   "body": ""
+  },
+  "c6108aed-6361-4c27-b9ad-b50fba1b1b74": {
+   "record_id": "c6108aed-6361-4c27-b9ad-b50fba1b1b74",
+   "account_id": "66190b55-bcf6-4506-9020-c756daf0b915",
+   "first_name": "Shannon",
+   "job_title": "DIRECTOR OF OPERATIONS",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "fairfieldmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 432 at Belmere Luxury Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "66190b55-bcf6-4506-9020-c756daf0b915",
+     "domain": "fairfieldmanagement.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Belmere page, fetched today, includes the special: unit 432, a spacious 2-bedroom, is now available starting at $1,265. The matching floor plan is 1,087 square feet at $1,395-$1,545, labeled The Pelican. The locations index at fairfieldmanagement.com/locations is a map, so other communities were not counted."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "66190b55-bcf6-4506-9020-c756daf0b915",
+     "domain": "fairfieldmanagement.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "unit 432 at Belmere Luxury Apartments",
+     "source_url": "https://www.belmereluxuryapartments.com/",
+     "evidence": "Belmere's site lists contact email Belmere@fairfieldmanagement.com and address 100 Belmere Luxury Ct, Houma, LA 70360. Fairfield's homepage links to Belmere. The page special says unit 432, a 2-bedroom, is now available. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "087",
+    "100",
+    "265",
+    "395",
+    "432",
+    "545",
+    "70360"
+   ],
+   "body": ""
+  },
+  "5af13b10-d7a3-4eaf-8def-0a1bc8dafbf1": {
+   "record_id": "5af13b10-d7a3-4eaf-8def-0a1bc8dafbf1",
+   "account_id": "be37c6fe-40dd-4b8e-8569-9614deca7510",
+   "first_name": "Jeffrey",
+   "job_title": "Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "bricklanedc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "4123 Bonaparte Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "be37c6fe-40dd-4b8e-8569-9614deca7510",
+     "domain": "bricklanedc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; AppFolio shows 7 units at 1645 North Calhoun St, Baltimore (Frederick Douglass) and the house at 4123 Bonaparte Drive. Zillow URLs for both addresses resolved to the wrong city, so there is no listed-for-rent date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "be37c6fe-40dd-4b8e-8569-9614deca7510",
+     "domain": "bricklanedc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "4123 Bonaparte Drive",
+     "source_url": "https://bricklanellc.appfolio.com/listings/detail/eeb1ba07-441d-4766-973d-d6216644a88f",
+     "evidence": "On Brick Lane PM LLC's AppFolio today (3 bed, $1,220). The same feed lists Frederick Douglass at 1645 North Calhoun St, which bricklanedc.com owns and contacts at frederickdouglass@bricklanedc.com. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "7",
+    "220",
+    "1645",
+    "4123"
+   ],
+   "body": ""
+  },
+  "df4be807-771e-40ef-a142-4ea257488cd9": {
+   "record_id": "df4be807-771e-40ef-a142-4ea257488cd9",
+   "account_id": "06a00167-3a69-44db-b3e9-f4677fac8950",
+   "first_name": "Fred",
+   "job_title": "Chief Financial Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "yarco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the studio at John Calvin Manor",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "06a00167-3a69-44db-b3e9-f4677fac8950",
+     "domain": "yarco.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; liveatjohncalvinmanor.com shows the studio (300 sq ft, up to $1,125) and the one-bedroom (450 sq ft, up to $1,350) each with 'Only 1 Vacant Apartment Left!' The page address is 310 Northwest Murray Road, Lee's Summit, MO 64081. yarco.com/search returned no results without JavaScript."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "06a00167-3a69-44db-b3e9-f4677fac8950",
+     "domain": "yarco.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the studio at John Calvin Manor",
+     "source_url": "https://www.liveatjohncalvinmanor.com/",
+     "evidence": "The John Calvin Manor page says it is a member of the Yarco family of apartment communities and flags the studio floor plan as having only 1 vacant apartment left. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "125",
+    "300",
+    "310",
+    "350",
+    "450",
+    "64081"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "5e7c742f-c23e-4b23-847f-0e12c1e53a12",
+    "09fb565a-6b43-4fea-8dbf-831737f44fbd",
+    "2c1b42c5-a4e8-40d4-bd01-587b1d559d58",
+    "36e4357b-94fa-48b3-83e5-afae279d7d62",
+    "09523d85-8742-404d-90c3-bee435e40efa",
+    "1d452110-f7a4-47b9-a27f-84c6d597237c",
+    "2194efe2-89cb-4b2c-8364-222275216322",
+    "45cd5bf7-a724-49ca-bcc1-bf0272dac761",
+    "1dbd6c0a-f720-4ab6-86ae-1ef7fb55cfac",
+    "67a8e5d2-cb73-4270-9810-c91fb5cb304e"
+   ],
+   [
+    "0a866557-dc54-4c52-9af8-6d0288cb055e",
+    "c35b2cb5-102c-4197-a99d-1e65efe8baf8",
+    "f0abc619-2a47-494f-b565-789d69a00f57",
+    "1942d797-4fb8-46e6-94ec-fe17066504fb",
+    "9e9e9d1d-777b-4add-8c48-dbaa8332039e",
+    "d5afa0a6-6469-493a-8809-005850bac82b",
+    "3ec42863-c4c6-4216-bb23-6520292d5af1",
+    "35714ae2-fb37-4caf-a1c6-a99cde2ffb26",
+    "b5259362-a1a5-4cfe-9584-cc86c6deba42",
+    "c411657d-ba89-4421-885f-50e80461fc5f"
+   ],
+   [
+    "0e810230-deee-4aee-a1d1-646fe4854a5a",
+    "7a69cf58-adac-4c7c-ac6d-edeb9d2fd4e1",
+    "875d7acd-224a-4979-b672-a774f4a1e7b1",
+    "c6108aed-6361-4c27-b9ad-b50fba1b1b74",
+    "5af13b10-d7a3-4eaf-8def-0a1bc8dafbf1",
+    "df4be807-771e-40ef-a142-4ea257488cd9"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "745b281a-ec99-40fb-b8e6-a7d6c0291e3e",
+   "reason": "openers:held",
+   "detail": "row 2 (coastalrealtyservices.com): pick is held"
+  },
+  {
+   "id": "7abf29ab-68ab-444b-a9f4-40c223530074",
+   "reason": "openers:held",
+   "detail": "row 3 (truedoorpm.com): pick is held"
+  },
+  {
+   "id": "0b640670-90d1-4291-894d-0b8d11a902dd",
+   "reason": "openers:not_sales",
+   "detail": "row 5 (truedoorpm.com): lane content"
+  },
+  {
+   "id": "2ed8415e-5a3c-4e10-ac04-470e38c1e48b",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (xl-rpm.com): lane content"
+  },
+  {
+   "id": "76ddbfff-8c64-4b45-98f7-57a8f8b000a8",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (twobliving.com): lane content"
+  },
+  {
+   "id": "1463eced-9419-418b-9082-aa5787a1e4ed",
+   "reason": "openers:not_sales",
+   "detail": "row 11 (cmcapt.com): lane content"
+  },
+  {
+   "id": "5b3892c3-a912-46df-91a0-6f72d182b5a9",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (ogdenre.com): lane content"
+  },
+  {
+   "id": "aceb386b-532d-49e8-bfcd-a51488677b1a",
+   "reason": "openers:not_sales",
+   "detail": "row 19 (truedoorpm.com): lane content"
+  },
+  {
+   "id": "e3b65d06-1061-4e00-9016-87a98d495d58",
+   "reason": "openers:not_sales",
+   "detail": "row 20 (coastalrealtyservices.com): lane content"
+  },
+  {
+   "id": "dbb01530-e92b-4ee0-9c8b-c3be18fed331",
+   "reason": "openers:no_email",
+   "detail": "row 21 (fairfieldmanagement.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "54f9679b-a37e-41a1-9a04-345bf0f33d66",
+   "reason": "openers:not_sales",
+   "detail": "row 22 (cmcapt.com): lane content"
+  },
+  {
+   "id": "e1ce39f8-8144-48b3-a8d7-2bbeb0b261e1",
+   "reason": "openers:held",
+   "detail": "row 24 (anterra.com): pick is held"
+  },
+  {
+   "id": "85870836-a52c-41e8-9a48-c1911967cce4",
+   "reason": "openers:held",
+   "detail": "row 26 (mdatkinson.com): pick is held"
+  },
+  {
+   "id": "96a2f545-d2bf-450a-8b99-d66b53cd9369",
+   "reason": "openers:not_sales",
+   "detail": "row 27 (xl-rpm.com): lane content"
+  },
+  {
+   "id": "8ac87865-6bf3-42a8-8286-eb16526aec21",
+   "reason": "openers:held",
+   "detail": "row 29 (helloaya.com): pick is held"
+  },
+  {
+   "id": "8d354b5b-8120-45ce-96aa-a42fb0fc9e7a",
+   "reason": "openers:held",
+   "detail": "row 30 (reedermgt.com): pick is held"
+  },
+  {
+   "id": "e39bd6ac-6461-4760-804a-097caf0dc9fa",
+   "reason": "openers:not_sales",
+   "detail": "row 37 (helloaya.com): lane content"
+  },
+  {
+   "id": "7af0be46-29f1-42ff-8006-8301d3c38725",
+   "reason": "openers:not_sales",
+   "detail": "row 40 (twobliving.com): lane content"
+  },
+  {
+   "id": "230950bd-9f13-4452-b576-e1ce72060ef6",
+   "reason": "openers:held",
+   "detail": "row 41 (ogdenre.com): pick is held"
+  },
+  {
+   "id": "6d6b9453-73b0-40ce-a938-ed5a525c788f",
+   "reason": "openers:held",
+   "detail": "row 42 (xl-rpm.com): pick is held"
+  },
+  {
+   "id": "d70d95d1-2f0d-4582-9d55-17f59c74f6eb",
+   "reason": "openers:held",
+   "detail": "row 46 (flaummgt.com): pick is held"
+  },
+  {
+   "id": "f6a2f90b-79ff-4cd5-aa3c-d7f2d195c0b4",
+   "reason": "openers:held",
+   "detail": "row 47 (hillpointe.com): pick is held"
+  },
+  {
+   "id": "c0d9edcf-18b2-4fbd-b75d-af16779260db",
+   "reason": "openers:not_sales",
+   "detail": "row 49 (cgpinc.com): lane content"
+  }
+ ]
+}
