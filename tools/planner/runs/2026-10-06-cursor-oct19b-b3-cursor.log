@@ -293,3 +293,17 @@ accounts by size: 11-50 1
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:09:43Z]
+[commit: committed and pushed to main]   [2026-10-19T18:09:43Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-listings-facts.json --people tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-plan.json --label cursor-oct19b-b3-openers   [2026-10-19T18:09:43Z]
+run 2026-10-19-cursor-oct19b-b3-openers
+0 prompts written: every person stopped (see ledger)
+openers  arrived 0  passed 0  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b3-openers-openers-prepare.json
+[exit 1]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-research-emailable.json   [2026-10-19T18:09:43Z]
+hookable: 0 of 0 -> tools/planner/runs/2026-10-06-cursor-oct19b-b3-final-research-emailable.json 
+[exit 0]
