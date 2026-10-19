@@ -629,3 +629,11 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research ingest identify /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b2-hooks/responses/identify-01.json /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b2-hooks/responses/identify-02.json --run 2026-10-19-cursor-oct19a-b2-hooks   [2026-10-19T15:37:19Z]
+identify  arrived 8  passed 8  stopped 0  BALANCED
+tier  arrived 8  passed 8  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare write --run 2026-10-19-cursor-oct19a-b2-hooks   [2026-10-19T15:37:20Z]
+/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b2-hooks/prompts/write-01.md
+exa: $0.11 total, $0.014/person (target $0.20), not adapted
+[exit 0]

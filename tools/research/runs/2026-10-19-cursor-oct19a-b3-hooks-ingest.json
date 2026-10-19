@@ -1,0 +1,80 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-19-cursor-oct19a-b3-hooks-ingest",
+ "label": "cursor-oct19a-b3-hooks-ingest",
+ "started": "2026-10-19T15:37:16Z",
+ "ended": "2026-10-19T15:37:16Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "identify",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "745b281a-ec99-40fb-b8e6-a7d6c0291e3e",
+     "reason": "identify:stale_title",
+     "detail": ""
+    },
+    {
+     "id": "85870836-a52c-41e8-9a48-c1911967cce4",
+     "reason": "identify:stale_title",
+     "detail": ""
+    },
+    {
+     "id": "8ac87865-6bf3-42a8-8286-eb16526aec21",
+     "reason": "identify:no_artifact",
+     "detail": ""
+    },
+    {
+     "id": "e1ce39f8-8144-48b3-a8d7-2bbeb0b261e1",
+     "reason": "identify:stale_title",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "tier",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "exa_searches": 20,
+  "exa_usd": 0.14,
+  "exa_usd_by_person": {
+   "745b281a-ec99-40fb-b8e6-a7d6c0291e3e": 0.014,
+   "7abf29ab-68ab-444b-a9f4-40c223530074": 0.014,
+   "e1ce39f8-8144-48b3-a8d7-2bbeb0b261e1": 0.014,
+   "85870836-a52c-41e8-9a48-c1911967cce4": 0.014,
+   "8ac87865-6bf3-42a8-8286-eb16526aec21": 0.014,
+   "8d354b5b-8120-45ce-96aa-a42fb0fc9e7a": 0.014,
+   "230950bd-9f13-4452-b576-e1ce72060ef6": 0.014,
+   "6d6b9453-73b0-40ce-a938-ed5a525c788f": 0.014,
+   "d70d95d1-2f0d-4582-9d55-17f59c74f6eb": 0.014,
+   "f6a2f90b-79ff-4cd5-aa3c-d7f2d195c0b4": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.014
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "identify": 0.0,
+   "tier": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "tiered": 10
+  },
+  "dig_list": []
+ }
+}
