@@ -1,0 +1,95 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "88de248a-d57f-4516-9cbc-b21888859219",
+      "domain": "pamtexas.com",
+      "name": "Professional Asset Management & Sales",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://pamtexas.com/listings/",
+      "category": "no_days",
+      "listing": {
+        "name": "709 Granite Ridge Drive",
+        "address_full": "709 Granite Ridge Drive, Fort Worth, TX 76179",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://pamtexas.com/listings/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The address is an Active Residential Lease on Professional Asset Management & Sales' listings archive, listed by Rebecca Tijerina at the firm's 682-558-8900 number."
+      },
+      "evidence": "pamtexas.com/listings shows 709 Granite Ridge Drive, Fort Worth, as an active residential lease at $1,995. Zillow did not return a rental page for this address or for 721 Lindenwood Drive and 1340 Gayle Street, the other active leases on that archive.",
+      "unknowns": "HAR.com showed about 19 days on HAR for Granite Ridge, under 30, so it was not used as a days figure. A 36-day HAR lease at 10409 Pleasant Mound Dr was not on the portion of the PAM archive that was read."
+    },
+    {
+      "account_id": "a6a2245f-6ba8-4b1e-a1fd-58dd85a4cd06",
+      "domain": "tkrmgmt.com",
+      "name": "TKR Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://tkr.tenantcloud.com/find",
+      "category": "none",
+      "listing": null,
+      "evidence": "tkrmgmt.com is TKR Property Management in Brooklyn (9920 4th Avenue) and points residents to a portal. Its TenantCloud find page rendered the firm name and no rental addresses.",
+      "unknowns": "A TenantCloud homepage result for Milwaukee rentals is a different firm and was not used. The Brooklyn find page is a JavaScript app and did not expose units."
+    },
+    {
+      "account_id": "b340b828-35ca-4b4a-af49-fb4332dc95c5",
+      "domain": "whab.com",
+      "name": "Westside Habitats",
+      "listing_model": "per-address",
+      "live_listings": 183,
+      "feed_url": "https://westsidehabitats.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "123 California Ave #310",
+        "address_full": "123 California Ave #310, Santa Monica, CA 90403",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://westsidehabitats.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The unit is on Westside Habitats' AppFolio listings. whab.com redirects to westsidehabitats.com, which links that AppFolio apply page."
+      },
+      "evidence": "Westside Habitats' AppFolio feed lists 123 California Ave #310, Santa Monica, CA 90403, a 1-bed available 10/22/2026, among 183 unit addresses.",
+      "unknowns": "No Zillow listed-for-rent date was pulled for these units, so days are unknown. A future available date means this unit is likely newer than others that were not dated."
+    },
+    {
+      "account_id": "c928eff0-6f09-4f27-8fa1-71dc8b7ff23b",
+      "domain": "vesteco.com",
+      "name": "Vesteco Real Estate Management Services, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 6,
+      "feed_url": "https://www.vesteco.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Grand Oaks",
+        "address_full": "8450 Standish Bend Dr, Tampa, FL 33615",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zumper.com/apartment-buildings/p97922/grand-oaks-town-n-county-park-tampa-fl",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Zumper lists Vesteco Real Estate as manager, and Grand Oaks is on Vesteco's own homepage at vesteco.com."
+      },
+      "evidence": "Zumper, updated 9 hours ago, shows Grand Oaks with a 1-bed (684 sq ft, $1,198-$1,298) and 3 units available, managed by Vesteco Real Estate. Vesteco's homepage lists Grand Oaks at 8450 Standish Bend Dr.",
+      "unknowns": "No listed date. Vesteco's properties widget did not render unit-level availability; other communities were not counted."
+    },
+    {
+      "account_id": "d04ff558-ab2f-4043-9a0a-4a476acda296",
+      "domain": "pristinepm.com",
+      "name": "Pristine Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.pristinepm.com/miami-homes-for-rent",
+      "category": "none",
+      "listing": null,
+      "evidence": "Pristine Property Management's Miami homes-for-rent page says No Listings Found. The Rentvine listings URL returned an empty shell.",
+      "unknowns": "Checked pristinepm.com/miami-homes-for-rent and pristinepm.rentvine.com/listings."
+    }
+  ]
+}

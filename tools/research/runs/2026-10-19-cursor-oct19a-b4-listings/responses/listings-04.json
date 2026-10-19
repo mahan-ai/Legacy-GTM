@@ -1,0 +1,61 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "d5997b86-9b20-49a5-8667-b92773bd0efe",
+      "domain": "nrsrentals.com",
+      "name": "NRS Rental Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://nrsrentals.com/il/",
+      "category": "none",
+      "listing": null,
+      "evidence": "NRS's Illinois listings page says to view real-time availability, but the Aptly embed at portal.getaptly.com did not return any property addresses.",
+      "unknowns": "The for-rent page only links out to Illinois, Florida, North Dakota, and Alabama availability. No address loaded from those embeds."
+    },
+    {
+      "account_id": "eb7bc7fa-01ba-4a92-b788-643f2bc68f66",
+      "domain": "vintagerealestate.net",
+      "name": "Vintage Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 21,
+      "feed_url": "https://www.tampabaypropertymanagement.net/tampa-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "5202 Sunridge Palms Dr",
+        "address_full": "5202 Sunridge Palms Dr, Tampa, FL 33617",
+        "days": 53,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-27",
+        "source_url": "https://www.zillow.com/homes/5202-Sunridge-Palms-Dr-Tampa,-FL-33617_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The address is on Vintage Real Estate's homes-for-rent feed. vintagerealestate.net redirects to tampabaypropertymanagement.net, whose page title is Vintage Real Estate."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 5202 Sunridge Palms Dr, Tampa, FL 33617 is 8/27/2026, 53 days before 2026-10-19. The city matches. 254 Castlekeeper Pl (8/8/2026, 72 days) and 720 Newton Ave (8/8/2026, 72 days) are past 70 days and were not used.",
+      "unknowns": "Not every card on the 21-listing feed was dated. 851 Creekway Ct was listed 8/31/2026 (49 days)."
+    },
+    {
+      "account_id": "811cd88d-3a81-424e-8b3e-81f31aed4198",
+      "domain": "expressrpm.com",
+      "name": "Real Property Management Express",
+      "listing_model": "per-address",
+      "live_listings": 300,
+      "feed_url": "https://rpmsd001.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "5414 S Dubuque Ave",
+        "address_full": "5414 S Dubuque Ave, Sioux Falls, SD 57108",
+        "days": 66,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/5414-S-Dubuque-Ave-Sioux-Falls,-SD-57108_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Zillow says the home is professionally leased and managed by Real Property Management Express, and the address is on rpmsd001.appfolio.com, which expressrpm.com's rentals page uses."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 5414 S Dubuque Ave, Sioux Falls, SD 57108 is 8/14/2026, 66 days before 2026-10-19. The city matches and the address is Available Now on the Express AppFolio feed. 4319 W Shipton St was listed 9/22/2026 (27 days).",
+      "unknowns": "The AppFolio feed has about 300 addresses. Only a handful of house-style listings were dated, so an older listing under 70 days could remain undated."
+    }
+  ]
+}
