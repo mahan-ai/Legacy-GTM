@@ -40,3 +40,130 @@ run report: /workspace/tools/ingest/runs/2026-10-19-sweep-completed.json
 [exit 0]
 
 $ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct19a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-19T13:41:29Z]
+fresh ranked: 51-250 52, 11-50 151; pre-checking 119
+fresh pool before this pick (uncapped): In-ICP 1653, never picked 203 (51-250 52, 11-50 151)
+batch_log: 62 rows (57 batches, 11 days) written to Batches!A1:Y63
+batch_log: Daily: 19 days; totals People contacted 1810, Emails sent 1731, Accounts used 1181, Accounts selected 1172, People found 8811, Contacted at searched accounts 1678, New conversations 9; reached to date 942, In-ICP 1667, never picked 214; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M20 + Daily!O1:O2
+account  arrived 119  passed 118  stopped 1  BALANCED
+identity  arrived 118  passed 117  stopped 1  BALANCED
+icp  arrived 117  passed 98  stopped 19  BALANCED
+-- account stopped, by reason --
+  account:no_domain  (1)  acct:215-management-inc.ueniweb.com
+-- identity stopped, by reason --
+  identity:homepage_unread  (1)  acct:cgcrents.net
+-- icp stopped, by reason --
+  icp:out_not_pm  (5)  acct:communitycorp.org, acct:rawlsrealty.com, acct:columbiahousingsc.org, acct:altoonahousing.org, acct:lingerfeltcommonwealth.com
+  icp:out_str  (3)  acct:royalshell.com, acct:ilovevacations.com, acct:padsplit.com
+  icp:out_commercial  (10)  acct:apgcre.com, acct:sperrycga.com, acct:farbman.com, acct:alopg.com, acct:hudsonpeters.com
+  icp:out_hoa  (1)  acct:merlotmgmt.com
+[identity] names: {'keep': 71, 'write': 46, 'retry': 1}; linkedin: {'keep': 117, 'write': 1}
+[identity] name  resicap.com: None -> 'RESICAP' (og_site_name)
+[identity] name  33realty.com: None -> '33 Realty' (title)
+[identity] name  doorstead.com: None -> 'Doorstead' (og_site_name)
+[identity] name  apgcre.com: None -> 'APG Companies' (og_site_name)
+[identity] name  bettinaequities.com: None -> 'Bettina Equities' (og_site_name)
+[identity] name  perryreid.com: None -> 'Perry Reid Properties' (title)
+[identity] name  haverkamp-properties.com: None -> 'Haverkamp Properties' (title)
+[identity] name  twobliving.com: '2B Living Property Management' -> '2B Living' (og_site_name)
+[identity] name  hillpointe.com: None -> 'Hillpointe' (og_site_name)
+[identity] name  propadvantage.com: None -> 'Property Advantage' (og_site_name)
+[identity] name  gofivestarpm.com: None -> 'Five Star Property Management' (title)
+[identity] name  altairre.com: None -> 'Altair Real Estate Services' (og_site_name)
+[identity] name  propertyss.com: None -> 'Property Solutions & Services, Inc.' (og_site_name)
+[identity] name  cresten.com: None -> 'Cresten Communities' (title)
+[identity] name  merlotmgmt.com: None -> 'Merlot Management' (og_site_name)
+[identity] name  utahrentals.com: None -> 'Salt Lake County Property Management and Property Managers, Utah' (title)
+[identity] name  fingermanagement.com: None -> 'Finger Management' (title)
+[identity] name  optivogroup.net: None -> 'Optivo Group' (og_site_name)
+[identity] name  falconco.com: None -> 'Falcon Property Company' (title)
+[identity] name  alopg.com: None -> 'ALO Property Group' (json_ld)
+[identity] name  rentplum.com: None -> 'Plum Property Management' (json_ld)
+[identity] name  tdipropertiesinc.com: None -> 'TDI Properties' (title)
+[identity] name  columbiahousingsc.org: None -> 'Columbia Housing' (json_ld)
+[identity] name  hudsonpeters.com: None -> 'Hudson Peters' (og_site_name)
+[identity] name  ventanaps.com: None -> 'Ventana' (title)
+[identity] name  keyrenter.com: None -> 'Keyrenter' (og_site_name)
+[identity] name  relocationrealtyinc.com: None -> 'Relocation Realty Inc.' (json_ld)
+[identity] name  ucrproperties.com: None -> 'NAI UCR Properties' (og_site_name)
+[identity] name  sdkapartments.com: None -> 'SDK Apartments' (title)
+[identity] name  rentlife.com: None -> 'RentLife' (title)
+[identity] name  reedyandcompany.com: None -> 'Reedy & Company Realtors' (og_site_name)
+[identity] name  trillium-pm.com: None -> 'Trillium Prop. Mgmt.' (og_site_name)
+[identity] name  jsmliving.com: None -> 'JSM Living' (title)
+[identity] name  lmcap.com: None -> 'LMC' (og_site_name)
+[identity] name  laurelrealestatellc.com: None -> 'Laurel Real Estate' (title)
+[identity] name  vvco.com: None -> 'Van Vlissingen and Co.' (og_site_name)
+[identity] name  helloaya.com: None -> 'Aya' (og_site_name)
+[identity] name  falkenberg-gilliam.com: None -> 'Falkenberg Gilliam & Associates' (og_site_name)
+[identity] name  xl-rpm.com: None -> 'NYC Property Management Company XL-RPM' (og_site_name)
+[identity] name  altoonahousing.org: None -> 'Altoona Housing Authority' (og_site_name)
+[identity] name  parakeetcommunities.com: None -> 'Parakeet Communities' (og_site_name)
+[identity] name  andersoncommercialgroup.com: None -> 'Anderson Commercial Group' (title)
+[identity] name  truedoorpm.com: None -> 'TrueDoor Property Management' (og_site_name)
+[identity] name  coastalrealtyservices.com: None -> 'Coastal Realty Services' (og_site_name)
+[identity] name  ocfrealty.com: None -> 'OCF Realty' (og_site_name)
+[identity] name  expressrpm.com: None -> 'Real Property Management Express' (json_ld)
+[identity] linkedin  reedyandcompany.com: none -> https://www.linkedin.com/company/reedy-and-company
+[identity] retry  cgcrents.net: homepage not read (403); attio name shares no word with 'cgcrents'; searched again later, not binned (try 1 of 3)
+[identity] icp: {'in_icp': 77, 'out_not_pm': 5, 'unclear': 6, 'out_str': 3, 'out_commercial': 10, 'out_hoa': 1} asked 102, not asked {'no text': 13, 'icp_status set': 2}; $0.0217 of $0.50
+[identity] icp  communitycorp.org: out_not_pm "A Santa Monica-based nonprofit organization, Community Corporation of Santa Monica develops, restores, and manages affordable housing for low- and moderate-income individuals and families."
+[identity] icp  rawlsrealty.com: out_not_pm "With over 60 agents, we are ready to serve you and your family in finding your new home!"
+[identity] icp  royalshell.com: out_str "largest vacation rental company in Southwest Florida"
+[identity] icp  apgcre.com: out_commercial "APG - Raleigh Commercial Real Estate, Industrial, Office Brokers"
+[identity] icp  ilovevacations.com: out_str "help you find the most luxurious vacation rentals around the world!"
+[identity] icp  padsplit.com: out_str "Weekly, affordable rooms for rent,"
+[identity] icp  sperrycga.com: out_commercial "Commercial Real Estate Brokerage & Advisors | SPERRY"
+[identity] icp  farbman.com: out_commercial "private third-party commercial property management companies"
+[identity] icp  merlotmgmt.com: out_hoa "We view management as a partnership between the board and the manager and maintain constant communication with the members on all matters."
+[identity] icp  alopg.com: out_commercial "full-spectrum commercial real estate services"
+[identity] icp  columbiahousingsc.org: out_not_pm "The Columbia Housing Authority provides affordable housing and workforce housing for low to moderate income families and veterans in Columbia, SC, and Cayce, SC."
+[identity] icp  hudsonpeters.com: out_commercial "Hudson Peters Commercial is a different kind of real estate firm."
+[identity] icp  am-property.net: out_commercial "It currently operates approximately 2+ million square feet of office space in Manhattan, New Jersey, and Connecticut."
+[identity] icp  lmcap.com: out_commercial "leasing, sales and management of office, medical, industrial and retail properties"
+[identity] icp  vvco.com: out_commercial "Chicagoland's oldest commercial real estate firm."
+[identity] icp  altoonahousing.org: out_not_pm "Altoona Housing Authority"
+[identity] icp  andersoncommercialgroup.com: out_commercial "specializes in asset, facility, and property management for office, retail, and industrial properties."
+[identity] icp  iqonhospitality.com: out_commercial "HOTEL PROPERTY MANAGEMENT & SOLUTIONS"
+[identity] icp  lingerfeltcommonwealth.com: out_not_pm "Nexcess"
+[identity] /workspace/tools/finder/runs/2026-10-19-cursor-oct19a-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   118 accounts, 99 written: 46 company names, 1 company LinkedIn pages, 0 binned (icp_status Unreachable), 96 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                 19  identity:nothing_to_write
+             icp_set         d9fd0b15-4421-478d-8ca3-ef1c341caf16 icp_status - -> In ICP (in_icp)
+             name            782a33fd-d7d6-4513-8d93-c1026785aeaa resicap.com -> RESICAP
+             icp_set         782a33fd-d7d6-4513-8d93-c1026785aeaa icp_status - -> In ICP (in_icp)
+             icp_set         8b466eec-5a01-4aca-95d9-5cff49c5c17a icp_status - -> In ICP (in_icp)
+             icp_set         b5fb26eb-98b5-4962-924b-2044b8815780 icp_status - -> In ICP (in_icp)
+             icp_set         2c8a2101-e665-452d-8610-6282edfe5576 icp_status - -> Out - Not PM (out_not_pm)
+             icp_set         42ea627b-9727-4860-929a-4045639383c2 icp_status - -> In ICP (in_icp)
+             name            5ca306f9-5db8-47b4-b53b-c4a15baf167b 33realty.com -> 33 Realty
+             icp_set         afdc93d6-c6c9-4341-912f-c88d7c417b1e icp_status - -> Out - Not PM (out_not_pm)
+             icp_set         c271af6c-8e90-4fb8-bf71-5a6fe9bb47cd icp_status - -> In ICP (in_icp)
+             icp_set         3ab9ce7f-3d72-484e-ac4c-256d7c5d8415 icp_status - -> In ICP (in_icp)
+             name            9230ddcd-8d70-4126-a31b-0f99f0008d8e doorstead.com -> Doorstead
+             icp_set         9230ddcd-8d70-4126-a31b-0f99f0008d8e icp_status - -> In ICP (in_icp)
+             icp_set         c5b7416a-a10e-4e2a-8138-442a5fe4a768 icp_status - -> Out - STR (out_str)
+             icp_set         ffb55e64-89fa-43a6-8210-06e15b2843ca icp_status - -> In ICP (in_icp)
+             icp_set         a16722cd-7d10-42a9-9147-03768947734f icp_status - -> In ICP (in_icp)
+             icp_set         defddb9e-fb2c-45b7-bf11-0d7d05387314 icp_status - -> In ICP (in_icp)
+             name            e0acd622-6c9b-4764-87ba-1b849ec2ac33 apgcre.com -> APG Companies
+             icp_set         e0acd622-6c9b-4764-87ba-1b849ec2ac33 icp_status - -> Out - Commercial (out_commercial)
+             icp_set         fbb687cd-1227-48a6-8609-0cf0ccca86bb icp_status - -> In ICP (in_icp)
+             ... 123 more in the run report
+
+run report: /workspace/tools/ingest/runs/2026-10-19-cursor-oct19a-precheck.json
+ledger: balanced — 118 accounts in, 19 stopped with a reason
+passing pre-check: 51-250 43, 11-50 56
+b1: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct19a-b1-cohort.txt
+b2: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct19a-b2-cohort.txt
+b3: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct19a-b3-cohort.txt
+b4: 24 accounts (7 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct19a-b4-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct19a-find.txt
+pool after this pick: In-ICP 1653, never picked 104 (51-250 9, 11-50 95) -> tools/planner/runs/2026-10-19-cursor-oct19a-pool.json
+git: pick files committed and pushed to main (10 files)
+batch_log: 62 rows (57 batches, 11 days) written to Batches!A1:Y63
+batch_log: Daily: 19 days; totals People contacted 1810, Emails sent 1731, Accounts used 1280, Accounts selected 1172, People found 8811, Contacted at searched accounts 1678, New conversations 9; reached to date 942, In-ICP 1653, never picked 104; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M20 + Daily!O1:O2
+[exit 0]
