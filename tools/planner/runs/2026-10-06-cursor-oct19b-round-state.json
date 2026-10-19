@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-19T17:18:35Z",
- "updated": "2026-10-19T20:56:10Z",
+ "updated": "2026-10-19T20:57:15Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct19b-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct19b-b2-cursor-state.json",
@@ -598,7 +598,12 @@
    "error": "gate failed: every routed campaign active: no routed campaign; routing bounded to this batch: 0 people on the allowlist"
   }
  },
- "writeback": null,
+ "writeback": {
+  "status": "written",
+  "day": "2026-10-19",
+  "tail": "batch_log: 0 mismatch(es)\nverify 2026-10-19: OK\n2026-10-19 enrollments 155 {('Email', 'sales'): 72, ('Email', 'content'): 43, ('Email', 'podcast'): 17, ('Email', 'mentorship'): 13, ('Email', 'referral'): 1, ('LinkedIn', 'sales'): 7, ('LinkedIn', 'podcast'): 1, ('LinkedIn', 'mentorship'): 1}\nlane | E (month tab) | Attio\nContent | 43 | 43\nMentorship | 13 | 13\nPodcast | 17 | 17\nSales | 72 | 72\nContent LinkedIn | 0 | 0\nMentorship LinkedIn | 1 | 1\nPodcast LinkedIn | 1 | 1\nSales LinkedIn | 7 | 7",
+  "at": "2026-10-19T20:57:15Z"
+ },
  "updated_by": "cursor:b82483f8-4302-4c24-b318-9a2f7fbc6c1e",
  "batch_log": {
   "sig": [
