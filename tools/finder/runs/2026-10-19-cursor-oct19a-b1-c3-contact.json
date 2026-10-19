@@ -1,0 +1,569 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b1-c3-contact",
+ "label": "cursor-oct19a-b1-c3-contact",
+ "started": "2026-10-19T14:59:51Z",
+ "ended": "2026-10-19T15:01:08Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "f897d6ba-d090-43cc-a901-f3984be0054f",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "32cfc1b8-1f06-4548-bec0-81cfae8973b5",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "5eddd76c-0cc3-4d35-a986-d46f30a2442a",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "3eda9391-487d-4761-9cdb-485a7f947039",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "7a7b40ed-8c34-4033-9201-ff754b556f51",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.305
+  },
+  {
+   "name": "finders",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "f897d6ba-d090-43cc-a901-f3984be0054f",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "32cfc1b8-1f06-4548-bec0-81cfae8973b5",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "3eda9391-487d-4761-9cdb-485a7f947039",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "f897d6ba-d090-43cc-a901-f3984be0054f",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "32cfc1b8-1f06-4548-bec0-81cfae8973b5",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "5eddd76c-0cc3-4d35-a986-d46f30a2442a",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "3eda9391-487d-4761-9cdb-485a7f947039",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "7a7b40ed-8c34-4033-9201-ff754b556f51",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    }
+   ],
+   "seconds": 14.766
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "7a7b40ed-8c34-4033-9201-ff754b556f51",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 16.217
+  },
+  {
+   "name": "refind",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "7a7b40ed-8c34-4033-9201-ff754b556f51",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "7a7b40ed-8c34-4033-9201-ff754b556f51",
+     "reason": "finder:rejected_find",
+     "detail": "anymailfinder mluna@belmontmgt.net: the address vulnv just rejected"
+    }
+   ],
+   "seconds": 2.013
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "f897d6ba-d090-43cc-a901-f3984be0054f",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "32cfc1b8-1f06-4548-bec0-81cfae8973b5",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "3eda9391-487d-4761-9cdb-485a7f947039",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "5eddd76c-0cc3-4d35-a986-d46f30a2442a",
+     "reason": "contact:email_taken",
+     "detail": "rmoore@bayshoreprop.com is on 2335c78e-6db9-414b-a5f9-b58e65af7a9f"
+    },
+    {
+     "id": "7a7b40ed-8c34-4033-9201-ff754b556f51",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid and no later vendor had another"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.976
+  },
+  {
+   "name": "write",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.511
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0774,
+  "by_kind": {
+   "catch_all_probe": 0.02,
+   "verify": 0.0041,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0332,
+   "anymailfinder_find": 0.02
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 50.788,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 13.305,
+   "finders": 14.766,
+   "verify": 16.217,
+   "refind": 2.013,
+   "reverify": 0.0,
+   "outcome": 1.976,
+   "write": 2.511,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct19a-b1-c3-input.json",
+  "today": "2026-10-19",
+  "rows": [
+   {
+    "record_id": "f897d6ba-d090-43cc-a901-f3984be0054f",
+    "account_id": "a1422fad-8168-4742-9611-0d6fea8b2f9c",
+    "domain": "falconco.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "32cfc1b8-1f06-4548-bec0-81cfae8973b5",
+    "account_id": "f53b16ea-8672-4f64-803b-ee73a4ef5152",
+    "domain": "bayshoreprop.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "3eda9391-487d-4761-9cdb-485a7f947039",
+    "account_id": "b5fb26eb-98b5-4962-924b-2044b8815780",
+    "domain": "home365.co",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "5eddd76c-0cc3-4d35-a986-d46f30a2442a",
+    "account_id": "f53b16ea-8672-4f64-803b-ee73a4ef5152",
+    "domain": "bayshoreprop.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:email_taken",
+    "detail": "rmoore@bayshoreprop.com is on 2335c78e-6db9-414b-a5f9-b58e65af7a9f",
+    "email": "rmoore@bayshoreprop.com",
+    "email_source": "prospeo",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "7a7b40ed-8c34-4033-9201-ff754b556f51",
+    "account_id": "d9fd0b15-4421-478d-8ca3-ef1c341caf16",
+    "domain": "belmontmgt.net",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4091652"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid and no later vendor had another",
+    "email": "mluna@belmontmgt.net",
+    "email_source": "prospeo",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.0266,
+    "writes": {
+     "contact_checked_at": "2026-10-19",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected mluna@belmontmgt.net: the address vulnv just rejected"
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 4,
+   "invalid": 1,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "f897d6ba-d090-43cc-a901-f3984be0054f",
+   "32cfc1b8-1f06-4548-bec0-81cfae8973b5",
+   "3eda9391-487d-4761-9cdb-485a7f947039",
+   "5eddd76c-0cc3-4d35-a986-d46f30a2442a",
+   "7a7b40ed-8c34-4033-9201-ff754b556f51"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0774,
+   "by_kind": {
+    "catch_all_probe": 0.02,
+    "verify": 0.0041,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0332,
+    "anymailfinder_find": 0.02
+   }
+  },
+  "catch_all": {
+   "falconco.com": "No",
+   "bayshoreprop.com": "No",
+   "home365.co": "No",
+   "belmontmgt.net": "No"
+  },
+  "catch_all_control": {
+   "falconco.com": {
+    "addresses": [
+     "fvtrteuyywfy@falconco.com",
+     "kbuzenfnqlrg@falconco.com",
+     "xnecwtrkkmth@falconco.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "bayshoreprop.com": {
+    "addresses": [
+     "arsmandzhpjk@bayshoreprop.com",
+     "ujexxdqlokbf@bayshoreprop.com",
+     "dupnqbjeumyk@bayshoreprop.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "home365.co": {
+    "addresses": [
+     "adjpmnuprdsg@home365.co",
+     "wnybfbucylze@home365.co",
+     "xhrkfoewqfyt@home365.co"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "belmontmgt.net": {
+    "addresses": [
+     "zxwmtkfxnkuz@belmontmgt.net",
+     "bjzhsmckvwwg@belmontmgt.net",
+     "jwrpfyoegqva@belmontmgt.net"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "home365.co": "firstl",
+   "belmontmgt.net": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 5
+   },
+   "prospeo": {
+    "200 found": 2,
+    "200 not_found": 3
+   },
+   "anymailfinder": {
+    "200 found": 1,
+    "200 not_found": 3
+   }
+  },
+  "second_pass": {
+   "picks": 1,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

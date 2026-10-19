@@ -157,3 +157,31 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-19T14:58:34Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19a-b4-c2-input.json --label cursor-oct19a-b4-c2 --cap-usd 0.90 --apply   [2026-10-19T14:58:34Z]
+[contact] WARNING: findymail did not answer 7 lookup(s) (7 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 9  passed 8  stopped 1  BALANCED
+recheck  arrived 1  passed 0  stopped 1  BALANCED
+convention  arrived 8  passed 1  stopped 7  BALANCED
+finders  arrived 7  passed 3  stopped 4  BALANCED
+verify  arrived 4  passed 3  stopped 1  BALANCED
+refind  arrived 1  passed 0  stopped 1  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 8  passed 3  stopped 5  BALANCED
+write  arrived 9  passed 9  stopped 0  BALANCED
+queue  arrived 3  passed 3  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (1)  6ea7221b-d98d-4937-81b6-dfb7bc4f2982
+-- recheck stopped, by reason --
+  verify:invalid  (1)  3e942e01-2643-4c4c-a536-db4217743db6
+-- convention stopped, by reason --
+  convention:no_pattern  (4)  589d65b3-96e5-4840-a3e6-64a36a74e0b0, ad709a04-9238-404d-aa9e-cc5cf899a235, f95face3-a161-424c-a82f-4a7bf8b18a65, 3e942e01-2643-4c4c-a536-db4217743db6
+  convention:not_verified  (3)  622da421-a816-40b4-adf3-53d268857192, cc2f46ff-3439-4f78-8d22-3f2be317db36, d6dc4807-495b-40b6-80f6-130b94be0c18
+-- finders stopped, by reason --
+  finder:not_found  (4)  ad709a04-9238-404d-aa9e-cc5cf899a235, 3e942e01-2643-4c4c-a536-db4217743db6, 622da421-a816-40b4-adf3-53d268857192, cc2f46ff-3439-4f78-8d22-3f2be317db36
+-- verify stopped, by reason --
+  verify:invalid  (1)  d6dc4807-495b-40b6-80f6-130b94be0c18
+-- refind stopped, by reason --
+  finder:not_found  (1)  d6dc4807-495b-40b6-80f6-130b94be0c18
+-- outcome stopped, by reason --
+  contact:not_found  (4)  3e942e01-2643-4c4c-a536-db4217743db6, ad709a04-9238-404d-aa9e-cc5cf899a235, 622da421-a816-40b4-adf3-53d268857192, cc2f46ff-3439-4f78-8d22-3f2be317db36
+  contact:invalid  (1)  d6dc4807-495b-40b6-80f6-130b94be0c18
+[exit 0]

@@ -1,0 +1,831 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-c2-contact",
+ "label": "cursor-oct19a-b4-c2-contact",
+ "started": "2026-10-19T14:58:34Z",
+ "ended": "2026-10-19T15:01:06Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "6ea7221b-d98d-4937-81b6-dfb7bc4f2982",
+     "reason": "contact:short_last_name",
+     "detail": "last name 'B': no vendor can match it; not looked up, stamped so the slot is refilled"
+    }
+   ],
+   "flags": [
+    {
+     "id": "3e942e01-2643-4c4c-a536-db4217743db6",
+     "reason": "contact:pending_on_file",
+     "detail": "ms@sundance-rentals.com (Unknown)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "3e942e01-2643-4c4c-a536-db4217743db6",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "3e942e01-2643-4c4c-a536-db4217743db6",
+     "reason": "contact:recheck_fell_through",
+     "detail": "ms@sundance-rentals.com rejected; looked up instead"
+    }
+   ],
+   "seconds": 38.454
+  },
+  {
+   "name": "convention",
+   "arrived": 8,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "589d65b3-96e5-4840-a3e6-64a36a74e0b0",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "ad709a04-9238-404d-aa9e-cc5cf899a235",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "f95face3-a161-424c-a82f-4a7bf8b18a65",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "3e942e01-2643-4c4c-a536-db4217743db6",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "622da421-a816-40b4-adf3-53d268857192",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "cc2f46ff-3439-4f78-8d22-3f2be317db36",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "d6dc4807-495b-40b6-80f6-130b94be0c18",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 15.94
+  },
+  {
+   "name": "finders",
+   "arrived": 7,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "ad709a04-9238-404d-aa9e-cc5cf899a235",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "3e942e01-2643-4c4c-a536-db4217743db6",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "622da421-a816-40b4-adf3-53d268857192",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "cc2f46ff-3439-4f78-8d22-3f2be317db36",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "589d65b3-96e5-4840-a3e6-64a36a74e0b0",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "ad709a04-9238-404d-aa9e-cc5cf899a235",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "f95face3-a161-424c-a82f-4a7bf8b18a65",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "3e942e01-2643-4c4c-a536-db4217743db6",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "622da421-a816-40b4-adf3-53d268857192",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "cc2f46ff-3439-4f78-8d22-3f2be317db36",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "d6dc4807-495b-40b6-80f6-130b94be0c18",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "589d65b3-96e5-4840-a3e6-64a36a74e0b0",
+     "reason": "finder:off_domain",
+     "detail": ""
+    },
+    {
+     "id": "3e942e01-2643-4c4c-a536-db4217743db6",
+     "reason": "finder:rejected_find",
+     "detail": "prospeo ms@sundance-rentals.com: no trace of the name in ms@"
+    },
+    {
+     "id": "3e942e01-2643-4c4c-a536-db4217743db6",
+     "reason": "finder:rejected_find",
+     "detail": "anymailfinder ms@sundance-rentals.com: no trace of the name in ms@"
+    }
+   ],
+   "seconds": 14.965
+  },
+  {
+   "name": "verify",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "d6dc4807-495b-40b6-80f6-130b94be0c18",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.342
+  },
+  {
+   "name": "refind",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "d6dc4807-495b-40b6-80f6-130b94be0c18",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "d6dc4807-495b-40b6-80f6-130b94be0c18",
+     "reason": "finder:rejected_find",
+     "detail": "anymailfinder rohit.mehta@whab.com: the address vulnv just rejected"
+    }
+   ],
+   "seconds": 2.634
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 8,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "3e942e01-2643-4c4c-a536-db4217743db6",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "ad709a04-9238-404d-aa9e-cc5cf899a235",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "622da421-a816-40b4-adf3-53d268857192",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "cc2f46ff-3439-4f78-8d22-3f2be317db36",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "d6dc4807-495b-40b6-80f6-130b94be0c18",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid and no later vendor had another"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.052
+  },
+  {
+   "name": "write",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.09
+  },
+  {
+   "name": "queue",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 27.136
+  }
+ ],
+ "cost": {
+  "total_usd": 0.1586,
+  "by_kind": {
+   "catch_all_probe": 0.042,
+   "verify": 0.0101,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0664,
+   "anymailfinder_find": 0.04
+  },
+  "found": 3,
+  "usd_per_found": 0.0529
+ },
+ "timings": {
+  "total_seconds": 124.613,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 38.454,
+   "convention": 15.94,
+   "finders": 14.965,
+   "verify": 13.342,
+   "refind": 2.634,
+   "reverify": 0.0,
+   "outcome": 6.052,
+   "write": 6.09,
+   "queue": 27.136
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct19a-b4-c2-input.json",
+  "today": "2026-10-19",
+  "rows": [
+   {
+    "record_id": "3e942e01-2643-4c4c-a536-db4217743db6",
+    "account_id": "6a10712e-2b4d-4855-a06b-9c3f65e790ae",
+    "domain": "sundance-rentals.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-19",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": "ms@sundance-rentals.com",
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected ms@sundance-rentals.com: no trace of the name in ms@"
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected ms@sundance-rentals.com: no trace of the name in ms@"
+     }
+    ]
+   },
+   {
+    "record_id": "589d65b3-96e5-4840-a3e6-64a36a74e0b0",
+    "account_id": "92407676-a361-4037-a009-8091af3d74db",
+    "domain": "dwellrealtors.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "chris@dwellpmpdx.org",
+    "email_source": "prospeo",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "chris@dwellpmpdx.org"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "ad709a04-9238-404d-aa9e-cc5cf899a235",
+    "account_id": "82babd51-0978-4a9d-aa0d-abb41d93959c",
+    "domain": "realestatedirect.net",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "622da421-a816-40b4-adf3-53d268857192",
+    "account_id": "2af3c921-3e8e-4b27-b119-5b0e8a7f7c42",
+    "domain": "hubbellrealty.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "6ea7221b-d98d-4937-81b6-dfb7bc4f2982",
+    "account_id": "ef38c845-64e0-4288-9608-ded9e62e4b37",
+    "domain": "brgapartments.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:short_last_name",
+    "detail": "last name 'B': no vendor can match it; not looked up, stamped so the slot is refilled",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "cc2f46ff-3439-4f78-8d22-3f2be317db36",
+    "account_id": "5152651e-9eac-4683-b6be-25b4fc416351",
+    "domain": "inhproperties.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "f95face3-a161-424c-a82f-4a7bf8b18a65",
+    "account_id": "d04ff558-ab2f-4043-9a0a-4a476acda296",
+    "domain": "pristinepm.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "eddie@pristinepm.com",
+    "email_source": "prospeo",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "eddie@pristinepm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "280bd277-15d9-43df-a52b-fb1fe0e732a6",
+    "account_id": "5152651e-9eac-4683-b6be-25b4fc416351",
+    "domain": "inhproperties.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "destinydelle@inhproperties.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "destinydelle@inhproperties.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "d6dc4807-495b-40b6-80f6-130b94be0c18",
+    "account_id": "b340b828-35ca-4b4a-af49-fb4332dc95c5",
+    "domain": "whab.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid and no later vendor had another",
+    "email": "rohit.mehta@whab.com",
+    "email_source": "prospeo",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.0266,
+    "writes": {
+     "contact_checked_at": "2026-10-19",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": "rejected rohit.mehta@whab.com: the address vulnv just rejected"
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 3,
+   "found_catch_all": 0,
+   "not_found": 5,
+   "invalid": 1,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "3e942e01-2643-4c4c-a536-db4217743db6",
+   "ad709a04-9238-404d-aa9e-cc5cf899a235",
+   "622da421-a816-40b4-adf3-53d268857192",
+   "6ea7221b-d98d-4937-81b6-dfb7bc4f2982",
+   "cc2f46ff-3439-4f78-8d22-3f2be317db36",
+   "d6dc4807-495b-40b6-80f6-130b94be0c18"
+  ],
+  "rechecked": {
+   "picks": 1,
+   "still_sendable": 0,
+   "fell_through": 1,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 1,
+   "used": 0,
+   "fell_through": 1
+  },
+  "budget": {
+   "cap_usd": 0.9,
+   "spent_usd": 0.1586,
+   "by_kind": {
+    "catch_all_probe": 0.042,
+    "verify": 0.0101,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0664,
+    "anymailfinder_find": 0.04
+   }
+  },
+  "catch_all": {
+   "sundance-rentals.com": "No",
+   "dwellrealtors.com": "No",
+   "realestatedirect.net": "No",
+   "hubbellrealty.com": "No",
+   "inhproperties.com": "No",
+   "pristinepm.com": "No",
+   "whab.com": "No"
+  },
+  "catch_all_control": {
+   "sundance-rentals.com": {
+    "addresses": [
+     "exucujwckkom@sundance-rentals.com",
+     "fchpnfrcwcex@sundance-rentals.com",
+     "exturyjlnyto@sundance-rentals.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "dwellrealtors.com": {
+    "addresses": [
+     "lggulolbewab@dwellrealtors.com",
+     "flykpstevnfu@dwellrealtors.com",
+     "qvvbuqeovrnv@dwellrealtors.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "realestatedirect.net": {
+    "addresses": [
+     "nhxbzwjvqbqr@realestatedirect.net",
+     "kefmghkzzekf@realestatedirect.net",
+     "pfgxiywmzxjs@realestatedirect.net"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "hubbellrealty.com": {
+    "addresses": [
+     "zqwhkazxkkpy@hubbellrealty.com",
+     "ejmgokkbxctv@hubbellrealty.com",
+     "udxjthgyuttk@hubbellrealty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "inhproperties.com": {
+    "addresses": [
+     "ldaoddoukuku@inhproperties.com",
+     "bimoatrnnifc@inhproperties.com",
+     "jkpchxokzytb@inhproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "pristinepm.com": {
+    "addresses": [
+     "qylpuefclnaw@pristinepm.com",
+     "lzlprtcixavs@pristinepm.com",
+     "nghmzgbfdywd@pristinepm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "whab.com": {
+    "addresses": [
+     "pkjjllsbitfy@whab.com",
+     "jpmxdxzoztyu@whab.com",
+     "gknjyxvylggn@whab.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "pristinepm.com",
+    "record_id": "d04ff558-ab2f-4043-9a0a-4a476acda296",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "hubbellrealty.com": "first.last",
+   "inhproperties.com": "firstlast",
+   "whab.com": "first.last",
+   "pristinepm.com": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 7
+   },
+   "prospeo": {
+    "200 found": 4,
+    "200 not_found": 3
+   },
+   "anymailfinder": {
+    "200 found": 2,
+    "200 not_found": 3
+   }
+  },
+  "second_pass": {
+   "picks": 1,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}
