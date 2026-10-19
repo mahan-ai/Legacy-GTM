@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-19T13:38:09Z",
- "updated": "2026-10-19T15:37:13Z",
+ "updated": "2026-10-19T15:37:23Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct19a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct19a-b2-cursor-state.json",
@@ -133,7 +133,11 @@
   "tools/research/runs/2026-10-19-cursor-oct19a-b3-openers/prompts/openers-03.md": 1,
   "tools/research/runs/2026-10-19-cursor-oct19a-b1-hooks/prompts/write-01.md": 1,
   "tools/research/runs/2026-10-19-cursor-oct19a-b1-hooks/prompts/write-02.md": 1,
-  "tools/research/runs/2026-10-19-cursor-oct19a-b4-hooks/prompts/judge-01.md": 1
+  "tools/research/runs/2026-10-19-cursor-oct19a-b4-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-19-cursor-oct19a-b2-hooks/prompts/write-01.md": 1,
+  "tools/research/runs/2026-10-19-cursor-oct19a-b3-hooks/prompts/write-01.md": 1,
+  "tools/research/runs/2026-10-19-cursor-oct19a-b1-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-19-cursor-oct19a-b1-hooks/prompts/judge-02.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-19-cursor-oct19a-b1-listings/prompts/listings-01.md": 1792420575.6743429,
@@ -177,7 +181,11 @@
   "tools/research/runs/2026-10-19-cursor-oct19a-b3-openers/prompts/openers-03.md": 1792423826.6321933,
   "tools/research/runs/2026-10-19-cursor-oct19a-b1-hooks/prompts/write-01.md": 1792423826.6321976,
   "tools/research/runs/2026-10-19-cursor-oct19a-b1-hooks/prompts/write-02.md": 1792423826.6321976,
-  "tools/research/runs/2026-10-19-cursor-oct19a-b4-hooks/prompts/judge-01.md": 1792423826.6322017
+  "tools/research/runs/2026-10-19-cursor-oct19a-b4-hooks/prompts/judge-01.md": 1792423826.6322017,
+  "tools/research/runs/2026-10-19-cursor-oct19a-b2-hooks/prompts/write-01.md": 1792424243.3800113,
+  "tools/research/runs/2026-10-19-cursor-oct19a-b3-hooks/prompts/write-01.md": 1792424243.3800244,
+  "tools/research/runs/2026-10-19-cursor-oct19a-b1-hooks/prompts/judge-01.md": 1792424243.3800306,
+  "tools/research/runs/2026-10-19-cursor-oct19a-b1-hooks/prompts/judge-02.md": 1792424243.3800306
  },
  "gave_up": [],
  "waves": [
@@ -436,6 +444,40 @@
     }
    ],
    "held_s": 100
+  },
+  {
+   "at": "2026-10-19T15:37:23Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct19a-b2",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-19-cursor-oct19a-b2-hooks/prompts/write-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-hook-writer",
+     "batch": "cursor-oct19a-b3",
+     "kind": "write",
+     "prompts": [
+      "tools/research/runs/2026-10-19-cursor-oct19a-b3-hooks/prompts/write-01.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-hook-judge",
+     "batch": "cursor-oct19a-b1",
+     "kind": "judge",
+     "prompts": [
+      "tools/research/runs/2026-10-19-cursor-oct19a-b1-hooks/prompts/judge-01.md",
+      "tools/research/runs/2026-10-19-cursor-oct19a-b1-hooks/prompts/judge-02.md"
+     ]
+    }
+   ],
+   "held_s": 0
   }
  ],
  "report": {
@@ -450,8 +492,8 @@
   "sig": [
    [
     "b1",
-    "hooks-write",
     "hooks-judge",
+    "finish",
     [
      [
       "contact",
@@ -462,6 +504,11 @@
       "contact2",
       "done",
       "2026-10-19T15:15:09Z"
+     ],
+     [
+      "hooks-judge",
+      "done",
+      "2026-10-19T15:37:13Z"
      ],
      [
       "hooks-write",
@@ -479,8 +526,8 @@
    ],
    [
     "b2",
-    "contact2",
     "hooks-write",
+    "hooks-judge",
     [
      [
       "contact",
@@ -491,6 +538,11 @@
       "contact2",
       "done",
       "2026-10-19T15:28:36Z"
+     ],
+     [
+      "hooks-write",
+      "done",
+      "2026-10-19T15:37:13Z"
      ],
      [
       "prepare",
@@ -503,8 +555,8 @@
    ],
    [
     "b3",
-    "contact2",
     "hooks-write",
+    "hooks-judge",
     [
      [
       "contact",
@@ -517,6 +569,11 @@
       "2026-10-19T15:28:36Z"
      ],
      [
+      "hooks-write",
+      "done",
+      "2026-10-19T15:37:13Z"
+     ],
+     [
       "prepare",
       "done",
       "2026-10-19T14:35:05Z"
@@ -527,7 +584,7 @@
    ],
    [
     "b4",
-    "hooks-judge",
+    "finish",
     "finish",
     [
      [
@@ -539,6 +596,11 @@
       "contact2",
       "done",
       "2026-10-19T15:06:00Z"
+     ],
+     [
+      "finish",
+      "running",
+      "2026-10-19T15:37:13Z"
      ],
      [
       "hooks-judge",
@@ -560,8 +622,8 @@
     3
    ]
   ],
-  "changes": 48,
-  "at": "2026-10-19T15:30:26Z",
-  "stages_done": 15
+  "changes": 49,
+  "at": "2026-10-19T15:37:23Z",
+  "stages_done": 18
  }
 }
