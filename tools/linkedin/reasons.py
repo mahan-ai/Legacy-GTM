@@ -75,7 +75,7 @@ REASONS: dict[str, frozenset[str]] = {
         "govern:holiday",
         "govern:not_a_send_day",
         "govern:outside_business_hours",
-        # the campaign's recipient-local window and the seat's 07:00-23:00
+        # the campaign's recipient-local window and the seat's 07:00-02:00
         # sanity range do not intersect for this recipient today (F5).
         # Names a time UNLESS the recipient's cohort has zero usable hours
         # on every day — see GOVERN_DEFERS_WITHOUT_TIME below and I4.

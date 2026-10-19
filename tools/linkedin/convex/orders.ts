@@ -55,7 +55,7 @@ import type { MutationCtx, QueryCtx } from "./_generated/server";
 import type { Doc } from "./_generated/dataModel";
 import schema from "./schema";
 import { readControl, readOrderTombstone } from "./control";
-import { localDateKey } from "./timezones";
+import { seatDayKey } from "./timezones";
 import { TERMINAL_STATES, type EnrollmentState } from "./sequence";
 import { NOTE_NEEDS_PREMIUM, noteNeedsPremiumDetail, seatSendsNotes } from "./seats";
 
@@ -588,7 +588,7 @@ async function computeSeatCapacity(ctx: QueryCtx, seat: Doc<"seats">, now: numbe
   else if (seat.isLocked) reason = "govern:seat_locked";
   else if (seat.unipileStatus === "disconnected" || seat.unipileStatus === "errored") reason = "govern:seat_not_live";
 
-  const todayKey = localDateKey(now, seat.timezone);
+  const todayKey = seatDayKey(now, seat.timezone);
   const plans = await ctx.db
     .query("dayPlans")
     .withIndex("by_seat_and_localDate_and_revision", (q) => q.eq("seatId", seat._id).eq("localDate", todayKey))

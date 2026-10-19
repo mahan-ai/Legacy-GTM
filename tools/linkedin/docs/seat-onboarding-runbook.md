@@ -255,7 +255,7 @@ go.
    - The kill switch was rehearsed: `control:pause` stops writes,
      `control:resume` with a named human brings them back.
 6. **People.** The owners are reachable during the first send window
-   (US mornings are Dubai ~17:00 to 23:00).
+   (the US working day is Dubai ~17:00 to 02:00).
 
 **The switch** (Luka's go):
 

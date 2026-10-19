@@ -20,9 +20,14 @@ Seat onboarding runbook, Unipile v1 API reference, and past bugfix write-ups:
   reserve), 25 messages/day, 30 profile views/day, a 90s send gap. Any halt
   (checkpoint, 429/422, status flip, accept rate <15%) requires
   `control:release` with a named human — there is no ramp-back.
-- Accept-rate floor is flag-only by default: `governor.ts` `ACCEPT_RATE_ENFORCED = false`
-  flags `govern:cap_held_low_accept` and Slack-alerts below 20%; set it `true` and deploy
-  to halve below 20% and halt below 15% (Luka's call, open since 2026-10-19).
+- Accept-rate floor is flag-only: `governor.ts` `ACCEPT_RATE_ENFORCED = false` flags
+  `govern:cap_held_low_accept` below 20% and `control:status` shows the rate, but the
+  Slack alert stays silent until a seat has sent `ACCEPT_RATE_REVIEW_AFTER_INVITES` (300)
+  engine invites since `ACCEPT_RATE_REVIEW_FROM` (2026-10-19). Luka, 10-19: "no need for
+  now. need to let 300 requests since then". Enforcing (halve <20%, halt <15%) is his call.
+- Copy edits to a queued step: `control:amendStepCasing` (case only) or
+  `control:amendStepText` (any words; needs `by` + `approval` = Luka's quoted words).
+  Both refuse once the step has an outbox row or the enrollment has ended.
 - Every control verb's `by` must name a real human; `agent`/`engine`/
   `swarm`/`system`/empty are refused.
 - A seat's proxy country is checked hourly; a mismatch auto-pauses that
@@ -89,6 +94,8 @@ Seat onboarding runbook, Unipile v1 API reference, and past bugfix write-ups:
 - `reasons.py`/`timezones.py` are the source; the `.ts` files are mirrors — edit `.py` first.
 - `governor.ts`/`pacing.ts` touch no `_generated`, `ctx`, `Date.now()`, or `env` — that's what makes a simulated week a loop, not a timer.
 - No day buckets, no midnight reset: 24h/7d windows are rolling sums off `chargeAt`.
+- The seat day runs 07:00 to 02:00 seat-local (`SEAT_SANITY` 420-1560, 2026-10-19). 00:00-02:00
+  belongs to the day before: key "today" with `seatDayKey`, never `localDateKey(now, seat.timezone)`.
 - No cross-seat slot de-collision — adding one is a defect (PRD review F14).
 - The governor is deliberately not `@convex-dev/rate-limiter` (PRD §3.4).
 

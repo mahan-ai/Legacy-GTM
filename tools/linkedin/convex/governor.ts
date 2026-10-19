@@ -14,7 +14,9 @@
 //   1. YALC's UTC `isToday` (`tracker.ts:985-989`) — its own daily counter
 //      compares UTC date strings, so it disagrees with the token bucket and
 //      with the seat's actual local day. This governor has exactly one
-//      concept of "today": `localDateKey(now, seat.timezone)`.
+//      concept of "today": the seat day, `seatDayKey(now, seat.timezone,
+//      seat.sanity)` (the seat-local date, or the day before while the clock
+//      is still inside last night's 00:00-02:00 tail, 2026-10-19).
 //   2. YALC's fail-open reply blocklist (`blocklist.ts:104-111`) — a store
 //      error on the reply/suppression check there returns `false` and lets
 //      the send through ("so a transient outage can't freeze the tracker").
@@ -107,9 +109,9 @@
 //     itself, so the walk naturally lands on a later day). The budget-cap
 //     defers (week/day/total/ramp/no_slots_left) need "the next seat-local
 //     day's open" even though `now` is itself inside an open window right
-//     now — for those this file computes the next seat-local midnight with
-//     `instantFromLocal` and a local `addOneDay` (plain calendar arithmetic,
-//     needs no timezone import of its own) and passes THAT as `at`.
+//     now — for those this file passes the next SEAT day's start
+//     (`nextSeatDayStart`, 2026-10-19: 02:00 seat-local under the 07:00-26:00
+//     range, no longer the calendar midnight) as `at`.
 //   - `rollingCost` carries no `source` filter; `rollingCostBySource` returns
 //     `{ total, machine, human, penalty }` in one pass, which is what this
 //     file uses for `weekUsed` (`.total`) and `humanWeekUsed` (`.human`)
@@ -146,13 +148,13 @@ import {
   WEEK_MS,
   acceptRate,
   effectiveDayCap,
-  instantFromLocal,
   intersectWindows,
   isOpenAt,
   isReadAction,
   lastCompletionAt,
-  localDateKey,
   nextOpenAfter,
+  nextSeatDayStart,
+  seatDayKey,
   nextOpenSlot,
   oldestAgeOutAt,
   rollingCostBySource,
@@ -178,6 +180,14 @@ const ACCEPT_RATE_FLAG_ONLY = 0.25;
 // to Slack; nothing halves or halts. Set it true (one line, then deploy) to
 // enforce the PRD row: halve the day cap below 20%, halt below 15%.
 export const ACCEPT_RATE_ENFORCED = false;
+// Luka 2026-10-19 on call 2: "no need for now. need to let 300 requests since
+// then". Until a seat has sent ACCEPT_RATE_REVIEW_AFTER_INVITES engine invites
+// (actionEvents: invite, machine, sent) since ACCEPT_RATE_REVIEW_FROM, the
+// standing sweep (alerts.ts) posts no accept_rate_collapse to Slack for it.
+// The rate is still computed, flagged on decisions and shown in
+// control:status; at 300 the alert resumes and the brake is Luka's call again.
+export const ACCEPT_RATE_REVIEW_FROM = Date.UTC(2026, 9, 19); // 2026-10-19 00:00 UTC
+export const ACCEPT_RATE_REVIEW_AFTER_INVITES = 300;
 const SEAT_LOCK_RETRY_MS = 5000; // I6's own gate, group 6(a)
 const NEAR_WEEK_LIMIT_MARGIN = 5;
 
@@ -280,15 +290,6 @@ function weekdayOf(dateKey: string): number {
   return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
 }
 
-function addOneDay(dateKey: string): string {
-  // Likewise plain calendar arithmetic, independent of any zone.
-  const [y, m, d] = dateKey.split("-").map(Number);
-  const next = new Date(Date.UTC(y, m - 1, d + 1));
-  return `${next.getUTCFullYear()}-${String(next.getUTCMonth() + 1).padStart(2, "0")}-${String(
-    next.getUTCDate(),
-  ).padStart(2, "0")}`;
-}
-
 /** "Next day's open": every budget-cap defer (week/day/total/ramp/
  * no_slots_left) and the outside-business-hours "nothing left today"
  * branch need the seat's NEXT seat-local day, never today's own remaining
@@ -301,7 +302,10 @@ function nextSeatDayOpen(seat: SeatDescriptor, recipientZone: string, campaignWi
     seat,
     recipientZone,
     campaignWindow,
-    at: instantFromLocal(addOneDay(localDateKey(now, seat.timezone)), 0, seat.timezone),
+    // The next SEAT day's start (02:00 under 07:00-26:00), never the next
+    // calendar midnight: 00:00-02:00 still belongs to today's seat day, so a
+    // walk from midnight could land back inside today's capped window.
+    at: nextSeatDayStart(now, seat.timezone, seat.sanity),
   });
 }
 
@@ -734,7 +738,7 @@ export function decide(input: GovernorInput): Decision {
   const recipient = input.recipient as NonNullable<GovernorInput["recipient"]>;
 
   // ---- Group 2: the clock. Cheap, and it sets a real next-eligible instant. ----
-  const seatLocalDate = localDateKey(now, seat.timezone);
+  const seatLocalDate = seatDayKey(now, seat.timezone, seat.sanity);
 
   // Group 2's own next-open: walking forward from `now` itself is correct
   // here because today has already disqualified itself by the time any of

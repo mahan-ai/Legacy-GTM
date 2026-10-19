@@ -56,6 +56,7 @@ import {
   intersectWindows,
   isOpenAt,
   localDateKey,
+  seatDayKey,
   uniformInt,
 } from "./pacing";
 import { addDaysToDateKey, weekdayOfDateKey, zonedFields } from "./timezones";
@@ -714,7 +715,7 @@ export function transition(from: EnrollmentState, event: SequenceEvent): Transit
 // (5) Due-step computation (PRD §5.4). Counts FORWARD in business days in
 // the SEAT's timezone with the time of day preserved; the gate is the
 // INTERSECTION of the campaign's window evaluated in the RECIPIENT's zone
-// with the seat's 07:00-23:00 sanity range; an empty intersection over an
+// with the seat's 07:00-26:00 sanity range (02:00 the next seat-local morning); an empty intersection over an
 // eight-day horizon returns govern:no_window_today. The rng is INJECTED so
 // a replay is byte-identical.
 // ---------------------------------------------------------------------------
@@ -730,10 +731,14 @@ export function transition(from: EnrollmentState, event: SequenceEvent): Transit
 function walkBusinessDaysForward(anchorUtcMs: number, businessDays: number, seat: SeatDescriptor): number {
   const zone = seat.timezone;
   const fields = zonedFields(anchorUtcMs, zone);
-  const minuteOfDay = fields.hour * 60 + fields.minute;
   const secondOfMinute = fields.second;
 
-  let dateKey = localDateKey(anchorUtcMs, zone);
+  // Walk SEAT days (2026-10-19): an anchor at 00:30 Dubai Saturday is
+  // Friday's seat day, so its time of day is carried as 24:30 on that day and
+  // lands at 24:30 of the target seat day, not a calendar day early.
+  let dateKey = seatDayKey(anchorUtcMs, zone, seat.sanity);
+  const minuteOfDay =
+    fields.hour * 60 + fields.minute + (dateKey === localDateKey(anchorUtcMs, zone) ? 0 : 1440);
   let counted = 0;
   while (counted < businessDays) {
     dateKey = addDaysToDateKey(dateKey, 1);
@@ -759,7 +764,7 @@ export function dueAt(input: {
   const cursor = walkBusinessDaysForward(input.anchorUtcMs, input.businessDays, input.seat);
   const horizon = input.horizonDays ?? DUE_HORIZON_DAYS;
 
-  let dateKey = localDateKey(cursor, input.seat.timezone);
+  let dateKey = seatDayKey(cursor, input.seat.timezone, input.seat.sanity);
   for (let day = 0; day < horizon; day++) {
     const intervals = intersectWindows({
       seatZone: input.seat.timezone,
@@ -797,7 +802,7 @@ export function sendableNow(input: {
   recipientZone: string;
   campaignWindow: CampaignWindow;
 }): { open: true } | { open: false; reason: "govern:no_window_today" } {
-  const dateKey = localDateKey(input.atMs, input.seat.timezone);
+  const dateKey = seatDayKey(input.atMs, input.seat.timezone, input.seat.sanity);
   const intervals = intersectWindows({
     seatZone: input.seat.timezone,
     seatLocalDate: dateKey,

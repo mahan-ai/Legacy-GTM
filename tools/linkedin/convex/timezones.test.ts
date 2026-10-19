@@ -133,9 +133,14 @@ const TARGET_STATES = [
 
 const DST_DATE = "2026-07-15"; // Wednesday
 const STANDARD_DATE = "2027-01-14"; // Thursday
+// The PRD §7.5 table below was computed for the ORIGINAL 07:00-23:00 seat
+// range; it stays asserted against that range (the arithmetic is still the
+// arithmetic). The live 07:00-26:00 range (2026-10-19) has its own table
+// right after it.
+const LEGACY_SANITY = { startMinute: 420, endMinute: 1380 };
 const DUBAI_ARGS = {
   seatZone: "Asia/Dubai",
-  seatSanity: SEAT_SANITY,
+  seatSanity: LEGACY_SANITY,
   seatActiveDays: [1, 2, 3, 4, 5],
   dstDate: DST_DATE,
   standardDate: STANDARD_DATE,
@@ -209,6 +214,30 @@ describe("the Dubai worked feasibility table (PRD §7.5), asserted exactly", () 
   });
 });
 
+describe("the live 07:00-26:00 Dubai table (2026-10-19: until 02:00 Dubai, 22:00 UTC)", () => {
+  const report = feasibility({ states: TARGET_STATES, ...DUBAI_ARGS, seatSanity: SEAT_SANITY });
+  const byState = new Map(report.rows.map((r) => [r.state, r]));
+  const cases: [string, number, number][] = [
+    ["NY", 8, 8], // 13-21 / 14-22 UTC: the whole 8h recipient day
+    ["IL", 8, 7],
+    ["CO", 7, 6],
+    ["CA", 6, 5],
+    ["AZ", 6, 6],
+    ["AK", 4, 3],
+    ["HI", 3, 3],
+  ];
+  for (const [state, dst, standard] of cases) {
+    test(`${state}: ${dst}h DST / ${standard}h standard`, () => {
+      const row = byState.get(state)!;
+      expect(row.usableHoursDst).toBe(dst);
+      expect(row.usableHoursStandard).toBe(standard);
+    });
+  }
+  test("no cohort is zero-hour any more", () => {
+    expect(report.zeroHour).toEqual([]);
+  });
+});
+
 describe("a zero-hour cohort is surfaced as a decision, never silently held", () => {
   const report = feasibility({ states: TARGET_STATES, ...DUBAI_ARGS });
   const zeroHourStates = new Set(report.zeroHour.map((r) => r.state));
@@ -258,8 +287,8 @@ describe("a campaign window override widens one cohort without touching others",
     expect(co.usableHoursStandard).toBe(3);
   });
 
-  test("the seat's sanity range is untouched (SEAT_SANITY unchanged)", () => {
-    expect(SEAT_SANITY).toEqual({ startMinute: 420, endMinute: 1380 });
+  test("the seat's sanity range is 07:00 to 02:00 the next morning (2026-10-19)", () => {
+    expect(SEAT_SANITY).toEqual({ startMinute: 420, endMinute: 1560 });
   });
 });
 
@@ -271,7 +300,7 @@ describe("intersectWindows", () => {
   const base = {
     seatZone: "Asia/Dubai",
     seatLocalDate: DST_DATE,
-    seatSanity: SEAT_SANITY,
+    seatSanity: LEGACY_SANITY,
     seatActiveDays: [1, 2, 3, 4, 5],
     seatHolidays: [] as string[],
     campaignWindow: DEFAULT_CAMPAIGN_WINDOW,

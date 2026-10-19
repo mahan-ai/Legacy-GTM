@@ -12,7 +12,9 @@ business-hours gate is three rules, cited here as (a), (b), (c):
       recipient-local send window and the seat's sanity range;
   (b) the campaign window defaults to recipient-local 09:00-17:00 Mon-Fri
       when the campaign leaves it blank, and the seat's sanity range is a
-      fixed 07:00-23:00 in the seat's own zone;
+      fixed 07:00-23:00 in the seat's own zone (widened 2026-10-19 to
+      07:00-02:00 the next morning, one seat day; convex/timezones.ts
+      SEAT_SANITY and seatDayKey);
   (c) an empty intersection holds that row with a visible reason and NEVER
       widens either side to manufacture an overlap (F5, decisions.md
       2026-09-17 19:40).

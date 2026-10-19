@@ -388,6 +388,11 @@ Workflow({ scriptPath: '<repo>/context/process/workflows/batch/batch-to-review-v
 
 - Nothing else puts LinkedIn picks on the Campaign queue. Run this script for
   every batch, or the LinkedIn picks are silently never sent.
+- Guard (2026-10-19, bug P6): `dispatch.sh` prints `!!! WARNING
+  linkedin-not-queued: <batch> has N LinkedIn picks ...` when a batch's
+  final plan has LinkedIn picks but no `*-<batch>-linkedin-queued.json`
+  marker (`linkedin_guard.py`). Warn only: it never blocks or queues. Put
+  the line at the top of the batch report, next to vendor health.
 - It approves and queues picks whose hook the run stamped and whose first and
   last names are real. "P David Bramble" would greet "Hi P".
 - The engine sends in the recipient's 9–17 local time (seats in Dubai, sends
@@ -499,6 +504,8 @@ of it queue reads. Now:
 - Read each report (`tools/ingest/runs/<today>-<batch>-dispatch.json`):
   `pushed` and the held counts. Normal values:
   - `picks_not_in_queue`: picks with no email.
+  - any `!!! WARNING linkedin-not-queued` line from `dispatch.sh` goes at
+    the top of the batch report (step 5's guard).
   - `held_review`: Luka held them.
   - `report.throttled`: the 429s recovered per provider, 0 expected.
   - `report.ratelimit_min_remaining.smartlead`: the lowest Smartlead

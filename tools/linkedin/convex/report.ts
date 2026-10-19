@@ -50,7 +50,7 @@ import type { MutationCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 
 import { SEAT_SCAN_CAP } from "./control";
-import { localDateKey } from "./timezones";
+import { seatDayKey } from "./timezones";
 import { DAY_MS as PACING_DAY_MS, WEEK_MS } from "./pacing";
 import type { Instrumentation } from "./reconcile";
 
@@ -643,7 +643,7 @@ export const daily = internalMutation({
       };
 
       // Budget: drawnCap from the latest non-superseded dayPlans row.
-      const localDate = localDateKey(now, seat.timezone);
+      const localDate = seatDayKey(now, seat.timezone);
       const revisions = await ctx.db
         .query("dayPlans")
         .withIndex("by_seat_and_localDate_and_revision", (q) => q.eq("seatId", seat._id).eq("localDate", localDate))
