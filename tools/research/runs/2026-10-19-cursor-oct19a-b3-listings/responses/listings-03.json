@@ -1,0 +1,95 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "da36a1a8-6fae-42cd-b24a-7e3b9cec57b8",
+      "domain": "jsmliving.com",
+      "name": "JSM Living",
+      "listing_model": "apartment-community",
+      "live_listings": 63,
+      "feed_url": "https://jsmliving.com/search-available-units",
+      "category": "no_days",
+      "listing": {
+        "name": "the 3-bed at 601 S. Sixth",
+        "address_full": "601 S. Sixth, Champaign, IL",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://jsmliving.com/search-available-units",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "JSM Living's own availability search lists 601 S. Sixth, Campus Center, with a 3-bed rent range and immediate availability for Fall 2026."
+      },
+      "evidence": "jsmliving.com/search-available-units shows 601 S. Sixth - Campus Center at $895-$970 per person ($2,685-$2,910 per unit), 3 beds, 2 baths, and 'Immediate Availability for Fall 2026.' The page has 63 View Listing links.",
+      "unknowns": "No unit number or listed date. View Listing links may be duplicated in the page markup, so 63 may over-count cards. ZIP was not printed next to the building."
+    },
+    {
+      "account_id": "efc3d490-4c47-4fbe-8453-5536da8e14e6",
+      "domain": "reedermgt.com",
+      "name": "Reeder Management Inc.",
+      "listing_model": "per-address",
+      "live_listings": 118,
+      "feed_url": "https://reedermgmt.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1218 West Main",
+        "address_full": "1218 West Main, Puyallup, WA 98371",
+        "days": 38,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-11",
+        "source_url": "https://www.zillow.com/homes/1218-West-Main-Puyallup,-WA-98371_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "1218 West Main, Puyallup, WA 98371 is on reedermgmt.appfolio.com/listings. That AppFolio site matches Reeder Management (reeder-management.com, frontdesk@reedermgt.com)."
+      },
+      "evidence": "AppFolio listed 118 addresses today, including 1218 West Main, Puyallup. Zillow's page for 1218 W Main, Puyallup, WA 98371 shows the latest Listed for rent on 9/11/2026 at $1,525, which is 38 days before 2026-10-19. 1015 Warren Ave, Bremerton was listed 9/15/2026 (34 days).",
+      "unknowns": "Most of the 118 listings were not dated. Several Zillow URLs for other Reeder addresses resolved to the wrong city. The feed also has unit 8 at the same street, and the Zillow page is the 1-bed at 1218 W Main rather than a unit number."
+    },
+    {
+      "account_id": "47ac2163-284c-4542-989e-ea254193aa73",
+      "domain": "laurelrealestatellc.com",
+      "name": "Laurel Real Estate Services, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 74,
+      "feed_url": "https://dwellsy.com/company/502910/laurel-real-estate-services-llc",
+      "category": "no_days",
+      "listing": {
+        "name": "Park Place Apartments",
+        "address_full": "5522 Baum Blvd, Pittsburgh, PA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://dwellsy.com/company/502910/laurel-real-estate-services-llc",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "Dwellsy lists properties for Laurel Real Estate Services LLC at 225 Blvd of the Allies Ste 100a, Pittsburgh, PA 15222, the same office as laurelrealestatellc.com, and shows Park Place Apartments at 5522 Baum Blvd with 17 active listings."
+      },
+      "evidence": "Dwellsy's company page says Laurel Real Estate Services LLC is managing 8 buildings and 74 active listings, including Park Place Apartments, 5522 Baum Blvd, Pittsburgh, PA, 17 active listings. Laurel's own site has no public vacancies page.",
+      "unknowns": "Vacancies were not on laurelrealestatellc.com, so they were not confirmed on a site the firm operates. No unit, rent, or listed date was retrieved for Park Place."
+    },
+    {
+      "account_id": "9178a2d2-03c7-46e7-80bf-9b0a305a7931",
+      "domain": "falkenberg-gilliam.com",
+      "name": "Falkenberg/Gilliam & Associates",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.falkenberg-gilliam.com/properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "The properties page says Falkenberg/Gilliam manages HUD-subsidized senior buildings and that each property has its own waitlist, opened as demand requires. No vacant unit or floor plan was listed.",
+      "unknowns": "Individual building waitlists were not checked to see if any waitlist is currently open."
+    },
+    {
+      "account_id": "c6fc2abb-1491-4a3e-afe1-1eb8d4d5b0e1",
+      "domain": "xl-rpm.com",
+      "name": "XL Real Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "xl-rpm.com describes management of Manhattan and Brooklyn apartments and townhomes for owners. No available-rentals, AppFolio, or other tenant listing feed was on the homepage or services pages.",
+      "unknowns": "A public vacancy could exist on a building site that was not linked from xl-rpm.com."
+    }
+  ]
+}

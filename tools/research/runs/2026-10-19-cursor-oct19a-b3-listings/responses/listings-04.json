@@ -1,0 +1,83 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "e8b14d57-fc7f-4dd3-85de-26e47336b2c3",
+      "domain": "parakeetcommunities.com",
+      "name": "Parakeet Communities",
+      "listing_model": "mixed",
+      "live_listings": 9,
+      "feed_url": "https://parakeetcommunities.com/search-results/?_status=for-rent",
+      "category": "no_days",
+      "listing": {
+        "name": "155 Robarts Rd",
+        "address_full": "155 Robarts Rd, Brunswick, GA 31520",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://parakeetcommunities.com/search-results/?_status=for-rent",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Parakeet's for-rent search lists 155 Robarts Rd, Brunswick, GA 31520 at $1,550 a month, 2 beds, 1 bath, marked For Rent and not also for sale."
+      },
+      "evidence": "The for-rent filter on parakeetcommunities.com returned 9 results. 155 Robarts Rd is a rental only, $1,550/mo. Zillow's page for 155 Robarts Rd, Brunswick, GA 31520 is an off-market house record with no Listed for rent row, so no day count was used. Homes marked both for sale and for rent were skipped.",
+      "unknowns": "One of the nine results is marked For Rent Pending. Lot-level manufactured-home rentals did not produce a Zillow rent history. No listed date."
+    },
+    {
+      "account_id": "f19efa56-e1f8-421b-90c6-c8e288d8c087",
+      "domain": "mbgprop.com",
+      "name": "MBG Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 6,
+      "feed_url": "https://www.mbgprop.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Academy Apartments",
+        "address_full": "706 E. Academy St., Owatonna, MN 55060",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.mbgprop.com/searchlisting",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "mbgprop.com/searchlisting is MBG Property Management's RentCafe search and lists Academy Apartments at 706 E. Academy St., Owatonna, MN 55060, 1-2 beds, from $1,120."
+      },
+      "evidence": "The RentCafe search on mbgprop.com lists Academy Apartments (1-2 beds, from $1,120), plus Cedar Square, Braham Meadows, Charter Oaks Townhomes, Chowen Bend Townhomes, and 1262 E St Germain. Direct fetch of the page returned a bot block; the listings came from a fetch of that same URL.",
+      "unknowns": "The search page was still loading in the fetched copy, so more communities may be on it. No unit number or listed date."
+    },
+    {
+      "account_id": "7a8a405d-2cce-4f04-9ec1-b718428b510a",
+      "domain": "truedoorpm.com",
+      "name": "TrueDoor Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.truedoorpm.com/rental-search/",
+      "category": "none",
+      "listing": null,
+      "evidence": "truedoorpm.com/rental-search says vacancies are below and embeds LetHub for TrueDoor-PM. The LetHub page did not return listings. Zillow pages for two addresses published under the TrueDoor name elsewhere had no current Listed for rent row.",
+      "unknowns": "ShowMeTheRent lists several addresses under TrueDoor Property Management with phone (714) 988-6400, which does not match the 714-899-2200 on truedoorpm.com, so those were not treated as the firm's feed."
+    },
+    {
+      "account_id": "bd9e885f-43a2-42e8-88b1-bdbb75242ea6",
+      "domain": "coastalrealtyservices.com",
+      "name": "Coastal Realty Services",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://coastalrealtyservices.com/homes-for-rent/",
+      "category": "with_days",
+      "listing": {
+        "name": "125 Wellington Road",
+        "address_full": "125 Wellington Road, Fort Walton Beach, FL 32547",
+        "days": 35,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-14",
+        "source_url": "https://www.zillow.com/homes/125-Wellington-Road-Fort-Walton-Beach,-FL-32547_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "125 Wellington Road, Fort Walton Beach, FL 32547 is on the ShowMojo listing frame embedded on coastalrealtyservices.com/homes-for-rent, titled Coastal Realty Services."
+      },
+      "evidence": "ShowMojo on the Coastal homes-for-rent page listed 20 addresses, including 125 Wellington Road, Fort Walton Beach, FL 32547. Zillow's latest Listed for rent row for that Fort Walton Beach 32547 page is 9/14/2026 at $1,600, which is 35 days before 2026-10-19. Of 12 Coastal addresses checked, the next oldest were 245 Echo Cir and 150 Richpien Rd, both listed 9/15/2026.",
+      "unknowns": "Eight ShowMojo addresses were not dated. 30 Sandywoods Ct opened as a for-sale Zillow page, so it was not used."
+    }
+  ]
+}

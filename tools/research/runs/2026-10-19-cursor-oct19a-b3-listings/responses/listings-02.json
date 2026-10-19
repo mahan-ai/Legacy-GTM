@@ -1,0 +1,115 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "280e1e1a-024f-4f8e-87e9-f6831d6706e0",
+      "domain": "ogdenre.com",
+      "name": "Ogden and Company, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 39,
+      "feed_url": "https://ogdenre.com/apartments-for-rent/",
+      "category": "no_days",
+      "listing": {
+        "name": "88th Street Apartments",
+        "address_full": "4329-4337 N 88th Street, Milwaukee, WI 53222",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://ogdenre.com/apartments-for-rent/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Ogden and Company's Find an Apartment page lists 88th Street Apartments at 4329-4337 N 88th Street, Milwaukee, WI 53222."
+      },
+      "evidence": "ogdenre.com/apartments-for-rent/ is a Find an Apartment directory of 39 named buildings, including 88th Street Apartments at 4329-4337 N 88th Street, Milwaukee, WI 53222. The page gives a phone for each building and does not show a unit, rent, or listed date.",
+      "unknowns": "No vacant unit or days-on-market figure was on the directory. A third-party page for one Ogden building showed 0 available units, so which buildings have an open apartment was not confirmed."
+    },
+    {
+      "account_id": "376af13c-d991-410f-92bd-6cac397ad242",
+      "domain": "mdatkinson.com",
+      "name": "M.D. Atkinson Company, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 12,
+      "feed_url": "https://mdatkinson.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "15408 Donostia St",
+        "address_full": "15408 Donostia St, Bakersfield, CA 93314",
+        "days": 12,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-07",
+        "source_url": "https://www.zillow.com/homes/15408-Donostia-St-Bakersfield,-CA-93314_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "15408 Donostia St, Bakersfield, CA 93314, rent $2,950, is on mdatkinson.appfolio.com/listings/listings. The firm's residential page is mdatkinson.com."
+      },
+      "evidence": "AppFolio showed 12 Bakersfield listings today, including 15408 Donostia St at $2,950. Zillow's latest Listed for rent row for that address is 10/7/2026, which is 12 days before 2026-10-19, under the 30-day floor. 624 Jasmine Parke Dr #1 was listed for rent on 7/21/2026 (90 days) and was not used.",
+      "unknowns": "Several AppFolio units, including 5201 Gasol Court, had no Zillow rent history, so an older listing under 70 days may exist among them."
+    },
+    {
+      "account_id": "796e8bbf-be3b-4674-82dc-612bdbbb211d",
+      "domain": "cmcapt.com",
+      "name": "Contemporary Management Concepts, LLLP",
+      "listing_model": "apartment-community",
+      "live_listings": 16,
+      "feed_url": "https://www.cmcapt.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Arbor Apartments",
+        "address_full": "2411 SW 35th Place, Gainesville, FL 32608",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.cmcapt.com/properties/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "cmcapt.com/properties lists Arbor Apartments, 2411 SW 35th Place, Gainesville, FL 32608, as 1-2 bed from $900 to $1,379. The Arbor site says it is professionally managed by Contemporary Management Concepts LLLP."
+      },
+      "evidence": "The CMC properties page lists 16 communities with bed counts and rent ranges, including Arbor Apartments at 1-2 bedrooms, $900-$1,379. The Arbor floor-plan page describes the one-bedroom and two-bedroom townhome plans but does not name a vacant unit.",
+      "unknowns": "No unit number or listed date. Other CMC communities were not opened for a more specific vacant floor plan."
+    },
+    {
+      "account_id": "66190b55-bcf6-4506-9020-c756daf0b915",
+      "domain": "fairfieldmanagement.com",
+      "name": "Fairfield Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.belmereluxuryapartments.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 432 at Belmere Luxury Apartments",
+        "address_full": "100 Belmere Luxury Ct, Houma, LA 70360",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.belmereluxuryapartments.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Belmere's site lists contact email Belmere@fairfieldmanagement.com and address 100 Belmere Luxury Ct, Houma, LA 70360. Fairfield's homepage links to Belmere. The page special says unit 432, a 2-bedroom, is now available."
+      },
+      "evidence": "The Belmere page, fetched today, includes the special: unit 432, a spacious 2-bedroom, is now available starting at $1,265. The matching floor plan is 1,087 square feet at $1,395-$1,545, labeled The Pelican. The locations index at fairfieldmanagement.com/locations is a map, so other communities were not counted.",
+      "unknowns": "The embedded unit records on the page were marked unavailable while the special text said unit 432 is available. No listed date. Full community count on the locations map was not read."
+    },
+    {
+      "account_id": "1d70ccde-51f1-4a6d-bff2-8cf1124154fc",
+      "domain": "anterra.com",
+      "name": "Anterra Realty Corporation",
+      "listing_model": "apartment-community",
+      "live_listings": 45,
+      "feed_url": "https://www.anterra.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "apartment 0632 at Fountains of Denton",
+        "address_full": "Fountains of Denton, Denton, TX",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://fountainsofdenton.anterra.com/availableunits",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "anterra.com/properties lists Fountains of Denton, and the community site is fountainsofdenton.anterra.com. That available-units page shows apartment 0632, floor plan A1, 1 bedroom."
+      },
+      "evidence": "The Fountains of Denton available-units page lists apartment 0632 under floor plan A1, 1 bedroom, 1 bathroom, up to 776 square feet, date available 7/3/2026, starting at $1,099. anterra.com lists the community under Denton. The properties index groups about 45 communities.",
+      "unknowns": "A street address for Fountains of Denton was not on the page text retrieved. Direct curl of the units page hit a bot check; the unit details came from a fetched copy of that URL. No listed date."
+    }
+  ]
+}
