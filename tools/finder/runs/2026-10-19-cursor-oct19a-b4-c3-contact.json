@@ -1,0 +1,293 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b4-c3-contact",
+ "label": "cursor-oct19a-b4-c3-contact",
+ "started": "2026-10-19T15:01:46Z",
+ "ended": "2026-10-19T15:02:46Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.169
+  },
+  {
+   "name": "finders",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "verify",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.034
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.95
+  },
+  {
+   "name": "write",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.365
+  },
+  {
+   "name": "queue",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.186
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0101,
+  "by_kind": {
+   "catch_all_probe": 0.01,
+   "verify": 0.0001
+  },
+  "found": 3,
+  "usd_per_found": 0.0034
+ },
+ "timings": {
+  "total_seconds": 38.704,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 13.169,
+   "finders": 0.0,
+   "verify": 8.034,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 1.95,
+   "write": 2.365,
+   "queue": 13.186
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct19a-b4-c3-input.json",
+  "today": "2026-10-19",
+  "rows": [
+   {
+    "record_id": "68076260-797b-4dbd-940c-4e97181f812e",
+    "account_id": "2af3c921-3e8e-4b27-b119-5b0e8a7f7c42",
+    "domain": "hubbellrealty.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "alexis.vancenbrock@hubbellrealty.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "alexis.vancenbrock@hubbellrealty.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "b1f7b920-8785-4834-9b05-b5a9225a01ba",
+    "account_id": "ef38c845-64e0-4288-9608-ded9e62e4b37",
+    "domain": "brgapartments.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "pchronic@brgapartments.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "pchronic@brgapartments.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "0a08480a-c776-4b0c-9ef1-a0bc915eb53f",
+    "account_id": "5152651e-9eac-4683-b6be-25b4fc416351",
+    "domain": "inhproperties.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "courtneyhalverson@inhproperties.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "courtneyhalverson@inhproperties.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 3,
+   "found_catch_all": 0,
+   "not_found": 0,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0101,
+   "by_kind": {
+    "catch_all_probe": 0.01,
+    "verify": 0.0001
+   }
+  },
+  "catch_all": {
+   "hubbellrealty.com": "No",
+   "brgapartments.com": "No",
+   "inhproperties.com": "No"
+  },
+  "catch_all_control": {
+   "hubbellrealty.com": {
+    "addresses": [
+     "mgbvxqrfwrmx@hubbellrealty.com",
+     "movzumqpkggn@hubbellrealty.com",
+     "fsnunmpcakdf@hubbellrealty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "brgapartments.com": {
+    "addresses": [
+     "xorxvobpiglw@brgapartments.com",
+     "vyrvdinsylmt@brgapartments.com",
+     "csovnjicwqgk@brgapartments.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "inhproperties.com": {
+    "addresses": [
+     "osbcpvjwrdib@inhproperties.com",
+     "bjhtjkzafmdy@inhproperties.com",
+     "nophwminjkcd@inhproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "hubbellrealty.com": "first.last",
+   "brgapartments.com": "flast",
+   "inhproperties.com": "firstlast"
+  },
+  "vendor_http_status": {},
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}
