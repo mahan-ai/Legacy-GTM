@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-19T13:38:09Z",
- "updated": "2026-10-19T15:37:23Z",
+ "updated": "2026-10-19T15:45:16Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct19a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct19a-b2-cursor-state.json",
@@ -32,10 +32,26 @@
  },
  "runs": {
   "b1": {
-   "stage": "hooks-judge",
-   "pid": 76043,
+   "stage": "finish",
+   "pid": 82367,
    "host": "cursor:c0e0dd04-8688-4667-913a-6ddf0fa5add4",
-   "started": "2026-10-19T15:37:13Z",
+   "started": "2026-10-19T15:45:16Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1,
+    "finish": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b2": {
+   "stage": "hooks-judge",
+   "pid": 82368,
+   "host": "cursor:c0e0dd04-8688-4667-913a-6ddf0fa5add4",
+   "started": "2026-10-19T15:45:16Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
@@ -46,30 +62,17 @@
    "failed": false,
    "error": null
   },
-  "b2": {
-   "stage": "hooks-write",
-   "pid": 76044,
-   "host": "cursor:c0e0dd04-8688-4667-913a-6ddf0fa5add4",
-   "started": "2026-10-19T15:37:13Z",
-   "attempts": {
-    "prepare": 1,
-    "contact": 1,
-    "contact2": 1,
-    "hooks-write": 1
-   },
-   "failed": false,
-   "error": null
-  },
   "b3": {
-   "stage": "hooks-write",
-   "pid": 76045,
+   "stage": "hooks-judge",
+   "pid": 82369,
    "host": "cursor:c0e0dd04-8688-4667-913a-6ddf0fa5add4",
-   "started": "2026-10-19T15:37:13Z",
+   "started": "2026-10-19T15:45:16Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
     "contact2": 1,
-    "hooks-write": 1
+    "hooks-write": 1,
+    "hooks-judge": 1
    },
    "failed": false,
    "error": null
@@ -585,7 +588,7 @@
    [
     "b4",
     "finish",
-    "finish",
+    null,
     [
      [
       "contact",
@@ -599,7 +602,7 @@
      ],
      [
       "finish",
-      "running",
+      "done",
       "2026-10-19T15:37:13Z"
      ],
      [
@@ -622,8 +625,8 @@
     3
    ]
   ],
-  "changes": 49,
-  "at": "2026-10-19T15:37:23Z",
-  "stages_done": 18
+  "changes": 50,
+  "at": "2026-10-19T15:45:16Z",
+  "stages_done": 19
  }
 }

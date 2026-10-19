@@ -624,3 +624,5 @@ TASK write: 1 prompt file(s)
   tools/research/runs/2026-10-19-cursor-oct19a-b3-hooks/prompts/write-01.md
 batch_log: 62 rows (57 batches, 11 days) written to Batches!A1:Y63
 batch_log: Daily: 19 days; totals People contacted 1810, Emails sent 1731, Accounts used 1280, Accounts selected 1172, People found 8811, Contacted at searched accounts 1678, New conversations 9; reached to date 942, In-ICP 1653, never picked 104; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M20 + Daily!O1:O2
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run hooks-judge   [2026-10-19T15:45:16Z]
