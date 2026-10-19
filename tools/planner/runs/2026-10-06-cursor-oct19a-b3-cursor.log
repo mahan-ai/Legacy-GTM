@@ -458,3 +458,33 @@ attio writes skipped: 0
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T15:11:23Z]
 [commit: committed and pushed to main]   [2026-10-19T15:11:23Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T15:11:24Z]
+[commit: committed and pushed to main]   [2026-10-19T15:11:24Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19a-b3-c7-input.json --label cursor-oct19a-b3-c7 --cap-usd 0.10 --apply   [2026-10-19T15:11:24Z]
+[contact] WARNING: findymail did not answer 1 lookup(s) (1 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 0  stopped 1  BALANCED
+finders  arrived 1  passed 0  stopped 1  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 0  stopped 1  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (1)  58262bf0-9d85-40af-b110-1d144a6d03fa
+-- finders stopped, by reason --
+  finder:not_found  (1)  58262bf0-9d85-40af-b110-1d144a6d03fa
+-- outcome stopped, by reason --
+  contact:not_found  (1)  58262bf0-9d85-40af-b110-1d144a6d03fa
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct19a-b3-uncovered-facts-needed.json --label cursor-oct19a-b3-listings2   [2026-10-19T15:12:16Z]
+run 2026-10-19-cursor-oct19a-b3-listings2
+/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-listings2/prompts/listings-01.md
+listings  arrived 4  passed 4  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-listings2-listings-prepare.json
+[exit 0]
