@@ -48,3 +48,10 @@ Evidence base: prod CloudWatch logs Oct 6–19, S3 `prod/reply-*` + `prod/referr
 2. Reading the reply wrong: human vs machine, wrong person, question (6) — still the main misroute source.
 3. Times / timezones / booking (7) — fixes hold except the chase path.
 4. Fixes don't backfill state created before the fix (Jennifer, Harvey).
+
+## Outcome (same day)
+
+- #1–#5 fixed in `c494c7f8`, all selftests + 692 pytest green, deployed to `gtm-reply-agent` and `gtm-ingest` 2026-10-19 10:55 UTC from a clean worktree (another session's uncommitted Better Stack edits left out).
+- Kelsey Richtmyer unsubscribed by hand (Smartlead global + Attio do_not_contact), Luka's go.
+- Jennifer Millican's chase reopened (Chasing, touch 1 due; Attio list "Scheduled").
+- Still open: #6 rate-limit retry, #7 demo-booking webhook (manual Cal.com setting), the minor list, Harvey's stale draft.
