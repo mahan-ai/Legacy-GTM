@@ -24,6 +24,11 @@
 # nothing). Throttled to one sync per 120 s (a skipped call leaves one
 # trailing sync behind). A failed sync prints one line and never fails the
 # dispatch.
+# LinkedIn guard (2026-10-19, bug P6): per batch, linkedin_guard.py prints a
+# `WARNING linkedin-not-queued:` line when the batch's final plan has LinkedIn
+# picks but no linkedin-queued marker (linkedin_approve_queue.py --apply was
+# never run), before the dispatch and again after its summary. Warn only: it
+# never blocks the dispatch, never queues, and a failure prints nothing.
 set -u
 D="$1"; shift
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
@@ -35,12 +40,17 @@ logsync() {
 for b in "$@"; do
   R="tools/planner/runs/$D-$b-final-routing.json"
   [ -f "$R" ] || { echo "$b: no $R, skipped"; continue; }
+  liw=""
+  [ -f context/process/workflows/batch/linkedin_guard.py ] && \
+    liw=$(python3 context/process/workflows/batch/linkedin_guard.py "$D" "$b" 2>/dev/null || true)
+  [ -n "$liw" ] && echo "!!! $liw"
   logsync
   if [ "${DRY_ONLY:-0}" = 1 ]; then
     python3 -m tools.ingest.dispatch execute "$R" --label "$b-dispatch-dry-check" > "/tmp/gtm-disp-$b-dry.log" 2>&1
     rc=$?
     echo "== $b (dry run only): exit $rc, tail of /tmp/gtm-disp-$b-dry.log"
     tail -25 "/tmp/gtm-disp-$b-dry.log"
+    [ -n "$liw" ] && echo "!!! $liw"
     continue
   fi
   gated=""
@@ -69,5 +79,6 @@ for k, v in (d.get('report') or {}).items():
     if isinstance(v, (int, float, str)) or (isinstance(v, dict) and len(v) < 12):
         print('  ', k, v)
 EOF
+  [ -n "$liw" ] && echo "!!! $liw"
   logsync
 done

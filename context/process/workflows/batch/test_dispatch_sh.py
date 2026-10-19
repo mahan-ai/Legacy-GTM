@@ -48,6 +48,7 @@ class Repo:
         w = os.path.join(self.dir, 'context/process/workflows/batch')
         os.makedirs(w)
         shutil.copy(os.path.join(HERE, 'dispatch.sh'), w)
+        shutil.copy(os.path.join(HERE, 'linkedin_guard.py'), w)
         files = {'context/process/workflows/batch/batch_log.py': FAKE_BATCH_LOG,
                  'tools/__init__.py': '', 'tools/ingest/__init__.py': '',
                  'tools/ingest/dispatch.py': FAKE_DISPATCH, '.env': ''}
@@ -94,6 +95,14 @@ class Repo:
         d = os.path.join(self.dir, 'tools/ingest/runs')
         for f in os.listdir(d):
             os.remove(os.path.join(d, f))
+
+    def plan(self, batch, channels):
+        with open(os.path.join(self.dir, f'tools/planner/runs/2026-10-06-{batch}-final-plan.json'), 'w') as f:
+            json.dump({'picks': [{'record_id': f'p{i}', 'channel': c} for i, c in enumerate(channels)]}, f)
+
+    def marker(self, batch, day='2026-10-16'):
+        with open(os.path.join(self.dir, f'tools/ingest/runs/{day}-{batch}-linkedin-queued.json'), 'w') as f:
+            json.dump({'batch': batch, 'at': f'{day}T10:00:00Z', 'queued': 1}, f)
 
     def age(self, name, minutes):
         p = os.path.join(self.dir, 'tools/ingest/runs', name)
@@ -186,6 +195,44 @@ def test_scope_reaches_dispatch():
               [c['scope_env'] for c in r.take(r.calls)], ['queue', 'queue'])
 
 
+def test_linkedin_not_queued_warns_but_dispatches():
+    with Repo() as r:
+        r.plan('ht-b1', ['LinkedIn', 'Email', 'LinkedIn'])
+        p = r.run(['ht-b1'])
+        warn = '!!! WARNING linkedin-not-queued: ht-b1 has 2 LinkedIn picks'
+        check('guard: exit 0 (warn only)', p.returncode, 0)
+        check('guard: the dispatch still runs (dry run, then apply)',
+              r.dispatches(), [('ht-b1-dispatch-dry', False), ('ht-b1-dispatch', True)])
+        check('guard: warned before the dispatch and after its summary', p.stdout.count(warn), 2)
+        check('guard: the fix command is named',
+              'linkedin_approve_queue.py 2026-10-06 ht-b1 --apply' in p.stdout, True)
+        check('guard: nothing queued, no marker written',
+              [f for f in os.listdir(os.path.join(r.dir, 'tools/ingest/runs')) if 'linkedin-queued' in f], [])
+        r.clear_reports()
+        p = r.run(['ht-b1'], DRY_ONLY='1')
+        check('guard: DRY_ONLY gate shows it too', p.stdout.count(warn), 2)
+
+
+def test_linkedin_queued_or_none_is_quiet():
+    with Repo() as r:
+        r.plan('ht-b1', ['LinkedIn'])
+        r.marker('ht-b1', day='2026-10-12')               # applied on an earlier day: still counts
+        r.plan('ht-b2', ['Email', 'Email'])               # no LinkedIn picks
+        p = r.run(['ht-b1', 'ht-b2'])
+        check('guard: queued batch and email-only batch are quiet', 'linkedin-not-queued' in p.stdout, False)
+        check('guard: both dispatched', len(r.dispatches()), 4)
+
+
+def test_linkedin_other_batchs_marker_does_not_count():
+    with Repo() as r:
+        r.plan('ht-b1', ['LinkedIn'])
+        r.marker('ht-b10')
+        r.marker('xht-b1')
+        p = r.run(['ht-b1'])
+        check("guard: b10's or another label's marker is not ht-b1's",
+              p.stdout.count('WARNING linkedin-not-queued: ht-b1 has 1 LinkedIn pick '), 2)
+
+
 def test_shell_syntax():
     p = subprocess.run(['bash', '-n', os.path.join(HERE, 'dispatch.sh')], capture_output=True, text=True)
     check('bash -n dispatch.sh', (p.returncode, p.stderr), (0, ''))
@@ -194,7 +241,9 @@ def test_shell_syntax():
 TESTS = [test_no_gate_dry_run_runs_one_first, test_gate_dry_run_is_the_one_dry_run,
          test_reuse_picks_the_newest_gate_report, test_stale_gate_dry_run_is_not_reused,
          test_another_batchs_gate_run_does_not_count, test_off_switch_always_dry_runs_first,
-         test_scope_reaches_dispatch, test_shell_syntax]
+         test_scope_reaches_dispatch, test_linkedin_not_queued_warns_but_dispatches,
+         test_linkedin_queued_or_none_is_quiet, test_linkedin_other_batchs_marker_does_not_count,
+         test_shell_syntax]
 
 
 def main() -> int:
