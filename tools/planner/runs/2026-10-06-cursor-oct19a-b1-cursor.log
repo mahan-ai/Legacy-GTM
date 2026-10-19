@@ -687,3 +687,22 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-hooks/responses/judge-01.json /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-hooks/responses/judge-02.json --run 2026-10-19-cursor-oct19a-b1-hooks   [2026-10-19T15:45:20Z]
+judge  arrived 12  passed 9  stopped 3  BALANCED
+-- judge stopped, by reason --
+  judge:hold  (3)  75bee16a-54ef-4442-802f-436008fe3e31, 7e87b540-df8a-4698-a1e8-45a58e01516a, 9af25ff2-f485-49ca-ad7b-949317c62400
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-openers/responses/openers-01.json /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-openers/responses/openers-02.json --run 2026-10-19-cursor-oct19a-b1-openers   [2026-10-19T15:45:21Z]
+run 2026-10-19-cursor-oct19a-b1-openers
+openers /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-openers-openers.json  (12 passed)
+openers  arrived 34  passed 12  stopped 22  BALANCED
+-- openers stopped, by reason --
+  openers:held  (8)  16e6540b-b4e4-4856-b11c-15f4c794ec84, 981eb9d9-0c5c-49eb-9a6b-e0635f95d470, 9af25ff2-f485-49ca-ad7b-949317c62400, a83a1043-0daf-483f-88f8-30c1475f4ea5, dfad8c35-73ad-4bf3-a5e9-c4f593989397
+  openers:not_sales  (6)  87aad89a-5ede-42cd-9466-933d0af78404, 77a75034-5785-4f20-9b3b-8b287b2bb016, 30a2a1eb-9805-4ae0-b840-0cd447f10fed, 747ca6a0-46b2-4751-b58e-f0320f6a210e, bc5cfaf6-fbda-4075-8cd6-e5e152f10b4b
+  openers:no_email  (1)  d3e73a3d-1575-4cbc-a046-b68feabda3e2
+  openers:not_email  (5)  ebee01d7-eca7-4d5d-bafb-894734dd2d7f, 7e87b540-df8a-4698-a1e8-45a58e01516a, 000d9cf4-7ede-4522-be77-9019879cc344, 3910770f-1c56-4c8b-9e8d-75d6d2cf0f1d, b23778a3-6a3a-41fa-b225-68e6a474464c
+  openers:held_by_writer  (2)  0a64e26e-300f-41f8-958b-986c0277a511, 2087904b-e974-4b98-ac70-3c5434a06cde
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-19-cursor-oct19a-b1-openers --apply   [2026-10-19T15:45:21Z]
