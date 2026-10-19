@@ -66,3 +66,30 @@ report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b1-listings-listi
 [plan lock: waited 9s]   [2026-10-19T18:04:43Z]
 
 $ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19b-b1-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19b-b1-f1 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b1-listings-facts.json --facts tools/finder/runs/2026-10-19-cursor-oct19b-b1-presence-presence-facts.json   [2026-10-19T18:04:43Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 25  stopped 0  BALANCED
+fill  arrived 102  passed 39  stopped 63  BALANCED
+route  arrived 39  passed 39  stopped 0  BALANCED
+research  arrived 18  passed 0  stopped 18  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- fill stopped, by reason --
+  fill:contacted_recently  (25)  01c48775-425e-4173-b976-f06b024b82fd, 3b1f49dd-e74b-4e0f-a241-47b5266ab8f5, a602ee6e-2394-48ac-88d2-275645ffad17, 91cb08a9-88c4-4dac-bd0d-feeff83ab5c6, 93b8ab85-56d6-4d79-9192-21f9b6f73c49
+  fill:level_taken  (31)  ccb64014-fe93-4668-a6e0-18a324a896ea, ee3ec1d5-6b3f-4a15-ad96-f39d4eba7c9e, cbb958e1-a07f-4106-8af7-cce486c3d66e, 3d9adedc-0fed-499d-b988-3b8246785d7a, 4944c69f-1cb1-41a5-b485-34c2ede789d5
+  fill:no_persona  (4)  278b8268-1b41-41bf-ba8f-c7599386b76a, bf511620-17a9-4db6-9621-7d2c13816cc7, edbab2f2-55c0-436e-82c5-4376756f7c4c, efc184c7-826e-4410-98e9-7741c532808c
+  fill:left_company  (2)  99301264-8cdd-4bcb-a47f-dac11359aecf, 67aa5809-0bd1-433f-9171-c2fefb23131d
+  fill:replied  (1)  a59df8e3-f08e-47c6-a8cc-06670e899b9a
+-- research stopped, by reason --
+  research:hook_pending  (18)  3808222d-7473-42ba-a207-a27205f31a0c, 577c462d-c692-43b3-a837-bb61975249d3, 5782b12f-b659-4740-9b1a-bc4ff36b1639, 6502421e-1e87-48b9-8f6b-1d6432bc43e2, 5ccc709c-1ae6-4f97-a117-76209d2c132f
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b1-f1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b1-f1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct19b-b1-f1-presence-needed.json (13 to read)
+picks by channel: Email 31, LinkedIn 8
+accounts by size: 11-50 25
+applied: False
+attio writes skipped: 0
+[exit 0]
