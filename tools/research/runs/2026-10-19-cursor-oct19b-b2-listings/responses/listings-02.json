@@ -1,0 +1,95 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "5cc7004d-4421-4d8e-91ad-5b73a46383ba",
+      "domain": "bridger-properties.com",
+      "name": "Bridger Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Bridger Properties at bridger-properties.com is an Atlanta commercial real estate firm (leasing, occupier services, property and facility management). The site has no residential rental feed. Bridger Property Management in Bozeman, MT is a different company.",
+      "unknowns": "No AppFolio, Buildium, or rentals page turned up for this domain."
+    },
+    {
+      "account_id": "2c6f2234-8181-475e-af65-e6f02d690322",
+      "domain": "amcapla.com",
+      "name": "American Capital Realty Group, Inc.",
+      "listing_model": "mixed",
+      "live_listings": 137,
+      "feed_url": "https://americancapitalrealty.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "743 Hathaway Dr #107D",
+        "address_full": "743 Hathaway Dr #107D, Colorado Springs, CO 80915",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://americancapitalrealty.appfolio.com/listings/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The firm's AppFolio feed, linked from americancapitalrealty.com (info@amcapla.com), lists 743 Hathaway 107D, Colorado Springs, CO 80915, a 1-bedroom at $950, available now."
+      },
+      "evidence": "On 2026-10-19 americancapitalrealty.appfolio.com showed 138 cards, 137 of them apartments or houses (one $0 kiosk excluded). 743 Hathaway Dr #107D is the lowest listing id still on that feed. Zillow resolved the address but showed no Listed for rent row.",
+      "unknowns": "No listed-for-rent date for 743 Hathaway or the other low-id units checked (3380 W Portal, 7322 Florence, 825 Hathaway, 12234 Valley View). Those Zillow pages were off-market or the wrong unit."
+    },
+    {
+      "account_id": "d6327ce7-02f4-441d-ab72-b8474fee68bf",
+      "domain": "stonegatellc.com",
+      "name": "Stonegate Group LLC",
+      "listing_model": "mixed",
+      "live_listings": 4,
+      "feed_url": "https://stonegatellc.com/leasing/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bedroom at 3 Milk Street",
+        "address_full": "3 Milk Street, Westborough, MA 01581",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://stonegatellc.com/leasing/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Stonegate's leasing page says a 1-bedroom is available at 3 Milk Street, Westborough. The firm's project page describes the five apartments there (Piccadilly Place)."
+      },
+      "evidence": "On 2026-10-19 stonegatellc.com/leasing listed residential availability at 21 Summer Street, 45 E. Central Street, and 13 W. Central Street in Natick, plus a 1-bedroom at 3 Milk Street, Westborough, alongside office, retail, and industrial space. ZIP 01581 is on the firm's project coverage and ApartmentGuide's Piccadilly Place page.",
+      "unknowns": "No list date for the four residential buildings. A Compass page for 3 Milk St Unit 2 showed days on market 4 and a 7/13/2026 update, which conflict, so that counter was not used."
+    },
+    {
+      "account_id": "ee55a2be-fb07-46aa-a8ac-c328897f844c",
+      "domain": "capitolcorp.com",
+      "name": "Capitol Companies",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Capitol Companies (Capitol Property Management) at capitolcorp.com manages community associations and offers commercial realty services in VA, MD, and DC. No residential rental feed, AppFolio, or available-apartments page was found.",
+      "unknowns": "Did not find a public list of individual homes or apartments for rent under this domain."
+    },
+    {
+      "account_id": "fa29f0e2-0606-4a92-8565-317aee0229b4",
+      "domain": "classicpm.com",
+      "name": "Classic Property Management",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://classicpm.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "6521 Regina Dr",
+        "address_full": "6521 Regina Dr, Fort Worth, TX 76131",
+        "days": 60,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-20",
+        "source_url": "https://www.zillow.com/homes/6521-Regina-Dr-Fort-Worth,-TX-76131_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Classic PM AppFolio lists 6521 Regina Dr, Fort Worth, TX 76131, at $1,995. The Zillow rental description names Classic Property Management's resident benefits package, and the 10/6/2026 price change to $1,995 matches the feed."
+      },
+      "evidence": "AppFolio showed 14 homes on 2026-10-19. Zillow price history for 6521 Regina Dr, Fort Worth, TX 76131, latest Listed for rent is 8/20/2026 at $2,125, then price changes on 9/14/2026 and 10/6/2026 to $1,995. Today minus 8/20/2026 is 60 days. Later listed homes on the same feed were 45 days or fewer; 2325 Kingsway Dr was listed 6/19/2026 (122 days) and was not used.",
+      "unknowns": "213 Long Prairie Dr has price changes back to 3/14/2026 and no Listed for rent row in the visible history, so it was treated as 70+ days. 715 Oakwood Ln and 1740 Hidden Brook Dr had no usable Zillow listed-for-rent row."
+    }
+  ]
+}
