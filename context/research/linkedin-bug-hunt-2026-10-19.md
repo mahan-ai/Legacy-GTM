@@ -117,3 +117,43 @@ with their tool's tests. Both batch systems use the upstream tools, so one fix s
    Move luka to Europe/London and mahan to Europe/Paris (their proxy countries)?
 4. **Filip:** lanes, voice, daily number, or stay parked.
 5. **Caps:** stay at 6 a day per seat, or raise (engine limit 16)?
+
+## Outcome (2026-10-19, same day)
+
+**Commits:**
+- c0381dcd: the upstream fixes
+- aedec9eb: the engine fixes
+- e6354db6: `control:amendStepCasing`
+- 30fa0d21: the queue repair
+
+**Deploy:**
+- **Deployed:** fine-ladybug-452, 12:38 UTC.
+- **Backup:** Convex's snapshot export was stuck server-side ("already in progress" for 45+ min), so the backup is a full per-table dump instead (all 15 tables, each under the 10k row limit). It lives at `~/backups/linkedin-engine/2026-10-19-tables-predeploy/`. The deploy is code only, with no schema change.
+- **Tests:** vitest 1274 + 2 passing, tsc clean.
+
+**Fixed and verified live:**
+- **S1:** luka-main's invite poll completes again. It now sees **238** pending invites; it saw 0 before. Luka's hand-sent invites are now recorded with their real send dates, as human-observed. Today's slots are untouched.
+- **D1:** every poll on every seat now reports "full" coverage.
+- **S3:** wired. mahan-main's accept-rate count is 6, so it is filling. Halting stays off: `ACCEPT_RATE_ENFORCED = false` until Luka's call 2.
+- **P1:** 40 of 40 queued sales m1 texts are capitalised. Only the first letter changed; the guard refuses any other edit. Read back with 0 still lowercase. Log: `tools/linkedin/runs/2026-10-19-bughunt-casing.json`.
+- **P2/P3/P4:**
+  - 14 orders cancelled (`sequence:order_cancelled`, read back):
+    - 7 sensitive openers: Edward, Stewart, Dana E-D, Lucas, Michael D, JJ, Craig.
+    - 7 commercial: Guardian x2, Urban Renaissance x2, MCB, Madison Rogers, Kaitlyn O'Toole.
+  - Log: `tools/linkedin/runs/2026-10-19-bughunt-cancel.json`.
+  - Attio, read back: Guardian moved to Out - Not PM; Urban Renaissance and MCB moved to Out - Commercial.
+- **D6:** a new messaging webhook (…MdnA) covers all three seats. The Mahan-only …Ms7g is deleted. Log: `tools/linkedin/runs/2026-10-19-webhook-all-seats.json`.
+
+**Deployed, proven by tests, not yet seen live:**
+- S2: accept windows close at 7 days; withdrawals are due about 21 business days after the invite.
+- A1-A4.
+- D2-D5.
+- C1-C5.
+- P7.
+
+**Open:**
+- P5: Stephanie Haefner's m1 still says "my cofounder Luka hosts" twice. The fix changes words, not only case, so it waits on Luka's go. Brett and Tamra use "our podcast" and are fine.
+- P2: the 7 cancelled people need new hooks, written and then approved by Luka.
+- P6: a dispatch guard for LinkedIn picks that were never queued. Proposed, waiting on Luka.
+- Kyle Kraner (Schottenstein, 534 apartments) stays queued until Luka's call 6.
+- The Luka's calls list above, 1-5.
