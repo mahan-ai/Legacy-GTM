@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-19T13:38:09Z",
- "updated": "2026-10-19T21:25:08Z",
+ "updated": "2026-10-19T21:25:11Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct19a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct19a-b2-cursor-state.json",
@@ -759,7 +759,7 @@
    "commit": "committed and pushed to main"
   },
   "b4": {
-   "status": "gate",
+   "status": "stopped",
    "gate": {
     "ok": false,
     "checks": [
@@ -814,11 +814,12 @@
     "drafts": []
    },
    "report": null,
-   "at": "2026-10-19T21:25:08Z",
+   "at": "2026-10-19T21:25:11Z",
    "approved": 26,
    "flipped": 0,
    "approved_at": "2026-10-19T21:24:07Z",
-   "dry_report": "tools/ingest/runs/2026-10-19-cursor-oct19a-b4-dispatch-dry-check-5.json"
+   "dry_report": "tools/ingest/runs/2026-10-19-cursor-oct19a-b4-dispatch-dry-check-5.json",
+   "error": "gate failed: no unexpected holds: unexpected: David M. Sigler gate:hook_not_approved (0 held as the review already stopped them, 0 rejected by Luka)"
   }
  },
  "writeback": null,
