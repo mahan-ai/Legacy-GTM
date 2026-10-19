@@ -1,0 +1,283 @@
+{
+ "date": "2026-10-19",
+ "deployment": "dev fine-ladybug-452 (live, dryRun off)",
+ "seat": "luka-main",
+ "by": "luka",
+ "approval": "Luka 2026-10-19 via question tool on approval pack section A: hooks 1-4 'all approved', hooks 5-7 'all approved'. Lucas Yin: the researched neighborhood-council-letter hook, not the fallback.",
+ "method": "Orders built exactly as tools/ingest/unipile_provider._build_order: same campaign, every non-m1 step text copied byte-identical from the cancelled enrollment, m1 = pack text, bodyHash = FNV-1a, orderKey/orderImmutableHash = engine_client over (campaignId, personId, 'luka-main', bodyHashes); derivation re-checked by reproducing all 5 old keys. Dry run first (EngineClient dry_run=True), then submit_order. Precedent: 2026-10-10 Jeanne/Jeremy swap (new orderKey, same campaign, alongside the terminal row). The facade's POST /orders has no 'by' field; the approval is recorded here.",
+ "duplicateProfileRule": "orders.ts create step (c) refuses only when the person has an enrollment in a NON-terminal state; the cancelled rows are 'unreachable' (terminal), so they do not block. The new row reuses the enrollmentId string campaignId#personId; send.ts resolveContext picks the non-terminal row first (state index order).",
+ "queued": {
+  "Edward Russo": {
+   "campaignId": "li-sales-l4-luka-no-note",
+   "personId": "8c6427c8-dd1c-4e5a-8f8f-191ef6f4fe7c",
+   "oldOrderKey": "888888c9092e1c0fa5d45d05d31b10ef58c5062a2e79a540cedaf5becba9c017",
+   "orderKey": "304ce01724cd82e7b5fc1ba4fc66b5242cdfc1a04c746afc8ae41c221388eee9",
+   "orderImmutableHash": "3d575fb93a8d03bcf449819c7a08c931ad859611580c324a1a3e38ea207c9468",
+   "newHook": "Was reading up on kearny apartments and a real estate nj piece had you building a clubhouse at vermella west most people would never put in a blue collar town. Building for what the area can be in 20 years is a ballsy bet.",
+   "source": "https://re-nj.com/russo-development-is-bullish-on-kearny-and-the-ability-to-tap-an-underserved-market/",
+   "steps": [
+    {
+     "stepId": "invite",
+     "text": "",
+     "bodyHash": "811c9dc5"
+    },
+    {
+     "stepId": "m1",
+     "text": "Edward,\n\nWas reading up on kearny apartments and a real estate nj piece had you building a clubhouse at vermella west most people would never put in a blue collar town. Building for what the area can be in 20 years is a ballsy bet.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that answers every call and books the tour on your calendar. Anything it can't answer goes to your team.\n\nWant me to send a short video of it booking a tour?",
+     "bodyHash": "41fedeb7"
+    },
+    {
+     "stepId": "m2",
+     "text": "Edward, one more thing. It's live 48 hours after you say yes. You swap the phone number on up to 10 listings and share your tour calendar, and we handle the rest.\n\nWant to start with two or three listings?",
+     "bodyHash": "f8a89dce"
+    }
+   ],
+   "submit": {
+    "orderKey": "304ce01724cd82e7b5fc1ba4fc66b5242cdfc1a04c746afc8ae41c221388eee9",
+    "enrollmentId": "li-sales-l4-luka-no-note#8c6427c8-dd1c-4e5a-8f8f-191ef6f4fe7c",
+    "created": true,
+    "state": "planned",
+    "resolvedBy": "post"
+   },
+   "readBack": {
+    "state": "planned",
+    "nextStepId": "invite",
+    "nextDueAt": 1792430355920,
+    "m1MatchesPack": true,
+    "otherStepsByteIdentical": true,
+    "m1BodyHash": "41fedeb7",
+    "seat": "kh757cr0t8942hb0x6zbmkpjx98fwwsj"
+   }
+  },
+  "Michael Daniels": {
+   "campaignId": "li-mentorship-l4-luka-no-note",
+   "personId": "609f78d8-39e9-4b88-a6d8-5027f686f17b",
+   "oldOrderKey": "faa3e466f6188aca592f5dee140e5b6ab5baa0a7de5acc7cb28ccb1ccba1e80e",
+   "orderKey": "5905f2acb24df692134e6d101eaf0a1f3cba179092655a656654662c4c5ae2e0",
+   "orderImmutableHash": "1cc278f85005dcd77fcb55f394bff0d819b949a7f0a28366811eaa97ddd063e5",
+   "newHook": "i was on chatgpt asking how chicago landlords handle renters who'd rather text than talk, and your apartment summit keynote came up, texts making residents more demanding and yelp held over your head. That's the kind of thinking i want in my corner.",
+   "source": "https://rejournals.com/cagans-daniels-apartment-property-management-undergoing-changes/",
+   "steps": [
+    {
+     "stepId": "invite",
+     "text": "",
+     "bodyHash": "811c9dc5"
+    },
+    {
+     "stepId": "m1",
+     "text": "Michael, i was on chatgpt asking how chicago landlords handle renters who'd rather text than talk, and your apartment summit keynote came up, texts making residents more demanding and yelp held over your head. That's the kind of thinking i want in my corner.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I'm stuck on where a renter or an owner should always get a person.\n\nWould you give me 20 minutes to pick your brain?",
+     "bodyHash": "b748f88f"
+    },
+    {
+     "stepId": "m2",
+     "text": "Michael, I'd ask how you think about AI and your people, and you'd tell me where I'm wrong.\n\nWould you give me 20 minutes, or just tell me in one line what you'd never let AI handle at your company?",
+     "bodyHash": "650d7a01"
+    }
+   ],
+   "submit": {
+    "orderKey": "5905f2acb24df692134e6d101eaf0a1f3cba179092655a656654662c4c5ae2e0",
+    "enrollmentId": "li-mentorship-l4-luka-no-note#609f78d8-39e9-4b88-a6d8-5027f686f17b",
+    "created": true,
+    "state": "planned",
+    "resolvedBy": "post"
+   },
+   "readBack": {
+    "state": "planned",
+    "nextStepId": "invite",
+    "nextDueAt": 1792430356278,
+    "m1MatchesPack": true,
+    "otherStepsByteIdentical": true,
+    "m1BodyHash": "b748f88f",
+    "seat": "kh757cr0t8942hb0x6zbmkpjx98fwwsj"
+   }
+  },
+  "Stewart Beal": {
+   "campaignId": "li-sales-l4-luka-note",
+   "personId": "15a4b83d-af31-4f89-b687-8dadd40be763",
+   "oldOrderKey": "a6598c2298ec4aaa276b789731ccddfa7739be88d82c71e1926efb77c6f970ce",
+   "orderKey": "2d7c526a987514ae9108ab9361bef136707f0ad620b2dd9eff59b1ba9696ccf6",
+   "orderImmutableHash": "3882fb8197d73947956eb25efac62d609ceffb6ea4b803ef9d60b46b2d5d6ee3",
+   "newHook": "Went down a rabbit hole on depot town and an old concentrate q&a had you refusing to walk away from the thompson block after the fire. I finish what I start, no matter how difficult or costly, is a hell of a line.",
+   "source": "https://concentratemedia.com/bealthompsonblockypsilanti0091/",
+   "steps": [
+    {
+     "stepId": "invite",
+     "text": "Stewart, I work with property management teams on the leasing calls that come in after hours. Figured I'd connect first.",
+     "bodyHash": "d45ba1b2"
+    },
+    {
+     "stepId": "m1",
+     "text": "Stewart,\n\nWent down a rabbit hole on depot town and an old concentrate q&a had you refusing to walk away from the thompson block after the fire. I finish what I start, no matter how difficult or costly, is a hell of a line.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that answers every call and books the tour on your calendar. Anything it can't answer goes to your team.\n\nWant me to send a short video of it booking a tour?",
+     "bodyHash": "793b3e5d"
+    },
+    {
+     "stepId": "m2",
+     "text": "Stewart, one more thing. It's live 48 hours after you say yes. You swap the phone number on up to 10 listings and share your tour calendar, and we handle the rest.\n\nWant to start with two or three listings?",
+     "bodyHash": "7c3423c5"
+    }
+   ],
+   "submit": {
+    "orderKey": "2d7c526a987514ae9108ab9361bef136707f0ad620b2dd9eff59b1ba9696ccf6",
+    "enrollmentId": "li-sales-l4-luka-note#15a4b83d-af31-4f89-b687-8dadd40be763",
+    "created": true,
+    "state": "planned",
+    "resolvedBy": "post"
+   },
+   "readBack": {
+    "state": "planned",
+    "nextStepId": "invite",
+    "nextDueAt": 1792430356668,
+    "m1MatchesPack": true,
+    "otherStepsByteIdentical": true,
+    "m1BodyHash": "793b3e5d",
+    "seat": "kh757cr0t8942hb0x6zbmkpjx98fwwsj"
+   }
+  },
+  "Dana Evans-Dovell": {
+   "campaignId": "li-sales-l4-luka-note",
+   "personId": "19c66040-2443-484f-be81-4913bde9847e",
+   "oldOrderKey": "c9c8304d343c4255b8d697a4880555299ae0254a6f152efcce752ebedc7b626d",
+   "orderKey": "58eddb9d178072304964e803a573acd323ff3a0aed45f34ef8e332992176c56c",
+   "orderImmutableHash": "b53f32f1eac1360f3ad5fcda590da3003040c0d7e64fccf8ed8ffa84e4a1e055",
+   "newHook": "Was googling who runs build to rent communities in texas and your futureplace panel on the state of BTR came up. Pretty cool to hear the operations side of it next to the developers.",
+   "source": "https://www.linkedin.com/posts/dana-evans-dovell_futureplace-activity-7119829440699801600-SEbk",
+   "steps": [
+    {
+     "stepId": "invite",
+     "text": "Dana, I work with property management teams on the leasing calls that come in after hours. Figured I'd connect first.",
+     "bodyHash": "00f0160a"
+    },
+    {
+     "stepId": "m1",
+     "text": "Dana,\n\nWas googling who runs build to rent communities in texas and your futureplace panel on the state of BTR came up. Pretty cool to hear the operations side of it next to the developers.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that answers every call and books the tour on your calendar. Anything it can't answer goes to your team.\n\nWant me to send a short video of it booking a tour?",
+     "bodyHash": "c871b7f3"
+    },
+    {
+     "stepId": "m2",
+     "text": "Dana, one more thing. It's live 48 hours after you say yes. You swap the phone number on up to 10 listings and share your tour calendar, and we handle the rest.\n\nWant to start with two or three listings?",
+     "bodyHash": "7dbfb78d"
+    }
+   ],
+   "submit": {
+    "orderKey": "58eddb9d178072304964e803a573acd323ff3a0aed45f34ef8e332992176c56c",
+    "enrollmentId": "li-sales-l4-luka-note#19c66040-2443-484f-be81-4913bde9847e",
+    "created": true,
+    "state": "planned",
+    "resolvedBy": "post"
+   },
+   "readBack": {
+    "state": "planned",
+    "nextStepId": "invite",
+    "nextDueAt": 1792430356963,
+    "m1MatchesPack": true,
+    "otherStepsByteIdentical": true,
+    "m1BodyHash": "c871b7f3",
+    "seat": "kh757cr0t8942hb0x6zbmkpjx98fwwsj"
+   }
+  },
+  "Lucas Yin": {
+   "campaignId": "li-sales-l4-luka-no-note",
+   "personId": "115ecca7-f94b-4dd0-a42e-8b912764385a",
+   "oldOrderKey": "caae2b7a23053b3bd8921670296537e30fe088bcdfc5990a196db4f97024d22f",
+   "orderKey": "cd64fa35f8ad6a7c3e94f1c4e8ed282365d4bfde044bed0bfb666f13d95a157d",
+   "orderImmutableHash": "6ce005dedb4c5d48a8ff38827b29ace2ca8605dd93d76bf29af22adb1e953b6b",
+   "newHook": "Ended up on a neighborhood council letter while reading about coliving near usc, and it named you as the one neighbors could reach any time, day or night. Being that number for a whole neighborhood is a big job.",
+   "source": "https://www.nandc.org/assets/documents/19/meeting65b992291bccf.pdf",
+   "steps": [
+    {
+     "stepId": "invite",
+     "text": "",
+     "bodyHash": "811c9dc5"
+    },
+    {
+     "stepId": "m1",
+     "text": "Lucas,\n\nEnded up on a neighborhood council letter while reading about coliving near usc, and it named you as the one neighbors could reach any time, day or night. Being that number for a whole neighborhood is a big job.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that answers every call and books the tour on your calendar. Anything it can't answer goes to your team.\n\nWant me to send a short video of it booking a tour?",
+     "bodyHash": "d6c35aa0"
+    },
+    {
+     "stepId": "m2",
+     "text": "Lucas, one more thing. It's live 48 hours after you say yes. You swap the phone number on up to 10 listings and share your tour calendar, and we handle the rest.\n\nWant to start with two or three listings?",
+     "bodyHash": "dbd17ac1"
+    }
+   ],
+   "submit": {
+    "orderKey": "cd64fa35f8ad6a7c3e94f1c4e8ed282365d4bfde044bed0bfb666f13d95a157d",
+    "enrollmentId": "li-sales-l4-luka-no-note#115ecca7-f94b-4dd0-a42e-8b912764385a",
+    "created": true,
+    "state": "planned",
+    "resolvedBy": "post"
+   },
+   "readBack": {
+    "state": "planned",
+    "nextStepId": "invite",
+    "nextDueAt": 1792430357333,
+    "m1MatchesPack": true,
+    "otherStepsByteIdentical": true,
+    "m1BodyHash": "d6c35aa0",
+    "seat": "kh757cr0t8942hb0x6zbmkpjx98fwwsj"
+   }
+  }
+ },
+ "held": {
+  "JJ Bistricer": {
+   "oldEnrollmentId": "li-podcast-l4-luka-note#f5f0ca9d-c0d5-4a96-8e94-f335736e6792",
+   "reason": "Invite already sent and pending from luka-main; outbox row '<campaign>#<person>#invite' is state 'sent'. A new order on the same campaign starts 'planned' with nextStepId invite; tick.ts step 6 mayArmRetry refuses any non-released outbox row -> slot expired 'outbox:already_claimed' every tick, the row stays due and blocks luka-main's invite slots. If it ever reached send, Unipile would 422 cannot_resend_yet/already_invited_recently -> terminate_step, cost 1 (charged as an invite). No verb creates an order at invite_sent (amendStepCasing is case-only and refuses ended rows)."
+  },
+  "Craig D Hanson": {
+   "oldEnrollmentId": "li-sales-l4-luka-no-note#e693857f-944d-4f71-998f-5946282f9dea",
+   "reason": "Same as JJ: pending invite from luka-main, invite outbox row 'sent'."
+  }
+ },
+ "attio": {
+  "Edward Russo": {
+   "outreach_hook": "Was reading up on kearny apartments and a real estate nj piece had you building a clubhouse at vermella west most people would never put in a blue collar town. Building for what the area can be in 20 years is a ballsy bet.",
+   "hook_status": "approved",
+   "outreach_evidence": "https://re-nj.com/russo-development-is-bullish-on-kearny-and-the-ability-to-tap-an-underserved-market/",
+   "matches": true,
+   "firstChar": "W"
+  },
+  "Michael Daniels": {
+   "outreach_hook": "i was on chatgpt asking how chicago landlords handle renters who'd rather text than talk, and your apartment summit keynote came up, texts making residents more demanding and yelp held over your head. That's the kind of thinking i want in my corner.",
+   "hook_status": "approved",
+   "outreach_evidence": "https://rejournals.com/cagans-daniels-apartment-property-management-undergoing-changes/",
+   "matches": true,
+   "firstChar": "i"
+  },
+  "Stewart Beal": {
+   "outreach_hook": "Went down a rabbit hole on depot town and an old concentrate q&a had you refusing to walk away from the thompson block after the fire. I finish what I start, no matter how difficult or costly, is a hell of a line.",
+   "hook_status": "approved",
+   "outreach_evidence": "https://concentratemedia.com/bealthompsonblockypsilanti0091/",
+   "matches": true,
+   "firstChar": "W"
+  },
+  "Dana Evans-Dovell": {
+   "outreach_hook": "Was googling who runs build to rent communities in texas and your futureplace panel on the state of BTR came up. Pretty cool to hear the operations side of it next to the developers.",
+   "hook_status": "approved",
+   "outreach_evidence": "https://www.linkedin.com/posts/dana-evans-dovell_futureplace-activity-7119829440699801600-SEbk",
+   "matches": true,
+   "firstChar": "W"
+  },
+  "Lucas Yin": {
+   "outreach_hook": "Ended up on a neighborhood council letter while reading about coliving near usc, and it named you as the one neighbors could reach any time, day or night. Being that number for a whole neighborhood is a big job.",
+   "hook_status": "approved",
+   "outreach_evidence": "https://www.nandc.org/assets/documents/19/meeting65b992291bccf.pdf",
+   "matches": true,
+   "firstChar": "E"
+  },
+  "JJ Bistricer": {
+   "outreach_hook": "was digging into downtown brooklyn's early condo conversions and an old real deal piece had you riding out 2008 at belltel lofts, betting real estate always comes back. Would love to have you on my podcast to talk about holding a project through a crash.",
+   "hook_status": "approved",
+   "outreach_evidence": "https://therealdeal.com/magazine/new-york-january-2009/what-s-a-developer-to-do-tuejan0623271605002009/",
+   "matches": true,
+   "firstChar": "w"
+  },
+  "Craig D Hanson": {
+   "outreach_hook": "Your talk on culture by design, not default came up when i was googling wichita property managers and the teams behind them. Pretty rare to hear someone running apartments put it that plainly.",
+   "hook_status": "approved",
+   "outreach_evidence": "https://craigdhanson.com/",
+   "matches": true,
+   "firstChar": "Y"
+  }
+ },
+ "attioNote": "campaign_enrollments rows for all 7 still read outcome Active on the same campaign_name (the 10-19 cancel did not change them); left as is. JJ and Craig rows read Active while their engine rows are terminal."
+}
