@@ -1,0 +1,49 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "4c240a2f-43e8-4b00-b77b-642790914d67",
+      "domain": "propadvantage.com",
+      "name": "Property Advantage",
+      "listing_model": "per-address",
+      "live_listings": 30,
+      "feed_url": "https://propertyadvantage.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "228 H Street #Q",
+        "address_full": "228 H Street #Q, Chula Vista, CA 91910",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-17",
+        "source_url": "https://www.zillow.com/homes/228-H-Street-APT-Q-Chula-Vista,-CA-91910_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio feed at propertyadvantage.appfolio.com lists 228 H Street #Q, Chula Vista, CA 91910 at $1,750, and Zillow's rental price history for that same unit in Chula Vista lists it for rent at $1,750."
+      },
+      "evidence": "On 2026-10-19 the AppFolio feed showed 30 live residential listings (32 listing blocks, 2 titled not active). Zillow's latest Listed for rent row for 228 H St #Q, Chula Vista, CA 91910 is 8/17/2026 at $1,750, which matches the live feed rent. 2026-10-19 minus 2026-08-17 is 63 days. Units #L and #H at the same building were also listed 8/17/2026. 228 H St #N was listed 6/22/2026 (119 days) and was not used. The next oldest dated home was 13787 Mango Dr, Del Mar, listed 9/9/2026 (40 days).",
+      "unknowns": "Zillow returned no rental price history for several live feed addresses, including 1354 Hornblend St #A, 1563 9th Ave, 1560 10th Ave, 504 Holly St, 7010 Casa Ln #01, 4940 Comanche Dr #7, 4618 63rd St, and 7932 La Mesa Blvd #D. 1510 Summit Ave resolved to the wrong property."
+    },
+    {
+      "account_id": "6f08efff-7053-40c0-99cb-77bb0ae3a7c3",
+      "domain": "propertyss.com",
+      "name": "Property Solutions & Services, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 12,
+      "feed_url": "https://paa.propertyss.com/floorplans",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 1254-404 at Plymouth Avenue Apartments",
+        "address_full": "1255 Queen Ave N, Minneapolis, MN 55411",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://paa.propertyss.com/floorplans/0b",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Apartment #1254-404 is on paa.propertyss.com, a RentCafe community site on Property Solutions & Services' own domain. The company site propertyss.com is the Minneapolis firm Property Solutions & Services, Inc."
+      },
+      "evidence": "Plymouth Avenue Apartments' floor-plan page lists the 0B studio as 2 available ($673 to $945) and the 1E 1-bed as 1 available ($1,100). The 0B page lists apartment #1254-404 at $673. Other propertyss.com community pages also show open floor plans: Stonehouse Square 0A (1 available), PERIS Hill 0E (1 available), and 3301 Nicollet A01 (7 available).",
+      "unknowns": "No per-unit listed date. The company rental-properties page is a waitlist and availability map whose marker rows did not render in the HTML. Gateway Northeast, Trail Pointe Ridge, The Terraces/McLean, and PRG II were not fully counted. A PRG II 2-bed search said no listings matched."
+    }
+  ]
+}
