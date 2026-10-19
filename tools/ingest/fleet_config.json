@@ -7,9 +7,10 @@
     "reply_rate_percentage": 30
   },
   "pool": {
-    "_comment": "platforms_allowed: the only mailbox platforms (fleet.platform_of) the shared campaign pool may assign. Microsoft stays warming but never joins a campaign (Luka 2026-10-09: keep microsoft out completely).",
+    "_comment": "platforms_allowed: the only mailbox platforms (fleet.platform_of) the shared campaign pool may assign. Microsoft was out 2026-10-09..18 (4 of 5 seed first touches in spam); back in 2026-10-19 (Luka: \"assign these email addresses to smartlead\"; seed test that day: 32 of 32 Microsoft first touches in Inbox, to Google and Microsoft recipients).",
     "platforms_allowed": [
-      "google"
+      "google",
+      "microsoft"
     ],
     "min_days_in_warmup": 14,
     "good_reputation": [
@@ -28,7 +29,8 @@
       "target_limit": 10
     },
     "microsoft": {
-      "min_days_in_warmup": 21,
+      "_comment": "min_days_in_warmup 31 = pool entry on 2026-10-19 (warm-up day 31), so the 2 -> 5 entry ramp starts that day: 2/day, 3 from 10-22, 4 from 10-25, 5 from 10-28. Each step takes a `fleet limits --apply` run on that day.",
+      "min_days_in_warmup": 31,
       "entry_limit": 2,
       "ramp_step": 1,
       "ramp_every_days": 3,

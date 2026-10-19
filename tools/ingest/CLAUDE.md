@@ -345,8 +345,11 @@ derivable from a quick read. Its header still says "Deployed to DEV only", but l
 
 Full text: `docs/fleet.md`.
 - `fleet connect|warm|bcc|limits [--apply]`; `report`/`oauth-status` are read-only.
-- **The campaign pool is Google-only** (`pool.platforms_allowed`); Microsoft mailboxes keep warming. The pool rule
-  lives only in `fleet.smartlead_pool()` (warm-up days per platform, reputation, sender name, signature, BCC).
+- **The campaign pool is Google + Microsoft** (`pool.platforms_allowed`, since 2026-10-19). The pool rule lives only
+  in `fleet.smartlead_pool()` (warm-up days per platform, reputation, sender name, signature, BCC). Pool assignment
+  only ADDS senders; removing one is `DELETE /campaigns/{id}/email-accounts` (`email_account_ids`).
+- `instantly_setup` reports an empty pool (`pool:no_signature`) while the Campaigns tab holds LinkedIn rows: they
+  have no email copy section, so the signature rule switches on. Known gap, 2026-10-19.
 - BCC is set once per mailbox, never per campaign; `fleet bcc` backfills it. OAuth mailboxes are connected by hand.
 - BCC and daily-limit updates go to `POST /email-accounts/{id}`; the create route `/email-accounts/save` needs a
   full body (even with an `id`) and `warmup_enabled`.
