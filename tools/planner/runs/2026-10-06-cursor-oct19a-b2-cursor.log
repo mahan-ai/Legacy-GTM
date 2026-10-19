@@ -103,3 +103,28 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-19T14:53:03Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19a-b2-f1-contact.json --label cursor-oct19a-b2-c1 --cap-usd 2.00 --apply   [2026-10-19T14:53:03Z]
+[contact] WARNING: findymail did not answer 27 lookup(s) (27 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 43  passed 42  stopped 1  BALANCED
+recheck  arrived 3  passed 3  stopped 0  BALANCED
+convention  arrived 39  passed 12  stopped 27  BALANCED
+finders  arrived 27  passed 11  stopped 16  BALANCED
+verify  arrived 23  passed 23  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 42  passed 23  stopped 19  BALANCED
+write  arrived 43  passed 43  stopped 0  BALANCED
+queue  arrived 23  passed 23  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (1)  af3b0c07-0e26-4335-9376-7b53d29c5a94
+-- convention stopped, by reason --
+  convention:no_pattern  (14)  0c63d09a-e123-4056-8c3a-8b71380e14ec, 22154692-c2e3-4821-a306-7753012f9970, 46cb6357-7a88-4ba0-af3d-da387f910be8, 832c394c-ef7f-4122-abbb-931003589aec, 46ce4835-8eb2-476f-8416-a7b4914fba3e
+  convention:not_verified  (13)  01498ace-8df7-4f27-ada1-90681a2a6747, 0517a9b2-1666-41ac-acce-5b55da2e1dde, 0cee7ab3-995e-477f-8e9a-cfdacf357af6, e35497c1-d13e-4a5c-8f0e-3d5e0da68fa5, 11cdf4b0-2f22-4673-89bd-ddebd45d11c8
+-- finders stopped, by reason --
+  finder:not_found  (16)  0c63d09a-e123-4056-8c3a-8b71380e14ec, 22154692-c2e3-4821-a306-7753012f9970, 46cb6357-7a88-4ba0-af3d-da387f910be8, 832c394c-ef7f-4122-abbb-931003589aec, 31d68bc4-9016-4ddf-8c36-4bb2c0454736
+-- outcome stopped, by reason --
+  contact:not_found  (16)  01498ace-8df7-4f27-ada1-90681a2a6747, 0517a9b2-1666-41ac-acce-5b55da2e1dde, 0c63d09a-e123-4056-8c3a-8b71380e14ec, 0cee7ab3-995e-477f-8e9a-cfdacf357af6, 22154692-c2e3-4821-a306-7753012f9970
+  contact:email_taken  (3)  2a93342b-890a-40d1-b9dc-74bf5ebe65a8, fb428ca1-bd13-4e7c-9343-6e3ecc855edc, 384a666d-6cab-464b-a1a0-d257c845d371
+[exit 0]
+[plan lock: waited 7s]   [2026-10-19T14:57:19Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19a-b2-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19a-b2-r1 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b2-listings-facts.json   [2026-10-19T14:57:19Z]
