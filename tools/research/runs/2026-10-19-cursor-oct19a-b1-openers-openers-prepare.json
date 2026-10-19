@@ -1,0 +1,137 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-19-cursor-oct19a-b1-openers-openers-prepare",
+ "label": "cursor-oct19a-b1-openers-openers-prepare",
+ "started": "2026-10-19T15:16:04Z",
+ "ended": "2026-10-19T15:16:04Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 34,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "16e6540b-b4e4-4856-b11c-15f4c794ec84",
+     "reason": "openers:held",
+     "detail": "row 2 (ipgliving.com): pick is held"
+    },
+    {
+     "id": "981eb9d9-0c5c-49eb-9a6b-e0635f95d470",
+     "reason": "openers:held",
+     "detail": "row 3 (rentplum.com): pick is held"
+    },
+    {
+     "id": "87aad89a-5ede-42cd-9466-933d0af78404",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (ipgliving.com): lane content"
+    },
+    {
+     "id": "d3e73a3d-1575-4cbc-a046-b68feabda3e2",
+     "reason": "openers:no_email",
+     "detail": "row 7 (bayshoreprop.com): no email yet, still needs a contact lookup"
+    },
+    {
+     "id": "77a75034-5785-4f20-9b3b-8b287b2bb016",
+     "reason": "openers:not_sales",
+     "detail": "row 10 (rentberger.com): lane content"
+    },
+    {
+     "id": "ebee01d7-eca7-4d5d-bafb-894734dd2d7f",
+     "reason": "openers:not_email",
+     "detail": "row 12 (home365.co): LinkedIn pick, its copy uses only the hook"
+    },
+    {
+     "id": "9af25ff2-f485-49ca-ad7b-949317c62400",
+     "reason": "openers:held",
+     "detail": "row 14 (acepm.net): pick is held"
+    },
+    {
+     "id": "a83a1043-0daf-483f-88f8-30c1475f4ea5",
+     "reason": "openers:held",
+     "detail": "row 15 (doorstead.com): pick is held"
+    },
+    {
+     "id": "30a2a1eb-9805-4ae0-b840-0cd447f10fed",
+     "reason": "openers:not_sales",
+     "detail": "row 17 (33realty.com): lane content"
+    },
+    {
+     "id": "dfad8c35-73ad-4bf3-a5e9-c4f593989397",
+     "reason": "openers:held",
+     "detail": "row 19 (greenresidential.com): pick is held"
+    },
+    {
+     "id": "6820f587-2e89-432d-8a4c-a12e522609b5",
+     "reason": "openers:held",
+     "detail": "row 20 (dominionra.com): pick is held"
+    },
+    {
+     "id": "747ca6a0-46b2-4751-b58e-f0320f6a210e",
+     "reason": "openers:not_sales",
+     "detail": "row 22 (belmontmgt.net): lane content"
+    },
+    {
+     "id": "bc5cfaf6-fbda-4075-8cd6-e5e152f10b4b",
+     "reason": "openers:not_sales",
+     "detail": "row 23 (fingermanagement.com): lane content"
+    },
+    {
+     "id": "c95d69d9-c8da-44fd-ac3e-c1b0372c9557",
+     "reason": "openers:not_sales",
+     "detail": "row 24 (utahrentals.com): lane content"
+    },
+    {
+     "id": "9d80ba46-58c2-42c3-b512-1a2fff1a3042",
+     "reason": "openers:held",
+     "detail": "row 25 (fingermanagement.com): pick is held"
+    },
+    {
+     "id": "7e87b540-df8a-4698-a1e8-45a58e01516a",
+     "reason": "openers:not_email",
+     "detail": "row 26 (ipgliving.com): LinkedIn pick, its copy uses only the hook"
+    },
+    {
+     "id": "75bee16a-54ef-4442-802f-436008fe3e31",
+     "reason": "openers:held",
+     "detail": "row 28 (33realty.com): pick is held"
+    },
+    {
+     "id": "000d9cf4-7ede-4522-be77-9019879cc344",
+     "reason": "openers:not_email",
+     "detail": "row 30 (mediatemanagement.com): LinkedIn pick, its copy uses only the hook"
+    },
+    {
+     "id": "3910770f-1c56-4c8b-9e8d-75d6d2cf0f1d",
+     "reason": "openers:not_email",
+     "detail": "row 33 (resicap.com): LinkedIn pick, its copy uses only the hook"
+    },
+    {
+     "id": "b23778a3-6a3a-41fa-b225-68e6a474464c",
+     "reason": "openers:not_email",
+     "detail": "row 34 (resicap.com): LinkedIn pick, its copy uses only the hook"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.003,
+  "by_stage": {
+   "openers": 0.003
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-19-cursor-oct19a-b1-openers",
+  "today": "2026-10-19",
+  "source": "tools/planner/runs/2026-10-06-cursor-oct19a-b1-final-plan.json",
+  "prompts": [
+   "/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-openers/prompts/openers-01.md",
+   "/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-openers/prompts/openers-02.md"
+  ]
+ }
+}
