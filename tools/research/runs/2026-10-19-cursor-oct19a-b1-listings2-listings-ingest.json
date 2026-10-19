@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-19-cursor-oct19a-b1-listings2-listings-ingest",
+ "label": "cursor-oct19a-b1-listings2-listings-ingest",
+ "started": "2026-10-19T15:15:13Z",
+ "ended": "2026-10-19T15:15:13Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-19-cursor-oct19a-b1-listings2",
+  "today": "2026-10-19",
+  "facts_path": "/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-listings2-facts.json",
+  "facts_written": 5,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 1,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "4c240a2f-43e8-4b00-b77b-642790914d67",
+    "domain": "propadvantage.com",
+    "name": "Property Advantage",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "6f08efff-7053-40c0-99cb-77bb0ae3a7c3",
+    "domain": "propertyss.com",
+    "name": "Property Solutions & Services, Inc.",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}
