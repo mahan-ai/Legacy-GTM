@@ -3634,6 +3634,136 @@ class Agent:
         items.sort(key=lambda i: (i["since"] is None, i["since"] or ""))
         return items
 
+    # booked conversations (Cal.com webhook, Luka 2026-10-19) ---------------
+
+    def _booking_attio(self):
+        if not self.config.lead_lists:
+            return None
+        attio = getattr(self, "lead_lists_attio", None)
+        if attio is None:
+            from .attio import Attio
+            attio = Attio(dry_run=False)
+        return attio
+
+    def _booking_to_attio(self, state: dict, booking: dict) -> dict:
+        """Attio for one booking: the address they booked with onto their
+        record, their row on Booked conversations, the calendar meeting
+        linked to them and their company. Never raises."""
+        from . import bookings as bookings_mod
+        out: dict = {}
+        attio = self._booking_attio()
+        if attio is None:
+            return {"skipped": "no Attio"}
+        try:
+            emails = [a["email"] for a in booking.get("attendees") or [] if a.get("email")]
+            pid, cid = bookings_mod.find_person(attio, [state.get("lead_email")] + emails)
+            if not pid:
+                return {"skipped": "person not in Attio"}
+            out["emails_added"] = bookings_mod.add_emails(attio, pid, emails)
+            values = bookings_mod.entry_values(
+                booking, state, lane=lane_of(state.get("campaign_name")),
+                slack_thread=slack_thread_link(state.get("channel"), state.get("thread_ts")))
+            out["list"] = bookings_mod.sync_booking(attio, person_id=pid, values=values)
+            if booking.get("status") != "Cancelled":
+                out["meeting"] = bookings_mod.link_meeting(attio, booking, pid, cid) or "not synced yet"
+        except Exception as e:
+            out["error"] = str(e)[:160]
+            self.log(kind="booking_attio_failed", lead=state.get("lead_email"), error=out["error"])
+        return out
+
+    def _all_threads(self) -> dict[str, dict]:
+        out = {}
+        for key in self.store.list(f"{self.config.prefix}reply-threads/"):
+            try:
+                st = self.store.get(key) or {}
+            except Exception:
+                continue
+            if st.get("lead_email"):
+                out[str(st["lead_email"]).lower()] = st
+        return out
+
+    def handle_booking(self, body: dict) -> dict:
+        """A Cal.com booking, reschedule or cancellation (webhook): the lead's
+        thread records it (the chase stops while a call is booked, Luka
+        2026-10-19: "very dangerous to send follow ups when meetings are
+        booked"), a line in their Slack thread, their Attio lists, the Booked
+        conversations list and the calendar meeting linked to them. Matched
+        by address, the link's `lead`, else a full name only one thread has.
+        No match: one line in #alerts, never silent."""
+        from . import bookings as bookings_mod
+        b = bookings_mod.parse_webhook(body)
+        if not b:
+            return {"ok": True, "action": "ignored"}
+        start = _parse_time(b.get("start"))
+        when = cal_mod.when_label(start) if start else "?"
+        who = ", ".join(f"{a.get('name') or ''} <{a.get('email')}>".strip() for a in b.get("attendees") or [])
+        lead, how = bookings_mod.match_lead(b, self._all_threads())
+        if not lead:
+            note = (f"\U0001F4C5 {b['status']} with no matching lead: {events_mod._mrkdwn(who)} · "
+                    f"{events_mod._mrkdwn(b.get('event') or b.get('title') or '')} · {when} ({how})")
+            try:
+                self.slack.post(self.config.channel, note, [_section(note)])
+            except ReplyAgentError as e:
+                self.log(kind="slack_error", error=str(e))
+            self.log(kind="booking_unmatched", status=b["status"], why=how)
+            return {"ok": True, "action": "unmatched", "why": how}
+        key = self.thread_key(lead)
+        state = self.store.get(key) or {}
+        kept = [x for x in state.get("bookings") or []
+                if isinstance(x, dict) and x.get("uid") not in (b["uid"], b.get("rescheduled_from"))]
+        record = {"uid": b["uid"], "start": b.get("start"), "label": when, "event": b.get("event"),
+                  "meeting_url": b.get("meeting_url"), "at": b.get("booked_at") or _iso(self.now()),
+                  "by": "Cal.com", "emails": [a.get("email") for a in b.get("attendees") or []], "matched": how}
+        if b["status"] == "Cancelled":
+            state.setdefault("bookings_cancelled", []).append({**record, "cancelled_at": _iso(self.now())})
+            state["bookings"] = kept
+            if not kept and state.get("chase_status") == chase_mod.BOOKED:
+                state.update(chase_status=chase_mod.CHASING, chase_reason="booking cancelled")
+            line = f"\u274C Call cancelled: {when}. The chase picks up again."
+        else:
+            state["bookings"] = kept + [record]
+            state.update(chase_status=chase_mod.BOOKED, chase_reason=f"booked on Cal.com ({b.get('start')})")
+            verb = "moved the call to" if b["status"] == "Rescheduled" else "booked"
+            other = [e for e in record["emails"] if e and e != lead]
+            line = (f"\U0001F4C5 {events_mod._mrkdwn(state.get('lead_name') or lead)} {verb} "
+                    f"{events_mod._mrkdwn(b.get('event') or 'a call')}: {when}"
+                    + (f" (booked as {events_mod._mrkdwn(', '.join(other))})" if other else "")
+                    + ". No follow-ups while it's booked.")
+        self.store.put(key, state)
+        if state.get("thread_ts"):
+            self._post_in_thread(state, line, [_section(line)])
+        self._chase_refresh(state, force=True)
+        self._sync_thread_reaction(state)
+        attio = self._booking_to_attio(state, b)
+        self.log(kind="booking", lead=lead, status=b["status"], matched=how, start=b.get("start"), attio=attio)
+        return {"ok": True, "action": b["status"].lower(), "lead": lead, "matched": how, "attio": attio}
+
+    def link_booked_meetings(self) -> dict:
+        """Daily: link any booked call whose calendar meeting reached Attio
+        after the webhook (the calendar sync can lag). Never raises."""
+        from . import bookings as bookings_mod
+        done = 0
+        attio = self._booking_attio()
+        if attio is None:
+            return {"ok": True, "linked": 0}
+        for lead, st in self._all_threads().items():
+            for bk in st.get("bookings") or []:
+                if not isinstance(bk, dict) or bk.get("attio_meeting_id"):
+                    continue
+                try:
+                    pid, cid = bookings_mod.find_person(attio, [lead] + list(bk.get("emails") or []))
+                    mid = pid and bookings_mod.link_meeting(
+                        attio, {"start": bk.get("start"), "attendees": [{"email": e} for e in bk.get("emails") or []]},
+                        pid, cid)
+                except Exception as e:
+                    self.log(kind="booking_link_failed", lead=lead, error=str(e)[:120])
+                    continue
+                if mid:
+                    bk["attio_meeting_id"] = mid
+                    self.store.put(self.thread_key(lead), st)
+                    done += 1
+        return {"ok": True, "linked": done}
+
     def digest_key(self) -> str:
         return f"{self.config.prefix}reply-digest/latest.json"
 
@@ -3703,6 +3833,8 @@ class Agent:
         message in #alerts, "☀️ Morning: N drafts waiting", one line per
         item (`digest_items`) linking to its thread; nothing at all when
         nothing waits. Dry unless `apply`. The drafts stay in their threads."""
+        if apply:
+            self.link_booked_meetings()
         items = self.digest_items()
         text, blocks = digest_message(items)
         result = {"ok": True, "action": "digest", "apply": apply, "count": len(items),
@@ -3997,6 +4129,9 @@ class Agent:
             spelled = str(data.get("email") or "").strip()
             out["booked"], out["cal"] = self._chase_booked(
                 email, spelled if spelled.lower() == email else None)
+            if not out["booked"]:
+                # Booked under another address (Joel Worcester, 2026-10-19): their full name.
+                out["booked"] = self._chase_booked_by_name(state)
         except Exception as e:
             out["error"] = "Cal.com (" + (str(e)[:100] if isinstance(e, cal_mod.CalError)
                                           else type(e).__name__) + ")"
@@ -4048,6 +4183,23 @@ class Agent:
             return None, "not checked (no CAL_API_KEY)"
         rows = chase_mod.cal_bookings(self.http, self.config.cal_api_key, email)
         return chase_mod.booked(rows, email, now), "checked"
+
+    def _chase_booked_by_name(self, state: dict) -> dict | None:
+        """An upcoming accepted Cal.com booking whose attendee has this
+        lead's full name (two words at least), or None."""
+        from . import bookings as bookings_mod
+        name = bookings_mod.norm_name(state.get("lead_name"))
+        key = self.config.cal_key or self.config.cal_api_key
+        if len(name.split()) < 2 or not key:
+            return None
+        now = self.now()
+        for b in cal_mod.Cal(self.http, key=key).bookings_by_name(state.get("lead_name")):
+            start = _parse_time(b.get("start") or b.get("startTime"))
+            names = [bookings_mod.norm_name(a.get("name")) for a in b.get("attendees") or [] if isinstance(a, dict)]
+            if str(b.get("status") or "").lower() in ("accepted", "upcoming") and start and start > now \
+                    and name in names:
+                return b
+        return None
 
     def _chase_turn(self, state: dict, p: dict, *, cal_note: str = "") -> dict:
         """One touch, a DRAFT with Send in the lead's thread (a compact
@@ -11655,6 +11807,7 @@ def selftest() -> list[str]:
            and "On Wed Luka wrote" not in user and reply_words in user, failures)
 
     _digest_selftest(make, now, failures)
+    _booking_selftest(make, now, failures)
 
     print("helpers")
     _check("lane_of reads prod and dev campaign names",
@@ -12181,6 +12334,43 @@ def digest_message(items: list[dict], outcomes: dict | None = None,
     if len(blocks) > 50:
         blocks = blocks[:49] + [_context("…and more, oldest shown first")]
     return header, blocks
+
+
+def _booking_selftest(make, now: datetime, failures: list[str]) -> None:
+    """Cal.com webhook (Luka, 2026-10-19: Joel Worcester booked as another
+    address and his chase kept going)."""
+    print("booked conversations (Cal.com webhook, 2026-10-19)")
+    a, f, s = make()
+    start = _iso(now + timedelta(days=1))
+    s.data[a.thread_key("joel@wc-kc.com")] = {"channel": "C-TEST", "thread_ts": "1760000000.000100",
+                                              "lead_email": "joel@wc-kc.com", "lead_name": "Joel Worcester",
+                                              "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+                                              "chase_status": chase_mod.CHASING, "last_sent_at": _iso(now)}
+    hook = {"triggerEvent": "BOOKING_CREATED", "createdAt": _iso(now), "payload": {
+        "uid": "bk1", "type": "podcast-guest-call", "startTime": start,
+        "attendees": [{"name": "Joel Worcester", "email": "joel@worcester-investments.com"}]}}
+    r = a.handle_booking(hook)
+    st = s.data.get(a.thread_key("joel@wc-kc.com")) or {}
+    notes = [c["body"].get("text", "") for c in f.slack("chat.postMessage") if c["body"].get("thread_ts")]
+    _check("a booking under another address finds the lead by name: thread Booked, the chase stops, a 📅 line "
+           "in his thread names the other address",
+           r.get("action") == "booked" and r.get("matched") == "name"
+           and [b.get("uid") for b in st.get("bookings") or []] == ["bk1"]
+           and chase_mod.plan(st, now)["status"] == chase_mod.BOOKED
+           and any("booked" in n and "joel@worcester-investments.com" in n for n in notes), failures)
+    r2 = a.handle_booking({**hook, "triggerEvent": "BOOKING_CANCELLED"})
+    st2 = s.data.get(a.thread_key("joel@wc-kc.com")) or {}
+    _check("a cancellation removes it and the chase picks up again",
+           r2.get("action") == "cancelled" and not st2.get("bookings") and st2.get("bookings_cancelled")
+           and chase_mod.plan(st2, now)["status"] != chase_mod.BOOKED, failures)
+    top_before = len([c for c in f.slack("chat.postMessage") if not c["body"].get("thread_ts")])
+    r3 = a.handle_booking({**hook, "payload": {**hook["payload"], "uid": "bk2",
+                                               "attendees": [{"name": "Stranger Danger", "email": "s@x.com"}]}})
+    top_after = len([c for c in f.slack("chat.postMessage") if not c["body"].get("thread_ts")])
+    _check("no matching lead: one line in #alerts, never silent",
+           r3.get("action") == "unmatched" and top_after == top_before + 1, failures)
+    _check("a ping or a trigger we don't log is ignored",
+           a.handle_booking({"triggerEvent": "PING", "payload": {}}).get("action") == "ignored", failures)
 
 
 def _digest_selftest(make, now: datetime, failures: list[str]) -> None:

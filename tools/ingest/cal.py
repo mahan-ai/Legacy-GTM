@@ -510,6 +510,24 @@ class Cal:
                     out.append(b)
         return out
 
+    def bookings_by_name(self, name: str) -> list[dict]:
+        """Bookings whose attendee has this name (Cal.com's attendeeName
+        filter): a lead who booked under another address (Joel Worcester,
+        2026-10-19). Read-only; raises CalError like `bookings_for`."""
+        if not self.key:
+            raise CalError("no CAL_API_KEY")
+        query = urllib.parse.urlencode({"attendeeName": str(name or "").strip(), "take": 100})
+        try:
+            status, data = self.http.call(
+                "GET", f"{CAL_API}/bookings?{query}", timeout=15,
+                headers={"Authorization": f"Bearer {self.key}", "cal-api-version": BOOKINGS_VERSION})
+        except Exception as e:
+            raise CalError(f"bookings list unreachable ({type(e).__name__})") from None
+        rows = data.get("data") if isinstance(data, dict) else None
+        if not 200 <= status < 300 or not isinstance(rows, list):
+            raise CalError(f"bookings list http {status}")
+        return [b for b in rows if isinstance(b, dict)]
+
     def book(self, body: dict) -> tuple[bool, dict, int]:
         """(accepted, data, http status). Accepted = 2xx and status
         'accepted'; any other answer is a refusal, not an error. A non-2xx

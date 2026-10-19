@@ -175,6 +175,9 @@ def _handle(event: dict, context) -> dict:
     if kind == "health":
         # `reply_agent health`: last fastreply log, open drafts, errors in 24 h.
         return agent.health(read_logs=_read_own_logs)
+    if kind == "booking":
+        # Cal.com webhook (api/cal-webhook.ts): a booking, reschedule or cancellation (2026-10-19).
+        return agent.handle_booking(event.get("body") or {})
     if kind == "refresh_digest":
         # Re-check today's digest message and strike off what is resolved (2026-10-15).
         return agent.refresh_digest()
