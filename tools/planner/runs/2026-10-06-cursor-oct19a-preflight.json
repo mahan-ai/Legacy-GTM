@@ -1,0 +1,76 @@
+{
+ "at": "2026-10-19T13:38:17Z",
+ "plan_today": "2026-10-19",
+ "linkedin": true,
+ "demand": {
+  "plan_today": "2026-10-19",
+  "tab": "Oct 2026",
+  "no_day_column": false,
+  "missing": [],
+  "planned": {
+   "Email": {
+    "Podcast": 70,
+    "Mentorship": 62,
+    "Sales": 210,
+    "Content": 46
+   },
+   "LinkedIn": {
+    "Podcast LinkedIn": 4,
+    "Mentorship LinkedIn": 4,
+    "Sales LinkedIn": 4
+   }
+  }
+ },
+ "linkedin_engine": {
+  "campaigns": 16,
+  "live": 8,
+  "seats_sending": [
+   "luka-main",
+   "mahan-main"
+  ],
+  "blocked": [],
+  "dry_run": "not readable from the facade",
+  "problems": []
+ },
+ "vendor_health": {
+  "as_of": "2026-10-19 13:38 UTC",
+  "flags": [
+   "Findymail: 326 refusals in the last 7d (402 refused \u00d7326)",
+   "Prospeo: 50 errors in the last 7d (400 error \u00d750)",
+   "Icypeas: 1 errors in the last 7d (200 error \u00d71)",
+   "Findymail: balance -8,822 credits is under the 500 floor",
+   "InboxKit: balance 1 credits is under the 429 floor (auto top-up off)",
+   "InboxKit: renewal date 2026-10-17 has passed; update the watchlist once it is paid"
+  ],
+  "table": [
+   "```",
+   "                                       \u2014 last 24h \u2014                  |              \u2014 last 7 days \u2014              ",
+   "Vendor                    calls  finds  refus errors       $  |  calls  finds  refus errors       $  balance",
+   "Findymail                     0      0      0      0    0.00  |   1259    338    326      0    4.71  -8,822 credits",
+   "Prospeo                       0      0      0      0    0.00  |   1430    218      0     50    3.54  1,733 credits (STARTER)",
+   "Anymailfinder                 0      0      0      0    0.00  |   1261    238      0      0    4.70  9,705 credits",
+   "Icypeas                       0      0      0      0    0.00  |    759     33      0      1    0.63  no free balance read wired",
+   "Enrow                         0      0      0      0    0.00  |    759     46      0      0    0.77  900 credits",
+   "vulnv (Apify verifier)        0      0      0      0    0.00  |   1292   1168      0      0   16.71  \u2013",
+   "Apify (LinkedIn pulls)        0      0      0      0    0.00  |   2072   5886      0      0   71.35  $21.98",
+   "Exa                           0      \u2013      0      0    0.00  |    563      \u2013      0      0    5.84  no balance API",
+   "OpenRouter                    \u2013      \u2013      0      0    0.00  |      \u2013      \u2013      0      0    0.51  $4.81",
+   "InboxKit (mailboxes)                                          |                                      1 credits, auto top-up off",
+   "```"
+  ],
+  "notes": [
+   "Spend guard: Findymail has no capacity (balance -8822, has_capacity false): the waterfall skips it"
+  ]
+ },
+ "spend_guard": {
+  "ok": true,
+  "apify_left_usd": 21.98,
+  "findymail_has_capacity": false,
+  "refuse": [],
+  "warn": [
+   "Findymail has no capacity (balance -8822, has_capacity false): the waterfall skips it"
+  ]
+ },
+ "bad": [],
+ "ready": true
+}

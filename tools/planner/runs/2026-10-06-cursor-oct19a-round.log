@@ -3,3 +3,40 @@
 [2026-10-19T13:38:09Z] b2: batch state initialised
 [2026-10-19T13:38:09Z] b3: batch state initialised
 [2026-10-19T13:38:09Z] b4: batch state initialised
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/round.py _prepare --state tools/planner/runs/2026-10-06-cursor-oct19a-round-state.json   [2026-10-19T13:38:16Z]
+[2026-10-19T13:38:16Z] launched the round prepare (pid 3656, attempt 1)
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py check --plan-today 2026-10-19 --out tools/planner/runs/2026-10-06-cursor-oct19a-preflight.json --linkedin   [2026-10-19T13:38:16Z]
+secrets: all 10 set
+python: 3.12.3
+time zone: Europe/London (zone data present)
+sheet: oauth helper (read probe ok)
+plan day 2026-10-19, Email: P 388 (Podcast 70, Mentorship 62, Sales 210, Content 46)
+plan day 2026-10-19, LinkedIn: P 12 (Podcast LinkedIn 4, Mentorship LinkedIn 4, Sales LinkedIn 4)
+linkedin engine: ENGINE_URL and ENGINE_FACADE_KEY set
+linkedin engine: 8 of 16 campaigns live; seats sending: luka-main, mahan-main
+linkedin engine: dryRun is not readable from here (control:status has no facade route): the box or the laptop runs control:status for dryRun=false
+apify: concurrent runs limit 128
+exa: credits ok
+vendor health: 6 red flag(s)
+  RED FLAG Findymail: 326 refusals in the last 7d (402 refused ×326)
+  RED FLAG Prospeo: 50 errors in the last 7d (400 error ×50)
+  RED FLAG Icypeas: 1 errors in the last 7d (200 error ×1)
+  RED FLAG Findymail: balance -8,822 credits is under the 500 floor
+  RED FLAG InboxKit: balance 1 credits is under the 429 floor (auto top-up off)
+  RED FLAG InboxKit: renewal date 2026-10-17 has passed; update the watchlist once it is paid
+  spend guard warns: Findymail has no capacity (balance -8822, has_capacity false): the waterfall skips it
+  spend guard: ok (Apify $21.98 left this cycle)
+git push to main: ok
+check: OK
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-19T13:38:26Z]
+sweep  arrived 11895  passed 111  stopped 11784
+close  arrived 111  passed 111  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-19-sweep-completed.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct19a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-19T13:41:29Z]
