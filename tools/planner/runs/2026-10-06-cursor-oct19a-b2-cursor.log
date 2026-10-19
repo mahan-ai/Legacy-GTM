@@ -280,3 +280,24 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-19T15:03:55Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19a-b2-c4-input.json --label cursor-oct19a-b2-c4 --cap-usd 0.50 --apply   [2026-10-19T15:03:55Z]
+[contact] WARNING: findymail did not answer 5 lookup(s) (5 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 5  passed 5  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 5  passed 0  stopped 5  BALANCED
+finders  arrived 5  passed 0  stopped 5  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 5  passed 0  stopped 5  BALANCED
+write  arrived 5  passed 5  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (5)  0a1e2d0a-3a72-4a39-859d-9e7b6b35cb8c, 7905ccd7-3578-4872-a334-0e751b4d4937, 86a2b38d-e43e-4fb8-bcc6-7722934dccda, be4da676-9dde-4205-a555-0119dbba5827, d99310ca-6168-4205-90bb-33cc8ac882e3
+-- finders stopped, by reason --
+  finder:not_found  (5)  0a1e2d0a-3a72-4a39-859d-9e7b6b35cb8c, 7905ccd7-3578-4872-a334-0e751b4d4937, 86a2b38d-e43e-4fb8-bcc6-7722934dccda, be4da676-9dde-4205-a555-0119dbba5827, d99310ca-6168-4205-90bb-33cc8ac882e3
+-- outcome stopped, by reason --
+  contact:not_found  (5)  0a1e2d0a-3a72-4a39-859d-9e7b6b35cb8c, 7905ccd7-3578-4872-a334-0e751b4d4937, 86a2b38d-e43e-4fb8-bcc6-7722934dccda, be4da676-9dde-4205-a555-0119dbba5827, d99310ca-6168-4205-90bb-33cc8ac882e3
+[exit 0]
+[plan lock: waited 15s]   [2026-10-19T15:05:49Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19a-b2-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19a-b2-r4 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b2-listings-facts.json   [2026-10-19T15:05:49Z]
