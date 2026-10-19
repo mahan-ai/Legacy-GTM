@@ -532,3 +532,30 @@ accounts by size: 11-50 23
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-19T18:23:13Z]
+[commit: committed and pushed to main]   [2026-10-19T18:23:13Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-19-cursor-oct19b-b2-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-plan.json --label cursor-oct19b-b2-openers   [2026-10-19T18:23:13Z]
+run 2026-10-19-cursor-oct19b-b2-openers
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers/prompts/openers-02.md
+openers  arrived 33  passed 14  stopped 19  BALANCED
+-- openers stopped, by reason --
+  openers:held  (11)  64edf9c0-eda0-4ec4-b5d6-360924f332ae, 78283289-48f1-433d-be54-17c5fa94a12b, 10dd18db-a7f8-4bbf-a162-5c8433ceefa3, 471532d4-9f6e-4f88-957b-2a700ddc7b2a, 3650aa22-ab21-4f3f-8720-3e56c19912b0
+  openers:not_sales  (8)  279a3c1c-c63d-4f53-8a06-ac7f28a6a781, 0e885e1c-8b4d-4622-b5d9-24fcc6bfa22d, 493398da-21a9-4bc2-bd59-60c81a7e475f, 2aec5f19-fca3-4152-804d-9d4ef2b69316, 3243633d-a850-45a1-81e7-a58cb3edf70d
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-research-emailable.json   [2026-10-19T18:23:13Z]
+hookable: 11 of 11 -> tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-research-emailable.json Email 11
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct19b-b2-final-research-emailable.json --label cursor-oct19b-b2-hooks --max-searches 600 --batch-size 5   [2026-10-19T18:23:13Z]
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/identify-01.md
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/identify-02.md
+/workspace/tools/research/runs/2026-10-19-cursor-oct19b-b2-hooks/prompts/identify-03.md
+intake  arrived 11  passed 11  stopped 0  BALANCED
+discover  arrived 11  passed 11  stopped 0  BALANCED
+exa: $0.15 total, $0.014/person (target $0.20), not adapted
+[exit 0]
