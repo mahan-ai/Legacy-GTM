@@ -557,8 +557,15 @@ def gate_case(root, b='b1', approved=3, before=False, **mut):
             for x in plan['picks']:
                 x['account_id'] = 'one'
         elif k == 'hold':
-            rep['stages'][2]['stopped'].append({'id': pid(b, v[0]), 'reason': v[1]})
+            row = {'id': pid(b, v[0]), 'reason': v[1]}
+            if len(v) > 2:
+                row['detail'] = v[2]
+            rep['stages'][2]['stopped'].append(row)
             rep['stages'][2]['passed'] -= 1
+        elif k == 'hook_failure':
+            leads = rep.setdefault('report', {}).setdefault('preflight', {}).setdefault('leads', {})
+            leads.setdefault('failures', []).append(
+                {'record_id': pid(b, v[0]), 'code': 'hook_not_approved', 'reason': v[1]})
     g = rd.gate(rep, plan=plan, routing=routing, review=review, approved=approved,
                 before_approval=before, provider_env=provider_env)
     return g['ok'], [c['check'] for c in g['checks'] if not c['ok']]
@@ -596,6 +603,21 @@ def test_gate_checks_one_at_a_time():
               (True, []))
         check('after approval: a review_pending hold is a surprise',
               gate_case(root, approved=2, hold=(1, 'push:review_pending')), (False, ['no unexpected holds']))
+        # cursor-oct19a-b4: preflight holds a rejected hook as gate:hook_not_approved
+        # before push:review_rejected can fire. That is Luka's rejection; a draft is not.
+        rejected = "hook_status is 'rejected', must be 'approved' (decisions.md: hook review)"
+        check('a rejected hook counts as rejected by Luka',
+              gate_case(root, approved=2, hold=(1, 'gate:hook_not_approved', rejected)), (True, []))
+        check('a draft hook after approval is still a surprise',
+              gate_case(root, approved=2, hold=(1, 'gate:hook_not_approved',
+                                                "hook_status is 'draft', must be 'approved'")),
+              (False, ['no unexpected holds']))
+        check('hook_not_approved with no status is still a surprise',
+              gate_case(root, approved=2, hold=(1, 'gate:hook_not_approved')),
+              (False, ['no unexpected holds']))
+        check('a rejected hook recorded only on the lead failure counts',
+              gate_case(root, approved=2, hold=(1, 'gate:hook_not_approved'),
+                        hook_failure=(1, rejected)), (True, []))
 
 
 def ok_line(*batches, words='yes send them'):

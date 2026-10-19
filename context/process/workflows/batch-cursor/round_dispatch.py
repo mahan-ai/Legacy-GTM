@@ -73,8 +73,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W = 'context/process/workflows/batch'
 RUNS = 'tools/planner/runs'
 MAX_PER_COMPANY = 4
-# Holds that are Luka's own call, never a surprise.
+# Holds that are Luka's own call, never a surprise. A rejected hook is held
+# earlier as gate:hook_not_approved (preflight), before push:review_rejected
+# can fire; that hold counts here when the stop records Attio hook_status
+# rejected (rejected_hook_ids). A draft or blank hook does not.
 LUKA_HOLDS = ('push:review_rejected',)
+_HOOK_REJECTED = re.compile(r"""hook_status is ['"]rejected['"]""")
 # Before approve_drafts --apply, every draft is held one of these two ways.
 APPROVAL_HOLDS = ('push:review_pending', 'gate:hook_not_approved')
 # Review stops that still go out (content: template copy) or go elsewhere
@@ -372,6 +376,29 @@ def holds(rep: dict) -> list[tuple[str, str]]:
     return out
 
 
+def rejected_hook_ids(rep: dict) -> set[str]:
+    """People held gate:hook_not_approved because Attio hook_status is rejected.
+
+    Preflight writes that status into the stop detail and the lead-failure
+    reason (`hook_status is 'rejected', must be 'approved' ...`). A draft,
+    blank, or missing status is not Luka's rejection."""
+    ids: set[str] = set()
+
+    def take(pid, text: str) -> None:
+        if pid and _HOOK_REJECTED.search(text or ''):
+            ids.add(pid)
+
+    for st in rep.get('stages') or []:
+        for x in st.get('stopped') or []:
+            if x.get('reason') == 'gate:hook_not_approved':
+                take(x.get('id'), x.get('detail') or '')
+    fails = (((rep.get('report') or {}).get('preflight') or {}).get('leads') or {}).get('failures') or []
+    for f in fails:
+        if isinstance(f, dict) and f.get('code') == 'hook_not_approved':
+            take(f.get('record_id'), f.get('reason') or '')
+    return ids
+
+
 def would_push(rep: dict) -> int:
     """Dry: what passed the push stage. Applied: what the provider accepted."""
     if rep.get('applied'):
@@ -457,12 +484,13 @@ def gate(rep: dict, *, plan: dict, routing: dict, review: dict, approved: int | 
     rendered = {r.get('record_id') for r in ((review.get('report') or {}).get('review') or {}).get('renders') or []}
     surprise, luka, waiting, expected = [], [], 0, 0
     enrolled = {i for i, r in holds(rep) if resumed and r == 'push:already_enrolled'}
+    rejected_hooks = rejected_hook_ids(rep)
     for pid, reason in holds(rep):
         if pid in unseen:
             expected += 1
         elif pid in enrolled:
             pass
-        elif reason in LUKA_HOLDS:
+        elif reason in LUKA_HOLDS or (reason == 'gate:hook_not_approved' and pid in rejected_hooks):
             luka.append(pid)
         elif before_approval and reason in APPROVAL_HOLDS and pid in rendered:
             waiting += 1
