@@ -1,0 +1,973 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-19-cursor-oct19a-b2-openers",
+ "label": "cursor-oct19a-b2-openers",
+ "started": "2026-10-19T15:30:06Z",
+ "today": "2026-10-19",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct19a-b2-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-19-cursor-oct19a-b2-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "34f9ccca-3eba-46c2-a816-abd6c3cfe214": {
+   "record_id": "34f9ccca-3eba-46c2-a816-abd6c3cfe214",
+   "account_id": "defddb9e-fb2c-45b7-bf11-0d7d05387314",
+   "first_name": "Adriana",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "investmentslimited.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "233 S Federal Highway #603",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "defddb9e-fb2c-45b7-bf11-0d7d05387314",
+     "domain": "investmentslimited.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; investmentslimited.com is Investments Limited in Boca Raton. The residential rentals page lists four unique home addresses (361 Mizner Lake Estates Drive is repeated): 361 Mizner Lake Estates Drive, 233 S Federal Highway #603, 606 NW 13th Street #23, and 650 SW 2nd Avenue #252. These are units in their communities, so no per-unit days were used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "defddb9e-fb2c-45b7-bf11-0d7d05387314",
+     "domain": "investmentslimited.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "233 S Federal Highway #603",
+     "source_url": "https://investmentslimited.com/residential-properties/residential-rentals/",
+     "evidence": "Investments Limited's own residential rentals page lists 233 S Federal Highway #603, Boca Raton, Florida 33432, among move-in ready residences. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "13",
+    "23",
+    "233",
+    "252",
+    "361",
+    "603",
+    "606",
+    "650",
+    "33432"
+   ],
+   "body": ""
+  },
+  "85da4341-3b7a-4872-ae6c-58356acc9d21": {
+   "record_id": "85da4341-3b7a-4872-ae6c-58356acc9d21",
+   "account_id": "c5042816-b6f4-4e53-9405-fbcbc6ebff7c",
+   "first_name": "Tzvi",
+   "job_title": "Co-Founder & CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "tdipropertiesinc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "4144 W Adams Blvd Unit 13",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "c5042816-b6f4-4e53-9405-fbcbc6ebff7c",
+     "domain": "tdipropertiesinc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; tdiproperties.appfolio.com/listings showed 41 Los Angeles and Harbor City residential units on 2026-10-19, including 4144 W Adams Blvd unit 13. Zillow for 4036 S Gelber Pl #7, also on that feed at $2,095 with the same TDI promo copy, has a latest Listed for rent row of 2026-07-22, which is 89 days, so that unit was not used. No other feed unit had a sourced list date in the 30-69 day window."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "c5042816-b6f4-4e53-9405-fbcbc6ebff7c",
+     "domain": "tdipropertiesinc.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "4144 W Adams Blvd Unit 13",
+     "source_url": "https://tdiproperties.appfolio.com/listings/detail/3b396ec5-1e93-4054-8b13-d6a8ea12df74",
+     "evidence": "On the TDI AppFolio feed today at $1,395, available now. Rentable also lists Unit 13 available now and managed by TDI Properties Inc, with contact (213) 389-9277. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "7",
+    "07",
+    "10",
+    "13",
+    "19",
+    "22",
+    "30",
+    "41",
+    "69",
+    "89",
+    "095",
+    "213",
+    "389",
+    "395",
+    "2026",
+    "4036",
+    "4144",
+    "9277"
+   ],
+   "body": ""
+  },
+  "0a76b9b6-9252-4bd6-a21d-4c9948c94fc9": {
+   "record_id": "0a76b9b6-9252-4bd6-a21d-4c9948c94fc9",
+   "account_id": "b7bff907-d5e3-4f9e-8460-71e3ec266ffa",
+   "first_name": "Diana",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "rentlife.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "4520 N Clarendon Ave #406",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b7bff907-d5e3-4f9e-8460-71e3ec266ffa",
+     "domain": "rentlife.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; ygl.is/rentlife-llc showed 907 Chicago rentals on 2026-10-19, including 4520 N Clarendon Ave #406. The MLS mirror at atproperties.com calls that rental New and says listing information was updated 10/8/2026, which is not a list date, so no day count was used. Unit 403 at the same building was left off because ApartmentAdvisor shows 71 days on market."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b7bff907-d5e3-4f9e-8460-71e3ec266ffa",
+     "domain": "rentlife.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "4520 N Clarendon Ave #406",
+     "source_url": "https://ygl.is/rentlife-llc/rental/291241846",
+     "evidence": "On RentLife LLC's YGL feed (info@rentlife.com) at $1,775; the description says Leasing by RentLife LLC, as agent for owner. The same rent and unit are on MLS 12780205. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "8",
+    "10",
+    "19",
+    "71",
+    "403",
+    "406",
+    "775",
+    "907",
+    "2026",
+    "4520",
+    "12780205"
+   ],
+   "body": ""
+  },
+  "1df6c84a-d796-4a0c-8cd6-2a6c5d7c8d9b": {
+   "record_id": "1df6c84a-d796-4a0c-8cd6-2a6c5d7c8d9b",
+   "account_id": "4ac08cbc-d4bd-4ca8-b060-57526154ec29",
+   "first_name": "Denise",
+   "job_title": "Realtor/Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "marshallreddick.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "4924 Stowers Blvd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4ac08cbc-d4bd-4ca8-b060-57526154ec29",
+     "domain": "marshallreddick.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Marshall Reddick Real Estate's AppFolio board has 162 listings. Zillow price history for 4924 Stowers Blvd shows the latest Listed for rent on 2026-08-29, which is 51 days before 2026-10-19, and the page city is San Antonio. Younger dated homes on the same feed include 4506 Skywood Ln listed 2026-09-01 (48 days), 625 Artic Ave and 6703 Winterpath Dr listed 2026-09-11 (38 days), 1213 NE 8th Ter listed 2026-09-24 (25 days), and 347 Stone Gate Dr listed 2026-09-25 (24 days). 141 Nespral was listed 2026-07-07 (104 days) and 219 Donegal Dr was listed 2026-08-08 (72 days); both are 70 or more days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4ac08cbc-d4bd-4ca8-b060-57526154ec29",
+     "domain": "marshallreddick.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "4924 Stowers Blvd",
+     "source_url": "https://www.zillow.com/homes/4924-Stowers-San-Antonio,-TX-78238_rb/",
+     "evidence": "marshallreddick.appfolio.com lists 4924 Stowers, San Antonio, TX 78238 at $1,250, matching the Zillow rental at 4924 Stowers Blvd, San Antonio, TX 78238, whose current rent is $1,250. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "4ac08cbc-d4bd-4ca8-b060-57526154ec29",
+     "domain": "marshallreddick.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_days",
+     "value": "51",
+     "source_url": "https://www.zillow.com/homes/4924-Stowers-San-Antonio,-TX-78238_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-19 minus listed 2026-08-29"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "8",
+    "01",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "19",
+    "24",
+    "25",
+    "29",
+    "38",
+    "48",
+    "51",
+    "70",
+    "72",
+    "104",
+    "141",
+    "162",
+    "219",
+    "250",
+    "347",
+    "625",
+    "1213",
+    "2026",
+    "4506",
+    "4924",
+    "6703",
+    "78238"
+   ],
+   "body": ""
+  },
+  "92b9bf61-ffa4-4c66-9781-773405908ea4": {
+   "record_id": "92b9bf61-ffa4-4c66-9781-773405908ea4",
+   "account_id": "ffb55e64-89fa-43a6-8210-06e15b2843ca",
+   "first_name": "Kamilah",
+   "job_title": "Leasing Agent and Tenant Relations Residential and Commercial",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "buckprop.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at The Residences at Alex Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "ffb55e64-89fa-43a6-8210-06e15b2843ca",
+     "domain": "buckprop.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; buckprop.com is Buckingham Properties in Rochester. The Alex Park page is marked AVAILABLE with 1-bedroom residential units (574-1,084 sq ft). Tower280's page also shows residential availability. Apartment communities, so no per-unit days were used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "ffb55e64-89fa-43a6-8210-06e15b2843ca",
+     "domain": "buckprop.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 1-bed at The Residences at Alex Park",
+     "source_url": "https://buckprop.com/property-listings/alex-park/",
+     "evidence": "Buckingham Properties' own page lists The Residences at Alex Park as AVAILABLE, residential, 1 bedroom, at 250 Alexander St, Rochester, NY 14607. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "084",
+    "250",
+    "280",
+    "574",
+    "14607"
+   ],
+   "body": ""
+  },
+  "4af83b42-6d92-4402-b07e-9e9a166a05ab": {
+   "record_id": "4af83b42-6d92-4402-b07e-9e9a166a05ab",
+   "account_id": "ffb55e64-89fa-43a6-8210-06e15b2843ca",
+   "first_name": "Larry",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "buckprop.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at The Residences at Alex Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "ffb55e64-89fa-43a6-8210-06e15b2843ca",
+     "domain": "buckprop.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; buckprop.com is Buckingham Properties in Rochester. The Alex Park page is marked AVAILABLE with 1-bedroom residential units (574-1,084 sq ft). Tower280's page also shows residential availability. Apartment communities, so no per-unit days were used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "ffb55e64-89fa-43a6-8210-06e15b2843ca",
+     "domain": "buckprop.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 1-bed at The Residences at Alex Park",
+     "source_url": "https://buckprop.com/property-listings/alex-park/",
+     "evidence": "Buckingham Properties' own page lists The Residences at Alex Park as AVAILABLE, residential, 1 bedroom, at 250 Alexander St, Rochester, NY 14607. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "084",
+    "250",
+    "280",
+    "574",
+    "14607"
+   ],
+   "body": ""
+  },
+  "ea3a1ba2-8fb0-4c0e-a8ef-949d284ed16f": {
+   "record_id": "ea3a1ba2-8fb0-4c0e-a8ef-949d284ed16f",
+   "account_id": "33b9defb-84f5-40c9-9366-b9109d6d4cd0",
+   "first_name": "Andrea",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "tz-m.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Apt 220 at 950 N Cliff Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "33b9defb-84f5-40c9-9366-b9109d6d4cd0",
+     "domain": "tz-m.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; tz-m.com is Tzadik Management, an apartment operator (Sioux Falls page says it owns and operates apartment homes). The AppFolio feed today shows 64 listing cards at 35 addresses, including Apt 220 at 950 N Cliff Ave. Apartment communities, so no per-unit days were used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "33b9defb-84f5-40c9-9366-b9109d6d4cd0",
+     "domain": "tz-m.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "Apt 220 at 950 N Cliff Ave",
+     "source_url": "https://tzm.appfolio.com/listings",
+     "evidence": "tz-m.com is Tzadik Management. Its AppFolio board at tzm.appfolio.com lists 950 N Cliff Ave, Apt 220, Sioux Falls, SD 57103, at $1,265, 3 bed / 2 bath. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "35",
+    "64",
+    "220",
+    "265",
+    "950",
+    "57103"
+   ],
+   "body": ""
+  },
+  "125b9331-e454-4b98-86e7-1faafa5f64ed": {
+   "record_id": "125b9331-e454-4b98-86e7-1faafa5f64ed",
+   "account_id": "90dadb8a-da92-4295-9409-f0b03c699a6f",
+   "first_name": "Donald",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "aubenrealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2937 Dahlia Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "90dadb8a-da92-4295-9409-f0b03c699a6f",
+     "domain": "aubenrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Auben Realty's AppFolio board has 144 unique addresses. Zillow price history for 2937 Dahlia Drive shows the latest Listed for rent on 2026-08-12, which is 68 days before 2026-10-19. Other dated available-now homes were newer: 3202 Gerald Dr E listed 2026-09-15 (34 days), 1911 Battle Row listed 2026-09-25 (24 days), 8345 Douglas Ave and 1906 Lorick St listed 2026-09-30 (19 days), 1339 Blue Ridge Terrace's latest Listed for rent 2026-10-02 (17 days), 1038 Cedar Run Dr listed 2026-10-13 (6 days), and 1015 8th Street listed 2026-10-15 (4 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "90dadb8a-da92-4295-9409-f0b03c699a6f",
+     "domain": "aubenrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "2937 Dahlia Drive",
+     "source_url": "https://www.zillow.com/homes/2937-Dahlia-Drive-Augusta,-GA-30906_rb/",
+     "evidence": "The Zillow rental at 2937 Dahlia Dr, Augusta, GA 30906 says all Auben Realty residents are enrolled in the Resident Benefits Package, and auben.appfolio.com lists 2937 Dahlia Drive, Augusta, GA 30906 at $1,295, matching the 10/6/2026 Zillow rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "90dadb8a-da92-4295-9409-f0b03c699a6f",
+     "domain": "aubenrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_days",
+     "value": "68",
+     "source_url": "https://www.zillow.com/homes/2937-Dahlia-Drive-Augusta,-GA-30906_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-19 minus listed 2026-08-12"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "6",
+    "8",
+    "02",
+    "08",
+    "09",
+    "10",
+    "12",
+    "13",
+    "15",
+    "17",
+    "19",
+    "24",
+    "25",
+    "30",
+    "34",
+    "68",
+    "144",
+    "295",
+    "1015",
+    "1038",
+    "1339",
+    "1906",
+    "1911",
+    "2026",
+    "2937",
+    "3202",
+    "8345",
+    "30906"
+   ],
+   "body": ""
+  },
+  "44101854-9f4d-4f60-b793-34bcbf6a11a0": {
+   "record_id": "44101854-9f4d-4f60-b793-34bcbf6a11a0",
+   "account_id": "a16722cd-7d10-42a9-9147-03768947734f",
+   "first_name": "Zac",
+   "job_title": "Head of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "livebungalow.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "2821 Winding Creek Rd",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a16722cd-7d10-42a9-9147-03768947734f",
+     "domain": "livebungalow.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; livebungalow.com returns a 301 to bungalow.com, which lists monthly homes. The Niederwald page is an entire-home rental at $1,900/month. Two Zillow URLs for 2821 Winding Creek Rd (Niederwald and Kyle, TX 78640) resolved to a home-value page, not a rental, so there is no Listed for rent date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a16722cd-7d10-42a9-9147-03768947734f",
+     "domain": "livebungalow.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "2821 Winding Creek Rd",
+     "source_url": "https://bungalow.com/homes-for-rent/austin/comfortable-niederwald-living-with-spacious-common-areas",
+     "evidence": "livebungalow.com redirects to bungalow.com. This Bungalow page lists the entire 3-bed home at 2821 Winding Creek Rd, Niederwald, TX 78640, at $1,900 per month. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "301",
+    "900",
+    "2821",
+    "78640"
+   ],
+   "body": ""
+  },
+  "4c8f8658-6a2b-4523-8e00-f29d26e74c93": {
+   "record_id": "4c8f8658-6a2b-4523-8e00-f29d26e74c93",
+   "account_id": "defddb9e-fb2c-45b7-bf11-0d7d05387314",
+   "first_name": "Daron",
+   "job_title": "Director Of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "investmentslimited.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "233 S Federal Highway #603",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "defddb9e-fb2c-45b7-bf11-0d7d05387314",
+     "domain": "investmentslimited.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; investmentslimited.com is Investments Limited in Boca Raton. The residential rentals page lists four unique home addresses (361 Mizner Lake Estates Drive is repeated): 361 Mizner Lake Estates Drive, 233 S Federal Highway #603, 606 NW 13th Street #23, and 650 SW 2nd Avenue #252. These are units in their communities, so no per-unit days were used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "defddb9e-fb2c-45b7-bf11-0d7d05387314",
+     "domain": "investmentslimited.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "233 S Federal Highway #603",
+     "source_url": "https://investmentslimited.com/residential-properties/residential-rentals/",
+     "evidence": "Investments Limited's own residential rentals page lists 233 S Federal Highway #603, Boca Raton, Florida 33432, among move-in ready residences. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "13",
+    "23",
+    "233",
+    "252",
+    "361",
+    "603",
+    "606",
+    "650",
+    "33432"
+   ],
+   "body": ""
+  },
+  "604e2933-bcdc-48ad-a5d1-4b7594f18c93": {
+   "record_id": "604e2933-bcdc-48ad-a5d1-4b7594f18c93",
+   "account_id": "90dadb8a-da92-4295-9409-f0b03c699a6f",
+   "first_name": "Natalie",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "aubenrealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2937 Dahlia Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "90dadb8a-da92-4295-9409-f0b03c699a6f",
+     "domain": "aubenrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Auben Realty's AppFolio board has 144 unique addresses. Zillow price history for 2937 Dahlia Drive shows the latest Listed for rent on 2026-08-12, which is 68 days before 2026-10-19. Other dated available-now homes were newer: 3202 Gerald Dr E listed 2026-09-15 (34 days), 1911 Battle Row listed 2026-09-25 (24 days), 8345 Douglas Ave and 1906 Lorick St listed 2026-09-30 (19 days), 1339 Blue Ridge Terrace's latest Listed for rent 2026-10-02 (17 days), 1038 Cedar Run Dr listed 2026-10-13 (6 days), and 1015 8th Street listed 2026-10-15 (4 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "90dadb8a-da92-4295-9409-f0b03c699a6f",
+     "domain": "aubenrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "2937 Dahlia Drive",
+     "source_url": "https://www.zillow.com/homes/2937-Dahlia-Drive-Augusta,-GA-30906_rb/",
+     "evidence": "The Zillow rental at 2937 Dahlia Dr, Augusta, GA 30906 says all Auben Realty residents are enrolled in the Resident Benefits Package, and auben.appfolio.com lists 2937 Dahlia Drive, Augusta, GA 30906 at $1,295, matching the 10/6/2026 Zillow rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "90dadb8a-da92-4295-9409-f0b03c699a6f",
+     "domain": "aubenrealty.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_days",
+     "value": "68",
+     "source_url": "https://www.zillow.com/homes/2937-Dahlia-Drive-Augusta,-GA-30906_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-19 minus listed 2026-08-12"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "6",
+    "8",
+    "02",
+    "08",
+    "09",
+    "10",
+    "12",
+    "13",
+    "15",
+    "17",
+    "19",
+    "24",
+    "25",
+    "30",
+    "34",
+    "68",
+    "144",
+    "295",
+    "1015",
+    "1038",
+    "1339",
+    "1906",
+    "1911",
+    "2026",
+    "2937",
+    "3202",
+    "8345",
+    "30906"
+   ],
+   "body": ""
+  },
+  "68505071-bf8c-4b8c-a206-e04420334e66": {
+   "record_id": "68505071-bf8c-4b8c-a206-e04420334e66",
+   "account_id": "5493f240-ab3b-4f55-8c4b-eb7e98e306c7",
+   "first_name": "Matt",
+   "job_title": "Partner/Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "confluenceco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "apartment 902 at The Emerson",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "5493f240-ab3b-4f55-8c4b-eb7e98e306c7",
+     "domain": "confluenceco.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Confluence Companies develops and manages apartment communities. The Emerson leasing page shows apartment 902, a 2-bedroom Reserve-B at 3444 S Emerson St, Englewood, CO 80113, with a date available of 11/5/2026. Apartment community, so no per-unit days were used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "5493f240-ab3b-4f55-8c4b-eb7e98e306c7",
+     "domain": "confluenceco.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "apartment 902 at The Emerson",
+     "source_url": "https://www.theemersonliving.com/floorplans/reserve---b",
+     "evidence": "confluenceco.com lists The Emerson as a Confluence property with role Property Management and status Now Leasing, linking theemersonliving.com, where Reserve-B apartment 902 is offered. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "5",
+    "11",
+    "902",
+    "2026",
+    "3444",
+    "80113"
+   ],
+   "body": ""
+  },
+  "f39c230e-91d7-4876-ad43-d837e5f6325d": {
+   "record_id": "f39c230e-91d7-4876-ad43-d837e5f6325d",
+   "account_id": "ffb55e64-89fa-43a6-8210-06e15b2843ca",
+   "first_name": "Caitlyn",
+   "job_title": "Director of Business Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "buckprop.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at The Residences at Alex Park",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "ffb55e64-89fa-43a6-8210-06e15b2843ca",
+     "domain": "buckprop.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; buckprop.com is Buckingham Properties in Rochester. The Alex Park page is marked AVAILABLE with 1-bedroom residential units (574-1,084 sq ft). Tower280's page also shows residential availability. Apartment communities, so no per-unit days were used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "ffb55e64-89fa-43a6-8210-06e15b2843ca",
+     "domain": "buckprop.com",
+     "found_at": "2026-10-19",
+     "expires_at": "2026-10-21",
+     "name": "listing_name",
+     "value": "the 1-bed at The Residences at Alex Park",
+     "source_url": "https://buckprop.com/property-listings/alex-park/",
+     "evidence": "Buckingham Properties' own page lists The Residences at Alex Park as AVAILABLE, residential, 1 bedroom, at 250 Alexander St, Rochester, NY 14607. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "084",
+    "250",
+    "280",
+    "574",
+    "14607"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "34f9ccca-3eba-46c2-a816-abd6c3cfe214",
+    "85da4341-3b7a-4872-ae6c-58356acc9d21",
+    "0a76b9b6-9252-4bd6-a21d-4c9948c94fc9",
+    "1df6c84a-d796-4a0c-8cd6-2a6c5d7c8d9b",
+    "92b9bf61-ffa4-4c66-9781-773405908ea4",
+    "4af83b42-6d92-4402-b07e-9e9a166a05ab",
+    "ea3a1ba2-8fb0-4c0e-a8ef-949d284ed16f",
+    "125b9331-e454-4b98-86e7-1faafa5f64ed",
+    "44101854-9f4d-4f60-b793-34bcbf6a11a0",
+    "4c8f8658-6a2b-4523-8e00-f29d26e74c93"
+   ],
+   [
+    "604e2933-bcdc-48ad-a5d1-4b7594f18c93",
+    "68505071-bf8c-4b8c-a206-e04420334e66",
+    "f39c230e-91d7-4876-ad43-d837e5f6325d"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "d4a3d882-f4ad-4440-96f8-9d0443f1c949",
+   "reason": "openers:not_sales",
+   "detail": "row 1 (bettinaequities.com): lane content"
+  },
+  {
+   "id": "46ce4835-8eb2-476f-8416-a7b4914fba3e",
+   "reason": "openers:held",
+   "detail": "row 2 (nasassets.com): pick is held"
+  },
+  {
+   "id": "5182ede5-e711-4dc0-9544-034ce43811b6",
+   "reason": "openers:not_sales",
+   "detail": "row 3 (bettinaequities.com): lane content"
+  },
+  {
+   "id": "5fd05937-f639-426d-94c7-f2f1e6f3c6bc",
+   "reason": "openers:not_sales",
+   "detail": "row 4 (investmentslimited.com): lane content"
+  },
+  {
+   "id": "f16624b3-8b3a-4b13-86af-cbf93ccf8dc1",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (sdkapartments.com): lane content"
+  },
+  {
+   "id": "194a40fa-4984-46c7-ae8e-b23c93749136",
+   "reason": "openers:held",
+   "detail": "row 7 (investmentslimited.com): pick is held"
+  },
+  {
+   "id": "7be0e6fa-96f0-4a21-8788-729022bbd613",
+   "reason": "openers:held",
+   "detail": "row 8 (trillium-pm.com): pick is held"
+  },
+  {
+   "id": "c789ee06-8d94-4a64-ada7-34943780fd82",
+   "reason": "openers:not_sales",
+   "detail": "row 13 (aubenrealty.com): lane content"
+  },
+  {
+   "id": "8bb4f17a-3ccd-4779-9fe3-25cd0758f286",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (myhomespot.com): lane content"
+  },
+  {
+   "id": "99724691-71ad-4712-b016-eed422974b9b",
+   "reason": "openers:not_sales",
+   "detail": "row 16 (ucrproperties.com): lane content"
+  },
+  {
+   "id": "892d730b-1502-4fee-9014-d8cd7fc11800",
+   "reason": "openers:no_email",
+   "detail": "row 18 (wellingtonadvisors.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "0c912fc0-8f85-41e6-9125-4c116b7453d2",
+   "reason": "openers:held",
+   "detail": "row 19 (perryreid.com): pick is held"
+  },
+  {
+   "id": "c1b5c38e-7811-4bbc-918d-59aba0231488",
+   "reason": "openers:held",
+   "detail": "row 20 (relocationrealtyinc.com): pick is held"
+  },
+  {
+   "id": "1b89e5de-8217-4514-9761-d33f589bc6ff",
+   "reason": "openers:not_sales",
+   "detail": "row 22 (relocationrealtyinc.com): lane content"
+  },
+  {
+   "id": "46adab24-3d87-4732-8849-50843a7aa262",
+   "reason": "openers:no_email",
+   "detail": "row 23 (livebungalow.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "76f1ef7a-2c7f-49b3-9d90-31a25c39adb9",
+   "reason": "openers:held",
+   "detail": "row 24 (cabinsforyou.com): pick is held"
+  },
+  {
+   "id": "f30ac18e-4814-4522-969f-41925ca29d76",
+   "reason": "openers:held",
+   "detail": "row 25 (sdkapartments.com): pick is held"
+  },
+  {
+   "id": "71f18f13-45e4-4357-8213-09fe973bcb8d",
+   "reason": "openers:not_sales",
+   "detail": "row 30 (ventanaps.com): lane content"
+  },
+  {
+   "id": "0329be16-9175-42e3-91a9-1c75683aa887",
+   "reason": "openers:not_sales",
+   "detail": "row 32 (wellingtonadvisors.com): lane content"
+  },
+  {
+   "id": "7e458cb7-a86e-4b15-9ab9-11a93d2bff41",
+   "reason": "openers:not_sales",
+   "detail": "row 33 (nasassets.com): lane content"
+  },
+  {
+   "id": "d892a7fe-cc02-483e-bb28-8826dad84bfb",
+   "reason": "openers:held",
+   "detail": "row 34 (tz-m.com): pick is held"
+  },
+  {
+   "id": "25afb5a1-f4c2-4f69-a76e-7fbd44c4513e",
+   "reason": "openers:held",
+   "detail": "row 35 (rentlife.com): pick is held"
+  }
+ ]
+}
