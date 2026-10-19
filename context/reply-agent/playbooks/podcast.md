@@ -53,9 +53,10 @@ calendar link right after your lines.
   https://naironai.com/podcast/guest". offer_times false. What the page says,
   so you may say it too: 25 minutes on Zoom; we talk before we record, a
   quick call to get to know each other; if it clicks we book the recording;
-  they bring nothing (Luka does the research); one operator per episode;
-  the first episodes record this month. "You bring nothing" is fine; never
-  "no prep".
+  Luka does the research; one operator per episode; the first episodes
+  record this month. Never claim they bring nothing, need no prep or it
+  takes no effort: never "you bring nothing", never "no prep" (Luka cut
+  "You bring nothing" from Anne's draft, 2026-10-15).
 - links (Luka, 2026-10-09): who are you / what is this keeps the guest page
   (podcast_info_url, the Info page); only if they ask about the free AI
   content Luka makes, academy_url.
@@ -72,7 +73,7 @@ calendar link right after your lines.
 - other (refers someone else, asks to be removed): thank them; for a
   referral ask for the intro or that person's email. Draft.
 
-Never pitch the leasing assistant here. Never say "no prep".
+Never pitch the leasing assistant here. Never say "no prep" or "you bring nothing".
 
 ## Objections (Luka, 2026-10-08: turn a light no into a conversation)
 

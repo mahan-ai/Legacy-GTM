@@ -1044,6 +1044,34 @@ def _reply_sentiment(payload: dict, interest: str | None = None) -> str | None:
 # answer. Fail open — a missed reply costs more than one extra ping.
 AUTO_REPLY_CATEGORIES = frozenset({"out of office", "sender originated bounce"})
 AUTO_REPLY_TYPES = frozenset({"out_of_office", "left_company", "bounce_or_block"})
+# A spam filter's challenge ("verify you are human", sender verification)
+# is a machine, not the person (J Ryan Harvey, 2026-10-15: a Sendio "Sender
+# Address Verification" notice 2 s after our bump sat 4 days as a pending
+# draft). Code, not Jev: the wording is a product's, it doesn't vary.
+# Conservative: one product name or a challenge phrase only a filter uses,
+# or two of the weaker signs together; a person saying "I'll whitelist you"
+# stays a person.
+_CHALLENGE_STRONG = re.compile(
+    r"(?i)\b(sendio|boxbe|spam ?arrest)\b"
+    r"|\bsender (address )?verification\b|\bchallenge[- ]response\b"
+    r"|\b(verify|confirm|prove) (that )?you(?:'re| are) (a )?(human|real person|not a (robot|spammer))\b"
+    r"|\bthis (is an? )?(one[- ]time )?(authentication|verification) request\b")
+_CHALLENGE_WEAK = re.compile(
+    r"(?i)\bverify your (e-?mail( address)?|address|message)\b|\bclick (here |the link |below )?to verify\b"
+    r"|\bspam filter\b|\b(white ?list|approved senders?( list)?|safe senders? list)\b"
+    r"|\byour message (is|has been) (held|on hold|pending|quarantined)\b"
+    r"|\bmessage will be delivered\b|\bpress(ing)? reply and send\b")
+
+
+def is_challenge_response(text: str | None) -> bool:
+    """A spam filter's challenge-response notice (Sendio, Boxbe, SpamArrest,
+    "verify you are human", "sender verification"; J Ryan Harvey,
+    2026-10-15). `text`: plain text or HTML; quoted history is cut first so
+    our own words never count."""
+    said = reply_text_mod.html_to_text(text) if text else ""
+    if _CHALLENGE_STRONG.search(said):
+        return True
+    return len({m.group(0).lower() for m in _CHALLENGE_WEAK.finditer(said)}) >= 2
 # Jev's positive and negative readings also write the reply's sentiment,
 # with the exact values `_INTEREST` already writes for the provider's own
 # lead_interested / lead_not_interested — never a new Attio option. An
@@ -1181,6 +1209,8 @@ def _is_auto_reply(payload: dict, interest: str | None = None,
     category = str(interest or _dig(payload, "lead_category", "category") or "").strip().lower()
     if category in AUTO_REPLY_CATEGORIES:
         return True
+    if is_challenge_response(_reply_raw(payload)):
+        return True   # a spam filter's "verify you are human" (J Ryan Harvey, 2026-10-15)
     return _jev_says(reply_class, AUTO_REPLY_TYPES)
 
 
@@ -1226,6 +1256,8 @@ def _is_engagement(event: str, payload: dict, interest: str | None = None,
     if event in ("lead_interested", "lead_meeting_booked"):
         return True
     if event == "reply_received":
+        if is_challenge_response(_reply_raw(payload)):
+            return False   # a spam filter's challenge is nobody engaging (J Ryan Harvey, 2026-10-15)
         if _reply_sentiment(payload, interest) is not None:
             return True
         if reply_class is None:
@@ -2831,6 +2863,22 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
            "Jev read the whole email; a normal text copy is still used",
            "Sender Address Verification" in _reply_shown(sav) and "Sendio" in _reply_raw(sav)
            and _reply_raw(short_ok) == "Sure, sounds interesting.", failures)
+    jev_yes = {"type": "interested", "confidence": 0.9, "probabilities": {"interested": 0.9}}
+    _check("a spam filter's challenge (Sendio SAV, J Ryan Harvey 2026-10-15) is an auto-reply and never "
+           "engages, even when Jev reads it positive; Boxbe / SpamArrest / 'verify you are human' too",
+           _is_auto_reply(sav) and not _is_engagement("reply_received", sav, None, jev_yes)
+           and is_challenge_response("Please click here to verify you are human so your email reaches me.")
+           and is_challenge_response("<p>This message was held by Boxbe. Add yourself to my Guest List.</p>")
+           and is_challenge_response("I use SpamArrest. Click the link below to verify your message.")
+           and is_challenge_response("I use a spam filter. Click to verify and you'll be added to my "
+                                     "approved senders list."), failures)
+    _check("...a person mentioning a spam filter, a whitelist or verifying an email stays a person",
+           not any(is_challenge_response(t) for t in (
+               "I'll whitelist you, send it over", "Sure, sounds interesting.",
+               "Our spam filter caught your last email, glad this one got through. Let's talk.",
+               "Can you verify your email? I want to add you to our approved vendors.",
+               "I'm human, I promise. What do you need?"))
+           and not _is_auto_reply(short_ok), failures)
     _check("reply text read from Smartlead's reply_message.html, tags stripped",
            _reply_text({"reply_message": {"html": "<p>Sure,&nbsp;call me</p>"}}) == "Sure, call me",
            failures)

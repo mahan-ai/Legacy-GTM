@@ -650,6 +650,8 @@ _PLACEHOLDER = re.compile(r"\{\{|\}\}|\[[A-Za-z _/-]{2,40}\]|<[a-z_ ]{2,30}>|\{[
 # 2026-10-09. The availability block's ranges ("9-10am") and a bullet at the
 # start of a line never match.
 _SPACED_HYPHEN = re.compile(r"(?<=\S)[ \t]+-[ \t]+(?=\S)")
+# "you bring nothing", "bring nothing at all", "nothing to bring" (Luka, 2026-10-15).
+_BRING_NOTHING = re.compile(r"\bbring[\s-]+nothing\b|\bnothing[\s-]+to[\s-]+bring\b", re.IGNORECASE)
 
 
 def their_words(ev: dict, text: str | None) -> str:
@@ -822,6 +824,10 @@ def text_guards(reply_text: str, *, intent: str, asset_value: str,
     # first and we DO prep, so "no prep" must never go out on its own.
     if re.search(r"\bno[\s-]+prep", reply_text, re.IGNORECASE):
         problems.append('says "no prep"')
+    # Same rule, other words: Luka cut "You bring nothing" from Anne's draft
+    # (2026-10-15) after it went to Greg Paielli in touch 2 (2026-10-13).
+    if _BRING_NOTHING.search(reply_text):
+        problems.append('says "bring nothing"')
     if _PLACEHOLDER.search(reply_text):
         problems.append("contains a placeholder")
     if company_names and has_full_company_name(reply_text, company_names):
@@ -1556,7 +1562,7 @@ def looks_automated(text: str | None) -> bool:
     ... as of <date>", "this mailbox is not monitored", or an all-caps notice
     (the part before any confidentiality boilerplate)."""
     text = str(text or "")
-    if _AUTOMATED.search(text):
+    if _AUTOMATED.search(text) or events_mod.is_challenge_response(text):
         return True
     head = re.split(r"(?i)confidential", text, maxsplit=1)[0]
     letters = [c for c in head if c.isalpha()]
@@ -1698,6 +1704,31 @@ def _base_address(email: str | None) -> str:
     base address of a +tag lead: the same person)."""
     local, _, domain = str(email or "").strip().lower().partition("@")
     return f"{local.split('+', 1)[0]}@{domain}" if domain else local
+
+
+def writer_is_the_lead(writer: str | None, lead: str | None, lead_name: str | None, text: str | None) -> bool:
+    """The lead writing from their second address (Kelsey Richtmyer,
+    2026-10-12: "Unsubscribe" from kreed@travishyde.com, signed "Kelsey
+    Richtmyer"; the lead is krichtmyer@travishyde.com). True only when the
+    writer is at the lead's own company domain (never a free-mail domain)
+    and their signature carries the lead's first AND last name on a short
+    name line. A colleague at the same company ("Bob Keener") stays someone
+    else (Luka, 2026-10-09). `text`: their reply, quoted history already cut."""
+    from .normalize import FREE_EMAIL_DOMAINS
+    domain = _base_address(writer).rpartition("@")[2]
+    if not domain or domain != _base_address(lead).rpartition("@")[2] or domain in FREE_EMAIL_DOMAINS:
+        return False
+    first, last = split_name(lead_name)
+    if not (first and last):
+        return False
+    for line in str(text or "").splitlines():
+        line = line.strip()
+        if not line or ":" in line or "@" in line or len(line.split()) > 5:
+            continue
+        words = {w.lower() for w in re.findall(r"[A-Za-z][A-Za-z'\-]+", line)}
+        if first.lower() in words and last.lower() in words:
+            return True
+    return False
 
 
 def cc_join(reply_cc: str, extra) -> str:
@@ -2682,6 +2713,12 @@ class Agent:
                 self.store.put(self.thread_key(email), state)
             return {"ok": True, "action": "empty_reply"}
         ev = self._human_reread(ev, email)
+        if not ev.get("is_auto_reply") and events_mod.is_challenge_response(ev.get("reply_raw")
+                                                                            or ev.get("reply_text")):
+            # A spam filter's "verify you are human" the hand-off read as a person
+            # (J Ryan Harvey, 2026-10-15: a Sendio notice drafted and left pending
+            # 4 days): a machine, quiet, never answered.
+            ev = {**ev, "is_auto_reply": True, "is_positive": False, "needs_reply": False, "is_question": False}
         stop = self._opt_out_check(ev, email, key, state)
         if stop is not None:
             return stop
@@ -2718,6 +2755,10 @@ class Agent:
                 # the normal reply flow, the 🚨 header, a draft only.
                 ev = {**ev, "is_positive": True, "is_question": True, "needs_reply": True}
                 routed = {"objection_read": "question", "objection_usage": turn.get("usage")}
+        if ev.get("replay"):
+            # A replay carries no Attio ids: found by email, so its times are in
+            # the lead's zone (Tonya Tiedemann, 2026-10-15: LA live, NY on the replay).
+            ev = self._with_crm_ids(ev)
         lead = self._safe_crm(ev)
         name = ev.get("lead_name") or (lead or {}).get("name") or email
         their_text = their_words(ev, html_to_text(ev.get("reply_raw") or ev.get("reply_text")))
@@ -4265,7 +4306,12 @@ class Agent:
             # Every touch but the last drives to a booked call (Luka, 2026-10-13):
             # his open times, the booking link, "or send me your calendar link",
             # exactly as a reply offers them; Send refreshes stale times.
-            avail = self.availability(lane, email, lead_tz=cal_mod.lead_zone(self._safe_crm(ev))) \
+            # A touch carries no Attio ids: the lead is found by email (read-only),
+            # so the times are in their zone, not always ET (Brittany, MI, offered
+            # 8:30am ET, 2026-10-19). The zone rides on `offered`, so Send's refresh
+            # of stale times uses it too.
+            avail = self.availability(lane, email, lead_tz=cal_mod.lead_zone(
+                self._safe_crm(self._with_crm_ids(ev)))) \
                 if touch < chase_mod.MAX_TOUCHES else {"block": "", "offered": None, "link": ""}
         except ReplyAgentError as e:
             return {"action": "failed", "error": self._fail(state, str(e))["error"]}
@@ -6262,6 +6308,15 @@ class Agent:
             self.log(kind="opt_out_model_failed", lead=email,
                      error=str(e)[:120] if isinstance(e, ReplyAgentError) else type(e).__name__)
         writer = (ctx or {}).get("writer") or {}
+        if (writer.get("other") and model
+                and writer_is_the_lead(writer.get("email"), email,
+                                       ev.get("lead_name") or (state or {}).get("lead_name"),
+                                       html_to_text(ev.get("reply_raw") or ev.get("reply_text")))):
+            # Both reads agree and the lead signed it from their own second
+            # address at their company (Kelsey Richtmyer, 2026-10-12): the
+            # lead's opt-out, unsubscribed like any other.
+            self.log(kind="opt_out_second_address", lead=email, writer=writer.get("email"))
+            return self._opt_out(ev, email, key, state, said, ctx=ctx, usage=usage)
         if writer.get("other"):
             # A colleague or a cc'd person asked (review 2026-10-09): the LEAD
             # is never unsubscribed on someone else's words. Under Luka's "no
@@ -12806,6 +12861,22 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
         r13 = a13.handle_reply(dict(uev("Please remove me from your list.", "<u13@x>", "lead13@keener.com"),
                                     reply_from={"email": "bob@keener.com", "name": "Bob Keener"}))
         rows13, list13 = appended(f13), listed(a13, "lead13@keener.com")
+        # U13b the lead herself from her second address (Kelsey Richtmyer, 2026-10-12): "Unsubscribe"
+        # from another mailbox at her company, signed with her full name; keyword + model agree
+        kr_words = "Unsubscribe\n\nBest,\n\nAS\n\nAlison Sowers\n\nVice President of Operations"
+        kr_raw = "<div>Unsubscribe</div><div>Best,</div><div>AS<br><br></div><div>Alison Sowers</div>" \
+                 "<div>Vice President of Operations</div>"
+        a13b, f13b, s13b, at13b, un13b = setup("asowers@keener.com")
+        f13b.history = history(mid="<u13b@x>", text=kr_raw)
+        f13b.model_outputs = [model("hard_no", True)]
+        r13b = a13b.handle_reply(dict(uev(kr_words, "<u13b@x>", "asowers@keener.com"), reply_raw=kr_raw,
+                                      reply_from={"email": "areed@keener.com", "name": ""}))
+        # ...the same words and signature from another company's domain: someone else, a quiet hard no
+        a13c, f13c, s13c, at13c, un13c = setup("asowers@keener.com")
+        f13c.history = history(mid="<u13c@x>", text=kr_raw)
+        f13c.model_outputs = [model("hard_no", True)]
+        r13c = a13c.handle_reply(dict(uev(kr_words, "<u13c@x>", "asowers@keener.com"), reply_raw=kr_raw,
+                                      reply_from={"email": "areed@otherco.com", "name": ""}))
         # U14 "Sounds interesting" above our step-1 email, which ends with our own opt-out
         # line (Luka 2026-10-09, "add opt out line"): never an opt-out, no model call, nothing
         # unsubscribed. Quoted with "> ", raw under a header, with a curly apostrophe.
@@ -12994,6 +13065,25 @@ def _unsubscribe_selftest(make, event, history, failures: list, out, logs: list)
            r13.get("action") == "hard_no" and r13.get("possible_opt_out") == "written by bob@keener.com, not the lead"
            and slack_calls(f13) == [] and un13 == [] and at13.merges == [] and at13.requests == []
            and f13.sends() == [], failures)
+    _check("the lead's 'Unsubscribe' from her second address at her own company, signed with her full name "
+           "(keyword + model agree): the lead unsubscribed like any opt-out (Kelsey Richtmyer, 2026-10-12)",
+           r13b.get("action") == "unsubscribed" and r13b.get("by") == "auto"
+           and un13b == ["/leads/4713616226/unsubscribe"]
+           and at13b.merges == [("people", "p-asowers", {"do_not_contact": True})]
+           and slack_calls(f13b) == [] and f13b.sends() == [], failures)
+    _check("...the same reply from another company's domain stays a quiet hard no, never unsubscribed",
+           r13c.get("action") == "hard_no" and r13c.get("possible_opt_out") == "written by areed@otherco.com, "
+           "not the lead" and un13c == [] and at13c.merges == [], failures)
+    _check("writer_is_the_lead: same domain + the lead's full name on a signature line only; a colleague, "
+           "a free-mail domain, a quoted 'To:' line or a first name alone never count",
+           writer_is_the_lead("kreed@travishyde.com", "krichtmyer@travishyde.com", "Kelsey Richtmyer",
+                              "Unsubscribe\n\nBest,\n\nKR\n\nKelsey Richtmyer\n\nVice President of Operations")
+           and not writer_is_the_lead("bob@keener.com", "lead13@keener.com", "Alison Sowers",
+                                      "Please remove me from your list.\n\nBob Keener")
+           and not writer_is_the_lead("a.s@gmail.com", "alison@gmail.com", "Alison Sowers", "Stop\n\nAlison Sowers")
+           and not writer_is_the_lead("bob@keener.com", "a@keener.com", "Alison Sowers", "Stop\nTo: Alison Sowers")
+           and not writer_is_the_lead("bob@keener.com", "a@keener.com", "Alison Sowers", "Stop\n\nAlison"),
+           failures)
     _check("...sheet Notes 'possible opt-out (written by bob@keener.com, not the lead), not unsubscribed', Type "
            "'hard no', category 3; the lists say hard no, Closed - said no",
            len(rows13) == 1 and rows13[0][7] == "hard no"
@@ -13135,6 +13225,31 @@ def _booking_sends_selftest(make, event, history, yes_out: dict, question_out: d
         fM.model_outputs = [dict(yes_out, reply_text="Thanks Morgan, happy to.", offer_times=True)]
         rM = aM.handle_reply(event(email="lukaeric@naironteam.com", cid="4102460"))
         textM = sent_text(fM)
+        # (e2) a replay carries no Attio ids (Tonya Tiedemann, 2026-10-15: LA live, NY on the
+        # replay): the lead is found by email, read-only, and the times are in their zone
+        chi_person = {"id": {"record_id": "p-chi"}, "values": {
+            "company": [{"target_object": "companies", "target_record_id": "c-chi"}],
+            "primary_location": [{"locality": "Chicago", "region": "IL", "country_code": "US"}]}}
+
+        class ChiAttio:
+            def __init__(self):
+                self.lookups: list = []
+
+            def resolve_by(self, obj, attribute, value):
+                self.lookups.append((obj, attribute, value))
+                return chi_person if (obj, value) == ("people", "chi@windypm.com") else None
+
+            def by_ids(self, obj, ids):
+                return {i: chi_person for i in ids if i == "p-chi"}
+
+        chiR = ChiAttio()
+        aCR, fCR, _ = make()
+        aCR._attio_read_factory = lambda: chiR
+        aCR.crm = lambda ev: attio_crm(ev, attio=chiR)
+        fCR.history = history(mid="<chr@x>")
+        fCR.model_outputs = [dict(question_out, offer_times=True)]
+        rCR = aCR.handle_reply(event(email="chi@windypm.com", mid="<chr@x>", person_id=None, company_id=None,
+                                     replay=True, force_draft=True))
 
     print("booking-sends (2026-10-09): the model's answer, colleagues, 'taken', stale times, the lead's 8am")
     draftA1 = draft_of(sA1, aA1, rA1)
@@ -13232,6 +13347,10 @@ def _booking_sends_selftest(make, event, history, yes_out: dict, question_out: d
            failures)
     _check("(d) the digest before a stale Send lists it as stale", bool(digestD and digestD[0].get("stale_times")),
            failures)
+    _check("(e2) a replay with no Attio ids (Tonya Tiedemann, 2026-10-15): the lead found by email in Attio "
+           "(read-only), the times in their zone (Chicago), never the ET fallback",
+           rCR.get("lead_tz") == "America/Chicago"
+           and chiR.lookups == [("people", "email_addresses", "chi@windypm.com")], failures)
     _check("(e) Morgan in Phoenix (AZ, ET-3): Fri 8:30-10am ET and Tue 10-10:30am ET (before 8am theirs) never "
            "offered; Mon 11:30am-3pm ET is",
            rM.get("decision") == "auto_sent" and rM.get("lead_tz") == "America/Phoenix"
@@ -13371,6 +13490,17 @@ def _review_selftest(make, event, history, yes_out: dict, question_out: dict, no
         f9.model_outputs = [objection("other", text="Safe travels, Dana. Monday it is.")]
         r9 = a9.handle_reply(event(text="Traveling this week, interested though, ping me Monday", positive=False,
                                    needs=False, reply_class={"type": "out_of_office", "confidence": 0.45}))
+        # V9b a spam filter's challenge the hand-off read as a person (J Ryan Harvey, 2026-10-15,
+        # scrubbed): quiet, no model call, no Slack, no thread
+        sav_html = ("<p>______________________</p><p>Message from \"Ryan Harvey\"</p><p>______________________</p>"
+                    "<p>In an effort to Minimize Spam E-Mail, Example Co has implemented Sender Address "
+                    "Verification (SAV) as a spam filter.</p><p>By pressing REPLY and SEND to this message your "
+                    "original message will be delivered to the top of my inbox.</p>"
+                    "<p>100% Spam Free E-Mail provided by Sendio</p>")
+        a9b, f9b, s9b = make()
+        f9b.history = history(text=sav_html)
+        r9b = a9b.handle_reply(dict(event(text="Message from Ryan Harvey", positive=False, needs=False,
+                                          reply_class={"type": "other", "confidence": 0.5}), reply_raw=sav_html))
         # V10 a podcast yes carrying the sales demo link (and the sales calendar): a draft
         a10, f10, _s10 = make()
         a10.config.assets = {**a10.config.assets, "demo_url": "https://naironai.com/demo",
@@ -13503,6 +13633,11 @@ def _review_selftest(make, event, history, yes_out: dict, question_out: dict, no
            r8.get("action") == "hard_no" and r8.get("opt_out_model") is True
            and r8.get("possible_opt_out") == "written by bob@devtestrealty.com, not the lead" and slack8 == []
            and not any(c["path"].endswith("/unsubscribe") for c in f8.calls), failures)
+    _check("a spam filter's challenge the hand-off read as a person (Sendio, J Ryan Harvey 2026-10-15): quiet, "
+           "no model call, nothing in Slack, no thread; looks_automated agrees",
+           r9b.get("action") == "quiet" and f9b.model_calls() == [] and f9b.slack("chat.postMessage") == []
+           and s9b.data.get(a9b.thread_key("lukaeric@naironapp.com")) is None and looks_automated(sav_html)
+           and not looks_human(sav_html), failures)
     _check("a person Jev reads as out-of-office at 0.45: answered (a draft in a compact thread), never quiet; "
            "at 0.9 it stays a machine",
            r9.get("action") == "reply_opened" and r9.get("decision") == "draft"
@@ -13525,6 +13660,13 @@ def _review_selftest(make, event, history, yes_out: dict, question_out: dict, no
            "contains a dash Luka never uses" in guards("Great - here are a few times")
            and "contains a placeholder" in guards("Hi {first_name},")
            and guards("Would any of these times work for you?\nMon Oct 12, 9-10am or 1:30-3pm ET\n- a bullet") == [],
+           failures)
+    _check("guards: 'You bring nothing' / 'nothing to bring' are caught like 'no prep' (Greg Paielli touch 2, "
+           "2026-10-13; Luka cut it from Anne's draft, 2026-10-15); 'bring' in a plain sentence is not",
+           'says "bring nothing"' in guards("25 minutes on Zoom. You bring nothing, I do the research.")
+           and 'says "bring nothing"' in guards("There's nothing to bring, just your stories.")
+           and 'says "no prep"' in guards("25 minutes on Zoom, no prep.")
+           and guards("Feel free to bring a colleague. Nothing else needed from you yet?") == [],
            failures)
     _check("an auto-send that may have landed (503): a draft flagged uncertain; Send finds the queued reply in "
            "Smartlead and sends nothing",
@@ -13931,6 +14073,34 @@ def chase_selftest() -> list[str]:
         sn_dry.put(key, greg())
         n_dry.now = n.now
         n_dry.chase(apply=False)
+        # A touch carries no Attio ids (2026-10-19: all 4 prod touches offered ET; Brittany in MI got
+        # 8:30am ET): the lead is found by email, read-only, and the times are in their zone (Chicago)
+        chi_person = {"id": {"record_id": "p-chi"}, "values": {
+            "company": [{"target_object": "companies", "target_record_id": "c-chi"}],
+            "primary_location": [{"locality": "Chicago", "region": "IL", "country_code": "US"}]}}
+
+        class ChiAttio:
+            def __init__(self):
+                self.lookups: list = []
+
+            def resolve_by(self, obj, attribute, value):
+                self.lookups.append((obj, attribute, value))
+                return chi_person if (obj, value) == ("people", email) else None
+
+            def by_ids(self, obj, ids):
+                return {i: chi_person for i in ids if i == "p-chi"}
+
+        chi_attio = ChiAttio()
+        c, fc, sc, _ = make()
+        c._attio_read_factory = lambda: chi_attio
+        c.crm = lambda ev: attio_crm(ev, attio=chi_attio)
+        fc.history = list(hist)
+        sc.put(key, greg())
+        c.now = lambda: datetime(2026, 10, 12, 13, 0, tzinfo=timezone.utc)
+        fc.model_outputs = [dict(bump)]
+        r_chi = c.chase(apply=True)
+        chi_id = (r_chi["threads"][0] if r_chi["threads"] else {}).get("draft_id")
+        chi_draft = sc.get(c.draft_key(chi_id or "x")) or {}
         # Cal.com refusing every check (a revoked key): skipped AND one top-level alert
         e, fe, se, _ = make()
         fe.history = list(hist)
@@ -14126,6 +14296,12 @@ def chase_selftest() -> list[str]:
            and "cal.com/" in bill_head and academy not in bill_head
            and bill_tail.strip() == f"{academy}\n\nBest,\nLuka"
            and "here are the free lessons" not in bill_text, failures)
+    _check("a touch for a Chicago lead (no Attio ids on the touch): found by email in Attio, read-only; the "
+           "times offered in their zone (America/Chicago, never the ET fallback), kept on the draft so Send's "
+           "refresh uses the same zone",
+           bool(chi_id) and (chi_draft.get("offered") or {}).get("lead_tz") == "America/Chicago"
+           and bool((chi_draft.get("offered") or {}).get("days"))
+           and chi_attio.lookups == [("people", "email_addresses", email)], failures)
     _check("touch_target: our latest SENT queued (time null) -> no target, the reason says queued",
            queued_target[0] is None and "queued" in queued_target[1]
            and touch_target([])[0] is None and touch_target(hist)[0] == {

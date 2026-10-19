@@ -430,6 +430,12 @@ def status_after_reply(result: dict, ev: dict, state: dict) -> str:
         return prior if prior == BOOKED else CHASING
     if result.get("booked") or state.get("bookings") or prior == BOOKED:
         return BOOKED
+    if result.get("wrong_person"):
+        # The reply turn routed it as the wrong person and drafted "who handles
+        # leasing?": that ask is chased, never a no, whatever Jev read
+        # (Jennifer Millican, 2026-10-12: "I do not oversee those communities...",
+        # Jev not_interested, closed as said no and her ask never chased).
+        return CHASING
     if action == "objection_opened" or result.get("objection") in ("soft_no", "objection"):
         return SAID_NO
     intent = result.get("intent")
@@ -957,6 +963,16 @@ def _pure_selftest(failures: list[str]) -> None:
            and status_after_reply({"action": "posted_in_thread", "intent": "other"},
                                   {"reply_class": {"type": "unsubscribe", "confidence": 0.9}}, {}) == SAID_NO,
            failures)
+    jen_ev = {"reply_text": "I do not oversee those communities...",
+              "reply_class": {"type": "not_interested", "confidence": 0.9}}
+    _check("a wrong-person reply the turn routed as one (Jennifer Millican, 2026-10-12: 'I do not oversee those "
+           "communities...', Jev not_interested, intent other, a 'who handles leasing?' draft): Chasing, never "
+           "Closed - said no; the same Jev reading without the wrong-person route is still a no",
+           status_after_reply({"action": "thread_opened", "intent": "other", "wrong_person": True}, jen_ev,
+                              {}) == CHASING
+           and status_after_reply({"action": "thread_opened", "intent": "other"}, jen_ev, {}) == SAID_NO
+           and status_after_reply({"action": "thread_opened", "intent": "other", "wrong_person": True}, jen_ev,
+                                  {"chase_status": STOPPED}) == STOPPED, failures)
     pending_card = {**greg, "unsub_confirm": {"kind": "unsub_confirm", "status": "pending"}}
     _check("an Unsubscribe? card waiting on Luka: Waiting on our answer, nothing due",
            plan(pending_card, at("2026-10-12T13:00:00Z"))["status"] == WAITING_ANSWER
