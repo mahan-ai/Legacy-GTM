@@ -268,3 +268,24 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-19T15:04:26Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct19a-b3-c4-input.json --label cursor-oct19a-b3-c4 --cap-usd 0.20 --apply   [2026-10-19T15:04:26Z]
+[contact] WARNING: findymail did not answer 2 lookup(s) (2 refused, 0 error), first: http_402: Not enough credits. Never read as a miss: those picks went on to the next vendor
+pick  arrived 2  passed 2  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 2  passed 0  stopped 2  BALANCED
+finders  arrived 2  passed 0  stopped 2  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 2  passed 0  stopped 2  BALANCED
+write  arrived 2  passed 2  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (2)  907478fa-c12f-42d0-a481-9afb9f5bd3f0, 21945b98-e9e7-4a70-bb34-41fe97ccfa35
+-- finders stopped, by reason --
+  finder:not_found  (2)  907478fa-c12f-42d0-a481-9afb9f5bd3f0, 21945b98-e9e7-4a70-bb34-41fe97ccfa35
+-- outcome stopped, by reason --
+  contact:not_found  (2)  907478fa-c12f-42d0-a481-9afb9f5bd3f0, 21945b98-e9e7-4a70-bb34-41fe97ccfa35
+[exit 0]
+[plan lock: waited 10s]   [2026-10-19T15:06:28Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19a-b3-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19a-b3-r4 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-listings-facts.json   [2026-10-19T15:06:28Z]
