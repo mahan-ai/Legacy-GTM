@@ -229,21 +229,21 @@
   },
   "walk": {
    "facts": true,
-   "fell_back": 4,
+   "fell_back": 5,
    "no_row_fits": 0,
-   "facts_pending": 6,
+   "facts_pending": 0,
    "landed": [
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "status": "Live",
-     "count": 10
+     "count": 9
     },
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "row": "content/Leasing/L4/C-suite/11-250/advice",
      "status": "Live",
-     "count": 1
+     "count": 2
     },
     {
      "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
@@ -643,7 +643,7 @@
    "benched_emailable": 3,
    "distinct_slices": 1,
    "fillable": 3,
-   "bank_candidates": 7,
+   "bank_candidates": 6,
    "levels_with_candidates": [
     "L1",
     "L3",
@@ -958,7 +958,10 @@
    "company_domain": "texcenrealty.com",
    "job_title": "Broker / Owner",
    "head_row": 2,
-   "vars": {},
+   "vars": {
+    "listing_name": "7701 Rialto Blvd #125"
+   },
+   "vars_expire": "2026-10-21",
    "use_cases": [
     "slow-listing"
    ],
@@ -1625,7 +1628,10 @@
    "company_domain": "ocfrealty.com",
    "job_title": "Leasing Agent",
    "head_row": 11,
-   "vars": {},
+   "vars": {
+    "listing_name": "2139 Montrose St"
+   },
+   "vars_expire": "2026-10-21",
    "use_cases": [
     "intro"
    ],
@@ -1712,9 +1718,9 @@
   },
   {
    "slice_derived": true,
-   "record_id": "58262bf0-9d85-40af-b110-1d144a6d03fa",
+   "record_id": "dbb01530-e92b-4ee0-9c8b-c3be18fed331",
    "account_id": "66190b55-bcf6-4506-9020-c756daf0b915",
-   "name": "Jennifer Foster",
+   "name": "Albert Ealy",
    "email": "",
    "verification": null,
    "verified_on": null,
@@ -1728,7 +1734,7 @@
    ],
    "lane": "sales",
    "channel": "Email",
-   "linkedin": "https://www.linkedin.com/in/ACwAABZTE5EBxxjIsZuMvPJvo-FuTaBONCmZbF4",
+   "linkedin": "https://www.linkedin.com/in/ACwAABk6uVsBwttANnyaZxgDj_curYa4ESJMgSY",
    "tried_use_cases": [],
    "campaign_row": 11,
    "campaign_ids": [
@@ -1819,7 +1825,10 @@
    "company_domain": "ocfrealty.com",
    "job_title": "CEO",
    "head_row": 2,
-   "vars": {},
+   "vars": {
+    "listing_name": "2139 Montrose St"
+   },
+   "vars_expire": "2026-10-21",
    "use_cases": [
     "slow-listing"
    ],
@@ -2450,7 +2459,10 @@
    "company_domain": "ocfrealty.com",
    "job_title": "VP of Sales Operations",
    "head_row": 7,
-   "vars": {},
+   "vars": {
+    "listing_name": "2139 Montrose St"
+   },
+   "vars_expire": "2026-10-21",
    "use_cases": [
     "slow-listing"
    ],
@@ -2684,7 +2696,10 @@
    "company_domain": "bricklanedc.com",
    "job_title": "Principal",
    "head_row": 2,
-   "vars": {},
+   "vars": {
+    "listing_name": "4123 Bonaparte Drive"
+   },
+   "vars_expire": "2026-10-21",
    "use_cases": [
     "slow-listing"
    ],
@@ -2815,7 +2830,7 @@
    "email": "ah@cgpinc.com",
    "verification": "Verified",
    "verified_on": "2026-10-19",
-   "slice": "Ops/L4/sales",
+   "slice": "Ops/L4/content",
    "function": "Ops",
    "level": "L4",
    "persona": "C-suite",
@@ -2823,15 +2838,15 @@
    "sub_niches": [
     "Residential - Multifamily"
    ],
-   "lane": "sales",
+   "lane": "content",
    "channel": "Email",
    "linkedin": "https://www.linkedin.com/in/ACwAAAJ7Q9cBg9lDQIbn3qgENadzA63F1Sn3CNI",
    "tried_use_cases": [],
-   "campaign_row": 2,
+   "campaign_row": 6,
    "campaign_ids": [
-    "4086413"
+    "4091649"
    ],
-   "use_case": "slow-listing",
+   "use_case": "advice",
    "needs_contact": false,
    "persona_source": "record",
    "company_domain": "cgpinc.com",
@@ -2839,7 +2854,7 @@
    "head_row": 2,
    "vars": {},
    "use_cases": [
-    "slow-listing"
+    "advice"
    ],
    "segment_key": "Property Management+Real Estate Brokerage / Residential - Multifamily / 51-250 / C-suite / Executive / Owner / no-track",
    "hold": false,
@@ -2849,10 +2864,11 @@
  "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
  "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
  "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
- "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct19a-b3-final-contact.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct19a-b3-final2-contact.json",
  "facts_paths": [
-  "/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-listings-facts.json"
+  "/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-listings2-facts.json"
  ],
- "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct19a-b3-final-facts-needed.json",
- "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct19a-b3-final-presence-needed.json"
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct19a-b3-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct19a-b3-final2-presence-needed.json"
 }

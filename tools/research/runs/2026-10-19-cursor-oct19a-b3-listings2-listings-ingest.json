@@ -1,0 +1,79 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-19-cursor-oct19a-b3-listings2-listings-ingest",
+ "label": "cursor-oct19a-b3-listings2-listings-ingest",
+ "started": "2026-10-19T15:28:43Z",
+ "ended": "2026-10-19T15:28:43Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-19-cursor-oct19a-b3-listings2",
+  "today": "2026-10-19",
+  "facts_path": "/workspace/tools/research/runs/2026-10-19-cursor-oct19a-b3-listings2-facts.json",
+  "facts_written": 9,
+  "by_category": {
+   "with_days": 2,
+   "no_days": 1,
+   "none": 1
+  },
+  "accounts": [
+   {
+    "account_id": "271fcbd7-cfc3-4d56-83a2-4227762dfae2",
+    "domain": "cgpinc.com",
+    "name": "Capital Growth Properties, Inc.",
+    "listing_model": "per-address",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "be37c6fe-40dd-4b8e-8569-9614deca7510",
+    "domain": "bricklanedc.com",
+    "name": "Brick Lane",
+    "listing_model": "mixed",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "6ca403ed-927a-4460-8da0-667b1fc217bb",
+    "domain": "ocfrealty.com",
+    "name": "OCF Realty",
+    "listing_model": "mixed",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "13eda2d9-e699-48f8-8417-51e86f9f1d57",
+    "domain": "texcenrealty.com",
+    "name": "TexCen Realty",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}
