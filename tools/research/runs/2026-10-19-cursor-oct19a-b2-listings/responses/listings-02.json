@@ -1,0 +1,105 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "90dadb8a-da92-4295-9409-f0b03c699a6f",
+      "domain": "aubenrealty.com",
+      "name": "Auben Realty",
+      "listing_model": "per-address",
+      "live_listings": 144,
+      "feed_url": "https://auben.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2937 Dahlia Drive",
+        "address_full": "2937 Dahlia Drive, Augusta, GA 30906",
+        "days": 68,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-12",
+        "source_url": "https://www.zillow.com/homes/2937-Dahlia-Drive-Augusta,-GA-30906_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Zillow rental at 2937 Dahlia Dr, Augusta, GA 30906 says all Auben Realty residents are enrolled in the Resident Benefits Package, and auben.appfolio.com lists 2937 Dahlia Drive, Augusta, GA 30906 at $1,295, matching the 10/6/2026 Zillow rent."
+      },
+      "evidence": "Auben Realty's AppFolio board has 144 unique addresses. Zillow price history for 2937 Dahlia Drive shows the latest Listed for rent on 2026-08-12, which is 68 days before 2026-10-19. Other dated available-now homes were newer: 3202 Gerald Dr E listed 2026-09-15 (34 days), 1911 Battle Row listed 2026-09-25 (24 days), 8345 Douglas Ave and 1906 Lorick St listed 2026-09-30 (19 days), 1339 Blue Ridge Terrace's latest Listed for rent 2026-10-02 (17 days), 1038 Cedar Run Dr listed 2026-10-13 (6 days), and 1015 8th Street listed 2026-10-15 (4 days).",
+      "unknowns": "Not all 144 AppFolio rows were opened on Zillow. 8121 Belgian Blue Court and 2413 Stuart Street price histories were cut off before a Listed for rent row. No dated home in the sample had a latest Listed for rent on 2026-08-11 (69 days)."
+    },
+    {
+      "account_id": "4ac08cbc-d4bd-4ca8-b060-57526154ec29",
+      "domain": "marshallreddick.com",
+      "name": "Marshall Reddick Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 162,
+      "feed_url": "https://marshallreddick.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "4924 Stowers Blvd",
+        "address_full": "4924 Stowers Blvd, San Antonio, TX 78238",
+        "days": 51,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-29",
+        "source_url": "https://www.zillow.com/homes/4924-Stowers-San-Antonio,-TX-78238_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "marshallreddick.appfolio.com lists 4924 Stowers, San Antonio, TX 78238 at $1,250, matching the Zillow rental at 4924 Stowers Blvd, San Antonio, TX 78238, whose current rent is $1,250."
+      },
+      "evidence": "Marshall Reddick Real Estate's AppFolio board has 162 listings. Zillow price history for 4924 Stowers Blvd shows the latest Listed for rent on 2026-08-29, which is 51 days before 2026-10-19, and the page city is San Antonio. Younger dated homes on the same feed include 4506 Skywood Ln listed 2026-09-01 (48 days), 625 Artic Ave and 6703 Winterpath Dr listed 2026-09-11 (38 days), 1213 NE 8th Ter listed 2026-09-24 (25 days), and 347 Stone Gate Dr listed 2026-09-25 (24 days). 141 Nespral was listed 2026-07-07 (104 days) and 219 Donegal Dr was listed 2026-08-08 (72 days); both are 70 or more days and were not used.",
+      "unknowns": "Not all 162 AppFolio rows were opened on Zillow. 1104 Stanley Way, Seguin, TX 78155 resolved to a home-value page, not a rental. The Zillow description for Stowers does not print the firm name; attribution is the address and $1,250 rent on the firm's feed today."
+    },
+    {
+      "account_id": "5493f240-ab3b-4f55-8c4b-eb7e98e306c7",
+      "domain": "confluenceco.com",
+      "name": "Confluence Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.confluenceco.com/portfolio_cat/active-property/",
+      "category": "no_days",
+      "listing": {
+        "name": "apartment 902 at The Emerson",
+        "address_full": "3444 S Emerson St, Englewood, CO 80113",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.theemersonliving.com/floorplans/reserve---b",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "confluenceco.com lists The Emerson as a Confluence property with role Property Management and status Now Leasing, linking theemersonliving.com, where Reserve-B apartment 902 is offered."
+      },
+      "evidence": "Confluence Companies develops and manages apartment communities. The Emerson leasing page shows apartment 902, a 2-bedroom Reserve-B at 3444 S Emerson St, Englewood, CO 80113, with a date available of 11/5/2026. Apartment community, so no per-unit days were used.",
+      "unknowns": "Other Emerson floor plans and other active communities (The Col, Riverwalk, Timberline Farms) were not counted unit by unit. 11/5/2026 is an availability date, not a listed date."
+    },
+    {
+      "account_id": "a2bc470b-406b-4cd0-9470-4fc40b8d4f71",
+      "domain": "perryreid.com",
+      "name": "Perry Reid Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://www.enclavecedarrapids.com/floorplans/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Ventura at The Enclave at Dry Creek",
+        "address_full": "6025 Ridgemount Drive NE, Cedar Rapids, IA 52402",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.enclavecedarrapids.com/floorplans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Enclave at Dry Creek floor-plans page lists The Ventura in its available floor plans, and the community site's logo links to perryreid.com."
+      },
+      "evidence": "Perry Reid Properties is a multifamily manager. enclavecedarrapids.com, linked from perryreid.com, offers floor plans including The Abbey, The Napa, The Malone, The Riverside, The Sierra, The Ventura, and The Solano at 6025 Ridgemount Drive NE, Cedar Rapids, IA 52402. Apartment community, so no per-unit days were used.",
+      "unknowns": "Apartments.com's Perry Reid page lists 51 communities; only The Enclave at Dry Creek was opened. Apartment Finder lists The Ventura as a 2-bed at $1,625 with an availability note of Jul 10 and no year, which was not used as a list date."
+    },
+    {
+      "account_id": "bc51ac05-b98b-44e2-a8d5-3f0cbe4149a3",
+      "domain": "myhomespot.com",
+      "name": "myHomeSpot",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://myhomespot.com/find-a-rental/",
+      "category": "none",
+      "listing": null,
+      "evidence": "myhomespot.com is myHomeSpot in Pensacola. The find-a-rental page embeds a Tenant Turner widget (customer_id 5522, app.tenantturner.com) that did not return listing rows; the Tenant Turner listings URL for that customer returned a 404. No address-level rental was visible on the page.",
+      "unknowns": "The widget may show homes in a browser. pensacolahomerentals.appfolio.com was not used because nothing tied that board to myhomespot.com."
+    }
+  ]
+}

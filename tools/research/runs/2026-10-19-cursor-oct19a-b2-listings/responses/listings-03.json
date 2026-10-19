@@ -1,0 +1,85 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "e2535fa8-4f2b-4f51-9f7d-0575deda1b19",
+      "domain": "nasassets.com",
+      "name": "National Asset Services",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "nasassets.com describes National Asset Services as a commercial property manager and has no residential rentals page. The Buildium feed at nasrentals.managebuilding.com is NAS Real Estate Professionals in Virginia Beach (Rentals@nasproteam.com), a different firm. Fountainhead Apartments in Kansas City has open floor plans on ApartmentFinder, but that listing does not name National Asset Services.",
+      "unknowns": "Could not confirm whether any Fountainhead unit page names NAS as the current manager."
+    },
+    {
+      "account_id": "1dccecbd-2a5e-4a34-998f-4b60795f7ff8",
+      "domain": "evansrealty.net",
+      "name": "Evans Realty, Inc.",
+      "listing_model": "mixed",
+      "live_listings": 7,
+      "feed_url": "https://www.evansrealty.net/rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "348 N College St",
+        "address_full": "348 N College St, Auburn, AL 36830",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.evansrealty.net/rentals/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Evans Realty, Inc.'s rentals page as Evans Realty, Inc. #154, Auburn, AL 36830, $3,500/month, described as 348 N College, a 6-bedroom house."
+      },
+      "evidence": "evansrealty.net/rentals showed 348 N College St plus 412 and 416 Martin Ave and several Evans Realty, Inc. unit codes on 2026-10-19. The same firm’s QuickLeasePro portal lists both those codes and apartment communities (Beechwood, Brookwood Park). Zillow URLs for 348 N College St resolved to the for-sale page for 348 S College St, with no rental price history.",
+      "unknowns": "The rentals-page text ended during property #008, so the vacancy count may be higher than 7. No listed-for-rent date was found for any of the homes, so which one has been up longest is unknown. Property #024 is labeled Coming SOON."
+    },
+    {
+      "account_id": "f3380347-b6f0-47f0-b1d0-4961b09944fc",
+      "domain": "relocationrealtyinc.com",
+      "name": "Relocation Realty, Inc.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.relocationrealtyinc.com/index.php/property-searches/rental-search",
+      "category": "none",
+      "listing": null,
+      "evidence": "The Rental Search page is only a Homes For Rent heading with no listings. PropertyBoss links on the site are tenant and owner logins (portal.propertyboss.net for relorlty_112466), and the Zillow profile for Relocation Realty shows no active listings.",
+      "unknowns": "Vacancies inside the PropertyBoss login were not visible."
+    },
+    {
+      "account_id": "2762bcde-b197-4cd7-b9e3-e4554f4f256c",
+      "domain": "ucrproperties.com",
+      "name": "NAI UCR Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://ucrproperties.com/listings/",
+      "category": "none",
+      "listing": null,
+      "evidence": "The Buildout inventory behind ucrproperties.com/listings (token on that page) had 30 listings on 2026-10-19, all office, retail, industrial, flex, or multifamily for sale (Bridge Haven Apartments, a 96-unit value-add, and Angel's Cove Apartments). The page meta description says retail, industrial, and commercial listings. No residential rental.",
+      "unknowns": "None beyond that inventory."
+    },
+    {
+      "account_id": "b7bff907-d5e3-4f9e-8460-71e3ec266ffa",
+      "domain": "rentlife.com",
+      "name": "RentLife LLC",
+      "listing_model": "per-address",
+      "live_listings": 907,
+      "feed_url": "https://ygl.is/rentlife-llc",
+      "category": "no_days",
+      "listing": {
+        "name": "4520 N Clarendon Ave #406",
+        "address_full": "4520 N Clarendon Ave #406, Chicago, IL 60640",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://ygl.is/rentlife-llc/rental/291241846",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On RentLife LLC's YGL feed (info@rentlife.com) at $1,775; the description says Leasing by RentLife LLC, as agent for owner. The same rent and unit are on MLS 12780205."
+      },
+      "evidence": "ygl.is/rentlife-llc showed 907 Chicago rentals on 2026-10-19, including 4520 N Clarendon Ave #406. The MLS mirror at atproperties.com calls that rental New and says listing information was updated 10/8/2026, which is not a list date, so no day count was used. Unit 403 at the same building was left off because ApartmentAdvisor shows 71 days on market.",
+      "unknowns": "The 907-listing feed was not dated unit by unit, so this may not be the oldest listing under 70 days. Several other cards on the feed do not repeat the Leasing by RentLife line."
+    }
+  ]
+}

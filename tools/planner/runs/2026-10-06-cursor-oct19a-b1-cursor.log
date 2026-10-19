@@ -60,3 +60,9 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research listings ingest /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-listings/responses/listings-01.json /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-listings/responses/listings-02.json /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-listings/responses/listings-03.json /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-listings/responses/listings-04.json --run 2026-10-19-cursor-oct19a-b1-listings   [2026-10-19T14:52:10Z]
+facts /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-listings-facts.json  (40 facts: with_days 6, no_days 9, none 4)
+listings  arrived 19  passed 19  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-listings-listings-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct19a-b1-cohort.txt --date 2026-10-06 --today 2026-10-19 --label cursor-oct19a-b1-f1 --facts /workspace/tools/research/runs/2026-10-19-cursor-oct19a-b1-listings-facts.json --facts tools/finder/runs/2026-10-19-cursor-oct19a-b1-presence-presence-facts.json   [2026-10-19T14:52:11Z]

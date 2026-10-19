@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "b8dad50d-1fe1-4bf7-93e0-8635f53b32c4",
+      "domain": "cabinsforyou.com",
+      "name": "Cabins for YOU",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.cabinsforyou.com/property-list",
+      "category": "none",
+      "listing": null,
+      "evidence": "cabinsforyou.com is Cabins for YOU, a Gatlinburg and Pigeon Forge vacation-cabin manager (1441 Wiley Oakley Dr, Gatlinburg, TN). Its property list and homepage are nightly cabin stays, not long-term residential leases, and no AppFolio or other lease feed for this domain turned up.",
+      "unknowns": "Cabin inventory has no lease list date. A long-term rental board under another brand was not found."
+    },
+    {
+      "account_id": "ffb55e64-89fa-43a6-8210-06e15b2843ca",
+      "domain": "buckprop.com",
+      "name": "Buckingham Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://buckprop.com/property-type/residential/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at The Residences at Alex Park",
+        "address_full": "250 Alexander St, Rochester, NY 14607",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://buckprop.com/property-listings/alex-park/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Buckingham Properties' own page lists The Residences at Alex Park as AVAILABLE, residential, 1 bedroom, at 250 Alexander St, Rochester, NY 14607."
+      },
+      "evidence": "buckprop.com is Buckingham Properties in Rochester. The Alex Park page is marked AVAILABLE with 1-bedroom residential units (574-1,084 sq ft). Tower280's page also shows residential availability. Apartment communities, so no per-unit days were used.",
+      "unknowns": "Unit-level vacancy counts on tower280.com and other communities were not fully counted. An apartments.com snippet showed Units 305, 410, and 208 available now, but that page did not load far enough to confirm the manager name, so the named listing stays the 1-bed on Buckingham's own page."
+    },
+    {
+      "account_id": "a16722cd-7d10-42a9-9147-03768947734f",
+      "domain": "livebungalow.com",
+      "name": "Bungalow",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://bungalow.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "2821 Winding Creek Rd",
+        "address_full": "2821 Winding Creek Rd, Niederwald, TX 78640",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://bungalow.com/homes-for-rent/austin/comfortable-niederwald-living-with-spacious-common-areas",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "livebungalow.com redirects to bungalow.com. This Bungalow page lists the entire 3-bed home at 2821 Winding Creek Rd, Niederwald, TX 78640, at $1,900 per month."
+      },
+      "evidence": "livebungalow.com returns a 301 to bungalow.com, which lists monthly homes. The Niederwald page is an entire-home rental at $1,900/month. Two Zillow URLs for 2821 Winding Creek Rd (Niederwald and Kyle, TX 78640) resolved to a home-value page, not a rental, so there is no Listed for rent date.",
+      "unknowns": "The Bungalow page shows a move-in date of Jul 20, 2026, which is not a list date. Homepage and Los Angeles pages advertise a much larger inventory (the LA page says 500+ homes) without street addresses, so those cards were not counted or dated."
+    },
+    {
+      "account_id": "defddb9e-fb2c-45b7-bf11-0d7d05387314",
+      "domain": "investmentslimited.com",
+      "name": "Investments Limited",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://investmentslimited.com/residential-properties/residential-rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "233 S Federal Highway #603",
+        "address_full": "233 S Federal Highway #603, Boca Raton, FL 33432",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://investmentslimited.com/residential-properties/residential-rentals/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Investments Limited's own residential rentals page lists 233 S Federal Highway #603, Boca Raton, Florida 33432, among move-in ready residences."
+      },
+      "evidence": "investmentslimited.com is Investments Limited in Boca Raton. The residential rentals page lists four unique home addresses (361 Mizner Lake Estates Drive is repeated): 361 Mizner Lake Estates Drive, 233 S Federal Highway #603, 606 NW 13th Street #23, and 650 SW 2nd Avenue #252. These are units in their communities, so no per-unit days were used.",
+      "unknowns": "No Zillow listed-for-rent date was pulled for these units. The page does not say which of the four has been open the longest."
+    },
+    {
+      "account_id": "33b9defb-84f5-40c9-9366-b9109d6d4cd0",
+      "domain": "tz-m.com",
+      "name": "Tzadik Management",
+      "listing_model": "apartment-community",
+      "live_listings": 64,
+      "feed_url": "https://tzm.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Apt 220 at 950 N Cliff Ave",
+        "address_full": "950 N Cliff Ave, Apt 220, Sioux Falls, SD 57103",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://tzm.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "tz-m.com is Tzadik Management. Its AppFolio board at tzm.appfolio.com lists 950 N Cliff Ave, Apt 220, Sioux Falls, SD 57103, at $1,265, 3 bed / 2 bath."
+      },
+      "evidence": "tz-m.com is Tzadik Management, an apartment operator (Sioux Falls page says it owns and operates apartment homes). The AppFolio feed today shows 64 listing cards at 35 addresses, including Apt 220 at 950 N Cliff Ave. Apartment communities, so no per-unit days were used.",
+      "unknowns": "Which of the 64 units has been vacant longest was not dated. Rapid City's vacancies page showed 0 of 0 results."
+    }
+  ]
+}
