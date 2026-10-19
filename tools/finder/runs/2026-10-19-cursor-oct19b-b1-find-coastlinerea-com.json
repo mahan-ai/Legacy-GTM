@@ -1,0 +1,264 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b1-find-coastlinerea-com",
+ "label": "cursor-oct19b-b1-find-coastlinerea-com",
+ "started": "2026-10-19T17:27:21Z",
+ "ended": "2026-10-19T17:28:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.557
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.188
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:coastlinerea.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 14.229
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:coastlinerea.com:ACwAAAHRtrMB6-WUBPmu2Qea6Cgl-bQLnIQdP8g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:coastlinerea.com:ACwAAGaGVTgBQ4Nuxh1EDwF7eZlBFKoQsPlhO4Q",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:coastlinerea.com:ACwAAAETfR0BqoqynYzpxEHGwSol2LmC4lMBYVE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:coastlinerea.com:ACwAAChXiIkBZlqZ8xELjtJRACoZiJak9pZ7PRE",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:coastlinerea.com:ACwAAFL-DRYBf_k4yyolSI5Eb4lHGwzG0NW5Vac",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:coastlinerea.com:ACwAAAHRtrMB6-WUBPmu2Qea6Cgl-bQLnIQdP8g",
+     "reason": "label:company_mismatch",
+     "detail": "NEXTGEN APARTMENTS, LLC"
+    },
+    {
+     "id": "li:coastlinerea.com:ACwAAFL-DRYBf_k4yyolSI5Eb4lHGwzG0NW5Vac",
+     "reason": "label:company_mismatch",
+     "detail": "Boston Real Estate Advisors"
+    }
+   ],
+   "seconds": 17.156
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000512,
+  "total_usd": 0.038,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.038,
+  "usd_per_person": 0.019
+ },
+ "timings": {
+  "total_seconds": 45.13,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.557,
+   "linkedin": 13.188,
+   "website": 14.229,
+   "extract": 0.0,
+   "label": 17.156,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-coastlinerea-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-coastlinerea-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.038,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000256,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "coastlinerea.com",
+    "record_id": "d3598afd-ae72-4c6a-bde4-de4c5a468995",
+    "identity": {
+     "attio_name": "Coastline Real Estate Advisors Inc",
+     "site_name": "Coastline Real Estate Advisors Inc",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/coastline-real-estate-advisors-inc-",
+     "linkedin": "https://www.linkedin.com/company/coastline-real-estate-advisors-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-coastlinerea-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

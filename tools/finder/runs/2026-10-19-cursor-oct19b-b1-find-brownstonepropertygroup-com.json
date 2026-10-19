@@ -1,0 +1,316 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b1-find-brownstonepropertygroup-com",
+ "label": "cursor-oct19b-b1-find-brownstonepropertygroup-com",
+ "started": "2026-10-19T17:27:21Z",
+ "ended": "2026-10-19T17:28:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.266
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.144
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:brownstonepropertygroup.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 28.282
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.03
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:brownstonepropertygroup.com:ACwAAAGtw-wBUnlia_toEP5sL-jA4ASFaBSkZO8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:brownstonepropertygroup.com:ACwAAAEaJgwBmnjvgAXE54qW0ZdQeEhae9Chx3E",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:brownstonepropertygroup.com:ACwAAAOGQScB-rxFiKk4iHIo9LRWGgUb04ROm1w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:brownstonepropertygroup.com:ACwAAAji0XABHipgHFgp7m4-hNkpvDWTVue5FiA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:brownstonepropertygroup.com:ACwAACp4HNIBdiuaOWGvC2T6nCWj1LBQ7K86bL8",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant Brokerage and Operations"
+    },
+    {
+     "id": "li:brownstonepropertygroup.com:ACwAAAGoIegBtsa1jrBtWRZrA0J2uvBwRYSOg2Y",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:brownstonepropertygroup.com:yana-izmaylov",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brownstonepropertygroup.com:larry-ford",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:brownstonepropertygroup.com:alejandro-romero",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:brownstonepropertygroup.com:nicola-herries",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:brownstonepropertygroup.com:ACwAAAA2eJcBqMbjWD8_iF4W7d6tYO4XvGgaR9I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:brownstonepropertygroup.com:ACwAAAGtw-wBUnlia_toEP5sL-jA4ASFaBSkZO8",
+     "reason": "label:company_mismatch",
+     "detail": "Brownstone Management"
+    },
+    {
+     "id": "li:brownstonepropertygroup.com:ACwAAAEaJgwBmnjvgAXE54qW0ZdQeEhae9Chx3E",
+     "reason": "label:company_mismatch",
+     "detail": "Brownstone Management LLC."
+    },
+    {
+     "id": "li:brownstonepropertygroup.com:ACwAAAji0XABHipgHFgp7m4-hNkpvDWTVue5FiA",
+     "reason": "label:company_mismatch",
+     "detail": "Brownstone Management Group"
+    }
+   ],
+   "seconds": 18.359
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:brownstonepropertygroup.com:josh-blackman",
+     "reason": "merge:duplicate",
+     "detail": "li:brownstonepropertygroup.com:ACwAAAEOM1gB4RIRtMkcdbjmwbwjDaoUwMAh7Nk"
+    },
+    {
+     "id": "web:brownstonepropertygroup.com:anne-darer",
+     "reason": "merge:duplicate",
+     "detail": "li:brownstonepropertygroup.com:ACwAAAA2eJcBqMbjWD8_iF4W7d6tYO4XvGgaR9I"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:brownstonepropertygroup.com:ACwAAAA2eJcBqMbjWD8_iF4W7d6tYO4XvGgaR9I",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAA2eJcBqMbjWD8_iF4W7d6tYO4XvGgaR9I -> https://www.linkedin.com/in/anne-darer-a472411"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000952,
+  "total_usd": 0.041,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.041,
+  "usd_per_person": 0.0205
+ },
+ "timings": {
+  "total_seconds": 60.081,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.266,
+   "linkedin": 13.144,
+   "website": 28.282,
+   "extract": 0.03,
+   "label": 18.359,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-brownstonepropertygroup-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-brownstonepropertygroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.041,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000322,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "brownstonepropertygroup.com",
+    "record_id": "57e5c6c2-f6d2-4e01-a71b-04154cc340bc",
+    "identity": {
+     "attio_name": "Brownstone Property Group",
+     "site_name": "Best New York City Property Manager",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/brownstonepropertygroup",
+     "linkedin": "https://www.linkedin.com/company/brownstonepropertygroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.brownstonepropertygroup.com/about-us"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-brownstonepropertygroup-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

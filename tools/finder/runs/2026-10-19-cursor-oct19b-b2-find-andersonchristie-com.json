@@ -1,0 +1,258 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-andersonchristie-com",
+ "label": "cursor-oct19b-b2-find-andersonchristie-com",
+ "started": "2026-10-19T17:30:08Z",
+ "ended": "2026-10-19T17:30:52Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.645
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.082
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:andersonchristie.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 17.148
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:andersonchristie.com:ACwAAAlQlUQByAC1xNbyAZCFmNFXedIg7jIZEsc",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:andersonchristie.com:ACwAAAOQwQABHr5U6SQqbtP-tfwgFnK4mpBOOwY",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:andersonchristie.com:ACwAABGqOS0BCa6G1QpnHWS1cCo-iccMOMNQva4",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:andersonchristie.com:ACwAAADvLKcB5pUp2I3aLcafrWeuX9DTMO7n_j4",
+     "reason": "label:not_target",
+     "detail": "Realtor/Stager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:andersonchristie.com:ACwAAAHz7cwBuf6VgaqRGBQWj0mgULJzfICrDwE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.489
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:andersonchristie.com:ACwAAABXkIkBFvyPX00d7NZYUk9cPqi9RLqWZiU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAABXkIkBFvyPX00d7NZYUk9cPqi9RLqWZiU -> https://www.linkedin.com/in/marvinchristie"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000353,
+  "total_usd": 0.0354,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0354,
+  "usd_per_person": 0.0177
+ },
+ "timings": {
+  "total_seconds": 42.364,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.645,
+   "linkedin": 13.082,
+   "website": 17.148,
+   "extract": 0.0,
+   "label": 11.489,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-andersonchristie-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-andersonchristie-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0354,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.00018,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "andersonchristie.com",
+    "record_id": "66dd6149-ad23-4e7a-97fc-e23e1a51122b",
+    "identity": {
+     "attio_name": "Anderson Christie, Inc.",
+     "site_name": "Anderson Christie Inc specializes",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/anderson-christie-inc-",
+     "linkedin": "https://www.linkedin.com/company/anderson-christie-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-andersonchristie-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

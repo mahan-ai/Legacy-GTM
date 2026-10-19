@@ -1,0 +1,439 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-realestatenj-com",
+ "label": "cursor-oct19b-b2-find-realestatenj-com",
+ "started": "2026-10-19T17:28:36Z",
+ "ended": "2026-10-19T17:30:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.112
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:realestatenj.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/cervelli-real-estate -> https://www.linkedin.com/company/3031567"
+    },
+    {
+     "id": "pull:realestatenj.com:M",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "5 already returned by the first pull"
+    }
+   ],
+   "seconds": 23.722
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:realestatenj.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 56.095
+  },
+  {
+   "name": "extract",
+   "arrived": 24,
+   "passed": 24,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.185
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:realestatenj.com:ACwAAAEnzyYB-YDZhzMkhkR-f6Mk8MkkcjEbxNc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realestatenj.com:gary-baez",
+     "reason": "label:not_target",
+     "detail": "Sales Agent"
+    },
+    {
+     "id": "web:realestatenj.com:joel-gross",
+     "reason": "label:not_target",
+     "detail": "Sales Associate"
+    },
+    {
+     "id": "web:realestatenj.com:mario-loschiavo",
+     "reason": "label:not_target",
+     "detail": "Sales Agent"
+    },
+    {
+     "id": "web:realestatenj.com:veronica-negron",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:realestatenj.com:marlana-umek",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realestatenj.com:maria-lourocpo",
+     "reason": "label:not_target",
+     "detail": "Senior Accounting Manager"
+    },
+    {
+     "id": "web:realestatenj.com:israel-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:realestatenj.com:isabel-martes",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:realestatenj.com:iaeisa-mondesir",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realestatenj.com:pierro-padilla",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    },
+    {
+     "id": "web:realestatenj.com:luz-miguel",
+     "reason": "label:not_target",
+     "detail": "CPA Accountant"
+    },
+    {
+     "id": "web:realestatenj.com:czaii-aquino",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:realestatenj.com:ivana-magpusao",
+     "reason": "label:not_target",
+     "detail": "Property Management Coordinator/AP Specialist"
+    },
+    {
+     "id": "web:realestatenj.com:krischille-acero",
+     "reason": "label:not_target",
+     "detail": "CPA Admin Assistant"
+    },
+    {
+     "id": "web:realestatenj.com:danah-go",
+     "reason": "label:not_target",
+     "detail": "Accounting Admin"
+    },
+    {
+     "id": "web:realestatenj.com:liza-aquino",
+     "reason": "label:not_target",
+     "detail": "Waiting List Coordinator"
+    },
+    {
+     "id": "web:realestatenj.com:ella-cienadesahagon",
+     "reason": "label:not_target",
+     "detail": "Admin Assistant"
+    },
+    {
+     "id": "web:realestatenj.com:jade-tomelden",
+     "reason": "label:not_target",
+     "detail": "Admin Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:realestatenj.com:ACwAAADq5xgBiyLuR2B_urZDC1A9lgjdgmshxJ0",
+     "reason": "label:company_mismatch",
+     "detail": "Cervelli Real Estate and Property Management"
+    },
+    {
+     "id": "li:realestatenj.com:ACwAAADq5xgBiyLuR2B_urZDC1A9lgjdgmshxJ0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:realestatenj.com:ACwAABMhFCgBrTJA9tBE5ZXCApaiSS7td51Suqc",
+     "reason": "label:company_mismatch",
+     "detail": "Cervelli Real Estate and Property Management"
+    },
+    {
+     "id": "li:realestatenj.com:ACwAABMhFCgBrTJA9tBE5ZXCApaiSS7td51Suqc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:realestatenj.com:ACwAAAEnzyYB-YDZhzMkhkR-f6Mk8MkkcjEbxNc",
+     "reason": "label:company_mismatch",
+     "detail": "Michael Cervelli Real Estate"
+    },
+    {
+     "id": "li:realestatenj.com:ACwAAAMvC3YB5xcFqXi4PK-tFDKN8rXy7RjlUl4",
+     "reason": "label:company_mismatch",
+     "detail": "Cervelli Real Estate & Cervelli Property Management"
+    },
+    {
+     "id": "li:realestatenj.com:ACwAAAMvC3YB5xcFqXi4PK-tFDKN8rXy7RjlUl4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:realestatenj.com:ACwAAAJYCu8Bww_tmBjiF-MKaycnrEMnWgWoKa8",
+     "reason": "label:company_mismatch",
+     "detail": "Michael Cervelli Real Estate LLC & Cervelli Management Corp."
+    },
+    {
+     "id": "li:realestatenj.com:ACwAAAJYCu8Bww_tmBjiF-MKaycnrEMnWgWoKa8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:realestatenj.com:chris-cervelli",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:realestatenj.com:diana-lynntront",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:realestatenj.com:johanna-breen",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 35.92
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:realestatenj.com:chris-cervelli",
+     "reason": "merge:duplicate",
+     "detail": "li:realestatenj.com:ACwAAADq5xgBiyLuR2B_urZDC1A9lgjdgmshxJ0"
+    },
+    {
+     "id": "web:realestatenj.com:stephanie-mena",
+     "reason": "merge:duplicate",
+     "detail": "li:realestatenj.com:ACwAABMhFCgBrTJA9tBE5ZXCApaiSS7td51Suqc"
+    },
+    {
+     "id": "web:realestatenj.com:james-cervelli",
+     "reason": "merge:duplicate",
+     "detail": "li:realestatenj.com:ACwAAAMvC3YB5xcFqXi4PK-tFDKN8rXy7RjlUl4"
+    },
+    {
+     "id": "web:realestatenj.com:michael-cervelli",
+     "reason": "merge:duplicate",
+     "detail": "li:realestatenj.com:ACwAAAJYCu8Bww_tmBjiF-MKaycnrEMnWgWoKa8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:realestatenj.com:ACwAAADq5xgBiyLuR2B_urZDC1A9lgjdgmshxJ0",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Leasing agent"
+    },
+    {
+     "id": "li:realestatenj.com:ACwAAAJYCu8Bww_tmBjiF-MKaycnrEMnWgWoKa8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAJYCu8Bww_tmBjiF-MKaycnrEMnWgWoKa8 -> https://www.linkedin.com/in/cervellirealestateandpropmgmt"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0525,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001363,
+  "total_usd": 0.0539,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0539,
+  "usd_per_person": 0.009
+ },
+ "timings": {
+  "total_seconds": 116.035,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.112,
+   "linkedin": 23.722,
+   "website": 56.095,
+   "extract": 0.185,
+   "label": 35.92,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-realestatenj-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-realestatenj-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0539,
+   "by_kind": {
+    "persona_profile": 0.0525,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000507,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "realestatenj.com",
+    "record_id": "ed9970b9-f694-438e-9fb5-bf9b674103bc",
+    "identity": {
+     "attio_name": "Cervelli Real Estate & Property Management",
+     "site_name": "Cervelli Real Estate & Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cervelli-real-estate",
+     "linkedin": "https://www.linkedin.com/company/3031567",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'realestatenj'; the site's og_site_name carries it; homepage links https://www.linkedin.com/company/3031567; repair: homepage https://www.linkedin.com/company/cervelli-real-estate -> https://www.linkedin.com/company/3031567",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://realestatenj.com/team/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "realestatenj.com",
+     "old": "https://www.linkedin.com/company/cervelli-real-estate",
+     "new": "https://www.linkedin.com/company/3031567",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-realestatenj-com-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}

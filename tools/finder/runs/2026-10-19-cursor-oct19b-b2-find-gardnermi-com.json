@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-gardnermi-com",
+ "label": "cursor-oct19b-b2-find-gardnermi-com",
+ "started": "2026-10-19T17:30:13Z",
+ "ended": "2026-10-19T17:31:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.877
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.149
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 29.706
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:gardnermi.com:ACwAAAMXu4gBqISMPSjTRUXkpka4h3AcCBjKem0",
+     "reason": "label:company_mismatch",
+     "detail": "Gardner Group"
+    },
+    {
+     "id": "li:gardnermi.com:ACwAAAMXu4gBqISMPSjTRUXkpka4h3AcCBjKem0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gardnermi.com:ACwAAAIZ_F4BlmG24O_T4GlbOLcngNj0MGpEvh4",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 10.475
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:gardnermi.com:ACwAAAMXu4gBqISMPSjTRUXkpka4h3AcCBjKem0",
+     "reason": "merge:duplicate",
+     "detail": "li:gardnermi.com:ACwAADJHyCgBqKBeXV4DuHebUKRHTI80vAg7CtU"
+    },
+    {
+     "id": "web:gardnermi.com:julie-novak",
+     "reason": "merge:duplicate",
+     "detail": "li:gardnermi.com:ACwAAANwkVIBk6cFgD0l6UkY7qwvCCdYZ-sN9Kg"
+    },
+    {
+     "id": "web:gardnermi.com:john-novak",
+     "reason": "merge:duplicate",
+     "detail": "li:gardnermi.com:ACwAAAIZ_F4BlmG24O_T4GlbOLcngNj0MGpEvh4"
+    },
+    {
+     "id": "web:gardnermi.com:ryan-gardner",
+     "reason": "merge:duplicate",
+     "detail": "li:gardnermi.com:ACwAABvdjBgB4or__BseR6AD9fbxRxt49Y5tB7w"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:gardnermi.com:ACwAAAMXu4gBqISMPSjTRUXkpka4h3AcCBjKem0",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:gardnermi.com:ACwAADJHyCgBqKBeXV4DuHebUKRHTI80vAg7CtU"
+    },
+    {
+     "id": "li:gardnermi.com:ACwAAANwkVIBk6cFgD0l6UkY7qwvCCdYZ-sN9Kg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAANwkVIBk6cFgD0l6UkY7qwvCCdYZ-sN9Kg -> https://www.linkedin.com/in/julie-humphries"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00047,
+  "total_usd": 0.0355,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0355,
+  "usd_per_person": 0.0071
+ },
+ "timings": {
+  "total_seconds": 54.212,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.877,
+   "linkedin": 13.149,
+   "website": 29.706,
+   "extract": 0.005,
+   "label": 10.475,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-gardnermi-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-gardnermi-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0355,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.00017,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "gardnermi.com",
+    "record_id": "a4aba644-ce3e-49dc-8314-83dacd4435d2",
+    "identity": {
+     "attio_name": "Gardner Group Of Michigan",
+     "site_name": "GardnerMI",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/gardner-group-of-michigan",
+     "linkedin": "https://www.linkedin.com/company/gardner-group-of-michigan",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://gardnermi.com/about-us/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-gardnermi-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

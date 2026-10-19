@@ -1,0 +1,393 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b1-find-premierpropertyma-com",
+ "label": "cursor-oct19b-b1-find-premierpropertyma-com",
+ "started": "2026-10-19T17:28:14Z",
+ "ended": "2026-10-19T17:29:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.186
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:premierpropertyma.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 12.02
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:premierpropertyma.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:premierpropertyma.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 16.751
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:premierpropertyma.com:ACwAACdJLqwB-MTx-TJlzLZsDoC4mCCBGgD63nE",
+     "reason": "label:not_target",
+     "detail": "Senior Test Technician"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAABaTN7YBVHuk2KV8um-j9Bv-RP15lTG09ig",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAACgtj7gB51mXNBOr9AIVTwLfc5FHcC5CRp4",
+     "reason": "label:not_target",
+     "detail": "Head of Maintenance"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAABlXq-QB5dJkelwrgUxYrcAjRoH1gATonto",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAhW9NMBKfUq__okz03ExRmSaOFxzNEbjB8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAJuDXIBNCZlX4hrQpe8BXNJ5_ul5CgWeAg",
+     "reason": "label:not_target",
+     "detail": "Leasing / Sales Manager"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAL4BOsBH3oCUZwgbpXS-Ib8WogsCm0b4-c",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAABYPwdkBSvmoqUvEFJwLtrn8gca9zVSfh5k",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAtej_kBO9CdU97pO_74SHj_kuzOP5hs3go",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAcLpdQBZSNb7uFeGaf8-9UoATWhC6MZs3Y",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAQH0F8Beo8xwXw1MdTBm0IGiCn-nd5yv2I",
+     "reason": "label:not_target",
+     "detail": "Licensed Realtor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:premierpropertyma.com:ACwAAFTQqboBH0QHc_ScZySOPOlHpjd4pb5QL5s",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Property Solutions"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAFTQqboBH0QHc_ScZySOPOlHpjd4pb5QL5s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAABjDo8MBGGsBcUoHFDrykWyEhMqJ9ABZym8",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Property Solutions"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAABjDo8MBGGsBcUoHFDrykWyEhMqJ9ABZym8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAj1xLMBWw2SJUQ3-1Q3LEguRzpLS8qSOss",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Property Management Solutions LLC"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAj1xLMBWw2SJUQ3-1Q3LEguRzpLS8qSOss",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAABg_T8sB8J4XDuVpjBz-1E0cHtig2NSMKk8",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Property Solutions, LLC"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAABg_T8sB8J4XDuVpjBz-1E0cHtig2NSMKk8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAABlXq-QB5dJkelwrgUxYrcAjRoH1gATonto",
+     "reason": "label:company_mismatch",
+     "detail": "AskSasha.net"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAABF_nWsBHu9yEuanfJ9dKrqvjT3fgTrMlAM",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Property Solutions"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAABF_nWsBHu9yEuanfJ9dKrqvjT3fgTrMlAM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAvhkPMBdsTzo5wMIqmNlLYrnpIEkB-KSts",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Property Solutions, LLC"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAvhkPMBdsTzo5wMIqmNlLYrnpIEkB-KSts",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAtej_kBO9CdU97pO_74SHj_kuzOP5hs3go",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Property Solutions - part of Premier Letting, Oxford"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAcLpdQBZSNb7uFeGaf8-9UoATWhC6MZs3Y",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Property Solutions of Wisconsin"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAkqFSkBlnN5s_dhH06KsgOL0GXWQcWg6Fo",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Property Solutions"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAAkqFSkBlnN5s_dhH06KsgOL0GXWQcWg6Fo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAE2vMxkBpDx2DXo2QurUcXYwG2pRIZrw_CA",
+     "reason": "label:company_mismatch",
+     "detail": "premier property solutions"
+    },
+    {
+     "id": "li:premierpropertyma.com:ACwAAE2vMxkBpDx2DXo2QurUcXYwG2pRIZrw_CA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 29.001
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0675,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000689,
+  "total_usd": 0.0822,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0822,
+  "usd_per_person": 0.0103
+ },
+ "timings": {
+  "total_seconds": 57.958,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.186,
+   "linkedin": 12.02,
+   "website": 16.751,
+   "extract": 0.0,
+   "label": 29.001,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-premierpropertyma-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-premierpropertyma-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0822,
+   "by_kind": {
+    "persona_profile": 0.0675,
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.00044,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "premierpropertyma.com",
+    "record_id": "517b4aa6-81e7-45ad-a9fc-198697579788",
+    "identity": {
+     "attio_name": "Premier Property Services",
+     "site_name": "Premier Property Services",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/premier-property-solutions-llc",
+     "linkedin": "https://www.linkedin.com/company/premier-property-solutions-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-premierpropertyma-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

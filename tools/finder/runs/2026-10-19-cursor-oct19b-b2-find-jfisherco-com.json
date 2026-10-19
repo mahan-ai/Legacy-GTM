@@ -1,0 +1,344 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-jfisherco-com",
+ "label": "cursor-oct19b-b2-find-jfisherco-com",
+ "started": "2026-10-19T17:30:11Z",
+ "ended": "2026-10-19T17:31:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.479
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:jfisherco.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:jfisherco.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/j-fisher-companies -> https://www.linkedin.com/company/jfishercompanies"
+    }
+   ],
+   "seconds": 21.561
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.82
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:jfisherco.com:ACwAABXS3mcBBLcLWtu7Y_nu2Ir2J698PcFfZ60",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jfisherco.com:ACwAACdbKZ8ByGVbuNQKjwBf6Dmll_bouy7BZ-k",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:jfisherco.com:ACwAADfZGdMBd6JRsXTGcu0JGQbqvVAM0ipAoXo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jfisherco.com:ACwAABIANJMBgsKN1WVUD8ptDNRe347f7BRvfyM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jfisherco.com:jake-wood",
+     "reason": "label:not_target",
+     "detail": "Managing Director Affordable Housing"
+    },
+    {
+     "id": "web:jfisherco.com:devin-fisher",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jfisherco.com:ACwAAECNmhkB365jiVMx44hy1ApGBi1lzEcLX7w",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:jfisherco.com:ACwAAAnrNe8BpWBlbbFYKHSaM4KlKQt9QcQuDKw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jfisherco.com:ACwAAAPkYjEB92lF7Zm76DwVye7cm789lpa_1tA",
+     "reason": "label:company_mismatch",
+     "detail": "FISHER COMPANIES"
+    },
+    {
+     "id": "li:jfisherco.com:ACwAAAPkYjEB92lF7Zm76DwVye7cm789lpa_1tA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:jfisherco.com:zach-judkins",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 30.574
+  },
+  {
+   "name": "merge",
+   "arrived": 19,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:jfisherco.com:owen-fisher",
+     "reason": "merge:duplicate",
+     "detail": "li:jfisherco.com:ACwAAAK1DZsBwHtwItfQ_8oLOOtYjN3Z7iLwjzY"
+    },
+    {
+     "id": "web:jfisherco.com:tony-hill",
+     "reason": "merge:duplicate",
+     "detail": "li:jfisherco.com:ACwAABZ_3E8Bz3jf-_TI6mhAEF_krfH47RWutS4"
+    },
+    {
+     "id": "web:jfisherco.com:chad-bessinger",
+     "reason": "merge:duplicate",
+     "detail": "li:jfisherco.com:ACwAACJUn7gBmcHkBq_dMtuhY-Fa9T_6AqtaVNY"
+    },
+    {
+     "id": "web:jfisherco.com:garan-molyneaux",
+     "reason": "merge:duplicate",
+     "detail": "li:jfisherco.com:ACwAAAUsHfkB1lvyDGVQeFjO4An1364V-zwtdKE"
+    },
+    {
+     "id": "web:jfisherco.com:zach-judkins",
+     "reason": "merge:duplicate",
+     "detail": "li:jfisherco.com:ACwAAA0qP_oBc6YsvnE5guSxihOXw7RagzDIlr4"
+    },
+    {
+     "id": "web:jfisherco.com:ruth-hill",
+     "reason": "merge:duplicate",
+     "detail": "li:jfisherco.com:ACwAABGbSg4BbqR3_OoGmRCJKk8aWm0fYML61G0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jfisherco.com:ACwAAAK1DZsBwHtwItfQ_8oLOOtYjN3Z7iLwjzY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAK1DZsBwHtwItfQ_8oLOOtYjN3Z7iLwjzY -> https://www.linkedin.com/in/owen-fisher-82326413"
+    },
+    {
+     "id": "li:jfisherco.com:ACwAABZ_3E8Bz3jf-_TI6mhAEF_krfH47RWutS4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABZ_3E8Bz3jf-_TI6mhAEF_krfH47RWutS4 -> https://www.linkedin.com/in/tonydhill"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.065,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000923,
+  "total_usd": 0.0659,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0659,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 86.446,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.479,
+   "linkedin": 21.561,
+   "website": 33.82,
+   "extract": 0.011,
+   "label": 30.574,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-jfisherco-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-jfisherco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0659,
+   "by_kind": {
+    "persona_profile": 0.065,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.00048,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jfisherco.com",
+    "record_id": "a415f381-bdf1-4c21-a7a1-88d8ef9ce727",
+    "identity": {
+     "attio_name": "J. Fisher Companies",
+     "site_name": "J Fisher Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/j-fisher-companies",
+     "linkedin": "https://www.linkedin.com/company/jfishercompanies",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/jfishercompanies; repair: homepage https://www.linkedin.com/company/j-fisher-companies -> https://www.linkedin.com/company/jfishercompanies",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://jfisherco.com/about-us/"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of operations": 3,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "jfisherco.com",
+     "old": "https://www.linkedin.com/company/j-fisher-companies",
+     "new": "https://www.linkedin.com/company/jfishercompanies",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of operations": 3,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 6,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-jfisherco-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

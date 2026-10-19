@@ -1,0 +1,370 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b3-find-mdregroup-com",
+ "label": "cursor-oct19b-b3-find-mdregroup-com",
+ "started": "2026-10-19T17:30:17Z",
+ "ended": "2026-10-19T17:31:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.141
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.685
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:mdregroup.com",
+     "reason": "website:fetch_errors",
+     "detail": "14"
+    },
+    {
+     "id": "site:mdregroup.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 30.893
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:mdregroup.com:ACwAAAOyn7MBuhGbpr0RMSOoFATT06zhfR1VBaQ",
+     "reason": "label:not_target",
+     "detail": "Sr Accountant "
+    },
+    {
+     "id": "li:mdregroup.com:ACwAAAEE9LIBOHDm2DVWOFqiUee4Puw14pSWNiM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAACJnG6wB_MDWd98wVeoUbHVGECZA92oNv7Q",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAADKvqUQBbByJI4vTdkoYDBpKnlSJrSQ8g9Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAABwxlKUBMdUAgi97Edpv-QgmjEboAot97Qs",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAABLbULcBw8rnb0oJTAGbOPK4PiCb-aD064U",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAAA3HEEUBL3AZNAT38nz_HMY0Dv36gJxL5Ds",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAABzmC38BpjOqmzeuOlRtC07vBuxs6MpBfwI",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAABWOfTMBVqjxFPuTbwELCs2mhqoUdr8LIaA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mdregroup.com:kevin-weable",
+     "reason": "label:not_target",
+     "detail": "Commercial Director"
+    },
+    {
+     "id": "web:mdregroup.com:ross-miller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mdregroup.com:joshua-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mdregroup.com:danny-perez",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mdregroup.com:ACwAAAOsU9EB4gsdmGN-VWUduY_6Ldcb6oj17C0",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAAA-mEpkBWNZTy2nrxbx3SBVwM9YNNPblm3A",
+     "reason": "label:company_mismatch",
+     "detail": "Self-employed"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAAA-mEpkBWNZTy2nrxbx3SBVwM9YNNPblm3A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAACPDfXMBjvwu5MVMXsZjou53HcaceoGQGwo",
+     "reason": "label:company_mismatch",
+     "detail": "M&D Real Estate Solutions"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAACPDfXMBjvwu5MVMXsZjou53HcaceoGQGwo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAABLbULcBw8rnb0oJTAGbOPK4PiCb-aD064U",
+     "reason": "label:company_mismatch",
+     "detail": "Central Florida"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAAAWZcpoBchJ6odQXLMuv7OCpiCozDbwCMN8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAAAD1t0gBRb1hCWBZyrGHg2OdvzhOoLCJKqY",
+     "reason": "label:company_mismatch",
+     "detail": "M&D Real Estate Investors, LLC"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAAAD1t0gBRb1hCWBZyrGHg2OdvzhOoLCJKqY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAAAKsj3oBWMm4QcM9Fsp-8wSgp-zkYj2H4O8",
+     "reason": "label:company_mismatch",
+     "detail": "M & D Real Estate Holdings, LLC"
+    },
+    {
+     "id": "li:mdregroup.com:ACwAAAKsj3oBWMm4QcM9Fsp-8wSgp-zkYj2H4O8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mdregroup.com:karan-aulakh",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 30.801
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:mdregroup.com:ACwAAAWZcpoBchJ6odQXLMuv7OCpiCozDbwCMN8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAWZcpoBchJ6odQXLMuv7OCpiCozDbwCMN8 -> https://www.linkedin.com/in/danny-perez-ccim-9b656427"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0575,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000924,
+  "total_usd": 0.0654,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0654,
+  "usd_per_person": 0.0093
+ },
+ "timings": {
+  "total_seconds": 77.526,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.141,
+   "linkedin": 15.685,
+   "website": 30.893,
+   "extract": 0.006,
+   "label": 30.801,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b3-find-mdregroup-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b3-find-mdregroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0654,
+   "by_kind": {
+    "persona_profile": 0.0575,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 13,
+    "distinct_rows": 13,
+    "batches": 1,
+    "answered": 13,
+    "retried": 0,
+    "usd": 0.000438,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mdregroup.com",
+    "record_id": "09776dc8-baf7-4c36-99dd-5e154214249b",
+    "identity": {
+     "attio_name": "M&D CRE",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mdregroup",
+     "linkedin": "https://www.linkedin.com/company/mdregroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'mdregroup'; the company page mdregroup does (homepage not read: 403)",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 15
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.mdregroup.com/bio/dannyperez2",
+     "https://www.mdregroup.com/commercial/multifamily/"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b3-find-mdregroup-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

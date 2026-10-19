@@ -1,0 +1,478 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-capitolcorp-com",
+ "label": "cursor-oct19b-b2-find-capitolcorp-com",
+ "started": "2026-10-19T17:29:29Z",
+ "ended": "2026-10-19T17:31:21Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.112
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.642
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:capitolcorp.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 74.266
+  },
+  {
+   "name": "extract",
+   "arrived": 39,
+   "passed": 39,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.238
+  },
+  {
+   "name": "label",
+   "arrived": 49,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:capitolcorp.com:ACwAADqXc70BPWGy4DooLOWwVLQqjuqvTzpC2BE",
+     "reason": "label:not_target",
+     "detail": "Assistant Project Manager"
+    },
+    {
+     "id": "li:capitolcorp.com:ACwAACJ18cgBNhP33b1MdLeCzwws3JpTZ0yPUvs",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "li:capitolcorp.com:ACwAABLkHnsBMNXKKkE_8comRieYmw5Px6F_T-Y",
+     "reason": "label:not_target",
+     "detail": "Operations, Marketing & Systems Coordinator"
+    },
+    {
+     "id": "li:capitolcorp.com:ACwAAAWoJ-MBSlm9ecG3m9wFc3rhYUMJkgaQ5z8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:capitolcorp.com:ACwAABQvZJYBTU5b16wU30KrHzayiaFYkxxTzfE",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting and Finance"
+    },
+    {
+     "id": "li:capitolcorp.com:ACwAADHYorAB6YYmOYRcdYtDmZKIXmDQoXb2zQU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:capitolcorp.com:ACwAAGCwPJoBDRecUwERRPlkfUIQ2_oxNot4BRo",
+     "reason": "label:not_target",
+     "detail": "Operations Accountant"
+    },
+    {
+     "id": "web:capitolcorp.com:wah-wahmelore",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting & Finance"
+    },
+    {
+     "id": "web:capitolcorp.com:debra-holcombe",
+     "reason": "label:not_target",
+     "detail": "CMCA, AMS, PCAM Vice President of Property Management"
+    },
+    {
+     "id": "web:capitolcorp.com:amy-weigelt",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development and Marketing"
+    },
+    {
+     "id": "web:capitolcorp.com:cristi-aguirre",
+     "reason": "label:not_target",
+     "detail": "CMCA, AMS Community Portfolio Manager"
+    },
+    {
+     "id": "web:capitolcorp.com:tina-burdette",
+     "reason": "label:not_target",
+     "detail": "Community Portfolio Manager"
+    },
+    {
+     "id": "web:capitolcorp.com:brittanie-davismorge",
+     "reason": "label:not_target",
+     "detail": "CMCA, AMS, PCAM Community Portfolio Manager"
+    },
+    {
+     "id": "web:capitolcorp.com:shunell-eblen",
+     "reason": "label:not_target",
+     "detail": "CMCA, AMS Community Portfolio Manager"
+    },
+    {
+     "id": "web:capitolcorp.com:kathy-gately",
+     "reason": "label:not_target",
+     "detail": "CMCA, AMS, PCAM Community Portfolio Manager"
+    },
+    {
+     "id": "web:capitolcorp.com:jane-houston",
+     "reason": "label:not_target",
+     "detail": "CMCA, AMS Community Portfolio Manager"
+    },
+    {
+     "id": "web:capitolcorp.com:ingrid-ketterman",
+     "reason": "label:not_target",
+     "detail": "CMCA Community Portfolio Manager"
+    },
+    {
+     "id": "web:capitolcorp.com:sheila-mcmullan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:capitolcorp.com:candy-morrobel",
+     "reason": "label:not_target",
+     "detail": "CMCA, AMS Community Portfolio Manager"
+    },
+    {
+     "id": "web:capitolcorp.com:monica-yafi",
+     "reason": "label:not_target",
+     "detail": "CMCA, AMS Community Portfolio Manager"
+    },
+    {
+     "id": "web:capitolcorp.com:latoya-yzer",
+     "reason": "label:not_target",
+     "detail": "On-Site Community Administrator"
+    },
+    {
+     "id": "web:capitolcorp.com:molly-buchness",
+     "reason": "label:not_target",
+     "detail": "CMCA Director of Commercial Property Management"
+    },
+    {
+     "id": "web:capitolcorp.com:jay-rollison",
+     "reason": "label:not_target",
+     "detail": "CMCA Commercial Portfolio Manager"
+    },
+    {
+     "id": "web:capitolcorp.com:jenna-fox",
+     "reason": "label:not_target",
+     "detail": "Assistant Controller"
+    },
+    {
+     "id": "web:capitolcorp.com:mia-diamond",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:capitolcorp.com:ofelia-ramos",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:capitolcorp.com:stefany-ramos",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:capitolcorp.com:bernadette-russell",
+     "reason": "label:not_target",
+     "detail": "Property Accountant"
+    },
+    {
+     "id": "web:capitolcorp.com:nevaeh-diamond",
+     "reason": "label:title_noise",
+     "detail": "Accounting Administrative Assistant"
+    },
+    {
+     "id": "web:capitolcorp.com:maria-becerra",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:capitolcorp.com:alajah-clyburn",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:capitolcorp.com:nicole-garcia",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:capitolcorp.com:antwon-hall",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:capitolcorp.com:aimee-ordonez",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "web:capitolcorp.com:cameron-peck",
+     "reason": "label:not_target",
+     "detail": "Receptionist/Front Desk Admin"
+    },
+    {
+     "id": "web:capitolcorp.com:john-nikzad",
+     "reason": "label:not_target",
+     "detail": "Maintenance & Property Services Manager"
+    },
+    {
+     "id": "web:capitolcorp.com:jason-merlino",
+     "reason": "label:title_noise",
+     "detail": "Maintenance & Property Services Administrative Assistant"
+    },
+    {
+     "id": "web:capitolcorp.com:mike-brugno",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "web:capitolcorp.com:david-brady",
+     "reason": "label:not_target",
+     "detail": "Building Maintenance"
+    },
+    {
+     "id": "web:capitolcorp.com:gabriel-bingham",
+     "reason": "label:not_target",
+     "detail": "Building Maintenance"
+    },
+    {
+     "id": "web:capitolcorp.com:gonzalo-delgadillo",
+     "reason": "label:not_target",
+     "detail": "Building Maintenance"
+    },
+    {
+     "id": "web:capitolcorp.com:jose-echeverria",
+     "reason": "label:not_target",
+     "detail": "Building Maintenance"
+    },
+    {
+     "id": "web:capitolcorp.com:noe-fuentes",
+     "reason": "label:not_target",
+     "detail": "Building Maintenance"
+    },
+    {
+     "id": "web:capitolcorp.com:adalberto-ramos",
+     "reason": "label:not_target",
+     "detail": "Building Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:capitolcorp.com:ACwAAAWoJ-MBSlm9ecG3m9wFc3rhYUMJkgaQ5z8",
+     "reason": "label:company_mismatch",
+     "detail": "Air Capitol Companies"
+    },
+    {
+     "id": "web:capitolcorp.com:jeff-lawrence",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.846
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:capitolcorp.com:jeff-lawrence",
+     "reason": "merge:duplicate",
+     "detail": "li:capitolcorp.com:ACwAABVKCgQB3gYh1KdOd8mSe1yPmkW05PcVeDM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:capitolcorp.com:ACwAABVKCgQB3gYh1KdOd8mSe1yPmkW05PcVeDM",
+     "reason": "merge:name_variant",
+     "detail": "Jeff Lawrence (web:capitolcorp.com:jeff-lawrence)"
+    },
+    {
+     "id": "li:capitolcorp.com:ACwAABVKCgQB3gYh1KdOd8mSe1yPmkW05PcVeDM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABVKCgQB3gYh1KdOd8mSe1yPmkW05PcVeDM -> https://www.linkedin.com/in/jeffrey-lawrence-9447499b"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001365,
+  "total_usd": 0.0464,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0464,
+  "usd_per_person": 0.0116
+ },
+ "timings": {
+  "total_seconds": 111.104,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.112,
+   "linkedin": 15.642,
+   "website": 74.266,
+   "extract": 0.238,
+   "label": 20.846,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-capitolcorp-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-capitolcorp-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0464,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0011,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000294,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "capitolcorp.com",
+    "record_id": "ee55a2be-fb07-46aa-a8ac-c328897f844c",
+    "identity": {
+     "attio_name": "Capitol Companies",
+     "site_name": "Capitol Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/capitol-corp",
+     "linkedin": "https://www.linkedin.com/company/capitol-corp",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://capitolcorp.com/our-team"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-capitolcorp-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

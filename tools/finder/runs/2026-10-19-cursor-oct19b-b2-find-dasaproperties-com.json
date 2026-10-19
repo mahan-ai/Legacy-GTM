@@ -1,0 +1,257 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-dasaproperties-com",
+ "label": "cursor-oct19b-b2-find-dasaproperties-com",
+ "started": "2026-10-19T17:28:46Z",
+ "ended": "2026-10-19T17:29:31Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.282
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.245
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.325
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:dasaproperties.com:1",
+     "reason": "extract:site_email",
+     "detail": "truggiero@dasaproperties.com"
+    },
+    {
+     "id": "xr:dasaproperties.com:2",
+     "reason": "extract:site_email",
+     "detail": "jruggiero@dasaproperties.com"
+    }
+   ],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:dasaproperties.com:ACwAAFqGdqoBGCfjSLMzHQnGoDYOtv9nns9u95c",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "li:dasaproperties.com:ACwAAAByVCgBx3t6AFsdbkqfQ6_vjAaP5zzgGQU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dasaproperties.com:john-ruggiero",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 9.825
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:dasaproperties.com:lisa-fucinanichols",
+     "reason": "merge:duplicate",
+     "detail": "li:dasaproperties.com:ACwAAA-rTHUBbzKdfjSU7OyevSofqI5TJhV_P5A"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000327,
+  "total_usd": 0.0278,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0278,
+  "usd_per_person": 0.0139
+ },
+ "timings": {
+  "total_seconds": 43.682,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.282,
+   "linkedin": 13.245,
+   "website": 20.325,
+   "extract": 0.005,
+   "label": 9.825,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-dasaproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-dasaproperties-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-dasaproperties-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0278,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000111,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dasaproperties.com",
+    "record_id": "65550e0f-ee66-469f-956a-c3e07a3504d0",
+    "identity": {
+     "attio_name": "Dasa Properties, LLC",
+     "site_name": "Dasa Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dasa-properties-llc",
+     "linkedin": "https://www.linkedin.com/company/dasa-properties-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://dasaproperties.com/about/dasa-properties/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-dasaproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,285 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b1-find-bayareapropertymanagement-com",
+ "label": "cursor-oct19b-b1-find-bayareapropertymanagement-com",
+ "started": "2026-10-19T17:27:21Z",
+ "ended": "2026-10-19T17:28:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.166
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.667
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 16.768
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.014
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:bayareapropertymanagement.com:ACwAAAIdZYABs8RBj07H4qa08klE9ybQPNgAvmg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bayareapropertymanagement.com:ACwAAD1EPwsBGGz1bOzCFkHBIC-FDkur6wrn-5Q",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:bayareapropertymanagement.com:ACwAABVCs_UBJZVa5ENSloLqTWs3ggsIvsbbJFU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:bayareapropertymanagement.com:jeremy-kloter",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:bayareapropertymanagement.com:diana-colon",
+     "reason": "label:not_target",
+     "detail": "Property and Maintenance Manager / se habla espa\u00f1ol"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:bayareapropertymanagement.com:ACwAAAIdZYABs8RBj07H4qa08klE9ybQPNgAvmg",
+     "reason": "label:company_mismatch",
+     "detail": "Rossmoyne Property Management"
+    },
+    {
+     "id": "li:bayareapropertymanagement.com:ACwAAD1EPwsBGGz1bOzCFkHBIC-FDkur6wrn-5Q",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Area Property Maintenance"
+    },
+    {
+     "id": "li:bayareapropertymanagement.com:ACwAABVCs_UBJZVa5ENSloLqTWs3ggsIvsbbJFU",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Area Premier Property Management"
+    },
+    {
+     "id": "li:bayareapropertymanagement.com:ACwAAABaLv0BWjBcjPHV_v-1kVNO1xQ8vbqVmbo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:bayareapropertymanagement.com:ACwAACnVFmoBMf7ZvsYOE70UEKptUAIfL24TFT4",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Area Property Management and Coolidge Realty"
+    },
+    {
+     "id": "li:bayareapropertymanagement.com:ACwAACnVFmoBMf7ZvsYOE70UEKptUAIfL24TFT4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.488
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:bayareapropertymanagement.com:ACwAACnVFmoBMf7ZvsYOE70UEKptUAIfL24TFT4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACnVFmoBMf7ZvsYOE70UEKptUAIfL24TFT4 -> https://www.linkedin.com/in/debra-coolidge-08a060177"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000599,
+  "total_usd": 0.0331,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0331,
+  "usd_per_person": 0.011
+ },
+ "timings": {
+  "total_seconds": 46.103,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.166,
+   "linkedin": 10.667,
+   "website": 16.768,
+   "extract": 0.014,
+   "label": 18.488,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-bayareapropertymanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-bayareapropertymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0331,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000297,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "bayareapropertymanagement.com",
+    "record_id": "7165b654-5ab0-4cc8-b76b-6a5a96524790",
+    "identity": {
+     "attio_name": "Bay Area Property Management",
+     "site_name": "Bay Area Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/bay-area-property-management",
+     "linkedin": "https://www.linkedin.com/company/bay-area-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://bayareapropertymanagement.com/meet-the-team"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-bayareapropertymanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

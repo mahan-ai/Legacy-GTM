@@ -1,0 +1,317 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b2-find-gwrmanagementco-com",
+ "label": "cursor-oct19b-b2-find-gwrmanagementco-com",
+ "started": "2026-10-19T17:28:26Z",
+ "ended": "2026-10-19T17:29:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.198
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.083
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:gwrmanagementco.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 41.818
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.035
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:gwrmanagementco.com:ACwAACYKttABZAZHoFzbz_pT1ZPE49Y-f_S4rmU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:gwrmanagementco.com:ACwAAA44TIwBiXmMgwJb5KPK4julU5nvwsPzvEU",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "web:gwrmanagementco.com:rebecca-gordon",
+     "reason": "label:title_noise",
+     "detail": "Investor Relations / Executive Assistant to Grady W. Roberts"
+    },
+    {
+     "id": "web:gwrmanagementco.com:laura-medeloviedo",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to Gina Y. Erwin and Brad Swearer"
+    },
+    {
+     "id": "web:gwrmanagementco.com:eric-lodge",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gwrmanagementco.com:mark-zemanek",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gwrmanagementco.com:stephen-yamin",
+     "reason": "label:not_target",
+     "detail": "Construction Services Manager"
+    },
+    {
+     "id": "web:gwrmanagementco.com:brandi-adams",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gwrmanagementco.com:rachel-schultz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gwrmanagementco.com:nicole-johnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gwrmanagementco.com:lelia-delacruz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:gwrmanagementco.com:lisa-goodman",
+     "reason": "label:not_target",
+     "detail": "Human Resources/Payroll Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 12.198
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:gwrmanagementco.com:ryan-raser",
+     "reason": "merge:duplicate",
+     "detail": "li:gwrmanagementco.com:ACwAAAu96LwBOtljD15gUhj5YJYJNUqpb0qKmWI"
+    },
+    {
+     "id": "web:gwrmanagementco.com:brad-swearer",
+     "reason": "merge:duplicate",
+     "detail": "li:gwrmanagementco.com:ACwAAAKEQvEB5-gjVBVCRf183k-ZPvQVOBCsQNA"
+    },
+    {
+     "id": "web:gwrmanagementco.com:gina-erwin",
+     "reason": "merge:duplicate",
+     "detail": "li:gwrmanagementco.com:ACwAAANbUxcB0cluRipbia0JU7fAVmpj1uBhTIY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:gwrmanagementco.com:ACwAAAKEQvEB5-gjVBVCRf183k-ZPvQVOBCsQNA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAKEQvEB5-gjVBVCRf183k-ZPvQVOBCsQNA -> https://www.linkedin.com/in/brad-swearer-26918212"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0475,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000685,
+  "total_usd": 0.0552,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0552,
+  "usd_per_person": 0.0055
+ },
+ "timings": {
+  "total_seconds": 67.333,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.198,
+   "linkedin": 13.083,
+   "website": 41.818,
+   "extract": 0.035,
+   "label": 12.198,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-gwrmanagementco-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-gwrmanagementco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0552,
+   "by_kind": {
+    "persona_profile": 0.0475,
+    "exa_search": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000155,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "gwrmanagementco.com",
+    "record_id": "cebbdb18-7ce0-46f3-9fff-16936dd865d9",
+    "identity": {
+     "attio_name": "GWR Management",
+     "site_name": "GWR MANAGEMENT, LLC Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/gwr-management",
+     "linkedin": "https://www.linkedin.com/company/gwr-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.gwrmanagementco.com/Employee-Directory.aspx"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 3,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b2-find-gwrmanagementco-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

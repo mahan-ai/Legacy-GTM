@@ -1,0 +1,296 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b1-find-townehousing-com",
+ "label": "cursor-oct19b-b1-find-townehousing-com",
+ "started": "2026-10-19T17:27:21Z",
+ "ended": "2026-10-19T17:28:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.082
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.649
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:townehousing.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:townehousing.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 32.618
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:townehousing.com:ACwAAEcyJEABqiw_-dB0eC50cxT9efcPXPgyVNU",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:townehousing.com:ACwAAAG43X0BKhtXJw5uOEWma18vSJG_lQvJxR0",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent"
+    },
+    {
+     "id": "li:townehousing.com:ACwAADotr4QBauav41P0-hiBiExL1650PqqrVhE",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent"
+    },
+    {
+     "id": "li:townehousing.com:ACwAABDopSsBWT6q0qpdRof3CRzh-Zq5SNiO_ao",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:townehousing.com:ACwAAA9eoo8By9zZet2KyAZtiwXKdRy6rRCE3-c",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:townehousing.com:ACwAADrbN7cBJaGy5PPz3IWdnCwaV5x0apUEWH0",
+     "reason": "label:not_target",
+     "detail": "Real Estate Rental Agent"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:townehousing.com:ACwAAAeQ970BDf95Y6vYiGhm8ho2E-1wXfpuF3k",
+     "reason": "label:company_mismatch",
+     "detail": "Towne Housing, LLC"
+    },
+    {
+     "id": "li:townehousing.com:ACwAAAeQ970BDf95Y6vYiGhm8ho2E-1wXfpuF3k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:townehousing.com:ACwAADlViC0BzeT1luRV25BvpRf23zWw2Ij4iyU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:townehousing.com:ACwAAA6TrLoB9iVmGxfKnvTA6K7JdEA6yY2u974",
+     "reason": "label:company_mismatch",
+     "detail": "Towne Housing, LLC"
+    },
+    {
+     "id": "li:townehousing.com:ACwAAA6TrLoB9iVmGxfKnvTA6K7JdEA6yY2u974",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 6.596
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:townehousing.com:ACwAAAeQ970BDf95Y6vYiGhm8ho2E-1wXfpuF3k",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAeQ970BDf95Y6vYiGhm8ho2E-1wXfpuF3k -> https://www.linkedin.com/in/james-wangelin-36561936"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000475,
+  "total_usd": 0.0455,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0455,
+  "usd_per_person": 0.0114
+ },
+ "timings": {
+  "total_seconds": 49.945,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.082,
+   "linkedin": 10.649,
+   "website": 32.618,
+   "extract": 0.0,
+   "label": 6.596,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-townehousing-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-townehousing-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0455,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 9.1e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "townehousing.com",
+    "record_id": "beddfd54-7afb-4295-9f1a-1b94554dd4e8",
+    "identity": {
+     "attio_name": "Towne Housing Real Estate",
+     "site_name": "Towne Housing Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/towne-housing-llc",
+     "linkedin": "https://www.linkedin.com/company/towne-housing-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-townehousing-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

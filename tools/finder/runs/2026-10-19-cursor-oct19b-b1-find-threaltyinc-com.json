@@ -1,0 +1,421 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19b-b1-find-threaltyinc-com",
+ "label": "cursor-oct19b-b1-find-threaltyinc-com",
+ "started": "2026-10-19T17:28:12Z",
+ "ended": "2026-10-19T17:29:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.227
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.133
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:threaltyinc.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 42.953
+  },
+  {
+   "name": "extract",
+   "arrived": 33,
+   "passed": 33,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:threaltyinc.com:23",
+     "reason": "extract:site_email",
+     "detail": "jake@threaltyinc.com"
+    }
+   ],
+   "seconds": 0.222
+  },
+  {
+   "name": "label",
+   "arrived": 39,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:threaltyinc.com:ACwAABQ1HMoBb1wgdsPQLslbiQqUqT3KxtATdUk",
+     "reason": "label:not_target",
+     "detail": "Realtor Associate"
+    },
+    {
+     "id": "li:threaltyinc.com:ACwAAESKXeUB0IMmMmaZ08nyJpOtMak4E3mI7IM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:threaltyinc.com:ACwAADtRUtsBVhUfR7P5CeFA5Ch0sBNHL8PGVWo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:threaltyinc.com:ACwAAEB3SdgBszg0ktGo9Ts5FhUVmxTFmQ-gAiw",
+     "reason": "label:not_target",
+     "detail": "Field Operations Assistant"
+    },
+    {
+     "id": "web:threaltyinc.com:courtney-jones",
+     "reason": "label:not_target",
+     "detail": "Director of HR and Systems Management"
+    },
+    {
+     "id": "web:threaltyinc.com:kelsay-bolden",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:threaltyinc.com:chris-herring",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:threaltyinc.com:matthew-long",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    },
+    {
+     "id": "web:threaltyinc.com:tosha-meade",
+     "reason": "label:not_target",
+     "detail": "Lead Property Manager"
+    },
+    {
+     "id": "web:threaltyinc.com:cynthia-russell",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:threaltyinc.com:talisa-easley",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:threaltyinc.com:sarah-hunt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:threaltyinc.com:jean-davis",
+     "reason": "label:not_target",
+     "detail": "Field Operations Manager"
+    },
+    {
+     "id": "web:threaltyinc.com:stacey-mckinney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:threaltyinc.com:corbin-whitney",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:threaltyinc.com:matthew-hurrle",
+     "reason": "label:not_target",
+     "detail": "Field Operations Assistant"
+    },
+    {
+     "id": "web:threaltyinc.com:andrea-pelagio",
+     "reason": "label:not_target",
+     "detail": "Leasing Analyst"
+    },
+    {
+     "id": "web:threaltyinc.com:joey-medina",
+     "reason": "label:not_target",
+     "detail": "Move-In Coordinator"
+    },
+    {
+     "id": "web:threaltyinc.com:tim-sparks",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:threaltyinc.com:taylor-pence",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:threaltyinc.com:marcella-murray",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:threaltyinc.com:rina-nunez",
+     "reason": "label:not_target",
+     "detail": "Resident Coordinator"
+    },
+    {
+     "id": "web:threaltyinc.com:mary-basada",
+     "reason": "label:not_target",
+     "detail": "Resident Coordinator"
+    },
+    {
+     "id": "web:threaltyinc.com:jake-knight",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:threaltyinc.com:tom-hunt",
+     "reason": "label:not_target",
+     "detail": "Maintenance Department Manager"
+    },
+    {
+     "id": "web:threaltyinc.com:jason-bolden",
+     "reason": "label:not_target",
+     "detail": "Lead Maintenance Technician"
+    },
+    {
+     "id": "web:threaltyinc.com:aireal-beck",
+     "reason": "label:not_target",
+     "detail": "Lead Maintenance Coordinator"
+    },
+    {
+     "id": "web:threaltyinc.com:dodie-beasley",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:threaltyinc.com:karl-holderfield",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:threaltyinc.com:javi-porras",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:threaltyinc.com:rosie-berzenye",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:threaltyinc.com:kristina-swatts",
+     "reason": "label:not_target",
+     "detail": "Buyer's Agent"
+    },
+    {
+     "id": "web:threaltyinc.com:terri-ashmore",
+     "reason": "label:not_target",
+     "detail": "Buyer's Agent"
+    }
+   ],
+   "flags": [],
+   "seconds": 18.412
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:threaltyinc.com:jeremy-tallman",
+     "reason": "merge:duplicate",
+     "detail": "li:threaltyinc.com:ACwAAAJAXAgBLjKsdtYi3-f6oInjIsjrLnapKHo"
+    },
+    {
+     "id": "web:threaltyinc.com:scott-hallberg",
+     "reason": "merge:duplicate",
+     "detail": "li:threaltyinc.com:ACwAAAJHK2ABnl4G8y7EyG64J58RBHGRTpLfF_M"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:threaltyinc.com:ACwAAAJAXAgBLjKsdtYi3-f6oInjIsjrLnapKHo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAJAXAgBLjKsdtYi3-f6oInjIsjrLnapKHo -> https://www.linkedin.com/in/jeremytallman"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000834,
+  "total_usd": 0.0358,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0358,
+  "usd_per_person": 0.0089
+ },
+ "timings": {
+  "total_seconds": 74.947,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.227,
+   "linkedin": 13.133,
+   "website": 42.953,
+   "extract": 0.222,
+   "label": 18.412,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-threaltyinc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-threaltyinc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-19",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0358,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000248,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "threaltyinc.com",
+    "record_id": "e2091f90-9ecf-414d-84cf-7c8ecb32c03e",
+    "identity": {
+     "attio_name": "T&H Realty Services, Inc.",
+     "site_name": "T&H Realty Services",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/t&h-realty-services-inc.",
+     "linkedin": "https://www.linkedin.com/company/t&h-realty-services-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.threaltyinc.com/about-us/"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-19-cursor-oct19b-b1-find-threaltyinc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
