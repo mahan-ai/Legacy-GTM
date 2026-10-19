@@ -100,7 +100,7 @@ import { Id, Doc } from "./_generated/dataModel";
 import { localDateKey } from "./timezones";
 import { getAccount, loadConfigFromEnv } from "./unipile";
 import { validateSeat, RAMP_CAPS } from "./pacing";
-import { seatDescriptorFromDoc } from "./sequence";
+import { bodyHash, seatDescriptorFromDoc } from "./sequence";
 import { SEAT_STOPS } from "./reasons";
 import type { SeatStop } from "./reasons";
 import {
@@ -3904,5 +3904,44 @@ export const setCampaignSendDays = internalMutation({
     const days = [...args.days].sort((a, b) => a - b);
     await ctx.db.patch("campaigns", campaign._id, { sendWindow: { ...sw, days } });
     return { campaignId: args.campaignId, previous: [...(sw.days ?? [])], days };
+  },
+});
+
+// ---------------------------------------------------------------------------
+// amendStepCasing (bug hunt 2026-10-19 P1): the queued sales m1 texts were
+// stamped with a lowercase sentence start. This rewrites ONE unsent step's
+// text when the change is letter case only (same text ignoring case), so it
+// can never change what the approved message says. Refused once the step has
+// an outbox row (claimed, sending or sent) or the enrollment has ended.
+// ---------------------------------------------------------------------------
+export const amendStepCasing = internalMutation({
+  args: { orderKey: v.string(), stepId: v.string(), text: v.string(), by: v.string(), reason: v.string() },
+  returns: v.object({ changed: v.boolean(), enrollmentId: v.string() }),
+  handler: async (ctx, args) => {
+    requireNamedHuman(args.by, "amendStepCasing");
+    const enrollment = await ctx.db
+      .query("enrollments")
+      .withIndex("by_orderKey", (q) => q.eq("orderKey", args.orderKey))
+      .unique();
+    if (!enrollment) throw new Error(`amendStepCasing: no enrollment for orderKey ${args.orderKey}`);
+    if (enrollment.endedAt !== undefined) throw new Error(`amendStepCasing: enrollment ${enrollment.enrollmentId} has ended`);
+    const step = enrollment.steps.find((s) => s.stepId === args.stepId);
+    if (!step) throw new Error(`amendStepCasing: no step ${args.stepId} on ${enrollment.enrollmentId}`);
+    if (step.text.toLowerCase() !== args.text.toLowerCase()) {
+      throw new Error("amendStepCasing: refused, the new text differs by more than letter case");
+    }
+    const actionKey = `${enrollment.campaignId}#${enrollment.personId}#${args.stepId}`;
+    const outbox = await ctx.db
+      .query("outbox")
+      .withIndex("by_actionKey", (q) => q.eq("actionKey", actionKey))
+      .first();
+    if (outbox) throw new Error(`amendStepCasing: refused, ${actionKey} already has an outbox row (${outbox.state})`);
+    if (step.text === args.text) return { changed: false, enrollmentId: enrollment.enrollmentId };
+    const steps = enrollment.steps.map((s) =>
+      s.stepId === args.stepId ? { ...s, text: args.text, bodyHash: bodyHash(args.text) } : s,
+    );
+    await ctx.db.patch("enrollments", enrollment._id, { steps, updatedAt: Date.now() });
+    console.log(`amendStepCasing ${enrollment.enrollmentId} ${args.stepId} by ${args.by}: ${args.reason}`);
+    return { changed: true, enrollmentId: enrollment.enrollmentId };
   },
 });
