@@ -1,0 +1,585 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-19-cursor-oct19a-b2-c4-contact",
+ "label": "cursor-oct19a-b2-c4-contact",
+ "started": "2026-10-19T15:03:55Z",
+ "ended": "2026-10-19T15:05:34Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "0a1e2d0a-3a72-4a39-859d-9e7b6b35cb8c",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "7905ccd7-3578-4872-a334-0e751b4d4937",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "86a2b38d-e43e-4fb8-bcc6-7722934dccda",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "be4da676-9dde-4205-a555-0119dbba5827",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "d99310ca-6168-4205-90bb-33cc8ac882e3",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "7905ccd7-3578-4872-a334-0e751b4d4937",
+     "reason": "convention:pattern_learned",
+     "detail": "flast"
+    }
+   ],
+   "seconds": 8.11
+  },
+  {
+   "name": "finders",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "0a1e2d0a-3a72-4a39-859d-9e7b6b35cb8c",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "7905ccd7-3578-4872-a334-0e751b4d4937",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "86a2b38d-e43e-4fb8-bcc6-7722934dccda",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "be4da676-9dde-4205-a555-0119dbba5827",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "d99310ca-6168-4205-90bb-33cc8ac882e3",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "0a1e2d0a-3a72-4a39-859d-9e7b6b35cb8c",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "7905ccd7-3578-4872-a334-0e751b4d4937",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "86a2b38d-e43e-4fb8-bcc6-7722934dccda",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "be4da676-9dde-4205-a555-0119dbba5827",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    },
+    {
+     "id": "d99310ca-6168-4205-90bb-33cc8ac882e3",
+     "reason": "finder:credits_exhausted",
+     "detail": "findymail http_402: Not enough credits"
+    }
+   ],
+   "seconds": 47.33
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "0a1e2d0a-3a72-4a39-859d-9e7b6b35cb8c",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "7905ccd7-3578-4872-a334-0e751b4d4937",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "86a2b38d-e43e-4fb8-bcc6-7722934dccda",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "be4da676-9dde-4205-a555-0119dbba5827",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "d99310ca-6168-4205-90bb-33cc8ac882e3",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.108
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0301,
+  "by_kind": {
+   "catch_all_probe": 0.0301,
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 58.548,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 8.11,
+   "finders": 47.33,
+   "verify": 0.0,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.0,
+   "write": 3.108,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct19a-b2-c4-input.json",
+  "today": "2026-10-19",
+  "rows": [
+   {
+    "record_id": "0a1e2d0a-3a72-4a39-859d-9e7b6b35cb8c",
+    "account_id": "defddb9e-fb2c-45b7-bf11-0d7d05387314",
+    "domain": "investmentslimited.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "7905ccd7-3578-4872-a334-0e751b4d4937",
+    "account_id": "a16722cd-7d10-42a9-9147-03768947734f",
+    "domain": "livebungalow.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "86a2b38d-e43e-4fb8-bcc6-7722934dccda",
+    "account_id": "5493f240-ab3b-4f55-8c4b-eb7e98e306c7",
+    "domain": "confluenceco.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "be4da676-9dde-4205-a555-0119dbba5827",
+    "account_id": "c46763f0-d4a6-4a28-a24e-441360473bf9",
+    "domain": "wellingtonadvisors.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "d99310ca-6168-4205-90bb-33cc8ac882e3",
+    "account_id": "a2bc470b-406b-4cd0-9470-4fc40b8d4f71",
+    "domain": "perryreid.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-19"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 402,
+      "verdict": "refused",
+      "detail": "http_402: Not enough credits"
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 5,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "0a1e2d0a-3a72-4a39-859d-9e7b6b35cb8c",
+   "7905ccd7-3578-4872-a334-0e751b4d4937",
+   "86a2b38d-e43e-4fb8-bcc6-7722934dccda",
+   "be4da676-9dde-4205-a555-0119dbba5827",
+   "d99310ca-6168-4205-90bb-33cc8ac882e3"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.5,
+   "spent_usd": 0.0301,
+   "by_kind": {
+    "catch_all_probe": 0.0301,
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "investmentslimited.com": "No",
+   "livebungalow.com": "No",
+   "confluenceco.com": "No",
+   "wellingtonadvisors.com": "No",
+   "perryreid.com": "No"
+  },
+  "catch_all_control": {
+   "investmentslimited.com": {
+    "addresses": [
+     "hazazycupyyb@investmentslimited.com",
+     "ktwytusyccui@investmentslimited.com",
+     "bnbdrfdtenyq@investmentslimited.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "livebungalow.com": {
+    "addresses": [
+     "htjqapddmbak@livebungalow.com",
+     "kmegetxhltzi@livebungalow.com",
+     "vmjuzhwtfkhs@livebungalow.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "confluenceco.com": {
+    "addresses": [
+     "wuckcnlcbhte@confluenceco.com",
+     "knstbkrkeqnq@confluenceco.com",
+     "tbzpbkqrwpch@confluenceco.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "wellingtonadvisors.com": {
+    "addresses": [
+     "hpsczkkzksnd@wellingtonadvisors.com",
+     "tzshjsjvhykd@wellingtonadvisors.com",
+     "ehlrumavecxs@wellingtonadvisors.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "perryreid.com": {
+    "addresses": [
+     "kwksuctxphwc@perryreid.com",
+     "pzgxlppfxspo@perryreid.com",
+     "mdczmgwycoft@perryreid.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "investmentslimited.com": "flast",
+   "confluenceco.com": "flast",
+   "wellingtonadvisors.com": "first",
+   "perryreid.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "402 refused": 5
+   },
+   "prospeo": {
+    "400 not_found": 5
+   },
+   "anymailfinder": {
+    "200 not_found": 5
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}
