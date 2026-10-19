@@ -1,6 +1,6 @@
 # tools/linkedin known fixes
 
-Covers: the 2026-10-19 bug-hunt fixes and the (b) follow-ups, the 2026-10-09 providerId-resolution and
+Covers: the 2026-10-19 bug-hunt fixes, the (b) follow-ups and (c) reopen verb, the 2026-10-09 providerId-resolution and
 m-step-delay-direction bugfix write-ups, and the WPU11 review-fix passes (2026-09-19).
 Moved verbatim from tools/linkedin/CLAUDE.md on 2026-10-10; the rules an
 agent needs every turn stay in that file.
@@ -102,6 +102,28 @@ agent needs every turn stay in that file.
   note over the preflight. Recomputes bodyHash, never touches `orderImmutableHash`, logs one
   `runs` row (kind `amend`, approval in the flag detail) plus a console line.
   `amendStepCasing` is unchanged. Tests: amend.test "amendStepText" x7.
+
+## LinkedIn engine changes, 2026-10-19 (c): `control:reopenCancelledInvite`
+
+- **Why.** The bug-hunt cancel (`sequence:order_cancelled`) ended JJ Bistricer and Craig D
+  Hanson while their invites were already pending from luka-main. A fresh order cannot replace
+  them: it starts `planned`, the invite outbox row is already `sent`, so the slot expires
+  `outbox:already_claimed` every tick (and a real resend would 422). Luka (question tool):
+  "Build a reopen command".
+- **What it does.** One enrollment, by `orderKey`, back to `invite_sent` with its ORIGINAL
+  `inviteSentAt`/`invitationId`, so the 7-day accept window (`tick.ts closeAcceptWindows`) and
+  the 21-business-day withdraw count from the real invite. Clears `endedAt`, `stopReason`,
+  `terminalOutcome`, `terminalReason`, `nextStepId`, `nextDueAt` (an invite_sent row carries
+  none). Replaces m1's text and bodyHash; other steps and `orderImmutableHash` are untouched.
+  Same row, same `_id`, so the detect.ts provider-id join (observedInvitations actionKey) and the
+  S2 window close treat it like any invite_sent row. Logs one `runs` row (kind `reopen`).
+- **Refusals.** Non-human `by`, blank approval or text, never invited (no `inviteSentAt`), still
+  live, ended for any reason but an operator cancel (state must be `unreachable` with
+  `sequence:order_cancelled`; replied/unsubscribed/do-not-contact/withdrawn refused), accept/reply/
+  withdraw/m1 timestamps present, another live enrollment for the person (duplicate-profile rule),
+  any outbox row for m1/m2/m3/withdraw, an observed invitation that is resolved or accept-confirmed,
+  a suppressed or locally held person. Tests: reopen.test (17), including accept-after-reopen ->
+  m1 reserved and a 9-day-old reopened invite closing its window from the original date.
 
 ## Two live bugs fixed 2026-10-09 (read before touching send.ts / tick.ts)
 
