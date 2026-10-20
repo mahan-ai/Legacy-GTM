@@ -196,3 +196,6 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-20T09:13:48Z] b3: launched prepare (pid 14056, attempt 2) after it failed: round prepare has not finished: finder reports tools/finder/runs/*-cursor-oct20a-b3-find-*.json
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-20T09:13:48Z]
+[2026-10-20T09:13:58Z] b2: FAILED at prepare: round prepare has not finished: finder reports tools/finder/runs/*-cursor-oct20a-b2-find-*.json
+[2026-10-20T09:13:58Z] b3: FAILED at prepare: round prepare has not finished: finder reports tools/finder/runs/*-cursor-oct20a-b3-find-*.json
+[2026-10-20T09:13:58Z] b4: launched prepare (pid 17230, attempt 2) after it failed: round prepare has not finished: finder reports tools/finder/runs/*-cursor-oct20a-b4-find-*.json
