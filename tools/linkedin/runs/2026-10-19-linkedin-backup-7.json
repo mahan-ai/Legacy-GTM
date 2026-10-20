@@ -1,0 +1,37 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-10-19-linkedin-backup-7",
+ "label": "linkedin-backup",
+ "started": "2026-10-19T12:26:59Z",
+ "ended": "2026-10-19T12:27:08Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "export",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "fine-ladybug-452",
+     "reason": "backup:export_failed",
+     "detail": "npx convex export exited non-zero"
+    }
+   ],
+   "flags": [],
+   "seconds": 9.729
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 9.729,
+  "by_stage": {
+   "export": 9.729
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "deployment": "fine-ladybug-452",
+  "exportSeconds": 9.728
+ }
+}

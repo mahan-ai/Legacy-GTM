@@ -1,0 +1,921 @@
+{
+  "tool": "planner",
+  "label": "daily-review",
+  "started": "2026-10-15T16:04:03.142383Z",
+  "ended": "2026-10-15T16:39:40.533892Z",
+  "review_date": "2026-10-15",
+  "applied": false,
+  "kpi_written": false,
+  "kpi_error": null,
+  "slack": null,
+  "batches_covered": [
+    "T1",
+    "T2",
+    "T3",
+    "cursor-oct13-b1",
+    "cursor-oct13r2-b2",
+    "cursor-oct14a-b1",
+    "cursor-oct14a-b2",
+    "cursor-oct14a-b3",
+    "cursor-oct14a-b4",
+    "loop-oct07-b1",
+    "loop-oct07-b2",
+    "loop-oct07-b3",
+    "loop-oct07-b4",
+    "loop-oct07-b5",
+    "loop-oct07-b6",
+    "loop-oct07-b7",
+    "loop-oct07-b8",
+    "loop-oct07-b9",
+    "loop-oct07-b10",
+    "loop-oct08-b11",
+    "loop-oct08-b12",
+    "loop-oct08-rc1",
+    "loop-oct08-rc2",
+    "loop-oct08-rc3",
+    "loop-oct09-b13",
+    "loop-oct09-b14",
+    "loop-oct09-b15",
+    "loop-oct09-b16",
+    "loop-oct09-b17",
+    "loop-oct09-b18",
+    "loop-oct09-b19",
+    "loop-oct09-b20",
+    "loop-oct09-li1",
+    "loop-oct12-b21",
+    "loop-oct12-b22",
+    "loop-oct12-b23",
+    "loop-oct12-b24",
+    "loop-oct12-b25",
+    "loop-oct12-b26",
+    "loop-oct14-b27",
+    "loop-oct14-b28",
+    "loop-oct14b-b29"
+  ],
+  "since_last_review": [
+    "cursor-oct13-b1",
+    "cursor-oct13r2-b2",
+    "cursor-oct14a-b1",
+    "cursor-oct14a-b2",
+    "cursor-oct14a-b3",
+    "cursor-oct14a-b4",
+    "loop-oct07-b8",
+    "loop-oct07-b9",
+    "loop-oct07-b10",
+    "loop-oct08-b11",
+    "loop-oct08-b12",
+    "loop-oct08-rc1",
+    "loop-oct08-rc2",
+    "loop-oct08-rc3",
+    "loop-oct09-b13",
+    "loop-oct09-b14",
+    "loop-oct09-b15",
+    "loop-oct09-b16",
+    "loop-oct09-b17",
+    "loop-oct09-b18",
+    "loop-oct09-b19",
+    "loop-oct09-b20",
+    "loop-oct09-li1",
+    "loop-oct12-b21",
+    "loop-oct12-b22",
+    "loop-oct12-b23",
+    "loop-oct12-b24",
+    "loop-oct12-b25",
+    "loop-oct12-b26",
+    "loop-oct14-b27",
+    "loop-oct14-b28",
+    "loop-oct14b-b29"
+  ],
+  "review": {
+    "date": "2026-10-15",
+    "as_of": "2026-10-15 16:04 UTC",
+    "red_flags": [
+      "Prospeo: 171 errors in the last 7d (400 error \u00d7171)",
+      "Icypeas: 1 errors in the last 7d (200 error \u00d71)",
+      "Findymail: balance -8,822 credits is under the 500 floor",
+      "InboxKit: renewal 2026-10-17 in 2 days (143 mailboxes prepaid to 2026-10-17 17:28Z; 429 credits needed, auto top-up off; Luka funds it on Oct 16)"
+    ],
+    "usage": {
+      "24h": {
+        "findymail": {
+          "calls": 195,
+          "finds": 71,
+          "tracked_finds": 71,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 1.1786,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "prospeo": {
+          "calls": 128,
+          "finds": 6,
+          "tracked_finds": 6,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 0.0996,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "anymailfinder": {
+          "calls": 124,
+          "finds": 11,
+          "tracked_finds": 11,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 0.22,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "icypeas": {
+          "calls": 120,
+          "finds": 7,
+          "tracked_finds": 7,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 0.133,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "enrow": {
+          "calls": 120,
+          "finds": 7,
+          "tracked_finds": 7,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 0.119,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "vulnv": {
+          "calls": 124,
+          "finds": 116,
+          "tracked_finds": 116,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 1.4676,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "apify": {
+          "calls": 0,
+          "finds": 0,
+          "tracked_finds": 0,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 0.0,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "exa": {
+          "calls": 90,
+          "finds": 0,
+          "tracked_finds": 0,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 0.63,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "openrouter": {
+          "calls": 0,
+          "finds": 0,
+          "tracked_finds": 0,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 0.0,
+          "calls_known": false,
+          "calls_partial": false
+        }
+      },
+      "7d": {
+        "findymail": {
+          "calls": 1731,
+          "finds": 530,
+          "tracked_finds": 530,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 7.4202,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "prospeo": {
+          "calls": 1230,
+          "finds": 56,
+          "tracked_finds": 56,
+          "refusals": 0,
+          "errors": 171,
+          "statuses": {
+            "400 error": 171
+          },
+          "usd": 0.8134,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "anymailfinder": {
+          "calls": 1191,
+          "finds": 86,
+          "tracked_finds": 86,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 1.62,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "icypeas": {
+          "calls": 1138,
+          "finds": 32,
+          "tracked_finds": 32,
+          "refusals": 0,
+          "errors": 1,
+          "statuses": {
+            "200 error": 1
+          },
+          "usd": 0.608,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "enrow": {
+          "calls": 1133,
+          "finds": 54,
+          "tracked_finds": 54,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 0.884,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "vulnv": {
+          "calls": 1221,
+          "finds": 1110,
+          "tracked_finds": 1110,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 17.6878,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "apify": {
+          "calls": 4273,
+          "finds": 7434,
+          "tracked_finds": 7434,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 121.7352,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "exa": {
+          "calls": 649,
+          "finds": 0,
+          "tracked_finds": 0,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 6.72,
+          "calls_known": true,
+          "calls_partial": false
+        },
+        "openrouter": {
+          "calls": 0,
+          "finds": 0,
+          "tracked_finds": 0,
+          "refusals": 0,
+          "errors": 0,
+          "statuses": {},
+          "usd": 0.6784,
+          "calls_known": false,
+          "calls_partial": false
+        }
+      }
+    },
+    "balances": {
+      "findymail": {
+        "ok": true,
+        "value": -8822.0,
+        "unit": "credits",
+        "detail": "",
+        "plan": null,
+        "renewal": null,
+        "status": 200
+      },
+      "prospeo": {
+        "ok": true,
+        "value": 1920.0,
+        "unit": "credits",
+        "detail": "",
+        "plan": "STARTER",
+        "renewal": "2026-11-08",
+        "status": 200
+      },
+      "anymailfinder": {
+        "ok": true,
+        "value": 9886.0,
+        "unit": "credits",
+        "detail": "",
+        "plan": null,
+        "renewal": null,
+        "status": 200
+      },
+      "enrow": {
+        "ok": true,
+        "value": 917.25,
+        "unit": "credits",
+        "detail": "",
+        "plan": null,
+        "renewal": null,
+        "status": 200
+      },
+      "apify": {
+        "ok": true,
+        "value": 43.55,
+        "unit": "usd",
+        "detail": "$155.45 of $199 monthly cap used",
+        "plan": null,
+        "renewal": null,
+        "status": 200
+      },
+      "openrouter": {
+        "ok": true,
+        "value": 5.55,
+        "unit": "usd",
+        "detail": "",
+        "plan": null,
+        "renewal": null,
+        "status": 200
+      },
+      "inboxkit": {
+        "ok": true,
+        "value": 430.0,
+        "unit": "credits",
+        "detail": "auto top-up off",
+        "plan": null,
+        "renewal": null,
+        "status": 200
+      }
+    },
+    "vendor_notes": [
+      "12 contact report(s) in the 7-day window predate per-vendor telemetry (1600692): their finder calls, refusals and errors are not counted (\"+\" on calls); finds and $ are",
+      "Icypeas and Enrow show calls only once they are rungs in finder_order; OpenRouter $ is the .env key's spend for the UTC day / week"
+    ],
+    "baseline": {
+      "date": "2026-10-08",
+      "batches": [
+        "T1",
+        "T2",
+        "T3",
+        "loop-oct07-b1",
+        "loop-oct07-b2",
+        "loop-oct07-b3",
+        "loop-oct07-b4",
+        "loop-oct07-b5",
+        "loop-oct07-b6",
+        "loop-oct07-b7"
+      ],
+      "selected": 249,
+      "bad": 36,
+      "empty": 29,
+      "good": 184,
+      "good_share": 0.74,
+      "found_per_good": 5.6,
+      "found_per_good_11_50": 3.3,
+      "found_per_good_51_250": 14.1,
+      "sequenced_per_batch": 18.9,
+      "contactable_per_good": 2.5,
+      "sequenced_per_good": 1.04,
+      "email_find_rate": 0.51,
+      "cost_per_sequenced_usd": 0.07
+    },
+    "errors": {},
+    "north_star": {
+      "target": 100,
+      "deadline": "2026-12-31",
+      "to_date": 9,
+      "unclassified": 2,
+      "new_7d": 6,
+      "pace_line": 9.4,
+      "gap_to_line": -0.4,
+      "days_left": 77,
+      "needed_per_day": 1.18,
+      "needed_per_week": 8.3,
+      "sequenced_since": "2026-09-01",
+      "sequenced_people": 1400,
+      "conversation_rate": 0.0064,
+      "sequenced_per_day_7d": 158.3,
+      "needed_sequenced_per_day": 183.8
+    },
+    "last_review": "the 2026-10-08 baseline",
+    "batches_covered": [
+      "T1",
+      "T2",
+      "T3",
+      "cursor-oct13-b1",
+      "cursor-oct13r2-b2",
+      "cursor-oct14a-b1",
+      "cursor-oct14a-b2",
+      "cursor-oct14a-b3",
+      "cursor-oct14a-b4",
+      "loop-oct07-b1",
+      "loop-oct07-b2",
+      "loop-oct07-b3",
+      "loop-oct07-b4",
+      "loop-oct07-b5",
+      "loop-oct07-b6",
+      "loop-oct07-b7",
+      "loop-oct07-b8",
+      "loop-oct07-b9",
+      "loop-oct07-b10",
+      "loop-oct08-b11",
+      "loop-oct08-b12",
+      "loop-oct08-rc1",
+      "loop-oct08-rc2",
+      "loop-oct08-rc3",
+      "loop-oct09-b13",
+      "loop-oct09-b14",
+      "loop-oct09-b15",
+      "loop-oct09-b16",
+      "loop-oct09-b17",
+      "loop-oct09-b18",
+      "loop-oct09-b19",
+      "loop-oct09-b20",
+      "loop-oct09-li1",
+      "loop-oct12-b21",
+      "loop-oct12-b22",
+      "loop-oct12-b23",
+      "loop-oct12-b24",
+      "loop-oct12-b25",
+      "loop-oct12-b26",
+      "loop-oct14-b27",
+      "loop-oct14-b28",
+      "loop-oct14b-b29"
+    ],
+    "since": {
+      "batches": [
+        "cursor-oct13-b1",
+        "cursor-oct13r2-b2",
+        "cursor-oct14a-b1",
+        "cursor-oct14a-b2",
+        "cursor-oct14a-b3",
+        "cursor-oct14a-b4",
+        "loop-oct07-b8",
+        "loop-oct07-b9",
+        "loop-oct07-b10",
+        "loop-oct08-b11",
+        "loop-oct08-b12",
+        "loop-oct08-rc1",
+        "loop-oct08-rc2",
+        "loop-oct08-rc3",
+        "loop-oct09-b13",
+        "loop-oct09-b14",
+        "loop-oct09-b15",
+        "loop-oct09-b16",
+        "loop-oct09-b17",
+        "loop-oct09-b18",
+        "loop-oct09-b19",
+        "loop-oct09-b20",
+        "loop-oct09-li1",
+        "loop-oct12-b21",
+        "loop-oct12-b22",
+        "loop-oct12-b23",
+        "loop-oct12-b24",
+        "loop-oct12-b25",
+        "loop-oct12-b26",
+        "loop-oct14-b27",
+        "loop-oct14-b28",
+        "loop-oct14b-b29"
+      ],
+      "accounts": {
+        "selected": 780,
+        "missing": 0,
+        "bad": 26,
+        "empty": 22,
+        "good": 732,
+        "good_unique": 704
+      },
+      "per_good": {
+        "accounts": 704,
+        "found": 8.98,
+        "found_by_level": {
+          "L4": 3.64,
+          "L3": 0.93,
+          "L2": 0.64,
+          "L1": 3.77
+        },
+        "contactable": 4.44,
+        "ready": 0.22,
+        "expected": 2.65,
+        "sequenced": 1.57,
+        "seq_email": 1.49,
+        "seq_linkedin": 0.08,
+        "no_email_linkedin": 1.56,
+        "sequenced_total": 1108
+      },
+      "by_size": {
+        "11\u201350": {
+          "accounts": 382,
+          "found": 5.48,
+          "found_by_level": {
+            "L4": 3.04,
+            "L3": 0.59,
+            "L2": 0.28,
+            "L1": 1.57
+          },
+          "contactable": 2.83,
+          "ready": 0.22,
+          "expected": 1.27,
+          "sequenced": 1.34,
+          "seq_email": 1.34,
+          "seq_linkedin": 0.0,
+          "no_email_linkedin": 1.12,
+          "sequenced_total": 512
+        },
+        "51\u2013250": {
+          "accounts": 321,
+          "found": 13.14,
+          "found_by_level": {
+            "L4": 4.36,
+            "L3": 1.33,
+            "L2": 1.07,
+            "L1": 6.37
+          },
+          "contactable": 6.35,
+          "ready": 0.21,
+          "expected": 4.29,
+          "sequenced": 1.85,
+          "seq_email": 1.68,
+          "seq_linkedin": 0.17,
+          "no_email_linkedin": 2.08,
+          "sequenced_total": 593
+        },
+        "unknown": {
+          "accounts": 1,
+          "found": 10.0,
+          "found_by_level": {
+            "L4": 1.0,
+            "L3": 3.0,
+            "L2": 1.0,
+            "L1": 5.0
+          },
+          "contactable": 5.42,
+          "ready": 0.0,
+          "expected": 2.42,
+          "sequenced": 3.0,
+          "seq_email": 3.0,
+          "seq_linkedin": 0.0,
+          "no_email_linkedin": 2.0,
+          "sequenced_total": 3
+        }
+      },
+      "sequenced_per_batch": 34.6,
+      "sequenced_per_selected": 1.42,
+      "rungs": {
+        "lookups": 2071,
+        "found": 1000,
+        "rate": 0.483,
+        "rungs": [
+          {
+            "rung": "convention",
+            "reached": 2071,
+            "finds": 508,
+            "rate": 0.245,
+            "measured": true
+          },
+          {
+            "rung": "findymail",
+            "reached": 1563,
+            "finds": 478,
+            "rate": 0.306,
+            "measured": false
+          },
+          {
+            "rung": "prospeo",
+            "reached": 1085,
+            "finds": 44,
+            "rate": 0.041,
+            "measured": false
+          },
+          {
+            "rung": "anymailfinder",
+            "reached": 1041,
+            "finds": 60,
+            "rate": 0.058,
+            "measured": false
+          },
+          {
+            "rung": "icypeas",
+            "reached": 981,
+            "finds": 7,
+            "rate": 0.007,
+            "measured": false
+          },
+          {
+            "rung": "enrow",
+            "reached": 974,
+            "finds": 16,
+            "rate": 0.016,
+            "measured": false
+          }
+        ]
+      },
+      "spend_usd": 81.8975,
+      "cost_per_sequenced_usd": 0.074,
+      "good_share": 0.938
+    },
+    "cumulative": {
+      "batches": [
+        "T1",
+        "T2",
+        "T3",
+        "cursor-oct13-b1",
+        "cursor-oct13r2-b2",
+        "cursor-oct14a-b1",
+        "cursor-oct14a-b2",
+        "cursor-oct14a-b3",
+        "cursor-oct14a-b4",
+        "loop-oct07-b1",
+        "loop-oct07-b2",
+        "loop-oct07-b3",
+        "loop-oct07-b4",
+        "loop-oct07-b5",
+        "loop-oct07-b6",
+        "loop-oct07-b7",
+        "loop-oct07-b8",
+        "loop-oct07-b9",
+        "loop-oct07-b10",
+        "loop-oct08-b11",
+        "loop-oct08-b12",
+        "loop-oct08-rc1",
+        "loop-oct08-rc2",
+        "loop-oct08-rc3",
+        "loop-oct09-b13",
+        "loop-oct09-b14",
+        "loop-oct09-b15",
+        "loop-oct09-b16",
+        "loop-oct09-b17",
+        "loop-oct09-b18",
+        "loop-oct09-b19",
+        "loop-oct09-b20",
+        "loop-oct09-li1",
+        "loop-oct12-b21",
+        "loop-oct12-b22",
+        "loop-oct12-b23",
+        "loop-oct12-b24",
+        "loop-oct12-b25",
+        "loop-oct12-b26",
+        "loop-oct14-b27",
+        "loop-oct14-b28",
+        "loop-oct14b-b29"
+      ],
+      "accounts": {
+        "selected": 1029,
+        "missing": 0,
+        "bad": 59,
+        "empty": 52,
+        "good": 918,
+        "good_unique": 842
+      },
+      "per_good": {
+        "accounts": 842,
+        "found": 8.36,
+        "found_by_level": {
+          "L4": 3.37,
+          "L3": 0.87,
+          "L2": 0.58,
+          "L1": 3.54
+        },
+        "contactable": 4.19,
+        "ready": 0.22,
+        "expected": 2.46,
+        "sequenced": 1.52,
+        "seq_email": 1.45,
+        "seq_linkedin": 0.07,
+        "no_email_linkedin": 1.41,
+        "sequenced_total": 1276
+      },
+      "by_size": {
+        "11\u201350": {
+          "accounts": 497,
+          "found": 4.99,
+          "found_by_level": {
+            "L4": 2.77,
+            "L3": 0.53,
+            "L2": 0.24,
+            "L1": 1.45
+          },
+          "contactable": 2.63,
+          "ready": 0.2,
+          "expected": 1.15,
+          "sequenced": 1.27,
+          "seq_email": 1.27,
+          "seq_linkedin": 0.0,
+          "no_email_linkedin": 0.98,
+          "sequenced_total": 633
+        },
+        "51\u2013250": {
+          "accounts": 344,
+          "found": 13.23,
+          "found_by_level": {
+            "L4": 4.24,
+            "L3": 1.36,
+            "L2": 1.07,
+            "L1": 6.56
+          },
+          "contactable": 6.45,
+          "ready": 0.25,
+          "expected": 4.34,
+          "sequenced": 1.86,
+          "seq_email": 1.7,
+          "seq_linkedin": 0.16,
+          "no_email_linkedin": 2.03,
+          "sequenced_total": 640
+        },
+        "unknown": {
+          "accounts": 1,
+          "found": 10.0,
+          "found_by_level": {
+            "L4": 1.0,
+            "L3": 3.0,
+            "L2": 1.0,
+            "L1": 5.0
+          },
+          "contactable": 5.42,
+          "ready": 0.0,
+          "expected": 2.42,
+          "sequenced": 3.0,
+          "seq_email": 3.0,
+          "seq_linkedin": 0.0,
+          "no_email_linkedin": 2.0,
+          "sequenced_total": 3
+        }
+      },
+      "sequenced_per_batch": 30.4,
+      "sequenced_per_selected": 1.24,
+      "rungs": {
+        "lookups": 2275,
+        "found": 1104,
+        "rate": 0.485,
+        "rungs": [
+          {
+            "rung": "convention",
+            "reached": 2275,
+            "finds": 517,
+            "rate": 0.227,
+            "measured": true
+          },
+          {
+            "rung": "findymail",
+            "reached": 1758,
+            "finds": 574,
+            "rate": 0.327,
+            "measured": false
+          },
+          {
+            "rung": "prospeo",
+            "reached": 1184,
+            "finds": 44,
+            "rate": 0.037,
+            "measured": false
+          },
+          {
+            "rung": "anymailfinder",
+            "reached": 1140,
+            "finds": 60,
+            "rate": 0.053,
+            "measured": false
+          },
+          {
+            "rung": "icypeas",
+            "reached": 1080,
+            "finds": 7,
+            "rate": 0.006,
+            "measured": false
+          },
+          {
+            "rung": "enrow",
+            "reached": 1073,
+            "finds": 16,
+            "rate": 0.015,
+            "measured": false
+          }
+        ]
+      },
+      "spend_usd": 90.1086,
+      "cost_per_sequenced_usd": 0.074,
+      "good_share": 0.892
+    },
+    "tables": [
+      "",
+      "*Listing groups*",
+      "```",
+      "Group                                          Accounts",
+      "1 \u00b7 Listing with days                                36",
+      "2 \u00b7 Listing, no days                                320",
+      "3 \u00b7 No listing of their own (goes to content)        97",
+      "Not researched                                       40",
+      "```",
+      "",
+      "*Plan: 1318 people across 654 accounts*",
+      "```",
+      "Campaign                   Target  Allotted  Final  Final %",
+      "C-suite sales \u00b7 with days   50.0%       270    200      37%",
+      "C-suite podcast             20.0%       110    110      20%",
+      "C-suite mentorship          20.0%       103    103      19%",
+      "C-suite content             10.0%        54    124      23%",
+      "",
+      "L3 sales slow-listing       90.0%       235    175      71%",
+      "L3 podcast                  10.0%        22     72      29%",
+      "",
+      "L2 sales slow-listing       70.0%        97     81      62%",
+      "L2 content                  30.0%        37     50      38%",
+      "",
+      "L1 sales intro              70.0%       232    196      61%",
+      "L1 content                  30.0%       100    126      39%",
+      "",
+      "C-suite li \u00b7 LinkedIn        9.0%        25     25      31%",
+      "C-suite li \u00b7 LinkedIn        9.0%        17     17      21%",
+      "C-suite li \u00b7 LinkedIn        9.0%        13     13      16%",
+      "C-suite li \u00b7 LinkedIn        8.0%        13     13      16%",
+      "C-suite li \u00b7 LinkedIn        8.0%         6      6       7%",
+      "C-suite li \u00b7 LinkedIn        8.0%         4      4       5%",
+      "C-suite li                   8.0%         0      0       0%",
+      "C-suite li \u00b7 LinkedIn        8.0%         2      2       2%",
+      "C-suite li \u00b7 LinkedIn        8.0%         1      1       1%",
+      "C-suite li                   8.0%         0      0       0%",
+      "C-suite li                   8.0%         0      0       0%",
+      "```",
+      "- C-suite sales \u00b7 with days: 70 of 270 fell back (70 to C-suite content); the head's share covers its whole chain",
+      "- L3 sales slow-listing: 50 of 235 fell back (50 to L3 podcast); the head's share covers its whole chain",
+      "- L3 sales slow-listing: 10 of 235 had no campaign that fits (fill:no_row_fits, no fallback row)",
+      "- L2 sales slow-listing: 13 of 97 fell back (13 to L2 content); the head's share covers its whole chain",
+      "- L2 sales slow-listing: 3 of 97 had no campaign that fits (fill:no_row_fits, no fallback row)",
+      "- L1 sales intro: 26 of 232 fell back (26 to L1 content); the head's share covers its whole chain",
+      "- L1 sales intro: 10 of 232 had no campaign that fits (fill:no_row_fits, no fallback row)",
+      "- 78 small-level rounding gaps (each batch report lists them)"
+    ],
+    "bottleneck": {
+      "stage": "variable cost per sequenced lead",
+      "gap": -0.054,
+      "current": 0.074,
+      "baseline": 0.07,
+      "gaps": [
+        [
+          0.268,
+          "good accounts share",
+          0.938,
+          0.74
+        ],
+        [
+          0.604,
+          "found per good account",
+          8.98,
+          5.6
+        ],
+        [
+          -0.053,
+          "email find rate",
+          0.483,
+          0.51
+        ],
+        [
+          0.776,
+          "email-contactable per good account",
+          4.44,
+          2.5
+        ],
+        [
+          0.51,
+          "sequenced per good account",
+          1.57,
+          1.04
+        ],
+        [
+          -0.054,
+          "variable cost per sequenced lead",
+          0.074,
+          0.07
+        ]
+      ],
+      "line": "Bottleneck: variable cost per sequenced lead at 0.07 vs baseline 0.07 (-5%)"
+    },
+    "open_tests": [
+      "LinkedIn connection note vs no note (50/50 per lane and seat): not started (starts when the engine leaves dry-run and the LinkedIn total is above 0)",
+      "Email waterfall after the 10-08 fix (Findymail, Prospeo, Anymailfinder): started 2026-10-08, readout 2026-10-15 (TODAY); metric: email find rate of lookups that ran"
+    ]
+  },
+  "text": "Daily outbound review 2026-10-15 (as of 2026-10-15 16:04 UTC)\nRED FLAGS (4)\n- Prospeo: 171 errors in the last 7d (400 error \u00d7171)\n- Icypeas: 1 errors in the last 7d (200 error \u00d71)\n- Findymail: balance -8,822 credits is under the 500 floor\n- InboxKit: renewal 2026-10-17 in 2 days (143 mailboxes prepaid to 2026-10-17 17:28Z; 429 credits needed, auto top-up off; Luka funds it on Oct 16)\n\n*Vendor health*\n```\n                                       \u2014 last 24h \u2014                  |              \u2014 last 7 days \u2014              \nVendor                    calls  finds  refus errors       $  |  calls  finds  refus errors       $  balance\nFindymail                   195     71      0      0    1.18  |   1731    530      0      0    7.42  -8,822 credits\nProspeo                     128      6      0      0    0.10  |   1230     56      0    171    0.81  1,920 credits (STARTER)\nAnymailfinder               124     11      0      0    0.22  |   1191     86      0      0    1.62  9,886 credits\nIcypeas                     120      7      0      0    0.13  |   1138     32      0      1    0.61  no free balance read wired\nEnrow                       120      7      0      0    0.12  |   1133     54      0      0    0.88  917 credits\nvulnv (Apify verifier)      124    116      0      0    1.47  |   1221   1110      0      0   17.69  \u2013\nApify (LinkedIn pulls)        0      0      0      0    0.00  |   4273   7434      0      0  121.74  $43.55\nExa                          90      \u2013      0      0    0.63  |    649      \u2013      0      0    6.72  no balance API\nOpenRouter                    \u2013      \u2013      0      0    0.19  |      \u2013      \u2013      0      0    3.29  $5.55\nInboxKit (mailboxes)                                          |                                      430 credits, auto top-up off\n```\n- 12 contact report(s) in the 7-day window predate per-vendor telemetry (1600692): their finder calls, refusals and errors are not counted (\"+\" on calls); finds and $ are\n- Icypeas and Enrow show calls only once they are rungs in finder_order; OpenRouter $ is the .env key's spend for the UTC day / week\n\n*North star: 100 conversations by 2026-12-31*\n- 9 conversations to date (6 in the last 7 days, 2 on accounts not yet ICP-classified); the straight line says 9.4 by today: 0.4 behind it\n- Need 1.18/day (8.3/week) for the 77 days left\n- Sequencing 158.3 people/day (last 7 days) vs 183.8/day needed at the 0.6% conversation rate so far (9 of 1400 sequenced since 2026-09-01; replies lag, so the rate runs low)\n\n*Batches*\n- Since the last review (the 2026-10-08 baseline): cursor-oct13-b1, cursor-oct13r2-b2, cursor-oct14a-b1, cursor-oct14a-b2, cursor-oct14a-b3, cursor-oct14a-b4, loop-oct07-b8, loop-oct07-b9, loop-oct07-b10, loop-oct08-b11, loop-oct08-b12, loop-oct08-rc1, loop-oct08-rc2, loop-oct08-rc3, loop-oct09-b13, loop-oct09-b14, loop-oct09-b15, loop-oct09-b16, loop-oct09-b17, loop-oct09-b18, loop-oct09-b19, loop-oct09-b20, loop-oct09-li1, loop-oct12-b21, loop-oct12-b22, loop-oct12-b23, loop-oct12-b24, loop-oct12-b25, loop-oct12-b26, loop-oct14-b27, loop-oct14-b28, loop-oct14b-b29\n```\n                              since  cumulative  baseline\nBatches                          32          42        10\nSelected accounts               780        1029       249\nBad                              26          59        36\nEmpty                            22          52        29\nGood                            732         918       184\nFound / good                   8.98        8.36      5.60\n  11\u201350                        5.48        4.99      3.30\n  51\u2013250                      13.14       13.23     14.10\nEmail-contactable / good       4.44        4.19      2.50\nSequenced / good               1.57        1.52      1.04\n  email                        1.49        1.45         \u2013\n  LinkedIn                     0.08        0.07         \u2013\n  11\u201350                        1.34        1.27         \u2013\n  51\u2013250                       1.85        1.86         \u2013\nSequenced / batch              34.6        30.4      18.9\nEmail find rate (ran)           48%         48%       51%\n$ / sequenced lead            0.074       0.074      0.07\n```\n- Find rate by rung, since: convention 508/2071 (24%) \u00b7 findymail 478/1563 (31%) est \u00b7 prospeo 44/1085 (4%) est \u00b7 anymailfinder 60/1041 (6%) est \u00b7 icypeas 7/981 (1%) est \u00b7 enrow 16/974 (2%) est of 2071 lookups that ran\n- Find rate by rung, cumulative: convention 517/2275 (23%) \u00b7 findymail 574/1758 (33%) est \u00b7 prospeo 44/1184 (4%) est \u00b7 anymailfinder 60/1140 (5%) est \u00b7 icypeas 7/1080 (1%) est \u00b7 enrow 16/1073 (2%) est of 2275 lookups that ran\n\nBottleneck: variable cost per sequenced lead at 0.07 vs baseline 0.07 (-5%)\n\n*Open tests*\n- LinkedIn connection note vs no note (50/50 per lane and seat): not started (starts when the engine leaves dry-run and the LinkedIn total is above 0)\n- Email waterfall after the 10-08 fix (Findymail, Prospeo, Anymailfinder): started 2026-10-08, readout 2026-10-15 (TODAY); metric: email find rate of lookups that ran\n\n*Batches since the last review*\n\n*Listing groups*\n```\nGroup                                          Accounts\n1 \u00b7 Listing with days                                36\n2 \u00b7 Listing, no days                                320\n3 \u00b7 No listing of their own (goes to content)        97\nNot researched                                       40\n```\n\n*Plan: 1318 people across 654 accounts*\n```\nCampaign                   Target  Allotted  Final  Final %\nC-suite sales \u00b7 with days   50.0%       270    200      37%\nC-suite podcast             20.0%       110    110      20%\nC-suite mentorship          20.0%       103    103      19%\nC-suite content             10.0%        54    124      23%\n\nL3 sales slow-listing       90.0%       235    175      71%\nL3 podcast                  10.0%        22     72      29%\n\nL2 sales slow-listing       70.0%        97     81      62%\nL2 content                  30.0%        37     50      38%\n\nL1 sales intro              70.0%       232    196      61%\nL1 content                  30.0%       100    126      39%\n\nC-suite li \u00b7 LinkedIn        9.0%        25     25      31%\nC-suite li \u00b7 LinkedIn        9.0%        17     17      21%\nC-suite li \u00b7 LinkedIn        9.0%        13     13      16%\nC-suite li \u00b7 LinkedIn        8.0%        13     13      16%\nC-suite li \u00b7 LinkedIn        8.0%         6      6       7%\nC-suite li \u00b7 LinkedIn        8.0%         4      4       5%\nC-suite li                   8.0%         0      0       0%\nC-suite li \u00b7 LinkedIn        8.0%         2      2       2%\nC-suite li \u00b7 LinkedIn        8.0%         1      1       1%\nC-suite li                   8.0%         0      0       0%\nC-suite li                   8.0%         0      0       0%\n```\n- C-suite sales \u00b7 with days: 70 of 270 fell back (70 to C-suite content); the head's share covers its whole chain\n- L3 sales slow-listing: 50 of 235 fell back (50 to L3 podcast); the head's share covers its whole chain\n- L3 sales slow-listing: 10 of 235 had no campaign that fits (fill:no_row_fits, no fallback row)\n- L2 sales slow-listing: 13 of 97 fell back (13 to L2 content); the head's share covers its whole chain\n- L2 sales slow-listing: 3 of 97 had no campaign that fits (fill:no_row_fits, no fallback row)\n- L1 sales intro: 26 of 232 fell back (26 to L1 content); the head's share covers its whole chain\n- L1 sales intro: 10 of 232 had no campaign that fits (fill:no_row_fits, no fallback row)\n- 78 small-level rounding gaps (each batch report lists them)",
+  "run_id": "2026-10-15-daily-review"
+}

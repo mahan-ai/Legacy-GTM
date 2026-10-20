@@ -1,0 +1,936 @@
+{
+ "tool": "campaign_reconcile",
+ "run_id": "2026-10-12-campaign-reconcile-followup-pct-verify-dry-2",
+ "label": "campaign-reconcile-followup-pct-verify-dry",
+ "started": "2026-10-12T12:00:28Z",
+ "ended": "2026-10-12T12:00:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "table",
+   "arrived": 46,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "row25:sales/Leasing/L4/Owner/11-250/applicant-screening",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964371 left untouched"
+    },
+    {
+     "id": "row26:sales/Leasing/L4/Owner/11-250/owner-report",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964369 left untouched"
+    },
+    {
+     "id": "row27:sales/Leasing/L4/Owner/11-250/speed-to-lead",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964370 left untouched"
+    },
+    {
+     "id": "row28:sales/Maintenance/L4/Owner/11-250/invoice-intake",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964374 left untouched"
+    },
+    {
+     "id": "row29:sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964372 left untouched"
+    },
+    {
+     "id": "row30:sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964373 left untouched"
+    },
+    {
+     "id": "row31:sales/Ops/L4/Owner/11-250/owner-reporting",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964367 left untouched"
+    },
+    {
+     "id": "row32:sales/Ops/L4/Owner/11-250/triage-escalation",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964368 left untouched"
+    },
+    {
+     "id": "row33:podcast/L4/Owner/11-250/podcast",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964398 left untouched"
+    },
+    {
+     "id": "row34:mentorship/L4/Owner/11-250/mentorship",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964405 left untouched"
+    },
+    {
+     "id": "row41:sales/Leasing/L3/Head/11-250/applicant-screening",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964381 left untouched"
+    },
+    {
+     "id": "row42:sales/Leasing/L3/Head/11-250/owner-report",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964378 left untouched"
+    },
+    {
+     "id": "row43:sales/Leasing/L3/Head/11-250/speed-to-lead",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964380 left untouched"
+    },
+    {
+     "id": "row44:sales/Maintenance/L3/Head/11-250/invoice-intake",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964387 left untouched"
+    },
+    {
+     "id": "row45:sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964383 left untouched"
+    },
+    {
+     "id": "row46:sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964384 left untouched"
+    },
+    {
+     "id": "row47:sales/Ops/L3/Head/11-250/owner-reporting",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964375 left untouched"
+    },
+    {
+     "id": "row48:sales/Ops/L3/Head/11-250/triage-escalation",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964376 left untouched"
+    },
+    {
+     "id": "row49:podcast/Leasing/L3/Head/11-250/podcast",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964402 left untouched"
+    },
+    {
+     "id": "row50:podcast/Maintenance/L3/Head/11-250/podcast",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964403 left untouched"
+    },
+    {
+     "id": "row51:podcast/Ops/L3/Head/11-250/podcast",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964400 left untouched"
+    },
+    {
+     "id": "row52:mentorship/Leasing/L3/Head/11-250/mentorship",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964407 left untouched"
+    },
+    {
+     "id": "row53:mentorship/Maintenance/L3/Head/11-250/mentorship",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964409 left untouched"
+    },
+    {
+     "id": "row54:mentorship/Ops/L3/Head/11-250/mentorship",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964406 left untouched"
+    },
+    {
+     "id": "row55:sales/Leasing/L2/Manager/11-250/applicant-screening",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964394 left untouched"
+    },
+    {
+     "id": "row56:sales/Leasing/L2/Manager/11-250/owner-report",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964392 left untouched"
+    },
+    {
+     "id": "row57:sales/Leasing/L2/Manager/11-250/speed-to-lead",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964393 left untouched"
+    },
+    {
+     "id": "row58:sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964397 left untouched"
+    },
+    {
+     "id": "row59:sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964395 left untouched"
+    },
+    {
+     "id": "row60:sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964396 left untouched"
+    },
+    {
+     "id": "row61:sales/Ops/L2/Manager/11-250/owner-reporting",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964389 left untouched"
+    },
+    {
+     "id": "row62:sales/Ops/L2/Manager/11-250/triage-escalation",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964390 left untouched"
+    },
+    {
+     "id": "row63:content/Leasing/L2/Manager/11-250/content",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964413 left untouched"
+    },
+    {
+     "id": "row64:content/Maintenance/L2/Coordinator/11-250/content",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964415 left untouched"
+    },
+    {
+     "id": "row65:content/Ops/L2/Manager/11-250/content",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964411 left untouched"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "copy",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "match",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "check",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "orphans",
+   "arrived": 59,
+   "passed": 59,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "table": 0.0,
+   "copy": 0.0,
+   "match": 0.0,
+   "check": 0.0,
+   "orphans": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "provider": "smartlead",
+  "id_column": "N",
+  "sheet": {
+   "id": "1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90",
+   "tab": "Campaigns",
+   "rows": 66,
+   "blank_rows": 0,
+   "bad_rows": 0
+  },
+  "status_counts": {
+   "Live": 11,
+   "Planning": 0,
+   "Archived": 35
+  },
+  "plan": [
+   {
+    "row": 2,
+    "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+    "action": "unchanged",
+    "tab_id": "4086413",
+    "resolved_id": "4086413",
+    "current_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "listing_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 3,
+    "name": "sales/Leasing/L4/C-suite/11-250/listing-named",
+    "action": "unchanged",
+    "tab_id": "4086417",
+    "resolved_id": "4086417",
+    "current_name": "sales/Leasing/L4/C-suite/11-250/listing-named",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "listing_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 4,
+    "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+    "action": "unchanged",
+    "tab_id": "4091646",
+    "resolved_id": "4091646",
+    "current_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 5,
+    "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+    "action": "unchanged",
+    "tab_id": "4091647",
+    "resolved_id": "4091647",
+    "current_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 6,
+    "name": "content/Leasing/L4/C-suite/11-250/advice",
+    "action": "unchanged",
+    "tab_id": "4091649",
+    "resolved_id": "4091649",
+    "current_name": "content/Leasing/L4/C-suite/11-250/advice",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "status": "Live",
+    "required_vars": [
+     "firstName"
+    ]
+   },
+   {
+    "row": 7,
+    "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+    "action": "unchanged",
+    "tab_id": "4091651",
+    "resolved_id": "4091651",
+    "current_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "listing_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 8,
+    "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+    "action": "unchanged",
+    "tab_id": "4091652",
+    "resolved_id": "4091652",
+    "current_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 9,
+    "name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+    "action": "unchanged",
+    "tab_id": "4091654",
+    "resolved_id": "4091654",
+    "current_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "listing_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 10,
+    "name": "content/Leasing/L2/Manager/11-250/advice",
+    "action": "unchanged",
+    "tab_id": "4091656",
+    "resolved_id": "4091656",
+    "current_name": "content/Leasing/L2/Manager/11-250/advice",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "status": "Live",
+    "required_vars": [
+     "firstName"
+    ]
+   },
+   {
+    "row": 11,
+    "name": "sales/Leasing/L1/Agent/11-250/intro",
+    "action": "unchanged",
+    "tab_id": "4091659",
+    "resolved_id": "4091659",
+    "current_name": "sales/Leasing/L1/Agent/11-250/intro",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "listing_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 12,
+    "name": "content/Leasing/L1/Agent/11-250/advice",
+    "action": "unchanged",
+    "tab_id": "4091660",
+    "resolved_id": "4091660",
+    "current_name": "content/Leasing/L1/Agent/11-250/advice",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "status": "Live",
+    "required_vars": [
+     "firstName"
+    ]
+   }
+  ],
+  "resequence": [],
+  "archived_rows": [
+   {
+    "row": 25,
+    "name": "sales/Leasing/L4/Owner/11-250/applicant-screening",
+    "id": "3964371",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 26,
+    "name": "sales/Leasing/L4/Owner/11-250/owner-report",
+    "id": "3964369",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 27,
+    "name": "sales/Leasing/L4/Owner/11-250/speed-to-lead",
+    "id": "3964370",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 28,
+    "name": "sales/Maintenance/L4/Owner/11-250/invoice-intake",
+    "id": "3964374",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 29,
+    "name": "sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+    "id": "3964372",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 30,
+    "name": "sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+    "id": "3964373",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 31,
+    "name": "sales/Ops/L4/Owner/11-250/owner-reporting",
+    "id": "3964367",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 32,
+    "name": "sales/Ops/L4/Owner/11-250/triage-escalation",
+    "id": "3964368",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 33,
+    "name": "podcast/L4/Owner/11-250/podcast",
+    "id": "3964398",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 34,
+    "name": "mentorship/L4/Owner/11-250/mentorship",
+    "id": "3964405",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 41,
+    "name": "sales/Leasing/L3/Head/11-250/applicant-screening",
+    "id": "3964381",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 42,
+    "name": "sales/Leasing/L3/Head/11-250/owner-report",
+    "id": "3964378",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 43,
+    "name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "id": "3964380",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 44,
+    "name": "sales/Maintenance/L3/Head/11-250/invoice-intake",
+    "id": "3964387",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 45,
+    "name": "sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+    "id": "3964383",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 46,
+    "name": "sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+    "id": "3964384",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 47,
+    "name": "sales/Ops/L3/Head/11-250/owner-reporting",
+    "id": "3964375",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 48,
+    "name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "id": "3964376",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 49,
+    "name": "podcast/Leasing/L3/Head/11-250/podcast",
+    "id": "3964402",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 50,
+    "name": "podcast/Maintenance/L3/Head/11-250/podcast",
+    "id": "3964403",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 51,
+    "name": "podcast/Ops/L3/Head/11-250/podcast",
+    "id": "3964400",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 52,
+    "name": "mentorship/Leasing/L3/Head/11-250/mentorship",
+    "id": "3964407",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 53,
+    "name": "mentorship/Maintenance/L3/Head/11-250/mentorship",
+    "id": "3964409",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 54,
+    "name": "mentorship/Ops/L3/Head/11-250/mentorship",
+    "id": "3964406",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 55,
+    "name": "sales/Leasing/L2/Manager/11-250/applicant-screening",
+    "id": "3964394",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 56,
+    "name": "sales/Leasing/L2/Manager/11-250/owner-report",
+    "id": "3964392",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 57,
+    "name": "sales/Leasing/L2/Manager/11-250/speed-to-lead",
+    "id": "3964393",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 58,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+    "id": "3964397",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 59,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+    "id": "3964395",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 60,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+    "id": "3964396",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 61,
+    "name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "id": "3964389",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 62,
+    "name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "id": "3964390",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 63,
+    "name": "content/Leasing/L2/Manager/11-250/content",
+    "id": "3964413",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 64,
+    "name": "content/Maintenance/L2/Coordinator/11-250/content",
+    "id": "3964415",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 65,
+    "name": "content/Ops/L2/Manager/11-250/content",
+    "id": "3964411",
+    "status_raw": "Archieved"
+   }
+  ],
+  "archived_campaigns": 35,
+  "copy": [],
+  "incomplete": [],
+  "ids_not_written": [],
+  "check": [
+   {
+    "row": 2,
+    "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+    "id": "4086413",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 3,
+    "name": "sales/Leasing/L4/C-suite/11-250/listing-named",
+    "id": "4086417",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 4,
+    "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+    "id": "4091646",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 5,
+    "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+    "id": "4091647",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 6,
+    "name": "content/Leasing/L4/C-suite/11-250/advice",
+    "id": "4091649",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 7,
+    "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+    "id": "4091651",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 8,
+    "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+    "id": "4091652",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 9,
+    "name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+    "id": "4091654",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 10,
+    "name": "content/Leasing/L2/Manager/11-250/advice",
+    "id": "4091656",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 11,
+    "name": "sales/Leasing/L1/Agent/11-250/intro",
+    "id": "4091659",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 12,
+    "name": "content/Leasing/L1/Agent/11-250/advice",
+    "id": "4091660",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   }
+  ],
+  "orphans": [],
+  "ignored_campaigns": 13,
+  "channel": "Email",
+  "excluded_rows": [
+   {
+    "row": 13,
+    "name": "li/sales/L4/luka/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 14,
+    "name": "li/sales/L4/luka/note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 15,
+    "name": "li/sales/L4/mahan/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 16,
+    "name": "li/sales/L4/mahan/note",
+    "channel": "LinkedIn",
+    "status": "Planning"
+   },
+   {
+    "row": 17,
+    "name": "li/podcast/L4/luka/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 18,
+    "name": "li/podcast/L4/luka/note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 19,
+    "name": "li/podcast/L4/mahan/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 20,
+    "name": "li/podcast/L4/mahan/note",
+    "channel": "LinkedIn",
+    "status": "Planning"
+   },
+   {
+    "row": 21,
+    "name": "li/mentorship/L4/luka/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 22,
+    "name": "li/mentorship/L4/luka/note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 23,
+    "name": "li/mentorship/L4/mahan/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 24,
+    "name": "li/mentorship/L4/mahan/note",
+    "channel": "LinkedIn",
+    "status": "Planning"
+   },
+   {
+    "row": 35,
+    "name": "li/mentorship/L4/Owner/no-note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 36,
+    "name": "li/mentorship/L4/Owner/note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 37,
+    "name": "li/podcast/L4/Owner/no-note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 38,
+    "name": "li/podcast/L4/Owner/note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 39,
+    "name": "li/sales/L3/Ops/no-note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 40,
+    "name": "li/sales/L3/Ops/note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 66,
+    "name": "li/content/L2/Manager/no-note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 67,
+    "name": "li/content/L2/Manager/note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   }
+  ],
+  "routing": {
+   "passed": 11,
+   "total": 11,
+   "reasons": {}
+  },
+  "configured": {
+   "passed": 11,
+   "total": 11,
+   "reasons": {}
+  },
+  "by_status": {
+   "Live": {
+    "routing": {
+     "passed": 11,
+     "total": 11,
+     "reasons": {}
+    },
+    "configured": {
+     "passed": 11,
+     "total": 11,
+     "reasons": {}
+    }
+   },
+   "Planning": {
+    "routing": {
+     "passed": 0,
+     "total": 0,
+     "reasons": {}
+    },
+    "configured": {
+     "passed": 0,
+     "total": 0,
+     "reasons": {}
+    }
+   }
+  }
+ }
+}

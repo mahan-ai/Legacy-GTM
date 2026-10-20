@@ -1,0 +1,205 @@
+{
+ "tool": "planner",
+ "run_id": "2026-10-08-recover-probe-b1",
+ "label": "recover-probe-b1",
+ "started": "2026-10-08T20:55:32Z",
+ "ended": "2026-10-08T20:55:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "demand",
+   "arrived": 8,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "lane:Podcast",
+     "reason": "demand:no_demand",
+     "detail": ""
+    },
+    {
+     "id": "lane:Mentorship",
+     "reason": "demand:no_demand",
+     "detail": ""
+    },
+    {
+     "id": "lane:Sales",
+     "reason": "demand:no_demand",
+     "detail": ""
+    },
+    {
+     "id": "lane:Content",
+     "reason": "demand:no_demand",
+     "detail": ""
+    },
+    {
+     "id": "lane:Podcast LinkedIn",
+     "reason": "demand:no_demand",
+     "detail": ""
+    },
+    {
+     "id": "lane:Mentorship LinkedIn",
+     "reason": "demand:no_demand",
+     "detail": ""
+    },
+    {
+     "id": "lane:Sales LinkedIn",
+     "reason": "demand:no_demand",
+     "detail": ""
+    },
+    {
+     "id": "lane:Content LinkedIn",
+     "reason": "demand:no_demand",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "accounts",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "fill",
+   "input": "accounts",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "route",
+   "input": "fill",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "research",
+   "input": "route",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "demand": 0.0,
+   "accounts": 0.0,
+   "fill": 0.0,
+   "route": 0.0,
+   "research": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "slice_writes": [],
+  "accounts_requested": 25,
+  "accounts_suggested": 0,
+  "cohort_path": "tools/planner/runs/2026-10-06-loop-oct07-b1-cohort.txt",
+  "cohort_ids": [
+   "0b498061-a595-4812-bcfb-f044c3c6280d",
+   "255648ae-5ee9-4c64-a1d1-821fca1fa91b",
+   "0fa95634-6467-4576-a4cb-c0e5720641ff",
+   "09c92ba3-53ed-4e66-8aa1-0b3d6d50b262",
+   "0a770155-ceca-4cb0-b842-9d6b15d9e35d",
+   "0ff26417-00a1-4281-a917-6d3358c36a62",
+   "14c5971c-903a-42f2-a743-47a4a056a0ef",
+   "1a76509c-30fe-4ea7-b84d-eebe9d94e5ff",
+   "1bf905f4-7352-4ead-bd28-1c26c2ff3b18",
+   "1da8b5a7-094d-4f34-aef2-f470b1d6433c",
+   "1dfe0be2-da6f-49a1-bbcb-0f91f4b51b56",
+   "22543433-4047-4a04-b4ed-4abacebe5360",
+   "46c46852-78ca-425c-8205-753f79acfcc4",
+   "9bdd9aaf-cba3-4216-a0e4-b45cbe55c229",
+   "000de470-f254-4978-87e2-9bb3415503a8",
+   "01b17626-4c66-47fa-a3e6-3029213985e4",
+   "030f48c6-33c8-4050-8732-2781bd96a028",
+   "052fdfd1-ad48-4843-a3d2-363d4d9d9b4e",
+   "06c17cd1-9682-4f66-b482-7347cf944977",
+   "08fd03fc-c926-4113-b53c-b8666ae2a407",
+   "091b71da-e316-4403-ab13-07445430237e",
+   "0ab1fe28-9578-4182-9b42-060dea6e4841",
+   "0cd38c3e-be34-4eea-b717-4fc434a7fdbe",
+   "0e9fc26f-e8e2-4891-9eac-2f267c962f76",
+   "17ec8112-adb4-44aa-bf9a-ddb1fca644b1"
+  ],
+  "accounts_picked": 0,
+  "size_split": null,
+  "refill_candidates": 0,
+  "find_accounts": 0,
+  "reverify_candidates": 0,
+  "picks": 0,
+  "routed": 0,
+  "picks_by_channel": {
+   "Email": 0,
+   "LinkedIn": 0
+  },
+  "routed_by_channel": {
+   "Email": 0,
+   "LinkedIn": 0
+  },
+  "presence_needed": 0,
+  "contact_picks": 0,
+  "person_list": 0,
+  "stamps": [],
+  "flag_unqueued_notes": [],
+  "what_if_live": false,
+  "what_if_rows": [],
+  "facts": null,
+  "facts_needed": 0,
+  "max_per_level": 1,
+  "max_per_level_source": "rules_tab",
+  "rules_note": "",
+  "daily_totals": {
+   "Email": {
+    "channel": "Email",
+    "label": "Total",
+    "planned": 0,
+    "executed": 0,
+    "remaining": 0,
+    "row": 7,
+    "source": "total_row"
+   },
+   "LinkedIn": {
+    "channel": "LinkedIn",
+    "label": "LinkedIn total",
+    "planned": 0,
+    "executed": 0,
+    "remaining": 0,
+    "row": 14,
+    "source": "total_row"
+   }
+  },
+  "e_lanes": [
+   "Email:content",
+   "Email:mentorship",
+   "Email:podcast",
+   "Email:sales",
+   "LinkedIn:content",
+   "LinkedIn:mentorship",
+   "LinkedIn:podcast",
+   "LinkedIn:sales"
+  ],
+  "allocation": {},
+  "persona_derivation": {},
+  "persona_module": "",
+  "rank_module": "",
+  "campaign_rows_name_mismatch": [],
+  "campaign_rows_bad_fallback": [],
+  "campaign_rows_linkedin_level": [],
+  "note": "no daily total: every channel total is 0 or missing"
+ }
+}
