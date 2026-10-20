@@ -1,0 +1,132 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-20-cursor-oct20a-precheck",
+ "label": "cursor-oct20a-precheck",
+ "started": "2026-10-20T09:01:41Z",
+ "ended": "2026-10-20T09:01:55Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "identity",
+   "input": "identity",
+   "arrived": 17,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "acct:9",
+     "reason": "identity:nothing_to_write",
+     "detail": "2803d254-2d70-46b0-a8ec-9803e36ec764 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:14",
+     "reason": "identity:nothing_to_write",
+     "detail": "882623c6-4c29-462c-833a-50c60e35b4fc name keep, linkedin keep"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:0",
+     "reason": "identity:icp_set",
+     "detail": "8e134dfc-bfe9-4b4b-92e5-70a73c28d43e icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:1",
+     "reason": "identity:icp_set",
+     "detail": "8fe5a107-ed9a-4f76-8ed3-b1c38db859e7 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:2",
+     "reason": "identity:icp_set",
+     "detail": "a6c4a321-2eed-411d-b0e5-919145cd5cbe icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:3",
+     "reason": "identity:icp_set",
+     "detail": "e136b227-c8aa-481a-8857-0acfe943c5a6 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:4",
+     "reason": "identity:icp_set",
+     "detail": "7aad2d40-040c-45a7-9d3d-260747456e18 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:5",
+     "reason": "identity:icp_set",
+     "detail": "e345d514-f609-411a-a671-9c9667ca5fd8 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:6",
+     "reason": "identity:icp_set",
+     "detail": "f8730712-256a-46b1-a1cf-8493b53ee54d icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:7",
+     "reason": "identity:icp_set",
+     "detail": "49b4651c-5e90-45ce-bb3d-c57bf1df5e28 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:8",
+     "reason": "identity:icp_set",
+     "detail": "513b91e8-fd29-4cc9-a85e-bbc7653f0aef icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:10",
+     "reason": "identity:icp_set",
+     "detail": "6cae9f4f-e122-403b-9c30-a11b94a892e7 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:11",
+     "reason": "identity:icp_set",
+     "detail": "8fc7db04-d446-4059-a0ae-e0d0c1a5ecec icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:12",
+     "reason": "identity:icp_set",
+     "detail": "e7ad1b39-bb34-4903-9d68-f708c0124d37 icp_status - -> Out - Commercial (out_commercial)"
+    },
+    {
+     "id": "acct:13",
+     "reason": "identity:icp_set",
+     "detail": "53a944ad-d58f-48cc-a92b-6223a91ff18a icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:15",
+     "reason": "identity:icp_set",
+     "detail": "b7da3e58-832c-4610-a8ef-244e0514d596 icp_status - -> In ICP (in_icp)"
+    },
+    {
+     "id": "acct:16",
+     "reason": "identity:icp_set",
+     "detail": "bc8142c1-ff34-4488-b159-2f3b9e83b6cc icp_status - -> Out - Commercial (out_commercial)"
+    }
+   ],
+   "seconds": 14.408
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 14.408,
+  "by_stage": {
+   "identity": 14.408
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity": {
+   "accounts": 17,
+   "written": 15,
+   "names_fixed": 0,
+   "linkedins_fixed": 0,
+   "binned": 0,
+   "icp_set": 15,
+   "stale": 0,
+   "by_reason": {
+    "identity:nothing_to_write": 2
+   }
+  },
+  "throttled": {
+   "attio": 0
+  }
+ }
+}
