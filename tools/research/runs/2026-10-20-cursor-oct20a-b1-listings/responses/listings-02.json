@@ -1,0 +1,95 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "f8730712-256a-46b1-a1cf-8493b53ee54d",
+      "domain": "justuspropertymanagement.com",
+      "name": "Justus Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://www.justuspropertymanagement.com/communities",
+      "category": "none",
+      "listing": null,
+      "evidence": "The Whitestown, IN site describes Justus Property Management Inc. as a manager of 190+ affordable apartment communities (HUD, USDA Rural Development, HOME, Section 42). The communities endpoint returned 146 community profiles on 2026-10-20, almost all LIHTC, USDA, or HUD, with no unit-level vacancy, available date, or open rent. Property detail URLs in that feed 404. No AppFolio listings host was found.",
+      "unknowns": "Individual community pages could not be opened (404), so a unit that is quietly available was not confirmed. Published rent ranges on 16 profiles look like program rents, not an open unit."
+    },
+    {
+      "account_id": "49b4651c-5e90-45ce-bb3d-c57bf1df5e28",
+      "domain": "solsticeus.com",
+      "name": "Solstice Residential Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "solsticeus.com is Solstice Residential Group, a New York City manager of cooperatives, condominiums, and luxury rentals (120 Broadway). Checked the homepage, /services/property-management/, /resident-tools/, and the sitemap (13 pages). Resident tools is a building-document login. No AppFolio, Buildium, RentCafe, or available-rentals feed.",
+      "unknowns": "No public vacancy board. A building they manage could be listed by someone else; nothing on their site names an open rental."
+    },
+    {
+      "account_id": "513b91e8-fd29-4cc9-a85e-bbc7653f0aef",
+      "domain": "longstreetpropertymanagement.com",
+      "name": "LongStreet Property Management",
+      "listing_model": "per-address",
+      "live_listings": 83,
+      "feed_url": "https://longstreetpropertymanagement.com/rental-search/",
+      "category": "with_days",
+      "listing": {
+        "name": "332 NE Carmen Pl",
+        "address_full": "332 NE Carmen Pl, Adair Village, OR 97330",
+        "days": 67,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/332-NE-Carmen-Pl-Adair-Village,-OR-97330_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Tenant Turner customer 10366 is the widget on the firm's rental-search page. That feed lists 332 NE Carmen Pl, Adair Village, OR 97330, 4 bed, $2,795. Zillow shows the same street, ZIP 97330, $2,795, and the same 4-bed description. Zillow labels the city Corvallis."
+      },
+      "evidence": "The rental-search page's Tenant Turner feed had 83 residential rentals on 2026-10-20. The oldest activation still under 70 days is 332 NE Carmen Pl, activated 8/14/2026. Zillow's latest Listed for rent row is 8/14/2026 at $3,150, with later price cuts to $2,795. 2026-10-20 minus 2026-08-14 is 67 days. The next older feed home, 7675 N Westanna Ave, was activated 8/11/2026 (70 days) and was not used. longstreet.appfolio.com/listings shows the same 83 addresses.",
+      "unknowns": "Zillow's page title says Corvallis, OR 97330 rather than Adair Village. Street, ZIP, rent, and description match the Adair Village feed row. Not every one of the 83 was opened on Zillow; the next several by feed date listed later (8/19, 8/22, 8/23, 8/24)."
+    },
+    {
+      "account_id": "6cae9f4f-e122-403b-9c30-a11b94a892e7",
+      "domain": "mapleleafmgt.com",
+      "name": "Maple Leaf Property Management",
+      "listing_model": "per-address",
+      "live_listings": 135,
+      "feed_url": "https://mapleleafmanagement.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2914 47th St SE",
+        "address_full": "2914 47th St SE, Everett, WA 98203",
+        "days": 42,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-08",
+        "source_url": "https://www.zillow.com/homes/2914-47th-St-SE-Everett,-WA-98203_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "AppFolio and the Showdigs widget on mapleleafmgt.com/availability both list this 4-bed Everett house at $4,090. Zillow's description says tours are with Maple Leaf Management LLC, and the current rent is $4,090. City on the Zillow page is Everett, ZIP 98203."
+      },
+      "evidence": "mapleleafmanagement.appfolio.com/listings had 135 residential cards on 2026-10-20, and the firm's availability page embeds Showdigs business 6 (Maple Leaf Property Management). Zillow's latest Listed for rent for 2914 47th St SE is 9/8/2026 at $4,195, then a price change on 9/13/2026 to $4,090. 2026-10-20 minus 2026-09-08 is 42 days. Older Maple Leaf houses were past 70 days: 6751 15th Ave NW listed 7/28/2026 (84 days), 2647 39th Ave W listed 7/27/2026 (85 days), and 3030 NW 95th St listed 6/21/2026 (121 days).",
+      "unknowns": "Not every one of the 135 cards was opened on Zillow. Dated homes newer than this one include 10718 Densmore Ave N (listed 9/21/2026, 29 days), 3610 127th Ave NE (9/27/2026), and 621 NE 77th St (10/14/2026). 12738 10th Ave NW and 10308 12th Ave NE did not open as rental pages."
+    },
+    {
+      "account_id": "8fc7db04-d446-4059-a0ae-e0d0c1a5ecec",
+      "domain": "incityinc.com",
+      "name": "InCity Properties",
+      "listing_model": "per-address",
+      "live_listings": 41,
+      "feed_url": "https://incitypropertyholdings.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1410 W Raye St",
+        "address_full": "1410 W Raye St, Unit 104, Seattle, WA 98119",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-18",
+        "source_url": "https://www.zillow.com/homes/1410-W-Raye-St-Unit-104-Seattle,-WA-98119_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "AppFolio lists 1410 W. Raye, Unit 104, Seattle, as a 2-bed with in-unit washer/dryer. Zillow's unit page is the same address and uses the same fee-breakdown wording as other InCity listings. City on the Zillow page is Seattle, ZIP 98119."
+      },
+      "evidence": "incitypropertyholdings.appfolio.com/listings, linked from incityinc.com, had 41 residential units on 2026-10-20, including 1410 W. Raye, Unit 104 at $1,995. Zillow's latest Listed for rent is 8/18/2026 at $2,295, with later price changes including $1,995 on 10/14/2026 and $2,095 on 10/19/2026. 2026-10-20 minus 2026-08-18 is 63 days. 848 NE 67th St #108 was listed 8/5/2026 (76 days) and was not used.",
+      "unknowns": "The AppFolio card still showed $1,995 while Zillow's 10/19/2026 price is $2,095, and the Zillow description body still says $2,195. Unit pages without a unit in the URL resolved to off-market buildings. 430 Lake St S #22 was listed 9/21/2026 (29 days). Not every one of the 41 units was opened on Zillow."
+    }
+  ]
+}

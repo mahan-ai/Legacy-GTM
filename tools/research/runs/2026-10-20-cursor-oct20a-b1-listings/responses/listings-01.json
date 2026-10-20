@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "8e134dfc-bfe9-4b4b-92e5-70a73c28d43e",
+      "domain": "ultimateproperties.com",
+      "name": "Ultimate Properties",
+      "listing_model": "per-address",
+      "live_listings": 49,
+      "feed_url": "https://www.ultimateproperties.com/peoria-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "10814 W Saratoga Cir",
+        "address_full": "10814 W Saratoga Cir, Sun City, AZ 85351",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-18",
+        "source_url": "https://www.zillow.com/homes/10814-W-Saratoga-Cir-Sun-City,-AZ-85351_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the Ultimate Properties Rentvine feed today at $1,595; Zillow price history shows the latest Listed for rent on 8/18/2026 and the current rent is $1,595. City on the Zillow page is Sun City, ZIP 85351."
+      },
+      "evidence": "Rentvine feed at ultimateproperties.com/peoria-homes-for-rent showed 49 single-family rentals on 2026-10-20, including 10814 West Saratoga Circle, Sun City, AZ 85351 at $1,595. Zillow's latest Listed for rent row is 8/18/2026 at $1,825, then price changes on 10/1, 10/2, and 10/13/2026 down to $1,595. 2026-10-20 minus 2026-08-18 is 63 days.",
+      "unknowns": "Two other feed homes share that same listed date (21532 W Durango St, Buckeye, and 6938 W Cochise Dr, Peoria, both Listed for rent 8/18/2026). 17572 W Lundberg St was listed 7/15/2026 (97 days) and was not used. Not every one of the 49 was opened on Zillow."
+    },
+    {
+      "account_id": "8fe5a107-ed9a-4f76-8ed3-b1c38db859e7",
+      "domain": "rylanrealtygroup.com",
+      "name": "Rylan Realty Group",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://rylan.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "25 E Pearl St",
+        "address_full": "25 E Pearl St, Toledo, OH 43608",
+        "days": 49,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-01",
+        "source_url": "https://www.zillow.com/homes/25-E-Pearl-St-Toledo,-OH-43608_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Buildium card and Zillow description match (2 bed, 1 bath, $1,025, attic room, North End). City on the Zillow page is Toledo, ZIP 43608."
+      },
+      "evidence": "Buildium showed 14 Toledo-area residential rentals on 2026-10-20, including 25 E Pearl St at $1,025. Zillow's latest Listed for rent is 9/1/2026 at $1,025. 2026-10-20 minus 2026-09-01 is 49 days. Older feed homes were past 70 days: 1408 Roosevelt Ave listed 8/4/2026 (77 days), 2465 Lawton Ave listed 7/30/2026, 2104 N 14th St listed 7/6/2026, and 1122 Pinewood Ave listed 5/12/2026.",
+      "unknowns": "1023 Elysian Ave and 1224 N Michigan St resolved to for-sale Zillow pages, and 537 Potter Street unit 2 did not resolve to a rental page. Their Buildium available dates are in October 2026, later than 25 E Pearl St."
+    },
+    {
+      "account_id": "a6c4a321-2eed-411d-b0e5-919145cd5cbe",
+      "domain": "blankfamilycommunities.com",
+      "name": "Blank Family Communities",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "blankfamilycommunities.com is a third-party manufactured-housing manager and has no available-rentals page (checked the homepage and /property-management). The MHVillage dealer page (sales-center 31462) shows 59 homes for sale; some cards also print a monthly rent. Those for-sale listings were not used.",
+      "unknowns": "No public rent-only feed (AppFolio, Buildium, Rentvine, or their own site) was found. MHVillage for-sale-or-rent homes were not dated."
+    },
+    {
+      "account_id": "e136b227-c8aa-481a-8857-0acfe943c5a6",
+      "domain": "newmanprops.com",
+      "name": "Newman Properties",
+      "listing_model": "mixed",
+      "live_listings": 16,
+      "feed_url": "https://newmanprops.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "346 Union Street #7",
+        "address_full": "346 Union Street #7, Rockland, MA 02370",
+        "days": 19,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-01",
+        "source_url": "https://www.zillow.com/homes/346-Union-St-APT-7-Rockland,-MA-02370_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "AppFolio listing text matches the Zillow description (studio, Rice Building, $1,795, available December 1). City on the Zillow page is Rockland, ZIP 02370."
+      },
+      "evidence": "newmanprops.appfolio.com/listings had 16 residential units on 2026-10-20, including 346 Union Street #7, Rockland, MA 02370 at $1,795. Zillow's latest Listed for rent is 10/1/2026 at $1,795. 2026-10-20 minus 2026-10-01 is 19 days, under the 30-day floor. 6 S Water St #1, Onset, was listed the same day at $1,675.",
+      "unknowns": "The marketing-site vacancies page rendered 0 results in static HTML; the live units are on the AppFolio feed. 59 Lubec Street #1 matches an MLS listing dated 5/7/2026 (over 70 days) and was not used. 241 Maverick St on Zillow is a different 4-bed listing by Turner Farms, not unit #3 at $3,300. 855 Temple Street #E1 did not resolve to a Zillow rental page."
+    },
+    {
+      "account_id": "e345d514-f609-411a-a671-9c9667ca5fd8",
+      "domain": "rentseattle.com",
+      "name": "Real Property Associates, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 170,
+      "feed_url": "https://rpa.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "8821 Stone Ave N #C",
+        "address_full": "8821 Stone Ave N #C, Seattle, WA 98103",
+        "days": 62,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-19",
+        "source_url": "https://www.zillow.com/homes/8821-Stone-Ave-N-Seattle,-WA-98103_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "AppFolio rent $2,495 matches Zillow, and the Zillow description says Professionally Managed by Real Property Associates. City on the page is Seattle, ZIP 98103."
+      },
+      "evidence": "rpa.appfolio.com/listings showed 170 residential rentals on 2026-10-20, including 8821 Stone Ave N #C, Seattle, WA 98103 at $2,495. Zillow's latest Listed for rent is 8/19/2026 at $2,695, then a price change to $2,495 on 10/9/2026. 2026-10-20 minus 2026-08-19 is 62 days. Older dated feed units were past 70 days: 817 NE 64th St Unit 7 listed 7/7/2026 (105 days) and 16002 E Shore Dr, Lynnwood listed 7/10/2026 (102 days).",
+      "unknowns": "Not every one of the 170 AppFolio listings was opened on Zillow. 817 NE 64th St Unit 10 was listed 8/25/2026 (56 days), younger than 8821 Stone Ave N #C."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "53a944ad-d58f-48cc-a92b-6223a91ff18a",
+      "domain": "msmsavannah.com",
+      "name": "Market South Management",
+      "listing_model": "per-address",
+      "live_listings": 48,
+      "feed_url": "https://msm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2008 Habersham Street",
+        "address_full": "2008 Habersham Street, Savannah, GA 31401",
+        "days": 67,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/2008-Habersham-Street-Savannah,-GA-31401_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "msmsavannah.com links to msm.appfolio.com/listings. The live card is 2008 Habersham Street, Savannah, GA 31401 at $2,195, 3 bd / 2 ba, and the description starts 'ATTENTION SCAD STUDENTS! Across from Wallin Hall', which matches the Zillow rental page for that address and city."
+      },
+      "evidence": "Zillow price history for 2008 Habersham St, Savannah, GA 31401 shows the latest Listed for rent on 8/14/2026 at $2,195; today 2026-10-20 minus that date is 67 days. The same Aug 14 list date is on 222 Houston St, 402 E 32nd St, 2006 Habersham St, and 5 W Broughton St Unit 404. Older live cards such as 12 Ardsley Ct (listed 7/28/2026, 84 days) and 18 Friar Tuck Dr (listed 7/23/2026, 89 days) are past 70 days. 12 Ardsley Ct's Zillow page names Market South Management.",
+      "unknowns": "No Zillow rental page for 210 E Anderson Street Unit A, 540 B E Gaston, 542 B E Gaston, 1415 Habersham Street, 44 Bearing Circle Unit D, or 317 W Huntingdon Street A (those URLs resolved to the wrong city or a for-sale value page). The feed also has a $0 Roommate Property stub and one industrial warehouse at 2016 E Broad Street, which were not used."
+    },
+    {
+      "account_id": "882623c6-4c29-462c-833a-50c60e35b4fc",
+      "domain": "sagedoor.com",
+      "name": "Sage Door Group",
+      "listing_model": "per-address",
+      "live_listings": 16,
+      "feed_url": "https://sagedoor.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1206 W Maple Ave",
+        "address_full": "1206 W Maple Ave, Unit 2, Independence, MO 64050",
+        "days": 47,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-03",
+        "source_url": "https://www.zillow.com/homes/1206-W-Maple-Ave-Independence,-MO-64050_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "sagedoor.appfolio.com lists Kansas City-metro homes for Sage Door (Blue Springs, 816-609-7000). The live card is 1206 W Maple Ave Unit 2, Independence, MO 64050 at $749. The Zillow rental page for that address names Sage Door Property Management and shows the same unit and the $749 rent."
+      },
+      "evidence": "Zillow price history for 1206 W Maple Ave, Independence, MO 64050 shows the latest Listed for rent on 9/3/2026; today 2026-10-20 minus that date is 47 days. 205 NE Dogwood Street Unit D is tied at 9/3/2026. 630 N Pleasant Street Unit 2 was listed 8/4/2026 (77 days) and 11513 Richmond Ave was listed 5/27/2026, so both are past 70 days and were not used.",
+      "unknowns": "Zillow resolved 4228 Locust St, Kansas City, MO 64110 and 3618 Roberts Street, Kansas City, MO 64124 to other cities. Zumper's 4228 Locust page is other managers, not this unit. Rentler shows 3618 Roberts Unit A under Sage Door with no list date. Both sit newer in the AppFolio date-posted order than the 47-day listing. sagedoor.com itself returned a captcha to a direct fetch; the AppFolio subdomain, phone, and matching addresses are the attribution."
+    },
+    {
+      "account_id": "b7da3e58-832c-4610-a8ef-244e0514d596",
+      "domain": "windermere-pm.com",
+      "name": "JMW Group",
+      "listing_model": "per-address",
+      "live_listings": 52,
+      "feed_url": "https://windermere-pm.com/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "8040 16th Ave NE",
+        "address_full": "8040 16th Ave NE, Seattle, WA 98115",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-18",
+        "source_url": "https://www.zillow.com/homes/8040-16th-Ave-NE-Seattle,-WA-98115_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "windermere-pm.com/rentals embeds the Tenant Turner widget for customer 2233. That feed's 8040 16th Ave NE, Seattle, WA 98115 card (dateActivated 8/18/2026, rent $3,200, Mapleleaf 2-bedroom) matches the Zillow rental page for that address and city, including the same opening description."
+      },
+      "evidence": "Zillow price history for 8040 16th Ave NE, Seattle, WA 98115 shows the latest Listed for rent on 8/18/2026 at $3,650, with a price change to $3,200 on 9/28/2026; today 2026-10-20 minus 8/18/2026 is 63 days. The next older residential cards on the same feed, including 417 E Pine St (activated 8/11/2026), are 70 or more days and were not used. windermerepm.appfolio.com is a different firm in Oak Harbor and was not used.",
+      "unknowns": "One feed card, 312 NW 85th St, Seattle, is an office/retail space and was excluded. Tenant Turner dateActivated matched Zillow's listed-for-rent date on the homes checked; days were taken from Zillow, not from the activation field alone."
+    }
+  ]
+}
