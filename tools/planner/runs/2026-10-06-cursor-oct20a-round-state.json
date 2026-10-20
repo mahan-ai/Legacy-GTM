@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-20T08:52:32Z",
- "updated": "2026-10-20T09:48:09Z",
+ "updated": "2026-10-20T09:48:19Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct20a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct20a-b2-cursor-state.json",
@@ -88,7 +88,9 @@
   "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/identify-03.md": 1,
   "tools/research/runs/2026-10-20-cursor-oct20a-b1-openers/prompts/openers-01.md": 1,
   "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/write-01.md": 1,
-  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/write-02.md": 1
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/write-02.md": 1,
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/judge-01.md": 1,
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/judge-02.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-20-cursor-oct20a-b1-listings/prompts/listings-01.md": 1792487652.360126,
@@ -99,7 +101,9 @@
   "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/identify-03.md": 1792488828.3836176,
   "tools/research/runs/2026-10-20-cursor-oct20a-b1-openers/prompts/openers-01.md": 1792488828.3836215,
   "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/write-01.md": 1792489379.4498208,
-  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/write-02.md": 1792489379.4498208
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/write-02.md": 1792489379.4498208,
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/judge-01.md": 1792489699.9585361,
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/judge-02.md": 1792489699.9585361
  },
  "gave_up": [],
  "waves": [
@@ -193,6 +197,22 @@
     }
    ],
    "held_s": 0
+  },
+  {
+   "at": "2026-10-20T09:48:19Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-hook-judge",
+     "batch": "cursor-oct20a-b1",
+     "kind": "judge",
+     "prompts": [
+      "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/judge-01.md",
+      "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/judge-02.md"
+     ]
+    }
+   ],
+   "held_s": 0
   }
  ],
  "report": {
@@ -207,13 +227,18 @@
   "sig": [
    [
     "b1",
-    "hooks-write",
     "hooks-judge",
+    "finish",
     [
      [
       "contact",
       "done",
       "2026-10-20T09:27:48Z"
+     ],
+     [
+      "hooks-judge",
+      "done",
+      "2026-10-20T09:48:10Z"
      ],
      [
       "hooks-write",
@@ -272,8 +297,8 @@
     0
    ]
   ],
-  "changes": 13,
-  "at": "2026-10-20T09:42:59Z",
-  "stages_done": 3
+  "changes": 14,
+  "at": "2026-10-20T09:48:19Z",
+  "stages_done": 4
  }
 }
