@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-20T08:52:32Z",
- "updated": "2026-10-20T09:32:28Z",
+ "updated": "2026-10-20T09:33:48Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct20a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct20a-b2-cursor-state.json",
@@ -80,12 +80,20 @@
  "prompt_attempts": {
   "tools/research/runs/2026-10-20-cursor-oct20a-b1-listings/prompts/listings-01.md": 1,
   "tools/research/runs/2026-10-20-cursor-oct20a-b1-listings/prompts/listings-02.md": 1,
-  "tools/research/runs/2026-10-20-cursor-oct20a-b1-listings/prompts/listings-03.md": 1
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-listings/prompts/listings-03.md": 1,
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/identify-02.md": 1,
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/identify-03.md": 1,
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-openers/prompts/openers-01.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-20-cursor-oct20a-b1-listings/prompts/listings-01.md": 1792487652.360126,
   "tools/research/runs/2026-10-20-cursor-oct20a-b1-listings/prompts/listings-02.md": 1792487652.3601377,
-  "tools/research/runs/2026-10-20-cursor-oct20a-b1-listings/prompts/listings-03.md": 1792487652.360143
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-listings/prompts/listings-03.md": 1792487652.360143,
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/identify-01.md": 1792488828.3836026,
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/identify-02.md": 1792488828.3836129,
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/identify-03.md": 1792488828.3836176,
+  "tools/research/runs/2026-10-20-cursor-oct20a-b1-openers/prompts/openers-01.md": 1792488828.3836215
  },
  "gave_up": [],
  "waves": [
@@ -121,6 +129,48 @@
     }
    ],
    "held_s": 12
+  },
+  {
+   "at": "2026-10-20T09:33:48Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct20a-b1",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct20a-b1",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/identify-02.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct20a-b1",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/identify-03.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct20a-b1",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-20-cursor-oct20a-b1-openers/prompts/openers-01.md"
+     ]
+    }
+   ],
+   "held_s": 0
   }
  ],
  "report": {
@@ -136,11 +186,11 @@
    [
     "b1",
     "contact",
-    "contact",
+    "hooks-write",
     [
      [
       "contact",
-      "running",
+      "done",
       "2026-10-20T09:27:48Z"
      ],
      [
@@ -195,8 +245,8 @@
     0
    ]
   ],
-  "changes": 11,
-  "at": "2026-10-20T09:32:28Z",
-  "stages_done": 1
+  "changes": 12,
+  "at": "2026-10-20T09:33:48Z",
+  "stages_done": 2
  }
 }

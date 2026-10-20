@@ -216,3 +216,6 @@ batch_log: Daily: 20 days; totals People contacted 2001, Emails sent 1913, Accou
 batch_log: 70 rows (65 batches, 12 days) written to Batches!A1:Y71
 batch_log: Daily: 20 days; totals People contacted 2001, Emails sent 1913, Accounts used 1346, Accounts selected 1321, People found 9973, Contacted at searched accounts 1869, New conversations 9; reached to date 1054, In-ICP 1616, never picked 3; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M21 + Daily!O1:O2
 [2026-10-20T09:27:48Z] b1: launched contact (pid 22510, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-20T09:33:48Z]
+[2026-10-20T09:33:48Z] wave 2: 4 jobs, 4 prompts
