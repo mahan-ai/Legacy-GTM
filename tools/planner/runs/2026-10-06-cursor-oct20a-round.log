@@ -205,3 +205,10 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-20T09:14:00Z]
 [2026-10-20T09:14:10Z] b4: FAILED at prepare: round prepare has not finished: finder reports tools/finder/runs/*-cursor-oct20a-b4-find-*.json
+batch_log: 70 rows (65 batches, 12 days) written to Batches!A1:Y71
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 0   [2026-10-20T09:14:12Z]
+[2026-10-20T09:14:12Z] commit: committed and pushed to main
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-20T09:14:12Z]
+[2026-10-20T09:14:12Z] wave 1: 3 jobs, 3 prompts
