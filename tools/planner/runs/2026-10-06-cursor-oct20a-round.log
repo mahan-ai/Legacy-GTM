@@ -42,3 +42,52 @@ run report: /workspace/tools/ingest/runs/2026-10-20-sweep-completed.json
 [exit 0]
 
 $ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct20a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-20T08:57:02Z]
+fresh ranked: 51-250 1, 11-50 17; pre-checking 18
+fresh pool before this pick (uncapped): In-ICP 1616, never picked 18 (51-250 1, 11-50 17)
+batch_log: 70 rows (65 batches, 12 days) written to Batches!A1:Y71
+batch_log: Daily: 20 days; totals People contacted 2001, Emails sent 1913, Accounts used 1331, Accounts selected 1321, People found 9973, Contacted at searched accounts 1869, New conversations 9; reached to date 1054, In-ICP 1632, never picked 34; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M21 + Daily!O1:O2
+account  arrived 18  passed 17  stopped 1  BALANCED
+identity  arrived 17  passed 17  stopped 0  BALANCED
+icp  arrived 17  passed 15  stopped 2  BALANCED
+-- account stopped, by reason --
+  account:no_domain  (1)  acct:215-management-inc.ueniweb.com
+-- icp stopped, by reason --
+  icp:out_commercial  (2)  acct:thehawkeyegroup.com, acct:cresscre.com
+[identity] names: {'keep': 17}; linkedin: {'keep': 17}
+[identity] icp: {'in_icp': 13, 'out_commercial': 2} asked 15, not asked {'no text': 2}; $0.0031 of $0.50
+[identity] icp  thehawkeyegroup.com: out_commercial "commercial real estate services, including brokerage, property management and real estate consulting."
+[identity] icp  cresscre.com: out_commercial "Property management and maintenance services for commercial properties"
+[identity] /workspace/tools/finder/runs/2026-10-20-cursor-oct20a-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   17 accounts, 15 written: 0 company names, 0 company LinkedIn pages, 0 binned (icp_status Unreachable), 15 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                  2  identity:nothing_to_write
+             icp_set         8e134dfc-bfe9-4b4b-92e5-70a73c28d43e icp_status - -> In ICP (in_icp)
+             icp_set         8fe5a107-ed9a-4f76-8ed3-b1c38db859e7 icp_status - -> In ICP (in_icp)
+             icp_set         a6c4a321-2eed-411d-b0e5-919145cd5cbe icp_status - -> In ICP (in_icp)
+             icp_set         e136b227-c8aa-481a-8857-0acfe943c5a6 icp_status - -> In ICP (in_icp)
+             icp_set         7aad2d40-040c-45a7-9d3d-260747456e18 icp_status - -> In ICP (in_icp)
+             icp_set         e345d514-f609-411a-a671-9c9667ca5fd8 icp_status - -> In ICP (in_icp)
+             icp_set         f8730712-256a-46b1-a1cf-8493b53ee54d icp_status - -> In ICP (in_icp)
+             icp_set         49b4651c-5e90-45ce-bb3d-c57bf1df5e28 icp_status - -> In ICP (in_icp)
+             icp_set         513b91e8-fd29-4cc9-a85e-bbc7653f0aef icp_status - -> In ICP (in_icp)
+             icp_set         6cae9f4f-e122-403b-9c30-a11b94a892e7 icp_status - -> In ICP (in_icp)
+             icp_set         8fc7db04-d446-4059-a0ae-e0d0c1a5ecec icp_status - -> In ICP (in_icp)
+             icp_set         e7ad1b39-bb34-4903-9d68-f708c0124d37 icp_status - -> Out - Commercial (out_commercial)
+             icp_set         53a944ad-d58f-48cc-a92b-6223a91ff18a icp_status - -> In ICP (in_icp)
+             icp_set         b7da3e58-832c-4610-a8ef-244e0514d596 icp_status - -> In ICP (in_icp)
+             icp_set         bc8142c1-ff34-4488-b159-2f3b9e83b6cc icp_status - -> Out - Commercial (out_commercial)
+
+run report: /workspace/tools/ingest/runs/2026-10-20-cursor-oct20a-precheck.json
+ledger: balanced — 17 accounts in, 2 stopped with a reason
+passing pre-check: 51-250 0, 11-50 15
+b1: 15 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct20a-b1-cohort.txt
+b2: 0 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct20a-b2-cohort.txt
+b3: 0 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct20a-b3-cohort.txt
+b4: 0 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct20a-b4-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct20a-find.txt
+pool after this pick: In-ICP 1616, never picked 3 (51-250 1, 11-50 2) -> tools/planner/runs/2026-10-20-cursor-oct20a-pool.json
+git: pick files committed and pushed to main (10 files)
+[exit 0]
