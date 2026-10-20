@@ -1,0 +1,79 @@
+{
+ "at": "2026-10-20T08:52:41Z",
+ "plan_today": "2026-10-20",
+ "linkedin": true,
+ "demand": {
+  "plan_today": "2026-10-20",
+  "tab": "Oct 2026",
+  "no_day_column": false,
+  "missing": [],
+  "planned": {
+   "Email": {
+    "Podcast": 70,
+    "Mentorship": 62,
+    "Sales": 210,
+    "Content": 46
+   },
+   "LinkedIn": {
+    "Podcast LinkedIn": 4,
+    "Mentorship LinkedIn": 4,
+    "Sales LinkedIn": 4
+   }
+  }
+ },
+ "linkedin_engine": {
+  "campaigns": 17,
+  "live": 10,
+  "seats_sending": [
+   "filip-main",
+   "luka-main",
+   "mahan-main"
+  ],
+  "blocked": [],
+  "dry_run": "not readable from the facade",
+  "problems": []
+ },
+ "vendor_health": {
+  "as_of": "2026-10-20 08:52 UTC",
+  "flags": [
+   "Findymail: 176 calls and 0 finds in the last 24h",
+   "Findymail: 176 refusals in the last 24h (402 refused \u00d7176)",
+   "Prospeo: 50 errors in the last 7d (400 error \u00d750)",
+   "Icypeas: 1 errors in the last 7d (200 error \u00d71)",
+   "Findymail: balance read failed (HTTP 402: Your last payment failed. Fix the payment or cancel your subscription to keep us)",
+   "Apify (LinkedIn pulls): balance $11.31 is under the 20 floor ($187.69 of $199 monthly cap used)",
+   "InboxKit: balance 1 credits is under the 429 floor (auto top-up off)",
+   "InboxKit: renewal date 2026-10-17 has passed; update the watchlist once it is paid"
+  ],
+  "table": [
+   "```",
+   "                                       \u2014 last 24h \u2014                  |              \u2014 last 7 days \u2014              ",
+   "Vendor                    calls  finds  refus errors       $  |  calls  finds  refus errors       $  balance",
+   "Findymail                   176      0    176      0    0.00  |   1107    219    502      0    3.54  read failed: HTTP 402: Your last payment failed. Fix the payment or cancel your subscription to keep us",
+   "Prospeo                     281     51      0      0    0.85  |   1494    261      0     50    4.33  1,682 credits (STARTER)",
+   "Anymailfinder               238     48      0      0    0.96  |   1288    265      0      0    5.28  9,657 credits",
+   "Icypeas                       0      0      0      0    0.00  |    561     29      0      1    0.55  no free balance read wired",
+   "Enrow                         0      0      0      0    0.00  |    561     39      0      0    0.66  900 credits",
+   "vulnv (Apify verifier)      228    211      0      0    2.56  |   1242   1112      0      0   13.77  \u2013",
+   "Apify (LinkedIn pulls)      162   1169      0      0    8.10  |   1951   6627      0      0   72.09  $11.31",
+   "Exa                         129      \u2013      0      0    1.28  |    623      \u2013      0      0    6.54  no balance API",
+   "OpenRouter                    \u2013      \u2013      0      0    0.11  |      \u2013      \u2013      0      0    0.59  $4.34",
+   "InboxKit (mailboxes)                                          |                                      1 credits, auto top-up off",
+   "```"
+  ],
+  "notes": [
+   "Spend guard: Findymail balance not read (HTTP 402: Your last payment failed. Fix the payment or cancel your subscription to keep us); the waterfall skips it if it refuses"
+  ]
+ },
+ "spend_guard": {
+  "ok": true,
+  "apify_left_usd": 11.31,
+  "findymail_has_capacity": null,
+  "refuse": [],
+  "warn": [
+   "Findymail balance not read (HTTP 402: Your last payment failed. Fix the payment or cancel your subscription to keep us); the waterfall skips it if it refuses"
+  ]
+ },
+ "bad": [],
+ "ready": true
+}

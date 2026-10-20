@@ -3,3 +3,42 @@
 [2026-10-20T08:52:33Z] b2: batch state initialised
 [2026-10-20T08:52:33Z] b3: batch state initialised
 [2026-10-20T08:52:33Z] b4: batch state initialised
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/round.py _prepare --state tools/planner/runs/2026-10-06-cursor-oct20a-round-state.json   [2026-10-20T08:52:41Z]
+[2026-10-20T08:52:41Z] launched the round prepare (pid 4330, attempt 1)
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py check --plan-today 2026-10-20 --out tools/planner/runs/2026-10-06-cursor-oct20a-preflight.json --linkedin   [2026-10-20T08:52:41Z]
+secrets: all 10 set
+python: 3.12.3
+time zone: Europe/London (zone data present)
+sheet: oauth helper (read probe ok)
+plan day 2026-10-20, Email: P 388 (Podcast 70, Mentorship 62, Sales 210, Content 46)
+plan day 2026-10-20, LinkedIn: P 12 (Podcast LinkedIn 4, Mentorship LinkedIn 4, Sales LinkedIn 4)
+linkedin engine: ENGINE_URL and ENGINE_FACADE_KEY set
+linkedin engine: 10 of 17 campaigns live; seats sending: filip-main, luka-main, mahan-main
+linkedin engine: dryRun is not readable from here (control:status has no facade route): the box or the laptop runs control:status for dryRun=false
+apify: concurrent runs limit 128
+exa: credits ok
+vendor health: 8 red flag(s)
+  RED FLAG Findymail: 176 calls and 0 finds in the last 24h
+  RED FLAG Findymail: 176 refusals in the last 24h (402 refused ×176)
+  RED FLAG Prospeo: 50 errors in the last 7d (400 error ×50)
+  RED FLAG Icypeas: 1 errors in the last 7d (200 error ×1)
+  RED FLAG Findymail: balance read failed (HTTP 402: Your last payment failed. Fix the payment or cancel your subscription to keep us)
+  RED FLAG Apify (LinkedIn pulls): balance $11.31 is under the 20 floor ($187.69 of $199 monthly cap used)
+  RED FLAG InboxKit: balance 1 credits is under the 429 floor (auto top-up off)
+  RED FLAG InboxKit: renewal date 2026-10-17 has passed; update the watchlist once it is paid
+  spend guard warns: Findymail balance not read (HTTP 402: Your last payment failed. Fix the payment or cancel your subscription to keep us); the waterfall skips it if it refuses
+  spend guard: ok (Apify $11.31 left this cycle)
+git push to main: ok
+check: OK
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-20T08:52:50Z]
+sweep  arrived 11967  passed 174  stopped 11793
+close  arrived 174  passed 174  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-20-sweep-completed.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct20a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-20T08:57:02Z]

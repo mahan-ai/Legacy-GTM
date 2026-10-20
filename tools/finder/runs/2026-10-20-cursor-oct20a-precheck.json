@@ -1,0 +1,187 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-20-cursor-oct20a-precheck",
+ "label": "cursor-oct20a-precheck",
+ "started": "2026-10-20T09:01:03Z",
+ "ended": "2026-10-20T09:01:40Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 18,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "acct:215-management-inc.ueniweb.com",
+     "reason": "account:no_domain",
+     "detail": "215-management-inc.ueniweb.com"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.042
+  },
+  {
+   "name": "icp",
+   "arrived": 17,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "acct:thehawkeyegroup.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"commercial real estate services, including brokerage, property management and real estate consulting.\""
+    },
+    {
+     "id": "acct:cresscre.com",
+     "reason": "icp:out_commercial",
+     "detail": "\"Property management and maintenance services for commercial properties\""
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:ultimateproperties.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Full-service rental management for Phoenix area landlords\""
+    },
+    {
+     "id": "acct:rylanrealtygroup.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:blankfamilycommunities.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Manufactured Home Community Management\""
+    },
+    {
+     "id": "acct:newmanprops.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We own and manage over 650 residential units as well as numerous office and retail properties\""
+    },
+    {
+     "id": "acct:southerndreamsrealty.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Property Management\""
+    },
+    {
+     "id": "acct:rentseattle.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Single Family Homes\""
+    },
+    {
+     "id": "acct:justuspropertymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"operates more than 190 affordable apartment communities and 5,000+ units throughout the state of Indiana.\""
+    },
+    {
+     "id": "acct:solsticeus.com",
+     "reason": "icp:in_icp",
+     "detail": "\"specializes in the management of cooperative, condominium, and luxury rental residences in the Greater New York City area.\""
+    },
+    {
+     "id": "acct:longstreetpropertymanagement.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We provide full-service management solutions for your Oregon rental home\""
+    },
+    {
+     "id": "acct:jdpropmgmt.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:mapleleafmgt.com",
+     "reason": "icp:in_icp",
+     "detail": "\"We provide full-service property management for long-term rental owners\""
+    },
+    {
+     "id": "acct:incityinc.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Our portfolio of properties includes commercial and residential buildings of varying vintage, size and complexities.\""
+    },
+    {
+     "id": "acct:msmsavannah.com",
+     "reason": "icp:in_icp",
+     "detail": "\"Residential\""
+    },
+    {
+     "id": "acct:sagedoor.com",
+     "reason": "icp:no_text",
+     "detail": "no text on the homepage"
+    },
+    {
+     "id": "acct:windermere-pm.com",
+     "reason": "icp:in_icp",
+     "detail": "\"single family home rentals & leasing\""
+    }
+   ],
+   "seconds": 21.099
+  }
+ ],
+ "cost": {
+  "total_usd": 0.003092,
+  "llm_usd": 0.003092,
+  "accounts": 17
+ },
+ "timings": {
+  "total_seconds": 22.141,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.042,
+   "icp": 21.099
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 17
+   },
+   "linkedin_actions": {
+    "keep": 17
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 15,
+    "site": 2
+   },
+   "linkedin_changes": []
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 15,
+   "verdicts": {
+    "in_icp": 13,
+    "out_commercial": 2
+   },
+   "not_asked": {
+    "no text": 2
+   },
+   "out": [
+    {
+     "domain": "thehawkeyegroup.com",
+     "verdict": "out_commercial",
+     "evidence": "commercial real estate services, including brokerage, property management and real estate consulting."
+    },
+    {
+     "domain": "cresscre.com",
+     "verdict": "out_commercial",
+     "evidence": "Property management and maintenance services for commercial properties"
+    }
+   ],
+   "usd": 0.003092,
+   "cap_usd": 0.5
+  }
+ }
+}
