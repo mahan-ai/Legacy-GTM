@@ -1,0 +1,271 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-20-cursor-oct20a-b1-review",
+ "label": "cursor-oct20a-b1-review",
+ "started": "2026-10-20T09:56:26Z",
+ "ended": "2026-10-20T09:56:46Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 28,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "69849143-404f-4be6-9945-e594ccdec3b3",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-filip-no-note"
+    },
+    {
+     "id": "f8085d87-9980-48f1-b538-a68315c8889c",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-mahan-no-note"
+    },
+    {
+     "id": "e66cee0c-e196-4181-a339-23850b41cd1f",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-mahan-no-note"
+    },
+    {
+     "id": "9071653c-034c-42ba-8158-126bbc321a8a",
+     "reason": "review:not_email",
+     "detail": "li-mentorship-l4-mahan-no-note"
+    },
+    {
+     "id": "1bebbf9b-215d-440c-b398-a8bdec561f1f",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-no-note"
+    },
+    {
+     "id": "97b22263-35ae-4793-9ea1-3d382b472912",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-filip-no-note"
+    },
+    {
+     "id": "ff4fbf7e-e0d5-403a-985b-62dcde58340d",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-luka-note"
+    },
+    {
+     "id": "0b514583-5ca5-4d75-9436-d52f28141e81",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-filip-no-note"
+    },
+    {
+     "id": "cd6a5327-b6db-4610-9553-60ae5f7b18c5",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-mahan-no-note"
+    },
+    {
+     "id": "e7c78e99-66b1-4b01-be78-93172412cf5d",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-mahan-no-note"
+    },
+    {
+     "id": "63afa25f-f3e8-46b9-8b08-9c703786a61a",
+     "reason": "review:not_email",
+     "detail": "li-mentorship-l4-mahan-no-note"
+    },
+    {
+     "id": "409f4a55-5426-4bf3-9270-3c7894cc0476",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-luka-no-note"
+    },
+    {
+     "id": "3b7baf6b-d5c1-4831-9f31-f6ad8481e82c",
+     "reason": "review:not_personalized",
+     "detail": "4091656"
+    },
+    {
+     "id": "2f5d0d02-99c6-4e91-ae4f-eb0d7af3c609",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "5d460f14-4b5c-4ac8-b32f-664d0fc44b84",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "d1d3e4cc-a0d2-439d-a49d-cc9b8f51e124",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "42c64221-e165-4106-a4de-cf18097304f0",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    }
+   ],
+   "flags": [],
+   "seconds": 20.032
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 20.032,
+  "by_stage": {
+   "review": 20.032
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 28,
+   "rendered": 11,
+   "written": 11,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_email": 12,
+    "review:not_personalized": 5
+   },
+   "renders": [
+    {
+     "record_id": "0f22027b-0dff-4a0f-bff4-b7a02725785b",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1206 W Maple Ave",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-22"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 1206 W Maple Ave\n\nHi Brent,\n\n1206 W Maple Ave has been up for rent in Independence since early September.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 1206 W Maple Ave\n\nHi Brent,\n\n1206 W Maple Ave has been up for rent in Independence since early September.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "1e133759-1e2e-4bf6-9f6e-aa01ffcd216b",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Gary, i was looking for podcast guests who run property management shops in savannah and found you on linkedin. Would love to hear what you make of all the AI stuff coming into the industry, maybe even on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: guest on my podcast?\n\nHi Gary, i was looking for podcast guests who run property management shops in savannah and found you on linkedin. Would love to hear what you make of all the AI stuff coming into the industry, maybe even on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "4a8a7b8c-a5db-4bbe-983d-21907a7fc09f",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Ryan, went down a rabbit hole on brokers leaving a big firm for one built on investors and rentals, and your zillow bio had you opening the shop with a partner. That's the kind of call i'd love to learn from.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: request for advice\n\nHi Ryan, went down a rabbit hole on brokers leaving a big firm for one built on investors and rentals, and your zillow bio had you opening the shop with a partner. That's the kind of call i'd love to learn from.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "13e63c47-905a-4e3e-afb9-156926cad0ee",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "10814 W Saratoga Cir",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-22"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: 10814 W Saratoga Cir\n\nHi Kelly,\n\n10814 W Saratoga Cir is up for rent over in Sun City.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 10814 W Saratoga Cir\n\nHi Kelly,\n\n10814 W Saratoga Cir is up for rent over in Sun City.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "d9f70ee6-ae91-452a-87bb-03a5db219ca7",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "346 Union Street #7",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-22"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: 346 Union Street #7\n\nHi Kevin,\n\n346 Union Street #7 is a Rockland studio up for rent.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 346 Union Street #7\n\nHi Kevin,\n\n346 Union Street #7 is a Rockland studio up for rent.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "1853f619-f6b9-42ae-974e-c5ea7f184a02",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "25 E Pearl St",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-22"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 25 E Pearl St\n\nHi Joni,\n\n25 E Pearl St is for rent in Toledo's North End.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 25 E Pearl St\n\nHi Joni,\n\n25 E Pearl St is for rent in Toledo's North End.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "3081efa1-7b96-4895-b59f-ddf6c70f2773",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "8821 Stone Ave N #C",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-22"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 8821 Stone Ave N #C\n\nHi Cyrus,\n\nOut in Seattle, 8821 Stone Ave N #C is up for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 8821 Stone Ave N #C\n\nHi Cyrus,\n\nOut in Seattle, 8821 Stone Ave N #C is up for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "3d273abe-cf2d-4250-854c-8abf4f464dd6",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "332 NE Carmen Pl",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-22"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 332 NE Carmen Pl\n\nHi Chris,\n\n332 NE Carmen Pl, Adair Village, is up for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 332 NE Carmen Pl\n\nHi Chris,\n\n332 NE Carmen Pl, Adair Village, is up for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "0d3accb4-f41f-46b6-9320-6b3987ad165c",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "346 Union Street #7",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-22"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 346 Union Street #7\n\nHi Bill,\n\nThe Rice Building's 346 Union Street #7 is up for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 346 Union Street #7\n\nHi Bill,\n\nThe Rice Building's 346 Union Street #7 is up for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "b14c2363-07f7-4095-8d3f-c2f3e9e11861",
+     "campaign_id": "4091652",
+     "campaign_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L3/Head/11-250/guest-invite\n\nSubject: one of my first podcast guests?\n\nHi Stacy, i was googling how new york co-op transfers get vetted and a marquis who's who profile had you coming out of foreclosure work, estate transfers included. Would love to have you unpack that path on my podcast.\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    },
+    {
+     "record_id": "311558b3-7bca-4b2d-a8e4-4a44ae3e1383",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "8040 16th Ave NE",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-22"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 8040 16th Ave NE\n\nHi Christy,\n\n8040 16th Ave NE is at $3,200, down from $3,650.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.\n\nVariant B\nSubject: 8040 16th Ave NE\n\nHi Christy,\n\n8040 16th Ave NE is at $3,200, down from $3,650.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
+    }
+   ]
+  }
+ }
+}
