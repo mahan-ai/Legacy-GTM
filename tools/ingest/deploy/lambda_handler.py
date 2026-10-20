@@ -40,6 +40,13 @@ from ingest import jev
 from ingest import dev_fixtures
 from ingest.pipeline import run_pipeline
 
+# Code failures -> Better Stack (2026-10-19). observe.py sits at the zip root;
+# a local import of this file finds it under tools/.
+try:
+    import observe
+except ImportError:
+    from tools import observe
+
 BUCKET = os.environ["INGEST_BUCKET"]
 PASSWORD = os.environ["APP_PASSWORD"]
 # Separate from APP_PASSWORD on purpose: a webhook URL is pasted into
@@ -336,6 +343,7 @@ def run_job(job: str, apply: bool, filename: str) -> None:
                          "seconds": round(time.time() - started),
                          "error": str(e)[:500],
                          "trace": traceback.format_exc()[-2000:]})
+        observe.report(e, tool="gtm-ingest.job", job=job, filename=filename)
     finally:
         if os.path.exists(local):
             os.remove(local)
@@ -386,6 +394,7 @@ def run_dispatch_job(job: str, kind: str, routing: dict, apply: bool) -> None:
                          "seconds": round(time.time() - started),
                          "error": str(e)[:500],
                          "trace": traceback.format_exc()[-2000:]})
+        observe.report(e, tool="gtm-ingest.dispatch", job=job, kind=kind, applied=apply)
 
 
 # ───────────────────────────────────────────────────────────────── http mode
@@ -500,6 +509,7 @@ def http(event: dict) -> dict:
             # silent: one short #alerts line (lead, campaign, short reason;
             # never the reply or a key). Other events stay log-only.
             alerted = events_mod.alert_ingest_failure(source, payload, e)
+            observe.report(e, tool="gtm-ingest.webhook", source=source)
             return reply(200, {"ok": False, "error": str(e)[:300], "failure_alerted": alerted})
         if DEV_FIXTURES:
             result["dev_fixture_writes"] = crm.writes
@@ -627,7 +637,11 @@ def run_inbox_check(apply: bool) -> dict:
 
 def handler(event: dict, context) -> dict | None:
     if event.get("kind") == "inbox_check" and "requestContext" not in event:
-        return run_inbox_check(bool(event.get("apply", True)))
+        try:
+            return run_inbox_check(bool(event.get("apply", True)))
+        except Exception as e:
+            observe.report(e, tool="gtm-ingest.inbox_check")
+            raise
     # Async self-invocation carries a bare {"job": ...}; the Function URL always
     # carries requestContext. That's the discriminator.
     if "job" in event and "requestContext" not in event:

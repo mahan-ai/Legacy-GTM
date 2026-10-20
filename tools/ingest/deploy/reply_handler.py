@@ -48,6 +48,13 @@ from botocore.exceptions import ClientError
 
 from ingest import reply_agent
 
+# Code failures -> Better Stack (2026-10-19). observe.py sits at the zip root;
+# a local import of this file finds it under tools/.
+try:
+    import observe
+except ImportError:
+    from tools import observe
+
 BUCKET = os.environ.get("INGEST_BUCKET", "")
 s3 = boto3.client("s3")
 
@@ -250,6 +257,7 @@ def handler(event: dict, context) -> dict:
         print(f"reply agent: {(event or {}).get('kind')!r} crashed ({type(e).__name__})")
         if guard is not None:
             guard.crashed(e)
+        observe.report(e, tool="gtm-reply-agent", kind=(event or {}).get("kind"))
         return {"ok": False, "action": "crashed", "error": type(e).__name__}
     finally:
         if guard is not None:

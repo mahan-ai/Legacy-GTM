@@ -11,3 +11,12 @@ the ledger and exits 1.
 
 Shared implementation: `tools/ingest/ledger.py`, `tools/ingest/report.py`.
 Source: `context/process/e2e-tests.md`.
+
+## Code failures go to Better Stack (2026-10-19)
+
+`tools/observe.py` (stdlib only) sends code failures to Better Stack's error
+tracker, app `gtm-python`; `BETTERSTACK_DSN_PY` in `.env`, no-op without it.
+CLI mains end `sys.exit(observe.run(main, tool=...))`; the Lambdas call
+`observe.report(e, ...)` in their catch blocks. For a silent failure (nothing
+threw, the result is wrong) call `observe.problem("fixed message", **ctx)`.
+Read errors through the `betterstack` MCP.

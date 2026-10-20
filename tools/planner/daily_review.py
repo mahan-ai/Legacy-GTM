@@ -1407,4 +1407,5 @@ def main(argv=None, *, opener=None) -> int:
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    from tools import observe  # code failures -> Better Stack (2026-10-19)
+    sys.exit(observe.run(main, tool='planner.daily_review'))

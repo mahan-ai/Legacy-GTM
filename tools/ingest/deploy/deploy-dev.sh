@@ -123,7 +123,7 @@ aws iam put-role-policy --role-name "$ROLE" --policy-name gtm-dev-inline \
 # ── package: one zip, both handlers, the context pack ────────────────────────
 BUILD="$WORK/build"; mkdir -p "$BUILD/reply_context"
 cp -R tools/ingest "$BUILD/ingest"
-cp tools/ingest/deploy/lambda_handler.py tools/ingest/deploy/reply_handler.py "$BUILD/"
+cp tools/ingest/deploy/lambda_handler.py tools/ingest/deploy/reply_handler.py tools/observe.py "$BUILD/"
 # The people finder's Apify client + LinkedIn source (the referral title lookup).
 mkdir -p "$BUILD/finder" && cp tools/finder/__init__.py tools/finder/apify.py tools/finder/budget.py \
   tools/finder/models.py tools/finder/pulls.py tools/finder/config.json "$BUILD/finder/"
@@ -181,7 +181,7 @@ GSHEETS_CLIENT_FILE="$GSHEETS_CLIENT_FILE" \
 GSHEETS_TOKEN_FILE="$GSHEETS_TOKEN_FILE" \
 python3 -c '
 import json, os, sys
-keys = ["INGEST_BUCKET", "APP_PASSWORD", "OPENROUTER_API_KEY", "OPENROUTER_MODEL",
+keys = ["BETTERSTACK_DSN_PY", "INGEST_BUCKET", "APP_PASSWORD", "OPENROUTER_API_KEY", "OPENROUTER_MODEL",
         "WEBHOOK_SECRET", "SMARTLEAD_API_KEY", "SMARTLEAD_WEBHOOK_SECRET", "SLACK_BOT_TOKEN",
         "SLACK_ALERTS_CHANNEL", "TYPESAFE_API_KEY", "SENDING_PROVIDER", "REPLY_AGENT_FUNCTION",
         "REPLY_STATE_PREFIX", "WEBHOOK_SEEN_PREFIX", "DEV_FIXTURES", "REPLY_AUTOSEND",

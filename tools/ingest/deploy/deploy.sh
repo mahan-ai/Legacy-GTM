@@ -131,7 +131,7 @@ BUILD=$(mktemp -d)
 # The zip keeps the package named `ingest` at its root, so lambda_handler's
 # imports don't depend on where the tool lives in the repo.
 cp -R tools/ingest "$BUILD/ingest"
-cp tools/ingest/deploy/lambda_handler.py tools/ingest/deploy/reply_handler.py "$BUILD/"
+cp tools/ingest/deploy/lambda_handler.py tools/ingest/deploy/reply_handler.py tools/observe.py "$BUILD/"
 # The people finder's Apify client + LinkedIn source (the referral title
 # lookup), as a top-level `finder` package beside `ingest`: code + config only.
 mkdir -p "$BUILD/finder" && cp tools/finder/__init__.py tools/finder/apify.py tools/finder/budget.py \
@@ -187,7 +187,7 @@ INBOXKIT_API_KEY="${INBOXKIT_API_KEY:-}" \
 INBOX_CHECK_PREFIX="inbox-check/" \
 python3 -c '
 import json, os, sys
-keys = ["INGEST_BUCKET", "APP_PASSWORD", "ATTIO_API_KEY", "OPENROUTER_API_KEY",
+keys = ["BETTERSTACK_DSN_PY", "INGEST_BUCKET", "APP_PASSWORD", "ATTIO_API_KEY", "OPENROUTER_API_KEY",
         "OPENROUTER_MODEL", "INSTANTLY_API_KEY", "WEBHOOK_SECRET",
         "SMARTLEAD_API_KEY", "SMARTLEAD_WEBHOOK_SECRET", "SLACK_WEBHOOK_URL",
         "SLACK_BOT_TOKEN", "SLACK_ALERTS_CHANNEL", "TYPESAFE_API_KEY", "SENDING_PROVIDER",
@@ -258,7 +258,7 @@ if [ "$FAST_REPLY" = on ]; then
   GSHEETS_TOKEN_FILE="$HOME/.config/gcp/crm-bot-token.json" \
   python3 -c '
 import json, os, sys
-keys = ["INGEST_BUCKET", "ATTIO_API_KEY", "SMARTLEAD_API_KEY", "OPENROUTER_API_KEY",
+keys = ["BETTERSTACK_DSN_PY", "INGEST_BUCKET", "ATTIO_API_KEY", "SMARTLEAD_API_KEY", "OPENROUTER_API_KEY",
         "SLACK_BOT_TOKEN", "SLACK_ALERTS_CHANNEL", "REPLY_STATE_PREFIX", "REPLY_AUTOSEND",
         "REPLY_SEND_DELAY_SECONDS", "REPLY_MAX_AUTO_SENDS", "REPLY_AGENT_MODEL",
         "REPLY_SHEET_ID", "REPLY_SHEET_TAB", "REFERRAL_CAMPAIGNS_JSON", "REFERRAL_FIELD_FORMAT",
