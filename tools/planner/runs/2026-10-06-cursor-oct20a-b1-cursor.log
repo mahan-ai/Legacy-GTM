@@ -324,3 +324,19 @@ TASK identify: 3 prompt file(s)
   tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/identify-03.md
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run hooks-write   [2026-10-20T09:42:49Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-20T09:42:52Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research ingest identify /workspace/tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/responses/identify-01.json /workspace/tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/responses/identify-02.json /workspace/tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/responses/identify-03.json --run 2026-10-20-cursor-oct20a-b1-hooks   [2026-10-20T09:42:52Z]
+identify  arrived 15  passed 14  stopped 1  BALANCED
+tier  arrived 14  passed 14  stopped 0  BALANCED
+-- identify stopped, by reason --
+  identify:no_match  (1)  97b22263-35ae-4793-9ea1-3d382b472912
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare write --run 2026-10-20-cursor-oct20a-b1-hooks   [2026-10-20T09:42:53Z]
+/workspace/tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/write-01.md
+/workspace/tools/research/runs/2026-10-20-cursor-oct20a-b1-hooks/prompts/write-02.md
+exa: $0.22 total, $0.015/person (target $0.20), not adapted
+[exit 0]
