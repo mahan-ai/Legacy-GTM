@@ -1,0 +1,410 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-20-cursor-oct20a-b1-find-rentseattle-com",
+ "label": "cursor-oct20a-b1-find-rentseattle-com",
+ "started": "2026-10-20T09:02:01Z",
+ "ended": "2026-10-20T09:03:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.307
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.525
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:rentseattle.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 63.194
+  },
+  {
+   "name": "extract",
+   "arrived": 20,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "xr:rentseattle.com:4",
+     "reason": "extract:duplicate",
+     "detail": "Cyrus Rojas / LEASING AGENT"
+    },
+    {
+     "id": "xr:rentseattle.com:19",
+     "reason": "extract:duplicate",
+     "detail": "Judith Arguello / PROPERTY MANAGEMENT ASSISTANT"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.189
+  },
+  {
+   "name": "label",
+   "arrived": 42,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:rentseattle.com:ACwAAAmPQLUBIq4e_lpflONyfmCSKiB56eh1sR8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAABJzXEBVRB3yhvyjjnwloIf6T2KOkMSX-g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAB9eoLQBvOyYrYNzXuAQ5RzbZSdmDdmjhmc",
+     "reason": "label:title_noise",
+     "detail": "Head of Owner Onboarding - Executive Assistant"
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAGPPcb4BcErnAQkduFqTJ2NyDZsRksKT4Vc",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager | Full-Scope Property Operations"
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAAg_RlEBIobezf0hlBP4cQnQTrNu7-YReR0",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAD-2mTYBbpWwdDzjMX721o672A7Mzgeopb0",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAAEvgI8BQVLlBojaVN0LGCjRlnb8NM9i_Lg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAAJ4D88BelUs0jen9bxKDz9xT5wzLGSPKjs",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "web:rentseattle.com:adam-clever",
+     "reason": "label:not_target",
+     "detail": "MAINTENANCE TECHNICIAN"
+    },
+    {
+     "id": "web:rentseattle.com:judith-arguello",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGEMENT ASSISTANT"
+    },
+    {
+     "id": "web:rentseattle.com:shai-bechayda",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGEMENT ASSISTANT"
+    },
+    {
+     "id": "web:rentseattle.com:martin-guzman",
+     "reason": "label:not_target",
+     "detail": "VACANT UNIT COORDINATOR"
+    },
+    {
+     "id": "web:rentseattle.com:travis-perkins",
+     "reason": "label:not_target",
+     "detail": "LEAD MAINTENANCE TECHNICIAN"
+    },
+    {
+     "id": "web:rentseattle.com:shannah-babauta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentseattle.com:jesenia-mendoza",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentseattle.com:meghan-weinberg",
+     "reason": "label:not_target",
+     "detail": "SR. PROPERTY MANAGER"
+    },
+    {
+     "id": "web:rentseattle.com:heidi-bardue",
+     "reason": "label:not_target",
+     "detail": "SR. PROPERTY MANAGER"
+    },
+    {
+     "id": "web:rentseattle.com:rick-lehman",
+     "reason": "label:not_target",
+     "detail": "ASSISTANT PROPERTY MANAGER"
+    },
+    {
+     "id": "web:rentseattle.com:liv-mccoy",
+     "reason": "label:not_target",
+     "detail": "ASSISTANT PROPERTY MANAGER"
+    },
+    {
+     "id": "web:rentseattle.com:grace-castellanos",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGEMENT ASSISTANT"
+    },
+    {
+     "id": "web:rentseattle.com:victoria-ormsby",
+     "reason": "label:not_target",
+     "detail": "SR. PROPERTY MANAGER"
+    },
+    {
+     "id": "web:rentseattle.com:taylor-donnelly",
+     "reason": "label:not_target",
+     "detail": "MAINTENANCE TECHNICIAN"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentseattle.com:ACwAAAGw1UQB-b-xDu3OKvA3GuePvatzj9gx318",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAABJzXEBVRB3yhvyjjnwloIf6T2KOkMSX-g",
+     "reason": "label:company_mismatch",
+     "detail": "IAGL Inc."
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAADBplMBe7GvV9rBvI5chQkKlwWr6bKpVuY",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAAVTN9QBBSzKD1MIE3W7GFqxbmLCml4t6fM",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAAEvgI8BQVLlBojaVN0LGCjRlnb8NM9i_Lg",
+     "reason": "label:company_mismatch",
+     "detail": "Real Property Solutions Associates, INC."
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAAmHKDoBaAYaiuRgnWOWfyK4tV3B5Wzus5U",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAAGHJPABYN81BXt-qfPCQ4WOAB5gxhVhDB4",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 35.849
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "li:rentseattle.com:ACwAABj9eccBMurtlrQXH0AfxSzUY1hqY4i1EXs",
+     "reason": "merge:duplicate",
+     "detail": "li:rentseattle.com:ACwAAADBplMBe7GvV9rBvI5chQkKlwWr6bKpVuY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rentseattle.com:ACwAABj9eccBMurtlrQXH0AfxSzUY1hqY4i1EXs",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:rentseattle.com:ACwAAADBplMBe7GvV9rBvI5chQkKlwWr6bKpVuY"
+    },
+    {
+     "id": "li:rentseattle.com:ACwAAADBplMBe7GvV9rBvI5chQkKlwWr6bKpVuY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAADBplMBe7GvV9rBvI5chQkKlwWr6bKpVuY -> https://www.linkedin.com/in/jay-young-4173004"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.08,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001492,
+  "total_usd": 0.0815,
+  "accounts_searched": 1,
+  "people": 19,
+  "usd_per_account": 0.0815,
+  "usd_per_person": 0.0043
+ },
+ "timings": {
+  "total_seconds": 115.065,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.307,
+   "linkedin": 15.525,
+   "website": 63.194,
+   "extract": 0.189,
+   "label": 35.849,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-rentseattle-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-rentseattle-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-20",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0815,
+   "by_kind": {
+    "persona_profile": 0.08,
+    "llm_extract": 0.001,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000536,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rentseattle.com",
+    "record_id": "e345d514-f609-411a-a671-9c9667ca5fd8",
+    "identity": {
+     "attio_name": "Real Property Associates",
+     "site_name": "Real Property Associates",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/real-property-associates",
+     "linkedin": "https://www.linkedin.com/company/real-property-associates",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'rentseattle'; the site's json_ld carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 24
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rentseattle.com/about",
+     "https://www.rentseattle.com/about/staff"
+    ],
+    "people_found": 19,
+    "people_banked": 19,
+    "by_persona": {
+     "C-suite": 9,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 19,
+   "banked": 19,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 9,
+   "Head of operations": 1,
+   "Leasing manager": 2,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 15,
+   "website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-rentseattle-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

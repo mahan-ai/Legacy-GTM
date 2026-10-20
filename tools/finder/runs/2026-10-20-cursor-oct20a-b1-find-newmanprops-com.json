@@ -1,0 +1,356 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-20-cursor-oct20a-b1-find-newmanprops-com",
+ "label": "cursor-oct20a-b1-find-newmanprops-com",
+ "started": "2026-10-20T09:02:01Z",
+ "ended": "2026-10-20T09:03:21Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.161
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.917
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:newmanprops.com",
+     "reason": "website:redirected",
+     "detail": "newmanpropertiesonline.com"
+    }
+   ],
+   "seconds": 31.794
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.05
+  },
+  {
+   "name": "label",
+   "arrived": 27,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:newmanprops.com:ACwAACx6Zq8BARLp9O157KvOspJP1g0B3h9gIfQ",
+     "reason": "label:not_target",
+     "detail": "Senior Administrator & Leasing Coordinator"
+    },
+    {
+     "id": "li:newmanprops.com:ACwAAAK00-kBq_N7X9305o_BktNpOEjIYJAtZA8",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:newmanprops.com:ACwAADNNclwBxazPN02M92qN0XZfzuvKhFQD6mU",
+     "reason": "label:not_target",
+     "detail": "Property Manager/Commercial Investments/Leasing"
+    },
+    {
+     "id": "li:newmanprops.com:ACwAADREKV8B8n_yD4ANtB50BRQ0e2s33KjF3oc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:newmanprops.com:ACwAAAF5UrUBx6TGp0lsHy0zvetjYZyNI01EOLQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmanprops.com:andy-heley",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management & Asset Management"
+    },
+    {
+     "id": "web:newmanprops.com:alex-bardin",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions, Dispositions, & Financing"
+    },
+    {
+     "id": "web:newmanprops.com:mariana-salerno",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:newmanprops.com:jerry-mcdermott",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:newmanprops.com:amanda-allison",
+     "reason": "label:not_target",
+     "detail": "Office Manager & Senior Administrator"
+    },
+    {
+     "id": "web:newmanprops.com:bill-cordts",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Accounts Receivable"
+    },
+    {
+     "id": "web:newmanprops.com:kaitlin-silva",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Insurance Coordinator"
+    },
+    {
+     "id": "web:newmanprops.com:sara-sicilian",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmanprops.com:amy-rivard",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager & Accounts Payable"
+    },
+    {
+     "id": "web:newmanprops.com:jonathan-chaves",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:newmanprops.com:alexandra-daly",
+     "reason": "label:not_target",
+     "detail": "Administrative & Management Assistant"
+    },
+    {
+     "id": "web:newmanprops.com:aiden-newman",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Leasing"
+    },
+    {
+     "id": "web:newmanprops.com:cesar-salinas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmanprops.com:andrew-diamond",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:newmanprops.com:zachary-newman",
+     "reason": "label:not_target",
+     "detail": "Marketing Assistant & Commercial Investments"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:newmanprops.com:ACwAAAEWlEABeLPyuXwOTwK77h6hOKNhTwC1mYY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:newmanprops.com:ACwAADREKV8B8n_yD4ANtB50BRQ0e2s33KjF3oc",
+     "reason": "label:company_mismatch",
+     "detail": "Twenty 2 Logistics LLC"
+    }
+   ],
+   "seconds": 35.052
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:newmanprops.com:matthew-newman",
+     "reason": "merge:duplicate",
+     "detail": "li:newmanprops.com:ACwAAAF8ZjcB1MfqQ9TuEOlBqpCAZNXfbNvrydQ"
+    },
+    {
+     "id": "web:newmanprops.com:kevin-leech",
+     "reason": "merge:duplicate",
+     "detail": "li:newmanprops.com:ACwAADjqlokBHOyTSu32evf7VYTR8zOxQfiF7h8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001143,
+  "total_usd": 0.0436,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0436,
+  "usd_per_person": 0.0087
+ },
+ "timings": {
+  "total_seconds": 77.974,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.161,
+   "linkedin": 10.917,
+   "website": 31.794,
+   "extract": 0.05,
+   "label": 35.052,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-newmanprops-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-newmanprops-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-20",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0436,
+   "by_kind": {
+    "persona_profile": 0.0425,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000508,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "newmanprops.com",
+    "record_id": "e136b227-c8aa-481a-8857-0acfe943c5a6",
+    "identity": {
+     "attio_name": "Newman Properties",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/newmanproperties",
+     "linkedin": "https://www.linkedin.com/company/newmanproperties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.newmanpropertiesonline.com/our-team"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 1,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-newmanprops-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

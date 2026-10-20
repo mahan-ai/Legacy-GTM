@@ -1,0 +1,305 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-20-cursor-oct20a-b1-find-blankfamilycommunities-com",
+ "label": "cursor-oct20a-b1-find-blankfamilycommunities-com",
+ "started": "2026-10-20T09:02:01Z",
+ "ended": "2026-10-20T09:03:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.927
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.499
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:blankfamilycommunities.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 37.183
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.043
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:blankfamilycommunities.com:ACwAAA1kwxYB9SQlIy0PIwPZwcCu4Ny124uvPCk",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "li:blankfamilycommunities.com:ACwAAArptWsBTAYEBRoSAiXoJyTyLb-BEkyirxA",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:blankfamilycommunities.com:ACwAAAFGwNoBXvhgbY7bjfS4yEvdcn0qWocYq_M",
+     "reason": "label:not_target",
+     "detail": "Regional Manager - Portfolio Operations"
+    },
+    {
+     "id": "web:blankfamilycommunities.com:ron-blank",
+     "reason": "label:board_or_advisor",
+     "detail": "Special Advisor"
+    },
+    {
+     "id": "web:blankfamilycommunities.com:ashley-judd",
+     "reason": "label:not_target",
+     "detail": "Director of Training and Development"
+    },
+    {
+     "id": "web:blankfamilycommunities.com:shannon-marshall",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "web:blankfamilycommunities.com:laura-daprile",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:blankfamilycommunities.com:marie-lemoine",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:blankfamilycommunities.com:jeff-marx",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:blankfamilycommunities.com:ACwAAA6TtE0BkXQ7j45jpwoqi8gVJuoWITEFTkA",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:blankfamilycommunities.com:cameron-nelson",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 19.285
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:blankfamilycommunities.com:cameron-nelson",
+     "reason": "merge:duplicate",
+     "detail": "li:blankfamilycommunities.com:ACwAAA6TtE0BkXQ7j45jpwoqi8gVJuoWITEFTkA"
+    },
+    {
+     "id": "web:blankfamilycommunities.com:david-blank",
+     "reason": "merge:duplicate",
+     "detail": "li:blankfamilycommunities.com:ACwAABUqIzABZI3ioyLWuBMj_1RI-X_8F4mx3DI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:blankfamilycommunities.com:ACwAABUqIzABZI3ioyLWuBMj_1RI-X_8F4mx3DI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABUqIzABZI3ioyLWuBMj_1RI-X_8F4mx3DI -> https://www.linkedin.com/in/david-blank-a68abb9a"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000788,
+  "total_usd": 0.0383,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0383,
+  "usd_per_person": 0.0077
+ },
+ "timings": {
+  "total_seconds": 72.937,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.927,
+   "linkedin": 15.499,
+   "website": 37.183,
+   "extract": 0.043,
+   "label": 19.285,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-blankfamilycommunities-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-blankfamilycommunities-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-20",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0383,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000243,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "blankfamilycommunities.com",
+    "record_id": "a6c4a321-2eed-411d-b0e5-919145cd5cbe",
+    "identity": {
+     "attio_name": "Blank Family Communities",
+     "site_name": "Blank Family Communities",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/blank-family-communities",
+     "linkedin": "https://www.linkedin.com/company/blank-family-communities",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://blankfamilycommunities.com/about-us"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 1,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-blankfamilycommunities-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

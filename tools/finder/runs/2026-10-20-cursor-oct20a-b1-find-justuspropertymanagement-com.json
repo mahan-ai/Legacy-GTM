@@ -1,0 +1,241 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-20-cursor-oct20a-b1-find-justuspropertymanagement-com",
+ "label": "cursor-oct20a-b1-find-justuspropertymanagement-com",
+ "started": "2026-10-20T09:02:01Z",
+ "ended": "2026-10-20T09:02:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.34
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.49
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.469
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:justuspropertymanagement.com:ACwAAAWaeYwBxWT8E16PXgAHTmpOXnt7DTueYns",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:justuspropertymanagement.com:mitch-walters",
+     "reason": "merge:duplicate",
+     "detail": "li:justuspropertymanagement.com:ACwAABLkSfYBZGWLheeaJZCzrSkpD_rz3a8_tGY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:justuspropertymanagement.com:ACwAABLkSfYBZGWLheeaJZCzrSkpD_rz3a8_tGY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABLkSfYBZGWLheeaJZCzrSkpD_rz3a8_tGY -> https://www.linkedin.com/in/mitch-walters-89a1908a"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000255,
+  "total_usd": 0.0303,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0303,
+  "usd_per_person": 0.0101
+ },
+ "timings": {
+  "total_seconds": 33.304,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.34,
+   "linkedin": 15.49,
+   "website": 17.469,
+   "extract": 0.002,
+   "label": 0.003,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-justuspropertymanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-justuspropertymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-20",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0303,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "llm_extract": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "justuspropertymanagement.com",
+    "record_id": "f8730712-256a-46b1-a1cf-8493b53ee54d",
+    "identity": {
+     "attio_name": "Justus Property Management",
+     "site_name": "Justus Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/justus-property-management-inc",
+     "linkedin": "https://www.linkedin.com/company/justus-property-management-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://justuspropertymanagement.com/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-justuspropertymanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

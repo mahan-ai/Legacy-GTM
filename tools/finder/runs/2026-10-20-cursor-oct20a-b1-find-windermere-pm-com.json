@@ -1,0 +1,280 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-20-cursor-oct20a-b1-find-windermere-pm-com",
+ "label": "cursor-oct20a-b1-find-windermere-pm-com",
+ "started": "2026-10-20T09:02:01Z",
+ "ended": "2026-10-20T09:02:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.482
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.443
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:windermere-pm.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 30.942
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:windermere-pm.com:ACwAABOjFRgBPCg4Xufyq7-KC8dlI_F9RdHEbw8",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:windermere-pm.com:ACwAAAdX_QMBws1cR2956RuPLOFHMGQmoY0Qyz0",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:windermere-pm.com:ACwAAAitXo8BA85NAEoqRNHpUYchI1KX-hikGpI",
+     "reason": "label:company_mismatch",
+     "detail": "Windermere Property Management/JMW Group"
+    },
+    {
+     "id": "li:windermere-pm.com:ACwAAAitXo8BA85NAEoqRNHpUYchI1KX-hikGpI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:windermere-pm.com:ACwAAAe4xhcBGO1sqjdFRJiCo17kpIIbijC3nEk",
+     "reason": "label:company_mismatch",
+     "detail": "JMW Group Inc."
+    },
+    {
+     "id": "li:windermere-pm.com:ACwAAAe4xhcBGO1sqjdFRJiCo17kpIIbijC3nEk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:windermere-pm.com:ACwAAAEzoqcBGqJ5Z5TkFYDrzX7QA_t00mhYQQ8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:windermere-pm.com:ACwAAABUIMoBxd3UbSNQ-RJ5UGfw9pXIqcXvxEc",
+     "reason": "label:company_mismatch",
+     "detail": "Windermere Property Management / JMW"
+    },
+    {
+     "id": "li:windermere-pm.com:ACwAAABUIMoBxd3UbSNQ-RJ5UGfw9pXIqcXvxEc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.532
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:windermere-pm.com:ACwAAAitXo8BA85NAEoqRNHpUYchI1KX-hikGpI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAitXo8BA85NAEoqRNHpUYchI1KX-hikGpI -> https://www.linkedin.com/in/ann-lopez-5a790740"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000461,
+  "total_usd": 0.0405,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0405,
+  "usd_per_person": 0.0067
+ },
+ "timings": {
+  "total_seconds": 54.399,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.482,
+   "linkedin": 15.443,
+   "website": 30.942,
+   "extract": 0.0,
+   "label": 7.532,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-windermere-pm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-windermere-pm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-20",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0405,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000128,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "windermere-pm.com",
+    "record_id": "b7da3e58-832c-4610-a8ef-244e0514d596",
+    "identity": {
+     "attio_name": "Jmw Group | Windermere Property Management",
+     "site_name": "JMW Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/windermere-property-management-jmw",
+     "linkedin": "https://www.linkedin.com/company/windermere-property-management-jmw",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-windermere-pm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

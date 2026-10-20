@@ -1,0 +1,326 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-20-cursor-oct20a-b1-find-ultimateproperties-com",
+ "label": "cursor-oct20a-b1-find-ultimateproperties-com",
+ "started": "2026-10-20T09:02:01Z",
+ "ended": "2026-10-20T09:03:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.59
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.57
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:ultimateproperties.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 37.081
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.088
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:ultimateproperties.com:ACwAAC3sDIQBD3xLbukcn2bG3ia70xht0LvNBR8",
+     "reason": "label:not_target",
+     "detail": "Sales Associate"
+    },
+    {
+     "id": "li:ultimateproperties.com:ACwAABRrBIoBPP6j1WIE6J_OW-1EBy9PBtlcGgg",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:ultimateproperties.com:ACwAAAaCgnMBKz-UUfV7vH9RxhQKQu_pRERrzHk",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:ultimateproperties.com:william-faaumu",
+     "reason": "label:not_target",
+     "detail": "Accounting Controller"
+    },
+    {
+     "id": "web:ultimateproperties.com:lacey-gunnell",
+     "reason": "label:title_noise",
+     "detail": "Property Sales & Executive Assistant"
+    },
+    {
+     "id": "web:ultimateproperties.com:allie-desrochers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ultimateproperties.com:vanessa-garcia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ultimateproperties.com:jay-mathews",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ultimateproperties.com:jeremy-barrett",
+     "reason": "label:not_target",
+     "detail": "Inspector"
+    },
+    {
+     "id": "web:ultimateproperties.com:charles-mathews",
+     "reason": "label:not_target",
+     "detail": "Inspector"
+    },
+    {
+     "id": "web:ultimateproperties.com:monique-odogui",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ultimateproperties.com:debra-kennedy",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "web:ultimateproperties.com:nicole-loveless",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    }
+   ],
+   "flags": [],
+   "seconds": 9.013
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:ultimateproperties.com:mike-rasmussen",
+     "reason": "merge:duplicate",
+     "detail": "li:ultimateproperties.com:ACwAAGf-dEkBV3ivmiukazxNrE1FcOOIsjZAjh4"
+    },
+    {
+     "id": "web:ultimateproperties.com:mike-reid",
+     "reason": "merge:duplicate",
+     "detail": "li:ultimateproperties.com:ACwAAATZShYBjZGjw5AxAJecRQpa_7gJwu60DPc"
+    },
+    {
+     "id": "web:ultimateproperties.com:ryan-reid",
+     "reason": "merge:duplicate",
+     "detail": "li:ultimateproperties.com:ACwAAAogiyMBdeQsEMeM6KEHqD5lL4WKR3I-HkA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ultimateproperties.com:ACwAAGf-dEkBV3ivmiukazxNrE1FcOOIsjZAjh4",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of operations"
+    },
+    {
+     "id": "li:ultimateproperties.com:ACwAAATZShYBjZGjw5AxAJecRQpa_7gJwu60DPc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAATZShYBjZGjw5AxAJecRQpa_7gJwu60DPc -> https://www.linkedin.com/in/mike-reid-0722b123"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000741,
+  "total_usd": 0.0407,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0407,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 62.342,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.59,
+   "linkedin": 15.57,
+   "website": 37.081,
+   "extract": 0.088,
+   "label": 9.013,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-ultimateproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-ultimateproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-20",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0407,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000131,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ultimateproperties.com",
+    "record_id": "8e134dfc-bfe9-4b4b-92e5-70a73c28d43e",
+    "identity": {
+     "attio_name": "Ultimate Properties, Inc.",
+     "site_name": "Ultimate Properties",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ultimate-properties-inc-",
+     "linkedin": "https://www.linkedin.com/company/ultimate-properties-inc-",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.ultimateproperties.com/about"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing manager": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing manager": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 2,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-ultimateproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

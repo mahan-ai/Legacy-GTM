@@ -1,0 +1,414 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-20-cursor-oct20a-b1-find-mapleleafmgt-com",
+ "label": "cursor-oct20a-b1-find-mapleleafmgt-com",
+ "started": "2026-10-20T09:02:01Z",
+ "ended": "2026-10-20T09:03:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.152
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.625
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 52.212
+  },
+  {
+   "name": "extract",
+   "arrived": 24,
+   "passed": 23,
+   "stopped": [
+    {
+     "id": "xr:mapleleafmgt.com:23",
+     "reason": "extract:incomplete_name",
+     "detail": "Boo / Chief Pawsitivity Officer"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.052
+  },
+  {
+   "name": "label",
+   "arrived": 37,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:mapleleafmgt.com:ACwAAAF0zCABJDNcFu0rkkwUZkAi0zJ3TluhdlU",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager \u2014 Portfolio Operations Lead"
+    },
+    {
+     "id": "li:mapleleafmgt.com:ACwAAA3VkVABzM4eTauzFO1j2mEFqYPc1wYdEK0",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development"
+    },
+    {
+     "id": "li:mapleleafmgt.com:ACwAAET0exMBRlvFS_0pIOEih5nbspofQvvVaLs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:mapleleafmgt.com:ACwAAChtM5ABXT44qQAwCthCM5e1c6fDvalAkIw",
+     "reason": "label:title_noise",
+     "detail": "Operations Administrative Assistant"
+    },
+    {
+     "id": "li:mapleleafmgt.com:ACwAAAvIiGYBSSZoDo6jj_4hznLUNlLJh6Sw6_M",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:mapleleafmgt.com:ACwAAADnLNoBoAL27L98Y-pzOZhzLVqX_HFQ3kA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:michelle-bannister",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:cheryl-bortz",
+     "reason": "label:not_target",
+     "detail": "Business Development Director"
+    },
+    {
+     "id": "web:mapleleafmgt.com:brian-smith",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance and Marketing"
+    },
+    {
+     "id": "web:mapleleafmgt.com:briget-spear",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:lee-nichols",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:tawnyel-gibbons",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:bruce-meratinia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:melissa-walsh",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:dietrich-kiemle",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:tina-christensen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:heather-salazar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:becky-leine",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:coco-quinlan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:jen-webster",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:tristen-mickelson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:cynthia-hardin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:jason-rodin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:katie-mandell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:jenna-hill",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:ashley-moriarty",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:mapleleafmgt.com:cathy-lembo",
+     "reason": "label:not_target",
+     "detail": "Office Support/Accounting"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mapleleafmgt.com:ACwAACgbofEBN9Vga5331eRhxASuFeul_JXfOcI",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:mapleleafmgt.com:ACwAADhuaZ8BLUMnAdW6LM2ra5mpt9VFXhUaBg4",
+     "reason": "label:company_mismatch",
+     "detail": "Maple Leaf Property Manager"
+    },
+    {
+     "id": "li:mapleleafmgt.com:ACwAADhuaZ8BLUMnAdW6LM2ra5mpt9VFXhUaBg4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:mapleleafmgt.com:ACwAAC1fIJ0Bn0L_ye6SZ-OwuzUIF9TAIoBvaiY",
+     "reason": "label:company_mismatch",
+     "detail": "Maple Leaf Management"
+    },
+    {
+     "id": "li:mapleleafmgt.com:ACwAAC1fIJ0Bn0L_ye6SZ-OwuzUIF9TAIoBvaiY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:mapleleafmgt.com:morgan-rodin",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 31.218
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:mapleleafmgt.com:morgan-rodin",
+     "reason": "merge:duplicate",
+     "detail": "li:mapleleafmgt.com:ACwAABoFBJsBrCoZmV6Z1yITWdvjvBGQgNpO2vY"
+    },
+    {
+     "id": "web:mapleleafmgt.com:kit-macpherson",
+     "reason": "merge:duplicate",
+     "detail": "li:mapleleafmgt.com:ACwAAAYKgP8B3hdfzEy2Q1DVW8c9R-Y655g9PT0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:mapleleafmgt.com:ACwAAAYKgP8B3hdfzEy2Q1DVW8c9R-Y655g9PT0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAYKgP8B3hdfzEy2Q1DVW8c9R-Y655g9PT0 -> https://www.linkedin.com/in/kit-macpherson-713b3829"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.055,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001355,
+  "total_usd": 0.0564,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0564,
+  "usd_per_person": 0.007
+ },
+ "timings": {
+  "total_seconds": 99.259,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.152,
+   "linkedin": 15.625,
+   "website": 52.212,
+   "extract": 0.052,
+   "label": 31.218,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-mapleleafmgt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-mapleleafmgt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-20",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0564,
+   "by_kind": {
+    "persona_profile": 0.055,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 11,
+    "distinct_rows": 11,
+    "batches": 1,
+    "answered": 11,
+    "retried": 0,
+    "usd": 0.000472,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "mapleleafmgt.com",
+    "record_id": "6cae9f4f-e122-403b-9c30-a11b94a892e7",
+    "identity": {
+     "attio_name": "Maple Leaf Property Management",
+     "site_name": "Maple Leaf Property Management & Real Estate",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/maple-leaf-management-llc",
+     "linkedin": "https://www.linkedin.com/company/maple-leaf-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.mapleleafmgt.com/about-us"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-20-cursor-oct20a-b1-find-mapleleafmgt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
