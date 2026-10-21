@@ -1,0 +1,373 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b2-c2-contact",
+ "label": "cursor-oct21a-b2-c2-contact",
+ "started": "2026-10-21T11:23:21Z",
+ "ended": "2026-10-21T11:24:49Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "a1615e0b-62e0-4f2f-a1c0-8d50329c0287",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "6e56372b-11e5-4881-b99a-4bf626d08246",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 7.989
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "a1615e0b-62e0-4f2f-a1c0-8d50329c0287",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "6e56372b-11e5-4881-b99a-4bf626d08246",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 31.469
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.483
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "a1615e0b-62e0-4f2f-a1c0-8d50329c0287",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "6e56372b-11e5-4881-b99a-4bf626d08246",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.497
+  },
+  {
+   "name": "write",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.185
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 9.037
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0182,
+  "by_kind": {
+   "catch_all_probe": 0.0181,
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 1,
+  "usd_per_found": 0.0182
+ },
+ "timings": {
+  "total_seconds": 59.66,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 7.989,
+   "finders": 31.469,
+   "verify": 8.483,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 1.497,
+   "write": 1.185,
+   "queue": 9.037
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct21a-b2-c2-input.json",
+  "today": "2026-10-21",
+  "rows": [
+   {
+    "record_id": "88f96bad-9a79-4505-8569-f6d6a0e0d56e",
+    "account_id": "03c7ace9-2d95-437d-a62d-591881d9cc65",
+    "domain": "augustrealestate.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "evan@augustrealestate.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.01,
+    "writes": {
+     "email_addresses": [
+      "evan@augustrealestate.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "a1615e0b-62e0-4f2f-a1c0-8d50329c0287",
+    "account_id": "03c14ec8-de93-40fd-806d-38057c126f68",
+    "domain": "nearurbanliving.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4091652"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "6e56372b-11e5-4881-b99a-4bf626d08246",
+    "account_id": "0397c38b-d926-40ba-8e36-2998cff39d68",
+    "domain": "urbandwellproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "a1615e0b-62e0-4f2f-a1c0-8d50329c0287",
+   "6e56372b-11e5-4881-b99a-4bf626d08246"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0182,
+   "by_kind": {
+    "catch_all_probe": 0.0181,
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "augustrealestate.com": "No",
+   "nearurbanliving.com": "No",
+   "urbandwellproperties.com": "No"
+  },
+  "catch_all_control": {
+   "augustrealestate.com": {
+    "addresses": [
+     "ocrvejceqjuk@augustrealestate.com",
+     "mvjoladsrfdk@augustrealestate.com",
+     "mlnhbcjkiswx@augustrealestate.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "nearurbanliving.com": {
+    "addresses": [
+     "ollesfdvkomq@nearurbanliving.com",
+     "ulcxahikwhmp@nearurbanliving.com",
+     "vuppqtxozbmt@nearurbanliving.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "urbandwellproperties.com": {
+    "addresses": [
+     "ulgtnfwisett@urbandwellproperties.com",
+     "dzmrxcgbchfx@urbandwellproperties.com",
+     "ylwxnvxurjcj@urbandwellproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "augustrealestate.com": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 2
+   },
+   "prospeo": {
+    "400 not_found": 2
+   },
+   "anymailfinder": {
+    "200 not_found": 2
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}
