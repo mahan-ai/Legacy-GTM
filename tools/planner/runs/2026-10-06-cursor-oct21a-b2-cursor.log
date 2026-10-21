@@ -268,3 +268,13 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b2-openers/responses/openers-01.json --run 2026-10-21-cursor-oct21a-b2-openers   [2026-10-21T11:44:22Z]
+run 2026-10-21-cursor-oct21a-b2-openers
+openers /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b2-openers-openers.json  (3 passed)
+openers  arrived 6  passed 3  stopped 3  BALANCED
+-- openers stopped, by reason --
+  openers:not_sales  (1)  2703a390-e5a0-4812-8ea7-29852c1e412d
+  openers:held  (2)  0a3c5786-14dd-4bd2-9359-f75ba0e63071, 697303c5-93bd-4ef9-9bb8-4f9db769a298
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b2-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-21-cursor-oct21a-b2-openers --apply   [2026-10-21T11:44:23Z]
