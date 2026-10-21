@@ -1,0 +1,83 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "1f8d0b77-82a3-4985-a60c-63e91e210cd8",
+      "domain": "wisedoorpm.com",
+      "name": "WiseDoor Property Management",
+      "listing_model": "per-address",
+      "live_listings": 12,
+      "feed_url": "https://wmgmt.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "12541 Adler Dr",
+        "address_full": "12541-D Adler Dr, Unit 7, Whittier, CA 90606",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homes/12541-Adler-Dr-APT-7-Whittier,-CA-90606_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On WiseDoor's AppFolio feed (embedded at wisedoorpm.com/rental-search/) at $1,695, matching Zillow's listed rent for Unit 7."
+      },
+      "evidence": "WiseDoor's rental search embeds wmgmt.appfolio.com, which lists 12541-D Adler Dr Unit 7, Whittier, at $1,695. Zillow's latest Listed for rent is 9/23/2026, 28 days before 2026-10-21, under 30 days, so the home is named without a days figure. 203 Nashville Ave Apt H, 810 S Flower St Apts 2 and 3, and 1409 W Lingan Unit 11 were listed 8/7/2026 (75 days) and were not used. 11028 Main St, El Monte is a storefront and was skipped.",
+      "unknowns": "17917 Horst Ave and 203 Nashville Ave Apt B had no Listed-for-rent row. 203 Nashville Ave Apt C did not resolve to Huntington Beach."
+    },
+    {
+      "account_id": "20397a40-9f70-4e60-be1e-00793cc25a56",
+      "domain": "pmisaltlake.com",
+      "name": "PMI Salt Lake",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.pmisaltlake.com/sitemap",
+      "category": "none",
+      "listing": null,
+      "evidence": "PMI Salt Lake (801-228-0124, South Jordan) is association management. /salt-lake-homes-for-rent returns a 301 to the homepage, and the sitemap has no rentals page.",
+      "unknowns": "Search still surfaces a homes-for-rent title at that path, but the live URL redirects to /."
+    },
+    {
+      "account_id": "206ab493-0e94-4a17-9183-babcc357414e",
+      "domain": "humphreysresidential.com",
+      "name": "Humphreys Residential",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://humphreys.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "850 Beech St #813",
+        "address_full": "850 Beech St #813, San Diego, CA 92101",
+        "days": 68,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/850-Beech-St-Unit-813-San-Diego,-CA-92101_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Humphreys Residential's AppFolio feed today at $3,925 (3 bd, 2 ba, 1,383 sqft), matching Zillow's current rent for unit 813."
+      },
+      "evidence": "Zillow price history for 850 Beech St Unit 813, San Diego, CA 92101 shows the latest Listed for rent row on 8/14/2026. 2026-10-21 minus that date is 68 days, and the current rent is $3,925. 4405 Santa Monica Ave was listed 7/7/2026 (106 days) and was not used.",
+      "unknowns": "3751 32nd St, 3210 Felton St, and 1082 Lincoln Ave had no Listed-for-rent row on Zillow."
+    },
+    {
+      "account_id": "2074a6b4-1311-429f-86be-c6c1966f051d",
+      "domain": "nrpmaustin.com",
+      "name": "Neighborhood Realty & Property Management",
+      "listing_model": "per-address",
+      "live_listings": 26,
+      "feed_url": "https://neighborhoodrealty.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "3311 Etheredge Dr",
+        "address_full": "3311 Etheredge Dr, Austin, TX 78725",
+        "days": 62,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-20",
+        "source_url": "https://www.zillow.com/homes/3311-Etheredge-Dr-Austin,-TX-78725_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the AppFolio feed linked from nrpmaustin.com (neighborhoodrealty.appfolio.com) at $1,795, matching Zillow's current rent."
+      },
+      "evidence": "Zillow price history for 3311 Etheredge Dr, Austin, TX 78725 shows the latest Listed for rent row on 8/20/2026, then price cuts to $1,795. 2026-10-21 minus 8/20/2026 is 62 days. 1156 Capra Ln was listed 8/11/2026 (71 days) and was not used.",
+      "unknowns": "8904 Schick, 8909 Schick, 9701 Nightjar, 12232 Tyson Cove, and 201 Academy Dr did not resolve to a Zillow rental page. 3313 Pennsylvania Ave #B and 8713 Talyne Chaise Cir were off market with no rental history."
+    }
+  ]
+}
