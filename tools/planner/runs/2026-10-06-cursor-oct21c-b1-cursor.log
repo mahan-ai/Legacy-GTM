@@ -322,3 +322,13 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research ingest identify /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b1-hooks/responses/identify-01.json /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b1-hooks/responses/identify-02.json --run 2026-10-21-cursor-oct21c-b1-hooks   [2026-10-21T19:59:43Z]
+identify  arrived 6  passed 3  stopped 3  BALANCED
+tier  arrived 3  passed 3  stopped 0  BALANCED
+-- identify stopped, by reason --
+  identify:collision  (3)  09401c17-5b72-4b28-ace9-b9341d20a9ee, 9858ec01-3e9e-4b22-b53a-780797375ba3, adee2209-0579-4d7f-908b-4cb419154879
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare write --run 2026-10-21-cursor-oct21c-b1-hooks   [2026-10-21T19:59:43Z]
+/workspace/tools/research/runs/2026-10-21-cursor-oct21c-b1-hooks/prompts/write-01.md
+exa: $0.09 total, $0.015/person (target $0.20), not adapted
+[exit 0]
