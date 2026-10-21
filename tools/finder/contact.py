@@ -197,9 +197,10 @@ REASON_TO_OUTCOME: dict[str, str] = {
 _CHECKED_ONLY = frozenset({'contact:not_found', 'contact:unverifiable', 'contact:email_taken',
                            'contact:no_domain', 'contact:no_name', 'contact:short_last_name'})
 
-# A failed lookup that would be stamped, but not when a vendor error left it
-# incomplete (`_incomplete_lookups`: no vendor answered, or one that answered
-# found an address): then it is `contact:api_error`, nothing is stamped, and
+# A failed lookup that would be stamped, but not when a vendor left it
+# incomplete (`_incomplete_lookups`: a rung refused, e.g. Findymail's 402 out
+# of credits (2026-10-21), no vendor answered, or one that answered found an
+# address): then it is `contact:api_error`, nothing is stamped, and
 # the next run tries again (bug sweep 2026-10-09 #15: a Prospeo outage locked
 # 100 people out as "not found"). When every vendor that answered said not
 # found, the miss stands and is stamped (audit 2026-10-10 fix 1: 19 b17 picks
@@ -892,27 +893,41 @@ def _lookup_result(rid: str, *, finder_stops: dict, verify_stops: dict,
 
 
 def _incomplete_lookups(calls: list[dict]) -> dict[str, str]:
-    """Person id -> its first vendor error, for each pick whose lookup a
-    vendor error left incomplete: no vendor answered at all (a true outage,
-    bug sweep 2026-10-09 #15), or a vendor that answered found an address
-    (the errored vendor's answer could still change the result).
+    """Person id -> why its lookup is incomplete, for each pick a vendor
+    left untried: a rung of `finder_order` refused (credits exhausted, 402,
+    a quota or plan refusal, or "not sent" after 3 refusals in a row: no
+    capacity), no vendor answered at all (a true outage, bug sweep
+    2026-10-09 #15), or a vendor errored while one that answered found an
+    address (the errored vendor's answer could still change the result).
+    Every call in `calls` is a `finder_order` rung (`run_waterfall` walks
+    only those).
 
-    A pick whose every answering vendor said not found is complete and is
-    left out, so its miss is stamped like any other (audit 2026-10-10 fix 1:
-    Prospeo answered 400 INTERNAL_ERROR on 19 b17 picks while Findymail,
-    Anymailfinder, Icypeas and Enrow all said not found; unstamped, the
-    planner picked them again every run). A refusal answers nothing either
-    way, and Prospeo's `invalid_datapoints` ("this record cannot be tried",
-    the same on every run) is never a reason to skip the stamp: both are set
-    aside. A find the waterfall screened out (`run_waterfall` records it
-    `rejected <address>: <why>`) is that vendor's miss."""
+    A refusal is never a miss (bug hunt 2026-10-21): Findymail out of
+    credits (HTTP 402) while Prospeo and Anymailfinder missed was stamped
+    `contact_checked_at` as a complete miss, locking the person out for 30
+    days though the best rung never tried them. Now it is `api_error`,
+    nothing is stamped, and the next run tries again.
+
+    A pick whose every answering vendor said not found, and that no rung
+    refused, is complete and is left out, so its miss is stamped like any
+    other (audit 2026-10-10 fix 1: Prospeo answered 400 INTERNAL_ERROR on
+    19 b17 picks while Findymail, Anymailfinder, Icypeas and Enrow all said
+    not found; unstamped, the planner picked them again every run). An
+    `error` (not a refusal) and Prospeo's `invalid_datapoints` ("this
+    record cannot be tried", the same on every run) are never a reason to
+    skip that stamp. A find the waterfall screened out (`run_waterfall`
+    records it `rejected <address>: <why>`) is that vendor's miss."""
     errors: dict[str, str] = {}
+    refused: dict[str, str] = {}
     missed: set[str] = set()
     answered: set[str] = set()   # an answer that was not a miss
     for call in calls:
         pid, verdict = call['person_id'], call['verdict']
         detail = str(call.get('detail') or '')
-        if verdict == 'refused' or (verdict == 'error' and 'invalid_datapoints' in detail):
+        if verdict == 'refused':
+            refused.setdefault(pid, f"{call['vendor']} refused: {detail}"[:160])
+            continue
+        if verdict == 'error' and 'invalid_datapoints' in detail:
             continue
         if verdict == 'error':
             errors.setdefault(pid, f"{call['vendor']} {detail}"[:160])
@@ -920,7 +935,10 @@ def _incomplete_lookups(calls: list[dict]) -> dict[str, str]:
             missed.add(pid)
         else:
             answered.add(pid)
-    return {pid: why for pid, why in errors.items() if pid in answered or pid not in missed}
+    out = {pid: why for pid, why in errors.items() if pid in answered or pid not in missed}
+    for pid, why in refused.items():
+        out.setdefault(pid, why)
+    return out
 
 
 def _outcome_stage(passed, stage, *, ledger, verified, station_error, attio, holders, rows,

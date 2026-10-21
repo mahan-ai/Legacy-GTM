@@ -554,8 +554,9 @@ def test_vendor_errors_never_lock_a_pick_out():
     """2026-10-08: a vendor's error answer (Prospeo's documented 400
     INSUFFICIENT_CREDITS, a 500, a 401) is a refusal or an error, never a
     miss, so a pick that no vendor ever answered ends api_error and writes
-    no contact_checked_at (the 30-day lockout). One genuine miss among the
-    errors still ends not_found and is stamped, as before. Every vendor
+    no contact_checked_at (the 30-day lockout). Misses beside a refusal
+    are not stamped either (2026-10-21: a refusal leaves the lookup
+    incomplete). Every vendor
     answer is in the row and counted by status in the report."""
     domain = 'errs.example.com'
     attio = {'companies': [_company('c-errs', domain, catch_all='No')],
@@ -594,8 +595,10 @@ def test_vendor_errors_never_lock_a_pick_out():
               rows['p-errors']['detail'], 'finder:credits_exhausted')
         check('no vendor answered: no contact_checked_at (no 30-day lockout)',
               rows['p-errors']['writes'], None)
-        check('a genuine miss among errors: not_found, stamped checked',
-              (rows['p-miss']['outcome'], rows['p-miss']['writes']), ('not_found', CHECKED))
+        # 2026-10-21: Prospeo's INSUFFICIENT_CREDITS is a refusal, so even
+        # the other rungs' misses leave the lookup incomplete: not stamped.
+        check('misses beside a refusal: api_error, not stamped',
+              (rows['p-miss']['outcome'], rows['p-miss']['writes']), ('api_error', None))
         check('every vendor answer is on the row, with its status',
               [(c['vendor'], c['http_status'], c['verdict']) for c in rows['p-errors']['vendor_calls']],
               [('findymail', 500, 'error'), ('prospeo', 400, 'refused'),
@@ -1311,12 +1314,38 @@ def test_vendor_error_stamps_when_the_rest_missed():
           (row['outcome'], row['reason'], row['writes']),
           ('not_found', 'contact:not_found', CHECKED))
 
+    # Bug hunt 2026-10-21: Findymail out of credits (HTTP 402) while Prospeo
+    # and Anymailfinder miss. The best rung never tried: incomplete,
+    # api_error, nothing stamped (it was stamped and locked out 30 days).
+    def transport_402(url, headers, body):
+        if 'findymail' in url:
+            return Response(status=402, body={'error': 'Not enough credits'},
+                            text='{"error": "Not enough credits"}')
+        if 'prospeo.io' in url:
+            ids = [r['identifier'] for r in body.get('data') or []]
+            return Response(status=200, body={'error': False, 'matched': [], 'invalid_datapoints': [],
+                                              'not_matched': ids}, text='')
+        return Response(status=200, body={'email': None, 'email_status': 'not_found'}, text='')
+
+    report, row, written = run(transport_402)
+    _balanced('findymail 402', report)
+    check('findymail 402, the rest not found: api_error, not stamped',
+          (row['outcome'], row['reason'], row['writes'], written),
+          ('api_error', 'contact:api_error', None, None))
+    check('findymail 402: the detail names the refusal',
+          'findymail refused: http_402' in row['detail'], True)
+    check('findymail 402: every rung answered as expected',
+          [(c['vendor'], c['http_status'], c['verdict']) for c in row['vendor_calls']],
+          [('findymail', 402, 'refused'), ('prospeo', 200, 'not_found'),
+           ('anymailfinder', 200, 'not_found')])
+
 
 def test_incomplete_lookups():
     """Which vendor errors keep a failed lookup unstamped (`api_error`):
-    only when no vendor answered, or one that answered found an address. A
-    refusal and Prospeo's invalid_datapoints are set aside; a screened-out
-    find is that vendor's miss."""
+    only when no vendor answered, or one that answered found an address.
+    Any refusal (2026-10-21) also leaves it incomplete. Prospeo's
+    invalid_datapoints is set aside; a screened-out find is that vendor's
+    miss."""
     from .contact import _incomplete_lookups
 
     def call(pid, vendor, verdict, detail=''):
@@ -1331,9 +1360,19 @@ def test_incomplete_lookups():
         call('b', 'findymail', 'error', 'http_500: y'), call('b', 'prospeo', 'error', 'http_400: X'),
         # error + a real find -> incomplete
         call('c', 'findymail', 'error', 'http_500: y'), call('c', 'prospeo', 'found'),
-        # error + a refusal + a miss -> complete
+        # error + a refusal + a miss -> incomplete (2026-10-21: a refusal never tried)
         call('d', 'findymail', 'refused', 'http_402: credits'),
         call('d', 'prospeo', 'error', 'http_400: X'), call('d', 'anymailfinder', 'not_found'),
+        # Findymail 402 + the rest missed -> incomplete, named by the refusal
+        call('h', 'findymail', 'refused', 'http_402: no credits'),
+        call('h', 'prospeo', 'not_found'), call('h', 'anymailfinder', 'not_found'),
+        # not sent after 3 refusals in a row (no capacity) -> incomplete
+        call('i', 'findymail', 'refused', 'not sent: the vendor refused 3 calls in a row'),
+        call('i', 'prospeo', 'not_found'),
+        # Prospeo invalid_datapoints + misses, no refusal -> complete (2026-10-10)
+        call('j', 'findymail', 'not_found'),
+        call('j', 'prospeo', 'error', 'http_200: invalid_datapoints: Prospeo did not try'),
+        call('j', 'anymailfinder', 'not_found'),
         # error + a screened-out find + a miss -> complete
         call('e', 'findymail', 'found', 'rejected info@x.com: shared inbox info@'),
         call('e', 'prospeo', 'error', 'http_400: X'), call('e', 'anymailfinder', 'not_found'),
@@ -1345,7 +1384,10 @@ def test_incomplete_lookups():
     ]
     check('incomplete lookups', _incomplete_lookups(calls),
           {'b': 'findymail http_500: y', 'c': 'findymail http_500: y',
-           'f': 'anymailfinder http_500: z'})
+           'd': 'findymail refused: http_402: credits',
+           'f': 'anymailfinder http_500: z',
+           'h': 'findymail refused: http_402: no credits',
+           'i': 'findymail refused: not sent: the vendor refused 3 calls in a row'})
 
 
 def test_short_and_whole_names():
