@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-21T17:09:53Z",
- "updated": "2026-10-21T18:15:59Z",
+ "updated": "2026-10-21T18:16:09Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct21b-b2-cursor-state.json",
@@ -100,7 +100,13 @@
   "tools/research/runs/2026-10-21-cursor-oct21b-b4-listings2/prompts/listings-01.md": 1,
   "tools/research/runs/2026-10-21-cursor-oct21b-b1-hooks/prompts/identify-01.md": 1,
   "tools/research/runs/2026-10-21-cursor-oct21b-b1-hooks/prompts/identify-02.md": 1,
-  "tools/research/runs/2026-10-21-cursor-oct21b-b1-openers/prompts/openers-01.md": 1
+  "tools/research/runs/2026-10-21-cursor-oct21b-b1-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-21-cursor-oct21b-b2-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-21-cursor-oct21b-b3-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-21-cursor-oct21b-b4-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-21-cursor-oct21b-b2-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-21-cursor-oct21b-b3-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-21-cursor-oct21b-b4-openers/prompts/openers-01.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-21-cursor-oct21b-b1-listings/prompts/listings-01.md": 1792604366.9255,
@@ -117,7 +123,13 @@
   "tools/research/runs/2026-10-21-cursor-oct21b-b4-listings2/prompts/listings-01.md": 1792605977.3452349,
   "tools/research/runs/2026-10-21-cursor-oct21b-b1-hooks/prompts/identify-01.md": 1792605977.3452399,
   "tools/research/runs/2026-10-21-cursor-oct21b-b1-hooks/prompts/identify-02.md": 1792605977.345243,
-  "tools/research/runs/2026-10-21-cursor-oct21b-b1-openers/prompts/openers-01.md": 1792605977.3452458
+  "tools/research/runs/2026-10-21-cursor-oct21b-b1-openers/prompts/openers-01.md": 1792605977.3452458,
+  "tools/research/runs/2026-10-21-cursor-oct21b-b2-hooks/prompts/identify-01.md": 1792606569.1874206,
+  "tools/research/runs/2026-10-21-cursor-oct21b-b3-hooks/prompts/identify-01.md": 1792606569.18743,
+  "tools/research/runs/2026-10-21-cursor-oct21b-b4-hooks/prompts/identify-01.md": 1792606569.187436,
+  "tools/research/runs/2026-10-21-cursor-oct21b-b2-openers/prompts/openers-01.md": 1792606569.1874394,
+  "tools/research/runs/2026-10-21-cursor-oct21b-b3-openers/prompts/openers-01.md": 1792606569.187442,
+  "tools/research/runs/2026-10-21-cursor-oct21b-b4-openers/prompts/openers-01.md": 1792606569.1874459
  },
  "gave_up": [],
  "waves": [
@@ -257,6 +269,66 @@
     }
    ],
    "held_s": 40
+  },
+  {
+   "at": "2026-10-21T18:16:09Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct21b-b2",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-21-cursor-oct21b-b2-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct21b-b3",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-21-cursor-oct21b-b3-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct21b-b4",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-21-cursor-oct21b-b4-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct21b-b2",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-21-cursor-oct21b-b2-openers/prompts/openers-01.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct21b-b3",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-21-cursor-oct21b-b3-openers/prompts/openers-01.md"
+     ]
+    },
+    {
+     "n": 6,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct21b-b4",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-21-cursor-oct21b-b4-openers/prompts/openers-01.md"
+     ]
+    }
+   ],
+   "held_s": 50
   }
  ],
  "report": {
@@ -349,7 +421,7 @@
    [
     "b4",
     "contact2",
-    "contact2",
+    "hooks-write",
     [
      [
       "contact",
@@ -358,7 +430,7 @@
      ],
      [
       "contact2",
-      "running",
+      "done",
       "2026-10-21T18:15:09Z"
      ],
      [
@@ -371,8 +443,8 @@
     2
    ]
   ],
-  "changes": 20,
-  "at": "2026-10-21T18:15:59Z",
-  "stages_done": 12
+  "changes": 21,
+  "at": "2026-10-21T18:16:09Z",
+  "stages_done": 13
  }
 }
