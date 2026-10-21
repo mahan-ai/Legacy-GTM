@@ -392,3 +392,13 @@ hookable: 2 of 2 -> tools/planner/runs/2026-10-06-cursor-oct21a-b3-final-researc
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct21a-b3-final-research-emailable.json --label cursor-oct21a-b3-hooks --max-searches 600 --batch-size 5   [2026-10-21T11:44:39Z]
+prepare identify: 0 prompts written (eligible status is 'researched') -- every person, by current status:
+  stopped: 2
+  -- stopped, by reason --
+    discover:credits_exhausted: 2
+intake  arrived 2  passed 2  stopped 0  BALANCED
+discover  arrived 2  passed 0  stopped 2  BALANCED
+-- discover stopped, by reason --
+  discover:credits_exhausted  (2)  f3e46e77-9987-4b9c-8a1b-97d029758d7e, 1108f908-0f00-43d3-a482-3839855c4537
+exa: $0.00 total, $0.000/person (target $0.20), not adapted
+[exit 1]
