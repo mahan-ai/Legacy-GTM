@@ -58,10 +58,11 @@
    "ended": "2026-10-21T20:05:08Z"
   },
   "finish": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-21T20:13:44Z",
    "host": "cursor:a9215f9e-a3f0-4408-9482-849f5fba06af",
-   "pid": 66000
+   "pid": 66000,
+   "ended": "2026-10-21T20:14:10Z"
   }
  },
  "facts": [
@@ -85,8 +86,13 @@
    "ingested": true
   }
  ],
- "tasks": [],
- "next": "finish",
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
  "current": "finish",
  "contact": {
   "rounds": 3,
@@ -147,9 +153,15 @@
   "final_picks": 13,
   "with_email": 13
  },
- "summary": {},
+ "summary": {
+  "final_picks": 13,
+  "with_email": 13,
+  "contact_spend_usd": 0.2411,
+  "contact_rounds": 3,
+  "review_render_tail": "REVIEW   13 picks, 9 personalized rendered, 9 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n              4  review:not_personalized\n\nrun report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21c-b4-review.json"
+ },
  "created": "2026-10-21T18:55:59Z",
- "updated": "2026-10-21T20:13:44Z",
+ "updated": "2026-10-21T20:14:10Z",
  "p2_picks": 19,
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct21c-b4-uncovered-facts-needed.json",
  "uncovered": 0,
