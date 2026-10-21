@@ -23,16 +23,33 @@
  },
  "stages": {
   "prepare": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-21T11:08:47Z",
    "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
-   "pid": 12856
+   "pid": 12856,
+   "ended": "2026-10-21T11:09:34Z"
   }
  },
  "facts": [],
- "listings": [],
- "tasks": [],
- "next": "prepare",
+ "listings": [
+  {
+   "run_id": "2026-10-21-cursor-oct21a-b4-listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-listings/prompts/listings-01.md",
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-listings/prompts/listings-02.md"
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "kind": "listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-listings/prompts/listings-01.md",
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-listings/prompts/listings-02.md"
+   ]
+  }
+ ],
+ "next": "contact",
  "current": "prepare",
  "contact": {
   "rounds": 0,
@@ -45,5 +62,6 @@
  },
  "summary": {},
  "created": "2026-10-21T10:43:46Z",
- "updated": "2026-10-21T11:08:47Z"
+ "updated": "2026-10-21T11:09:34Z",
+ "p2_picks": 17
 }
