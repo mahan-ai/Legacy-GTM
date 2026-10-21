@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-21-cursor-oct21b-b2-listings2",
+ "generated_at": "2026-10-21T18:15:13Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "0eba8cf4-5261-4423-a92a-f244f723a41a",
+   "domain": "yanceymanagement.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model per-address; Yancey Management's Buildium rentals page says there are no available rentals, and previously indexed listing URLs now redirect to that empty page. Their Tenant Turner feed (customer 42412, https://app.tenantturner.com/listings-json/42412) returns no listings."
+  },
+  {
+   "scope": "account",
+   "account_id": "10936cf3-e2e0-49a6-9758-bc97f763edb7",
+   "domain": "investedescapes.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow price history for 3032 Brook Dr, Decatur, GA 30033 shows the latest Listed for rent row on 10/7/2026, 14 days before 2026-10-21, so it is under the 30-day floor. The other dated homes on the same feed are past 70 days: 3044 Belvedere Ln listed 6/29/2026 (114 days), 515 Lynhurst Dr SW listed 6/18/2026 (125 days), 3488 Toll House Ln SW listed 11/15/2025 (340 days), and 3118 Gay Dr listed 9/2/2025 (414 days)."
+  },
+  {
+   "scope": "account",
+   "account_id": "10936cf3-e2e0-49a6-9758-bc97f763edb7",
+   "domain": "investedescapes.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "3032 Brook Drive",
+   "source_url": "https://www.zillow.com/homes/3032-Brook-Dr-Decatur,-GA-30033_rb/",
+   "evidence": "Invested Escapes' own listings page shows 3032 Brook Drive, Decatur, 3 bed/2 bath, utilities included. The Zillow rental page is that address in Decatur and describes utilities included plus a monthly professional cleaning. Still on the firm feed today."
+  }
+ ]
+}
