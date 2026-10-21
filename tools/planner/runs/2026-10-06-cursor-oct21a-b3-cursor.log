@@ -847,3 +847,10 @@ $ /usr/bin/python3 -u -m tools.planner.batch_index --batch cursor-oct21a-b3 --pl
 }
 appended to context/history/batch-index.jsonl
 [exit 0]
+batch_log: Daily: 21 days; totals People contacted 2028, Emails sent 1929, Accounts used 1446, Accounts selected 1336, People found 10065, Contacted at searched accounts 1896, New conversations 9; reached to date 1068, In-ICP 3932, never picked 2219; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:50:52Z]
+committed and pushed to main
+batch cursor-oct21a-b3 | stage finish: done | next stage: None
+contact: 4 rounds, $0.20 of $2.00, 9 found
+TASK report: 0 prompt file(s)
