@@ -1,0 +1,76 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21c-b4-openers-openers-prepare",
+ "label": "cursor-oct21c-b4-openers-openers-prepare",
+ "started": "2026-10-21T19:52:44Z",
+ "ended": "2026-10-21T19:52:44Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 13,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "264b33cd-b431-4371-ba64-ce49d20a9cdc",
+     "reason": "openers:not_sales",
+     "detail": "row 1 (ftlpropertymanagement.com): lane content"
+    },
+    {
+     "id": "5915aeb7-dd9f-4607-b065-93dc7d16da51",
+     "reason": "openers:held",
+     "detail": "row 2 (wisedoorpm.com): pick is held"
+    },
+    {
+     "id": "64e96ff0-6a23-4460-a9b3-ea09826ef156",
+     "reason": "openers:held",
+     "detail": "row 3 (nrpmaustin.com): pick is held"
+    },
+    {
+     "id": "d74c8992-ee8d-4638-906e-7a967e8439f4",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (pmisaltlake.com): lane content"
+    },
+    {
+     "id": "65af64b8-e6d4-4612-9657-11b9c504273c",
+     "reason": "openers:not_sales",
+     "detail": "row 7 (finemanmanagement.com): lane content"
+    },
+    {
+     "id": "cb718b1b-1189-4c13-ac5d-43c0f36fea41",
+     "reason": "openers:held",
+     "detail": "row 8 (atlantaproperty.management): pick is held"
+    },
+    {
+     "id": "9ed85b52-82da-4aea-96a2-f5a4a562903e",
+     "reason": "openers:held",
+     "detail": "row 9 (humphreysresidential.com): pick is held"
+    },
+    {
+     "id": "9fc467d1-26f7-4ec3-a5b0-129432efb419",
+     "reason": "openers:not_sales",
+     "detail": "row 12 (wisedoorpm.com): lane content"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21c-b4-openers",
+  "today": "2026-10-21",
+  "source": "tools/planner/runs/2026-10-06-cursor-oct21c-b4-final-plan.json",
+  "prompts": [
+   "/workspace/tools/research/runs/2026-10-21-cursor-oct21c-b4-openers/prompts/openers-01.md"
+  ]
+ }
+}

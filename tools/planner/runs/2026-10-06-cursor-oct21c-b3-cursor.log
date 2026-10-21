@@ -281,3 +281,22 @@ accounts by size: 11-50 16
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T19:52:56Z]
+[commit: committed and pushed to main]   [2026-10-21T19:52:56Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-21-cursor-oct21c-b3-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct21c-b3-final-plan.json --label cursor-oct21c-b3-openers   [2026-10-21T19:52:56Z]
+run 2026-10-21-cursor-oct21c-b3-openers
+/workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-openers/prompts/openers-01.md
+openers  arrived 19  passed 8  stopped 11  BALANCED
+-- openers stopped, by reason --
+  openers:held  (6)  366288fc-85d4-4a31-b02e-174aadaf3821, 8773a399-dd64-4697-baf4-d3935724cfa5, 237b0089-8f84-4d3e-9576-07570f33cc9a, 91f1c8b7-9977-442c-8d03-585d32035ee5, f192d025-2c78-49f0-8d3d-e60a2464c5e5
+  openers:not_sales  (5)  47556cff-c2b4-452d-b0bf-3f31b3f2b8a9, 5b4137aa-0152-4e2f-bdae-7fc91b2ea784, ba94167e-c7a2-4338-9f35-baa4fb2a1a16, e535db4d-287f-416d-a24d-451f1fa537fe, 4400656a-b030-4af3-ba58-2981018959a8
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct21c-b3-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct21c-b3-final-research-emailable.json   [2026-10-21T19:52:56Z]
+hookable: 6 of 6 -> tools/planner/runs/2026-10-06-cursor-oct21c-b3-final-research-emailable.json Email 6
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct21c-b3-final-research-emailable.json --label cursor-oct21c-b3-hooks --max-searches 600 --batch-size 5   [2026-10-21T19:52:57Z]
