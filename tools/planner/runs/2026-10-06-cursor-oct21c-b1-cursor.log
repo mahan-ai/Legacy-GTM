@@ -92,3 +92,26 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-21T19:36:10Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct21c-b1-f1-contact.json --label cursor-oct21c-b1-c1 --cap-usd 1.50 --apply   [2026-10-21T19:36:10Z]
+pick  arrived 15  passed 15  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 15  passed 0  stopped 15  BALANCED
+finders  arrived 15  passed 11  stopped 4  BALANCED
+verify  arrived 11  passed 9  stopped 2  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 15  passed 9  stopped 6  BALANCED
+write  arrived 15  passed 15  stopped 0  BALANCED
+queue  arrived 9  passed 9  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (15)  01ccd54e-ec13-44bc-b3e6-8b1bb9813360, 206e7c93-7e7f-4b05-976a-2b5967f364d2, 6b76c7b9-fdbc-486f-bc9b-3a00031df79a, 8cff7cfc-0e75-41ca-a463-a1becfa934c3, 5a260ddf-f3d1-4d7f-9cc4-4098db5b78b0
+-- finders stopped, by reason --
+  finder:not_found  (4)  6b76c7b9-fdbc-486f-bc9b-3a00031df79a, 8cff7cfc-0e75-41ca-a463-a1becfa934c3, aa0180ee-6e99-456d-8b74-9676b0220e20, 940f9660-12b1-4513-876d-b8d69d9065e6
+-- verify stopped, by reason --
+  verify:invalid  (2)  5a260ddf-f3d1-4d7f-9cc4-4098db5b78b0, f9d01234-25c0-4b5d-a15a-83542443b5dc
+-- outcome stopped, by reason --
+  contact:not_found  (4)  6b76c7b9-fdbc-486f-bc9b-3a00031df79a, 8cff7cfc-0e75-41ca-a463-a1becfa934c3, aa0180ee-6e99-456d-8b74-9676b0220e20, 940f9660-12b1-4513-876d-b8d69d9065e6
+  contact:invalid  (2)  5a260ddf-f3d1-4d7f-9cc4-4098db5b78b0, f9d01234-25c0-4b5d-a15a-83542443b5dc
+[exit 0]
+[plan lock: waited 7s]   [2026-10-21T19:38:17Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21c-b1-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21c-b1-r1 --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b1-listings-facts.json --facts tools/finder/runs/2026-10-21-cursor-oct21c-b1-presence-presence-facts.json   [2026-10-21T19:38:17Z]
