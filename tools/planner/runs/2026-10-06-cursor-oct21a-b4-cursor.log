@@ -216,3 +216,32 @@ accounts by size: 11-50 11
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:24:59Z]
+[commit: committed and pushed to main]   [2026-10-21T11:24:59Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-listings-facts.json --people tools/planner/runs/2026-10-06-cursor-oct21a-b4-final-plan.json --label cursor-oct21a-b4-openers   [2026-10-21T11:24:59Z]
+run 2026-10-21-cursor-oct21a-b4-openers
+/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-openers/prompts/openers-01.md
+openers  arrived 6  passed 3  stopped 3  BALANCED
+-- openers stopped, by reason --
+  openers:held  (2)  3cb85413-ec53-4da1-ae70-88646d85285a, d5d0d266-1817-4a1f-a123-ebd44aceca99
+  openers:not_sales  (1)  0274ef4f-97ea-4ea0-91c6-7f2524c91655
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct21a-b4-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct21a-b4-final-research-emailable.json   [2026-10-21T11:25:00Z]
+hookable: 2 of 2 -> tools/planner/runs/2026-10-06-cursor-oct21a-b4-final-research-emailable.json Email 2
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct21a-b4-final-research-emailable.json --label cursor-oct21a-b4-hooks --max-searches 600 --batch-size 5   [2026-10-21T11:25:00Z]
+prepare identify: 0 prompts written (eligible status is 'researched') -- every person, by current status:
+  stopped: 2
+  -- stopped, by reason --
+    discover:credits_exhausted: 2
+intake  arrived 2  passed 2  stopped 0  BALANCED
+discover  arrived 2  passed 0  stopped 2  BALANCED
+-- discover stopped, by reason --
+  discover:credits_exhausted  (2)  3cb85413-ec53-4da1-ae70-88646d85285a, d5d0d266-1817-4a1f-a123-ebd44aceca99
+exa: $0.00 total, $0.000/person (target $0.20), not adapted
+[exit 1]
