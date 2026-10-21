@@ -314,3 +314,17 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b2-hooks/responses/judge-01.json --run 2026-10-21-cursor-oct21b-b2-hooks   [2026-10-21T18:32:07Z]
+judge  arrived 3  passed 3  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b2-openers/responses/openers-01.json --run 2026-10-21-cursor-oct21b-b2-openers   [2026-10-21T18:32:08Z]
+run 2026-10-21-cursor-oct21b-b2-openers
+openers /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b2-openers-openers.json  (4 passed)
+openers  arrived 9  passed 4  stopped 5  BALANCED
+-- openers stopped, by reason --
+  openers:held  (3)  1f23c307-5cbb-4385-bfb3-e45857b773e0, 24322c73-6071-4e67-a94d-c870ba6f763a, 7db6d44b-4639-47af-ac45-02286f9df435
+  openers:not_sales  (2)  b5d17dc6-583e-4587-b02a-b5124696c598, 8befd49e-56f3-4459-a439-3073871d5f45
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b2-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-21-cursor-oct21b-b2-openers --apply   [2026-10-21T18:32:08Z]
