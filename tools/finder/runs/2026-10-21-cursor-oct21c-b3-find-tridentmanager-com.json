@@ -1,0 +1,279 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b3-find-tridentmanager-com",
+ "label": "cursor-oct21c-b3-find-tridentmanager-com",
+ "started": "2026-10-21T19:07:13Z",
+ "ended": "2026-10-21T19:08:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.618
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:tridentmanager.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:tridentmanager.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/trident-property-management-tampa-bay"
+    }
+   ],
+   "seconds": 15.176
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.6
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:tridentmanager.com:ACwAABu6kZMBJrFGsnlXvjwKRuTAovrWt5_sgTg",
+     "reason": "label:not_target",
+     "detail": "Property Management Bookkeeper"
+    },
+    {
+     "id": "web:tridentmanager.com:tia-gonzalez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:tridentmanager.com:angel-cutler",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tridentmanager.com:ACwAAALNRmIBc76upwqURwsm_jPFsV9fg-1V6CY",
+     "reason": "label:company_mismatch",
+     "detail": "Trident Property Management Tampa Bay"
+    },
+    {
+     "id": "li:tridentmanager.com:ACwAAALNRmIBc76upwqURwsm_jPFsV9fg-1V6CY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 3.368
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:tridentmanager.com:kyle-launius",
+     "reason": "merge:duplicate",
+     "detail": "li:tridentmanager.com:ACwAAALNRmIBc76upwqURwsm_jPFsV9fg-1V6CY"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000553,
+  "total_usd": 0.0326,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0326,
+  "usd_per_person": 0.0047
+ },
+ "timings": {
+  "total_seconds": 49.783,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.618,
+   "linkedin": 15.176,
+   "website": 30.6,
+   "extract": 0.021,
+   "label": 3.368,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-tridentmanager-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-tridentmanager-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0326,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.025,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 6.6e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tridentmanager.com",
+    "record_id": "1cdb9164-6cff-47e3-a791-9ca9fd8d13ab",
+    "identity": {
+     "attio_name": "Trident Property Management",
+     "site_name": "Trident Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/trident-property-management-tampa-bay",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/trident-property-management-tampa-bay",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://tridentmanager.com/Our-Team/"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "tridentmanager.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/trident-property-management-tampa-bay",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-tridentmanager-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b3-find-fathompm-com",
+ "label": "cursor-oct21c-b3-find-fathompm-com",
+ "started": "2026-10-21T19:07:38Z",
+ "ended": "2026-10-21T19:08:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.217
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:fathompm.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:fathompm.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/fathom-property-management"
+    }
+   ],
+   "seconds": 16.477
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.786
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "xr:fathompm.com:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Alex / Director"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 12,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:fathompm.com:haley-bjarnson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fathompm.com:brandon-maltby",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fathompm.com:max-tilden",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:fathompm.com:meagan-romney",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:fathompm.com:mick-schroeder",
+     "reason": "label:not_target",
+     "detail": "Maintenance & Construction"
+    },
+    {
+     "id": "web:fathompm.com:chary-maediez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:fathompm.com:elgin-berdardo",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.022
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:fathompm.com:tyler-bjarnson",
+     "reason": "merge:duplicate",
+     "detail": "li:fathompm.com:ACwAABWTPeEBngkWs73rlHwl4nmxkaJRu0fjTqU"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0225,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000548,
+  "total_usd": 0.03,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.03,
+  "usd_per_person": 0.0075
+ },
+ "timings": {
+  "total_seconds": 48.513,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.217,
+   "linkedin": 16.477,
+   "website": 25.786,
+   "extract": 0.011,
+   "label": 6.022,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-fathompm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-fathompm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.03,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.0225,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000116,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fathompm.com",
+    "record_id": "1d7779fc-f9b9-46de-9e53-be10cfd24ff8",
+    "identity": {
+     "attio_name": "Fathom Property Management",
+     "site_name": "Fathom PM",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/fathom-property-management",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/fathom-property-management",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.fathompm.com/about-us"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "fathompm.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/fathom-property-management",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-fathompm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

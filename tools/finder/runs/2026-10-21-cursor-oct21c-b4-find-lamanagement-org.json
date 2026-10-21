@@ -1,0 +1,243 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b4-find-lamanagement-org",
+ "label": "cursor-oct21c-b4-find-lamanagement-org",
+ "started": "2026-10-21T19:08:52Z",
+ "ended": "2026-10-21T19:09:19Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.301
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:lamanagement.org:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:lamanagement.org:M:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:lamanagement.org:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/american-property-management-los-angeles"
+    }
+   ],
+   "seconds": 9.328
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:lamanagement.org",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 16.601
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000187,
+  "total_usd": 0.0272,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0272,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 26.23,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.301,
+   "linkedin": 9.328,
+   "website": 16.601,
+   "extract": 0.0,
+   "label": 0.0,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-lamanagement-org-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-lamanagement-org-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0272,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.02,
+    "llm_extract": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lamanagement.org",
+    "record_id": "204cc94b-1cf9-4458-96f4-c1ae327aeefe",
+    "identity": {
+     "attio_name": "American Property Management",
+     "site_name": "American Property Ma",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/american-property-management-los-angeles",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'lamanagement'; the site's og_site_name carries it; repair: exa none -> https://www.linkedin.com/company/american-property-management-los-angeles",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "lamanagement.org",
+     "old": null,
+     "new": "https://www.linkedin.com/company/american-property-management-los-angeles",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b4-find-harlandpropertymanagement-com",
+ "label": "cursor-oct21c-b4-find-harlandpropertymanagement-com",
+ "started": "2026-10-21T19:08:05Z",
+ "ended": "2026-10-21T19:09:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.789
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.671
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:harlandpropertymanagement.com",
+     "reason": "website:redirected",
+     "detail": "sandiegopropertymanagement.com"
+    },
+    {
+     "id": "site:harlandpropertymanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 31.634
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "xr:harlandpropertymanagement.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Berenice / Maintenance Coordinator"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.061
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:harlandpropertymanagement.com:ACwAADtpL0gB6FXCDFi_IwmZ7k-NPwHdHN-9b24",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "web:harlandpropertymanagement.com:devon-anderson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:harlandpropertymanagement.com:melodie-ortiz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:harlandpropertymanagement.com:russell-lawler",
+     "reason": "label:not_target",
+     "detail": "Certified Public Accountant"
+    },
+    {
+     "id": "web:harlandpropertymanagement.com:tyler-joaquin",
+     "reason": "label:not_target",
+     "detail": "Tenant Coordinator"
+    },
+    {
+     "id": "web:harlandpropertymanagement.com:juliann-lotta",
+     "reason": "label:not_target",
+     "detail": "Tenant Coordinator"
+    },
+    {
+     "id": "web:harlandpropertymanagement.com:nick-papageorgiou",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:harlandpropertymanagement.com:ACwAABTrGGoBIuSt9-N_UcP-FouzlL1bNyKS5f8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:harlandpropertymanagement.com:kayvon-homayoun",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 14.92
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:harlandpropertymanagement.com:kayvon-homayoun",
+     "reason": "merge:duplicate",
+     "detail": "li:harlandpropertymanagement.com:ACwAABTrGGoBIuSt9-N_UcP-FouzlL1bNyKS5f8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000743,
+  "total_usd": 0.0282,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0282,
+  "usd_per_person": 0.0141
+ },
+ "timings": {
+  "total_seconds": 58.075,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.789,
+   "linkedin": 10.671,
+   "website": 31.634,
+   "extract": 0.061,
+   "label": 14.92,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-harlandpropertymanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-harlandpropertymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0282,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000219,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "harlandpropertymanagement.com",
+    "record_id": "1e7e0057-b77c-4538-b6ed-ee36ab741284",
+    "identity": {
+     "attio_name": "Harland Property Management",
+     "site_name": "Harland Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/harland-property-management",
+     "linkedin": "https://www.linkedin.com/company/harland-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.sandiegopropertymanagement.com/about"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-harlandpropertymanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

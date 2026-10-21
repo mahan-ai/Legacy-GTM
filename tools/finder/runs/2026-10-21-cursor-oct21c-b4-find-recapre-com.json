@@ -1,0 +1,279 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b4-find-recapre-com",
+ "label": "cursor-oct21c-b4-find-recapre-com",
+ "started": "2026-10-21T19:07:46Z",
+ "ended": "2026-10-21T19:08:19Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.427
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:recapre.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:recapre.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/recap-properties"
+    }
+   ],
+   "seconds": 17.209
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:recapre.com",
+     "reason": "website:unreadable",
+     "detail": "15"
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:recapre.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:recapre.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 9.509
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:recapre.com:ACwAAAGuYF4BSnBBNQlf531_uJSPoN1iBVoewQ4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:recapre.com:ACwAACXb8B8BTldr2EyNunxRM2nlj3S3tA2IhYc",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:recapre.com:ACwAAAGuYF4BSnBBNQlf531_uJSPoN1iBVoewQ4",
+     "reason": "label:company_mismatch",
+     "detail": "Banc Mortgage, Inc"
+    }
+   ],
+   "seconds": 3.992
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:recapre.com",
+     "reason": "result:source_failed",
+     "detail": "website:unreadable"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.014,
+  "llm_usd": 6e-05,
+  "total_usd": 0.0391,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0391,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 32.137,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.427,
+   "linkedin": 17.209,
+   "website": 9.509,
+   "extract": 0.0,
+   "label": 3.992,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-recapre-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-recapre-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0391,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.025,
+    "exa_search": 0.007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 6e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "recapre.com",
+    "record_id": "1dccb96c-7e32-4248-b339-54e9eabe0a7f",
+    "identity": {
+     "attio_name": "RECAP PROPERTIES",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/recap-properties",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/recap-properties",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:unreadable",
+    "pages": [],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "recapre.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/recap-properties",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [
+   {
+    "domain": "recapre.com",
+    "detail": "website:unreadable",
+    "people_found": 0
+   }
+  ],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-recapre-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

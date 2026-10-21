@@ -1,0 +1,331 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b4-find-atlantaproperty-management",
+ "label": "cursor-oct21c-b4-find-atlantaproperty-management",
+ "started": "2026-10-21T19:07:58Z",
+ "ended": "2026-10-21T19:09:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.469
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.672
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:atlantaproperty.management",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 34.48
+  },
+  {
+   "name": "extract",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.1
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "web:atlantaproperty.management:austin-gore",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:atlantaproperty.management:ben-ginther",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:atlantaproperty.management:christopher-christmas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:atlantaproperty.management:conradine-powell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:atlantaproperty.management:david-hernandez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:atlantaproperty.management:jordan-chaifetz",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:atlantaproperty.management:mckayla-phelps",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:atlantaproperty.management:rolene-evans",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:atlantaproperty.management:rory-wojcik",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:atlantaproperty.management:sam-orozco",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:atlantaproperty.management:sergio-careaga",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:atlantaproperty.management:tj-hinseley",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:atlantaproperty.management:ulises-vargas",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:atlantaproperty.management:jose-carranco",
+     "reason": "label:not_target",
+     "detail": "Turns Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:atlantaproperty.management:ACwAAAHYUrkBzf_g-uFsm5IIUDcyHhZluCW8bIY",
+     "reason": "label:company_mismatch",
+     "detail": "Vision Properties and Associates, Inc,"
+    },
+    {
+     "id": "li:atlantaproperty.management:ACwAAAHYUrkBzf_g-uFsm5IIUDcyHhZluCW8bIY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:atlantaproperty.management:tashna-gaydaley",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 19.051
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:atlantaproperty.management:john-hinman",
+     "reason": "merge:duplicate",
+     "detail": "li:atlantaproperty.management:ACwAAAHYUrkBzf_g-uFsm5IIUDcyHhZluCW8bIY"
+    },
+    {
+     "id": "web:atlantaproperty.management:adam-hinman",
+     "reason": "merge:duplicate",
+     "detail": "li:atlantaproperty.management:ACwAAAGZmuYB4crjjspKH5dGLfDZw-YEZClnC_8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000917,
+  "total_usd": 0.0334,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0334,
+  "usd_per_person": 0.0048
+ },
+ "timings": {
+  "total_seconds": 64.772,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.469,
+   "linkedin": 10.672,
+   "website": 34.48,
+   "extract": 0.1,
+   "label": 19.051,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-atlantaproperty-management-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-atlantaproperty-management-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0334,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000305,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "atlantaproperty.management",
+    "record_id": "1dfb29f1-69ee-4bcd-81a2-ec710f2beb94",
+    "identity": {
+     "attio_name": "Vision Realty & Management",
+     "site_name": "Vision Realty & Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/vision-realty-and-management",
+     "linkedin": "https://www.linkedin.com/company/vision-realty-and-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'atlantaproperty'; the site's title carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.atlantaproperty.management/about"
+    ],
+    "people_found": 7,
+    "people_banked": 7,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 3,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 7,
+   "banked": 7,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 3,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 3,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-atlantaproperty-management-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b4-find-humphreysresidential-com",
+ "label": "cursor-oct21c-b4-find-humphreysresidential-com",
+ "started": "2026-10-21T19:08:58Z",
+ "ended": "2026-10-21T19:10:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.249
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:humphreysresidential.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:humphreysresidential.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/humphreys-residential"
+    }
+   ],
+   "seconds": 17.931
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.739
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:humphreysresidential.com:0",
+     "reason": "extract:site_email",
+     "detail": "kerry@humphreysresidential.com"
+    }
+   ],
+   "seconds": 0.025
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:humphreysresidential.com:ACwAACtjySUBbY5np6azCYrh8RTb5ZIOZ-Fb4sI",
+     "reason": "label:title_noise",
+     "detail": "Information Technology Administrative Assistant"
+    },
+    {
+     "id": "web:humphreysresidential.com:craig-humphreys",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:humphreysresidential.com:isla-reyes",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:humphreysresidential.com:tessa-masood",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:humphreysresidential.com:jess-wilhelmbrown",
+     "reason": "label:not_target",
+     "detail": "Property Management Coordinator"
+    },
+    {
+     "id": "web:humphreysresidential.com:leo-webster",
+     "reason": "label:not_target",
+     "detail": "Admin Support, IT manager"
+    },
+    {
+     "id": "web:humphreysresidential.com:mau-mancao",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:humphreysresidential.com:jaze-lebria",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 9.446
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0225,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000774,
+  "total_usd": 0.0303,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0303,
+  "usd_per_person": 0.0303
+ },
+ "timings": {
+  "total_seconds": 62.39,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.249,
+   "linkedin": 17.931,
+   "website": 34.739,
+   "extract": 0.025,
+   "label": 9.446,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-humphreysresidential-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-humphreysresidential-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-humphreysresidential-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0303,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.0225,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000142,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "humphreysresidential.com",
+    "record_id": "206ab493-0e94-4a17-9183-babcc357414e",
+    "identity": {
+     "attio_name": "Humphreys Residential Property Management",
+     "site_name": "Humphreys Residential",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/humphreys-residential",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/humphreys-residential",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.humphreysresidential.com/our-team"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "humphreysresidential.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/humphreys-residential",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b4-find-humphreysresidential-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

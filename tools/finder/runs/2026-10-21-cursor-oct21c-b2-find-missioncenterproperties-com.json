@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21c-b2-find-missioncenterproperties-com",
+ "label": "cursor-oct21c-b2-find-missioncenterproperties-com",
+ "started": "2026-10-21T19:05:56Z",
+ "ended": "2026-10-21T19:07:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.093
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:missioncenterproperties.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:missioncenterproperties.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/mission-center-properties -> https://www.linkedin.com/company/mission-center-properties-san-diego"
+    }
+   ],
+   "seconds": 26.184
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 22.883
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.01
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:missioncenterproperties.com:jim-schlesinger",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:missioncenterproperties.com:wendy-favela",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:missioncenterproperties.com:lizbeth-aguileratovar",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:missioncenterproperties.com:richard-lara",
+     "reason": "label:not_target",
+     "detail": "Property Manager / Real Estate Agent"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:missioncenterproperties.com:ACwAAAqyeIYBnYhe0rtTtYYheOZxyFrnroOMzfU",
+     "reason": "label:company_mismatch",
+     "detail": "The Mission, San Diego"
+    },
+    {
+     "id": "li:missioncenterproperties.com:ACwAAAqyeIYBnYhe0rtTtYYheOZxyFrnroOMzfU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.599
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000638,
+  "total_usd": 0.0256,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0256,
+  "usd_per_person": 0.0256
+ },
+ "timings": {
+  "total_seconds": 66.769,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.093,
+   "linkedin": 26.184,
+   "website": 22.883,
+   "extract": 0.01,
+   "label": 17.599,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-missioncenterproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-missioncenterproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0256,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000257,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "missioncenterproperties.com",
+    "record_id": "19a895c3-9c36-45c5-a05c-a938f5995cd9",
+    "identity": {
+     "attio_name": "Mission Center Properties | Best Property Management Company in San Diego",
+     "site_name": "Mission Center Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mission-center-properties",
+     "linkedin": "https://www.linkedin.com/company/mission-center-properties-san-diego",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/mission-center-properties-san-diego; repair: homepage https://www.linkedin.com/company/mission-center-properties -> https://www.linkedin.com/company/mission-center-properties-san-diego",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://missioncenterproperties.com/about-us/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "missioncenterproperties.com",
+     "old": "https://www.linkedin.com/company/mission-center-properties",
+     "new": "https://www.linkedin.com/company/mission-center-properties-san-diego",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-missioncenterproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
