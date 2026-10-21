@@ -45,10 +45,11 @@
    "ended": "2026-10-21T11:24:37Z"
   },
   "contact2": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-21T11:33:03Z",
    "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
-   "pid": 38958
+   "pid": 38958,
+   "ended": "2026-10-21T11:33:30Z"
   }
  },
  "facts": [
@@ -72,8 +73,15 @@
    "ingested": true
   }
  ],
- "tasks": [],
- "next": "contact2",
+ "tasks": [
+  {
+   "kind": "openers",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b1-openers/prompts/openers-01.md"
+   ]
+  }
+ ],
+ "next": "finish",
  "current": "contact2",
  "contact": {
   "rounds": 2,
@@ -122,9 +130,21 @@
  },
  "summary": {},
  "created": "2026-10-21T10:43:45Z",
- "updated": "2026-10-21T11:33:20Z",
+ "updated": "2026-10-21T11:33:30Z",
  "p2_picks": 19,
  "presence_facts": "tools/finder/runs/2026-10-21-cursor-oct21a-b1-presence-presence-facts.json",
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct21a-b1-uncovered-facts-needed.json",
- "uncovered": 2
+ "uncovered": 0,
+ "writes": {
+  "openers": {
+   "run_id": "2026-10-21-cursor-oct21a-b1-openers",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b1-openers/prompts/openers-01.md"
+   ]
+  },
+  "hooks": {
+   "run_id": null,
+   "identify": []
+  }
+ }
 }
