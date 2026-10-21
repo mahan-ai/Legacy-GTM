@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-21T18:55:59Z",
- "updated": "2026-10-21T19:43:29Z",
+ "updated": "2026-10-21T19:43:49Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct21c-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct21c-b2-cursor-state.json",
@@ -91,7 +91,12 @@
   "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings/prompts/listings-03.md": 1,
   "tools/research/runs/2026-10-21-cursor-oct21c-b4-listings/prompts/listings-01.md": 1,
   "tools/research/runs/2026-10-21-cursor-oct21c-b4-listings/prompts/listings-02.md": 1,
-  "tools/research/runs/2026-10-21-cursor-oct21c-b2-listings2/prompts/listings-01.md": 1
+  "tools/research/runs/2026-10-21-cursor-oct21c-b2-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-21-cursor-oct21c-b1-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-21-cursor-oct21c-b4-listings2/prompts/listings-01.md": 1,
+  "tools/research/runs/2026-10-21-cursor-oct21c-b2-hooks/prompts/identify-01.md": 1,
+  "tools/research/runs/2026-10-21-cursor-oct21c-b2-openers/prompts/openers-01.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-21-cursor-oct21c-b1-listings/prompts/listings-01.md": 1792610571.600893,
@@ -103,7 +108,12 @@
   "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings/prompts/listings-03.md": 1792610571.6009204,
   "tools/research/runs/2026-10-21-cursor-oct21c-b4-listings/prompts/listings-01.md": 1792610571.6009257,
   "tools/research/runs/2026-10-21-cursor-oct21c-b4-listings/prompts/listings-02.md": 1792610571.6009257,
-  "tools/research/runs/2026-10-21-cursor-oct21c-b2-listings2/prompts/listings-01.md": 1792611555.9986665
+  "tools/research/runs/2026-10-21-cursor-oct21c-b2-listings2/prompts/listings-01.md": 1792611555.9986665,
+  "tools/research/runs/2026-10-21-cursor-oct21c-b1-listings2/prompts/listings-01.md": 1792611829.0518796,
+  "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings2/prompts/listings-01.md": 1792611829.0518885,
+  "tools/research/runs/2026-10-21-cursor-oct21c-b4-listings2/prompts/listings-01.md": 1792611829.0518935,
+  "tools/research/runs/2026-10-21-cursor-oct21c-b2-hooks/prompts/identify-01.md": 1792611829.0518985,
+  "tools/research/runs/2026-10-21-cursor-oct21c-b2-openers/prompts/openers-01.md": 1792611829.0519016
  },
  "gave_up": [],
  "waves": [
@@ -184,6 +194,57 @@
     }
    ],
    "held_s": 0
+  },
+  {
+   "at": "2026-10-21T19:43:49Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct21c-b1",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-21-cursor-oct21c-b1-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 2,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct21c-b3",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 3,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct21c-b4",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-21-cursor-oct21c-b4-listings2/prompts/listings-01.md"
+     ]
+    },
+    {
+     "n": 4,
+     "subagent": "batch-identify",
+     "batch": "cursor-oct21c-b2",
+     "kind": "identify",
+     "prompts": [
+      "tools/research/runs/2026-10-21-cursor-oct21c-b2-hooks/prompts/identify-01.md"
+     ]
+    },
+    {
+     "n": 5,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct21c-b2",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-21-cursor-oct21c-b2-openers/prompts/openers-01.md"
+     ]
+    }
+   ],
+   "held_s": 30
   }
  ],
  "report": {
@@ -218,7 +279,7 @@
    [
     "b2",
     "contact2",
-    "contact2",
+    "hooks-write",
     [
      [
       "contact",
@@ -227,7 +288,7 @@
      ],
      [
       "contact2",
-      "running",
+      "done",
       "2026-10-21T19:43:19Z"
      ],
      [
@@ -278,8 +339,8 @@
     3
    ]
   ],
-  "changes": 20,
-  "at": "2026-10-21T19:43:29Z",
-  "stages_done": 8
+  "changes": 21,
+  "at": "2026-10-21T19:43:49Z",
+  "stages_done": 9
  }
 }
