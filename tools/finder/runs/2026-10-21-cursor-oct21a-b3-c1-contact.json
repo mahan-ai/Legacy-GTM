@@ -1,0 +1,882 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b3-c1-contact",
+ "label": "cursor-oct21a-b3-c1-contact",
+ "started": "2026-10-21T11:20:26Z",
+ "ended": "2026-10-21T11:22:21Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "1108f908-0f00-43d3-a482-3839855c4537",
+     "reason": "contact:pending_on_file",
+     "detail": "sbrown@titanre.com (Unknown)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.056
+  },
+  {
+   "name": "convention",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "59afed7f-9ee2-4715-95bc-147cbfd3859f",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "ef6a9e0a-e326-4d09-b8a3-312a1d7e2a7f",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "f3e46e77-9987-4b9c-8a1b-97d029758d7e",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "093255d7-3d9e-47c3-8d84-251ddb7c34da",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "929dfaeb-0595-4680-8aa4-53d2f564e0d4",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "1f882b5b-c4e8-486a-b17f-0c68c3e7a603",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "3b8ed8f3-cc29-4e99-947d-c14c747d6108",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "875cd811-2e40-4ae8-bb43-65fb3976ee5c",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "98984a0c-3c70-413c-bfbd-f500beb5417c",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "1e8b2e39-c2e8-413f-a61f-c72601a393c1",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 10,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "59afed7f-9ee2-4715-95bc-147cbfd3859f",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "093255d7-3d9e-47c3-8d84-251ddb7c34da",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "1f882b5b-c4e8-486a-b17f-0c68c3e7a603",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "98984a0c-3c70-413c-bfbd-f500beb5417c",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "ef6a9e0a-e326-4d09-b8a3-312a1d7e2a7f",
+     "reason": "finder:off_domain",
+     "detail": ""
+    }
+   ],
+   "seconds": 43.567
+  },
+  {
+   "name": "verify",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.22
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 11,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "59afed7f-9ee2-4715-95bc-147cbfd3859f",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "093255d7-3d9e-47c3-8d84-251ddb7c34da",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "1f882b5b-c4e8-486a-b17f-0c68c3e7a603",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "98984a0c-3c70-413c-bfbd-f500beb5417c",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 4.069
+  },
+  {
+   "name": "write",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.885
+  },
+  {
+   "name": "queue",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.777
+  }
+ ],
+ "cost": {
+  "total_usd": 0.1537,
+  "by_kind": {
+   "catch_all_probe": 0.0541,
+   "verify": 0.0001,
+   "findymail_find": 0.0996,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 6,
+  "usd_per_found": 0.0256
+ },
+ "timings": {
+  "total_seconds": 84.574,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 8.056,
+   "convention": 0.0,
+   "finders": 43.567,
+   "verify": 8.22,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 4.069,
+   "write": 7.885,
+   "queue": 12.777
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct21a-b3-f1-contact.json",
+  "today": "2026-10-21",
+  "rows": [
+   {
+    "record_id": "59afed7f-9ee2-4715-95bc-147cbfd3859f",
+    "account_id": "061dad43-f447-4c2b-8481-80fa984d142d",
+    "domain": "ezhomes.org",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "ef6a9e0a-e326-4d09-b8a3-312a1d7e2a7f",
+    "account_id": "076f3f30-ac59-42d8-8540-c992358c6f17",
+    "domain": "dfwpropertymanagementinc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jeff@pmidfwproperties.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "jeff@pmidfwproperties.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "f3e46e77-9987-4b9c-8a1b-97d029758d7e",
+    "account_id": "059ec9b8-00b0-413a-aeec-7f016c8980ed",
+    "domain": "pmialliance.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "christian@pmialliance.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "christian@pmialliance.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "093255d7-3d9e-47c3-8d84-251ddb7c34da",
+    "account_id": "070c3352-0ae2-49da-8d3b-b5904699cefc",
+    "domain": "emerge-living.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "1108f908-0f00-43d3-a482-3839855c4537",
+    "account_id": "06e714f7-337d-49be-86ff-0b34c325f968",
+    "domain": "titanre.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "sbrown@titanre.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "929dfaeb-0595-4680-8aa4-53d2f564e0d4",
+    "account_id": "06d1aa1b-552f-4fad-af6c-f5832211095a",
+    "domain": "torreypinespm.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "ecortez@torreypinespm.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "ecortez@torreypinespm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "1f882b5b-c4e8-486a-b17f-0c68c3e7a603",
+    "account_id": "06d1aa1b-552f-4fad-af6c-f5832211095a",
+    "domain": "torreypinespm.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "3b8ed8f3-cc29-4e99-947d-c14c747d6108",
+    "account_id": "070c3352-0ae2-49da-8d3b-b5904699cefc",
+    "domain": "emerge-living.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "cynthiam@emerge-living.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "cynthiam@emerge-living.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "875cd811-2e40-4ae8-bb43-65fb3976ee5c",
+    "account_id": "0744244d-9961-4f05-8bc0-1d90e671190f",
+    "domain": "southernskyrealtynashville.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jeff@southernskyrealtynashville.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "jeff@southernskyrealtynashville.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "98984a0c-3c70-413c-bfbd-f500beb5417c",
+    "account_id": "0675f38c-231a-49ce-b146-d031dbfe7520",
+    "domain": "coxworthamrealestate.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "1e8b2e39-c2e8-413f-a61f-c72601a393c1",
+    "account_id": "05d63a54-6c8a-4586-98a1-c98b25a1be78",
+    "domain": "blueviewrealty.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "ac@blueviewrealty.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "ac@blueviewrealty.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 7,
+   "found_catch_all": 0,
+   "not_found": 4,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "59afed7f-9ee2-4715-95bc-147cbfd3859f",
+   "093255d7-3d9e-47c3-8d84-251ddb7c34da",
+   "1f882b5b-c4e8-486a-b17f-0c68c3e7a603",
+   "98984a0c-3c70-413c-bfbd-f500beb5417c"
+  ],
+  "rechecked": {
+   "picks": 1,
+   "still_sendable": 1,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 1,
+   "used": 1,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 1.1,
+   "spent_usd": 0.1537,
+   "by_kind": {
+    "catch_all_probe": 0.0541,
+    "verify": 0.0001,
+    "findymail_find": 0.0996,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "ezhomes.org": "No",
+   "dfwpropertymanagementinc.com": "No",
+   "pmialliance.com": "No",
+   "emerge-living.com": "No",
+   "titanre.com": "No",
+   "torreypinespm.com": "No",
+   "southernskyrealtynashville.com": "No",
+   "coxworthamrealestate.com": "No",
+   "blueviewrealty.com": "No"
+  },
+  "catch_all_control": {
+   "ezhomes.org": {
+    "addresses": [
+     "vbrycpiopdcp@ezhomes.org",
+     "lhhhxlmfdwsu@ezhomes.org",
+     "hpgrqtwydvfo@ezhomes.org"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "dfwpropertymanagementinc.com": {
+    "addresses": [
+     "iwsudchlstcl@dfwpropertymanagementinc.com",
+     "qbetiiqsyxid@dfwpropertymanagementinc.com",
+     "apgcnfjwzrsk@dfwpropertymanagementinc.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "pmialliance.com": {
+    "addresses": [
+     "otkyukfldahu@pmialliance.com",
+     "jmatsfgutzsk@pmialliance.com",
+     "itbyfkqujjcb@pmialliance.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "emerge-living.com": {
+    "addresses": [
+     "bopmebcxzzgw@emerge-living.com",
+     "pekubxllrhrw@emerge-living.com",
+     "ssjezmiktnfw@emerge-living.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "titanre.com": {
+    "addresses": [
+     "vzwycmzgejof@titanre.com",
+     "ircjdlxxoqnw@titanre.com",
+     "hxblexhbddgc@titanre.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "torreypinespm.com": {
+    "addresses": [
+     "zbmdnlsbloer@torreypinespm.com",
+     "oalqwjsxkani@torreypinespm.com",
+     "metijizxtptk@torreypinespm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "southernskyrealtynashville.com": {
+    "addresses": [
+     "rovsaxriqhdd@southernskyrealtynashville.com",
+     "rujrcyywkjyd@southernskyrealtynashville.com",
+     "kgavxsloslyi@southernskyrealtynashville.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "coxworthamrealestate.com": {
+    "addresses": [
+     "rovafrixlefh@coxworthamrealestate.com",
+     "lygcvxhlarxm@coxworthamrealestate.com",
+     "kujyewargoum@coxworthamrealestate.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "blueviewrealty.com": {
+    "addresses": [
+     "rfiqnabtxbij@blueviewrealty.com",
+     "wnoxtufupuav@blueviewrealty.com",
+     "ubsfiojornhh@blueviewrealty.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "pmialliance.com",
+    "record_id": "059ec9b8-00b0-413a-aeec-7f016c8980ed",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "emerge-living.com",
+    "record_id": "070c3352-0ae2-49da-8d3b-b5904699cefc",
+    "email_convention": "firstl",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "titanre.com",
+    "record_id": "06e714f7-337d-49be-86ff-0b34c325f968",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "torreypinespm.com",
+    "record_id": "06d1aa1b-552f-4fad-af6c-f5832211095a",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "southernskyrealtynashville.com",
+    "record_id": "0744244d-9961-4f05-8bc0-1d90e671190f",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "pmialliance.com": "first",
+   "emerge-living.com": "firstl",
+   "titanre.com": "flast",
+   "torreypinespm.com": "flast",
+   "southernskyrealtynashville.com": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 6,
+    "200 not_found": 4
+   },
+   "prospeo": {
+    "400 not_found": 4
+   },
+   "anymailfinder": {
+    "200 not_found": 4
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}
