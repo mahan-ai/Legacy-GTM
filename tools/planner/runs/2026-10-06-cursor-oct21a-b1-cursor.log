@@ -311,3 +311,11 @@ discover  arrived 8  passed 0  stopped 8  BALANCED
   discover:credits_exhausted  (8)  410fe1c3-cb6b-487b-836f-232492501909, 77905200-281a-4324-ac9d-5e481f7cfb6a, 02f868cf-6a54-40fd-b697-fa8fbcb0243c, 0b79d114-3e31-4d62-bc0b-1ad06dd82e97, 389ca6bf-01ab-4d05-8f44-61308c56ba91
 exa: $0.00 total, $0.000/person (target $0.20), not adapted
 [exit 1]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:33:31Z]
+committed and pushed to main
+batch cursor-oct21a-b1 | stage contact2: done | next stage: finish
+contact: 2 rounds, $0.26 of $2.00, 11 found
+linkedin presence: ok
+TASK openers: 1 prompt file(s)
+  tools/research/runs/2026-10-21-cursor-oct21a-b1-openers/prompts/openers-01.md
