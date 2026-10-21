@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-21T17:09:53Z",
- "updated": "2026-10-21T18:49:49Z",
+ "updated": "2026-10-21T18:50:30Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct21b-b2-cursor-state.json",
@@ -744,7 +744,12 @@
    "commit": "committed and pushed to main"
   }
  },
- "writeback": null,
+ "writeback": {
+  "status": "written",
+  "day": "2026-10-21",
+  "tail": "batch_log: 0 mismatch(es)\nverify 2026-10-21: OK\n2026-10-21 enrollments 61 {('Email', 'content'): 13, ('Email', 'sales'): 32, ('LinkedIn', 'sales'): 3, ('Email', 'mentorship'): 5, ('Email', 'podcast'): 6, ('LinkedIn', 'mentorship'): 1, ('LinkedIn', 'podcast'): 1}\nlane | E (month tab) | Attio\nContent | 13 | 13\nMentorship | 5 | 5\nPodcast | 6 | 6\nSales | 32 | 32\nContent LinkedIn | 0 | 0\nMentorship LinkedIn | 1 | 1\nPodcast LinkedIn | 1 | 1\nSales LinkedIn | 3 | 3",
+  "at": "2026-10-21T18:50:30Z"
+ },
  "updated_by": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
  "batch_log": {
   "sig": [
