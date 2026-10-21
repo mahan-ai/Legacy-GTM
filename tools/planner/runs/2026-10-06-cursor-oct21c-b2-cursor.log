@@ -92,3 +92,56 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct21c-b2-f1-contact.json --label cursor-oct21c-b2-c1 --cap-usd 1.90 --apply   [2026-10-21T19:35:45Z]
 batch_log: Daily: 21 days; totals People contacted 2089, Emails sent 1985, Accounts used 1646, Accounts selected 1536, People found 10248, Contacted at searched accounts 1957, New conversations 10; reached to date 1124, In-ICP 3927, never picked 2014; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+pick  arrived 19  passed 18  stopped 1  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 18  passed 0  stopped 18  BALANCED
+finders  arrived 18  passed 12  stopped 6  BALANCED
+verify  arrived 12  passed 11  stopped 1  BALANCED
+refind  arrived 1  passed 0  stopped 1  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 18  passed 11  stopped 7  BALANCED
+write  arrived 19  passed 19  stopped 0  BALANCED
+queue  arrived 11  passed 11  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (1)  496c501f-9f52-4bd5-ae62-dadf616bae63
+-- convention stopped, by reason --
+  convention:no_pattern  (18)  0c6bb274-6fe6-4599-b0ca-4b435a741921, 541cf609-1ed1-49a8-8c83-da9f915f8f19, e51c4126-8a0d-4388-be83-c087d4528011, a5687a48-6169-4179-aee8-d44fbae6540a, 7b475bd1-c366-4680-ba1a-6be1d1f06209
+-- finders stopped, by reason --
+  finder:not_found  (6)  541cf609-1ed1-49a8-8c83-da9f915f8f19, 7d66136b-ea0b-447d-9ade-0a58ecb35383, 3d84b3d2-93ec-46a1-9f68-7ebddd21778a, 976ee43e-fcf9-4637-a092-f0d7d19e0b22, 0c021b93-cb54-446f-be29-282b235adf23
+-- verify stopped, by reason --
+  verify:invalid  (1)  a5687a48-6169-4179-aee8-d44fbae6540a
+-- refind stopped, by reason --
+  finder:not_found  (1)  a5687a48-6169-4179-aee8-d44fbae6540a
+-- outcome stopped, by reason --
+  contact:not_found  (6)  541cf609-1ed1-49a8-8c83-da9f915f8f19, 7d66136b-ea0b-447d-9ade-0a58ecb35383, 3d84b3d2-93ec-46a1-9f68-7ebddd21778a, 976ee43e-fcf9-4637-a092-f0d7d19e0b22, 0c021b93-cb54-446f-be29-282b235adf23
+  contact:invalid  (1)  a5687a48-6169-4179-aee8-d44fbae6540a
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21c-b2-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21c-b2-r1 --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b2-listings-facts.json   [2026-10-21T19:37:34Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 12  stopped 13  BALANCED
+fill  arrived 21  passed 13  stopped 8  BALANCED
+route  arrived 13  passed 13  stopped 0  BALANCED
+research  arrived 4  passed 0  stopped 4  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (12)  1906cbea-dbb1-4d29-a732-adb66364c888, 199d2e69-30bf-4df2-a836-6ead432c27e6, 199eb6b7-cd4e-4d14-a8fa-3809671ea70d, 19b48cc1-0a76-4761-87e7-d41b21511cf1, 19ddd300-f269-403d-8ca7-360764f14a18
+  accounts:not_available  (1)  1ac9891b-5d16-411f-9dee-f5cc44d365f0
+-- fill stopped, by reason --
+  fill:lookup_failed  (6)  3d84b3d2-93ec-46a1-9f68-7ebddd21778a, a5687a48-6169-4179-aee8-d44fbae6540a, 496c501f-9f52-4bd5-ae62-dadf616bae63, 7d66136b-ea0b-447d-9ade-0a58ecb35383, 976ee43e-fcf9-4637-a092-f0d7d19e0b22
+  fill:level_taken  (2)  e4009995-a535-43dd-badc-21ab43849b9e, c711eee0-0564-4a32-b29f-66fe7f4af1c8
+-- research stopped, by reason --
+  research:hook_pending  (4)  e51c4126-8a0d-4388-be83-c087d4528011, 7b475bd1-c366-4680-ba1a-6be1d1f06209, 518696ce-5ef2-40b4-97c6-b0f5a308d3d5, 918e95f9-6f19-4e44-b5f0-df531a5ab4e7
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct21c-b2-r1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct21c-b2-r1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct21c-b2-r1-presence-needed.json (14 to read)
+picks by channel: Email 13, LinkedIn 0
+accounts by size: 11-50 12
+applied: False
+attio writes skipped: 0
+[exit 0]
