@@ -160,3 +160,6 @@ queue  arrived 1  passed 1  stopped 0  BALANCED
 -- convention stopped, by reason --
   convention:no_pattern  (1)  9108fd7c-c8f7-4c60-a84a-5d1eacddb930
 [exit 0]
+[plan lock: waited 7s]   [2026-10-21T19:39:18Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21c-b1-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21c-b1-r2 --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b1-listings-facts.json --facts tools/finder/runs/2026-10-21-cursor-oct21c-b1-presence-presence-facts.json   [2026-10-21T19:39:18Z]
