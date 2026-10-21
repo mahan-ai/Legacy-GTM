@@ -1,0 +1,266 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b2-find-nearurbanliving-com",
+ "label": "cursor-oct21a-b2-find-nearurbanliving-com",
+ "started": "2026-10-21T10:54:48Z",
+ "ended": "2026-10-21T10:56:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.978
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:nearurbanliving.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:nearurbanliving.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/near-urban-living-llc)"
+    }
+   ],
+   "seconds": 20.64
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.147
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.015
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:nearurbanliving.com:laura-cantu",
+     "reason": "label:not_target",
+     "detail": "Senior Director of Property Management"
+    },
+    {
+     "id": "web:nearurbanliving.com:sara-lynnmiller",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:nearurbanliving.com:susanna-byrd",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:nearurbanliving.com:gennesis-valera",
+     "reason": "label:not_target",
+     "detail": "Property Management Assistant"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:nearurbanliving.com:maria-cantu",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:nearurbanliving.com:michael-wheeler",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    }
+   ],
+   "seconds": 21.723
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000625,
+  "total_usd": 0.0276,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0276,
+  "usd_per_person": 0.0138
+ },
+ "timings": {
+  "total_seconds": 74.503,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.978,
+   "linkedin": 20.64,
+   "website": 31.147,
+   "extract": 0.015,
+   "label": 21.723,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-nearurbanliving-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-nearurbanliving-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0276,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000246,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "nearurbanliving.com",
+    "record_id": "03c14ec8-de93-40fd-806d-38057c126f68",
+    "identity": {
+     "attio_name": "Near Urban Living, LLC",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/near-urban-living-llc",
+     "linkedin": "https://www.linkedin.com/company/near-urban-living-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/near-urban-living-llc)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://nearurbanliving.com/about-us/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "Head of operations": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of operations": 2
+  },
+  "found_via_counts": {
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

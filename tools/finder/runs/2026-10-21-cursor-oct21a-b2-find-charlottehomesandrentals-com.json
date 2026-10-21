@@ -1,0 +1,259 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b2-find-charlottehomesandrentals-com",
+ "label": "cursor-oct21a-b2-find-charlottehomesandrentals-com",
+ "started": "2026-10-21T10:55:31Z",
+ "ended": "2026-10-21T10:56:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.173
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:charlottehomesandrentals.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:charlottehomesandrentals.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/charlotte-homes-and-rentals)"
+    }
+   ],
+   "seconds": 17.421
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.827
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.018
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "web:charlottehomesandrentals.com:robb-hoover",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:charlottehomesandrentals.com:jennifer-hoover",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:charlottehomesandrentals.com:diana-derespinis",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:charlottehomesandrentals.com:kenzie-hoover",
+     "reason": "label:not_target",
+     "detail": "Marketing Specialist"
+    },
+    {
+     "id": "web:charlottehomesandrentals.com:howard-nifong",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:charlottehomesandrentals.com:justin-nifong",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.378
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000831,
+  "total_usd": 0.0278,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0278,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 68.817,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.173,
+   "linkedin": 17.421,
+   "website": 39.827,
+   "extract": 0.018,
+   "label": 11.378,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-charlottehomesandrentals-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-charlottehomesandrentals-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0278,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000129,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "charlottehomesandrentals.com",
+    "record_id": "05039473-7eb7-4fa6-bc5c-4f6ee8a17a19",
+    "identity": {
+     "attio_name": "Charlotte Homes and Rentals",
+     "site_name": "Experienced, Trusted Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/charlotte-homes-and-rentals",
+     "linkedin": "https://www.linkedin.com/company/charlotte-homes-and-rentals",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/charlotte-homes-and-rentals)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://charlottehomesandrentals.com/team"
+    ],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}

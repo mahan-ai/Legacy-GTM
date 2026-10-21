@@ -1,0 +1,293 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b1-find-milehighluxpm-com",
+ "label": "cursor-oct21a-b1-find-milehighluxpm-com",
+ "started": "2026-10-21T10:54:22Z",
+ "ended": "2026-10-21T10:55:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.224
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.335
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.322
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:milehighluxpm.com:ACwAACjPPwcBwdaPJkMmDNkvxLwLgTMFo2rrWRg",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:milehighluxpm.com:elena-herran",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:milehighluxpm.com:tomas-castillo",
+     "reason": "label:not_target",
+     "detail": "Maintanence Coordinator"
+    },
+    {
+     "id": "web:milehighluxpm.com:olivia-rapp",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:milehighluxpm.com:ACwAACQSifMBNtMZx4Gp8Dzwa6nZuOcnWZbRM_I",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:milehighluxpm.com:ACwAAB6hc2IBhDc8FMuBt_cHN0tr4UH0X2PkEdc",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:milehighluxpm.com:nick-blanchard",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:milehighluxpm.com:stephanie-romanchik",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 12.313
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:milehighluxpm.com:stephanie-romanchik",
+     "reason": "merge:duplicate",
+     "detail": "li:milehighluxpm.com:ACwAACQSifMBNtMZx4Gp8Dzwa6nZuOcnWZbRM_I"
+    },
+    {
+     "id": "web:milehighluxpm.com:nick-blanchard",
+     "reason": "merge:duplicate",
+     "detail": "li:milehighluxpm.com:ACwAAB6hc2IBhDc8FMuBt_cHN0tr4UH0X2PkEdc"
+    },
+    {
+     "id": "web:milehighluxpm.com:sadie-bailey",
+     "reason": "merge:duplicate",
+     "detail": "li:milehighluxpm.com:ACwAAC_iDuQBU3us2pvUHOaEBftXTxdt1voKfZI"
+    },
+    {
+     "id": "web:milehighluxpm.com:chris-creger",
+     "reason": "merge:duplicate",
+     "detail": "li:milehighluxpm.com:ACwAAAmYnfAB9Nx8Y2nesayX1LlTakD_Mn2PDOM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:milehighluxpm.com:ACwAAB6hc2IBhDc8FMuBt_cHN0tr4UH0X2PkEdc",
+     "reason": "merge:name_variant",
+     "detail": "Nick Blanchard (web:milehighluxpm.com:nick-blanchard)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000526,
+  "total_usd": 0.033,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.033,
+  "usd_per_person": 0.0066
+ },
+ "timings": {
+  "total_seconds": 51.201,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.224,
+   "linkedin": 13.335,
+   "website": 25.322,
+   "extract": 0.007,
+   "label": 12.313,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b1-find-milehighluxpm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b1-find-milehighluxpm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.033,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000137,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "milehighluxpm.com",
+    "record_id": "01d1f267-9fe4-4a67-b507-b3372cb26818",
+    "identity": {
+     "attio_name": "Mile High Lux Property Management",
+     "site_name": "Mile High Lux Property Management and Leasing",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/mhlpm",
+     "linkedin": "https://www.linkedin.com/company/mhlpm",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.milehighluxpm.com/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b1-find-milehighluxpm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

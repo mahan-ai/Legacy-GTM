@@ -1,0 +1,281 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b1-find-lukerandco-com",
+ "label": "cursor-oct21a-b1-find-lukerandco-com",
+ "started": "2026-10-21T10:54:03Z",
+ "ended": "2026-10-21T10:55:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.107
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.13
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.986
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:lukerandco.com:0",
+     "reason": "extract:site_email",
+     "detail": "tom@lukerandco.com"
+    },
+    {
+     "id": "xr:lukerandco.com:1",
+     "reason": "extract:site_email",
+     "detail": "jack@lukerandco.com"
+    }
+   ],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:lukerandco.com:tom-kennethluker",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lukerandco.com:jack-andrewluker",
+     "reason": "label:not_target",
+     "detail": "Realtor\u00ae"
+    },
+    {
+     "id": "web:lukerandco.com:steffi-simmonds",
+     "reason": "label:not_target",
+     "detail": "Realtor\u00ae"
+    },
+    {
+     "id": "web:lukerandco.com:minchie-orina",
+     "reason": "label:not_target",
+     "detail": "Marketing Manager"
+    },
+    {
+     "id": "web:lukerandco.com:javier-nunezjusino",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lukerandco.com:chris-capp",
+     "reason": "label:not_target",
+     "detail": "Realtor\u00ae"
+    },
+    {
+     "id": "web:lukerandco.com:rebeka-weeks",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    },
+    {
+     "id": "web:lukerandco.com:jordan-orlewicz",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lukerandco.com:ACwAAAFGbhYBv91FdojnduRDihAgTLBy1gy9PHc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.479
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0225,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000835,
+  "total_usd": 0.0233,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0233,
+  "usd_per_person": 0.0117
+ },
+ "timings": {
+  "total_seconds": 65.729,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.107,
+   "linkedin": 13.13,
+   "website": 34.986,
+   "extract": 0.027,
+   "label": 17.479,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b1-find-lukerandco-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b1-find-lukerandco-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0233,
+   "by_kind": {
+    "persona_profile": 0.0225,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000218,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lukerandco.com",
+    "record_id": "01511458-546c-4dd7-8f04-c26c5cd893be",
+    "identity": {
+     "attio_name": "Luker & Co. Real Estate",
+     "site_name": "Luker & Co. Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/luker-co-real-estate",
+     "linkedin": "https://www.linkedin.com/company/luker-co-real-estate",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://lukerandco.com/",
+     "https://lukerandco.com/about-us"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b1-find-lukerandco-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

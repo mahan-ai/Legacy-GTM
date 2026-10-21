@@ -1,0 +1,260 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b4-find-andoverllc-com",
+ "label": "cursor-oct21a-b4-find-andoverllc-com",
+ "started": "2026-10-21T10:57:24Z",
+ "ended": "2026-10-21T10:58:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.246
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:andoverllc.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/andoverllc -> https://www.linkedin.com/company/27057386"
+    },
+    {
+     "id": "pull:andoverllc.com:M",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by the first pull"
+    }
+   ],
+   "seconds": 21.212
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:andoverllc.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.151
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:andoverllc.com:ACwAAAThXVEBswqDgsGXUEtzGTqqwOFCECADJfI",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:andoverllc.com:ACwAAACBLbIBH7hL3UXU41GaPWoy1-1aFjihrr8",
+     "reason": "label:company_mismatch",
+     "detail": "Andover"
+    },
+    {
+     "id": "li:andoverllc.com:ACwAAACBLbIBH7hL3UXU41GaPWoy1-1aFjihrr8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 3.386
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0003,
+  "total_usd": 0.0503,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0503,
+  "usd_per_person": 0.0503
+ },
+ "timings": {
+  "total_seconds": 46.995,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.246,
+   "linkedin": 21.212,
+   "website": 22.151,
+   "extract": 0.0,
+   "label": 3.386,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b4-find-andoverllc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b4-find-andoverllc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0503,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 4.7e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "andoverllc.com",
+    "record_id": "092e5e92-2af5-4761-87ae-e915704b2930",
+    "identity": {
+     "attio_name": "Andover Management",
+     "site_name": "Andover",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/andoverllc",
+     "linkedin": "https://www.linkedin.com/company/27057386",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/27057386; repair: homepage https://www.linkedin.com/company/andoverllc -> https://www.linkedin.com/company/27057386",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "andoverllc.com",
+     "old": "https://www.linkedin.com/company/andoverllc",
+     "new": "https://www.linkedin.com/company/27057386",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21a-b4-find-andoverllc-com-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}
