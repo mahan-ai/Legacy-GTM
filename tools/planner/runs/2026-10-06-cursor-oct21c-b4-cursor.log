@@ -143,3 +143,23 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-21T19:38:19Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct21c-b4-c2-input.json --label cursor-oct21c-b4-c2 --cap-usd 0.40 --apply   [2026-10-21T19:38:19Z]
+pick  arrived 4  passed 4  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 4  passed 0  stopped 4  BALANCED
+finders  arrived 4  passed 0  stopped 4  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 4  passed 0  stopped 4  BALANCED
+write  arrived 4  passed 4  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (3)  7b4a0a88-f75f-43ff-9ef7-a7c06811ef4f, ba8bc648-e9f2-4d25-9870-fe478c38fb3a, e2a87b4a-108f-4c34-9a6c-4da17e38fa97
+  convention:not_verified  (1)  70640fee-063e-423e-bac0-f3de9532a918
+-- finders stopped, by reason --
+  finder:not_found  (4)  7b4a0a88-f75f-43ff-9ef7-a7c06811ef4f, ba8bc648-e9f2-4d25-9870-fe478c38fb3a, e2a87b4a-108f-4c34-9a6c-4da17e38fa97, 70640fee-063e-423e-bac0-f3de9532a918
+-- outcome stopped, by reason --
+  contact:not_found  (4)  7b4a0a88-f75f-43ff-9ef7-a7c06811ef4f, ba8bc648-e9f2-4d25-9870-fe478c38fb3a, e2a87b4a-108f-4c34-9a6c-4da17e38fa97, 70640fee-063e-423e-bac0-f3de9532a918
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21c-b4-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21c-b4-r2 --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b4-listings-facts.json   [2026-10-21T19:39:07Z]
