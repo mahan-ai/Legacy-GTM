@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "061dad43-f447-4c2b-8481-80fa984d142d",
+      "domain": "ezhomes.org",
+      "name": "EZ Realty & Property Management Inc.",
+      "listing_model": "per-address",
+      "live_listings": 4,
+      "feed_url": "https://www.ezhomes.org/vacancies",
+      "category": "with_days",
+      "listing": {
+        "name": "30040 Cheveley Park St",
+        "address_full": "30040 Cheveley Park St, Menifee, CA 92584",
+        "days": 47,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-04",
+        "source_url": "https://www.zillow.com/homedetails/30040-Cheveley-Park-St-Menifee-CA-92584/69287065_zpid/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On ezhomes.org/vacancies today at $3,500, and the Zillow rental description names EZ Realty & Property Management Inc."
+      },
+      "evidence": "The vacancies page showed four homes on 2026-10-21, including 30040 Cheveley Park St, Menifee. Zillow's latest Listed for rent row is 9/4/2026 (later rows are price changes, now $3,500), which is 47 days.",
+      "unknowns": "14219 Sicily Ct is on the same feed; Zumper only says listed 2 days ago and Zillow opened the for-sale page. 700 E Main St Apt 2 was listed for rent 10/5/2026 (16 days). 31654 Corte Esparza was listed for rent 9/21/2026 (30 days)."
+    },
+    {
+      "account_id": "06d1aa1b-552f-4fad-af6c-f5832211095a",
+      "domain": "torreypinespm.com",
+      "name": "Torrey Pines Property Management, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 93,
+      "feed_url": "https://torreypinestemp.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "4457 Temecula St, Unit 206",
+        "address_full": "4457 Temecula St, Unit 206, San Diego, CA 92107",
+        "days": 50,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-01",
+        "source_url": "https://www.zillow.com/homedetails/4457-Temecula-St-UNIT-206-San-Diego-CA-92107/2106734112_zpid/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the Torrey Pines AppFolio feed today at $2,650, available now, and Zillow lists it as managed by Torrey Pines Property Management."
+      },
+      "evidence": "AppFolio shows 4457 Temecula Street, Unit 206, San Diego, CA 92107 at $2,650. Zillow's latest Listed for rent row is 9/1/2026, with price changes on 10/7 and 10/13 to $2,650; the page city is San Diego. That is 50 days as of 2026-10-21.",
+      "unknowns": "93 listings are on the feed. Dated comparables were newer: 1538 Coronado Ave listed 9/17/2026 (34 days), 348 Rosemont St listed 10/8/2026 (13 days), 3976 Illinois St Unit 4 listed 10/7/2026 (14 days), 3970 Goldfinch St Apt 10 listed 10/8/2026 (13 days). Some low AppFolio ids opened a for-sale page or the wrong unit."
+    },
+    {
+      "account_id": "06e714f7-337d-49be-86ff-0b34c325f968",
+      "domain": "titanre.com",
+      "name": "Titan Real Estate",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "titanre.com describes Titan Real Estate in Greater Austin, Central Texas, and Denver, with appraisal, brokerage, and property management pages and no rentals feed. titanrei.com in Sacramento and titanrealestate.appfolio.com (Banning and Yucaipa, apply at retitan.com) are different firms.",
+      "unknowns": "The site returned 403 to a direct fetch, so a hidden listings URL was not ruled out by opening the homepage HTML. Search results for the domain only showed service pages."
+    },
+    {
+      "account_id": "070c3352-0ae2-49da-8d3b-b5904699cefc",
+      "domain": "emerge-living.com",
+      "name": "Emerge Living",
+      "listing_model": "apartment-community",
+      "live_listings": 9,
+      "feed_url": "https://emergeliving.com/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 244 at Cascade Apartments",
+        "address_full": "1221 Algarita Ave, Austin, TX 78704",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartmentfinder.com/Texas/Austin-Apartments/Cascade-Apartments-vcn3gnf",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Cascade Apartments in Austin is on Emerge Living's communities page, which uses the same Houston office (757 N Eldridge Pkwy Suite 900) and phone (713) 280-3644 as emerge-living.com. HAR.com lists the community as managed by Emerge Living."
+      },
+      "evidence": "emergeliving.com/communities lists Cascade Apartments, Austin, TX. Apartment Finder, updated about an hour before it was read on 2026-10-21, shows unit 244 (A2, 1 bed, $970) available now.",
+      "unknowns": "No per-unit listed date on the community site. The Apartment Finder extract showed 9 distinct available units at Cascade before the page was cut off. Other communities were not unit-counted. emerge-living.com itself has no unit list."
+    },
+    {
+      "account_id": "0744244d-9961-4f05-8bc0-1d90e671190f",
+      "domain": "southernskyrealtynashville.com",
+      "name": "Southern Sky Realty",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://southernsky.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "19 Jones Cir",
+        "address_full": "19 Jones Cir, Old Hickory, TN 37138",
+        "days": 42,
+        "days_signal": "mls_list_date",
+        "listed_date": "2026-09-09",
+        "source_url": "https://www.homefront.com/homes/tn/old-hickory/property/19-jones-cir-76333d1c-f41c-30e7-a992-5f92ec208345",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On southernsky.appfolio.com/listings today (5 bd, 4,467 sqft, $6,900). Homefront's rental names listing office Southern Sky Property Management, LLC, MLS 3545084."
+      },
+      "evidence": "Homefront Date Added is September 9, 2026 for the active rental at 19 Jones Cir, Old Hickory, TN 37138, which is 42 days as of 2026-10-21. The other feed listing, 17 Jones Cir, showed 18 days on market on a Realtracs mirror last updated October 12, 2026.",
+      "unknowns": "AppFolio still shows $6,900 while the MLS rent is $6,690 after reductions. Zillow's page for this address was the for-sale listing, not the rental."
+    }
+  ]
+}
