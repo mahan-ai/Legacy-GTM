@@ -1,0 +1,687 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-21-cursor-oct21a-precheck",
+ "label": "cursor-oct21a-precheck",
+ "started": "2026-10-21T10:53:35Z",
+ "ended": "2026-10-21T10:53:40Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "identity",
+   "input": "identity",
+   "arrived": 128,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "acct:0",
+     "reason": "identity:nothing_to_write",
+     "detail": "00131d78-a78f-4113-924f-56558d31fe80 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:1",
+     "reason": "identity:nothing_to_write",
+     "detail": "005502ab-394d-47ca-943b-2e4cf1ac9756 name keep, linkedin none"
+    },
+    {
+     "id": "acct:2",
+     "reason": "identity:nothing_to_write",
+     "detail": "00556bf3-add6-484e-81d5-f07497a56e81 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:3",
+     "reason": "identity:nothing_to_write",
+     "detail": "0055f4cf-37a2-4054-b945-f24add4f37f6 name keep, linkedin none"
+    },
+    {
+     "id": "acct:4",
+     "reason": "identity:nothing_to_write",
+     "detail": "00649993-83ef-41f5-8de7-0574081423a1 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:5",
+     "reason": "identity:nothing_to_write",
+     "detail": "007005a2-e222-4f3f-89d4-6a72f9f575ca name keep, linkedin keep"
+    },
+    {
+     "id": "acct:6",
+     "reason": "identity:nothing_to_write",
+     "detail": "008d793d-1b3a-462e-a2f6-6c02843f0a9f name keep, linkedin none"
+    },
+    {
+     "id": "acct:7",
+     "reason": "identity:nothing_to_write",
+     "detail": "00a8e2d0-d707-40a4-b047-b9bcaf000a21 name keep, linkedin none"
+    },
+    {
+     "id": "acct:8",
+     "reason": "identity:nothing_to_write",
+     "detail": "00d1a26c-6089-4abf-96a2-eb7043721970 name keep, linkedin none"
+    },
+    {
+     "id": "acct:9",
+     "reason": "identity:nothing_to_write",
+     "detail": "00f5d1ca-948f-4084-bce9-031eda46d166 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:10",
+     "reason": "identity:nothing_to_write",
+     "detail": "00ffa94a-1dfe-419e-afd4-44860da99b4c name keep, linkedin none"
+    },
+    {
+     "id": "acct:11",
+     "reason": "identity:nothing_to_write",
+     "detail": "0105aee8-b6a0-4cbb-a7eb-3ea88d059deb name keep, linkedin none"
+    },
+    {
+     "id": "acct:12",
+     "reason": "identity:nothing_to_write",
+     "detail": "0127cfc6-be49-4e7e-a4f3-aa261d9ddcfb name keep, linkedin keep"
+    },
+    {
+     "id": "acct:13",
+     "reason": "identity:nothing_to_write",
+     "detail": "013fcbd7-8489-4107-9c27-4018efefa45d name keep, linkedin keep"
+    },
+    {
+     "id": "acct:14",
+     "reason": "identity:nothing_to_write",
+     "detail": "01511458-546c-4dd7-8f04-c26c5cd893be name keep, linkedin keep"
+    },
+    {
+     "id": "acct:15",
+     "reason": "identity:nothing_to_write",
+     "detail": "0189c062-e481-4d88-bc88-6644d1e86372 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:16",
+     "reason": "identity:nothing_to_write",
+     "detail": "018b8a8a-da41-416d-aa17-c4b0b8c13b89 name keep, linkedin none"
+    },
+    {
+     "id": "acct:17",
+     "reason": "identity:nothing_to_write",
+     "detail": "01d1f267-9fe4-4a67-b507-b3372cb26818 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:18",
+     "reason": "identity:nothing_to_write",
+     "detail": "0208590e-6bb7-4594-9ac5-088d2bc0962a name keep, linkedin none"
+    },
+    {
+     "id": "acct:19",
+     "reason": "identity:nothing_to_write",
+     "detail": "02155374-9e6e-42c9-ba57-595747018357 name keep, linkedin none"
+    },
+    {
+     "id": "acct:20",
+     "reason": "identity:nothing_to_write",
+     "detail": "0230654d-fabf-4737-9614-bcfa7ccec4e5 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:22",
+     "reason": "identity:nothing_to_write",
+     "detail": "02a1cabc-ba10-41f6-a834-a12fb5685595 name keep, linkedin none"
+    },
+    {
+     "id": "acct:23",
+     "reason": "identity:nothing_to_write",
+     "detail": "02bdbb0e-2171-454f-b489-e18f5cf16c13 name keep, linkedin none"
+    },
+    {
+     "id": "acct:25",
+     "reason": "identity:nothing_to_write",
+     "detail": "03767dc6-4637-49c0-a874-d52e5b85f042 name keep, linkedin none"
+    },
+    {
+     "id": "acct:26",
+     "reason": "identity:nothing_to_write",
+     "detail": "0387ed82-bd39-458f-8a88-2529609cc428 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:27",
+     "reason": "identity:nothing_to_write",
+     "detail": "0397c38b-d926-40ba-8e36-2998cff39d68 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:28",
+     "reason": "identity:nothing_to_write",
+     "detail": "03c14ec8-de93-40fd-806d-38057c126f68 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:30",
+     "reason": "identity:nothing_to_write",
+     "detail": "03de40c3-2716-4846-b080-288fafd8cccc name keep, linkedin keep"
+    },
+    {
+     "id": "acct:31",
+     "reason": "identity:nothing_to_write",
+     "detail": "04014932-9070-4c25-b489-fd88c5243974 name keep, linkedin none"
+    },
+    {
+     "id": "acct:32",
+     "reason": "identity:nothing_to_write",
+     "detail": "041c93f8-ad4d-4989-8436-b0101be3dab1 name keep, linkedin none"
+    },
+    {
+     "id": "acct:33",
+     "reason": "identity:nothing_to_write",
+     "detail": "04333d6c-a6e8-46f8-bf9a-00935f75c1e7 name keep, linkedin none"
+    },
+    {
+     "id": "acct:34",
+     "reason": "identity:nothing_to_write",
+     "detail": "04377b88-f214-4883-a4be-6924fad67d99 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:35",
+     "reason": "identity:nothing_to_write",
+     "detail": "04413b7d-b6e6-4ae6-bb4e-7c2bef1f661a name keep, linkedin none"
+    },
+    {
+     "id": "acct:36",
+     "reason": "identity:nothing_to_write",
+     "detail": "045e7ba1-859e-408a-8cdb-a17afe108def name keep, linkedin keep"
+    },
+    {
+     "id": "acct:37",
+     "reason": "identity:nothing_to_write",
+     "detail": "04673974-e5f6-4dab-8b12-6f0896f6ed3d name keep, linkedin none"
+    },
+    {
+     "id": "acct:38",
+     "reason": "identity:nothing_to_write",
+     "detail": "046de3c2-2e56-4b34-bea7-5aeebb291414 name keep, linkedin none"
+    },
+    {
+     "id": "acct:39",
+     "reason": "identity:nothing_to_write",
+     "detail": "04c1e4fc-771c-4f1b-a5bf-0517345ba027 name keep, linkedin none"
+    },
+    {
+     "id": "acct:40",
+     "reason": "identity:nothing_to_write",
+     "detail": "04efa237-30c3-485b-bab1-c35f47d62e7b name keep, linkedin none"
+    },
+    {
+     "id": "acct:41",
+     "reason": "identity:nothing_to_write",
+     "detail": "04f7c21a-a1da-45e7-84e5-fc6e98cc8685 name keep, linkedin none"
+    },
+    {
+     "id": "acct:42",
+     "reason": "identity:nothing_to_write",
+     "detail": "05039473-7eb7-4fa6-bc5c-4f6ee8a17a19 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:43",
+     "reason": "identity:nothing_to_write",
+     "detail": "050e09d6-3355-4eee-ba3b-c497fc7bbf8e name keep, linkedin none"
+    },
+    {
+     "id": "acct:44",
+     "reason": "identity:nothing_to_write",
+     "detail": "051068f4-c6ae-4b4d-98b7-73ef39ae1b75 name keep, linkedin none"
+    },
+    {
+     "id": "acct:45",
+     "reason": "identity:nothing_to_write",
+     "detail": "052887d9-1497-4ff6-a879-cbdb5fb12fc1 name keep, linkedin none"
+    },
+    {
+     "id": "acct:46",
+     "reason": "identity:nothing_to_write",
+     "detail": "05292717-93e2-470a-ac90-f17802121cd4 name keep, linkedin none"
+    },
+    {
+     "id": "acct:47",
+     "reason": "identity:nothing_to_write",
+     "detail": "052b18e7-de6b-45d4-b8a1-7c8ea60f6c5b name keep, linkedin none"
+    },
+    {
+     "id": "acct:48",
+     "reason": "identity:nothing_to_write",
+     "detail": "054b2e65-19df-4752-966d-4d8b21a4361d name keep, linkedin none"
+    },
+    {
+     "id": "acct:49",
+     "reason": "identity:nothing_to_write",
+     "detail": "05680d8c-fa70-4860-a26e-34f74205a95a name keep, linkedin none"
+    },
+    {
+     "id": "acct:50",
+     "reason": "identity:nothing_to_write",
+     "detail": "05964559-85cd-414f-88fb-ee8f834af38a name keep, linkedin none"
+    },
+    {
+     "id": "acct:51",
+     "reason": "identity:nothing_to_write",
+     "detail": "059ec9b8-00b0-413a-aeec-7f016c8980ed name keep, linkedin none"
+    },
+    {
+     "id": "acct:52",
+     "reason": "identity:nothing_to_write",
+     "detail": "05a73fa9-507b-4350-9d01-a788ed80787f name keep, linkedin none"
+    },
+    {
+     "id": "acct:53",
+     "reason": "identity:nothing_to_write",
+     "detail": "05d63a54-6c8a-4586-98a1-c98b25a1be78 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:54",
+     "reason": "identity:nothing_to_write",
+     "detail": "05de1067-fc28-4f47-b600-bcd1aa0b36c9 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:55",
+     "reason": "identity:nothing_to_write",
+     "detail": "061519b6-9ff6-46c1-ad7e-c1d82ff36ee2 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:56",
+     "reason": "identity:nothing_to_write",
+     "detail": "061dad43-f447-4c2b-8481-80fa984d142d name keep, linkedin keep"
+    },
+    {
+     "id": "acct:57",
+     "reason": "identity:nothing_to_write",
+     "detail": "0642719f-7cff-4323-bfec-3e900b1c6310 name keep, linkedin none"
+    },
+    {
+     "id": "acct:58",
+     "reason": "identity:nothing_to_write",
+     "detail": "06656280-addd-43e5-a1ab-0ddc561c6c2c name keep, linkedin keep"
+    },
+    {
+     "id": "acct:59",
+     "reason": "identity:nothing_to_write",
+     "detail": "066e3cf6-15fa-4393-99dd-a0c2f5929b3b name keep, linkedin none"
+    },
+    {
+     "id": "acct:60",
+     "reason": "identity:nothing_to_write",
+     "detail": "066fb4e7-1763-4f5c-9d39-9b10e8b073c3 name keep, linkedin none"
+    },
+    {
+     "id": "acct:61",
+     "reason": "identity:nothing_to_write",
+     "detail": "0675f38c-231a-49ce-b146-d031dbfe7520 name keep, linkedin none"
+    },
+    {
+     "id": "acct:62",
+     "reason": "identity:nothing_to_write",
+     "detail": "06ad7c99-fb7c-4642-b83c-1b420d67fadf name keep, linkedin none"
+    },
+    {
+     "id": "acct:63",
+     "reason": "identity:nothing_to_write",
+     "detail": "06b7ffe8-914f-4488-9ad3-f4562791978b name keep, linkedin none"
+    },
+    {
+     "id": "acct:64",
+     "reason": "identity:nothing_to_write",
+     "detail": "06d1aa1b-552f-4fad-af6c-f5832211095a name keep, linkedin keep"
+    },
+    {
+     "id": "acct:65",
+     "reason": "identity:nothing_to_write",
+     "detail": "06d2cf64-e233-43f9-bab4-9a94983e8cf3 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:66",
+     "reason": "identity:nothing_to_write",
+     "detail": "06da056a-f5a0-4cd5-b067-65ba008a3246 name keep, linkedin none"
+    },
+    {
+     "id": "acct:67",
+     "reason": "identity:nothing_to_write",
+     "detail": "06e0558f-cbee-4f50-949b-bdfe9fe25314 name keep, linkedin none"
+    },
+    {
+     "id": "acct:68",
+     "reason": "identity:nothing_to_write",
+     "detail": "06e714f7-337d-49be-86ff-0b34c325f968 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:70",
+     "reason": "identity:nothing_to_write",
+     "detail": "0744244d-9961-4f05-8bc0-1d90e671190f name keep, linkedin none"
+    },
+    {
+     "id": "acct:71",
+     "reason": "identity:nothing_to_write",
+     "detail": "076f3f30-ac59-42d8-8540-c992358c6f17 name keep, linkedin none"
+    },
+    {
+     "id": "acct:72",
+     "reason": "identity:nothing_to_write",
+     "detail": "07a0b6a4-4855-41c6-ac72-7a4bcefcd679 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:73",
+     "reason": "identity:nothing_to_write",
+     "detail": "07cc5512-c0c3-4151-b30c-9526f628d8e6 name keep, linkedin none"
+    },
+    {
+     "id": "acct:74",
+     "reason": "identity:nothing_to_write",
+     "detail": "07d4776c-7ecc-4ed9-b559-479c9c0e43e6 name keep, linkedin none"
+    },
+    {
+     "id": "acct:75",
+     "reason": "identity:nothing_to_write",
+     "detail": "07e309e2-0a3d-4378-ab84-2eb60fc50ff6 name keep, linkedin none"
+    },
+    {
+     "id": "acct:76",
+     "reason": "identity:nothing_to_write",
+     "detail": "07fd161d-5b39-4522-b48e-2b87fd8d8a1d name keep, linkedin none"
+    },
+    {
+     "id": "acct:77",
+     "reason": "identity:nothing_to_write",
+     "detail": "08019d8c-8ca2-4941-8923-445fb7b907e4 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:78",
+     "reason": "identity:nothing_to_write",
+     "detail": "0802c27c-de10-4b04-be52-d8fd1c542c67 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:79",
+     "reason": "identity:nothing_to_write",
+     "detail": "080c7cbb-7222-40b4-9dc2-8bb3e2909a28 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:80",
+     "reason": "identity:nothing_to_write",
+     "detail": "082832da-cde4-4c25-8973-52dafc507c37 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:81",
+     "reason": "identity:nothing_to_write",
+     "detail": "0844c20f-3179-4a95-852f-cd7caf290f50 name keep, linkedin none"
+    },
+    {
+     "id": "acct:82",
+     "reason": "identity:nothing_to_write",
+     "detail": "08451cd4-b854-4080-a74b-1bb9bc0c4d91 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:83",
+     "reason": "identity:nothing_to_write",
+     "detail": "08693626-69de-48dc-b391-7750e93166c1 name keep, linkedin none"
+    },
+    {
+     "id": "acct:84",
+     "reason": "identity:nothing_to_write",
+     "detail": "0877b4ff-a21b-4731-9280-4ce27cf257e6 name keep, linkedin none"
+    },
+    {
+     "id": "acct:85",
+     "reason": "identity:nothing_to_write",
+     "detail": "08a97563-3f52-420b-a9e7-0dae1d152450 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:86",
+     "reason": "identity:nothing_to_write",
+     "detail": "08dfb52b-53d2-46b9-afea-da75a7ed886e name keep, linkedin none"
+    },
+    {
+     "id": "acct:87",
+     "reason": "identity:nothing_to_write",
+     "detail": "08f0ba53-9d47-4043-90b0-4bdda371036e name keep, linkedin none"
+    },
+    {
+     "id": "acct:88",
+     "reason": "identity:nothing_to_write",
+     "detail": "08f9151b-2601-46b1-9eb7-684a517d1a95 name retry, linkedin none"
+    },
+    {
+     "id": "acct:89",
+     "reason": "identity:nothing_to_write",
+     "detail": "091f0880-a619-447d-876b-14a03dd6ae83 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:90",
+     "reason": "identity:nothing_to_write",
+     "detail": "092e5e92-2af5-4761-87ae-e915704b2930 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:91",
+     "reason": "identity:nothing_to_write",
+     "detail": "09304779-fff9-48bd-a631-f55ee122ff8c name keep, linkedin none"
+    },
+    {
+     "id": "acct:92",
+     "reason": "identity:nothing_to_write",
+     "detail": "094a74db-3c42-4d91-a0c7-d6113ca2d229 name keep, linkedin none"
+    },
+    {
+     "id": "acct:93",
+     "reason": "identity:nothing_to_write",
+     "detail": "0961cd80-b4f2-46f6-981b-b6bd4e4f5712 name keep, linkedin none"
+    },
+    {
+     "id": "acct:95",
+     "reason": "identity:nothing_to_write",
+     "detail": "09b0c5d1-2803-4862-9ad9-fe509c8be75a name keep, linkedin none"
+    },
+    {
+     "id": "acct:96",
+     "reason": "identity:nothing_to_write",
+     "detail": "09f42c4f-ccfd-4404-a8f0-99ccb912d10d name keep, linkedin none"
+    },
+    {
+     "id": "acct:97",
+     "reason": "identity:nothing_to_write",
+     "detail": "0a237cf7-4f50-4b0b-8c34-372feef2c173 name keep, linkedin none"
+    },
+    {
+     "id": "acct:98",
+     "reason": "identity:nothing_to_write",
+     "detail": "0a29667c-130c-4f9b-bc67-490e8032b090 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:99",
+     "reason": "identity:nothing_to_write",
+     "detail": "0a2d50ec-d87f-40f8-8462-b160eb2f770b name keep, linkedin none"
+    },
+    {
+     "id": "acct:102",
+     "reason": "identity:nothing_to_write",
+     "detail": "0a7635a6-920f-4b19-9903-f11042ff0420 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:103",
+     "reason": "identity:nothing_to_write",
+     "detail": "0a9ba394-e3fc-420c-bfda-ecb2b28156dc name keep, linkedin none"
+    },
+    {
+     "id": "acct:104",
+     "reason": "identity:nothing_to_write",
+     "detail": "0aba5232-2d5e-497a-98f2-e9522c0b8345 name keep, linkedin none"
+    },
+    {
+     "id": "acct:105",
+     "reason": "identity:nothing_to_write",
+     "detail": "0aee4766-7cc5-4450-88a1-757b1ba59f34 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:106",
+     "reason": "identity:nothing_to_write",
+     "detail": "0b4bea9d-ddd2-4848-9fcf-d66e0182b9cb name keep, linkedin keep"
+    },
+    {
+     "id": "acct:107",
+     "reason": "identity:nothing_to_write",
+     "detail": "0b6e9ae5-2cf3-4126-9c85-1473a7028a11 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:108",
+     "reason": "identity:nothing_to_write",
+     "detail": "0b82b949-5bb5-40b7-aaee-77b4b203204c name keep, linkedin none"
+    },
+    {
+     "id": "acct:109",
+     "reason": "identity:nothing_to_write",
+     "detail": "0baeb3dd-28c9-4889-a53e-e51f4b24dbb8 name keep, linkedin none"
+    },
+    {
+     "id": "acct:110",
+     "reason": "identity:nothing_to_write",
+     "detail": "0bc961c6-5b23-453d-96d0-9bafcda26fae name keep, linkedin keep"
+    },
+    {
+     "id": "acct:111",
+     "reason": "identity:nothing_to_write",
+     "detail": "0be915aa-7e75-46fd-954f-8e550d8c0f6a name keep, linkedin none"
+    },
+    {
+     "id": "acct:113",
+     "reason": "identity:nothing_to_write",
+     "detail": "0c6f3355-8417-4dad-ad91-970fa67b1680 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:115",
+     "reason": "identity:nothing_to_write",
+     "detail": "0c9e8f35-07e6-4dea-9db3-7ee3d16684d8 name keep, linkedin none"
+    },
+    {
+     "id": "acct:116",
+     "reason": "identity:nothing_to_write",
+     "detail": "0cb4b5ad-12fb-4dd1-9f85-404d5a07dba5 name keep, linkedin none"
+    },
+    {
+     "id": "acct:117",
+     "reason": "identity:nothing_to_write",
+     "detail": "0ced5443-5fcf-41ff-888e-5ffbe75cb45c name keep, linkedin none"
+    },
+    {
+     "id": "acct:118",
+     "reason": "identity:nothing_to_write",
+     "detail": "0d06291a-5a26-4a24-afce-7e5a4484587d name keep, linkedin none"
+    },
+    {
+     "id": "acct:119",
+     "reason": "identity:nothing_to_write",
+     "detail": "0d24aaa3-b534-4f38-898d-fd00b6064c48 name keep, linkedin none"
+    },
+    {
+     "id": "acct:120",
+     "reason": "identity:nothing_to_write",
+     "detail": "0d4dfecc-f3d8-4b82-87ed-d66162110251 name keep, linkedin none"
+    },
+    {
+     "id": "acct:122",
+     "reason": "identity:nothing_to_write",
+     "detail": "0d6ca226-b9fc-4673-99a6-d71735e56d07 name keep, linkedin none"
+    },
+    {
+     "id": "acct:123",
+     "reason": "identity:nothing_to_write",
+     "detail": "0da1e11d-17b4-4a03-bfe5-a24f98d38ca4 name keep, linkedin none"
+    },
+    {
+     "id": "acct:124",
+     "reason": "identity:nothing_to_write",
+     "detail": "0dad61da-a8d1-4cf0-83a6-ed2c6829ab13 name keep, linkedin none"
+    },
+    {
+     "id": "acct:125",
+     "reason": "identity:nothing_to_write",
+     "detail": "0e2347eb-8323-4e7b-9c70-2441ad653e5d name keep, linkedin none"
+    },
+    {
+     "id": "acct:126",
+     "reason": "identity:nothing_to_write",
+     "detail": "0e3a4232-edf1-4b1a-8647-8a8c34921bb4 name keep, linkedin keep"
+    },
+    {
+     "id": "acct:127",
+     "reason": "identity:nothing_to_write",
+     "detail": "0e712c0f-6110-4262-8403-3fcf035f8463 name keep, linkedin keep"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:21",
+     "reason": "identity:name_fixed",
+     "detail": "0260aeae-f0fb-4087-9bfd-096a9fefbd64 1500 S Albion St Apartments -> MileHighAPTS.com Apartments"
+    },
+    {
+     "id": "acct:24",
+     "reason": "identity:linkedin_fixed",
+     "detail": "02e65eb3-cc1f-43f0-965e-37878f418583 - -> https://www.linkedin.com/company/wasatch-property-managers"
+    },
+    {
+     "id": "acct:29",
+     "reason": "identity:name_fixed",
+     "detail": "03c7ace9-2d95-437d-a62d-591881d9cc65 Expo Park | Lofts -> August Real Estate Co."
+    },
+    {
+     "id": "acct:69",
+     "reason": "identity:name_fixed",
+     "detail": "070c3352-0ae2-49da-8d3b-b5904699cefc Disrupt Management -> Emerge Living"
+    },
+    {
+     "id": "acct:94",
+     "reason": "identity:name_fixed",
+     "detail": "0983b17a-7ab7-49b9-8962-0ab5105f3c9e COTTONWOOD APARTMENTS 1 -> Hale Properties"
+    },
+    {
+     "id": "acct:100",
+     "reason": "identity:binned",
+     "detail": "0a51ba7f-6538-469e-b23a-1e02377114fc icp_status In ICP -> Unreachable"
+    },
+    {
+     "id": "acct:101",
+     "reason": "identity:binned",
+     "detail": "0a69f1ff-6767-4340-ac08-56029852d7b7 icp_status In ICP -> Unreachable"
+    },
+    {
+     "id": "acct:112",
+     "reason": "identity:linkedin_fixed",
+     "detail": "0c5abbe4-67c3-4d5b-8a11-34f23e5a0a19 - -> https://www.linkedin.com/company/keyrenter-property-management-west-seattle"
+    },
+    {
+     "id": "acct:114",
+     "reason": "identity:name_fixed",
+     "detail": "0c95c89f-23af-49b9-af73-8d41030667c9 Marbella Apartments -> Nuvo"
+    },
+    {
+     "id": "acct:121",
+     "reason": "identity:linkedin_fixed",
+     "detail": "0d6767eb-99c0-404c-80a1-ee390cf5796a - -> https://www.linkedin.com/company/pmi-terminus"
+    }
+   ],
+   "seconds": 5.725
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 5.725,
+  "by_stage": {
+   "identity": 5.725
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity": {
+   "accounts": 128,
+   "written": 10,
+   "names_fixed": 5,
+   "linkedins_fixed": 3,
+   "binned": 2,
+   "icp_set": 0,
+   "stale": 0,
+   "by_reason": {
+    "identity:nothing_to_write": 118
+   }
+  },
+  "throttled": {
+   "attio": 0
+  }
+ }
+}
