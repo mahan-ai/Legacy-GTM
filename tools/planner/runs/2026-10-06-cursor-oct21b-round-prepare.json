@@ -1,11 +1,35 @@
 {
- "steps": {},
- "status": "retry",
- "pid": 6461,
+ "steps": {
+  "check": {
+   "preflight": "tools/planner/runs/2026-10-06-cursor-oct21b-preflight.json",
+   "vendor_flags": 3,
+   "status": "done",
+   "started": "2026-10-21T17:17:01Z",
+   "at": "2026-10-21T17:17:07Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832"
+  },
+  "sweep": {
+   "status": "done",
+   "started": "2026-10-21T17:17:07Z",
+   "at": "2026-10-21T17:17:56Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832"
+  },
+  "pick": {
+   "accounts": 100,
+   "pull": "pulled",
+   "commit": "nothing new to commit",
+   "status": "done",
+   "started": "2026-10-21T17:17:56Z",
+   "at": "2026-10-21T17:24:38Z",
+   "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832"
+  }
+ },
+ "status": "running",
+ "pid": 9435,
  "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
- "started": "2026-10-21T17:13:08Z",
- "ended": "2026-10-21T17:13:13Z",
+ "started": "2026-10-21T17:17:01Z",
+ "ended": null,
  "error": null,
- "step": "check",
+ "step": "pick",
  "retried": "2026-10-21T17:16:57Z"
 }
