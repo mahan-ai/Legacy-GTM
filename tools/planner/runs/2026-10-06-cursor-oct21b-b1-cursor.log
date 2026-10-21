@@ -5,3 +5,36 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21b-b1-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21b-b1-p2   [2026-10-21T17:38:09Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 17  stopped 8  BALANCED
+fill  arrived 25  passed 19  stopped 6  BALANCED
+route  arrived 19  passed 19  stopped 0  BALANCED
+research  arrived 6  passed 0  stopped 6  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (8)  0aba5232-2d5e-497a-98f2-e9522c0b8345, 0b82b949-5bb5-40b7-aaee-77b4b203204c, 0be915aa-7e75-46fd-954f-8e550d8c0f6a, 0c95c89f-23af-49b9-af73-8d41030667c9, 0cb4b5ad-12fb-4dd1-9f85-404d5a07dba5
+-- fill stopped, by reason --
+  fill:level_taken  (6)  00b30ad0-4299-4e89-a08a-fccf5d9f5761, e0c5b59d-4d4d-46c0-ae69-52aa634d8e97, 2caf3a86-8dea-4cbc-a52b-ed48bfcdf17b, 3462cde1-8ff1-4e0d-afd6-5d78b6bafecb, bd815061-f871-4539-b113-b10e802ba6cb
+-- research stopped, by reason --
+  research:hook_pending  (6)  23f4d92a-9f63-4f93-ab15-d7d344b387f0, 5bf855a6-64b2-4697-837a-16a56cbef09c, f9df4a05-8807-4b54-a68a-9285fb915f3d, 471891b8-9e80-4149-8609-c95a23acc53f, 0da6048a-1e22-443d-8fee-e9db271f89c3
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b1-p2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b1-p2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b1-p2-presence-needed.json (16 to read)
+picks by channel: Email 19, LinkedIn 0
+accounts by size: 11-50 17
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct21b-b1-p2-facts-needed.json --label cursor-oct21b-b1-listings   [2026-10-21T17:38:34Z]
+run 2026-10-21-cursor-oct21b-b1-listings
+/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-listings/prompts/listings-01.md
+/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-listings/prompts/listings-02.md
+listings  arrived 9  passed 9  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-listings-listings-prepare.json
+[exit 0]
