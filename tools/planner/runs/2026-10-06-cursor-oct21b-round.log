@@ -43,3 +43,8 @@ vendor health: 3 red flag(s)
   spend guard: ok (Apify $109.04 left this cycle)
 git push to main: ok
 check: NOT READY (EXA_API_KEY)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 0   [2026-10-21T17:10:11Z]
+batch_log: 74 rows (69 batches, 13 days) written to Batches!A1:Y75
+batch_log: Daily: 21 days; totals People contacted 2028, Emails sent 1929, Accounts used 1446, Accounts selected 1336, People found 10065, Contacted at searched accounts 1896, New conversations 9; reached to date 1068, In-ICP 3932, never picked 2219; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+[2026-10-21T17:13:02Z] retry prepare: failure and attempt counters cleared
