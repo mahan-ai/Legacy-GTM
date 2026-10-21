@@ -400,3 +400,611 @@ stamp  arrived 6  passed 6  stopped 0  BALANCED
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct21c-b3-final-routing.json --label cursor-oct21c-b3-review --apply   [2026-10-21T20:13:58Z]
+REVIEW   19 picks, 14 personalized rendered, 14 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft
+              5  review:not_personalized
+
+run report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21c-b3-review.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner.batch_index --batch cursor-oct21c-b3 --plan-date 2026-10-06 --today 2026-10-21 --append   [2026-10-21T20:14:14Z]
+{
+  "batch": "cursor-oct21c-b3",
+  "plan_date": "2026-10-06",
+  "run_date": "2026-10-21",
+  "accounts": [
+    {
+      "record_id": "1bb4f1f7-0226-4e60-84c5-019c17223c7b",
+      "name": "4 Winds North - Estate Management",
+      "domain": "fourwindsnorth.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1c05fedb-6c51-404f-84fc-374009b219fc",
+      "name": "Heart Property Management - Houston",
+      "domain": "heartpm.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1c41002f-6519-436d-9d24-a21debbb6ef6",
+      "name": "GIM Property Management",
+      "domain": "getgim.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1c4bb442-371c-4892-a248-9d5b51e2d4f2",
+      "name": "LinebackerProperties",
+      "domain": "linebackerproperties.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Owner-operator"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 0,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1c65b100-2ced-4dc8-b95a-6d97eb5797c3",
+      "name": "Great Pumpkin Properties LLC",
+      "domain": "pumpkinproperties.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1cc16f80-4b6f-4f5a-997d-55f68930e455",
+      "name": "Ritz Properties Inc",
+      "domain": "ritzproperties.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1cd24023-0590-4745-bd89-c56e59e33cbe",
+      "name": "PMI Willow Glen",
+      "domain": "pmiwillowglen.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1cdb9164-6cff-47e3-a791-9ca9fd8d13ab",
+      "name": "Trident Property Management",
+      "domain": "tridentmanager.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 3,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 6,
+      "levels_with_candidates": [
+        "L1",
+        "L2",
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1d04cf3e-3d26-4aec-a85c-bcb7277f6f56",
+      "name": "Kentuckiana Property Management LLC",
+      "domain": "kypmllc.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 3,
+      "levels_with_candidates": [
+        "L1",
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1d213f1f-430b-4633-9bde-e15fe0a3fdff",
+      "name": "Superior Property Management",
+      "domain": "spmhouston.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 0,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1d4df157-ba7f-48e0-b3c5-01c0ecde5039",
+      "name": "Lakeshore Property Management LLC",
+      "domain": "pmilakeshore.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1d6267c2-9125-4f6d-abff-5db74361e841",
+      "name": "LRA Property Management",
+      "domain": "libuttira.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1d7779fc-f9b9-46de-9e53-be10cfd24ff8",
+      "name": "Fathom Property Management",
+      "domain": "fathompm.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 4,
+      "levels_with_candidates": [
+        "L1",
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1d932bc8-994f-4a6a-abcb-a6fae325cfff",
+      "name": "Dragonfly Property Management",
+      "domain": "sandiegodragonfly.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 3,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1d998289-403c-40d1-bacf-e18cbee0ed12",
+      "name": "Zeal Property Management",
+      "domain": "zealmgmt.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 3,
+      "levels_with_candidates": [
+        "L1",
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1db89722-d606-446f-a6be-99861abeb7b7",
+      "name": "Cadisa Inc. Miami Property Management Condo HOA",
+      "domain": "cadisainc.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    }
+  ],
+  "account_sizes": {
+    "11-50": 16
+  },
+  "finder": {
+    "searched_accounts": 25,
+    "people_found": 43,
+    "people_per_searched_account": 1.72,
+    "spend_usd": 0.5211
+  },
+  "banked": null,
+  "listing_groups": {
+    "with_days": 6,
+    "no_days": 3,
+    "none": 4,
+    "not_researched": 3
+  },
+  "picks": {
+    "total": 19,
+    "by": {
+      "sales": {
+        "L4": 6,
+        "L1": 2
+      },
+      "podcast": {
+        "L4": 3
+      },
+      "mentorship": {
+        "L4": 3
+      },
+      "content": {
+        "L2": 1,
+        "L1": 2,
+        "L4": 2
+      }
+    },
+    "by_channel": {
+      "Email": 19,
+      "LinkedIn": 0
+    },
+    "with_email": 19
+  },
+  "share_check": {
+    "groups": [
+      {
+        "persona": "C-suite",
+        "size": 14,
+        "rows": [
+          {
+            "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+            "status": "Live",
+            "share": 50.0,
+            "quota": 7,
+            "assigned": 7
+          },
+          {
+            "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+            "status": "Live",
+            "share": 20.0,
+            "quota": 3,
+            "assigned": 3
+          },
+          {
+            "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+            "status": "Live",
+            "share": 20.0,
+            "quota": 3,
+            "assigned": 3
+          },
+          {
+            "row": "content/Leasing/L4/C-suite/11-250/advice",
+            "status": "Live",
+            "share": 10.0,
+            "quota": 1,
+            "assigned": 1
+          }
+        ]
+      },
+      {
+        "persona": "Leasing manager",
+        "size": 1,
+        "rows": [
+          {
+            "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+            "status": "Live",
+            "share": 70.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "content/Leasing/L2/Manager/11-250/advice",
+            "status": "Live",
+            "share": 30.0,
+            "quota": 0,
+            "assigned": 0
+          }
+        ]
+      },
+      {
+        "persona": "Leasing agent",
+        "size": 4,
+        "rows": [
+          {
+            "row": "sales/Leasing/L1/Agent/11-250/intro",
+            "status": "Live",
+            "share": 70.0,
+            "quota": 3,
+            "assigned": 3
+          },
+          {
+            "row": "content/Leasing/L1/Agent/11-250/advice",
+            "status": "Live",
+            "share": 30.0,
+            "quota": 1,
+            "assigned": 1
+          }
+        ]
+      }
+    ],
+    "walk": {
+      "facts": true,
+      "fell_back": 3,
+      "no_row_fits": 0,
+      "facts_pending": 0,
+      "landed": [
+        {
+          "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "status": "Live",
+          "count": 6
+        },
+        {
+          "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "row": "content/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "status": "Live",
+          "count": 3
+        },
+        {
+          "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 3
+        },
+        {
+          "head": "content/Leasing/L4/C-suite/11-250/advice",
+          "row": "content/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L2/Manager/11-250/slow-listing",
+          "row": "content/Leasing/L2/Manager/11-250/advice",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L1/Agent/11-250/intro",
+          "row": "sales/Leasing/L1/Agent/11-250/intro",
+          "status": "Live",
+          "count": 2
+        },
+        {
+          "head": "sales/Leasing/L1/Agent/11-250/intro",
+          "row": "content/Leasing/L1/Agent/11-250/advice",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "content/Leasing/L1/Agent/11-250/advice",
+          "row": "content/Leasing/L1/Agent/11-250/advice",
+          "status": "Live",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "contact": {
+    "rounds": 2,
+    "emails_found": 19,
+    "emails_failed": 12,
+    "vendor_errors": 0,
+    "spend_usd": 0.4638
+  },
+  "research": {
+    "openers": {
+      "prompts": 1,
+      "passed": 8,
+      "stopped": 11
+    },
+    "hooks": {
+      "people_by_status": {
+        "stamped": 6
+      },
+      "exa_usd": 0.091
+    }
+  },
+  "review": {
+    "rendered": 14,
+    "changed_last_render": 14,
+    "by_reason": {
+      "review:not_personalized": 5
+    }
+  },
+  "spend_usd": {
+    "finder": 0.5211,
+    "contact": 0.4638,
+    "hooks_exa": 0.091,
+    "total": 1.0759
+  },
+  "minutes_by_step": {
+    "find": 2.23,
+    "bank": null,
+    "listings": 30.08,
+    "contact": 4.87,
+    "openers": 20.97,
+    "hooks": null,
+    "review": 0.27
+  },
+  "run_files": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-listings-facts.json",
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-listings2-facts.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-c1-contact.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-c2-contact.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-aimpropertiesnm-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-brazosresmgmt-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-c1pm-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-cadisainc-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-fathompm-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-fourwindsnorth-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-getgim-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-heartpm-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-kypmllc-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-libuttira-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-linebackerproperties-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-northloyal-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-pmilakeshore-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-pmiwillowglen-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-premierpropertymgmt-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-pumpkinproperties-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-ritzproperties-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-rovirapmorlando-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-sandiegodragonfly-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-spmhouston-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-tgnlosangelespropertymanagement-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-tridentmanager-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-walnutstreetrentals-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-whitestonepg-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b3-find-zealmgmt-com.json",
+    "tools/ingest/runs/2026-10-21-cursor-oct21c-b3-review.json",
+    "tools/planner/runs/2026-10-06-cursor-oct21c-b3-final-plan.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b3-hooks/state.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings-all-facts.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings-facts.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings-listings-ingest.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings-listings-prepare.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings2-facts.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings2-listings-ingest.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings2-listings-prepare.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b3-openers-openers-ingest.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b3-openers-openers-prepare.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b3-openers-openers-stamp.json"
+  ]
+}
+appended to context/history/batch-index.jsonl
+[exit 0]
