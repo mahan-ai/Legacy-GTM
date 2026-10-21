@@ -189,3 +189,25 @@ accounts by size: 11-50 16
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T19:39:21Z]
+[commit: committed and pushed to main]   [2026-10-21T19:39:21Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct21c-b4-c3-input.json --label cursor-oct21c-b4-c3 --cap-usd 0.10 --apply   [2026-10-21T19:39:21Z]
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 0  stopped 1  BALANCED
+finders  arrived 1  passed 0  stopped 1  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 0  stopped 1  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  d755dbee-090d-4dcb-972e-1458df2d75b0
+-- finders stopped, by reason --
+  finder:not_found  (1)  d755dbee-090d-4dcb-972e-1458df2d75b0
+-- outcome stopped, by reason --
+  contact:not_found  (1)  d755dbee-090d-4dcb-972e-1458df2d75b0
+[exit 0]

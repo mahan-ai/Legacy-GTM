@@ -93,3 +93,30 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-21T19:36:28Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct21c-b3-f1-contact.json --label cursor-oct21c-b3-c1 --cap-usd 2.00 --apply   [2026-10-21T19:36:28Z]
+pick  arrived 23  passed 23  stopped 0  BALANCED
+recheck  arrived 1  passed 0  stopped 1  BALANCED
+convention  arrived 23  passed 0  stopped 23  BALANCED
+finders  arrived 23  passed 15  stopped 8  BALANCED
+verify  arrived 15  passed 13  stopped 2  BALANCED
+refind  arrived 1  passed 0  stopped 1  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 23  passed 13  stopped 10  BALANCED
+write  arrived 23  passed 23  stopped 0  BALANCED
+queue  arrived 13  passed 13  stopped 0  BALANCED
+-- recheck stopped, by reason --
+  verify:invalid  (1)  bde3021a-de8f-40dc-adc0-336f7aa9c443
+-- convention stopped, by reason --
+  convention:no_pattern  (23)  281762a0-80e5-41e1-953b-fe6f69b1daa5, 2fa93e81-bee9-47db-a26e-1a7e9a1811c7, 366288fc-85d4-4a31-b02e-174aadaf3821, 81a957c3-42e8-48c1-bfc6-1aab2a56fe2a, 82af9e03-54e5-4d54-9040-f39248906692
+-- finders stopped, by reason --
+  finder:not_found  (8)  2fa93e81-bee9-47db-a26e-1a7e9a1811c7, 81a957c3-42e8-48c1-bfc6-1aab2a56fe2a, 82af9e03-54e5-4d54-9040-f39248906692, f328184a-8baa-4d37-9eea-973f436bb7c0, 15267f2a-165f-454b-9a35-eb8f2cb457f0
+-- verify stopped, by reason --
+  verify:invalid  (2)  a1283830-8d35-4dc7-809a-4afdb3ecd504, bde3021a-de8f-40dc-adc0-336f7aa9c443
+-- refind stopped, by reason --
+  finder:not_found  (1)  a1283830-8d35-4dc7-809a-4afdb3ecd504
+-- outcome stopped, by reason --
+  contact:not_found  (8)  2fa93e81-bee9-47db-a26e-1a7e9a1811c7, 81a957c3-42e8-48c1-bfc6-1aab2a56fe2a, 82af9e03-54e5-4d54-9040-f39248906692, f328184a-8baa-4d37-9eea-973f436bb7c0, 15267f2a-165f-454b-9a35-eb8f2cb457f0
+  contact:invalid  (2)  bde3021a-de8f-40dc-adc0-336f7aa9c443, a1283830-8d35-4dc7-809a-4afdb3ecd504
+[exit 0]
+[plan lock: waited 4s]   [2026-10-21T19:39:44Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21c-b3-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21c-b3-r1 --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-listings-facts.json   [2026-10-21T19:39:44Z]
