@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21b-b4-listings2-listings-ingest",
+ "label": "cursor-oct21b-b4-listings2-listings-ingest",
+ "started": "2026-10-21T18:15:17Z",
+ "ended": "2026-10-21T18:15:17Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21b-b4-listings2",
+  "today": "2026-10-21",
+  "facts_path": "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-listings2-facts.json",
+  "facts_written": 6,
+  "by_category": {
+   "with_days": 2,
+   "no_days": 0,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "14e1ba6f-95f0-45a1-ae81-2cedb2ac3bbd",
+    "domain": "elitaliving.com",
+    "name": "Elita Living Real Estate, LLC",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "151f1c68-ae60-4cbe-9108-89a921af19a0",
+    "domain": "thewilsonagencytn.com",
+    "name": "The Wilson Agency",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

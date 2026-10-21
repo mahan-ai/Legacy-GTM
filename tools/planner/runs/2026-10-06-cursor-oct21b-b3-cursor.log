@@ -227,3 +227,22 @@ accounts by size: 11-50 13
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T18:15:45Z]
+[commit: committed and pushed to main]   [2026-10-21T18:15:45Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-21-cursor-oct21b-b3-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct21b-b3-final-plan.json --label cursor-oct21b-b3-openers   [2026-10-21T18:15:45Z]
+run 2026-10-21-cursor-oct21b-b3-openers
+/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b3-openers/prompts/openers-01.md
+openers  arrived 11  passed 6  stopped 5  BALANCED
+-- openers stopped, by reason --
+  openers:held  (4)  71acc61e-55fc-403f-a943-b8fe5d2bda49, ca1d78d2-b6c5-4aae-918d-b6fd957e3edc, 490f92f8-6215-4eec-9dff-6d68d96addd9, 5f5e1742-e549-41b7-a35d-4a3143fd9332
+  openers:not_sales  (1)  8a5557c8-da2c-4245-af15-45c0ab96fa0c
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b3-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct21b-b3-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct21b-b3-final-research-emailable.json   [2026-10-21T18:15:45Z]
+hookable: 4 of 4 -> tools/planner/runs/2026-10-06-cursor-oct21b-b3-final-research-emailable.json Email 4
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct21b-b3-final-research-emailable.json --label cursor-oct21b-b3-hooks --max-searches 600 --batch-size 5   [2026-10-21T18:15:45Z]

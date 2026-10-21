@@ -1,0 +1,72 @@
+{
+ "run_id": "2026-10-21-cursor-oct21b-b4-listings2",
+ "generated_at": "2026-10-21T18:15:17Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "14e1ba6f-95f0-45a1-ae81-2cedb2ac3bbd",
+   "domain": "elitaliving.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow price history for 19821 Whitman Pl N, Seattle, WA 98133 shows the latest Listed for rent row on 9/2/2026 (later rows are price changes only); 2026-10-21 minus 2026-09-02 is 49 days. The same address is on https://elita.appfolio.com/listings today as unit #1 at $2,495."
+  },
+  {
+   "scope": "account",
+   "account_id": "14e1ba6f-95f0-45a1-ae81-2cedb2ac3bbd",
+   "domain": "elitaliving.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "19821 Whitman Place N",
+   "source_url": "https://www.zillow.com/homes/19821-Whitman-Place-N-Seattle,-WA-98133_rb/",
+   "evidence": "The AppFolio card is 19821 Whitman Place N #1, Seattle, WA 98133, a townhome at $2,495. The Zillow page for that address is a Seattle 98133 townhouse for rent whose description names Elita Living, and the 10/12/2026 price change brings the ask to $2,495, matching the feed. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "14e1ba6f-95f0-45a1-ae81-2cedb2ac3bbd",
+   "domain": "elitaliving.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_days",
+   "value": "49",
+   "source_url": "https://www.zillow.com/homes/19821-Whitman-Place-N-Seattle,-WA-98133_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-02"
+  },
+  {
+   "scope": "account",
+   "account_id": "151f1c68-ae60-4cbe-9108-89a921af19a0",
+   "domain": "thewilsonagencytn.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow price history for 1429 Stratford Rd #8, Kingsport, TN 37664 has the latest Listed for rent row on 9/2/2026, then price changes only; 2026-10-21 minus 2026-09-02 is 49 days. That unit is on The Wilson Agency Buildium rentals page today at $1,100. The next-oldest dated rental still under 70 days is 116 Tipton Street #401, listed 9/4/2026 (47 days)."
+  },
+  {
+   "scope": "account",
+   "account_id": "151f1c68-ae60-4cbe-9108-89a921af19a0",
+   "domain": "thewilsonagencytn.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "1429 Stratford Road #8",
+   "source_url": "https://www.zillow.com/homes/1429-Stratford-Road-Kingsport,-TN-37664_rb/",
+   "evidence": "Buildium unit 8 at 1429 Stratford Road, Kingsport, TN 37664 is $1,100, 2 bed / 1 bath / 1,000 sqft, and the description opens with the same Stratford Road welcome as the Zillow page, which resolved to #8 in Kingsport and shows the ask cut to $1,100 on 9/11/2026. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "151f1c68-ae60-4cbe-9108-89a921af19a0",
+   "domain": "thewilsonagencytn.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_days",
+   "value": "49",
+   "source_url": "https://www.zillow.com/homes/1429-Stratford-Road-Kingsport,-TN-37664_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-02"
+  }
+ ]
+}
