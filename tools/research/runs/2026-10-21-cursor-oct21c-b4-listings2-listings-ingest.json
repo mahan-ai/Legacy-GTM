@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21c-b4-listings2-listings-ingest",
+ "label": "cursor-oct21c-b4-listings2-listings-ingest",
+ "started": "2026-10-21T19:52:29Z",
+ "ended": "2026-10-21T19:52:29Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21c-b4-listings2",
+  "today": "2026-10-21",
+  "facts_path": "/workspace/tools/research/runs/2026-10-21-cursor-oct21c-b4-listings2-facts.json",
+  "facts_written": 4,
+  "by_category": {
+   "with_days": 0,
+   "no_days": 2,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "1f57b5fd-c278-4c28-b0b2-29d7e8a2dba8",
+    "domain": "onenessmgmt.com",
+    "name": "ONENESS MANAGEMENT",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "1f87d55d-8fe9-4afc-b994-590cf81b00ed",
+    "domain": "rpmbaystatewest.com",
+    "name": "Real Property Management Bay State West",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}
