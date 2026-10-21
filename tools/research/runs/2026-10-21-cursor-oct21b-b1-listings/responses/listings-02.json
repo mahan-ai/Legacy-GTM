@@ -1,0 +1,73 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "0da1e11d-17b4-4a03-bfe5-a24f98d38ca4",
+      "domain": "rootsrealtypm.com",
+      "name": "Roots Realty",
+      "listing_model": "per-address",
+      "live_listings": 12,
+      "feed_url": "https://rootsrealty.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1495 Vrain St #207",
+        "address_full": "1495 Vrain St #207, Denver, CO 80204",
+        "days": 65,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-17",
+        "source_url": "https://www.zillow.com/homes/1495-Vrain-St-207-Denver,-CO-80204_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the Roots Realty AppFolio feed today at $1,095, and the Zillow rental uses the same Sloan's Lake description and rent."
+      },
+      "evidence": "On 2026-10-21 the Roots Realty feed listed 1495 Vrain St #207 at $1,095 with the Sloan's Lake condo copy that Zillow repeats. Zillow's latest Listed for rent row is 2026-08-17, 65 days before 2026-10-21. 1336 N Logan St #203 (listed 2026-06-15) and 1245 N Lafayette St #204 (listed 2026-06-23) are on the same feed but past 70 days.",
+      "unknowns": "1000 N Monaco Street Pkwy resolved on Zillow to a sale estimate, not a rental price history. 19617 E Fair Dr was not dated; it is the first row in AppFolio's most-recent sort."
+    },
+    {
+      "account_id": "0dad61da-a8d1-4cf0-83a6-ed2c6829ab13",
+      "domain": "tackservice.com",
+      "name": "Tack Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "tackservice.com (Tack Properties, owner Jonathon Tack, Austin) has no vacancies page. AppFolio subdomains tackproperties, tackservice, tackmanagement, tackprop, and tack, and Buildium accounts of those names, are not this firm.",
+      "unknowns": "Tack Management's Hutto communities (Muirfield Townhomes, Double Eagle, Star Ranch; alex@tackmgmt.com) were not tied to tackservice.com."
+    },
+    {
+      "account_id": "0e2347eb-8323-4e7b-9c70-2441ad653e5d",
+      "domain": "prvhome.com",
+      "name": "Pacific Realty Ventures",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://pacificrealtyventuresllc.managebuilding.com/Resident/public/rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "On 2026-10-21 the Pacific Realty Ventures LLC Buildium rentals page said there are no available rentals. A cached detail URL for 1279 Kaeleku Street redirected to that empty page. prvhome.com's search is a Hawaii brokerage index, not their rental inventory.",
+      "unknowns": "No live rental outside that empty Buildium feed was attributed to Pacific Realty Ventures."
+    },
+    {
+      "account_id": "0e3a4232-edf1-4b1a-8647-8a8c34921bb4",
+      "domain": "andcomanagement.com",
+      "name": "Andco Management, Ltd.",
+      "listing_model": "per-address",
+      "live_listings": 13,
+      "feed_url": "https://andcomgmt.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2612 N Halsted St #2RS",
+        "address_full": "2612 N. Halsted St. #2RS, Chicago, IL 60614",
+        "days": 69,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-13",
+        "source_url": "https://www.zillow.com/homes/2612-N-Halsted-St-2RS-Chicago,-IL-60614_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio detail page prints Andco Management, Ltd. and (773) 477-3278, and the $3,800 rehabbed Lincoln Park copy matches the Zillow rental."
+      },
+      "evidence": "https://andcomgmt.appfolio.com/listings/detail/5c24b56f-d81b-473b-815a-6988016f0add was live on 2026-10-21 at $3,800 and signs Andco Management, Ltd. (773) 477-3278. Zillow's latest Listed for rent row is 2026-08-13, 69 days before 2026-10-21. 1331 W Addison St #2A listed 2026-04-28 (176 days) and was not used.",
+      "unknowns": "No Zillow rental page for 719 W. Buckingham #2, 1317 W. Addison St. #2B, 1307 W. Addison St. #3A, or 1952 W. Belle Plaine Ave. #2. The marketing vacancies page rendered no listings without JavaScript; the live inventory is the AppFolio feed."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b1-presence-presence",
+ "label": "cursor-oct21b-b1-presence-presence",
+ "started": "2026-10-21T17:38:35Z",
+ "ended": "2026-10-21T17:39:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "presence",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 59.902
+  }
+ ],
+ "cost": {
+  "cap_usd": 0.25,
+  "spent_usd": 0.068,
+  "by_kind": {
+   "presence_profile": 0.064,
+   "presence_post": 0.004,
+   "presence_comment": 0.0
+  },
+  "total_usd": 0.068
+ },
+ "timings": {
+  "total_seconds": 59.902,
+  "by_stage": {
+   "presence": 59.902
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "needed_file": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-p2-presence-needed.json",
+  "today": "2026-10-21",
+  "facts_path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b1-presence-presence-facts.json",
+  "verdicts": {
+   "strong": 6,
+   "weak": 4,
+   "left": 6
+  },
+  "cached": 0,
+  "read": 16,
+  "activity_read": 4,
+  "rows": [
+   {
+    "record_id": "fdaf6358-5831-4fc9-8082-36a274dca2aa",
+    "verdict": "left",
+    "why": "current company: Self-employed"
+   },
+   {
+    "record_id": "00b30ad0-4299-4e89-a08a-fccf5d9f5761",
+    "verdict": "left",
+    "why": "current company: Washington Real Estate School"
+   },
+   {
+    "record_id": "f53fd163-7154-4ff5-ac46-f6567d7d30c1",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "f5041663-2811-401a-99ad-0e81053aa56c",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "d076928e-acda-474b-9380-7263a0f6d5fb",
+    "verdict": "left",
+    "why": "current company: eXp Realty"
+   },
+   {
+    "record_id": "0da6048a-1e22-443d-8fee-e9db271f89c3",
+    "verdict": "left",
+    "why": "current company: Athena Private Client Group"
+   },
+   {
+    "record_id": "16cb76bd-7a4a-4f02-a9e9-ebb3f93928f6",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "66014bb2-3ee2-4368-b289-4255c4ee811e",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "d4f34b94-9656-430a-9c88-1252a821c0bf",
+    "verdict": "left",
+    "why": "current company: Best Nest Property Management"
+   },
+   {
+    "record_id": "233a33ea-a3e1-4404-872f-c61f0de776b1",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "2caf3a86-8dea-4cbc-a52b-ed48bfcdf17b",
+    "verdict": "strong",
+    "why": "still at the account, connections 500+"
+   },
+   {
+    "record_id": "87d6ce5b-7ca4-4149-b7d2-444976ded22e",
+    "verdict": "left",
+    "why": "current company: Anuvi"
+   },
+   {
+    "record_id": "f9df4a05-8807-4b54-a68a-9285fb915f3d",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "bd815061-f871-4539-b113-b10e802ba6cb",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "9503371d-ff4d-41ad-8f92-4f6b6a7b065b",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   },
+   {
+    "record_id": "3b790eee-9b42-47c8-af16-d9220ad37f05",
+    "verdict": "weak",
+    "why": "under 500 connections, no post or comment in 90 days"
+   }
+  ],
+  "failed_profile_run": false
+ }
+}
