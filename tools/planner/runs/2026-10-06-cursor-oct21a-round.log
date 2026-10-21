@@ -3,3 +3,35 @@
 [2026-10-21T10:43:46Z] b2: batch state initialised
 [2026-10-21T10:43:46Z] b3: batch state initialised
 [2026-10-21T10:43:46Z] b4: batch state initialised
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/round.py _prepare --state tools/planner/runs/2026-10-06-cursor-oct21a-round-state.json   [2026-10-21T10:43:55Z]
+[2026-10-21T10:43:55Z] launched the round prepare (pid 3310, attempt 1)
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py check --plan-today 2026-10-21 --out tools/planner/runs/2026-10-06-cursor-oct21a-preflight.json --linkedin   [2026-10-21T10:43:55Z]
+secrets: all 10 set
+python: 3.12.3
+time zone: Europe/London (zone data present)
+sheet: oauth helper (read probe ok)
+plan day 2026-10-21, Email: P 388 (Podcast 70, Mentorship 62, Sales 210, Content 46)
+plan day 2026-10-21, LinkedIn: P 12 (Podcast LinkedIn 4, Mentorship LinkedIn 4, Sales LinkedIn 4)
+linkedin engine: ENGINE_URL and ENGINE_FACADE_KEY set
+linkedin engine: 10 of 17 campaigns live; seats sending: filip-main, luka-main, mahan-main
+linkedin engine: dryRun is not readable from here (control:status has no facade route): the box or the laptop runs control:status for dryRun=false
+apify: concurrent runs limit 128
+exa: credits ok
+vendor health: 2 red flag(s)
+  RED FLAG Findymail: 514 refusals in the last 7d (402 refused ×514)
+  RED FLAG InboxKit: balance 1 credits is under the 429 floor (auto top-up off)
+  spend guard: ok (Apify $110.68 left this cycle)
+git push to main: ok
+check: OK
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-21T10:44:04Z]
+sweep  arrived 11812  passed 1  stopped 11811
+close  arrived 1  passed 1  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-21-sweep-completed.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct21a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-21T10:45:03Z]
