@@ -1,0 +1,470 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-21-cursor-oct21c-b1-openers",
+ "label": "cursor-oct21c-b1-openers",
+ "started": "2026-10-21T19:53:10Z",
+ "today": "2026-10-21",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct21c-b1-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-21-cursor-oct21c-b1-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "01ccd54e-ec13-44bc-b3e6-8b1bb9813360": {
+   "record_id": "01ccd54e-ec13-44bc-b3e6-8b1bb9813360",
+   "account_id": "18b93dd9-52cb-4f76-bd76-732ed22bd089",
+   "first_name": "Ben",
+   "job_title": "Broker/Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "yellowkeypm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "4131 Chelsea Manor Circle",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "18b93dd9-52cb-4f76-bd76-732ed22bd089",
+     "domain": "yellowkeypm.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 4131 Chelsea Manor Cir, Aurora, IL 60504 shows Listed for rent on 2026-09-10 at $3,300, now $2,990; 2026-10-21 minus that date is 41 days. The firm's homes-for-rent page lists it today. The other five live rentals have later Listed-for-rent dates (2026-09-18 through 2026-10-20)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "18b93dd9-52cb-4f76-bd76-732ed22bd089",
+     "domain": "yellowkeypm.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "4131 Chelsea Manor Circle",
+     "source_url": "https://www.zillow.com/homes/4131-Chelsea-Manor-Circle-Aurora,-IL-60504_rb/",
+     "evidence": "Zillow description names Yellow Key Property Management, and the same townhouse at $2,990 is on yellowkeypropertymanagement.com/homes-for-rent and the yellowkeypm.rentvine.com listings feed today. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "18b93dd9-52cb-4f76-bd76-732ed22bd089",
+     "domain": "yellowkeypm.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "41",
+     "source_url": "https://www.zillow.com/homes/4131-Chelsea-Manor-Circle-Aurora,-IL-60504_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-10"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "09",
+    "10",
+    "18",
+    "20",
+    "21",
+    "41",
+    "300",
+    "990",
+    "2026",
+    "4131",
+    "60504"
+   ],
+   "body": ""
+  },
+  "cfebe8bb-5980-45c5-afd2-e8b83eb09491": {
+   "record_id": "cfebe8bb-5980-45c5-afd2-e8b83eb09491",
+   "account_id": "18d29433-d87f-4b2f-89fe-ec1ff0815c9a",
+   "first_name": "Tim",
+   "job_title": "Founder",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "sandiegopropertygroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1423 Graves Ave #170",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "18d29433-d87f-4b2f-89fe-ec1ff0815c9a",
+     "domain": "sandiegopropertygroup.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 1423 Graves Ave Unit 170, El Cajon, CA 92021 shows Listed for rent on 2026-09-17 at $2,575 (price change to $2,475 on 2026-10-15); 2026-10-21 minus that date is 34 days. The firm's site has no public vacancies page; AppFolio, Buildium, and Rentvine subdomains were not their account."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "18d29433-d87f-4b2f-89fe-ec1ff0815c9a",
+     "domain": "sandiegopropertygroup.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "1423 Graves Ave #170",
+     "source_url": "https://www.zillow.com/homes/1423-Graves-Ave-APT-170-El-Cajon,-CA-92021_rb/",
+     "evidence": "The Zillow rental description matches the Rentler listing that names San Diego Property Group, Inc. and (858) 327-9454, the phone on sandiegopropertygroup.com. Both show the same 2-bed condo, originally $2,575."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "18d29433-d87f-4b2f-89fe-ec1ff0815c9a",
+     "domain": "sandiegopropertygroup.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "34",
+     "source_url": "https://www.zillow.com/homes/1423-Graves-Ave-APT-170-El-Cajon,-CA-92021_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-17"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "09",
+    "10",
+    "15",
+    "17",
+    "21",
+    "34",
+    "170",
+    "327",
+    "475",
+    "575",
+    "858",
+    "1423",
+    "2026",
+    "9454",
+    "92021"
+   ],
+   "body": ""
+  },
+  "43d5a249-6de0-44ea-a89d-58fe8aa802dd": {
+   "record_id": "43d5a249-6de0-44ea-a89d-58fe8aa802dd",
+   "account_id": "1802bb90-a1f5-452c-b4fd-1c22d6efc10f",
+   "first_name": "Jasmine",
+   "job_title": "Licensed Leasing & Field Associate",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "vizapropertymanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "6601 Broadway Unit D7",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1802bb90-a1f5-452c-b4fd-1c22d6efc10f",
+     "domain": "vizapropertymanagement.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 6601 Broadway APT D7, West New York, NJ 07093: latest Listed for rent 9/1/2026 at $2,550, then a price change to $2,450. The same unit is in today's Tenant Turner feed (14 rentals). Older units are past 70 days: 156 Chestnut Ave #1F listed 7/17/2026 (96 days) and 417 Boulevard listed 8/3/2026 (79 days). 4401 Bergenline Ave unit 2A was listed 9/7/2026 (44 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1802bb90-a1f5-452c-b4fd-1c22d6efc10f",
+     "domain": "vizapropertymanagement.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "6601 Broadway Unit D7",
+     "source_url": "https://www.zillow.com/homes/6601-Broadway-APT-D7-West-New-York,-NJ-07093_rb/",
+     "evidence": "The availability page on vizapropertymanagement.com embeds Tenant Turner customer 19149, whose listings-json and the Buildium portal both list 6601 Broadway unit D7 at $2,450, 2 bed/1 bath, 900 sqft. One listing on that feed says Listed by Viza Property Management. Zillow's current rent is $2,450 for APT D7. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1802bb90-a1f5-452c-b4fd-1c22d6efc10f",
+     "domain": "vizapropertymanagement.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "50",
+     "source_url": "https://www.zillow.com/homes/6601-Broadway-APT-D7-West-New-York,-NJ-07093_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-01"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "7",
+    "8",
+    "9",
+    "01",
+    "09",
+    "10",
+    "14",
+    "17",
+    "21",
+    "44",
+    "50",
+    "70",
+    "79",
+    "96",
+    "156",
+    "417",
+    "450",
+    "550",
+    "900",
+    "2026",
+    "4401",
+    "6601",
+    "07093",
+    "19149"
+   ],
+   "body": ""
+  },
+  "4e7eec3c-3440-4f69-896a-c4495943937a": {
+   "record_id": "4e7eec3c-3440-4f69-896a-c4495943937a",
+   "account_id": "1802bb90-a1f5-452c-b4fd-1c22d6efc10f",
+   "first_name": "Tyler",
+   "job_title": "Head of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "vizapropertymanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "6601 Broadway Unit D7",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1802bb90-a1f5-452c-b4fd-1c22d6efc10f",
+     "domain": "vizapropertymanagement.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 6601 Broadway APT D7, West New York, NJ 07093: latest Listed for rent 9/1/2026 at $2,550, then a price change to $2,450. The same unit is in today's Tenant Turner feed (14 rentals). Older units are past 70 days: 156 Chestnut Ave #1F listed 7/17/2026 (96 days) and 417 Boulevard listed 8/3/2026 (79 days). 4401 Bergenline Ave unit 2A was listed 9/7/2026 (44 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1802bb90-a1f5-452c-b4fd-1c22d6efc10f",
+     "domain": "vizapropertymanagement.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "6601 Broadway Unit D7",
+     "source_url": "https://www.zillow.com/homes/6601-Broadway-APT-D7-West-New-York,-NJ-07093_rb/",
+     "evidence": "The availability page on vizapropertymanagement.com embeds Tenant Turner customer 19149, whose listings-json and the Buildium portal both list 6601 Broadway unit D7 at $2,450, 2 bed/1 bath, 900 sqft. One listing on that feed says Listed by Viza Property Management. Zillow's current rent is $2,450 for APT D7. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1802bb90-a1f5-452c-b4fd-1c22d6efc10f",
+     "domain": "vizapropertymanagement.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "50",
+     "source_url": "https://www.zillow.com/homes/6601-Broadway-APT-D7-West-New-York,-NJ-07093_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-01"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "7",
+    "8",
+    "9",
+    "01",
+    "09",
+    "10",
+    "14",
+    "17",
+    "21",
+    "44",
+    "50",
+    "70",
+    "79",
+    "96",
+    "156",
+    "417",
+    "450",
+    "550",
+    "900",
+    "2026",
+    "4401",
+    "6601",
+    "07093",
+    "19149"
+   ],
+   "body": ""
+  },
+  "1725c1ea-6dac-4843-a0c1-1bbefc6c93ae": {
+   "record_id": "1725c1ea-6dac-4843-a0c1-1bbefc6c93ae",
+   "account_id": "182a8a27-0cba-42b7-95bb-bc41a4e5746f",
+   "first_name": "Chance",
+   "job_title": "Director of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "activerenter.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1730 W Emelita Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "182a8a27-0cba-42b7-95bb-bc41a4e5746f",
+     "domain": "activerenter.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 1730 W Emelita Ave, Mesa, AZ 85202: Listed for rent 8/28/2026 at $1,495, price change to $1,395 on 10/13/2026. The unit is one of 6 homes on the Active Renter rentals page today. 5548 N 12th Ave was listed 9/2/2026 (49 days). 624 W Mesquite Tree Ln was listed 7/14/2026 (99 days) and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "182a8a27-0cba-42b7-95bb-bc41a4e5746f",
+     "domain": "activerenter.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "1730 W Emelita Ave",
+     "source_url": "https://www.zillow.com/homes/1730-W-Emelita-Ave-Mesa,-AZ-85202_rb/",
+     "evidence": "activerenter.com/rental-properties lists 1730 W Emelita Ave, Unit 2025, Mesa, at $1,395, 2 bed/2 bath, 954 sqft, with the Emelita Place description. Zillow's current rent is $1,395 and the description uses that same Active Renter copy. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "182a8a27-0cba-42b7-95bb-bc41a4e5746f",
+     "domain": "activerenter.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "54",
+     "source_url": "https://www.zillow.com/homes/1730-W-Emelita-Ave-Mesa,-AZ-85202_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-28"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "7",
+    "8",
+    "9",
+    "08",
+    "10",
+    "12",
+    "13",
+    "14",
+    "21",
+    "28",
+    "49",
+    "54",
+    "99",
+    "395",
+    "495",
+    "624",
+    "954",
+    "1730",
+    "2025",
+    "2026",
+    "5548",
+    "85202"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "01ccd54e-ec13-44bc-b3e6-8b1bb9813360",
+    "cfebe8bb-5980-45c5-afd2-e8b83eb09491",
+    "43d5a249-6de0-44ea-a89d-58fe8aa802dd",
+    "4e7eec3c-3440-4f69-896a-c4495943937a",
+    "1725c1ea-6dac-4843-a0c1-1bbefc6c93ae"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "206e7c93-7e7f-4b05-976a-2b5967f364d2",
+   "reason": "openers:held",
+   "detail": "row 2 (allcountyexpert.com): pick is held"
+  },
+  {
+   "id": "5c995726-cdc1-4272-8d3c-f49d0a8585a4",
+   "reason": "openers:not_email",
+   "detail": "row 3 (bestorlandopm.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "6cac4058-c400-4c74-b260-40ee9baa290a",
+   "reason": "openers:held",
+   "detail": "row 4 (hawkspropertymanagement.com): pick is held"
+  },
+  {
+   "id": "9108fd7c-c8f7-4c60-a84a-5d1eacddb930",
+   "reason": "openers:not_sales",
+   "detail": "row 5 (greenoakpropertymanagement.com): lane content"
+  },
+  {
+   "id": "ba92538e-7363-40cd-b6c7-c6e1e6833a5c",
+   "reason": "openers:not_sales",
+   "detail": "row 8 (marbellapm.com): lane content"
+  },
+  {
+   "id": "09401c17-5b72-4b28-ace9-b9341d20a9ee",
+   "reason": "openers:not_email",
+   "detail": "row 9 (spg.xyz): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "adee2209-0579-4d7f-908b-4cb419154879",
+   "reason": "openers:held",
+   "detail": "row 10 (bella4u.com): pick is held"
+  },
+  {
+   "id": "9858ec01-3e9e-4b22-b53a-780797375ba3",
+   "reason": "openers:not_email",
+   "detail": "row 13 (yellowkeypm.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "5eea7cc8-e2f0-46c6-97de-3ea74a83cc9e",
+   "reason": "openers:not_sales",
+   "detail": "row 14 (activerenter.com): lane content"
+  }
+ ]
+}
