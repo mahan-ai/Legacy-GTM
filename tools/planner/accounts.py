@@ -539,10 +539,6 @@ def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=No
         view, cands, never_searched = _assess(company, people, enrollments, today=today,
                                               persona_fn=persona_fn, linkedin=linkedin)
         stop, detail = _gate(company, view, rows)
-        if not stop and size_band(company) is None:
-            stop, detail = 'accounts:out_of_size', (
-                f"employee_range {Attio.value(company, 'employee_range') or 'blank'}, "
-                f"icp_status {Attio.value(company, 'icp_status') or 'blank'}")
         if stop:
             stage.stop(rid, stop, detail)
             continue
