@@ -248,15 +248,21 @@
   },
   "walk": {
    "facts": true,
-   "fell_back": 0,
+   "fell_back": 1,
    "no_row_fits": 0,
-   "facts_pending": 3,
+   "facts_pending": 0,
    "landed": [
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "status": "Live",
-     "count": 3
+     "count": 2
+    },
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
     },
     {
      "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
@@ -737,7 +743,10 @@
    "company_domain": "houseinorderpm.com",
    "job_title": "Owner",
    "head_row": 2,
-   "vars": {},
+   "vars": {
+    "listing_name": "305 8th Ave E Unit 201"
+   },
+   "vars_expire": "2026-10-23",
    "use_cases": [
     "slow-listing"
    ],
@@ -909,7 +918,7 @@
    "email": "hallas@algonquin-properties.com",
    "verification": "Verified",
    "verified_on": "2026-10-21",
-   "slice": "Ops/L4/sales",
+   "slice": "Ops/L4/content",
    "function": "Ops",
    "level": "L4",
    "persona": "C-suite",
@@ -917,15 +926,15 @@
    "sub_niches": [
     "Third-party PM"
    ],
-   "lane": "sales",
+   "lane": "content",
    "channel": "Email",
    "linkedin": "https://www.linkedin.com/in/jim-hallas-2b57318",
    "tried_use_cases": [],
-   "campaign_row": 2,
+   "campaign_row": 6,
    "campaign_ids": [
-    "4086413"
+    "4091649"
    ],
-   "use_case": "slow-listing",
+   "use_case": "advice",
    "needs_contact": false,
    "persona_source": "record",
    "company_domain": "algonquin-properties.com",
@@ -933,7 +942,7 @@
    "head_row": 2,
    "vars": {},
    "use_cases": [
-    "slow-listing"
+    "advice"
    ],
    "segment_key": "Property Management / Third-party PM / no-size / C-suite / Executive / Owner / no-track",
    "hold": false,
@@ -1009,7 +1018,10 @@
    "company_domain": "keyrenterwestseattle.com",
    "job_title": "Leasing Specialist",
    "head_row": 11,
-   "vars": {},
+   "vars": {
+    "listing_name": "924 S 226th Pl"
+   },
+   "vars_expire": "2026-10-23",
    "use_cases": [
     "intro"
    ],
@@ -1180,11 +1192,12 @@
  "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
  "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
  "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
- "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-contact.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b1-final2-contact.json",
  "facts_paths": [
   "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-listings2-facts.json",
   "tools/finder/runs/2026-10-21-cursor-oct21b-b1-presence-presence-facts.json"
  ],
- "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-facts-needed.json",
- "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-presence-needed.json"
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b1-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21b-b1-final2-presence-needed.json"
 }
