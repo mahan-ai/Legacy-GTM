@@ -91,3 +91,28 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-21T11:20:52Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct21a-b2-f1-contact.json --label cursor-oct21a-b2-c1 --cap-usd 1.30 --apply   [2026-10-21T11:20:52Z]
+pick  arrived 13  passed 11  stopped 2  BALANCED
+recheck  arrived 1  passed 1  stopped 0  BALANCED
+convention  arrived 10  passed 0  stopped 10  BALANCED
+finders  arrived 10  passed 5  stopped 5  BALANCED
+verify  arrived 5  passed 4  stopped 1  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 11  passed 5  stopped 6  BALANCED
+write  arrived 13  passed 13  stopped 0  BALANCED
+queue  arrived 5  passed 5  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (2)  63a4ce9e-2494-4387-a47d-465223a8da77, 9e8eb73c-34b3-4608-93f5-a8155366cf61
+-- convention stopped, by reason --
+  convention:no_pattern  (10)  7bd0a345-4664-409c-ab78-59247572bc81, e719eea1-6648-476b-acd7-41d3b04a5884, ef8b27cc-b4db-4207-ade3-d12f717bdf13, f9d37b4f-a63b-423b-9536-cdf94104be67, 1975c659-e51d-4c25-ae5a-b67763dc9d8c
+-- finders stopped, by reason --
+  finder:not_found  (5)  7bd0a345-4664-409c-ab78-59247572bc81, e719eea1-6648-476b-acd7-41d3b04a5884, ef8b27cc-b4db-4207-ade3-d12f717bdf13, 53433514-56cf-4e23-bd3c-7de5ed4e50c5, 5c78a361-3225-4ea0-a3d1-ca8f086cf8fd
+-- verify stopped, by reason --
+  verify:invalid  (1)  f9d37b4f-a63b-423b-9536-cdf94104be67
+-- outcome stopped, by reason --
+  contact:not_found  (5)  7bd0a345-4664-409c-ab78-59247572bc81, e719eea1-6648-476b-acd7-41d3b04a5884, ef8b27cc-b4db-4207-ade3-d12f717bdf13, 53433514-56cf-4e23-bd3c-7de5ed4e50c5, 5c78a361-3225-4ea0-a3d1-ca8f086cf8fd
+  contact:invalid  (1)  f9d37b4f-a63b-423b-9536-cdf94104be67
+[exit 0]
+[plan lock: waited 2s]   [2026-10-21T11:23:04Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21a-b2-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21a-b2-r1 --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b2-listings-facts.json   [2026-10-21T11:23:04Z]
