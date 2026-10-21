@@ -255,3 +255,12 @@ intake  arrived 3  passed 3  stopped 0  BALANCED
 discover  arrived 3  passed 3  stopped 0  BALANCED
 exa: $0.04 total, $0.014/person (target $0.20), not adapted
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T18:15:43Z]
+committed and pushed to main
+batch cursor-oct21b-b2 | stage contact2: done | next stage: hooks-write
+contact: 1 rounds, $0.24 of $2.00, 9 found
+TASK openers: 1 prompt file(s)
+  tools/research/runs/2026-10-21-cursor-oct21b-b2-openers/prompts/openers-01.md
+TASK identify: 1 prompt file(s)
+  tools/research/runs/2026-10-21-cursor-oct21b-b2-hooks/prompts/identify-01.md
