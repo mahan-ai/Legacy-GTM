@@ -53,12 +53,27 @@
  "next": "contact",
  "current": "contact",
  "contact": {
-  "rounds": 0,
-  "rounds_attempted": 0,
-  "spend": 0.0,
-  "found": 0,
-  "failed": 0,
-  "by_round": [],
+  "rounds": 1,
+  "rounds_attempted": 1,
+  "spend": 0.2389,
+  "found": 9,
+  "failed": 7,
+  "by_round": [
+   {
+    "round": 1,
+    "picks": 16,
+    "cap": 1.6,
+    "spend": 0.2389,
+    "outcomes": {
+     "found_verified": 9,
+     "found_catch_all": 0,
+     "not_found": 6,
+     "invalid": 1,
+     "catch_all_cap": 0,
+     "api_error": 0
+    }
+   }
+  ],
   "notes": [],
   "replanned": 0,
   "f1_done": true,
@@ -67,6 +82,6 @@
  },
  "summary": {},
  "created": "2026-10-21T17:09:53Z",
- "updated": "2026-10-21T17:53:21Z",
+ "updated": "2026-10-21T17:55:55Z",
  "p2_picks": 16
 }

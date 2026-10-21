@@ -1,0 +1,854 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b1-c1-contact",
+ "label": "cursor-oct21b-b1-c1-contact",
+ "started": "2026-10-21T17:53:47Z",
+ "ended": "2026-10-21T17:55:39Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "5bf855a6-64b2-4697-837a-16a56cbef09c",
+     "reason": "contact:pending_on_file",
+     "detail": "jonathan@pmiessential.com (Unknown)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.984
+  },
+  {
+   "name": "convention",
+   "arrived": 9,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "23f4d92a-9f63-4f93-ab15-d7d344b387f0",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "80621976-f39b-4559-92a6-8a59929a05cd",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "f9df4a05-8807-4b54-a68a-9285fb915f3d",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "471891b8-9e80-4149-8609-c95a23acc53f",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "59948258-12ae-45dd-9943-9250c5cf17e2",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "ebe0e146-2701-496a-8fa0-42a91fb04743",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "307fb464-9177-4a1b-b883-37f8d7c0f2e6",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "9503371d-ff4d-41ad-8f92-4f6b6a7b065b",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "bd815061-f871-4539-b113-b10e802ba6cb",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "80621976-f39b-4559-92a6-8a59929a05cd",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "59948258-12ae-45dd-9943-9250c5cf17e2",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 31.82
+  },
+  {
+   "name": "verify",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "307fb464-9177-4a1b-b883-37f8d7c0f2e6",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.617
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "80621976-f39b-4559-92a6-8a59929a05cd",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "59948258-12ae-45dd-9943-9250c5cf17e2",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "307fb464-9177-4a1b-b883-37f8d7c0f2e6",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid"
+    }
+   ],
+   "flags": [],
+   "seconds": 5.712
+  },
+  {
+   "name": "write",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.598
+  },
+  {
+   "name": "queue",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.039
+  }
+ ],
+ "cost": {
+  "total_usd": 0.1938,
+  "by_kind": {
+   "catch_all_probe": 0.06,
+   "verify": 0.0141,
+   "findymail_find": 0.0996,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.02
+  },
+  "found": 6,
+  "usd_per_found": 0.0323
+ },
+ "timings": {
+  "total_seconds": 74.77,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 7.984,
+   "convention": 0.0,
+   "finders": 31.82,
+   "verify": 10.617,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 5.712,
+   "write": 8.598,
+   "queue": 10.039
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-f1-contact.json",
+  "today": "2026-10-21",
+  "rows": [
+   {
+    "record_id": "23f4d92a-9f63-4f93-ab15-d7d344b387f0",
+    "account_id": "0aee4766-7cc5-4450-88a1-757b1ba59f34",
+    "domain": "houseinorderpm.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "aaron@houseinorderpm.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "aaron@houseinorderpm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "5bf855a6-64b2-4697-837a-16a56cbef09c",
+    "account_id": "0a9ba394-e3fc-420c-bfda-ecb2b28156dc",
+    "domain": "pmiessential.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "jonathan@pmiessential.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "80621976-f39b-4559-92a6-8a59929a05cd",
+    "account_id": "0dad61da-a8d1-4cf0-83a6-ed2c6829ab13",
+    "domain": "tackservice.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "f9df4a05-8807-4b54-a68a-9285fb915f3d",
+    "account_id": "0d24aaa3-b534-4f38-898d-fd00b6064c48",
+    "domain": "blazerrealestate.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "plumcreek@blazerrealestate.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "plumcreek@blazerrealestate.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "471891b8-9e80-4149-8609-c95a23acc53f",
+    "account_id": "0ced5443-5fcf-41ff-888e-5ffbe75cb45c",
+    "domain": "algonquin-properties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "hallas@algonquin-properties.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "hallas@algonquin-properties.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "59948258-12ae-45dd-9943-9250c5cf17e2",
+    "account_id": "0b4bea9d-ddd2-4848-9fcf-d66e0182b9cb",
+    "domain": "acurents.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "ebe0e146-2701-496a-8fa0-42a91fb04743",
+    "account_id": "0c5abbe4-67c3-4d5b-8a11-34f23e5a0a19",
+    "domain": "keyrenterwestseattle.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "gabby@keyrenterwestseattle.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "gabby@keyrenterwestseattle.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "307fb464-9177-4a1b-b883-37f8d7c0f2e6",
+    "account_id": "0e2347eb-8323-4e7b-9c70-2441ad653e5d",
+    "domain": "prvhome.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid",
+    "email": "russ@prvhome.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.028,
+    "writes": {
+     "contact_checked_at": "2026-10-21",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "9503371d-ff4d-41ad-8f92-4f6b6a7b065b",
+    "account_id": "0e3a4232-edf1-4b1a-8647-8a8c34921bb4",
+    "domain": "andcomanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "mkuczmierczyk@andcomanagement.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "mkuczmierczyk@andcomanagement.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "bd815061-f871-4539-b113-b10e802ba6cb",
+    "account_id": "0da1e11d-17b4-4a03-bfe5-a24f98d38ca4",
+    "domain": "rootsrealtypm.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "hillary@rootsrealtypm.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "hillary@rootsrealtypm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 7,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 1,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "80621976-f39b-4559-92a6-8a59929a05cd",
+   "59948258-12ae-45dd-9943-9250c5cf17e2",
+   "307fb464-9177-4a1b-b883-37f8d7c0f2e6"
+  ],
+  "rechecked": {
+   "picks": 1,
+   "still_sendable": 1,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 1,
+   "used": 1,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 1.0,
+   "spent_usd": 0.1938,
+   "by_kind": {
+    "catch_all_probe": 0.06,
+    "verify": 0.0141,
+    "findymail_find": 0.0996,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.02
+   }
+  },
+  "catch_all": {
+   "houseinorderpm.com": "No",
+   "pmiessential.com": "No",
+   "tackservice.com": "No",
+   "blazerrealestate.com": "No",
+   "algonquin-properties.com": "No",
+   "acurents.com": "No",
+   "keyrenterwestseattle.com": "No",
+   "prvhome.com": "No",
+   "andcomanagement.com": "No",
+   "rootsrealtypm.com": "No"
+  },
+  "catch_all_control": {
+   "houseinorderpm.com": {
+    "addresses": [
+     "gxheuzxhxswk@houseinorderpm.com",
+     "wdndztgsxasd@houseinorderpm.com",
+     "uuqjgmlxdjfq@houseinorderpm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "pmiessential.com": {
+    "addresses": [
+     "lflwcvgailfi@pmiessential.com",
+     "dmwsnjogpbgy@pmiessential.com",
+     "rcyjwesurihk@pmiessential.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "tackservice.com": {
+    "addresses": [
+     "gnkkofgicsgw@tackservice.com",
+     "jrylarotevpc@tackservice.com",
+     "jgmjzwslqkaq@tackservice.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "blazerrealestate.com": {
+    "addresses": [
+     "wqmkdtqpxory@blazerrealestate.com",
+     "esvksygvltmh@blazerrealestate.com",
+     "xefwakhrcjfj@blazerrealestate.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "algonquin-properties.com": {
+    "addresses": [
+     "pequlnznxldp@algonquin-properties.com",
+     "hoeljpmzkasc@algonquin-properties.com",
+     "ajzvqlftiexd@algonquin-properties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "acurents.com": {
+    "addresses": [
+     "ehynvncvwlok@acurents.com",
+     "ohnivjeulujw@acurents.com",
+     "kmshvsdaqact@acurents.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "keyrenterwestseattle.com": {
+    "addresses": [
+     "xejffxfcuubj@keyrenterwestseattle.com",
+     "szitkgzfrqdi@keyrenterwestseattle.com",
+     "degdqhsewool@keyrenterwestseattle.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "prvhome.com": {
+    "addresses": [
+     "kwsgvgwdjpkf@prvhome.com",
+     "oqsnpgzsikiy@prvhome.com",
+     "dyfumwnfefvy@prvhome.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "andcomanagement.com": {
+    "addresses": [
+     "etqmlwlrognn@andcomanagement.com",
+     "sgwrldoaztfr@andcomanagement.com",
+     "obzrjzscxgrt@andcomanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "rootsrealtypm.com": {
+    "addresses": [
+     "uxsazfbzkyqt@rootsrealtypm.com",
+     "andnkljobppf@rootsrealtypm.com",
+     "fqnhnfdpxwvl@rootsrealtypm.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "houseinorderpm.com",
+    "record_id": "0aee4766-7cc5-4450-88a1-757b1ba59f34",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "pmiessential.com",
+    "record_id": "0a9ba394-e3fc-420c-bfda-ecb2b28156dc",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "blazerrealestate.com",
+    "record_id": "0d24aaa3-b534-4f38-898d-fd00b6064c48",
+    "email_convention": "firstlast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "algonquin-properties.com",
+    "record_id": "0ced5443-5fcf-41ff-888e-5ffbe75cb45c",
+    "email_convention": "last",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "keyrenterwestseattle.com",
+    "record_id": "0c5abbe4-67c3-4d5b-8a11-34f23e5a0a19",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "andcomanagement.com",
+    "record_id": "0e3a4232-edf1-4b1a-8647-8a8c34921bb4",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "rootsrealtypm.com",
+    "record_id": "0da1e11d-17b4-4a03-bfe5-a24f98d38ca4",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "houseinorderpm.com": "first",
+   "pmiessential.com": "first",
+   "blazerrealestate.com": "firstlast",
+   "algonquin-properties.com": "last",
+   "keyrenterwestseattle.com": "first",
+   "andcomanagement.com": "flast",
+   "rootsrealtypm.com": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 6,
+    "200 not_found": 3
+   },
+   "prospeo": {
+    "400 not_found": 3
+   },
+   "anymailfinder": {
+    "200 found": 1,
+    "200 not_found": 2
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}

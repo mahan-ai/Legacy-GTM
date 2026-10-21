@@ -92,3 +92,26 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-21T17:53:23Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct21b-b2-f1-contact.json --label cursor-oct21b-b2-c1 --cap-usd 1.60 --apply   [2026-10-21T17:53:23Z]
+pick  arrived 16  passed 16  stopped 0  BALANCED
+recheck  arrived 1  passed 1  stopped 0  BALANCED
+convention  arrived 15  passed 0  stopped 15  BALANCED
+finders  arrived 15  passed 9  stopped 6  BALANCED
+verify  arrived 9  passed 8  stopped 1  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 16  passed 9  stopped 7  BALANCED
+write  arrived 16  passed 16  stopped 0  BALANCED
+queue  arrived 9  passed 9  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (15)  03ec561e-dcb5-4e86-98e7-e839e7313ce2, 1f23c307-5cbb-4385-bfb3-e45857b773e0, 24322c73-6071-4e67-a94d-c870ba6f763a, 525666aa-1174-4193-8941-0f7107e2ea7a, a7477cbb-731e-4412-992d-acaed18f4e9a
+-- finders stopped, by reason --
+  finder:not_found  (6)  525666aa-1174-4193-8941-0f7107e2ea7a, c81ad561-8e54-4d64-b301-4ee0819c9472, 5015ebc6-f98e-4db6-9c38-139c42e533cb, 8812e73b-ed08-42a6-8ceb-5f87097f478c, 2bbff93f-7afc-4eb1-8c3d-c990b97e76fd
+-- verify stopped, by reason --
+  verify:invalid  (1)  a7477cbb-731e-4412-992d-acaed18f4e9a
+-- outcome stopped, by reason --
+  contact:not_found  (6)  525666aa-1174-4193-8941-0f7107e2ea7a, c81ad561-8e54-4d64-b301-4ee0819c9472, 5015ebc6-f98e-4db6-9c38-139c42e533cb, 8812e73b-ed08-42a6-8ceb-5f87097f478c, 2bbff93f-7afc-4eb1-8c3d-c990b97e76fd
+  contact:invalid  (1)  a7477cbb-731e-4412-992d-acaed18f4e9a
+[exit 0]
+[plan lock: waited 11s]   [2026-10-21T17:56:06Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21b-b2-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21b-b2-r1 --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b2-listings-facts.json   [2026-10-21T17:56:06Z]
