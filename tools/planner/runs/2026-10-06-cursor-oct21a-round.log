@@ -35,3 +35,57 @@ run report: /workspace/tools/ingest/runs/2026-10-21-sweep-completed.json
 [exit 0]
 
 $ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct21a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-21T10:45:03Z]
+fresh ranked: 51-250 1, 11-50 2318; pre-checking 129
+fresh pool before this pick (uncapped): In-ICP 3932, never picked 2319 (51-250 1, 11-50 2318)
+batch_log: 74 rows (69 batches, 13 days) written to Batches!A1:Y75
+batch_log: Daily: 21 days; totals People contacted 2028, Emails sent 1929, Accounts used 1346, Accounts selected 1336, People found 10065, Contacted at searched accounts 1896, New conversations 9; reached to date 1068, In-ICP 1616, never picked 3; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+account  arrived 129  passed 128  stopped 1  BALANCED
+identity  arrived 128  passed 125  stopped 3  BALANCED
+icp  arrived 125  passed 125  stopped 0  BALANCED
+-- account stopped, by reason --
+  account:no_domain  (1)  acct:215-management-inc.ueniweb.com
+-- identity stopped, by reason --
+  identity:homepage_unread  (1)  acct:fernwoodcommunities.com
+  identity:unverified  (2)  acct:nicherealtyassoc.com, acct:b-b.managebuilding.com
+[identity] names: {'keep': 120, 'write': 5, 'retry': 1, 'unverified': 2}; linkedin: {'keep': 47, 'none': 78, 'write': 3}
+[identity] name  milehighapts.com: '1500 S Albion St Apartments' -> 'MileHighAPTS.com Apartments' (title)
+[identity] name  augustrealestate.com: 'Expo Park | Lofts' -> 'August Real Estate Co.' (og_site_name)
+[identity] name  emerge-living.com: 'Disrupt Management' -> 'Emerge Living' (title)
+[identity] name  haleproperties.net: 'COTTONWOOD APARTMENTS 1' -> 'Hale Properties' (title)
+[identity] name  nuvo-properties.com: 'Marbella Apartments' -> 'Nuvo' (og_site_name)
+[identity] linkedin  wasatchpm.com: none -> https://www.linkedin.com/company/wasatch-property-managers
+[identity] linkedin  keyrenterwestseattle.com: none -> https://www.linkedin.com/company/keyrenter-property-management-west-seattle
+[identity] linkedin  pmiterminus.com: none -> https://www.linkedin.com/company/pmi-terminus
+[identity] retry  fernwoodcommunities.com: homepage not read (403); attio name shares no word with 'fernwoodcommunities'; searched again later, not binned (try 1 of 3)
+[identity] icp: {} asked 0, not asked {'icp_status set': 125}; $0.0000 of $0.50
+[identity] /workspace/tools/finder/runs/2026-10-21-cursor-oct21a-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   128 accounts, 10 written: 5 company names, 3 company LinkedIn pages, 2 binned (icp_status Unreachable), 0 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                118  identity:nothing_to_write
+             name            0260aeae-f0fb-4087-9bfd-096a9fefbd64 1500 S Albion St Apartments -> MileHighAPTS.com Apartments
+             linkedin        02e65eb3-cc1f-43f0-965e-37878f418583 - -> https://www.linkedin.com/company/wasatch-property-managers
+             name            03c7ace9-2d95-437d-a62d-591881d9cc65 Expo Park | Lofts -> August Real Estate Co.
+             name            070c3352-0ae2-49da-8d3b-b5904699cefc Disrupt Management -> Emerge Living
+             name            0983b17a-7ab7-49b9-8962-0ab5105f3c9e COTTONWOOD APARTMENTS 1 -> Hale Properties
+             binned          0a51ba7f-6538-469e-b23a-1e02377114fc icp_status In ICP -> Unreachable
+             binned          0a69f1ff-6767-4340-ac08-56029852d7b7 icp_status In ICP -> Unreachable
+             linkedin        0c5abbe4-67c3-4d5b-8a11-34f23e5a0a19 - -> https://www.linkedin.com/company/keyrenter-property-management-west-seattle
+             name            0c95c89f-23af-49b9-af73-8d41030667c9 Marbella Apartments -> Nuvo
+             linkedin        0d6767eb-99c0-404c-80a1-ee390cf5796a - -> https://www.linkedin.com/company/pmi-terminus
+
+run report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21a-precheck.json
+ledger: balanced — 128 accounts in, 118 stopped with a reason
+passing pre-check: 51-250 0, 11-50 126
+b1: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct21a-b1-cohort.txt
+b2: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct21a-b2-cohort.txt
+b3: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct21a-b3-cohort.txt
+b4: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct21a-b4-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct21a-find.txt
+pool after this pick: In-ICP 3932, never picked 2219 (51-250 1, 11-50 2218) -> tools/planner/runs/2026-10-21-cursor-oct21a-pool.json
+git: pick files committed and pushed to main (10 files)
+batch_log: 74 rows (69 batches, 13 days) written to Batches!A1:Y75
+batch_log: Daily: 21 days; totals People contacted 2028, Emails sent 1929, Accounts used 1446, Accounts selected 1336, People found 10065, Contacted at searched accounts 1896, New conversations 9; reached to date 1068, In-ICP 3932, never picked 2219; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+[exit 0]
