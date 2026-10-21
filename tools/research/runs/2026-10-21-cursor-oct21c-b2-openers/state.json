@@ -1,0 +1,492 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-21-cursor-oct21c-b2-openers",
+ "label": "cursor-oct21c-b2-openers",
+ "started": "2026-10-21T19:43:36Z",
+ "today": "2026-10-21",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct21c-b2-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-21-cursor-oct21c-b2-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "d5f91015-66ab-44b2-9022-8c903f021e37": {
+   "record_id": "d5f91015-66ab-44b2-9022-8c903f021e37",
+   "account_id": "19f165c6-6b6d-4bc7-9d9c-fe93ab6f1925",
+   "first_name": "Lydia",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "infanteproperty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "40 Cochituate Road",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "19f165c6-6b6d-4bc7-9d9c-fe93ab6f1925",
+     "domain": "infanteproperty.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Infante's AppFolio feed had five residential listings on 2026-10-21, all marked available now, including the studio at 40 Cochituate Road. Zillow did not return a Listed for rent date for any of the five."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "19f165c6-6b6d-4bc7-9d9c-fe93ab6f1925",
+     "domain": "infanteproperty.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "40 Cochituate Road",
+     "source_url": "https://infanteproperty.appfolio.com/listings",
+     "evidence": "infanteproperty.com/apply links to infanteproperty.appfolio.com. On 2026-10-21 that feed listed 40 Cochituate Road 4, Framingham, MA 01701, studio, $1,600, available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "10",
+    "21",
+    "40",
+    "600",
+    "2026",
+    "01701"
+   ],
+   "body": ""
+  },
+  "eadf13da-606f-4095-92c6-b807f1780f96": {
+   "record_id": "eadf13da-606f-4095-92c6-b807f1780f96",
+   "account_id": "1b5f37dc-686c-4744-95d3-df2fe72b848f",
+   "first_name": "Michael",
+   "job_title": "Founder & Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "strategicgrowthre.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1168 W 24th St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1b5f37dc-686c-4744-95d3-df2fe72b848f",
+     "domain": "strategicgrowthre.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; AppFolio listings (11, all Available Now) and the firm's ShowMojo page https://showmojo.com/ed37ba900d/l were live on 2026-10-21. Zillow price history for 1168 W 24th St #1, Los Angeles, CA 90007 shows the latest Listed for rent on 8/26/2026 at $925; 2026-10-21 minus that date is 56 days. The same-day tie is 1168 W 24th St Floor 2, also Listed for rent 8/26/2026; every other dated live rental was newer (1168 1/2 units 8/27/2026 = 55 days, 6606 Hazeltine Ave #107 9/15/2026 = 36 days, 1050 S Plymouth Blvd rental 9/30/2026 = 21 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1b5f37dc-686c-4744-95d3-df2fe72b848f",
+     "domain": "strategicgrowthre.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "1168 W 24th St",
+     "source_url": "https://www.zillow.com/homes/1168-W-24th-St-APT-1-Los-Angeles,-CA-90007_rb/",
+     "evidence": "Zillow rental copy says Strategic Growth is pleased to offer this furnished private bedroom, and it matches the firm's live AppFolio and ShowMojo listing for 1168 W 24th St Bedroom 1 ($925, 225 sqft, utilities included) at https://showmojo.com/l/eae9cde083/1168-w-24th-st-bedroom-1-los-angeles-ca-90007. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1b5f37dc-686c-4744-95d3-df2fe72b848f",
+     "domain": "strategicgrowthre.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "56",
+     "source_url": "https://www.zillow.com/homes/1168-W-24th-St-APT-1-Los-Angeles,-CA-90007_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-26"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "8",
+    "9",
+    "08",
+    "10",
+    "11",
+    "15",
+    "21",
+    "24",
+    "26",
+    "27",
+    "30",
+    "36",
+    "55",
+    "56",
+    "107",
+    "225",
+    "925",
+    "1050",
+    "1168",
+    "2026",
+    "6606",
+    "90007"
+   ],
+   "body": ""
+  },
+  "aa2548f6-284d-44b7-abd5-90fe79ab17d6": {
+   "record_id": "aa2548f6-284d-44b7-abd5-90fe79ab17d6",
+   "account_id": "1b5f37dc-686c-4744-95d3-df2fe72b848f",
+   "first_name": "Magdalena",
+   "job_title": "Senior Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "strategicgrowthre.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1168 W 24th St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1b5f37dc-686c-4744-95d3-df2fe72b848f",
+     "domain": "strategicgrowthre.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; AppFolio listings (11, all Available Now) and the firm's ShowMojo page https://showmojo.com/ed37ba900d/l were live on 2026-10-21. Zillow price history for 1168 W 24th St #1, Los Angeles, CA 90007 shows the latest Listed for rent on 8/26/2026 at $925; 2026-10-21 minus that date is 56 days. The same-day tie is 1168 W 24th St Floor 2, also Listed for rent 8/26/2026; every other dated live rental was newer (1168 1/2 units 8/27/2026 = 55 days, 6606 Hazeltine Ave #107 9/15/2026 = 36 days, 1050 S Plymouth Blvd rental 9/30/2026 = 21 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1b5f37dc-686c-4744-95d3-df2fe72b848f",
+     "domain": "strategicgrowthre.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "1168 W 24th St",
+     "source_url": "https://www.zillow.com/homes/1168-W-24th-St-APT-1-Los-Angeles,-CA-90007_rb/",
+     "evidence": "Zillow rental copy says Strategic Growth is pleased to offer this furnished private bedroom, and it matches the firm's live AppFolio and ShowMojo listing for 1168 W 24th St Bedroom 1 ($925, 225 sqft, utilities included) at https://showmojo.com/l/eae9cde083/1168-w-24th-st-bedroom-1-los-angeles-ca-90007. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1b5f37dc-686c-4744-95d3-df2fe72b848f",
+     "domain": "strategicgrowthre.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "56",
+     "source_url": "https://www.zillow.com/homes/1168-W-24th-St-APT-1-Los-Angeles,-CA-90007_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-26"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "8",
+    "9",
+    "08",
+    "10",
+    "11",
+    "15",
+    "21",
+    "24",
+    "26",
+    "27",
+    "30",
+    "36",
+    "55",
+    "56",
+    "107",
+    "225",
+    "925",
+    "1050",
+    "1168",
+    "2026",
+    "6606",
+    "90007"
+   ],
+   "body": ""
+  },
+  "e83f27dd-afbb-4749-a8a8-31e1c3a6b7a4": {
+   "record_id": "e83f27dd-afbb-4749-a8a8-31e1c3a6b7a4",
+   "account_id": "1addca7d-9dd5-4add-a9b8-4b26f233a64d",
+   "first_name": "Alexis",
+   "job_title": "Broker/CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "lasvegas-rentals.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "5783 Queenstown Way",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1addca7d-9dd5-4add-a9b8-4b26f233a64d",
+     "domain": "lasvegas-rentals.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's latest Listed for rent row for 5783 Queenstown Way, Las Vegas, NV 89110 is 2026-09-02, 49 days before 2026-10-21. The address and $3,300 rent are on lasvegas-rentals.com today."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1addca7d-9dd5-4add-a9b8-4b26f233a64d",
+     "domain": "lasvegas-rentals.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "5783 Queenstown Way",
+     "source_url": "https://www.zillow.com/homes/5783-Queenstown-Way-Las-Vegas,-NV-89110_rb/",
+     "evidence": "The firm's Las Vegas homes-for-rent page lists 5783 Queenstown Way, Las Vegas, 89110 at $3,300. Zillow's Las Vegas page for that address shows Listed for rent on 2026-09-02 at $3,300 and the page text names Sin City. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1addca7d-9dd5-4add-a9b8-4b26f233a64d",
+     "domain": "lasvegas-rentals.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "49",
+     "source_url": "https://www.zillow.com/homes/5783-Queenstown-Way-Las-Vegas,-NV-89110_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-02"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "02",
+    "09",
+    "10",
+    "21",
+    "49",
+    "300",
+    "2026",
+    "5783",
+    "89110"
+   ],
+   "body": ""
+  },
+  "518696ce-5ef2-40b4-97c6-b0f5a308d3d5": {
+   "record_id": "518696ce-5ef2-40b4-97c6-b0f5a308d3d5",
+   "account_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+   "first_name": "Forrest",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "8zrentals.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "12448 E Kansas Pl",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+     "domain": "8zrentals.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's latest Listed for rent row for 12448 E Kansas Pl, Aurora, CO 80012 is 2026-08-25, 57 days before 2026-10-21, and the $1,900 rent matches the Noble PMG / 8z AppFolio feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+     "domain": "8zrentals.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "12448 E Kansas Pl",
+     "source_url": "https://www.zillow.com/homes/12448-E-Kansas-Pl-Aurora,-CO-80012_rb/",
+     "evidence": "8zrentals.com redirects to noblepmg.com, and that site's owner portal is flrentals.appfolio.com, which brands Noble PMG and 8z. On 2026-10-21 the feed listed 12448 E Kansas Pl, Aurora, CO 80012, 3 bd/2 ba, $1,900, available now. Zillow's Aurora page lists it for rent on 2026-08-25 at $1,900. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+     "domain": "8zrentals.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "57",
+     "source_url": "https://www.zillow.com/homes/12448-E-Kansas-Pl-Aurora,-CO-80012_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-25"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "8",
+    "08",
+    "10",
+    "21",
+    "25",
+    "57",
+    "900",
+    "2026",
+    "12448",
+    "80012"
+   ],
+   "body": ""
+  },
+  "552335d3-1c66-49b8-9047-9341c889cdc9": {
+   "record_id": "552335d3-1c66-49b8-9047-9341c889cdc9",
+   "account_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+   "first_name": "Joe",
+   "job_title": "Director of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "8zrentals.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "12448 E Kansas Pl",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+     "domain": "8zrentals.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's latest Listed for rent row for 12448 E Kansas Pl, Aurora, CO 80012 is 2026-08-25, 57 days before 2026-10-21, and the $1,900 rent matches the Noble PMG / 8z AppFolio feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+     "domain": "8zrentals.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "12448 E Kansas Pl",
+     "source_url": "https://www.zillow.com/homes/12448-E-Kansas-Pl-Aurora,-CO-80012_rb/",
+     "evidence": "8zrentals.com redirects to noblepmg.com, and that site's owner portal is flrentals.appfolio.com, which brands Noble PMG and 8z. On 2026-10-21 the feed listed 12448 E Kansas Pl, Aurora, CO 80012, 3 bd/2 ba, $1,900, available now. Zillow's Aurora page lists it for rent on 2026-08-25 at $1,900. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+     "domain": "8zrentals.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "57",
+     "source_url": "https://www.zillow.com/homes/12448-E-Kansas-Pl-Aurora,-CO-80012_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-25"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "8",
+    "08",
+    "10",
+    "21",
+    "25",
+    "57",
+    "900",
+    "2026",
+    "12448",
+    "80012"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "d5f91015-66ab-44b2-9022-8c903f021e37",
+    "eadf13da-606f-4095-92c6-b807f1780f96",
+    "aa2548f6-284d-44b7-abd5-90fe79ab17d6",
+    "e83f27dd-afbb-4749-a8a8-31e1c3a6b7a4",
+    "518696ce-5ef2-40b4-97c6-b0f5a308d3d5",
+    "552335d3-1c66-49b8-9047-9341c889cdc9"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "0c6bb274-6fe6-4599-b0ca-4b435a741921",
+   "reason": "openers:not_sales",
+   "detail": "row 1 (oceanapm.com): lane content"
+  },
+  {
+   "id": "e51c4126-8a0d-4388-be83-c087d4528011",
+   "reason": "openers:held",
+   "detail": "row 2 (foursquarenc.com): pick is held"
+  },
+  {
+   "id": "7b475bd1-c366-4680-ba1a-6be1d1f06209",
+   "reason": "openers:held",
+   "detail": "row 4 (phoenixpropertymanagement.biz): pick is held"
+  },
+  {
+   "id": "6b183fcb-9bf4-4d76-bd64-8b5d407501a8",
+   "reason": "openers:not_sales",
+   "detail": "row 8 (phoenixpropertymanagement.biz): lane content"
+  },
+  {
+   "id": "1bf8a416-22bc-42b2-919f-4c00aa3c2b12",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (onyxpropertymanager.com): lane content"
+  },
+  {
+   "id": "da8bfb3f-f95f-45ca-a100-9e4502a1ce7d",
+   "reason": "openers:held",
+   "detail": "row 11 (mcgarr.net): pick is held"
+  },
+  {
+   "id": "918e95f9-6f19-4e44-b5f0-df531a5ab4e7",
+   "reason": "openers:held",
+   "detail": "row 13 (infanteproperty.com): pick is held"
+  }
+ ]
+}
