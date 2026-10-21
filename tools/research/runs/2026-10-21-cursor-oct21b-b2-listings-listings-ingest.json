@@ -1,0 +1,115 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21b-b2-listings-listings-ingest",
+ "label": "cursor-oct21b-b2-listings-listings-ingest",
+ "started": "2026-10-21T17:52:49Z",
+ "ended": "2026-10-21T17:52:49Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21b-b2-listings",
+  "today": "2026-10-21",
+  "facts_path": "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b2-listings-facts.json",
+  "facts_written": 14,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 4,
+   "none": 3
+  },
+  "accounts": [
+   {
+    "account_id": "0e762f1a-66b1-4432-b97f-7709c50b2534",
+    "domain": "estia.properties",
+    "name": "Estia Properties",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "0f881c9a-b5ac-439d-9f29-d3c52b00c72d",
+    "domain": "pcshomegroup.com",
+    "name": "PCS Home Group",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "0fad0711-a9d0-4468-ae59-2b8af5ee0acb",
+    "domain": "dwrealtygroup.com",
+    "name": "DW Realty Group",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "0ffbe56a-752a-4b53-8819-4c3c2de45222",
+    "domain": "ruddymgt.com",
+    "name": "RUDDY",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "109d2aee-9526-41cb-991b-52095a36dd6c",
+    "domain": "havenhurstrpm.com",
+    "name": "HAVENHURST REALTY & PROPERTY MANAGEMENT",
+    "listing_model": "per-address",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "10e21974-3178-48c4-b0b4-eea88a03b837",
+    "domain": "knmmanagementfl.com",
+    "name": "KNM Property Management",
+    "listing_model": "per-address",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "11309cae-c4be-4d14-98ea-7bbf746665bb",
+    "domain": "westernvistasproperties.com",
+    "name": "Western Vistas",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "11815037-d9d7-4b50-89a3-3f6c81a154ef",
+    "domain": "waddeyproperty.com",
+    "name": "Waddey Property Management Co.",
+    "listing_model": "per-address",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}
