@@ -287,3 +287,407 @@ report /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b2-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct21a-b2-final-routing.json --label cursor-oct21a-b2-review --apply   [2026-10-21T11:44:25Z]
+REVIEW   6 picks, 3 personalized rendered, 3 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft
+              2  review:missing_variable
+              1  review:not_personalized
+
+run report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21a-b2-review.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner.batch_index --batch cursor-oct21a-b2 --plan-date 2026-10-06 --today 2026-10-21 --append   [2026-10-21T11:44:34Z]
+{
+  "batch": "cursor-oct21a-b2",
+  "plan_date": "2026-10-06",
+  "run_date": "2026-10-21",
+  "accounts": [
+    {
+      "record_id": "0397c38b-d926-40ba-8e36-2998cff39d68",
+      "name": "Urban Dwell Property Partners",
+      "domain": "urbandwellproperties.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 0,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "03c7ace9-2d95-437d-a62d-591881d9cc65",
+      "name": "August Real Estate Co.",
+      "domain": "augustrealestate.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Owner-operator"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 3,
+      "distinct_slices": 0,
+      "fillable": 3,
+      "bank_candidates": 6,
+      "levels_with_candidates": [
+        "L1",
+        "L2",
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "03de40c3-2716-4846-b080-288fafd8cccc",
+      "name": "RPM ALLIANCES",
+      "domain": "rpm-alliances.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 0,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "04333d6c-a6e8-46f8-bf9a-00935f75c1e7",
+      "name": "D\u014dma Home Management",
+      "domain": "domahomemanagement.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "04377b88-f214-4883-a4be-6924fad67d99",
+      "name": "Stintino Management",
+      "domain": "stintinomanagement.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Owner-operator"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "04673974-e5f6-4dab-8b12-6f0896f6ed3d",
+      "name": "Primera Property Management",
+      "domain": "primeramanagement.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 0,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "04efa237-30c3-485b-bab1-c35f47d62e7b",
+      "name": "Alvarenga Realty LLC Lake Nona",
+      "domain": "alvarengahomes.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    }
+  ],
+  "account_sizes": {
+    "11-50": 7
+  },
+  "finder": {
+    "searched_accounts": 25,
+    "people_found": 18,
+    "people_per_searched_account": 0.72,
+    "spend_usd": 0.4221
+  },
+  "banked": null,
+  "listing_groups": {
+    "with_days": 1,
+    "no_days": 2,
+    "none": 2,
+    "not_researched": 2
+  },
+  "picks": {
+    "total": 6,
+    "by": {
+      "content": {
+        "L4": 1
+      },
+      "sales": {
+        "L2": 1,
+        "L4": 1,
+        "L1": 1
+      },
+      "podcast": {
+        "L4": 1
+      },
+      "mentorship": {
+        "L4": 1
+      }
+    },
+    "by_channel": {
+      "Email": 6,
+      "LinkedIn": 0
+    },
+    "with_email": 6
+  },
+  "share_check": {
+    "groups": [
+      {
+        "persona": "C-suite",
+        "size": 4,
+        "rows": [
+          {
+            "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+            "status": "Live",
+            "share": 50.0,
+            "quota": 2,
+            "assigned": 2
+          },
+          {
+            "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+            "status": "Live",
+            "share": 20.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+            "status": "Live",
+            "share": 20.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "content/Leasing/L4/C-suite/11-250/advice",
+            "status": "Live",
+            "share": 10.0,
+            "quota": 0,
+            "assigned": 0
+          }
+        ]
+      },
+      {
+        "persona": "Leasing manager",
+        "size": 1,
+        "rows": [
+          {
+            "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+            "status": "Live",
+            "share": 70.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "content/Leasing/L2/Manager/11-250/advice",
+            "status": "Live",
+            "share": 30.0,
+            "quota": 0,
+            "assigned": 0
+          }
+        ]
+      },
+      {
+        "persona": "Leasing agent",
+        "size": 1,
+        "rows": [
+          {
+            "row": "sales/Leasing/L1/Agent/11-250/intro",
+            "status": "Live",
+            "share": 70.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "content/Leasing/L1/Agent/11-250/advice",
+            "status": "Live",
+            "share": 30.0,
+            "quota": 0,
+            "assigned": 0
+          }
+        ]
+      }
+    ],
+    "walk": {
+      "facts": true,
+      "fell_back": 1,
+      "no_row_fits": 0,
+      "facts_pending": 0,
+      "landed": [
+        {
+          "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "row": "content/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L2/Manager/11-250/slow-listing",
+          "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L1/Agent/11-250/intro",
+          "row": "sales/Leasing/L1/Agent/11-250/intro",
+          "status": "Live",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "contact": {
+    "rounds": 2,
+    "emails_found": 6,
+    "emails_failed": 10,
+    "vendor_errors": 0,
+    "spend_usd": 0.1567
+  },
+  "research": {
+    "openers": {
+      "prompts": 1,
+      "passed": 3,
+      "stopped": 3
+    },
+    "hooks": {
+      "people_by_status": {
+        "stopped": 2
+      },
+      "exa_usd": 0.0
+    }
+  },
+  "review": {
+    "rendered": 3,
+    "changed_last_render": 3,
+    "by_reason": {
+      "review:not_personalized": 1,
+      "review:missing_variable": 2
+    }
+  },
+  "spend_usd": {
+    "finder": 0.4221,
+    "contact": 0.1567,
+    "hooks_exa": 0.0,
+    "total": 0.5788
+  },
+  "minutes_by_step": {
+    "find": 1.97,
+    "bank": null,
+    "listings": 10.78,
+    "contact": 3.95,
+    "openers": 18.57,
+    "hooks": null,
+    "review": 0.15
+  },
+  "run_files": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b2-listings-facts.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-c1-contact.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-c2-contact.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-4040enterprise-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-alvarengahomes-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-augustrealestate-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-bluefamilydevelopment-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-cascadesatnorthlakeapartments-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-charlottehomesandrentals-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-chicagoapartmentplace-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-domahomemanagement-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-kattrealty-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-ladderoneproperties-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-mineralspringscommons-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-nearurbanliving-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-nsmanagementco-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-primeramanagement-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-rpm-alliances-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-sharpeproperties-managebuilding-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-signaturealaska-net.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-sterlingpropertiesandmanagement-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-stintinomanagement-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-stragopm-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-struckpropertymanagement-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-thesteadatfarmington-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-urbandwellproperties-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-vivapropertieschicago-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21a-b2-find-westpointproperty-com.json",
+    "tools/ingest/runs/2026-10-21-cursor-oct21a-b2-review.json",
+    "tools/planner/runs/2026-10-06-cursor-oct21a-b2-final-plan.json",
+    "tools/research/runs/2026-10-21-cursor-oct21a-b2-hooks/state.json",
+    "tools/research/runs/2026-10-21-cursor-oct21a-b2-listings-facts.json",
+    "tools/research/runs/2026-10-21-cursor-oct21a-b2-listings-listings-ingest.json",
+    "tools/research/runs/2026-10-21-cursor-oct21a-b2-listings-listings-prepare.json",
+    "tools/research/runs/2026-10-21-cursor-oct21a-b2-openers-openers-ingest.json",
+    "tools/research/runs/2026-10-21-cursor-oct21a-b2-openers-openers-prepare.json",
+    "tools/research/runs/2026-10-21-cursor-oct21a-b2-openers-openers-stamp.json"
+  ]
+}
+appended to context/history/batch-index.jsonl
+[exit 0]

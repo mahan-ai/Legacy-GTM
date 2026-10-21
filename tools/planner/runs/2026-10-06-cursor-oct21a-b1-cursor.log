@@ -337,3 +337,14 @@ report /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b1-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-21-cursor-oct21a-b1-openers --apply   [2026-10-21T11:44:24Z]
+run 2026-10-21-cursor-oct21a-b1-openers
+  0384f9f4-efef-4bb9-bb6c-25535e4b0060  hook_status=draft  outreach_hook='203 Richter Lane is a Yorktown rental at $3,100.'
+  7bbfd746-0f35-490b-93e7-a8ad89aae5fa  hook_status=draft  outreach_hook='Out in Navarre, 7646 Duval Street is for rent.'
+  b2940257-2562-4f92-9fe2-d8f424262c4a  hook_status=draft  outreach_hook='18 N Meteor Ave has been up for rent in Clearwater since early September.'
+  357d9814-88e6-4530-b418-4566efe085a9  hook_status=draft  outreach_hook='2719 Merrie Oaks Rd went from $3,045 to $2,295.'
+  eb17a4b6-a7a6-40a1-b25a-0bc831606942  hook_status=draft  outreach_hook='5557 Estates Court is up for rent over in Norcross.'
+stamp  arrived 5  passed 5  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b1-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct21a-b1-final-routing.json --label cursor-oct21a-b1-review --apply   [2026-10-21T11:44:27Z]

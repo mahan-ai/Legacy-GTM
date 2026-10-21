@@ -1,0 +1,51 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21a-b2-openers-openers-ingest",
+ "label": "cursor-oct21a-b2-openers-openers-ingest",
+ "started": "2026-10-21T11:44:23Z",
+ "ended": "2026-10-21T11:44:23Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "2703a390-e5a0-4812-8ea7-29852c1e412d",
+     "reason": "openers:not_sales",
+     "detail": "row 1 (alvarengahomes.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "0a3c5786-14dd-4bd2-9359-f75ba0e63071",
+     "reason": "openers:held",
+     "detail": "row 3 (domahomemanagement.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "697303c5-93bd-4ef9-9bb8-4f9db769a298",
+     "reason": "openers:held",
+     "detail": "row 5 (stintinomanagement.com): pick is held (carried from prepare)"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "openers": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21a-b2-openers",
+  "today": "2026-10-21",
+  "openers_path": "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b2-openers-openers.json",
+  "openers_written": 3,
+  "file_errors": [],
+  "unknown_record_ids": []
+ }
+}

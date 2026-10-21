@@ -254,3 +254,27 @@ TASK openers: 1 prompt file(s)
   tools/research/runs/2026-10-21-cursor-oct21a-b4-openers/prompts/openers-01.md
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run finish   [2026-10-21T11:44:20Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:44:28Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-openers/responses/openers-01.json --run 2026-10-21-cursor-oct21a-b4-openers   [2026-10-21T11:44:28Z]
+run 2026-10-21-cursor-oct21a-b4-openers
+openers /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-openers-openers.json  (3 passed)
+openers  arrived 6  passed 3  stopped 3  BALANCED
+-- openers stopped, by reason --
+  openers:held  (2)  3cb85413-ec53-4da1-ae70-88646d85285a, d5d0d266-1817-4a1f-a123-ebd44aceca99
+  openers:not_sales  (1)  0274ef4f-97ea-4ea0-91c6-7f2524c91655
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-21-cursor-oct21a-b4-openers --apply   [2026-10-21T11:44:28Z]
+run 2026-10-21-cursor-oct21a-b4-openers
+  08c5c941-870c-4b95-9f14-c0bcf8f47174  hook_status=draft  outreach_hook='145 N Pearl Causeway #204 is at $1,525, down from $1,595.'
+  7c187340-ea4d-42a3-b86c-9e0c6111de66  hook_status=draft  outreach_hook='October 24 is when 1560 28th Ave West is available.'
+  2ee5832f-09cd-4b32-84a8-0a3fe3511128  hook_status=draft  outreach_hook='618 Dogwood Drive is up for rent over in Champaign.'
+stamp  arrived 3  passed 3  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct21a-b4-final-routing.json --label cursor-oct21a-b4-review --apply   [2026-10-21T11:44:29Z]
