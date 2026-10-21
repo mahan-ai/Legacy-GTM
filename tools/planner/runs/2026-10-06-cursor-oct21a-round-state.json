@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-21T10:43:45Z",
- "updated": "2026-10-21T17:10:03Z",
+ "updated": "2026-10-21T17:12:15Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct21a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct21a-b2-cursor-state.json",
@@ -273,19 +273,88 @@
  },
  "dispatch": {
   "b1": {
-   "status": "dry",
-   "gate": null,
-   "report": null,
-   "at": "2026-10-21T17:09:26Z",
+   "status": "done",
+   "gate": {
+    "ok": true,
+    "checks": [
+     {
+      "check": "balanced",
+      "ok": true,
+      "detail": "balanced True"
+     },
+     {
+      "check": "provider smartlead",
+      "ok": true,
+      "detail": "provider 'smartlead'"
+     },
+     {
+      "check": "every routed campaign active",
+      "ok": true,
+      "detail": "9 campaigns, all active or Draft awaiting activation"
+     },
+     {
+      "check": "routing bounded to this batch",
+      "ok": true,
+      "detail": "15 people on the allowlist"
+     },
+     {
+      "check": "one campaign per person",
+      "ok": true,
+      "detail": "15 people, each pinned to one campaign"
+     },
+     {
+      "check": "at most 4 people per company",
+      "ok": true,
+      "detail": "max 2 at one company"
+     },
+     {
+      "check": "no unexpected holds",
+      "ok": true,
+      "detail": "none unexpected (8 held as the review already stopped them, 0 rejected by Luka)"
+     },
+     {
+      "check": "push count = approved + content picks",
+      "ok": true,
+      "detail": "would push 7: email 7 vs approved 5 + content 2, LinkedIn 0"
+     }
+    ],
+    "would_push": 7,
+    "manual": [
+     "0 of 4 LinkedIn picks go to the engine: confirm they are the ones linkedin_approve_queue.py queued (the judge passed them)",
+     "2 content picks go out with this push: if Luka said to hold the content lane, stop"
+    ],
+    "holds": {
+     "preflight:hook": 4,
+     "dispatch:not_in_queue": 4
+    },
+    "drafts": []
+   },
+   "report": "tools/ingest/runs/2026-10-21-cursor-oct21a-b1-dispatch.json",
+   "at": "2026-10-21T17:12:10Z",
    "approved": 5,
    "flipped": 5,
-   "approved_at": "2026-10-21T17:10:03Z"
+   "approved_at": "2026-10-21T17:10:03Z",
+   "dry_report": "tools/ingest/runs/2026-10-21-cursor-oct21a-b1-dispatch-dry-check.json",
+   "dispatch_started": 1792602664.0439155,
+   "pushed": 7,
+   "held": 8,
+   "held_by_reason": {
+    "preflight:hook": 4,
+    "dispatch:not_in_queue": 4
+   },
+   "balanced": true,
+   "day": "2026-10-21",
+   "error": null,
+   "commit": "committed and pushed to main"
   },
   "b2": {
    "status": "dry",
    "gate": null,
    "report": null,
-   "at": "2026-10-21T17:09:30Z"
+   "at": "2026-10-21T17:09:30Z",
+   "approved": 3,
+   "flipped": 3,
+   "approved_at": "2026-10-21T17:12:15Z"
   },
   "b3": {
    "status": "dry",
