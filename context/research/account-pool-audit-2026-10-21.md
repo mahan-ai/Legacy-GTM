@@ -1,5 +1,24 @@
 # Account pool audit, 2026-10-21
 
+> **Correction (same day, after Luka: "WE ADDED THEM INTO ATTIO AND ASSIGNED THEM AS IN ICP
+> BECAUSE THEY WERE IN SIZE"):** Luka is right, and findings 1, 4 and 5 below were wrong.
+>
+> - **The mapping did judge size.** Every mapping CSV has `undersize` and `oversize`
+>   verdicts (APM 52/14, Maps pilot 17/17, wave 1 66/48, tranche 1 28/47). An `icp` or
+>   `owner_operator` verdict means the account passed the mapping's multi-signal size check.
+> - **Attio's `employee_range` contradicts that check.** It is vendor headcount.
+>   `account-mapping.md` Rule 10 says: "Headcount data is ~3x wrong for PM firms ... Never
+>   size-gate on a single headcount source."
+> - **The picker breaks Rule 10.** `pick.py` gates on that one field. So it excludes:
+>   - the 1,515 mapping accounts with no headcount;
+>   - about 800 mapping accounts that vendor enrichment labelled 1-10.
+> - **The LinkedIn member-count test repeats the same mistake** and doesn't measure real
+>   size.
+> - **Real cause:** the picker uses a size source the mapping had already ruled out. The
+>   mapping's size verdict was never carried into Attio as a field the picker could read.
+>   About 2,300 mapping-verified, in-size, never-picked accounts are sitting outside the
+>   pool.
+
 Luka, 2026-10-20/21: the batch pool showed 3 fresh accounts while Attio has more than
 3.8k In ICP. "We ran really extensive account mapping about a month ago... THAT IS WHO
 SHOULD HAVE done this... check extensively."
