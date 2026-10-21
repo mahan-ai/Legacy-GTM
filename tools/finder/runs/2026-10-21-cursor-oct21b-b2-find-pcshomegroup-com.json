@@ -1,0 +1,261 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b2-find-pcshomegroup-com",
+ "label": "cursor-oct21b-b2-find-pcshomegroup-com",
+ "started": "2026-10-21T17:25:45Z",
+ "ended": "2026-10-21T17:26:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.343
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.656
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:pcshomegroup.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 35.601
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.032
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:pcshomegroup.com:james-camberg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pcshomegroup.com:jordana-schneider",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pcshomegroup.com:hannah-carpenter",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:pcshomegroup.com:ashleigh-camberg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:pcshomegroup.com:kelly-barron",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.12
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:pcshomegroup.com:ashleigh-camberg",
+     "reason": "merge:duplicate",
+     "detail": "li:pcshomegroup.com:ACwAACz96ZgBlOrezMnUJCQ-BPFGwMJwdbsrzTE"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0225,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000785,
+  "total_usd": 0.0233,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0233,
+  "usd_per_person": 0.0117
+ },
+ "timings": {
+  "total_seconds": 57.752,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.343,
+   "linkedin": 10.656,
+   "website": 35.601,
+   "extract": 0.032,
+   "label": 11.12,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-pcshomegroup-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-pcshomegroup-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0233,
+   "by_kind": {
+    "persona_profile": 0.0225,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000171,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pcshomegroup.com",
+    "record_id": "0f881c9a-b5ac-439d-9f29-d3c52b00c72d",
+    "identity": {
+     "attio_name": "PCS Home Group",
+     "site_name": "PCS Home Group",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pcs-homegroup",
+     "linkedin": "https://www.linkedin.com/company/pcs-homegroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://pcshomegroup.com/our-team/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-pcshomegroup-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

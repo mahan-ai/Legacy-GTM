@@ -1,0 +1,392 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b2-find-investedescapes-com",
+ "label": "cursor-oct21b-b2-find-investedescapes-com",
+ "started": "2026-10-21T17:25:54Z",
+ "ended": "2026-10-21T17:27:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.191
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:investedescapes.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:investedescapes.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/investedescapes"
+    }
+   ],
+   "seconds": 14.381
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.729
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:investedescapes.com:0",
+     "reason": "extract:site_email",
+     "detail": "ruben@investedescapes.com"
+    },
+    {
+     "id": "xr:investedescapes.com:1",
+     "reason": "extract:site_email",
+     "detail": "celine@investedescapes.com"
+    },
+    {
+     "id": "xr:investedescapes.com:2",
+     "reason": "extract:site_email",
+     "detail": "joseph@investedescapes.com"
+    },
+    {
+     "id": "xr:investedescapes.com:3",
+     "reason": "extract:site_email",
+     "detail": "terry@investedescapes.com"
+    },
+    {
+     "id": "xr:investedescapes.com:4",
+     "reason": "extract:site_email",
+     "detail": "rizaybanez@investedescapes.com"
+    },
+    {
+     "id": "xr:investedescapes.com:5",
+     "reason": "extract:site_email",
+     "detail": "lyndsi@investedescapes.com"
+    },
+    {
+     "id": "xr:investedescapes.com:6",
+     "reason": "extract:site_email",
+     "detail": "larry@investedescapes.com"
+    },
+    {
+     "id": "xr:investedescapes.com:7",
+     "reason": "extract:site_email",
+     "detail": "sandra@investedescapes.com"
+    },
+    {
+     "id": "xr:investedescapes.com:8",
+     "reason": "extract:site_email",
+     "detail": "nathan@investedescapes.com"
+    },
+    {
+     "id": "xr:investedescapes.com:9",
+     "reason": "extract:site_email",
+     "detail": "tracy@investedescapes.com"
+    },
+    {
+     "id": "xr:investedescapes.com:10",
+     "reason": "extract:site_email",
+     "detail": "tayo@investedescapes.com"
+    },
+    {
+     "id": "xr:investedescapes.com:11",
+     "reason": "extract:site_email",
+     "detail": "ken@investedescapes.com"
+    }
+   ],
+   "seconds": 0.038
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:investedescapes.com:ACwAACgPmzAB0u83wLpHJB6gO_tOQg8Z9kwn3EQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:investedescapes.com:ACwAACev_qYBFtnL95cG32aSbvKLZJ1JMp9jYWQ",
+     "reason": "label:not_target",
+     "detail": "Housing and Closing Coordinator"
+    },
+    {
+     "id": "web:investedescapes.com:joseph-agir",
+     "reason": "label:not_target",
+     "detail": "Team Lead | Agent Support"
+    },
+    {
+     "id": "web:investedescapes.com:terry-yu",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:investedescapes.com:riza-ybaez",
+     "reason": "label:not_target",
+     "detail": "Housing & Closing Coordinator"
+    },
+    {
+     "id": "web:investedescapes.com:lyndsi-kelsey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:investedescapes.com:larry-yu",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:investedescapes.com:sandra-saric",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:investedescapes.com:nathan-kanya",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:investedescapes.com:tracy-kanya",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:investedescapes.com:tayo-okubanjo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:investedescapes.com:ken-david",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:investedescapes.com:david",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:investedescapes.com:raquel-ybaez",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:investedescapes.com:raineil-ybaez",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:investedescapes.com:ruben-kanya",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 20.703
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:investedescapes.com:ruben-kanya",
+     "reason": "merge:duplicate",
+     "detail": "li:investedescapes.com:ACwAAA1NFkEBFeR6FJiW_bVwccCRbKNkiV1F_T0"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.007,
+  "llm_usd": 0.00088,
+  "total_usd": 0.0379,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0379,
+  "usd_per_person": 0.0126
+ },
+ "timings": {
+  "total_seconds": 66.042,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.191,
+   "linkedin": 14.381,
+   "website": 30.729,
+   "extract": 0.038,
+   "label": 20.703,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-investedescapes-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-investedescapes-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-investedescapes-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0379,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.03,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000296,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "investedescapes.com",
+    "record_id": "10936cf3-e2e0-49a6-9758-bc97f763edb7",
+    "identity": {
+     "attio_name": "Invested Escapes",
+     "site_name": "Invested Escapes",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/investedescapes",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/investedescapes",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.investedescapes.com/team"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "investedescapes.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/investedescapes",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "website": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-investedescapes-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

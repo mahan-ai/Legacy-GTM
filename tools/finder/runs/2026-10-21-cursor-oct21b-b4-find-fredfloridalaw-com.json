@@ -1,0 +1,258 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b4-find-fredfloridalaw-com",
+ "label": "cursor-oct21b-b4-find-fredfloridalaw-com",
+ "started": "2026-10-21T17:27:48Z",
+ "ended": "2026-10-21T17:29:21Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.172
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:fredfloridalaw.com:M:r",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:fredfloridalaw.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/law-office-of-frederic-e.-waczewski-p.a. -> https://www.linkedin.com/company/law-office-of-frederic-e.-waczewski-p.a"
+    }
+   ],
+   "seconds": 45.183
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 39.718
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "web:fredfloridalaw.com:frederic-waczewski",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:fredfloridalaw.com:ACwAAAT_9f8BpnbxwmC0hKx35IalUQWCrllh2ok",
+     "reason": "label:company_mismatch",
+     "detail": "Law Office of Frederic E. Waczewski, P.A."
+    },
+    {
+     "id": "li:fredfloridalaw.com:ACwAAAT_9f8BpnbxwmC0hKx35IalUQWCrllh2ok",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 4.564
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000313,
+  "total_usd": 0.0323,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0323,
+  "usd_per_person": 0.0323
+ },
+ "timings": {
+  "total_seconds": 92.638,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.172,
+   "linkedin": 45.183,
+   "website": 39.718,
+   "extract": 0.001,
+   "label": 4.564,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-fredfloridalaw-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-fredfloridalaw-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0323,
+   "by_kind": {
+    "persona_profile": 0.025,
+    "exa_company": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 6e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "fredfloridalaw.com",
+    "record_id": "15514e43-841d-4f12-8cb1-977b1e43bdcf",
+    "identity": {
+     "attio_name": "Law Office of Frederic Waczewski, P.A.",
+     "site_name": "Law Office of Frederic E. Waczewski, P.A.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/law-office-of-frederic-e.-waczewski-p.a.",
+     "linkedin": "https://www.linkedin.com/company/law-office-of-frederic-e.-waczewski-p.a",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/law-office-of-frederic-e.-waczewski-p.a. -> https://www.linkedin.com/company/law-office-of-frederic-e.-waczewski-p.a",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:empty",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://fredfloridalaw.com/about/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "fredfloridalaw.com",
+     "old": "https://www.linkedin.com/company/law-office-of-frederic-e.-waczewski-p.a.",
+     "new": "https://www.linkedin.com/company/law-office-of-frederic-e.-waczewski-p.a",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b4-find-fredfloridalaw-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

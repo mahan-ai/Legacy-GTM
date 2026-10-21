@@ -1,0 +1,1614 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b2-find-perspectivepropertymanagement-com",
+ "label": "cursor-oct21b-b2-find-perspectivepropertymanagement-com",
+ "started": "2026-10-21T17:25:16Z",
+ "ended": "2026-10-21T17:29:32Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.387
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:perspectivepropertymanagement.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/perspective-property-management -> https://www.linkedin.com/company/wix-com"
+    },
+    {
+     "id": "pull:perspectivepropertymanagement.com:M:r",
+     "reason": "linkedin:capped",
+     "detail": "200 items"
+    }
+   ],
+   "seconds": 201.366
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:perspectivepropertymanagement.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.014
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 201,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABMlPAQBMGbJ-5fRYCg0Ui4pn8o8rV3SeS0",
+     "reason": "label:not_target",
+     "detail": "Termite Sales Manger"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAEjt08BezD-eS0DUcAUk1v7SHdNj110TgM",
+     "reason": "label:title_noise",
+     "detail": "Partner Success Lead - North America"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAAjFTEBG0yuiuMBnv6Daj45-oWGC9Qam_s",
+     "reason": "label:title_noise",
+     "detail": "Senior Director - Strategic Partner Management "
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAEWB8x4BBkl0yxZ_BDRaisOj0PASpVlwHHo",
+     "reason": "label:title_noise",
+     "detail": "Talent Acquisition Partner"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAETI3wBNTCVV-AsF42NM0pebkbERd5DR70",
+     "reason": "label:title_noise",
+     "detail": "VP, Head of Channels Strategic Partner Managers"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAACHUKIBb-Duia5pTzosOTjuYema3POQn1A",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAATMxzIBd1xuM070Qk00l3nK42JILvaaThU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAATDQNIBWV_9Rp77r9cefe5XeEXIyScWIrM",
+     "reason": "label:title_noise",
+     "detail": "HR Business Partner (Head of HR, Japan)"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACavvKABS5nVoaRB4_RZ8DkfGrN1JBntafY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAvU3YIBdcjEa4Z0xztQV3hx4f_ad73VAxI",
+     "reason": "label:not_target",
+     "detail": "Vice President, Corporate Development"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABuYz40Buv_1-xNaJSECRP8xkUT3qI2rEvY",
+     "reason": "label:title_noise",
+     "detail": "Partner Success Manager DACH"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA-B3JMB01iz5WWcIECSjxJS8P1xyse4OKc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAOEUHoBghPeLhEeQZ-pd0WpAZVfrrkdIc0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAWfmx4BJojYYFLppxDBlMvdYsYcfhBd358",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAG4T4sBpPdCHkjlbflYnrNORUNoTqhI-QQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADKUYLYBExtmTy8LgQaRRczPaGWXQBuwSEM",
+     "reason": "label:title_noise",
+     "detail": "Partner Success Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAqhwEwBopGSG0o7Qey0-aoaNprx4UrEI6U",
+     "reason": "label:not_target",
+     "detail": "Head of People Operations, US"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAACNL3sBFx6LRIO7Hg4J5ATAQ9j5ozQBA_4",
+     "reason": "label:board_or_advisor",
+     "detail": "Board Member"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABVd9XcB_JtdshGcYKf6OCNbTLdERqDkW6A",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAANyX-YBea9QY8NXGQpdawUcUq1sD5-6MoA",
+     "reason": "label:not_target",
+     "detail": "Vice President, Global Strategic Sales"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACWLajwBx6e4HO3Q7rgTyqNrovDVHOAWcOQ",
+     "reason": "label:not_target",
+     "detail": "Business, Product & R&D Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABiD4rgBa5BMzcR0gCzGyNLFtqCYxedA4bI",
+     "reason": "label:title_noise",
+     "detail": "Partner Success Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADcaep8BRI7A4uVXMDFWsSXmh4nyD-JvIE0",
+     "reason": "label:not_target",
+     "detail": "Senior Business & Marketing Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABzfKYBAsBB9IRvQtE54BheyT1gUdQJh70",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADCUdosB7X5U1-TKl6IPreAa6ftuZ2JD9RU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA82t-EBaWb9lisHW9qXHhp7e2EeMm2iVQM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAALHVcBMI6CqbIHDTDq6KemReaQ45OD7cU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAAnNgYBLDcLtg1oPdSv__fof1Tg38_QvmI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADhmCj0BakeLtugdEUuSr6oqvmYWYxDRHE4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAACBQS4Bn76fyduZZUifsmBaHG94Lc_Pwvg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAF9h2IBSWqnLPBMNboGFO8tRbpbhKcPU5c",
+     "reason": "label:not_target",
+     "detail": "EVP, Global Sales"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABRNDmwBahfIJtGLpG2-RWA6VIpJJ3b2pKs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABBRvgBEBWmEAbOh_c8BqbrOWuPFreqjYg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABmrFYEBlgYzhArdMJoNh1vNo8tmq8s7qqI",
+     "reason": "label:title_noise",
+     "detail": "Strategic Partner Success Manager - Key Accounts"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABXsTvcBxeDk6IJpua55yy0JsAhyOK8T5lQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABQcpfUBRXDg-K1trmwtrnI3pHqtDMHTSc4",
+     "reason": "label:title_noise",
+     "detail": "Partner Success Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABPeH4EBFOsCtQIgDcvbv7JhIp45pq1Rbho",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAANSaCsBUFfTLwtrajdmsjXBFKQq4A1CeF0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAWRoBwBbIKyU86---bPl8MqHSTfZSsOFxk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABhcmccB7FV-o4S167_pi9MsvPEVXlzHpYU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABeWcxABPmLZJydtmT3N79B01yJuaZ2R350",
+     "reason": "label:title_noise",
+     "detail": "Partner Success Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAZNjGYBc4Yor2pXZ5y85lx9MGZw6rXJDqI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAxsz88B13uI6zu7JFeXeaEkZFedFGouTkM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAB3bd-EBpYzlrap_4bxwZWunbqPhKUafjm4",
+     "reason": "label:title_noise",
+     "detail": "Team Lead, Partner Success"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAAHPSQBguCW1XrGbScljCU74ZfMyUCwdts",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAF15a8B-KqlpqKnMiLEeOjXe4Y3PyvYr9U",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAC90SxwB512hcL4kZSXmqPeCc5Orw0CS_QI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAvFDh8BMI8EjWHbZERi-dht9C-jZXryolY",
+     "reason": "label:title_noise",
+     "detail": "Strategic Partner Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAqkOQUBE9DLMxM1KdCFzp4jTiOnJXdkgXo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAB3c2Z4B8PtTMhO8pT4SycNL-QfvJe6yTh8",
+     "reason": "label:not_target",
+     "detail": "Head of IT Operations"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABScSf8BnEjFGyLps3cAv9-iayz81ffJIWw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA6mf08BAsPo7Pb3-KAPH9rBr257XPp1b4g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAcYkBEBejmdcaLHuR59A2xh2T2LJNkDlCQ",
+     "reason": "label:title_noise",
+     "detail": "EU Partner Success Manager "
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADodOEYB0XdomL3Ofertt1X7q2HoKxfl6gQ",
+     "reason": "label:not_target",
+     "detail": "Facilities Services and Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAGEh7KUB_fanOftQtEUvAT2fdeMtBy2yhoc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABx8KUcBXN6qCBaDtNNRY96mns1D8y-1t3Y",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABPx4w0BKWS-xhfKYb6AxZ-uELK_p7gxaPA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABiUFEgB6MzBg38LnyEZXt57dd_1FQrC2FE",
+     "reason": "label:not_target",
+     "detail": "Business Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACVddQcBVQe9Q2ldnyTYDKrl44BOYQ9ovxY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAj3BRIBgHIwPNFStLifIDv7NB2bjDZt6qA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABYzggUBogVlFZA7pRSsM4Nm4ETUmCwNImg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABQF4VwBi67_sKixTPzWxFX3nzWNRht9V-Y",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAMA6H0BfzCagAlB_WGb8c3ivUTWHriFvtY",
+     "reason": "label:not_target",
+     "detail": "Security Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAD41K4BJpuTgUJwAg8eHyisY-kL79PFAjA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADawhPABhdMR9HwOISBbE2T9DfoRU5jj8sI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAO6_LsB_0Fauu94E8mXEfz4ntvaQ5AXPpk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAC4k2AkBuFVvQ5nRiIBDq9x-Ff48hoFTiHU",
+     "reason": "label:title_noise",
+     "detail": "Partner Success Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABlJDVgB7sUan63mf5SORuvE7McmzjDXuhE",
+     "reason": "label:title_noise",
+     "detail": "Partner Success Team Lead"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADO65kYBdUpdUOxcejibctVTrXKAySn9syA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADZs8SMBMCpoBBSz87WU4toU0bChl_zoa_o",
+     "reason": "label:title_noise",
+     "detail": "Strategic Partner Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABbL3icBDKWltJML31tJ9EDsuyyFASIIVPM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAALhNvQB11SlQVKLyP5MUDVfkfGen_W880c",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACQRTh8BTJAs2-muNJfISl3_f_09EEpJAws",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA1M500BDbKHkvYcjaieuMtY3zoLU5WAJ54",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADbTWCQB4P1SIAHtYnHFc6Co6wIYXnBQULQ",
+     "reason": "label:not_target",
+     "detail": "Marketplace Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA4SWgoBXpi1xFRDwfT9lZQ-3dRqf3ZjJIE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABmIdMABJTDgh6AY2icNC9C20K7r-WM0yTM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA6WNOEB6YEu7IjPH5t3jk-Nz_AOEosY2lo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAB4VyOgBV4IkjaFXliFjaHyBrkQMxZPKhwU",
+     "reason": "label:not_target",
+     "detail": "People Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABf0-wBdkry_J6EGNK-1mQ_uzUyTIAGSgg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAATOFZQBjh_aNExJrpiaygnSrPgaaAoSStg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAApRVdkBmpboJD6lZd5iOzFmH67pL_bWvDM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADpdtSwBczxX5mit9-uE4U2rsfw0u2UzNaE",
+     "reason": "label:title_noise",
+     "detail": "Talent Acquisition Partner"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABOY1M4BVVl0mBYIItlarMqWImlcXOCJAHw",
+     "reason": "label:title_noise",
+     "detail": "People Partner"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADEO-twB-LA6VDRqeosaNd4Z75x7N5L1I2Q",
+     "reason": "label:title_noise",
+     "detail": "FP&A Business Partner"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAACQeDQB4T_iMOtL_WgHfD585rwfm1utQzE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAWwmBMBHEDA9Scq44gOYAm-ZvOGvrvwGps",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAUjX9UBKfU7dfo3BJUGqXvucP37yPKjZe4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABd16zMB7stFvg3XwNftUBApaEtoCsc-uxQ",
+     "reason": "label:title_noise",
+     "detail": "Partner Success Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAAJY44B2DIHQhMw1ihxXPGqmNNa_WCRBqo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAjE43wByZewxsMcFO7IAHpvT938jPe3p_E",
+     "reason": "label:not_target",
+     "detail": "Buisness Operations Manager - Frontend Developers Guild"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAYb5qIBYapwcf8H4MejKzqrG5Y7U5e3bjg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAfDSrUBGFDV0GaebstvC4I_BPa9u4vyTCA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAd7Vv8BUc8npeTEzrgVahb-VLGnLycoW34",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACnSPgYBRpJFk-PBKf4UI8oAmmPGjv0S4GU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAApRL0sBU_ErjkIEPkZwq19QPo2Dsov_7O4",
+     "reason": "label:title_noise",
+     "detail": "Partner Success Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAADYz-EB705bUS21g4cbHLueen22EU6cauw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAM6fGIBlQT_gYRzX8osgy2534D9g4y-uEA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAkF8-gBO3CV-dhQUbL8PwVGufFU4jp7Uws",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABtYaMB0hMyfqRmUNMo5RMg4K85tRmtdHE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADPLmXwBb_Jd0bf5Ic0WZ9Ju87_vxsfprFY",
+     "reason": "label:not_target",
+     "detail": "Marketing Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAROsUIBjt5ER8ghtTRIphYlZezydQtvB1o",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACXNK7YB0BkwxfMcRm5qvNw2aAspWbDJ1D8",
+     "reason": "label:title_noise",
+     "detail": "Organizational Development Partner"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABnwq8AB0B1-lkhz1NjU_d1IsPwXO7IIDDs",
+     "reason": "label:title_noise",
+     "detail": "Senior Strategic Partner Success Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADeQ7zgBEm1CyGGH7g9nC1iEKQYAkvZ3wYY",
+     "reason": "label:not_target",
+     "detail": "R&D Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAQDifgBltL0EGK3llSLFykMVa8kmzZITbM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACEvqKYBNRqRAeb1zomo8krRNPozTdKotMA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAddFkMB0B_fGpGFyl0_gxrAj8v6tdm3eek",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABF7x1EBAs6a7amvUH5R7nYIx5Y8_jTmxhI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADw0tFgBepHp1CnuK9fz8eWoMgW-KkRleMc",
+     "reason": "label:not_target",
+     "detail": "Employee Experience & Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABJ3sEoBMCedbuunnaZJLZRSjQokph0AvqQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAX0R80BH7kzw7Y-RdvpT0BKAmadmNj8xHE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABwQqMcBrPDh04EpMpqnkAcMSQ5KK20UGoo",
+     "reason": "label:not_target",
+     "detail": "Business Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA2Y55ABOlTBz9OH3XGlTtURYqb4lYnIoU0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABnnokIBewTRprZ03RY-AiKL9RGqgKGudeQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA2LrQQBQ4u9HnQdp_lV9riHOgqX3OgBh5E",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAhQqckBvflEaRT9CPdZmj6M0cW1fwbaB1s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAJJjc4BAH2grTksWCaqlEgApEDmT8DiwUk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAUdLasBpm8BQGKFuIUz3TnZHf7Gl7UPrxs",
+     "reason": "label:title_noise",
+     "detail": "Head of Partner Success, North America"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABT2q0ABG5aDXn6HAWc0viNRIB8PkPa3poU",
+     "reason": "label:not_target",
+     "detail": "Sr.Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABpeaQBS1mgU8YxoMzVVXpD0f9qzS7EA-4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACLy5owBIqdi8zXqSTLeBvh77yqMrWGX64o",
+     "reason": "label:not_target",
+     "detail": "Operations Manager - Communications Team"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADga_O8BktG2BDQ6bMx-0LIpANHyR3rmipA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACK5BlMBqYapi6Ic46MWn4KIaVxqmC_ztgc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAAN_C8B7JhL3xxiYoRlXAe4c22w0O2KCwU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAaeubgB7gDw7qQaAMeP92QU1uWpZZjJuCg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABdHgq0BAlOttH7RSvABJrH8iISLU9Rgs-o",
+     "reason": "label:not_target",
+     "detail": "Business Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAx09rQBGH90U_aUPsyW-pj9_PrqZnP9DFU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACwol_UBFM6B0zK5FwFw_hDF6r-jpDqKn6U",
+     "reason": "label:not_target",
+     "detail": "Operations Manager, Employer Branding"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACJyvkoB7h7KfDJsHmP5AGaQjjLTh7w02v8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAIgdmIB4XIcbR1GVSR0UkoLWB97ndJAHdA",
+     "reason": "label:title_noise",
+     "detail": "Team Lead Partner Success"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAArycxsBjjSY9JBvH6SdZdCY20POiI7eXJ0",
+     "reason": "label:title_noise",
+     "detail": "Senior HR Business Partner, Head of HR-Partners, UA & PL"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABJwsG8BYsmjexYzPUmT6idkGK7LCt2OOy8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAP5cgsBGGuuVgyWGeldJ-wYivjjdkhi_JY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAAFWyMBDPrCcNPNSkDjxJDaog6j18tPxGQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADbu4pwB7tZJFyd5OwX_57NBMITDi6Ve4T4",
+     "reason": "label:not_target",
+     "detail": "Project & Business operations manager CMS"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAVgr84BwZCDVfsUxzfX8tZ_B7sgD84-hVc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADiqeB0BaF-okl8rs5ELnagE-imU0mlfSGQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACps8JsBOAmxo-O7Y72KDyEut4R-k1KxXzw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACI6xo0BKaCW6KEWBu97Ek91tjqwgMXaHXA",
+     "reason": "label:not_target",
+     "detail": "Business Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAGoyNAB9GXzwFTqtwc3YYNfEc2ZFYtGn04",
+     "reason": "label:title_noise",
+     "detail": "Partner Success Team Lead, LATAM"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA6k00cBj9TeaA5bvVs27UMa-YlgW8r-JR0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABs1E7QBP0IlBX-iLuUL20fuZ-ST3S3hy8c",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAzAnlYBudGoltrBjlhnb2ntRNRfjX1Gy2k",
+     "reason": "label:not_target",
+     "detail": "Principal Engineer | Architect "
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACMAJ50BMsp7BhukIEL-EeqZfbcjfsfl7Hg",
+     "reason": "label:not_target",
+     "detail": "Business Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA9YOIQB9TM7XKz5nMt-gUHxsFB1GZ6eEYs",
+     "reason": "label:title_noise",
+     "detail": "Manager, Partner Success Team"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABGjP4QBpeNGGldHoSpZvU4QWsvaMzcl908",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABAorcB7ZlpzDttiAsoJzJvngg7yMmIq7w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADDv7YQBuawPJULzfNrWctRtgnTCyiXWbV4",
+     "reason": "label:not_target",
+     "detail": "Office Operations & Workplace Experience Coordinator"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAc25VAB7QcN3muKR-Hav1WS_3W7lr4yzYA",
+     "reason": "label:not_target",
+     "detail": "Global Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABNAMSsB7nJozuAseThc9HxWf-b5-S7TfeA",
+     "reason": "label:title_noise",
+     "detail": "Talent Acquisition Partner"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAACDUu4Bv5oLQUoro0lzufRLdrziLFlBsek",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAE8-Ow4B3r_tbPioJbF076Q9TZYbJ6PNv2I",
+     "reason": "label:title_noise",
+     "detail": "Partner Success Manager DACH Market"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABcpfCsBPK2_k6rJcXxYU8U8ZpyaOxSNxvs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAZka4oBNhF2q6POlh1TJegBYeXL6tcY28g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAwnW8oB9QpG3ZNBvK4QOr1MKxsHYAl0WP8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADWjGH0B2OYoJ8lWesd4ctWul4_hHJqjBaA",
+     "reason": "label:not_target",
+     "detail": "Business Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAlEdcMBCvmkXIbaaS3unQHYZJmBdQmKA7Y",
+     "reason": "label:title_noise",
+     "detail": "Senior Partner Success Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAStBU4B_qcIiSs4ZSxUMGH_zd40BvInLP0",
+     "reason": "label:title_noise",
+     "detail": "Senior HR Business Partner"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAHUEsQBo0k0fEa4iXBqL-eaMG2l34N86pY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABV1OIBESD7WaEwpoWRj3v0XTIKIAqXzlM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABPmC54BUah8gN5KgKnu1cCVYYQD7NenL-s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAB3IwcgB5Eknpxj6Umkyk8qCT61Gbu4RSPc",
+     "reason": "label:not_target",
+     "detail": "Workplace Operations manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABkEjvYB1FV2MtYhFiF8JBkwWjoejIrvGfA",
+     "reason": "label:not_target",
+     "detail": "People Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA3L7WABxz40zwLECsJZtHCTcszMcDGVwhE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAsb7fIBm0VIWTnKdgS0gvXRx1pjLyXRWyc",
+     "reason": "label:not_target",
+     "detail": "Business Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABk02QABWFRrarl_NcRLV4LK8Y5n0ASe0KU",
+     "reason": "label:not_target",
+     "detail": "People Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA6EvlIB7pam9NdG2G9TrLtEPVh3lDmsGJY",
+     "reason": "label:title_noise",
+     "detail": "Procurement Business Partner "
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA0busIBo_jSN3W0w-JZxQ8ux-5uM1fr7tM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAARmMKABEfs94_1SW2I0k0YrbiamFNtEuBk",
+     "reason": "label:not_target",
+     "detail": "Global Operations Manager \u2013 BPO Partnerships"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABeDBsBBiZ9kozf3P-UNp4pCRG7lFpMUBA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAEDSJSABSFC0uST63WjkAqlanYi6l0RsRn4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADRfPmMBXDMsCmtmhXUwnccehrzFUFuwWDM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABa_7jQB5OCy3whoh9QFl6BhKiOUpbHpa0c",
+     "reason": "label:not_target",
+     "detail": "Operations Manager, Wix Code"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABPKcYUB2Gb5e1Ku24I6S3QdZXIEwE0tgp0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAAAkjYBVhsC9DCeHmfk2mKs-3BaC_aNKxA",
+     "reason": "label:board_or_advisor",
+     "detail": "Board Member"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAhxVhcBY8-kEgZJD_6doLseJiWANRub_qo",
+     "reason": "label:not_target",
+     "detail": "Business & Technical Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABFjMEwBGH8RzdstnKGnqRWO-87R8NdMLm0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAC6BQ1cBka1AiqD0-VaYpqy71fmE38eVAsU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABzjPwUBY1Oa8Zz4olmAOhpqSCtnd9TEWSY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADgBoIUBj6Fhppoz7fuIrmFKgjIIYmt62UA",
+     "reason": "label:not_target",
+     "detail": "Business Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAf0_gAB86EWZPFE8EdzC8WbWh48lldoSyc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAOyJ-cBNHHT3Er1s4R4tkIfcP4EeDycgag",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABO_hFcB5DHRqOVkR0lwe19o41WZGK8GEqU",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADrKWY8BfEjUEdTRYuyLI10NsD9Uo0yDWkA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADCuO4sBcd7dQQd5MqNBuwZo_aRA1g2ogDA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAB9xHJsBm8lYVGLXMDIleqYQFmgpuVPD3qw",
+     "reason": "label:title_noise",
+     "detail": "Talent Acquisition Partner"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAATyIuEBcXxhe5PlCG5xo_Ha0lUl_JyTdfo",
+     "reason": "label:not_target",
+     "detail": "People Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABU-NcBxHq8mtr6ID-3l8WcWYwDjQBTSVg",
+     "reason": "label:title_noise",
+     "detail": "Procurement Business Partner"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACIQ2QYBlsOtawGGR-HzD6BBB7sWHN9niH0",
+     "reason": "label:title_noise",
+     "detail": "FP&A Business Partner"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAALjnucBi5Xw_VZIVdHALBrVoEroGee3bXY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAG4ALABMm7e1f7isYbS36r9g8QdSSCTA-g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACam9_AB5Hu7ulsgwQONlElKDd3c9lKIW9s",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADzvsQgBzI9quRsb6dIC8sd6dK3A4Jzpazw",
+     "reason": "label:not_target",
+     "detail": "Marketplace operations manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABtcOpgBH9vVFpcyyoNsbf6a1D1KQW3vn5k",
+     "reason": "label:not_target",
+     "detail": "Product Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABAVl90BeaoyFaU2fMhhdJg18wr68nN9bz8",
+     "reason": "label:not_target",
+     "detail": "HR Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACQFqmgBQmRGxm25_5J4hVbrn6LzGllWyHA",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAEMTU1QBKdE1mWmAKnGLCzhHeWKcax0LRaM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACQve4kBWWmSubAgd9wYOM5AaLPrhh-RRZ4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACBufksBrCVCaW9MNHH5pyaTD2AzubQlXDo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABowCKgBmcapO7NBEWc54Le3ggggC04Y7ZE",
+     "reason": "label:title_noise",
+     "detail": "Senior FP&A & Finance Business Partner"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACavvKABS5nVoaRB4_RZ8DkfGrN1JBntafY",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA-B3JMB01iz5WWcIECSjxJS8P1xyse4OKc",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABzfKYBAsBB9IRvQtE54BheyT1gUdQJh70",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA82t-EBaWb9lisHW9qXHhp7e2EeMm2iVQM",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAALHVcBMI6CqbIHDTDq6KemReaQ45OD7cU",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAAnNgYBLDcLtg1oPdSv__fof1Tg38_QvmI",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADhmCj0BakeLtugdEUuSr6oqvmYWYxDRHE4",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAACBQS4Bn76fyduZZUifsmBaHG94Lc_Pwvg",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABBRvgBEBWmEAbOh_c8BqbrOWuPFreqjYg",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABXsTvcBxeDk6IJpua55yy0JsAhyOK8T5lQ",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAWRoBwBbIKyU86---bPl8MqHSTfZSsOFxk",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAxsz88B13uI6zu7JFeXeaEkZFedFGouTkM",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAF15a8B-KqlpqKnMiLEeOjXe4Y3PyvYr9U",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAC90SxwB512hcL4kZSXmqPeCc5Orw0CS_QI",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAqkOQUBE9DLMxM1KdCFzp4jTiOnJXdkgXo",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAGEh7KUB_fanOftQtEUvAT2fdeMtBy2yhoc",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABx8KUcBXN6qCBaDtNNRY96mns1D8y-1t3Y",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABYzggUBogVlFZA7pRSsM4Nm4ETUmCwNImg",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAD41K4BJpuTgUJwAg8eHyisY-kL79PFAjA",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADawhPABhdMR9HwOISBbE2T9DfoRU5jj8sI",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAO6_LsB_0Fauu94E8mXEfz4ntvaQ5AXPpk",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADO65kYBdUpdUOxcejibctVTrXKAySn9syA",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACQRTh8BTJAs2-muNJfISl3_f_09EEpJAws",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA1M500BDbKHkvYcjaieuMtY3zoLU5WAJ54",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABmIdMABJTDgh6AY2icNC9C20K7r-WM0yTM",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABf0-wBdkry_J6EGNK-1mQ_uzUyTIAGSgg",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAApRVdkBmpboJD6lZd5iOzFmH67pL_bWvDM",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAACQeDQB4T_iMOtL_WgHfD585rwfm1utQzE",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAWwmBMBHEDA9Scq44gOYAm-ZvOGvrvwGps",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAAJY44B2DIHQhMw1ihxXPGqmNNa_WCRBqo",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAYb5qIBYapwcf8H4MejKzqrG5Y7U5e3bjg",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAfDSrUBGFDV0GaebstvC4I_BPa9u4vyTCA",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAd7Vv8BUc8npeTEzrgVahb-VLGnLycoW34",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACnSPgYBRpJFk-PBKf4UI8oAmmPGjv0S4GU",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAADYz-EB705bUS21g4cbHLueen22EU6cauw",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAM6fGIBlQT_gYRzX8osgy2534D9g4y-uEA",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAkF8-gBO3CV-dhQUbL8PwVGufFU4jp7Uws",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABtYaMB0hMyfqRmUNMo5RMg4K85tRmtdHE",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACEvqKYBNRqRAeb1zomo8krRNPozTdKotMA",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABJ3sEoBMCedbuunnaZJLZRSjQokph0AvqQ",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAX0R80BH7kzw7Y-RdvpT0BKAmadmNj8xHE",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA2Y55ABOlTBz9OH3XGlTtURYqb4lYnIoU0",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABnnokIBewTRprZ03RY-AiKL9RGqgKGudeQ",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAhQqckBvflEaRT9CPdZmj6M0cW1fwbaB1s",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABpeaQBS1mgU8YxoMzVVXpD0f9qzS7EA-4",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAaeubgB7gDw7qQaAMeP92QU1uWpZZjJuCg",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAx09rQBGH90U_aUPsyW-pj9_PrqZnP9DFU",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACJyvkoB7h7KfDJsHmP5AGaQjjLTh7w02v8",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAP5cgsBGGuuVgyWGeldJ-wYivjjdkhi_JY",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAAFWyMBDPrCcNPNSkDjxJDaog6j18tPxGQ",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADiqeB0BaF-okl8rs5ELnagE-imU0mlfSGQ",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACps8JsBOAmxo-O7Y72KDyEut4R-k1KxXzw",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA6k00cBj9TeaA5bvVs27UMa-YlgW8r-JR0",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABs1E7QBP0IlBX-iLuUL20fuZ-ST3S3hy8c",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABGjP4QBpeNGGldHoSpZvU4QWsvaMzcl908",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABAorcB7ZlpzDttiAsoJzJvngg7yMmIq7w",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAACDUu4Bv5oLQUoro0lzufRLdrziLFlBsek",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABcpfCsBPK2_k6rJcXxYU8U8ZpyaOxSNxvs",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAZka4oBNhF2q6POlh1TJegBYeXL6tcY28g",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAwnW8oB9QpG3ZNBvK4QOr1MKxsHYAl0WP8",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAHUEsQBo0k0fEa4iXBqL-eaMG2l34N86pY",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABPmC54BUah8gN5KgKnu1cCVYYQD7NenL-s",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA3L7WABxz40zwLECsJZtHCTcszMcDGVwhE",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAA0busIBo_jSN3W0w-JZxQ8ux-5uM1fr7tM",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAABeDBsBBiZ9kozf3P-UNp4pCRG7lFpMUBA",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAEDSJSABSFC0uST63WjkAqlanYi6l0RsRn4",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADRfPmMBXDMsCmtmhXUwnccehrzFUFuwWDM",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABPKcYUB2Gb5e1Ku24I6S3QdZXIEwE0tgp0",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAABzjPwUBY1Oa8Zz4olmAOhpqSCtnd9TEWSY",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAOyJ-cBNHHT3Er1s4R4tkIfcP4EeDycgag",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAADCuO4sBcd7dQQd5MqNBuwZo_aRA1g2ogDA",
+     "reason": "label:company_mismatch",
+     "detail": "Wix"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAALjnucBi5Xw_VZIVdHALBrVoEroGee3bXY",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAAAG4ALABMm7e1f7isYbS36r9g8QdSSCTA-g",
+     "reason": "label:company_mismatch",
+     "detail": "Global Opportunity Housing"
+    },
+    {
+     "id": "li:perspectivepropertymanagement.com:ACwAACam9_AB5Hu7ulsgwQONlElKDd3c9lKIW9s",
+     "reason": "label:company_mismatch",
+     "detail": "Wix.com"
+    }
+   ],
+   "seconds": 40.313
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.5425,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001012,
+  "total_usd": 0.5435,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.5435,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 253.08,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.387,
+   "linkedin": 201.366,
+   "website": 10.014,
+   "extract": 0.0,
+   "label": 40.313,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-perspectivepropertymanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-perspectivepropertymanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.5435,
+   "by_kind": {
+    "persona_profile": 0.5425,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0009
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 114,
+    "distinct_rows": 114,
+    "batches": 3,
+    "answered": 114,
+    "retried": 0,
+    "usd": 0.000942,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "perspectivepropertymanagement.com",
+    "record_id": "0e712c0f-6110-4262-8403-3fcf035f8463",
+    "identity": {
+     "attio_name": "Perspective Property Management",
+     "site_name": "Perspective Property",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/perspective-property-management",
+     "linkedin": "https://www.linkedin.com/company/wix-com",
+     "linkedin_source": "homepage",
+     "linkedin_action": "write",
+     "detail": "homepage links https://www.linkedin.com/company/wix-com; repair: homepage https://www.linkedin.com/company/perspective-property-management -> https://www.linkedin.com/company/wix-com",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 201
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "perspectivepropertymanagement.com",
+     "old": "https://www.linkedin.com/company/perspective-property-management",
+     "new": "https://www.linkedin.com/company/wix-com",
+     "source": "homepage"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b2-find-perspectivepropertymanagement-com-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}
