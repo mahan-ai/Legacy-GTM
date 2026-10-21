@@ -1,0 +1,1522 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-21-cursor-oct21c-bank",
+ "label": "cursor-oct21c-bank",
+ "started": "2026-10-21T19:10:13Z",
+ "ended": "2026-10-21T19:21:18Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "clean",
+   "input": "csv",
+   "arrived": 127,
+   "passed": 125,
+   "stopped": [
+    {
+     "id": "row:89",
+     "reason": "clean:not_a_person",
+     "detail": "Zeal Property Mgt"
+    },
+    {
+     "id": "row:93",
+     "reason": "clean:not_a_person",
+     "detail": "Jackie Diaz-Sampol Miami Property Management Services"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "match",
+   "input": "clean",
+   "arrived": 125,
+   "passed": 125,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "row:53",
+     "reason": "match:needs_review",
+     "detail": "name+domain only; no linkedin/email match on 6fed729a-1635-4b41-9d82-b08952c2b865"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "enrich",
+   "input": "match",
+   "arrived": 125,
+   "passed": 125,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "row:0",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:1",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:2",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:3",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:4",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:5",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:6",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:7",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:8",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:9",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:10",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:11",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:12",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:13",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:14",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:15",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:16",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:17",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:18",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:19",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:20",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:21",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:22",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:23",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:24",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:25",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:26",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:27",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:28",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:29",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:30",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:31",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:32",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:33",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:34",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:35",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:36",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:37",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:38",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:39",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:40",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:41",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:42",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:43",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:44",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:45",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:46",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:47",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:48",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:49",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:50",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:51",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:52",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:53",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:54",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:55",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:56",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:57",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:58",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:59",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:60",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:61",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:62",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:63",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:64",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:65",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:66",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:67",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:68",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:69",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:70",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:71",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:72",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:73",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:74",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:75",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:76",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:77",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:78",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:79",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:80",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:81",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:82",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:83",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:84",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:85",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:86",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:87",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:88",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:90",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:91",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:92",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:94",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:95",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:96",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:97",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:98",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:99",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:100",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:101",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:102",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:103",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:104",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:105",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:106",
+     "reason": "enrich:slice_no_function",
+     "detail": ""
+    },
+    {
+     "id": "row:107",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:108",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:109",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:110",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:111",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:112",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:113",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:114",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:115",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:116",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:117",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:118",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:119",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:120",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:121",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:122",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:123",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:124",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:125",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:126",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "screen",
+   "input": "enrich",
+   "arrived": 125,
+   "passed": 125,
+   "stopped": [],
+   "flags": [],
+   "seconds": 177.848
+  },
+  {
+   "name": "write",
+   "input": "enrich",
+   "arrived": 125,
+   "passed": 124,
+   "stopped": [
+    {
+     "id": "row:53",
+     "reason": "write:conflicting_identity",
+     "detail": "name+domain only; no linkedin/email match on 6fed729a-1635-4b41-9d82-b08952c2b865"
+    }
+   ],
+   "flags": [],
+   "seconds": 177.848
+  },
+  {
+   "name": "queue",
+   "input": "screen",
+   "arrived": 125,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "row:0",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:1",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:2",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:3",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:4",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:5",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:6",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:7",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:8",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:9",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:10",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:11",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:12",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:13",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:14",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:15",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:16",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:17",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:18",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:19",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:20",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:21",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:22",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:23",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:24",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:25",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:26",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:27",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:28",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:29",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:30",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:31",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:32",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:33",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:34",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:35",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:36",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:37",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:38",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:39",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:40",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:41",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:42",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:43",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:44",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:45",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:46",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:47",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:48",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:49",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:50",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:51",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:52",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:53",
+     "reason": "queue:no_person_record",
+     "detail": ""
+    },
+    {
+     "id": "row:54",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:55",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:56",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:57",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:58",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:59",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:60",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:61",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:62",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:63",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:64",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:65",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:66",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:67",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:68",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:69",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:70",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:71",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:72",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:73",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:74",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:75",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:76",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:77",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:78",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:79",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:80",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:81",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:82",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:83",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:84",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:85",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:86",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:87",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:88",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:90",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:91",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:92",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:94",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:95",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:96",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:97",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:98",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:99",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:100",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:101",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:102",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:103",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:104",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:105",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:106",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:107",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:108",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:109",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:110",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:111",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:112",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:113",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:114",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:115",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:116",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:117",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:118",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:119",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:120",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:121",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:122",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:123",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:124",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:125",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:126",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    }
+   ],
+   "flags": [],
+   "seconds": 177.848
+  },
+  {
+   "name": "stamp",
+   "input": "accounts",
+   "arrived": 98,
+   "passed": 98,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:3",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "16cd36a5-b4f0-4405-b63d-6c8c21e47186 - -> https://www.linkedin.com/company/shearer-realty-llc"
+    },
+    {
+     "id": "acct:10",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "17721f81-78cf-44e5-bfaa-9b8d25b23cca https://www.linkedin.com/company/bella-real-estate-inc. -> https://www.linkedin.com/company/bella-real-estate-inc"
+    },
+    {
+     "id": "acct:12",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "17b4b787-c3f1-4629-b677-5b261ad484b5 - -> https://www.linkedin.com/company/prudentpropertymanagement"
+    },
+    {
+     "id": "acct:17",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "183d049d-5800-4b36-9649-f94d3b76bf89 https://www.linkedin.com/company/all-county-property -> https://www.linkedin.com/company/all-county-expert-property-management"
+    },
+    {
+     "id": "acct:18",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "183fbfa7-31c3-42ee-a906-3f0475643e12 https://www.linkedin.com/company/marbella-properties-inc. -> https://www.linkedin.com/company/marbella-properties-inc"
+    },
+    {
+     "id": "acct:21",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1896fda5-7a44-422d-8288-793a26dc395e - -> https://www.linkedin.com/company/stephenson-property-group"
+    },
+    {
+     "id": "acct:29",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "19a895c3-9c36-45c5-a05c-a938f5995cd9 https://www.linkedin.com/company/mission-center-properties -> https://www.linkedin.com/company/mission-center-properties-san-diego"
+    },
+    {
+     "id": "acct:33",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "19eff5d7-abaf-4d9b-b700-589b699dafba - -> https://www.linkedin.com/company/attard-property-management"
+    },
+    {
+     "id": "acct:36",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1a3630cc-43ca-43c1-8017-6cde54465458 https://www.linkedin.com/company/buckingham-property-management-inc. -> https://www.linkedin.com/company/buckingham-property-management-inc"
+    },
+    {
+     "id": "acct:39",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1aae7549-0e75-4d7c-b627-d98158e0e8aa https://www.linkedin.com/company/8z-rentals -> https://www.linkedin.com/company/noble-pmg"
+    },
+    {
+     "id": "acct:53",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1c05fedb-6c51-404f-84fc-374009b219fc https://www.linkedin.com/company/bts-peoria -> https://www.linkedin.com/company/heart-property-management"
+    },
+    {
+     "id": "acct:56",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1c4bb442-371c-4892-a248-9d5b51e2d4f2 - -> https://www.linkedin.com/company/linebacker-equity-management"
+    },
+    {
+     "id": "acct:60",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1cc16f80-4b6f-4f5a-997d-55f68930e455 - -> https://www.linkedin.com/company/ritz-property-management"
+    },
+    {
+     "id": "acct:62",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1cdb9164-6cff-47e3-a791-9ca9fd8d13ab - -> https://www.linkedin.com/company/trident-property-management-tampa-bay"
+    },
+    {
+     "id": "acct:65",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1d213f1f-430b-4633-9bde-e15fe0a3fdff - -> https://www.linkedin.com/company/superior-property-management-realty"
+    },
+    {
+     "id": "acct:66",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1d3ce01a-1b22-4be7-ab1a-2a60ddb29c00 - -> https://www.linkedin.com/company/north-"
+    },
+    {
+     "id": "acct:68",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1d6267c2-9125-4f6d-abff-5db74361e841 - -> https://www.linkedin.com/company/libutti-realty-advisors"
+    },
+    {
+     "id": "acct:69",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1d7779fc-f9b9-46de-9e53-be10cfd24ff8 - -> https://www.linkedin.com/company/fathom-property-management"
+    },
+    {
+     "id": "acct:83",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1f57b5fd-c278-4c28-b0b2-29d7e8a2dba8 - -> https://www.linkedin.com/company/oneness-management"
+    },
+    {
+     "id": "acct:84",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1f76196b-1d8c-4ba0-afec-100e8a219586 - -> https://www.linkedin.com/company/fineman-management-inc"
+    },
+    {
+     "id": "acct:88",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "1fcdb404-20cf-4c44-b7ed-e34d5e99fc1e - -> https://www.linkedin.com/company/big-bear-dream-cabins"
+    },
+    {
+     "id": "acct:92",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "204cc94b-1cf9-4458-96f4-c1ae327aeefe - -> https://www.linkedin.com/company/american-property-management-los-angeles"
+    },
+    {
+     "id": "acct:93",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "206ab493-0e94-4a17-9183-babcc357414e - -> https://www.linkedin.com/company/humphreys-residential"
+    },
+    {
+     "id": "acct:94",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "2074a6b4-1311-429f-86be-c6c1966f051d https://www.linkedin.com/company/neighborhood-realty-austin-tx -> https://www.linkedin.com/company/neighborhood-realty-and-property-management"
+    },
+    {
+     "id": "acct:97",
+     "reason": "stamp:linkedin_fixed",
+     "detail": "20baa21c-2d92-4599-96e6-b93591c1ae75 - -> https://www.linkedin.com/company/black-and-gold-realty"
+    }
+   ],
+   "seconds": 56.151
+  }
+ ],
+ "cost": {
+  "model_rows_sent": 9
+ },
+ "timings": {
+  "total_seconds": 589.695,
+  "by_stage": {
+   "clean": 0.0,
+   "match": 0.0,
+   "enrich": 0.0,
+   "screen": 177.848,
+   "write": 177.848,
+   "queue": 177.848,
+   "stamp": 56.151
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "stamp": {
+   "accounts": 98,
+   "stamped": 98,
+   "date": "2026-10-21",
+   "names_fixed": 0,
+   "linkedins_fixed": 25,
+   "binned": 0,
+   "icp_set": 0,
+   "stale": 0,
+   "by_reason": {}
+  },
+  "site_emails": {
+   "file": "2026-10-21-cursor-oct21c-site-email-facts.json",
+   "facts": 8,
+   "expired": 0,
+   "matched": 8,
+   "written": 8,
+   "skipped": {}
+  },
+  "company_writes": {
+   "created": 0,
+   "updated": 0,
+   "unchanged": 58,
+   "repeated": 67,
+   "once_per_run": true
+  },
+  "throttled": {
+   "attio": 0
+  }
+ }
+}

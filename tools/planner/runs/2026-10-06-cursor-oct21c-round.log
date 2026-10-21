@@ -294,3 +294,60 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-21T19:10:12Z] find done; commit: committed and pushed to main
 
 $ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct21c-find.txt --apply   [2026-10-21T19:10:12Z]
+100 accounts, missing [], people 127, accounts rows 98, team-page facts 8, finder spend $2.17
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    127 rows -> 125 kept, 2 dropped
+           team-page emails: 8 matched of 8 facts (2026-10-21-cursor-oct21c-site-email-facts.json)
+                  2  not_a_person
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  125 rows: resolving row by row (CRM index starts at 200 rows)
+
+2 MATCH    125 people -> 124 matched, 0 new, 1 review
+
+3 ENRICH   125/125 person rows classified
+                116  lookup table — no model call
+                  9  model tail (qwen/qwen3.7-flash), 9 sent
+
+4 SCREEN   125 eligible, 0 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+
+5 WRITE    companies  0 created, 0 updated, 58 unchanged, 67 rows at a company already saved this run
+           people     124 created, 0 updated, 0 unchanged, 1 skipped (review)
+           team-page emails banked Unknown: 8, skipped {}
+
+6 QUEUE    0 queued, 0 already there, 0 suppressed
+
+7 STAMP    98 accounts, 98 stamped people_found_at = 2026-10-21
+           in the same PUT: 0 company names, 25 company LinkedIn pages (C10), 0 binned (icp_status Unreachable); 0 not written, Attio changed after the finder read it
+             linkedin        16cd36a5-b4f0-4405-b63d-6c8c21e47186 - -> https://www.linkedin.com/company/shearer-realty-llc
+             linkedin        17721f81-78cf-44e5-bfaa-9b8d25b23cca https://www.linkedin.com/company/bella-real-estate-inc. -> https://www.linkedin.com/company/bella-real-estate-inc
+             linkedin        17b4b787-c3f1-4629-b677-5b261ad484b5 - -> https://www.linkedin.com/company/prudentpropertymanagement
+             linkedin        183d049d-5800-4b36-9649-f94d3b76bf89 https://www.linkedin.com/company/all-county-property -> https://www.linkedin.com/company/all-county-expert-property-management
+             linkedin        183fbfa7-31c3-42ee-a906-3f0475643e12 https://www.linkedin.com/company/marbella-properties-inc. -> https://www.linkedin.com/company/marbella-properties-inc
+             linkedin        1896fda5-7a44-422d-8288-793a26dc395e - -> https://www.linkedin.com/company/stephenson-property-group
+             linkedin        19a895c3-9c36-45c5-a05c-a938f5995cd9 https://www.linkedin.com/company/mission-center-properties -> https://www.linkedin.com/company/mission-center-properties-san-diego
+             linkedin        19eff5d7-abaf-4d9b-b700-589b699dafba - -> https://www.linkedin.com/company/attard-property-management
+             linkedin        1a3630cc-43ca-43c1-8017-6cde54465458 https://www.linkedin.com/company/buckingham-property-management-inc. -> https://www.linkedin.com/company/buckingham-property-management-inc
+             linkedin        1aae7549-0e75-4d7c-b627-d98158e0e8aa https://www.linkedin.com/company/8z-rentals -> https://www.linkedin.com/company/noble-pmg
+             linkedin        1c05fedb-6c51-404f-84fc-374009b219fc https://www.linkedin.com/company/bts-peoria -> https://www.linkedin.com/company/heart-property-management
+             linkedin        1c4bb442-371c-4892-a248-9d5b51e2d4f2 - -> https://www.linkedin.com/company/linebacker-equity-management
+             linkedin        1cc16f80-4b6f-4f5a-997d-55f68930e455 - -> https://www.linkedin.com/company/ritz-property-management
+             linkedin        1cdb9164-6cff-47e3-a791-9ca9fd8d13ab - -> https://www.linkedin.com/company/trident-property-management-tampa-bay
+             linkedin        1d213f1f-430b-4633-9bde-e15fe0a3fdff - -> https://www.linkedin.com/company/superior-property-management-realty
+             linkedin        1d3ce01a-1b22-4be7-ab1a-2a60ddb29c00 - -> https://www.linkedin.com/company/north-
+             linkedin        1d6267c2-9125-4f6d-abff-5db74361e841 - -> https://www.linkedin.com/company/libutti-realty-advisors
+             linkedin        1d7779fc-f9b9-46de-9e53-be10cfd24ff8 - -> https://www.linkedin.com/company/fathom-property-management
+             linkedin        1f57b5fd-c278-4c28-b0b2-29d7e8a2dba8 - -> https://www.linkedin.com/company/oneness-management
+             linkedin        1f76196b-1d8c-4ba0-afec-100e8a219586 - -> https://www.linkedin.com/company/fineman-management-inc
+             ... 5 more in the run report
+
+run report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21c-bank.json
+ledger: balanced — 127 rows in, 0 queued, 128 stopped with a reason
+batch_log: 82 rows (77 batches, 14 days) written to Batches!A1:Y83
+batch_log: Daily: 21 days; totals People contacted 2089, Emails sent 1985, Accounts used 1646, Accounts selected 1536, People found 10248, Contacted at searched accounts 1957, New conversations 10; reached to date 1124, In-ICP 3927, never picked 2014; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+[exit 0]
