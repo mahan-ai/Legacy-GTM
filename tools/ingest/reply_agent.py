@@ -4911,10 +4911,10 @@ class Agent:
                "lane": lane_of(original_campaign), "reply_snippet": " ".join(their_words(ev, reply_text).split())[:240],
                "status": "pending", "created_at": _iso(self.now())}
         rewrite, problems, usage = self._rewrite(rec, originals, links, reply_text)
-        # The opt-out line (Luka 2026-10-09) goes after the sign-off in code,
-        # never by the model, so the card shows exactly what is sent.
+        # No opt-out line on any email (Luka 2026-10-21): any copy the model
+        # wrote is stripped, so the card shows exactly what is sent.
         rec.update(subject=str(rewrite.get("subject") or "").strip(),
-                   body=referrals_mod.with_opt_out(str(rewrite.get("body") or "").strip()),
+                   body=referrals_mod.without_opt_out(str(rewrite.get("body") or "").strip()),
                    bump=referrals_mod.without_opt_out(str(rewrite.get("bump") or "").strip()),
                    rewrite_reason=str(rewrite.get("reason") or "")[:300], problems=problems,
                    rewrite_usage=usage)
@@ -4999,11 +4999,10 @@ class Agent:
         lead = {"email": rec["y_email"], "first_name": rec.get("first_name") or "",
                 "last_name": rec.get("last_name") or "", "company_name": rec.get("company") or "",
                 "custom_variables": {"ref_subject": rec.get("subject") or "",
-                                     # with_opt_out is idempotent: a card made before the
-                                     # opt-out line (2026-10-09) still sends with it.
+                                     # No opt-out line (Luka 2026-10-21): a card made
+                                     # before then has it stripped here.
                                      "ref_body": referrals_mod.to_field(
-                                         referrals_mod.with_opt_out(rec.get("body") or ""), fmt),
-                                     # Follow-ups never carry it (Luka, 2026-10-12).
+                                         referrals_mod.without_opt_out(rec.get("body") or ""), fmt),
                                      "ref_bump": referrals_mod.to_field(
                                          referrals_mod.without_opt_out(rec.get("bump") or ""), fmt)}}
         try:
@@ -5116,7 +5115,7 @@ class Agent:
         originals, _, links = self._originals(ev, str(rec.get("x_email") or ""))
         rewrite, problems, usage = self._rewrite(rec, originals, links, rec.get("reply_snippet") or "")
         new = {"subject": str(rewrite.get("subject") or "").strip(),
-               "body": referrals_mod.with_opt_out(str(rewrite.get("body") or "").strip()),
+               "body": referrals_mod.without_opt_out(str(rewrite.get("body") or "").strip()),
                "bump": referrals_mod.without_opt_out(str(rewrite.get("bump") or "").strip()),
                "rewrite_reason": str(rewrite.get("reason") or "")[:300], "problems": problems}
         out = {"y_email": y_email, "title": rec.get("title"), "level": rec.get("level"),
@@ -11091,9 +11090,9 @@ def selftest() -> list[str]:
                "<p>Alexandra, Sharee Covington suggested I reach out to you about leasing at PMC.</p>")
            and lead41.get("custom_fields", {}).get("ref_bump", "").startswith("<p>Alexandra, worth"),
            failures)
-    _check("Approve: the first email ends with the opt-out line, the bump never has it (Luka, 2026-10-12: "
-           "'on the followup emails lets not add the not a fit? ...')",
-           "Not a fit? Just reply stop" in lead41.get("custom_fields", {}).get("ref_body", "")
+    _check("Approve: neither the first email nor the bump has the opt-out line (Luka, 2026-10-21: "
+           "'lets remove the if its not a fit line in our emails')",
+           "Not a fit" not in lead41.get("custom_fields", {}).get("ref_body", "")
            and "Not a fit" not in lead41.get("custom_fields", {}).get("ref_bump", "")
            and "Not a fit" not in str((s40.data.get(a40.referral_key("alexandrah@pmcpropertygroup.com"))
                                        or {}).get("bump")), failures)

@@ -49,8 +49,6 @@ Want me to send a short video of it booking a tour?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 _Variant 2_
@@ -69,8 +67,6 @@ Want to try it on that listing?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 2** (delay 5d)
@@ -89,8 +85,6 @@ Want to start with two or three listings?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 3** (delay 0d)
@@ -109,8 +103,6 @@ Would you loop in whoever runs leasing, or is this one for you?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 ### sales/Leasing/L4/C-suite/11-250/listing-named
@@ -147,8 +139,6 @@ Want me to send a short video of it booking a tour?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 _Variant 2_
@@ -167,8 +157,6 @@ Want to try it on that listing?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 2** (delay 5d)
@@ -187,8 +175,6 @@ Want to start with two or three listings?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 3** (delay 0d)
@@ -207,8 +193,6 @@ Would you loop in whoever runs leasing, or is this one for you?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 ### sales/Leasing/L3/Head/11-250/slow-listing
@@ -245,8 +229,6 @@ Want me to send a short video of it booking a tour?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 _Variant 2_
@@ -265,8 +247,6 @@ Who picks up the calls on it after 6pm right now?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 2** (delay 5d)
@@ -285,8 +265,6 @@ Want to start with two or three listings?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 3** (delay 0d)
@@ -303,8 +281,6 @@ Worth trying, or should I send a short video first?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 ### sales/Leasing/L2/Manager/11-250/slow-listing
@@ -339,8 +315,6 @@ When you're out on tours, who's catching the calls on it?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 _Variant 2_
@@ -357,8 +331,6 @@ What happens to the calls that come in after you close?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 2** (delay 5d)
@@ -375,8 +347,6 @@ Want me to send it over?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 3** (delay 0d)
@@ -393,8 +363,6 @@ Which listing would you put it on?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 ### sales/Leasing/L1/Agent/11-250/intro
@@ -429,8 +397,6 @@ How often does the phone ring while you're not available?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 _Variant 2_
@@ -447,8 +413,6 @@ Do you end up answering those after hours?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 2** (delay 5d)
@@ -463,8 +427,6 @@ Who would that be at your company?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 3** (delay 0d)
@@ -481,8 +443,6 @@ Should I send it over, or leave you alone?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 ## Podcast, mentorship and content campaigns
@@ -517,8 +477,6 @@ We can do a short intro call first. Open to it?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 _Variant 2_
@@ -533,8 +491,6 @@ Up for it?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 2** (delay 0d)
@@ -551,8 +507,6 @@ Would a quick intro call work, or is there someone you'd point me to who'd be a 
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 ### mentorship/Leasing/L4/C-suite/11-250/advice
@@ -585,8 +539,6 @@ I'm stuck on where a renter or an owner should always get a person. With your ex
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 _Variant 2_
@@ -601,8 +553,6 @@ Can I get 20 minutes to hear what I'm missing?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 2** (delay 0d)
@@ -617,8 +567,6 @@ Would you give me 20 minutes, or just tell me in one line what you'd never let A
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 ### content/Leasing/L4/C-suite/11-250/advice
@@ -655,8 +603,6 @@ What's one thing you've tried with AI that you wish someone had shown you first?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 2** (delay 0d)
@@ -671,8 +617,6 @@ Would it help more to see one real workflow done start to finish, or how to get 
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 ### podcast/Leasing/L3/Head/11-250/guest-invite
@@ -705,8 +649,6 @@ We can do a short intro call first. Open to it?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 2** (delay 0d)
@@ -723,8 +665,6 @@ Would a quick intro call work, or is there someone else in leasing you think I s
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 ### content/Leasing/L2/Manager/11-250/advice
@@ -761,8 +701,6 @@ What's the one thing you wish you didn't have to teach every new agent yourself?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 _Variant 2_
@@ -779,8 +717,6 @@ I want the next videos to be ones you could hand your agents. Would you rather s
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 2** (delay 0d)
@@ -795,8 +731,6 @@ What would you never let AI say to a renter?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 ### content/Leasing/L1/Agent/11-250/advice
@@ -831,8 +765,6 @@ Would a video on texting leads who ghost you be useful?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 _Variant 2_
@@ -849,8 +781,6 @@ What's the most annoying thing leads do?
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```
 
 **Step 2** (delay 0d)
@@ -865,6 +795,4 @@ Would texts for ghosted leads, or an honest take on whether AI takes leasing job
 
 Best,
 Luka
-
-Not a fit? Just reply stop and I won't email again.
 ```

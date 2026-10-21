@@ -1,0 +1,1339 @@
+{
+ "tool": "campaign_reconcile",
+ "run_id": "2026-10-21-campaign-reconcile-apply",
+ "label": "campaign-reconcile-apply",
+ "started": "2026-10-21T09:01:33Z",
+ "ended": "2026-10-21T09:03:15Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "table",
+   "arrived": 46,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "row26:sales/Leasing/L4/Owner/11-250/applicant-screening",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964371 left untouched"
+    },
+    {
+     "id": "row27:sales/Leasing/L4/Owner/11-250/owner-report",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964369 left untouched"
+    },
+    {
+     "id": "row28:sales/Leasing/L4/Owner/11-250/speed-to-lead",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964370 left untouched"
+    },
+    {
+     "id": "row29:sales/Maintenance/L4/Owner/11-250/invoice-intake",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964374 left untouched"
+    },
+    {
+     "id": "row30:sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964372 left untouched"
+    },
+    {
+     "id": "row31:sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964373 left untouched"
+    },
+    {
+     "id": "row32:sales/Ops/L4/Owner/11-250/owner-reporting",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964367 left untouched"
+    },
+    {
+     "id": "row33:sales/Ops/L4/Owner/11-250/triage-escalation",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964368 left untouched"
+    },
+    {
+     "id": "row34:podcast/L4/Owner/11-250/podcast",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964398 left untouched"
+    },
+    {
+     "id": "row35:mentorship/L4/Owner/11-250/mentorship",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964405 left untouched"
+    },
+    {
+     "id": "row42:sales/Leasing/L3/Head/11-250/applicant-screening",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964381 left untouched"
+    },
+    {
+     "id": "row43:sales/Leasing/L3/Head/11-250/owner-report",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964378 left untouched"
+    },
+    {
+     "id": "row44:sales/Leasing/L3/Head/11-250/speed-to-lead",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964380 left untouched"
+    },
+    {
+     "id": "row45:sales/Maintenance/L3/Head/11-250/invoice-intake",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964387 left untouched"
+    },
+    {
+     "id": "row46:sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964383 left untouched"
+    },
+    {
+     "id": "row47:sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964384 left untouched"
+    },
+    {
+     "id": "row48:sales/Ops/L3/Head/11-250/owner-reporting",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964375 left untouched"
+    },
+    {
+     "id": "row49:sales/Ops/L3/Head/11-250/triage-escalation",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964376 left untouched"
+    },
+    {
+     "id": "row50:podcast/Leasing/L3/Head/11-250/podcast",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964402 left untouched"
+    },
+    {
+     "id": "row51:podcast/Maintenance/L3/Head/11-250/podcast",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964403 left untouched"
+    },
+    {
+     "id": "row52:podcast/Ops/L3/Head/11-250/podcast",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964400 left untouched"
+    },
+    {
+     "id": "row53:mentorship/Leasing/L3/Head/11-250/mentorship",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964407 left untouched"
+    },
+    {
+     "id": "row54:mentorship/Maintenance/L3/Head/11-250/mentorship",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964409 left untouched"
+    },
+    {
+     "id": "row55:mentorship/Ops/L3/Head/11-250/mentorship",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964406 left untouched"
+    },
+    {
+     "id": "row56:sales/Leasing/L2/Manager/11-250/applicant-screening",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964394 left untouched"
+    },
+    {
+     "id": "row57:sales/Leasing/L2/Manager/11-250/owner-report",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964392 left untouched"
+    },
+    {
+     "id": "row58:sales/Leasing/L2/Manager/11-250/speed-to-lead",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964393 left untouched"
+    },
+    {
+     "id": "row59:sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964397 left untouched"
+    },
+    {
+     "id": "row60:sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964395 left untouched"
+    },
+    {
+     "id": "row61:sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964396 left untouched"
+    },
+    {
+     "id": "row62:sales/Ops/L2/Manager/11-250/owner-reporting",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964389 left untouched"
+    },
+    {
+     "id": "row63:sales/Ops/L2/Manager/11-250/triage-escalation",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964390 left untouched"
+    },
+    {
+     "id": "row64:content/Leasing/L2/Manager/11-250/content",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964413 left untouched"
+    },
+    {
+     "id": "row65:content/Maintenance/L2/Coordinator/11-250/content",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964415 left untouched"
+    },
+    {
+     "id": "row66:content/Ops/L2/Manager/11-250/content",
+     "reason": "table:archived",
+     "detail": "status 'Archieved'; campaign 3964411 left untouched"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "copy",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "match",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "apply",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 73.585
+  },
+  {
+   "name": "check",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "orphans",
+   "arrived": 59,
+   "passed": 59,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 73.585,
+  "by_stage": {
+   "table": 0.0,
+   "copy": 0.0,
+   "match": 0.0,
+   "apply": 73.585,
+   "check": 0.0,
+   "orphans": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "provider": "smartlead",
+  "id_column": "N",
+  "sheet": {
+   "id": "1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90",
+   "tab": "Campaigns",
+   "rows": 67,
+   "blank_rows": 0,
+   "bad_rows": 0
+  },
+  "status_counts": {
+   "Live": 11,
+   "Planning": 0,
+   "Archived": 35
+  },
+  "plan": [
+   {
+    "row": 2,
+    "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+    "action": "resequence",
+    "tab_id": "4086413",
+    "resolved_id": "4086413",
+    "current_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "4 rewrite (campaign active)",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "listing_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 3,
+    "name": "sales/Leasing/L4/C-suite/11-250/listing-named",
+    "action": "resequence",
+    "tab_id": "4086417",
+    "resolved_id": "4086417",
+    "current_name": "sales/Leasing/L4/C-suite/11-250/listing-named",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "4 rewrite (campaign draft)",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "listing_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 4,
+    "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+    "action": "resequence",
+    "tab_id": "4091646",
+    "resolved_id": "4091646",
+    "current_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "3 rewrite (campaign active)",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 5,
+    "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+    "action": "resequence",
+    "tab_id": "4091647",
+    "resolved_id": "4091647",
+    "current_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "3 rewrite (campaign active)",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 6,
+    "name": "content/Leasing/L4/C-suite/11-250/advice",
+    "action": "resequence",
+    "tab_id": "4091649",
+    "resolved_id": "4091649",
+    "current_name": "content/Leasing/L4/C-suite/11-250/advice",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "2 rewrite (campaign active)",
+    "status": "Live",
+    "required_vars": [
+     "firstName"
+    ]
+   },
+   {
+    "row": 7,
+    "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+    "action": "resequence",
+    "tab_id": "4091651",
+    "resolved_id": "4091651",
+    "current_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "4 rewrite (campaign active)",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "listing_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 8,
+    "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+    "action": "resequence",
+    "tab_id": "4091652",
+    "resolved_id": "4091652",
+    "current_name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "2 rewrite (campaign active)",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 9,
+    "name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+    "action": "resequence",
+    "tab_id": "4091654",
+    "resolved_id": "4091654",
+    "current_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "4 rewrite (campaign active)",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "listing_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 10,
+    "name": "content/Leasing/L2/Manager/11-250/advice",
+    "action": "resequence",
+    "tab_id": "4091656",
+    "resolved_id": "4091656",
+    "current_name": "content/Leasing/L2/Manager/11-250/advice",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "3 rewrite (campaign active)",
+    "status": "Live",
+    "required_vars": [
+     "firstName"
+    ]
+   },
+   {
+    "row": 11,
+    "name": "sales/Leasing/L1/Agent/11-250/intro",
+    "action": "resequence",
+    "tab_id": "4091659",
+    "resolved_id": "4091659",
+    "current_name": "sales/Leasing/L1/Agent/11-250/intro",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "4 rewrite (campaign active)",
+    "status": "Live",
+    "required_vars": [
+     "firstName",
+     "listing_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 12,
+    "name": "content/Leasing/L1/Agent/11-250/advice",
+    "action": "resequence",
+    "tab_id": "4091660",
+    "resolved_id": "4091660",
+    "current_name": "content/Leasing/L1/Agent/11-250/advice",
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "3 rewrite (campaign active)",
+    "status": "Live",
+    "required_vars": [
+     "firstName"
+    ]
+   }
+  ],
+  "resequence": [
+   {
+    "row": 2,
+    "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+    "id": "4086413",
+    "status_before": "active",
+    "status_after": "active",
+    "changes": [
+     {
+      "step": 1,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka"
+     },
+     {
+      "step": 1,
+      "variant": "B",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+     },
+     {
+      "step": 2,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "{{first_name}}, one more thing.\n\nIt covers up to 10 of your listings. Setup takes 48 hours. You swap the phone number on those listings and share your tour calendar, and we handle the rest.\n\nOur bar is to book tours for at least 30% of the leads that come in. On day 31 it switches off on its own, so there's nothing to cancel.\n\nWant to start with two or three listings?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "{{first_name}}, one more thing.\n\nIt covers up to 10 of your listings. Setup takes 48 hours. You swap the phone number on those listings and share your tour calendar, and we handle the rest.\n\nOur bar is to book tours for at least 30% of the leads that come in. On day 31 it switches off on its own, so there's nothing to cancel.\n\nWant to start with two or three listings?\n\nBest,\nLuka"
+     },
+     {
+      "step": 3,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\nLast note from me.\n\nFor 30 days, every call and inquiry on up to 10 of your listings gets answered and the tours get booked. It's practically like having a leasing team on deck. Your team still runs every tour, and it's free and live 48 hours after you say yes.\n\nWould you loop in whoever runs leasing, or is this one for you?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\nLast note from me.\n\nFor 30 days, every call and inquiry on up to 10 of your listings gets answered and the tours get booked. It's practically like having a leasing team on deck. Your team still runs every tour, and it's free and live 48 hours after you say yes.\n\nWould you loop in whoever runs leasing, or is this one for you?\n\nBest,\nLuka"
+     }
+    ]
+   },
+   {
+    "row": 3,
+    "name": "sales/Leasing/L4/C-suite/11-250/listing-named",
+    "id": "4086417",
+    "status_before": "draft",
+    "status_after": "draft",
+    "changes": [
+     {
+      "step": 1,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka"
+     },
+     {
+      "step": 1,
+      "variant": "B",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+     },
+     {
+      "step": 2,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "{{first_name}}, one more thing.\n\nIt covers up to 10 of your listings. Setup takes 48 hours. You swap the phone number on those listings and share your tour calendar, and we handle the rest.\n\nOur bar is to book tours for at least 30% of the leads that come in. On day 31 it switches off on its own, so there's nothing to cancel.\n\nWant to start with two or three listings?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "{{first_name}}, one more thing.\n\nIt covers up to 10 of your listings. Setup takes 48 hours. You swap the phone number on those listings and share your tour calendar, and we handle the rest.\n\nOur bar is to book tours for at least 30% of the leads that come in. On day 31 it switches off on its own, so there's nothing to cancel.\n\nWant to start with two or three listings?\n\nBest,\nLuka"
+     },
+     {
+      "step": 3,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\nLast note from me.\n\nFor 30 days, every call and inquiry on up to 10 of your listings gets answered and the tours get booked. It's practically like having a leasing team on deck. Your team still runs every tour, and it's free and live 48 hours after you say yes.\n\nWould you loop in whoever runs leasing, or is this one for you?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\nLast note from me.\n\nFor 30 days, every call and inquiry on up to 10 of your listings gets answered and the tours get booked. It's practically like having a leasing team on deck. Your team still runs every tour, and it's free and live 48 hours after you say yes.\n\nWould you loop in whoever runs leasing, or is this one for you?\n\nBest,\nLuka"
+     }
+    ]
+   },
+   {
+    "row": 4,
+    "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+    "id": "4091646",
+    "status_before": "active",
+    "status_after": "active",
+    "changes": [
+     {
+      "step": 1,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}}, {{outreach_hook}}\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}}, {{outreach_hook}}\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka"
+     },
+     {
+      "step": 1,
+      "variant": "B",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}}, {{outreach_hook}}\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}}, {{outreach_hook}}\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+     },
+     {
+      "step": 2,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "{{first_name}}, last note from me.\n\nI've spent five years in AI, and this past year I've also run a small property management company for my family's units. I'd ask you what you'd never hand to AI, and what you'd do differently if you started today.\n\nWould a quick intro call work, or is there someone you'd point me to who'd be a great guest?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "{{first_name}}, last note from me.\n\nI've spent five years in AI, and this past year I've also run a small property management company for my family's units. I'd ask you what you'd never hand to AI, and what you'd do differently if you started today.\n\nWould a quick intro call work, or is there someone you'd point me to who'd be a great guest?\n\nBest,\nLuka"
+     }
+    ]
+   },
+   {
+    "row": 5,
+    "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+    "id": "4091647",
+    "status_before": "active",
+    "status_after": "active",
+    "changes": [
+     {
+      "step": 1,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}}, {{outreach_hook}}\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}}, {{outreach_hook}}\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka"
+     },
+     {
+      "step": 1,
+      "variant": "B",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}}, {{outreach_hook}}\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}}, {{outreach_hook}}\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+     },
+     {
+      "step": 2,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "{{first_name}}, last note from me. I'd ask how you think about AI and your people, and you'd tell me where I'm wrong.\n\nWould you give me 20 minutes, or just tell me in one line what you'd never let AI handle at your company?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "{{first_name}}, last note from me. I'd ask how you think about AI and your people, and you'd tell me where I'm wrong.\n\nWould you give me 20 minutes, or just tell me in one line what you'd never let AI handle at your company?\n\nBest,\nLuka"
+     }
+    ]
+   },
+   {
+    "row": 6,
+    "name": "content/Leasing/L4/C-suite/11-250/advice",
+    "id": "4091649",
+    "status_before": "active",
+    "status_after": "active",
+    "changes": [
+     {
+      "step": 1,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\nTo be honest, you don't know me and I have nothing to sell you. I'm just looking for some advice.\n\nI love property management because it's a people's business, and I've spent five years in AI. This past year I've also run a small property management company for my family's units.\n\nI make free AI content for property managers, over 10 hours of it online, and I want it to be useful to operators like you.\n\nWhat's one thing you've tried with AI that you wish someone had shown you first?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\nTo be honest, you don't know me and I have nothing to sell you. I'm just looking for some advice.\n\nI love property management because it's a people's business, and I've spent five years in AI. This past year I've also run a small property management company for my family's units.\n\nI make free AI content for property managers, over 10 hours of it online, and I want it to be useful to operators like you.\n\nWhat's one thing you've tried with AI that you wish someone had shown you first?\n\nBest,\nLuka"
+     },
+     {
+      "step": 2,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "{{first_name}}, last note from me. A one-line answer is plenty.\n\nWould it help more to see one real workflow done start to finish, or how to get your team using AI without feeling replaced?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "{{first_name}}, last note from me. A one-line answer is plenty.\n\nWould it help more to see one real workflow done start to finish, or how to get your team using AI without feeling replaced?\n\nBest,\nLuka"
+     }
+    ]
+   },
+   {
+    "row": 7,
+    "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+    "id": "4091651",
+    "status_before": "active",
+    "status_after": "active",
+    "changes": [
+     {
+      "step": 1,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka"
+     },
+     {
+      "step": 1,
+      "variant": "B",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+     },
+     {
+      "step": 2,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "{{first_name}}, one more thing.\n\nWe'd give you a new number for up to 10 of your listings, live 48 hours after you say yes. You put it on those listings and share your tour calendar, and we handle the rest.\n\nOur bar is to book tours for at least 30% of the leads that come in. On day 31 you get a list of every call it answered and which ones turned into tours. Then it switches off on its own.\n\nWant to start with two or three listings?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "{{first_name}}, one more thing.\n\nWe'd give you a new number for up to 10 of your listings, live 48 hours after you say yes. You put it on those listings and share your tour calendar, and we handle the rest.\n\nOur bar is to book tours for at least 30% of the leads that come in. On day 31 you get a list of every call it answered and which ones turned into tours. Then it switches off on its own.\n\nWant to start with two or three listings?\n\nBest,\nLuka"
+     },
+     {
+      "step": 3,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\nWe can start with just {{listing_name}}, nights and weekends only, so it never touches your team's day. Every call on it gets answered and the tour gets booked on your calendar, free for 30 days.\n\nWorth trying, or should I send a short video first?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\nWe can start with just {{listing_name}}, nights and weekends only, so it never touches your team's day. Every call on it gets answered and the tour gets booked on your calendar, free for 30 days.\n\nWorth trying, or should I send a short video first?\n\nBest,\nLuka"
+     }
+    ]
+   },
+   {
+    "row": 8,
+    "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+    "id": "4091652",
+    "status_before": "active",
+    "status_after": "active",
+    "changes": [
+     {
+      "step": 1,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}}, {{outreach_hook}}\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}}, {{outreach_hook}}\n\nI make free AI content for property managers, over 10 hours of it online. On my new show, I ask people running leasing what they'd never hand to AI. It's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka"
+     },
+     {
+      "step": 2,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "{{first_name}}, last note from me.\n\nFor the last year I've run a small property management company for my family's rentals, and I've spent five years in AI. I'd ask you how your team handles after-hours leads and what you've kept human.\n\nWould a quick intro call work, or is there someone else in leasing you think I should talk to?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "{{first_name}}, last note from me.\n\nFor the last year I've run a small property management company for my family's rentals, and I've spent five years in AI. I'd ask you how your team handles after-hours leads and what you've kept human.\n\nWould a quick intro call work, or is there someone else in leasing you think I should talk to?\n\nBest,\nLuka"
+     }
+    ]
+   },
+   {
+    "row": 9,
+    "name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+    "id": "4091654",
+    "status_before": "active",
+    "status_after": "active",
+    "changes": [
+     {
+      "step": 1,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka"
+     },
+     {
+      "step": 1,
+      "variant": "B",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+     },
+     {
+      "step": 2,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "{{first_name}}, one more thing.\n\nI can put together a one-page plan for {{listing_name}} you could take upstairs. Nothing goes live until it's approved, and you see every conversation it has with a renter. It's free for 30 days and switches off on its own.\n\nWant me to send it over?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "{{first_name}}, one more thing.\n\nI can put together a one-page plan for {{listing_name}} you could take upstairs. Nothing goes live until it's approved, and you see every conversation it has with a renter. It's free for 30 days and switches off on its own.\n\nWant me to send it over?\n\nBest,\nLuka"
+     },
+     {
+      "step": 3,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\nLast note from me. We'd set it up free for 30 days on whichever listing gets the most calls while you're out showing. Every tour it books lands on your calendar, and you see every conversation.\n\nWhich listing would you put it on?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\nLast note from me. We'd set it up free for 30 days on whichever listing gets the most calls while you're out showing. Every tour it books lands on your calendar, and you see every conversation.\n\nWhich listing would you put it on?\n\nBest,\nLuka"
+     }
+    ]
+   },
+   {
+    "row": 10,
+    "name": "content/Leasing/L2/Manager/11-250/advice",
+    "id": "4091656",
+    "status_before": "active",
+    "status_after": "active",
+    "changes": [
+     {
+      "step": 1,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\nTo be honest, you don't know me and I have nothing to sell you. I'm just looking for some advice.\n\nI love property management because it's a people's business. I've spent five years in AI, and this past year I've run a small property management company for my family's units.\n\nI make free AI content for property managers, over 10 hours of it so far. I want the next videos to be short ones your agents can watch and use that same week.\n\nWhat's the one thing you wish you didn't have to teach every new agent yourself?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\nTo be honest, you don't know me and I have nothing to sell you. I'm just looking for some advice.\n\nI love property management because it's a people's business. I've spent five years in AI, and this past year I've run a small property management company for my family's units.\n\nI make free AI content for property managers, over 10 hours of it so far. I want the next videos to be short ones your agents can watch and use that same week.\n\nWhat's the one thing you wish you didn't have to teach every new agent yourself?\n\nBest,\nLuka"
+     },
+     {
+      "step": 1,
+      "variant": "B",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\nTo be honest, you don't know me and I have nothing to sell you. I'm just looking for some advice.\n\nI've been in AI for five years, and this past year I've run a small property management company for my family's units. I make free AI content for property managers, over 10 hours of it so far.\n\nI want the next videos to be ones you could hand your agents. Would you rather see follow-up texts that don't sound like a bot, or how to get a new agent up to speed faster?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\nTo be honest, you don't know me and I have nothing to sell you. I'm just looking for some advice.\n\nI've been in AI for five years, and this past year I've run a small property management company for my family's units. I make free AI content for property managers, over 10 hours of it so far.\n\nI want the next videos to be ones you could hand your agents. Would you rather see follow-up texts that don't sound like a bot, or how to get a new agent up to speed faster?\n\nBest,\nLuka"
+     },
+     {
+      "step": 2,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "{{first_name}}, last note from me. A one-line answer is plenty, and I'll send you what I make from it.\n\nWhat would you never let AI say to a renter?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "{{first_name}}, last note from me. A one-line answer is plenty, and I'll send you what I make from it.\n\nWhat would you never let AI say to a renter?\n\nBest,\nLuka"
+     }
+    ]
+   },
+   {
+    "row": 11,
+    "name": "sales/Leasing/L1/Agent/11-250/intro",
+    "id": "4091659",
+    "status_before": "active",
+    "status_after": "active",
+    "changes": [
+     {
+      "step": 1,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka"
+     },
+     {
+      "step": 1,
+      "variant": "B",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\n{{outreach_hook}}\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+     },
+     {
+      "step": 2,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "{{first_name}}, one more thing. It's free for 30 days, and there's nothing for you to set up. Your manager would be the one to try it.\n\nWho would that be at your company?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "{{first_name}}, one more thing. It's free for 30 days, and there's nothing for you to set up. Your manager would be the one to try it.\n\nWho would that be at your company?\n\nBest,\nLuka"
+     },
+     {
+      "step": 3,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\nLast note from me. I can write a short note you could forward to whoever runs leasing, so you're not the one pitching anything. If it helps your office, you're the one who found it.\n\nShould I send it over, or leave you alone?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\nLast note from me. I can write a short note you could forward to whoever runs leasing, so you're not the one pitching anything. If it helps your office, you're the one who found it.\n\nShould I send it over, or leave you alone?\n\nBest,\nLuka"
+     }
+    ]
+   },
+   {
+    "row": 12,
+    "name": "content/Leasing/L1/Agent/11-250/advice",
+    "id": "4091660",
+    "status_before": "active",
+    "status_after": "active",
+    "changes": [
+     {
+      "step": 1,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\nTo be honest, you don't know me and I have nothing to sell you. I'm just looking for some advice.\n\nI've been in AI for five years, and this past year I've run a small property management company for my family's units. I've made over 10 hours of free AI content for property managers, and now I want to make videos for the people answering the phones.\n\nWould a video on texting leads who ghost you be useful?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\nTo be honest, you don't know me and I have nothing to sell you. I'm just looking for some advice.\n\nI've been in AI for five years, and this past year I've run a small property management company for my family's units. I've made over 10 hours of free AI content for property managers, and now I want to make videos for the people answering the phones.\n\nWould a video on texting leads who ghost you be useful?\n\nBest,\nLuka"
+     },
+     {
+      "step": 1,
+      "variant": "B",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "Hi {{first_name}},\n\nTo be honest, you don't know me and I have nothing to sell you. I'm just looking for some advice.\n\nI've been in AI for five years, and this past year I've run a small property management company for my family's units. I've put over 10 hours of free AI videos online for property managers, and I want the next ones to be for leasing agents.\n\nWhat's the most annoying thing leads do?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "Hi {{first_name}},\n\nTo be honest, you don't know me and I have nothing to sell you. I'm just looking for some advice.\n\nI've been in AI for five years, and this past year I've run a small property management company for my family's units. I've put over 10 hours of free AI videos online for property managers, and I want the next ones to be for leasing agents.\n\nWhat's the most annoying thing leads do?\n\nBest,\nLuka"
+     },
+     {
+      "step": 2,
+      "variant": "A",
+      "field": "body",
+      "kind": "rewrite",
+      "old": "{{first_name}}, last note from me. I'm making the leasing agent videos next, and I'd send you the first one.\n\nWould texts for ghosted leads, or an honest take on whether AI takes leasing jobs, be more useful to you?\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won't email again.",
+      "new": "{{first_name}}, last note from me. I'm making the leasing agent videos next, and I'd send you the first one.\n\nWould texts for ghosted leads, or an honest take on whether AI takes leasing jobs, be more useful to you?\n\nBest,\nLuka"
+     }
+    ]
+   }
+  ],
+  "archived_rows": [
+   {
+    "row": 26,
+    "name": "sales/Leasing/L4/Owner/11-250/applicant-screening",
+    "id": "3964371",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 27,
+    "name": "sales/Leasing/L4/Owner/11-250/owner-report",
+    "id": "3964369",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 28,
+    "name": "sales/Leasing/L4/Owner/11-250/speed-to-lead",
+    "id": "3964370",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 29,
+    "name": "sales/Maintenance/L4/Owner/11-250/invoice-intake",
+    "id": "3964374",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 30,
+    "name": "sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+    "id": "3964372",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 31,
+    "name": "sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+    "id": "3964373",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 32,
+    "name": "sales/Ops/L4/Owner/11-250/owner-reporting",
+    "id": "3964367",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 33,
+    "name": "sales/Ops/L4/Owner/11-250/triage-escalation",
+    "id": "3964368",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 34,
+    "name": "podcast/L4/Owner/11-250/podcast",
+    "id": "3964398",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 35,
+    "name": "mentorship/L4/Owner/11-250/mentorship",
+    "id": "3964405",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 42,
+    "name": "sales/Leasing/L3/Head/11-250/applicant-screening",
+    "id": "3964381",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 43,
+    "name": "sales/Leasing/L3/Head/11-250/owner-report",
+    "id": "3964378",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 44,
+    "name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "id": "3964380",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 45,
+    "name": "sales/Maintenance/L3/Head/11-250/invoice-intake",
+    "id": "3964387",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 46,
+    "name": "sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+    "id": "3964383",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 47,
+    "name": "sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+    "id": "3964384",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 48,
+    "name": "sales/Ops/L3/Head/11-250/owner-reporting",
+    "id": "3964375",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 49,
+    "name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "id": "3964376",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 50,
+    "name": "podcast/Leasing/L3/Head/11-250/podcast",
+    "id": "3964402",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 51,
+    "name": "podcast/Maintenance/L3/Head/11-250/podcast",
+    "id": "3964403",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 52,
+    "name": "podcast/Ops/L3/Head/11-250/podcast",
+    "id": "3964400",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 53,
+    "name": "mentorship/Leasing/L3/Head/11-250/mentorship",
+    "id": "3964407",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 54,
+    "name": "mentorship/Maintenance/L3/Head/11-250/mentorship",
+    "id": "3964409",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 55,
+    "name": "mentorship/Ops/L3/Head/11-250/mentorship",
+    "id": "3964406",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 56,
+    "name": "sales/Leasing/L2/Manager/11-250/applicant-screening",
+    "id": "3964394",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 57,
+    "name": "sales/Leasing/L2/Manager/11-250/owner-report",
+    "id": "3964392",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 58,
+    "name": "sales/Leasing/L2/Manager/11-250/speed-to-lead",
+    "id": "3964393",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 59,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+    "id": "3964397",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 60,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+    "id": "3964395",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 61,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+    "id": "3964396",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 62,
+    "name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "id": "3964389",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 63,
+    "name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "id": "3964390",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 64,
+    "name": "content/Leasing/L2/Manager/11-250/content",
+    "id": "3964413",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 65,
+    "name": "content/Maintenance/L2/Coordinator/11-250/content",
+    "id": "3964415",
+    "status_raw": "Archieved"
+   },
+   {
+    "row": 66,
+    "name": "content/Ops/L2/Manager/11-250/content",
+    "id": "3964411",
+    "status_raw": "Archieved"
+   }
+  ],
+  "archived_campaigns": 35,
+  "copy": [],
+  "incomplete": [],
+  "ids_not_written": [],
+  "check": [
+   {
+    "row": 2,
+    "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+    "id": "4086413",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 3,
+    "name": "sales/Leasing/L4/C-suite/11-250/listing-named",
+    "id": "4086417",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 4,
+    "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+    "id": "4091646",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 5,
+    "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+    "id": "4091647",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 6,
+    "name": "content/Leasing/L4/C-suite/11-250/advice",
+    "id": "4091649",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 7,
+    "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+    "id": "4091651",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 8,
+    "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+    "id": "4091652",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 9,
+    "name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+    "id": "4091654",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 10,
+    "name": "content/Leasing/L2/Manager/11-250/advice",
+    "id": "4091656",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 11,
+    "name": "sales/Leasing/L1/Agent/11-250/intro",
+    "id": "4091659",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 12,
+    "name": "content/Leasing/L1/Agent/11-250/advice",
+    "id": "4091660",
+    "status": "Live",
+    "reason": "",
+    "detail": ""
+   }
+  ],
+  "orphans": [],
+  "ignored_campaigns": 13,
+  "channel": "Email",
+  "excluded_rows": [
+   {
+    "row": 13,
+    "name": "li/sales/L4/luka/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 14,
+    "name": "li/sales/L4/luka/note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 15,
+    "name": "li/sales/L4/mahan/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 16,
+    "name": "li/sales/L4/mahan/note",
+    "channel": "LinkedIn",
+    "status": "Planning"
+   },
+   {
+    "row": 17,
+    "name": "li/sales/L4/filip/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 18,
+    "name": "li/podcast/L4/luka/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 19,
+    "name": "li/podcast/L4/luka/note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 20,
+    "name": "li/podcast/L4/mahan/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 21,
+    "name": "li/podcast/L4/mahan/note",
+    "channel": "LinkedIn",
+    "status": "Planning"
+   },
+   {
+    "row": 22,
+    "name": "li/mentorship/L4/luka/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 23,
+    "name": "li/mentorship/L4/luka/note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 24,
+    "name": "li/mentorship/L4/mahan/no-note",
+    "channel": "LinkedIn",
+    "status": "Live"
+   },
+   {
+    "row": 25,
+    "name": "li/mentorship/L4/mahan/note",
+    "channel": "LinkedIn",
+    "status": "Planning"
+   },
+   {
+    "row": 36,
+    "name": "li/mentorship/L4/Owner/no-note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 37,
+    "name": "li/mentorship/L4/Owner/note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 38,
+    "name": "li/podcast/L4/Owner/no-note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 39,
+    "name": "li/podcast/L4/Owner/note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 40,
+    "name": "li/sales/L3/Ops/no-note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 41,
+    "name": "li/sales/L3/Ops/note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 67,
+    "name": "li/content/L2/Manager/no-note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   },
+   {
+    "row": 68,
+    "name": "li/content/L2/Manager/note",
+    "channel": "LinkedIn",
+    "status": "Archived"
+   }
+  ],
+  "routing": {
+   "passed": 11,
+   "total": 11,
+   "reasons": {}
+  },
+  "configured": {
+   "passed": 11,
+   "total": 11,
+   "reasons": {}
+  },
+  "by_status": {
+   "Live": {
+    "routing": {
+     "passed": 11,
+     "total": 11,
+     "reasons": {}
+    },
+    "configured": {
+     "passed": 11,
+     "total": 11,
+     "reasons": {}
+    }
+   },
+   "Planning": {
+    "routing": {
+     "passed": 0,
+     "total": 0,
+     "reasons": {}
+    },
+    "configured": {
+     "passed": 0,
+     "total": 0,
+     "reasons": {}
+    }
+   }
+  }
+ }
+}
