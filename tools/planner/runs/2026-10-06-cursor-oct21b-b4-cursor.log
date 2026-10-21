@@ -276,3 +276,8 @@ accounts by size: 11-50 11
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T18:15:55Z]
+[commit: committed and pushed to main]   [2026-10-21T18:15:55Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-21-cursor-oct21b-b4-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct21b-b4-final-plan.json --label cursor-oct21b-b4-openers   [2026-10-21T18:15:55Z]
