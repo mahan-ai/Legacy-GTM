@@ -66,10 +66,11 @@
    "ended": "2026-10-21T18:26:41Z"
   },
   "finish": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-21T18:32:03Z",
    "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
-   "pid": 71218
+   "pid": 71218,
+   "ended": "2026-10-21T18:32:37Z"
   }
  },
  "facts": [
@@ -93,8 +94,13 @@
    "ingested": true
   }
  ],
- "tasks": [],
- "next": "finish",
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
  "current": "finish",
  "contact": {
   "rounds": 1,
@@ -127,9 +133,19 @@
   "final_picks": 12,
   "with_email": 7
  },
- "summary": {},
+ "summary": {
+  "final_picks": 12,
+  "with_email": 7,
+  "contact_spend_usd": 0.1938,
+  "contact_rounds": 1,
+  "review_render_tail": "REVIEW   12 picks, 4 personalized rendered, 4 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n              5  review:not_email\n              2  review:not_personalized\n              1  review:missing_variable\n\nrun report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21b-b1-review.json",
+  "presence": {
+   "ok": true
+  },
+  "linkedin_queue": "approved+queued Diego Bedon sales li-sales-l4-filip-no-note queued\napproved+queued Mike Fiorillo sales li-sales-l4-mahan-no-note queued\napproved+queued Maru Alvarez Vitale podcast li-podcast-l4-mahan-no-note queued\napproved+queued Cliff Haack mentorship li-mentorship-l4-mahan-no-note queued\napproved+queued Lisa J Richardson sales li-sales-l4-luka-no-note queued\ncursor-oct21b-b1: 5 of 5 LinkedIn picks approved and queued"
+ },
  "created": "2026-10-21T17:09:53Z",
- "updated": "2026-10-21T18:32:03Z",
+ "updated": "2026-10-21T18:32:37Z",
  "p2_picks": 19,
  "presence_facts": "tools/finder/runs/2026-10-21-cursor-oct21b-b1-presence-presence-facts.json",
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-uncovered-facts-needed.json",
@@ -154,5 +170,7 @@
     "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-hooks/prompts/judge-01.md"
    ]
   }
- }
+ },
+ "linkedin_queued": true,
+ "linkedin_queue_tail": "approved+queued Diego Bedon sales li-sales-l4-filip-no-note queued\napproved+queued Mike Fiorillo sales li-sales-l4-mahan-no-note queued\napproved+queued Maru Alvarez Vitale podcast li-podcast-l4-mahan-no-note queued\napproved+queued Cliff Haack mentorship li-mentorship-l4-mahan-no-note queued\napproved+queued Lisa J Richardson sales li-sales-l4-luka-no-note queued\ncursor-oct21b-b1: 5 of 5 LinkedIn picks approved and queued"
 }
