@@ -1,0 +1,93 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "183fbfa7-31c3-42ee-a906-3f0475643e12",
+      "domain": "marbellapm.com",
+      "name": "Marbella Properties",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://marbellapm.com/category/latest/",
+      "category": "no_days",
+      "listing": {
+        "name": "1938 Journey St",
+        "address_full": "1938 Journey St, Milpitas, CA 95035",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://marbellapm.com/1938-journey-st-milpitas-ca-95035/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "WordPress Active category (id 14) on marbellapm.com, post dated 2026-08-27, 3-bedroom townhouse at $5,300/mo, and the page names Marbella Properties."
+      },
+      "evidence": "The Active feed at marbellapm.com/category/latest/ still includes 1938 Journey St, Milpitas (published 2026-08-27, $5,300/mo, 3 bed / 2.5 bath). Zillow's page for that address is a home-value record, not a rental, and Zumper and HotPads did not return a list date.",
+      "unknowns": "No Zillow Listed-for-rent row, MLS list date, Zumper days on market, or HotPads listed date for 1938 Journey St or the same-day listing at 790 7th Ave APT 403, San Francisco. marbellapm.appfolio.com/listings returned no vacancies. Older Active posts (211 Corliss Dr, Moraga, and earlier) were not used; their WordPress dates are outside the 70-day window and Zillow did not show them as current rentals."
+    },
+    {
+      "account_id": "1896fda5-7a44-422d-8288-793a26dc395e",
+      "domain": "spg.xyz",
+      "name": "Stephenson Property Group LLC",
+      "listing_model": "per-address",
+      "live_listings": 6,
+      "feed_url": "https://stephensonproperties.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "315 Keegan Rock Court",
+        "address_full": "315 Keegan Rock Court #1, Lexington, SC 29073",
+        "days": 56,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-26",
+        "source_url": "https://www.zillow.com/homes/315-Keegan-Rock-Court-Lexington,-SC-29073_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Zillow rental text says to contact Stephenson Property Group, and the address, $1,800 rent, and 3 bed / 2 bath match the Buildium card on stephensonproperties.managebuilding.com today."
+      },
+      "evidence": "Zillow price history for 315 Keegan Rock Ct #1, Lexington, SC 29073 shows Listed for rent on 2026-08-26 at $2,150, later reduced to $1,800; 2026-10-21 minus that date is 56 days. The same unit is on the firm's Buildium rentals page today.",
+      "unknowns": "212 Forty Love Point, Chapin, did not resolve to a Chapin Zillow rental (two URL attempts landed in other cities). A RentalSource page says it was advertised 2026-09-21, which is newer than Keegan Rock. 3600 Chateau Dr #139 and 217 Whispering Oak Ln are on the Buildium feed but Zillow showed no current rental price history, and Zumper/HotPads fetches were blocked."
+    },
+    {
+      "account_id": "18b93dd9-52cb-4f76-bd76-732ed22bd089",
+      "domain": "yellowkeypm.com",
+      "name": "Yellow Key Property Management",
+      "listing_model": "per-address",
+      "live_listings": 6,
+      "feed_url": "https://www.yellowkeypropertymanagement.com/homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "4131 Chelsea Manor Circle",
+        "address_full": "4131 Chelsea Manor Circle, Aurora, IL 60504",
+        "days": 41,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-10",
+        "source_url": "https://www.zillow.com/homes/4131-Chelsea-Manor-Circle-Aurora,-IL-60504_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Zillow description names Yellow Key Property Management, and the same townhouse at $2,990 is on yellowkeypropertymanagement.com/homes-for-rent and the yellowkeypm.rentvine.com listings feed today."
+      },
+      "evidence": "Zillow price history for 4131 Chelsea Manor Cir, Aurora, IL 60504 shows Listed for rent on 2026-09-10 at $3,300, now $2,990; 2026-10-21 minus that date is 41 days. The firm's homes-for-rent page lists it today. The other five live rentals have later Listed-for-rent dates (2026-09-18 through 2026-10-20).",
+      "unknowns": "None on the chosen listing. 210 N Addison Ave without the unit resolved to an off-market building page; unit 504 is a separate rental listed for rent on 2026-10-20."
+    },
+    {
+      "account_id": "18d29433-d87f-4b2f-89fe-ec1ff0815c9a",
+      "domain": "sandiegopropertygroup.com",
+      "name": "San Diego Property Group",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "",
+      "category": "with_days",
+      "listing": {
+        "name": "1423 Graves Ave #170",
+        "address_full": "1423 Graves Ave #170, El Cajon, CA 92021",
+        "days": 34,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-17",
+        "source_url": "https://www.zillow.com/homes/1423-Graves-Ave-APT-170-El-Cajon,-CA-92021_rb/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "The Zillow rental description matches the Rentler listing that names San Diego Property Group, Inc. and (858) 327-9454, the phone on sandiegopropertygroup.com. Both show the same 2-bed condo, originally $2,575."
+      },
+      "evidence": "Zillow price history for 1423 Graves Ave Unit 170, El Cajon, CA 92021 shows Listed for rent on 2026-09-17 at $2,575 (price change to $2,475 on 2026-10-15); 2026-10-21 minus that date is 34 days. The firm's site has no public vacancies page; AppFolio, Buildium, and Rentvine subdomains were not their account.",
+      "unknowns": "No firm-owned listings feed was found, so the listing was not rechecked on a feed. 4527 Coronado Ave, San Diego, is also for rent and names the firm, listed for rent 2026-09-30 (21 days). 13960 Carmel Ridge Rd and 9987 Mesa Madera appear on stale RentalSource pages and are not current Zillow rentals. 247 Countryhaven Rd, Encinitas, is on Rentler under their phone but Zillow did not show a rental listing."
+    }
+  ]
+}
