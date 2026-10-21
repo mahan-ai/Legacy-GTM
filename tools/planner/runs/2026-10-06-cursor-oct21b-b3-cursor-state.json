@@ -44,10 +44,11 @@
    "ended": "2026-10-21T18:15:54Z"
   },
   "hooks-write": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-21T18:21:39Z",
    "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
-   "pid": 59637
+   "pid": 59637,
+   "ended": "2026-10-21T18:21:43Z"
   }
  },
  "facts": [
@@ -71,8 +72,15 @@
    "ingested": true
   }
  ],
- "tasks": [],
- "next": "hooks-write",
+ "tasks": [
+  {
+   "kind": "write",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b3-hooks/prompts/write-01.md"
+   ]
+  }
+ ],
+ "next": "hooks-judge",
  "current": "hooks-write",
  "contact": {
   "rounds": 1,
@@ -107,7 +115,7 @@
  },
  "summary": {},
  "created": "2026-10-21T17:09:53Z",
- "updated": "2026-10-21T18:21:39Z",
+ "updated": "2026-10-21T18:21:43Z",
  "p2_picks": 16,
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct21b-b3-uncovered-facts-needed.json",
  "uncovered": 0,
@@ -122,6 +130,9 @@
    "run_id": "2026-10-21-cursor-oct21b-b3-hooks",
    "identify": [
     "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b3-hooks/prompts/identify-01.md"
+   ],
+   "write": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b3-hooks/prompts/write-01.md"
    ]
   }
  }
