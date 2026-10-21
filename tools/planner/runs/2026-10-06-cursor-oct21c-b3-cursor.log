@@ -342,3 +342,8 @@ batch_log: 82 rows (77 batches, 14 days) written to Batches!A1:Y83
 batch_log: Daily: 21 days; totals People contacted 2089, Emails sent 1985, Accounts used 1646, Accounts selected 1536, People found 10248, Contacted at searched accounts 1957, New conversations 10; reached to date 1124, In-ICP 3927, never picked 2014; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run hooks-judge   [2026-10-21T20:05:03Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T20:05:12Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research ingest write /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-hooks/responses/write-01.json --run 2026-10-21-cursor-oct21c-b3-hooks   [2026-10-21T20:05:12Z]
