@@ -215,8 +215,10 @@ on different machines use to keep the newest row. Then `batch_log.py verify`.
 
 ### Step 1 — pick
 
-- Ranks with the planner's own `accounts.pick_accounts(n=400)`.
-- Drops every account id in any cohort, final-plan or finder-accounts file.
+- Ranks the whole universe with the planner's own `accounts.pick_accounts`.
+- Drops every account id in any cohort, final-plan or finder-accounts file,
+  before taking candidates (a capped top 400 filled up with used accounts,
+  2026-10-21).
 - Pre-checks about 25% spares. The pre-check costs about $0.0002 per account.
 - Drops Out verdicts and unverified names. A short size band fills from the
   other band.

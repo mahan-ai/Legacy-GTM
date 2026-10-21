@@ -281,6 +281,60 @@ def test_rule10_pool_and_fill():
         pk.accounts_mod, pk.sheet_mod, pk.Attio, pk.subprocess = saved
 
 
+def test_used_dropped_before_the_window():
+    """Bug hunt 2026-10-21: the pick ranked a top 400 (200 a band) and only
+    then dropped used accounts, so once 400+ used accounts led the ranking it
+    found 0 fresh while the pool said thousands. Now used ids leave the
+    uncapped ranking first (`fresh_bands`)."""
+    cos = [company(i, '51-250') for i in range(1000, 1420)] + [company(i, '11-50') for i in range(2000, 2420)]
+    uni = (cos, {}, {})
+    full = pk.rank(None, uni, len(cos), '2026-10-06', [], None)
+    # the top 210 of each band used: more than the old window's 200 a band
+    top = [p for band in pk.BANDS for p in [q for q in full if q.employee_range == band][:210]]
+    used = {p.record_id for p in top}
+    bands = pk.fresh_bands(full, used)
+    check('fresh_bands: no used account is a candidate',
+          {x['record_id'] for b in bands.values() for x in b} & used, set())
+    check('fresh_bands: every unused survivor stays, per band, in rank order',
+          [x['record_id'] for b in pk.BANDS for x in bands[b]],
+          [p.record_id for b in pk.BANDS for p in full if p.employee_range == b and p.record_id not in used])
+    check('the fixture reproduces the bug: the old capped window holds no fresh account',
+          [p.record_id for p in pk.rank(None, uni, 400, '2026-10-06', [], None) if p.record_id not in used], [])
+
+    fake = SimpleNamespace(load_universe=lambda attio: uni, pick_accounts=accounts.pick_accounts)
+    saved = pk.accounts_mod, pk.sheet_mod, pk.Attio, pk.subprocess
+
+    def run(cmd, check=False, **kw):
+        if cmd[2:4] == ['tools.finder', 'identity']:
+            cfile, label = cmd[cmd.index('--accounts-file') + 1], cmd[cmd.index('--label') + 1]
+            rows = json.load(open(cfile))['refill_accounts']
+            with open(f'tools/finder/runs/2026-10-21-{label}-identity.csv', 'w') as f:
+                f.write('record_id,icp_verdict,name_action,attio_icp_status\n')
+                f.writelines(f"{r['record_id']},in_third_party_pm,kept,\n" for r in rows)
+        return SimpleNamespace(returncode=0)
+
+    pk.accounts_mod = fake
+    pk.sheet_mod = SimpleNamespace(read_campaigns=lambda cli: [], GsheetsCLI=lambda dry_run: None)
+    pk.Attio = type('NoNetworkAttio', (saved[2],), {'__init__': lambda self, dry_run=True: None})
+    pk.subprocess = SimpleNamespace(run=run)
+    try:
+        with Root():
+            open('tools/planner/runs/2026-10-06-old-b1-cohort.txt', 'w').write(
+                ''.join(f'{p.record_id}\tx\tx\n' for p in top))
+            sys.argv = ['pick.py', '--label', 'win', '--batches', 'b1']
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = pk.main()
+            out = buf.getvalue()
+            cand = json.load(open('tools/planner/runs/2026-10-06-win-candidates.json'))['refill_accounts']
+            check('pick: exit 0', code, 0)
+            check('pick: candidates exist past 420 used accounts, none of them used',
+                  (len(cand) > 0, {c['record_id'] for c in cand} & used), (True, set()))
+            check('pick: the batch fills to 25', 'b1: 25 accounts' in out, True)
+    finally:
+        pk.accounts_mod, pk.sheet_mod, pk.Attio, pk.subprocess = saved
+
+
 class GitRepo:
     """A throwaway work repo on main with a bare origin, as cwd and as the
     root Cursor's batch.py commits in. No global git config, no GitHub."""
@@ -444,7 +498,7 @@ def test_log_sync_command():
 
 if __name__ == '__main__':
     for t in (test_rank_uncapped, test_pool_counts, test_pool_only_cli, test_pick_markers_and_syncs,
-              test_rule10_pool_and_fill, test_commit_pick_git, test_log_sync_command):
+              test_rule10_pool_and_fill, test_used_dropped_before_the_window, test_commit_pick_git, test_log_sync_command):
         print(t.__name__)
         t()
     print(f'{len(FAILURES)} FAILED' if FAILURES else 'all pick tests passed')
