@@ -82,12 +82,12 @@ NOT_A_NAME = ROLE_MAILBOXES | frozenset({
 DEV_SENDER = "luka.e@getnairon.com"
 CUSTOM_FIELDS = ("ref_subject", "ref_body", "ref_bump")
 
-# Luka, 2026-10-09 ("add opt out line"; deliverability report 5.6): every
-# cold email ends with this line, on its own line after "Best,\nLuka". The
-# campaign copy carries it in context/strategy/campaign-copy-2026-10.md; the
-# referral campaigns' bodies are lead variables ({{ref_body}} / {{ref_bump}}),
-# so `with_opt_out` adds it to ours. The reply agent strips it (any quoting,
-# wrapping or apostrophe) from a lead's words before its stop-keyword check.
+# Luka, 2026-10-09 ("add opt out line") put this line on every cold email;
+# Luka, 2026-10-21 ("lets remove the if its not a fit line in our emails, its
+# giving it away") took it off all of them. No email carries it now:
+# `without_opt_out` strips any copy the model writes. The reply agent still
+# strips it (any quoting, wrapping or apostrophe) from a lead's words before
+# its stop-keyword check, since emails sent before 10-21 get quoted back.
 OPT_OUT_LINE = "Not a fit? Just reply stop and I won't email again."
 _GAP = r"[\s>]+"   # whitespace, line breaks and "> " quote markers between words
 OPT_OUT_LINE_RE = re.compile(
@@ -99,18 +99,8 @@ OPT_OUT_LINE_RE = re.compile(
 
 def without_opt_out(text: str | None) -> str:
     """`text` with the opt-out line taken out (any copy the model wrote).
-    Follow-ups never carry it (Luka, 2026-10-12: "on the followup emails
-    lets not add the 'not a fit? ...'"); only the first email does."""
+    No email carries it (Luka, 2026-10-21)."""
     return OPT_OUT_LINE_RE.sub("", str(text or "")).rstrip()
-
-
-def with_opt_out(text: str | None) -> str:
-    """`text` ending "...\n\nNot a fit? Just reply stop and I won't email
-    again." — exactly once, after the sign-off. Idempotent: a copy of the
-    line already in `text` (the model copied it from the original email) is
-    taken out first, then the line goes last. Empty stays empty."""
-    kept = OPT_OUT_LINE_RE.sub("", str(text or "")).rstrip()
-    return f"{kept}\n\n{OPT_OUT_LINE}" if kept else ""
 
 
 # ──────────────────────────────────────────────────────────────── who qualifies
@@ -732,7 +722,7 @@ def cmd_falsify(args) -> int:
             "Paragraph two, it's got an apostrophe and a link: https://cal.com/team/nairon-ai/"
             "nairon-demo-call\n\nBest,\nLuka")
     bump = "Short bump line one.\nLine two.\n\nBest,\nLuka"
-    body, bump = with_opt_out(body), without_opt_out(bump)
+    body, bump = without_opt_out(body), without_opt_out(bump)
     provider = _provider(dry_run=not args.apply)
     results = []
     for n, fmt in ((args.n, "text"), (args.n + 1, "html")):
@@ -982,24 +972,12 @@ def selftest() -> list[str]:
           to_field("a & b\nc\n\nBest,\nLuka", "html") == "<p>a &amp; b<br>c</p><p>Best,<br>Luka</p>")
     check("text field format: newlines kept as-is",
           to_field("a & b\nc\n\nBest,\nLuka", "text") == "a & b\nc\n\nBest,\nLuka")
-    tail = "Best,\nLuka\n\nNot a fit? Just reply stop and I won't email again."
-    composed_body = with_opt_out("Dana, Pat Lee suggested I reach out to you.\n\nBest,\nLuka")
-    composed_bump = with_opt_out("Worth a look?\n\nBest,\nLuka")
-    check("opt-out line (Luka 2026-10-09): the composed body and bump end 'Best,\\nLuka', a blank line, the line",
-          composed_body.endswith(tail) and composed_bump.endswith(tail)
-          and OPT_OUT_LINE == "Not a fit? Just reply stop and I won't email again.")
-    check("opt-out line: exactly once, even when the model copied it (curly apostrophe, no period)",
-          with_opt_out(composed_body) == composed_body
-          and with_opt_out("Hi.\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won’t email again")
-          == "Hi.\n\nBest,\nLuka\n\n" + OPT_OUT_LINE
-          and with_opt_out("") == "")
-    check("without_opt_out (follow-ups, Luka 2026-10-12): the line is taken out, the rest kept",
-          without_opt_out(composed_bump) == "Worth a look?\n\nBest,\nLuka"
-          and without_opt_out("Worth a look?\n\nBest,\nLuka") == "Worth a look?\n\nBest,\nLuka")
-    check("opt-out line: in both field formats, as its own last paragraph",
-          to_field(composed_bump, "html").endswith(
-              "<p>Best,<br>Luka</p><p>Not a fit? Just reply stop and I won't email again.</p>")
-          and to_field(composed_bump, "text").endswith(tail))
+    check("no opt-out line (Luka 2026-10-21): stripped from first email and bump, the rest kept",
+          without_opt_out("Dana, hi.\n\nBest,\nLuka\n\n" + OPT_OUT_LINE) == "Dana, hi.\n\nBest,\nLuka"
+          and without_opt_out("Hi.\n\nBest,\nLuka\n\nNot a fit? Just reply stop and I won’t email again")
+          == "Hi.\n\nBest,\nLuka"
+          and without_opt_out("Worth a look?\n\nBest,\nLuka") == "Worth a look?\n\nBest,\nLuka"
+          and without_opt_out("") == "")
     check("the rewrite model is told not to write an opt-out line of its own",
           "Never write an opt-out or unsubscribe line" in REWRITE_INSTRUCTIONS)
 

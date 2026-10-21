@@ -234,6 +234,8 @@ load-bearing facts for anyone editing this module:
   the 11 tab campaigns (`runs/2026-10-10-optout-prod-readback.json`). The 4
   referral campaigns carry `{{ref_body}}`/`{{ref_bump}}`: their line is
   added per lead by `referrals.with_opt_out`, never by a sequence edit.
+  2026-10-21 (Luka: "lets remove the if its not a fit line"): the line is off
+  every email again, copy doc and referral fields (`referrals.without_opt_out`).
 - **`unsubscribe_lead` is IRREVERSIBLE** on Smartlead and is never called
   from any path except the one the design names for it and fast reply's
   systematic opt-out (2026-10-09, "Unsubscribe is systematic" below).
