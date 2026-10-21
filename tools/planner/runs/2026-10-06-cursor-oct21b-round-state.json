@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-21T17:09:53Z",
- "updated": "2026-10-21T18:43:32Z",
+ "updated": "2026-10-21T18:44:21Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct21b-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct21b-b2-cursor-state.json",
@@ -536,13 +536,64 @@
    "commit": "committed and pushed to main"
   },
   "b2": {
-   "status": "dry",
-   "gate": null,
+   "status": "gate",
+   "gate": {
+    "ok": true,
+    "checks": [
+     {
+      "check": "balanced",
+      "ok": true,
+      "detail": "balanced True"
+     },
+     {
+      "check": "provider smartlead",
+      "ok": true,
+      "detail": "provider 'smartlead'"
+     },
+     {
+      "check": "every routed campaign active",
+      "ok": true,
+      "detail": "5 campaigns, all active or Draft awaiting activation"
+     },
+     {
+      "check": "routing bounded to this batch",
+      "ok": true,
+      "detail": "9 people on the allowlist"
+     },
+     {
+      "check": "one campaign per person",
+      "ok": true,
+      "detail": "9 people, each pinned to one campaign"
+     },
+     {
+      "check": "at most 4 people per company",
+      "ok": true,
+      "detail": "max 1 at one company"
+     },
+     {
+      "check": "no unexpected holds",
+      "ok": true,
+      "detail": "none unexpected (0 held as the review already stopped them, 0 rejected by Luka)"
+     },
+     {
+      "check": "push count = approved + content picks",
+      "ok": true,
+      "detail": "would push 9: email 9 vs approved 7 + content 2"
+     }
+    ],
+    "would_push": 9,
+    "manual": [
+     "2 content picks go out with this push: if Luka said to hold the content lane, stop"
+    ],
+    "holds": {},
+    "drafts": []
+   },
    "report": null,
-   "at": "2026-10-21T18:40:36Z",
+   "at": "2026-10-21T18:44:21Z",
    "approved": 7,
    "flipped": 7,
-   "approved_at": "2026-10-21T18:43:32Z"
+   "approved_at": "2026-10-21T18:43:32Z",
+   "dry_report": "tools/ingest/runs/2026-10-21-cursor-oct21b-b2-dispatch-dry-check.json"
   },
   "b3": {
    "status": "dry",
