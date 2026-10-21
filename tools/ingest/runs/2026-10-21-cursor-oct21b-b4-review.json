@@ -1,0 +1,131 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-21-cursor-oct21b-b4-review",
+ "label": "cursor-oct21b-b4-review",
+ "started": "2026-10-21T18:32:16Z",
+ "ended": "2026-10-21T18:32:25Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "f6fcd14a-1a1a-4c08-a2f0-abd4f67138c4",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "2742aef8-0e6c-4581-b38a-fe21aff10be6",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "2f51ac49-75bf-431a-a2b0-1519ba793789",
+     "reason": "review:missing_variable",
+     "detail": "2f51ac49-75bf-431a-a2b0-1519ba793789 outreach_hook"
+    }
+   ],
+   "flags": [],
+   "seconds": 9.407
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 9.407,
+  "by_stage": {
+   "review": 9.407
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 9,
+   "rendered": 6,
+   "written": 6,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_personalized": 2,
+    "review:missing_variable": 1
+   },
+   "renders": [
+    {
+     "record_id": "45809fb1-d1e4-49ca-ade8-fbfcc9f2515b",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "328 Kedzie St #15",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 328 Kedzie St #15\n\nHi Otis,\n\n328 Kedzie St #15 is available now, a 2 bed at $1,200.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 328 Kedzie St #15\n\nHi Otis,\n\n328 Kedzie St #15 is available now, a 2 bed at $1,200.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "7ad9edcf-d87d-4c96-b4d2-0fbbcb9b928b",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Eric, i googled property managers around sacramento and a biggerpockets post had you lined up to speak on mid term rentals when the rules change. Would love to have you unpack that on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Eric, i googled property managers around sacramento and a biggerpockets post had you lined up to speak on mid term rentals when the rules change. Would love to have you unpack that on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "a752233d-144c-45e5-ba11-d2b3cf4351d5",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Kevin, was googling what running apartments actually looks like and a 2011 ahwatukee piece had you saying the hard stories show up in the nice buildings too. That's the kind of call i'd love to learn from.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Kevin, was googling what running apartments actually looks like and a 2011 ahwatukee piece had you saying the hard stories show up in the nice buildings too. That's the kind of call i'd love to learn from.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "b280d06e-8802-40d9-b6f1-4d9d5e91b64b",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1429 Stratford Road #8",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 1429 Stratford Road #8\n\nHi Leigh,\n\nThe ask on 1429 Stratford Road #8 came down to $1,100 on September 11.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 1429 Stratford Road #8\n\nHi Leigh,\n\nThe ask on 1429 Stratford Road #8 came down to $1,100 on September 11.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "b11a289d-3e0f-459b-b82a-dd83b659490d",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "19821 Whitman Place N",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 19821 Whitman Place N\n\nHi Erica,\n\n19821 Whitman Place N has been up for rent in Seattle since early September.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 19821 Whitman Place N\n\nHi Erica,\n\n19821 Whitman Place N has been up for rent in Seattle since early September.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "00272750-96d3-4143-9925-b5b05e50fed0",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Kimberly, i was on chatgpt asking who leaves a project manager job to get the broker license and run a rental shop, and your linkedin in phoenix came up. That's the kind of thinking i want in my corner.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Kimberly, i was on chatgpt asking who leaves a project manager job to get the broker license and run a rental shop, and your linkedin in phoenix came up. That's the kind of thinking i want in my corner.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}
