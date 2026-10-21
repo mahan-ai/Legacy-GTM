@@ -1,0 +1,742 @@
+{
+ "date": "2026-10-06",
+ "accounts_requested": 25,
+ "accounts_suggested": 154,
+ "cohort_path": "tools/planner/runs/2026-10-06-cursor-oct21a-b4-cohort.txt",
+ "cohort_ids": [
+  "07e309e2-0a3d-4378-ab84-2eb60fc50ff6",
+  "07fd161d-5b39-4522-b48e-2b87fd8d8a1d",
+  "08019d8c-8ca2-4941-8923-445fb7b907e4",
+  "0802c27c-de10-4b04-be52-d8fd1c542c67",
+  "080c7cbb-7222-40b4-9dc2-8bb3e2909a28",
+  "082832da-cde4-4c25-8973-52dafc507c37",
+  "0844c20f-3179-4a95-852f-cd7caf290f50",
+  "08451cd4-b854-4080-a74b-1bb9bc0c4d91",
+  "08693626-69de-48dc-b391-7750e93166c1",
+  "0877b4ff-a21b-4731-9280-4ce27cf257e6",
+  "08a97563-3f52-420b-a9e7-0dae1d152450",
+  "08dfb52b-53d2-46b9-afea-da75a7ed886e",
+  "08f0ba53-9d47-4043-90b0-4bdda371036e",
+  "08f9151b-2601-46b1-9eb7-684a517d1a95",
+  "091f0880-a619-447d-876b-14a03dd6ae83",
+  "092e5e92-2af5-4761-87ae-e915704b2930",
+  "09304779-fff9-48bd-a631-f55ee122ff8c",
+  "094a74db-3c42-4d91-a0c7-d6113ca2d229",
+  "0961cd80-b4f2-46f6-981b-b6bd4e4f5712",
+  "0983b17a-7ab7-49b9-8962-0ab5105f3c9e",
+  "09b0c5d1-2803-4862-9ad9-fe509c8be75a",
+  "09f42c4f-ccfd-4404-a8f0-99ccb912d10d",
+  "0a237cf7-4f50-4b0b-8c34-372feef2c173",
+  "0a29667c-130c-4f9b-bc67-490e8032b090",
+  "0a2d50ec-d87f-40f8-8462-b160eb2f770b"
+ ],
+ "what_if_live": false,
+ "what_if_rows": [],
+ "max_per_level": 1,
+ "max_per_level_source": "rules_tab",
+ "size_split": {
+  "targets": null,
+  "picked": {
+   "11-50": 11
+  },
+  "short": []
+ },
+ "daily_totals": {
+  "Email": {
+   "channel": "Email",
+   "label": "Total",
+   "planned": 388,
+   "executed": 0,
+   "remaining": 388,
+   "row": 7,
+   "source": "total_row"
+  },
+  "LinkedIn": {
+   "channel": "LinkedIn",
+   "label": "LinkedIn total",
+   "planned": 12,
+   "executed": 0,
+   "remaining": 12,
+   "row": 14,
+   "source": "total_row"
+  }
+ },
+ "allocation": {
+  "groups": [
+   {
+    "persona": "C-suite",
+    "row_ids": [
+     2,
+     4,
+     5,
+     6
+    ],
+    "size": 5,
+    "rows": [
+     {
+      "row": 2,
+      "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "status": "Live",
+      "share": 50.0,
+      "quota": 3,
+      "assigned": 3
+     },
+     {
+      "row": 4,
+      "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 5,
+      "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 6,
+      "name": "content/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 0,
+      "assigned": 0
+     }
+    ]
+   },
+   {
+    "persona": "Leasing agent",
+    "row_ids": [
+     11,
+     12
+    ],
+    "size": 1,
+    "rows": [
+     {
+      "row": 11,
+      "name": "sales/Leasing/L1/Agent/11-250/intro",
+      "status": "Live",
+      "share": 70.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 12,
+      "name": "content/Leasing/L1/Agent/11-250/advice",
+      "status": "Live",
+      "share": 30.0,
+      "quota": 0,
+      "assigned": 0
+     }
+    ]
+   }
+  ],
+  "channels": {
+   "Email": {
+    "remaining": 388,
+    "assigned_live": 6,
+    "kept": 6,
+    "trimmed": 0
+   },
+   "LinkedIn": {
+    "remaining": 12,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   }
+  },
+  "walk": {
+   "facts": true,
+   "fell_back": 1,
+   "no_row_fits": 0,
+   "facts_pending": 0,
+   "landed": [
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status": "Live",
+     "count": 2
+    },
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "sales/Leasing/L1/Agent/11-250/intro",
+     "row": "sales/Leasing/L1/Agent/11-250/intro",
+     "status": "Live",
+     "count": 1
+    }
+   ]
+  },
+  "channel_split": {
+   "linkedin_remaining": 12,
+   "linkedin_rows_fit": 10,
+   "capable": 0,
+   "lookup_failed_capable": 0,
+   "presence": {
+    "strong": 0,
+    "weak": 0,
+    "left": 0,
+    "none": 10
+   },
+   "chosen": {
+    "Email": 6,
+    "LinkedIn": 0
+   },
+   "picks": {
+    "Email": 6,
+    "LinkedIn": 0
+   },
+   "presence_needed": 10
+  },
+  "l3_first_name": {
+   "08019d8c-8ca2-4941-8923-445fb7b907e4": "whoever runs leasing",
+   "080c7cbb-7222-40b4-9dc2-8bb3e2909a28": "whoever runs leasing",
+   "0844c20f-3179-4a95-852f-cd7caf290f50": "whoever runs leasing",
+   "08693626-69de-48dc-b391-7750e93166c1": "whoever runs leasing",
+   "08a97563-3f52-420b-a9e7-0dae1d152450": "whoever runs leasing",
+   "08f9151b-2601-46b1-9eb7-684a517d1a95": "whoever runs leasing",
+   "091f0880-a619-447d-876b-14a03dd6ae83": "whoever runs leasing",
+   "092e5e92-2af5-4761-87ae-e915704b2930": "whoever runs leasing",
+   "0961cd80-b4f2-46f6-981b-b6bd4e4f5712": "whoever runs leasing",
+   "09b0c5d1-2803-4862-9ad9-fe509c8be75a": "whoever runs leasing",
+   "0a29667c-130c-4f9b-bc67-490e8032b090": "whoever runs leasing"
+  }
+ },
+ "demand": [
+  {
+   "lane": "podcast",
+   "label": "Podcast",
+   "planned": 70,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship",
+   "planned": 62,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales",
+   "planned": 210,
+   "executed": 0
+  },
+  {
+   "lane": "content",
+   "label": "Content",
+   "planned": 46,
+   "executed": 0
+  },
+  {
+   "lane": "podcast",
+   "label": "Podcast LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales LinkedIn",
+   "planned": 4,
+   "executed": 0
+  },
+  {
+   "lane": null,
+   "label": "Content LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  }
+ ],
+ "accounts": [
+  {
+   "record_id": "08019d8c-8ca2-4941-8923-445fb7b907e4",
+   "name": "Belwood Properties LLC",
+   "domain": "belwoodprop.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "080c7cbb-7222-40b4-9dc2-8bb3e2909a28",
+   "name": "Alfano Property Management",
+   "domain": "alfanopropertymanagement.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "0844c20f-3179-4a95-852f-cd7caf290f50",
+   "name": "G P Kolovos & Associates",
+   "domain": "gpkassociates.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "08693626-69de-48dc-b391-7750e93166c1",
+   "name": "Ocean Properties, Inc",
+   "domain": "oceandevelopment.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 5,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "08a97563-3f52-420b-a9e7-0dae1d152450",
+   "name": "KM Realty Group LLC",
+   "domain": "kmrealtygroup.net",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "08f9151b-2601-46b1-9eb7-684a517d1a95",
+   "name": "Algonquin Apartments",
+   "domain": "fernwoodcommunities.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 0,
+   "bank_candidates": 0,
+   "levels_with_candidates": [],
+   "people_found_at": null
+  },
+  {
+   "record_id": "091f0880-a619-447d-876b-14a03dd6ae83",
+   "name": "Wong Properties",
+   "domain": "wongpropertiescolorado.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "092e5e92-2af5-4761-87ae-e915704b2930",
+   "name": "Andover Management",
+   "domain": "andoverllc.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "0961cd80-b4f2-46f6-981b-b6bd4e4f5712",
+   "name": "CU property management",
+   "domain": "cupropertymanagement.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L1"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "09b0c5d1-2803-4862-9ad9-fe509c8be75a",
+   "name": "Emerald Door Property Management",
+   "domain": "emeralddoor.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  },
+  {
+   "record_id": "0a29667c-130c-4f9b-bc67-490e8032b090",
+   "name": "Real Property Management Metro Atlanta",
+   "domain": "rpmmetroatl.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-21"
+  }
+ ],
+ "picks": [
+  {
+   "slice_derived": true,
+   "record_id": "08c5c941-870c-4b95-9f14-c0bcf8f47174",
+   "account_id": "080c7cbb-7222-40b4-9dc2-8bb3e2909a28",
+   "name": "Dominic Alfano",
+   "email": "dominic@alfanopropertymanagement.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAYeH-AB2tOezBDFjzHqu0T8I81B3mvYGXI",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "alfanopropertymanagement.com",
+   "job_title": "Owner",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "145 N Pearl Causeway #204"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "3cb85413-ec53-4da1-ae70-88646d85285a",
+   "account_id": "0a29667c-130c-4f9b-bc67-490e8032b090",
+   "name": "Dina Canada",
+   "email": "dina@rpmmetroatl.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAA5g1cwBLZe0wjxTyH_6xBo49GooD3q6fsM",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "rpmmetroatl.com",
+   "job_title": "Owner",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "7c187340-ea4d-42a3-b86c-9e0c6111de66",
+   "account_id": "09b0c5d1-2803-4862-9ad9-fe509c8be75a",
+   "name": "Ryan Dosch",
+   "email": "ryan@emeralddoor.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "emeralddoor.com",
+   "job_title": "Owner/Broker",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "1560 28th Ave West"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "d5d0d266-1817-4a1f-a123-ebd44aceca99",
+   "account_id": "08693626-69de-48dc-b391-7750e93166c1",
+   "name": "Amy Cyprus",
+   "email": "amy@odiproperty.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "oceandevelopment.com",
+   "job_title": "founder and sole owner",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "2ee5832f-09cd-4b32-84a8-0a3fe3511128",
+   "account_id": "0961cd80-b4f2-46f6-981b-b6bd4e4f5712",
+   "name": "Bella Hills",
+   "email": "bella@cupropertymanagement.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "cupropertymanagement.com",
+   "job_title": "Leasing Agent",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "618 Dogwood Drive"
+   },
+   "vars_expire": "2026-10-23",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "0274ef4f-97ea-4ea0-91c6-7f2524c91655",
+   "account_id": "08a97563-3f52-420b-a9e7-0dae1d152450",
+   "name": "Tammy Jackson",
+   "email": "tammyrjackson@kmrealtygroup.net",
+   "verification": "Verified",
+   "verified_on": "2026-10-21",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAABJfgtEBJ7DxxVmEmLL--k4IRVYRIFxUVLc",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "kmrealtygroup.net",
+   "job_title": "Managing Broker",
+   "head_row": 2,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  }
+ ],
+ "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
+ "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
+ "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21a-b4-final-contact.json",
+ "facts_paths": [
+  "/workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-listings-facts.json"
+ ],
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21a-b4-final-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct21a-b4-final-presence-needed.json"
+}
