@@ -398,3 +398,53 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-21T17:30:07Z] find done; commit: committed and pushed to main
 
 $ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct21b-find.txt --apply   [2026-10-21T17:30:07Z]
+100 accounts, missing [], people 90, accounts rows 99, team-page facts 9, finder spend $2.47
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    90 rows -> 89 kept, 1 dropped
+           team-page emails: 9 matched of 9 facts (2026-10-21-cursor-oct21b-site-email-facts.json)
+                  1  not_a_person
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  89 rows: resolving row by row (CRM index starts at 200 rows)
+
+2 MATCH    89 people -> 89 matched, 0 new, 0 review
+
+3 ENRICH   89/89 person rows classified
+                 85  lookup table — no model call
+                  4  model tail (qwen/qwen3.7-flash), 4 sent
+
+4 SCREEN   89 eligible, 0 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+
+5 WRITE    companies  0 created, 0 updated, 56 unchanged, 33 rows at a company already saved this run
+           people     89 created, 0 updated, 0 unchanged, 0 skipped (review)
+           team-page emails banked Unknown: 9, skipped {}
+
+6 QUEUE    0 queued, 0 already there, 0 suppressed
+
+7 STAMP    99 accounts, 99 stamped people_found_at = 2026-10-21
+           in the same PUT: 0 company names, 14 company LinkedIn pages (C10), 0 binned (icp_status Unreachable); 0 not written, Attio changed after the finder read it
+             linkedin        0baeb3dd-28c9-4889-a53e-e51f4b24dbb8 - -> https://www.linkedin.com/company/thevantagegroupflorence
+             linkedin        0c9e8f35-07e6-4dea-9db3-7ee3d16684d8 - -> https://www.linkedin.com/company/18-doors-property-management
+             linkedin        0ced5443-5fcf-41ff-888e-5ffbe75cb45c - -> https://www.linkedin.com/company/algonquin-properties
+             linkedin        0d24aaa3-b534-4f38-898d-fd00b6064c48 - -> https://www.linkedin.com/company/blazer-real-estate-service
+             linkedin        0da1e11d-17b4-4a03-bfe5-a24f98d38ca4 - -> https://www.linkedin.com/company/roots-realty-colorado
+             linkedin        0e712c0f-6110-4262-8403-3fcf035f8463 https://www.linkedin.com/company/perspective-property-management -> https://www.linkedin.com/company/wix-com
+             linkedin        0e762f1a-66b1-4432-b97f-7709c50b2534 - -> https://www.linkedin.com/company/estia-properties
+             linkedin        0eba8cf4-5261-4423-a92a-f244f723a41a - -> https://www.linkedin.com/company/yancey-management
+             linkedin        10936cf3-e2e0-49a6-9758-bc97f763edb7 - -> https://www.linkedin.com/company/investedescapes
+             linkedin        11c3cdc7-4fce-4c72-a2b8-a00ae2753408 - -> https://www.linkedin.com/company/morada-west
+             linkedin        14486d44-9096-4e08-9852-4eae125dba09 - -> https://www.linkedin.com/company/smith-management
+             linkedin        14e1ba6f-95f0-45a1-ae81-2cedb2ac3bbd https://www.linkedin.com/company/elita-living-real-estate-l.l.c. -> https://www.linkedin.com/company/elita-real-estate-llc
+             linkedin        15514e43-841d-4f12-8cb1-977b1e43bdcf https://www.linkedin.com/company/law-office-of-frederic-e.-waczewski-p.a. -> https://www.linkedin.com/company/law-office-of-frederic-e.-waczewski-p.a
+             linkedin        15e2b70b-d4aa-407a-bb32-edbc4920b663 https://www.linkedin.com/company/southern-california-student-housing-corp. -> https://www.linkedin.com/company/southern-california-student-housing
+
+run report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21b-bank.json
+ledger: balanced — 90 rows in, 0 queued, 90 stopped with a reason
+batch_log: 78 rows (73 batches, 14 days) written to Batches!A1:Y79
+batch_log: Daily: 21 days; totals People contacted 2050, Emails sent 1951, Accounts used 1546, Accounts selected 1436, People found 10158, Contacted at searched accounts 1918, New conversations 9; reached to date 1087, In-ICP 3930, never picked 2117; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+[exit 0]
