@@ -1,0 +1,51 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "10e21974-3178-48c4-b0b4-eea88a03b837",
+      "domain": "knmmanagementfl.com",
+      "name": "KNM Property Management",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://knmmanagement.managebuilding.com/Resident/public/rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "The Buildium feed linked from knmmanagementfl.com showed one live house on 2026-10-21: 1580 NW 32 Ave, Lauderhill, FL 33311, $2,850, 4 bed/2 bath. Zillow's price history for that house (MLS A12028681, which Coldwell Banker lists in Lauderhill) has its latest Listed for rent row on 2026-06-01, which is 142 days, so it is not used.",
+      "unknowns": "Zillow labels the city Fort Lauderdale while the firm and Coldwell Banker say Lauderhill; sqft is 1,501 on Zillow versus 1,450 on Buildium. No other live residential listing was on the feed."
+    },
+    {
+      "account_id": "11309cae-c4be-4d14-98ea-7bbf746665bb",
+      "domain": "westernvistasproperties.com",
+      "name": "Western Vistas",
+      "listing_model": "per-address",
+      "live_listings": 10,
+      "feed_url": "https://westernvistas.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1402 E Guadalupe Rd #132",
+        "address_full": "1402 E Guadalupe Rd #132, Tempe, AZ 85283",
+        "days": 54,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-28",
+        "source_url": "https://www.zillow.com/homes/1402-E-Guadalupe-Rd-132-Tempe,-AZ-85283_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On westernvistas.appfolio.com today at $1,695, 2 bed/2 bath, 1,100 sqft, Tempe; Zillow's rental for Unit 132 matches that rent, beds, baths, and sqft. The AppFolio contact is (623) 877-9400, the Phoenix number on westernvistasproperties.com."
+      },
+      "evidence": "Zillow price history for 1402 E Guadalupe Rd Unit 132, Tempe, AZ 85283 shows Listed for rent on 2026-08-28 at $1,695 (54 days before 2026-10-21). That is the oldest of the dated live rentals still under 70 days; 11343 W Townley Ave was listed 2026-09-10 (41 days).",
+      "unknowns": "No listed-for-rent date for 2205 E Cedar Ave #4, 1385 W University Ave #7-151, or 1385 W University Ave #9-167. 8500 E Indian School Rd #226 was listed 2026-07-12 (101 days). HotPads lists 12537 W Redfield Rd as Listed Mar 5 and 3009 N Rose St #15 as Listed Jul 18, with no year and rents that do not match the feed ($1,795 vs $1,695)."
+    },
+    {
+      "account_id": "11815037-d9d7-4b50-89a3-3f6c81a154ef",
+      "domain": "waddeyproperty.com",
+      "name": "Waddey Property Management Co.",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://waddeyproperty.com/Home/Properties",
+      "category": "none",
+      "listing": null,
+      "evidence": "The firm's Pointwide properties page said \"No properties currently available\" on 2026-10-21. AppFolio hosts waddey.appfolio.com and waddeyproperty.appfolio.com were not this firm.",
+      "unknowns": "Did not find a second listings feed. The homepage marketing copy mentions rental apartments in Nashville, but no community or unit was listed."
+    }
+  ]
+}

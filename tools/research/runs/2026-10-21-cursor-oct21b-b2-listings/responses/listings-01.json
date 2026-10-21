@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "0e762f1a-66b1-4432-b97f-7709c50b2534",
+      "domain": "estia.properties",
+      "name": "Estia Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://estia.properties/residences/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 3-bed at 53rd & Blackstone",
+        "address_full": "5300 S Blackstone Ave, Chicago, IL 60615",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://hotpads.com/53rd-blackstone-chicago-il-60615-24c5eub/pad",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Estia Properties' residences page marks 53rd & Blackstone as Unit(s) Available, and HotPads names the manager Estia Management with the same building description as estia.properties."
+      },
+      "evidence": "On 2026-10-21 the residences page (https://estia.properties/residences/) shows Unit(s) Available only for 53rd & Blackstone, 5300-5312 S Blackstone Ave, Chicago, IL 60615. HotPads, which says the manager updated the listing about an hour earlier, states there is 1 three-bedroom available for $3,200 and names Estia Management.",
+      "unknowns": "Every unit button on estia.properties says Not Available, including 5312-2, 5306-1, and 5302-3, which Trulia still lists as available now. The exact unit number was not confirmed on the firm's unit pages. HotPads phone (872) 253-6473 is not the office number on the site (312-539-2195). No listed-for-rent date."
+    },
+    {
+      "account_id": "0f881c9a-b5ac-439d-9f29-d3c52b00c72d",
+      "domain": "pcshomegroup.com",
+      "name": "PCS Home Group",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://pcshomegroup.managebuilding.com/Resident/public/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "4818 Stonegate Street Southeast",
+        "address_full": "4818 Stonegate Street Southeast, Lacey, WA 98503",
+        "days": 1,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-20",
+        "source_url": "https://www.zillow.com/homes/4818-Stonegate-St-SE-Lacey,-WA-98503_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Buildium feed for PCS Home Group and the Zillow rental use the same description, $2,800 rent, and 4 bed / 2.5 bath / 2,026 sqft, and Zillow names PCS Home Group | Property Management."
+      },
+      "evidence": "The Buildium rentals page on 2026-10-21 shows only 4818 Stonegate Street Southeast, Lacey, WA 98503, at $2,800, available 10/20/2026 (https://pcshomegroup.managebuilding.com/Resident/public/rentals/71338). Zillow's price history for that Lacey address has one Listed for rent row on 10/20/2026 at $2,800, which is 1 day before 2026-10-21, under the 30-day floor.",
+      "unknowns": "No older live rental was on the Buildium feed. The Zillow days-on-Zillow counter (11 hours) was not used."
+    },
+    {
+      "account_id": "0fad0711-a9d0-4468-ae59-2b8af5ee0acb",
+      "domain": "dwrealtygroup.com",
+      "name": "DW Realty Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://dwrealtygroup.com/for-rent/",
+      "category": "none",
+      "listing": null,
+      "evidence": "On 2026-10-21 https://dwrealtygroup.com/ and https://dwrealtygroup.com/for-rent/ return only Under Construction. dwrealtygroup.appfolio.com and dwrealtygroup.managebuilding.com are not this firm's accounts. Zillow for 5659 Indian Springs St, North Las Vegas, NV 89031, a rental on the indexed for-rent page, is a home-value page with no rental listing.",
+      "unknowns": "Search indexes still show an old For Rent page (5659 Indian Springs St, 4076 Eileen St, 2700 Camphor Tree Ln, and others). Those pages are not on the live site, so none of them was treated as a current listing."
+    },
+    {
+      "account_id": "0ffbe56a-752a-4b53-8819-4c3c2de45222",
+      "domain": "ruddymgt.com",
+      "name": "RUDDY",
+      "listing_model": "apartment-community",
+      "live_listings": 213,
+      "feed_url": "https://ruddymgt.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Apt 311 at The Soapstone",
+        "address_full": "5816 Georgia Avenue NW, Apt 311, Washington, DC 20011",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://ruddymgt.appfolio.com/listings/detail/e76beb48-1218-4dc0-8e73-e3c3703169a6",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The unit is on ruddymgt.appfolio.com, and the detail page calls the building The Soapstone. ruddyresidential.com markets that community and lists info@Ruddymgt.com."
+      },
+      "evidence": "ruddymgt.appfolio.com/listings on 2026-10-21 shows 213 residential unit listings in Washington, DC and Richmond, VA, including Apt 311 at 5816 Georgia Avenue NW ($3,250, 3 bd / 1 ba, available now), described as The Soapstone. ruddymgt.com brands itself RUDDY and covers multifamily management.",
+      "unknowns": "No list date is on the AppFolio cards, so individual units were not dated. ruddyresidential.com/availability rendered an empty result set in the page HTML."
+    },
+    {
+      "account_id": "109d2aee-9526-41cb-991b-52095a36dd6c",
+      "domain": "havenhurstrpm.com",
+      "name": "HAVENHURST REALTY & PROPERTY MANAGEMENT",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "",
+      "category": "no_days",
+      "listing": {
+        "name": "7904 Esterbrook Way",
+        "address_full": "7904 Esterbrook Way, Unit 201, Las Vegas, NV 89128",
+        "days": 28,
+        "days_signal": "mls_list_date",
+        "listed_date": "2026-09-23",
+        "source_url": "https://www.bhhsnv.com/rental/glv/2820145/7904-esterbrook-way-201-las-vegas-nv-89128",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "BHHS Nevada Properties lists MLS 2820145 as Active and says Listing Courtesy of Havenhurst Realty & Prop Mgmt, matching the contact-page name on havenhurstrpm.com."
+      },
+      "evidence": "BHHS shows 7904 Esterbrook Way #201, Las Vegas, NV 89128, as an active rental, list date 09/23/2026, $1,700, courtesy of Havenhurst Realty & Prop Mgmt. Zillow for that Las Vegas address has a latest Listed for rent row on 9/23/2026. 2026-10-21 minus 2026-09-23 is 28 days, under the 30-day floor. The firm's site has no rentals page.",
+      "unknowns": "Could not confirm the listing on havenhurstrpm.com itself (no public feed; AppFolio and Buildium subdomains are not theirs). The BHHS page also prints a pending-under-contract badge in a shared status list while the detail block says Active. No second attributable Havenhurst rental was found. The Zillow days-on-Zillow counter (27) was not used."
+    }
+  ]
+}
