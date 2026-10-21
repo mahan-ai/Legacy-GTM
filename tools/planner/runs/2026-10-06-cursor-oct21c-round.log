@@ -3,3 +3,79 @@
 [2026-10-21T18:55:59Z] b2: batch state initialised
 [2026-10-21T18:55:59Z] b3: batch state initialised
 [2026-10-21T18:55:59Z] b4: batch state initialised
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/round.py _prepare --state tools/planner/runs/2026-10-06-cursor-oct21c-round-state.json   [2026-10-21T18:56:07Z]
+[2026-10-21T18:56:07Z] launched the round prepare (pid 4264, attempt 1)
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py check --plan-today 2026-10-21 --out tools/planner/runs/2026-10-06-cursor-oct21c-preflight.json --linkedin   [2026-10-21T18:56:07Z]
+secrets: all 10 set
+python: 3.12.3
+time zone: Europe/London (zone data present)
+sheet: oauth helper (read probe ok)
+plan day 2026-10-21, Email: P 388 (Podcast 70, Mentorship 62, Sales 210, Content 46)
+plan day 2026-10-21, LinkedIn: P 12 (Podcast LinkedIn 4, Mentorship LinkedIn 4, Sales LinkedIn 4)
+linkedin engine: ENGINE_URL and ENGINE_FACADE_KEY set
+linkedin engine: 10 of 17 campaigns live; seats sending: filip-main, luka-main, mahan-main
+linkedin engine: dryRun is not readable from here (control:status has no facade route): the box or the laptop runs control:status for dryRun=false
+apify: concurrent runs limit 128
+exa: credits ok
+vendor health: 3 red flag(s)
+  RED FLAG Findymail: 514 refusals in the last 7d (402 refused ×514)
+  RED FLAG Prospeo: 55 calls and 0 finds in the last 24h
+  RED FLAG InboxKit: balance 1 credits is under the 429 floor (auto top-up off)
+  spend guard: ok (Apify $106.84 left this cycle)
+git push to main: ok
+check: OK
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.sweep_completed --apply   [2026-10-21T18:56:15Z]
+sweep  arrived 11869  passed 0  stopped 11869
+close  arrived 0  passed 0  stopped 0
+balanced
+run report: /workspace/tools/ingest/runs/2026-10-21-sweep-completed.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct21c --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-21T18:56:58Z]
+fresh ranked: 51-250 1, 11-50 2113; pre-checking 129
+fresh pool before this pick (uncapped): In-ICP 3927, never picked 2114 (51-250 1, 11-50 2113)
+batch_log: 82 rows (77 batches, 14 days) written to Batches!A1:Y83
+batch_log: Daily: 21 days; totals People contacted 2089, Emails sent 1985, Accounts used 1546, Accounts selected 1536, People found 10248, Contacted at searched accounts 1957, New conversations 10; reached to date 1124, In-ICP 3930, never picked 2117; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+account  arrived 129  passed 128  stopped 1  BALANCED
+identity  arrived 128  passed 127  stopped 1  BALANCED
+icp  arrived 127  passed 127  stopped 0  BALANCED
+-- account stopped, by reason --
+  account:no_domain  (1)  acct:215-management-inc.ueniweb.com
+-- identity stopped, by reason --
+  identity:unverified  (1)  acct:watsonrealestate.managebuilding.com
+[identity] names: {'keep': 125, 'write': 2, 'unverified': 1}; linkedin: {'none': 73, 'keep': 53, 'write': 2}
+[identity] name  linebackerproperties.com: 'Los Pinos Apartments' -> 'LinebackerProperties' (og_site_name)
+[identity] name  firmusmgmt.com: 'CHC Rentals' -> 'Firmus Management' (title)
+[identity] linkedin  getgim.com: none -> https://www.linkedin.com/company/gim-property-management
+[identity] linkedin  ftlpropertymanagement.com: none -> https://www.linkedin.com/company/ft-lauderdale-property-management
+[identity] icp: {} asked 0, not asked {'icp_status set': 127}; $0.0000 of $0.50
+[identity] /workspace/tools/finder/runs/2026-10-21-cursor-oct21c-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   128 accounts, 5 written: 2 company names, 2 company LinkedIn pages, 1 binned (icp_status Unreachable), 0 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                123  identity:nothing_to_write
+             linkedin        1c41002f-6519-436d-9d24-a21debbb6ef6 - -> https://www.linkedin.com/company/gim-property-management
+             name            1c4bb442-371c-4892-a248-9d5b51e2d4f2 Los Pinos Apartments -> LinebackerProperties
+             linkedin        1f4d9039-f188-4632-86f2-536239ce4541 - -> https://www.linkedin.com/company/ft-lauderdale-property-management
+             name            21a400bf-5aa8-4824-a53e-52fb286913c1 CHC Rentals -> Firmus Management
+             binned          21c55dfa-d04f-49a4-b78f-755953fbd7fa icp_status In ICP -> Unreachable
+
+run report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21c-precheck.json
+ledger: balanced — 128 accounts in, 123 stopped with a reason
+passing pre-check: 51-250 0, 11-50 127
+b1: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct21c-b1-cohort.txt
+b2: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct21c-b2-cohort.txt
+b3: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct21c-b3-cohort.txt
+b4: 25 accounts (0 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct21c-b4-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct21c-find.txt
+pool after this pick: In-ICP 3927, never picked 2014 (51-250 1, 11-50 2013) -> tools/planner/runs/2026-10-21-cursor-oct21c-pool.json
+git: pick files committed and pushed to main (10 files)
+batch_log: 82 rows (77 batches, 14 days) written to Batches!A1:Y83
+batch_log: Daily: 21 days; totals People contacted 2089, Emails sent 1985, Accounts used 1646, Accounts selected 1536, People found 10248, Contacted at searched accounts 1957, New conversations 10; reached to date 1124, In-ICP 3927, never picked 2014; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+[exit 0]
