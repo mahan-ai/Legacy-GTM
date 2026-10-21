@@ -116,3 +116,30 @@ queue  arrived 5  passed 5  stopped 0  BALANCED
 [plan lock: waited 2s]   [2026-10-21T11:23:04Z]
 
 $ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21a-b2-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21a-b2-r1 --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b2-listings-facts.json   [2026-10-21T11:23:04Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 8  stopped 17  BALANCED
+fill  arrived 16  passed 8  stopped 8  BALANCED
+route  arrived 8  passed 8  stopped 0  BALANCED
+research  arrived 3  passed 0  stopped 3  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (15)  03767dc6-4637-49c0-a874-d52e5b85f042, 0387ed82-bd39-458f-8a88-2529609cc428, 04014932-9070-4c25-b489-fd88c5243974, 041c93f8-ad4d-4989-8436-b0101be3dab1, 04413b7d-b6e6-4ae6-bb4e-7c2bef1f661a
+  accounts:not_available  (2)  054b2e65-19df-4752-966d-4d8b21a4361d, 05680d8c-fa70-4860-a26e-34f74205a95a
+-- fill stopped, by reason --
+  fill:lookup_failed  (6)  f9d37b4f-a63b-423b-9536-cdf94104be67, 5c78a361-3225-4ea0-a3d1-ca8f086cf8fd, ef8b27cc-b4db-4207-ade3-d12f717bdf13, 63a4ce9e-2494-4387-a47d-465223a8da77, 9e8eb73c-34b3-4608-93f5-a8155366cf61
+  fill:level_taken  (2)  be3a8074-ce68-4c6d-b294-88454f0383a7, e8a9174a-9493-4c97-a078-b7f127c135f0
+-- research stopped, by reason --
+  research:hook_pending  (3)  0a3c5786-14dd-4bd2-9359-f75ba0e63071, 697303c5-93bd-4ef9-9bb8-4f9db769a298, a1615e0b-62e0-4f2f-a1c0-8d50329c0287
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct21a-b2-r1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct21a-b2-r1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct21a-b2-r1-presence-needed.json (9 to read)
+picks by channel: Email 8, LinkedIn 0
+accounts by size: 11-50 8
+applied: False
+attio writes skipped: 0
+[exit 0]

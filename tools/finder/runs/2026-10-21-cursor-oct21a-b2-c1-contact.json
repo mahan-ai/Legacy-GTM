@@ -1,0 +1,958 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21a-b2-c1-contact",
+ "label": "cursor-oct21a-b2-c1-contact",
+ "started": "2026-10-21T11:20:52Z",
+ "ended": "2026-10-21T11:23:02Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 13,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "63a4ce9e-2494-4387-a47d-465223a8da77",
+     "reason": "contact:short_last_name",
+     "detail": "last name 'B': no vendor can match it; not looked up, stamped so the slot is refilled"
+    },
+    {
+     "id": "9e8eb73c-34b3-4608-93f5-a8155366cf61",
+     "reason": "contact:short_last_name",
+     "detail": "last name 'W': no vendor can match it; not looked up, stamped so the slot is refilled"
+    }
+   ],
+   "flags": [
+    {
+     "id": "2703a390-e5a0-4812-8ea7-29852c1e412d",
+     "reason": "contact:pending_on_file",
+     "detail": "nelson@alvarengahomes.com (Unknown)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.633
+  },
+  {
+   "name": "convention",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "7bd0a345-4664-409c-ab78-59247572bc81",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "e719eea1-6648-476b-acd7-41d3b04a5884",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "ef8b27cc-b4db-4207-ade3-d12f717bdf13",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "f9d37b4f-a63b-423b-9536-cdf94104be67",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "1975c659-e51d-4c25-ae5a-b67763dc9d8c",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "0a3c5786-14dd-4bd2-9359-f75ba0e63071",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "53433514-56cf-4e23-bd3c-7de5ed4e50c5",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "697303c5-93bd-4ef9-9bb8-4f9db769a298",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "e187397d-b3c5-41fb-b63b-bb6260d62a0e",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "5c78a361-3225-4ea0-a3d1-ca8f086cf8fd",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 10,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "7bd0a345-4664-409c-ab78-59247572bc81",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "e719eea1-6648-476b-acd7-41d3b04a5884",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "ef8b27cc-b4db-4207-ade3-d12f717bdf13",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "53433514-56cf-4e23-bd3c-7de5ed4e50c5",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "5c78a361-3225-4ea0-a3d1-ca8f086cf8fd",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 51.905
+  },
+  {
+   "name": "verify",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "f9d37b4f-a63b-423b-9536-cdf94104be67",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 8.005
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 11,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "7bd0a345-4664-409c-ab78-59247572bc81",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "e719eea1-6648-476b-acd7-41d3b04a5884",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "ef8b27cc-b4db-4207-ade3-d12f717bdf13",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "f9d37b4f-a63b-423b-9536-cdf94104be67",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid"
+    },
+    {
+     "id": "53433514-56cf-4e23-bd3c-7de5ed4e50c5",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "5c78a361-3225-4ea0-a3d1-ca8f086cf8fd",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 4.255
+  },
+  {
+   "name": "write",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.064
+  },
+  {
+   "name": "queue",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.52
+  }
+ ],
+ "cost": {
+  "total_usd": 0.1385,
+  "by_kind": {
+   "catch_all_probe": 0.05,
+   "verify": 0.0021,
+   "findymail_find": 0.0664,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.02
+  },
+  "found": 4,
+  "usd_per_found": 0.0346
+ },
+ "timings": {
+  "total_seconds": 94.382,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 15.633,
+   "convention": 0.0,
+   "finders": 51.905,
+   "verify": 8.005,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 4.255,
+   "write": 7.064,
+   "queue": 7.52
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct21a-b2-f1-contact.json",
+  "today": "2026-10-21",
+  "rows": [
+   {
+    "record_id": "2703a390-e5a0-4812-8ea7-29852c1e412d",
+    "account_id": "04efa237-30c3-485b-bab1-c35f47d62e7b",
+    "domain": "alvarengahomes.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "nelson@alvarengahomes.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.008,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "63a4ce9e-2494-4387-a47d-465223a8da77",
+    "account_id": "03de40c3-2716-4846-b080-288fafd8cccc",
+    "domain": "rpm-alliances.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:short_last_name",
+    "detail": "last name 'B': no vendor can match it; not looked up, stamped so the slot is refilled",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "7bd0a345-4664-409c-ab78-59247572bc81",
+    "account_id": "054b2e65-19df-4752-966d-4d8b21a4361d",
+    "domain": "sterlingpropertiesandmanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "e719eea1-6648-476b-acd7-41d3b04a5884",
+    "account_id": "04673974-e5f6-4dab-8b12-6f0896f6ed3d",
+    "domain": "primeramanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "ef8b27cc-b4db-4207-ade3-d12f717bdf13",
+    "account_id": "03c7ace9-2d95-437d-a62d-591881d9cc65",
+    "domain": "augustrealestate.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "f9d37b4f-a63b-423b-9536-cdf94104be67",
+    "account_id": "0397c38b-d926-40ba-8e36-2998cff39d68",
+    "domain": "urbandwellproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid",
+    "email": "wendy@urbandwellproperties.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.028,
+    "writes": {
+     "contact_checked_at": "2026-10-21",
+     "email_verification": "Invalid"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "1975c659-e51d-4c25-ae5a-b67763dc9d8c",
+    "account_id": "03c7ace9-2d95-437d-a62d-591881d9cc65",
+    "domain": "augustrealestate.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "hannah@augustrealestate.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "hannah@augustrealestate.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "0a3c5786-14dd-4bd2-9359-f75ba0e63071",
+    "account_id": "04333d6c-a6e8-46f8-bf9a-00935f75c1e7",
+    "domain": "domahomemanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "josh@domahomemanagement.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "josh@domahomemanagement.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "53433514-56cf-4e23-bd3c-7de5ed4e50c5",
+    "account_id": "05680d8c-fa70-4860-a26e-34f74205a95a",
+    "domain": "4040enterprise.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "697303c5-93bd-4ef9-9bb8-4f9db769a298",
+    "account_id": "04377b88-f214-4883-a4be-6924fad67d99",
+    "domain": "stintinomanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "fabio@stintinomanagement.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0246,
+    "writes": {
+     "email_addresses": [
+      "fabio@stintinomanagement.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "e187397d-b3c5-41fb-b63b-bb6260d62a0e",
+    "account_id": "03c7ace9-2d95-437d-a62d-591881d9cc65",
+    "domain": "augustrealestate.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "molly@augustrealestate.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "molly@augustrealestate.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "5c78a361-3225-4ea0-a3d1-ca8f086cf8fd",
+    "account_id": "03c14ec8-de93-40fd-806d-38057c126f68",
+    "domain": "nearurbanliving.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4091652"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "9e8eb73c-34b3-4608-93f5-a8155366cf61",
+    "account_id": "04377b88-f214-4883-a4be-6924fad67d99",
+    "domain": "stintinomanagement.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4091651"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:short_last_name",
+    "detail": "last name 'W': no vendor can match it; not looked up, stamped so the slot is refilled",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-21"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 5,
+   "found_catch_all": 0,
+   "not_found": 7,
+   "invalid": 1,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "63a4ce9e-2494-4387-a47d-465223a8da77",
+   "7bd0a345-4664-409c-ab78-59247572bc81",
+   "e719eea1-6648-476b-acd7-41d3b04a5884",
+   "ef8b27cc-b4db-4207-ade3-d12f717bdf13",
+   "f9d37b4f-a63b-423b-9536-cdf94104be67",
+   "53433514-56cf-4e23-bd3c-7de5ed4e50c5",
+   "5c78a361-3225-4ea0-a3d1-ca8f086cf8fd",
+   "9e8eb73c-34b3-4608-93f5-a8155366cf61"
+  ],
+  "rechecked": {
+   "picks": 1,
+   "still_sendable": 1,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 1,
+   "used": 1,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 1.3,
+   "spent_usd": 0.1385,
+   "by_kind": {
+    "catch_all_probe": 0.05,
+    "verify": 0.0021,
+    "findymail_find": 0.0664,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.02
+   }
+  },
+  "catch_all": {
+   "alvarengahomes.com": "No",
+   "sterlingpropertiesandmanagement.com": "No",
+   "primeramanagement.com": "No",
+   "augustrealestate.com": "No",
+   "urbandwellproperties.com": "No",
+   "domahomemanagement.com": "No",
+   "4040enterprise.com": "No",
+   "stintinomanagement.com": "No",
+   "nearurbanliving.com": "No"
+  },
+  "catch_all_control": {
+   "alvarengahomes.com": {
+    "addresses": [
+     "lifusexxtnih@alvarengahomes.com",
+     "pusxywbjsdln@alvarengahomes.com",
+     "rhqkcitzeaca@alvarengahomes.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "sterlingpropertiesandmanagement.com": {
+    "addresses": [
+     "tbnbasqxlvqs@sterlingpropertiesandmanagement.com",
+     "cmfhrwvphhdq@sterlingpropertiesandmanagement.com",
+     "ozcfsybvhaeb@sterlingpropertiesandmanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "primeramanagement.com": {
+    "addresses": [
+     "vsjpxtkqkiog@primeramanagement.com",
+     "bcxlybrrslkj@primeramanagement.com",
+     "dihuraelmicc@primeramanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "augustrealestate.com": {
+    "addresses": [
+     "ascsmcqkjmep@augustrealestate.com",
+     "uieavcnuhwxj@augustrealestate.com",
+     "bazugxxbyxgi@augustrealestate.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "urbandwellproperties.com": {
+    "addresses": [
+     "rsybsecnradl@urbandwellproperties.com",
+     "mddxdviwrxmm@urbandwellproperties.com",
+     "bsybfmnddvtz@urbandwellproperties.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "domahomemanagement.com": {
+    "addresses": [
+     "gzlmahvmdmrz@domahomemanagement.com",
+     "fhbselrwkdei@domahomemanagement.com",
+     "oprkyopyjskz@domahomemanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "4040enterprise.com": {
+    "addresses": [
+     "vhuzocpubjle@4040enterprise.com",
+     "zzieipjkenvq@4040enterprise.com",
+     "mvaptylycxqh@4040enterprise.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "stintinomanagement.com": {
+    "addresses": [
+     "qoyfblfihuwr@stintinomanagement.com",
+     "dzokokbbphzp@stintinomanagement.com",
+     "krfybkafjnby@stintinomanagement.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "nearurbanliving.com": {
+    "addresses": [
+     "atisegufszzg@nearurbanliving.com",
+     "vnbldargwmji@nearurbanliving.com",
+     "gsqfgbictyia@nearurbanliving.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [
+   {
+    "domain": "alvarengahomes.com",
+    "record_id": "04efa237-30c3-485b-bab1-c35f47d62e7b",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "augustrealestate.com",
+    "record_id": "03c7ace9-2d95-437d-a62d-591881d9cc65",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "stintinomanagement.com",
+    "record_id": "04377b88-f214-4883-a4be-6924fad67d99",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "alvarengahomes.com": "first",
+   "augustrealestate.com": "first",
+   "stintinomanagement.com": "first"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 found": 4,
+    "200 not_found": 6
+   },
+   "prospeo": {
+    "400 not_found": 6
+   },
+   "anymailfinder": {
+    "200 found": 1,
+    "200 not_found": 5
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}
