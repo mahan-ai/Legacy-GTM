@@ -1,0 +1,244 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-b1-find-wlpropertymanagementsandiego-com",
+ "label": "cursor-oct21b-b1-find-wlpropertymanagementsandiego-com",
+ "started": "2026-10-21T17:24:42Z",
+ "ended": "2026-10-21T17:25:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.22
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:wlpropertymanagementsandiego.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:wlpropertymanagementsandiego.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 1.324
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:wlpropertymanagementsandiego.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 18.331
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.01
+  },
+  {
+   "name": "label",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "web:wlpropertymanagementsandiego.com:mike-jones",
+     "reason": "label:not_target",
+     "detail": "Agent"
+    },
+    {
+     "id": "web:wlpropertymanagementsandiego.com:lindsay-gerhardt",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.014,
+  "llm_usd": 0.000342,
+  "total_usd": 0.0143,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0143,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 19.888,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.22,
+   "linkedin": 1.324,
+   "website": 18.331,
+   "extract": 0.01,
+   "label": 0.003,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b1-find-wlpropertymanagementsandiego-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-b1-find-wlpropertymanagementsandiego-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-21",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0143,
+   "by_kind": {
+    "exa_company": 0.007,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "wlpropertymanagementsandiego.com",
+    "record_id": "0aba5232-2d5e-497a-98f2-e9522c0b8345",
+    "identity": {
+     "attio_name": "Whole Life Property Management San Diego",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": null,
+     "linkedin_source": null,
+     "linkedin_action": "none",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.wlpropertymanagementsandiego.com/team"
+    ],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "none": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": null,
+   "entries": 0
+  }
+ }
+}
