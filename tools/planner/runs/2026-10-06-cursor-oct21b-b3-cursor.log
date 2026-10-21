@@ -282,3 +282,7 @@ batch cursor-oct21b-b3 | stage hooks-write: done | next stage: hooks-judge
 contact: 1 rounds, $0.23 of $2.00, 11 found
 TASK write: 1 prompt file(s)
   tools/research/runs/2026-10-21-cursor-oct21b-b3-hooks/prompts/write-01.md
+batch_log: 78 rows (73 batches, 14 days) written to Batches!A1:Y79
+batch_log: Daily: 21 days; totals People contacted 2050, Emails sent 1951, Accounts used 1546, Accounts selected 1436, People found 10158, Contacted at searched accounts 1918, New conversations 9; reached to date 1087, In-ICP 3930, never picked 2117; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run hooks-judge   [2026-10-21T18:26:39Z]
