@@ -1,0 +1,169 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-21-cursor-oct21c-b1-review",
+ "label": "cursor-oct21c-b1-review",
+ "started": "2026-10-21T20:13:53Z",
+ "ended": "2026-10-21T20:14:06Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 14,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "5c995726-cdc1-4272-8d3c-f49d0a8585a4",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-filip-no-note"
+    },
+    {
+     "id": "09401c17-5b72-4b28-ace9-b9341d20a9ee",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-mahan-no-note"
+    },
+    {
+     "id": "adee2209-0579-4d7f-908b-4cb419154879",
+     "reason": "review:not_email",
+     "detail": "li-podcast-l4-mahan-no-note"
+    },
+    {
+     "id": "9858ec01-3e9e-4b22-b53a-780797375ba3",
+     "reason": "review:not_email",
+     "detail": "li-sales-l4-filip-no-note"
+    },
+    {
+     "id": "9108fd7c-c8f7-4c60-a84a-5d1eacddb930",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "ba92538e-7363-40cd-b6c7-c6e1e6833a5c",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "5eea7cc8-e2f0-46c6-97de-3ea74a83cc9e",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    }
+   ],
+   "flags": [],
+   "seconds": 13.44
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 13.44,
+  "by_stage": {
+   "review": 13.44
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 14,
+   "rendered": 7,
+   "written": 7,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_email": 4,
+    "review:not_personalized": 3
+   },
+   "renders": [
+    {
+     "record_id": "01ccd54e-ec13-44bc-b3e6-8b1bb9813360",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "4131 Chelsea Manor Circle",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 4131 Chelsea Manor Circle\n\nHi Ben,\n\n4131 Chelsea Manor Circle has been up in Aurora since early September. Rent went from $3,300 to $2,990.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 4131 Chelsea Manor Circle\n\nHi Ben,\n\n4131 Chelsea Manor Circle has been up in Aurora since early September. Rent went from $3,300 to $2,990.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "206e7c93-7e7f-4b05-976a-2b5967f364d2",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Anthony, i was googling north atlanta property managers and a PRWeb release came up on you coming out of cruise line finance to open a local office, wanting measurable returns over cosmetic pitches. Would love to talk about that jump on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Anthony, i was googling north atlanta property managers and a PRWeb release came up on you coming out of cruise line finance to open a local office, wanting measurable returns over cosmetic pitches. Would love to talk about that jump on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "6cac4058-c400-4c74-b260-40ee9baa290a",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Theron, i was on chatgpt asking for property managers who came out of construction and a team page came up where you ran your own construction company before taking the rental desk. That's the kind of call i'd love to learn from.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Theron, i was on chatgpt asking for property managers who came out of construction and a team page came up where you ran your own construction company before taking the rental desk. That's the kind of call i'd love to learn from.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "cfebe8bb-5980-45c5-afd2-e8b83eb09491",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1423 Graves Ave #170",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 1423 Graves Ave #170\n\nHi Tim,\n\nFrom $2,575 in mid September, 1423 Graves Ave #170 is now at $2,475.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 1423 Graves Ave #170\n\nHi Tim,\n\nFrom $2,575 in mid September, 1423 Graves Ave #170 is now at $2,475.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "43d5a249-6de0-44ea-a89d-58fe8aa802dd",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "6601 Broadway Unit D7",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 6601 Broadway Unit D7\n\nHi Jasmine,\n\n6601 Broadway Unit D7 is up for rent over in West New York.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 6601 Broadway Unit D7\n\nHi Jasmine,\n\n6601 Broadway Unit D7 is up for rent over in West New York.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "4e7eec3c-3440-4f69-896a-c4495943937a",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "6601 Broadway Unit D7",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: 6601 Broadway Unit D7\n\nHi Tyler,\n\nSince the start of September, 6601 Broadway Unit D7 has come down from $2,550 to $2,450.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 6601 Broadway Unit D7\n\nHi Tyler,\n\nSince the start of September, 6601 Broadway Unit D7 has come down from $2,550 to $2,450.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "1725c1ea-6dac-4843-a0c1-1bbefc6c93ae",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1730 W Emelita Ave",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-23"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: 1730 W Emelita Ave\n\nHi Chance,\n\n1730 W Emelita Ave's rent is $1,395, down from $1,495 in late August.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 1730 W Emelita Ave\n\nHi Chance,\n\n1730 W Emelita Ave's rent is $1,395, down from $1,495 in late August.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

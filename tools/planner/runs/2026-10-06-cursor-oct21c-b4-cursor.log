@@ -406,3 +406,37 @@ batch_log: 82 rows (77 batches, 14 days) written to Batches!A1:Y83
 batch_log: Daily: 21 days; totals People contacted 2089, Emails sent 1985, Accounts used 1646, Accounts selected 1536, People found 10248, Contacted at searched accounts 1957, New conversations 10; reached to date 1124, In-ICP 3927, never picked 2014; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run finish   [2026-10-21T20:13:43Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T20:13:51Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b4-hooks/responses/judge-01.json --run 2026-10-21-cursor-oct21c-b4-hooks   [2026-10-21T20:13:51Z]
+judge  arrived 4  passed 4  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b4-openers/responses/openers-01.json --run 2026-10-21-cursor-oct21c-b4-openers   [2026-10-21T20:13:52Z]
+run 2026-10-21-cursor-oct21c-b4-openers
+openers /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b4-openers-openers.json  (5 passed)
+openers  arrived 13  passed 5  stopped 8  BALANCED
+-- openers stopped, by reason --
+  openers:not_sales  (4)  264b33cd-b431-4371-ba64-ce49d20a9cdc, d74c8992-ee8d-4638-906e-7a967e8439f4, 65af64b8-e6d4-4612-9657-11b9c504273c, 9fc467d1-26f7-4ec3-a5b0-129432efb419
+  openers:held  (4)  5915aeb7-dd9f-4607-b065-93dc7d16da51, 64e96ff0-6a23-4460-a9b3-ea09826ef156, cb718b1b-1189-4c13-ac5d-43c0f36fea41, 9ed85b52-82da-4aea-96a2-f5a4a562903e
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b4-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-21-cursor-oct21c-b4-openers --apply   [2026-10-21T20:13:52Z]
+run 2026-10-21-cursor-oct21c-b4-openers
+  8d06956f-aa42-4854-9018-4590e59fe49a  hook_status=draft  outreach_hook='The asking rent for 232 Epps Bridge Rd #4A is $1,375.'
+  9b12146e-efb3-48c7-89ea-b674ba7a1d16  hook_status=draft  outreach_hook="Warren's 13 Mill St #6 went on the market for rent in late September."
+  d4af2dab-2f6b-4260-b07a-cda9a081cdaa  hook_status=draft  outreach_hook='2084 Manhattan Pkwy has been up for rent in Decatur since late August.'
+  857f26c7-5393-40b9-9940-843d9949ff03  hook_status=draft  outreach_hook='3311 Etheredge Dr is up for rent over in Austin.'
+  b9d23ea4-39e2-4312-add0-aadce0d3a365  hook_status=draft  outreach_hook='66 W 13th St #6 was listed for rent on September 27.'
+stamp  arrived 5  passed 5  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b4-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-21-cursor-oct21c-b4-hooks --apply   [2026-10-21T20:13:55Z]
+stamp  arrived 4  passed 4  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct21c-b4-final-routing.json --label cursor-oct21c-b4-review --apply   [2026-10-21T20:13:57Z]

@@ -384,3 +384,26 @@ report /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b1-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-21-cursor-oct21c-b1-openers --apply   [2026-10-21T20:13:48Z]
+run 2026-10-21-cursor-oct21c-b1-openers
+  01ccd54e-ec13-44bc-b3e6-8b1bb9813360  hook_status=draft  outreach_hook='4131 Chelsea Manor Circle has been up in Aurora since early September. Rent went from $3,300 to $2,990.'
+  cfebe8bb-5980-45c5-afd2-e8b83eb09491  hook_status=draft  outreach_hook='From $2,575 in mid September, 1423 Graves Ave #170 is now at $2,475.'
+  43d5a249-6de0-44ea-a89d-58fe8aa802dd  hook_status=draft  outreach_hook='6601 Broadway Unit D7 is up for rent over in West New York.'
+  4e7eec3c-3440-4f69-896a-c4495943937a  hook_status=draft  outreach_hook='Since the start of September, 6601 Broadway Unit D7 has come down from $2,550 to $2,450.'
+  1725c1ea-6dac-4843-a0c1-1bbefc6c93ae  hook_status=draft  outreach_hook="1730 W Emelita Ave's rent is $1,395, down from $1,495 in late August."
+stamp  arrived 5  passed 5  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b1-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-21-cursor-oct21c-b1-hooks --apply   [2026-10-21T20:13:51Z]
+stamp  arrived 3  passed 3  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct21c-b1-final-routing.json --label cursor-oct21c-b1-review --apply   [2026-10-21T20:13:52Z]
+REVIEW   14 picks, 7 personalized rendered, 7 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft
+              4  review:not_email
+              3  review:not_personalized
+
+run report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21c-b1-review.json
+[exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/linkedin_approve_queue.py 2026-10-06 cursor-oct21c-b1 --apply   [2026-10-21T20:14:06Z]

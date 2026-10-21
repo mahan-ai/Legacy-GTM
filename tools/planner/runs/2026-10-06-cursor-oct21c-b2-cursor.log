@@ -375,3 +375,569 @@ report /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b2-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-21-cursor-oct21c-b2-openers --apply   [2026-10-21T20:13:46Z]
+run 2026-10-21-cursor-oct21c-b2-openers
+  d5f91015-66ab-44b2-9022-8c903f021e37  hook_status=draft  outreach_hook='40 Cochituate Road is up for rent over in Framingham.'
+  eadf13da-606f-4095-92c6-b807f1780f96  hook_status=draft  outreach_hook='Late August is when 1168 W 24th St was listed for rent in Los Angeles.'
+  aa2548f6-284d-44b7-abd5-90fe79ab17d6  hook_status=draft  outreach_hook='1168 W 24th St in Los Angeles is available now.'
+  e83f27dd-afbb-4749-a8a8-31e1c3a6b7a4  hook_status=draft  outreach_hook='5783 Queenstown Way has been up for rent in Las Vegas since early September.'
+  518696ce-5ef2-40b4-97c6-b0f5a308d3d5  hook_status=draft  outreach_hook='12448 E Kansas Pl went up for rent in Aurora in late August.'
+  552335d3-1c66-49b8-9047-9341c889cdc9  hook_status=draft  outreach_hook='Since late August, 12448 E Kansas Pl has been listed for rent in Aurora.'
+stamp  arrived 6  passed 6  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b2-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-21-cursor-oct21c-b2-hooks --apply   [2026-10-21T20:13:51Z]
+stamp  arrived 4  passed 4  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct21c-b2-final-routing.json --label cursor-oct21c-b2-review --apply   [2026-10-21T20:13:53Z]
+batch_log: 82 rows (77 batches, 14 days) written to Batches!A1:Y83
+batch_log: Daily: 21 days; totals People contacted 2089, Emails sent 1985, Accounts used 1646, Accounts selected 1536, People found 10248, Contacted at searched accounts 1957, New conversations 10; reached to date 1124, In-ICP 3927, never picked 2014; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+REVIEW   13 picks, 10 personalized rendered, 10 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft
+              3  review:not_personalized
+
+run report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21c-b2-review.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner.batch_index --batch cursor-oct21c-b2 --plan-date 2026-10-06 --today 2026-10-21 --append   [2026-10-21T20:14:08Z]
+{
+  "batch": "cursor-oct21c-b2",
+  "plan_date": "2026-10-06",
+  "run_date": "2026-10-21",
+  "accounts": [
+    {
+      "record_id": "196c22eb-0098-4e26-9d16-6428c72f28f6",
+      "name": "Onyx Property Management",
+      "domain": "onyxpropertymanager.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1984b1d5-2ec6-47b1-846b-8e8ff871cc99",
+      "name": "Foursquare Property Management",
+      "domain": "foursquarenc.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "19a895c3-9c36-45c5-a05c-a938f5995cd9",
+      "name": "Mission Center Properties | Best Property Management Company in San Diego",
+      "domain": "missioncenterproperties.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 0,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "19d8827c-92f9-444b-8ef8-06d49e1575c1",
+      "name": "McGarr & Associates, Inc",
+      "domain": "mcgarr.net",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "19f165c6-6b6d-4bc7-9d9c-fe93ab6f1925",
+      "name": "Infante Property Management, LLC - Worcester",
+      "domain": "infanteproperty.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L2",
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1a38a431-858b-4d90-a6d1-1ef679102dc7",
+      "name": "SGI Property Management",
+      "domain": "phoenixpropertymanagement.biz",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 4,
+      "levels_with_candidates": [
+        "L1",
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+      "name": "FL Rentals dba 8z Rentals - Denver",
+      "domain": "8zrentals.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 3,
+      "levels_with_candidates": [
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1addca7d-9dd5-4add-a9b8-4b26f233a64d",
+      "name": "Sin City Real Estate and Management LLC",
+      "domain": "lasvegas-rentals.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1ae6216e-cb47-46c4-be94-dc6193365fc3",
+      "name": "Oceana Property Management",
+      "domain": "oceanapm.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1ae9e64b-1731-436b-97ea-3b9bfd54ad49",
+      "name": "PMI of Rhode Island - Associations",
+      "domain": "pmirhodeisland.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 0,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1b13637b-ae45-4b03-86d5-eb2eeae2db42",
+      "name": "Monte Davis Property Management Service",
+      "domain": "montedavispm.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 0,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    },
+    {
+      "record_id": "1b5f37dc-686c-4744-95d3-df2fe72b848f",
+      "name": "Strategic Growth Real Estate",
+      "domain": "strategicgrowthre.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L1",
+        "L4"
+      ],
+      "people_found_at": "2026-10-21"
+    }
+  ],
+  "account_sizes": {
+    "11-50": 12
+  },
+  "finder": {
+    "searched_accounts": 25,
+    "people_found": 23,
+    "people_per_searched_account": 0.92,
+    "spend_usd": 0.5124
+  },
+  "banked": null,
+  "listing_groups": {
+    "with_days": 4,
+    "no_days": 2,
+    "none": 3,
+    "not_researched": 3
+  },
+  "picks": {
+    "total": 13,
+    "by": {
+      "content": {
+        "L4": 2,
+        "L1": 1
+      },
+      "podcast": {
+        "L4": 2
+      },
+      "sales": {
+        "L2": 1,
+        "L4": 3,
+        "L1": 1,
+        "L3": 1
+      },
+      "mentorship": {
+        "L4": 2
+      }
+    },
+    "by_channel": {
+      "Email": 13,
+      "LinkedIn": 0
+    },
+    "with_email": 13
+  },
+  "share_check": {
+    "groups": [
+      {
+        "persona": "C-suite",
+        "size": 9,
+        "rows": [
+          {
+            "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+            "status": "Live",
+            "share": 50.0,
+            "quota": 4,
+            "assigned": 4
+          },
+          {
+            "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+            "status": "Live",
+            "share": 20.0,
+            "quota": 2,
+            "assigned": 2
+          },
+          {
+            "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+            "status": "Live",
+            "share": 20.0,
+            "quota": 2,
+            "assigned": 2
+          },
+          {
+            "row": "content/Leasing/L4/C-suite/11-250/advice",
+            "status": "Live",
+            "share": 10.0,
+            "quota": 1,
+            "assigned": 1
+          }
+        ]
+      },
+      {
+        "persona": "Head of leasing",
+        "size": 1,
+        "rows": [
+          {
+            "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+            "status": "Live",
+            "share": 90.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "podcast/Leasing/L3/Head/11-250/guest-invite",
+            "status": "Live",
+            "share": 10.0,
+            "quota": 0,
+            "assigned": 0
+          }
+        ]
+      },
+      {
+        "persona": "Leasing manager",
+        "size": 1,
+        "rows": [
+          {
+            "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+            "status": "Live",
+            "share": 70.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "content/Leasing/L2/Manager/11-250/advice",
+            "status": "Live",
+            "share": 30.0,
+            "quota": 0,
+            "assigned": 0
+          }
+        ]
+      },
+      {
+        "persona": "Leasing agent",
+        "size": 2,
+        "rows": [
+          {
+            "row": "sales/Leasing/L1/Agent/11-250/intro",
+            "status": "Live",
+            "share": 70.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "content/Leasing/L1/Agent/11-250/advice",
+            "status": "Live",
+            "share": 30.0,
+            "quota": 1,
+            "assigned": 1
+          }
+        ]
+      }
+    ],
+    "walk": {
+      "facts": true,
+      "fell_back": 1,
+      "no_row_fits": 0,
+      "facts_pending": 0,
+      "landed": [
+        {
+          "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "status": "Live",
+          "count": 3
+        },
+        {
+          "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "row": "content/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "status": "Live",
+          "count": 2
+        },
+        {
+          "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 2
+        },
+        {
+          "head": "content/Leasing/L4/C-suite/11-250/advice",
+          "row": "content/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L3/Head/11-250/slow-listing",
+          "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L2/Manager/11-250/slow-listing",
+          "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L1/Agent/11-250/intro",
+          "row": "sales/Leasing/L1/Agent/11-250/intro",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "content/Leasing/L1/Agent/11-250/advice",
+          "row": "content/Leasing/L1/Agent/11-250/advice",
+          "status": "Live",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "contact": {
+    "rounds": 2,
+    "emails_found": 13,
+    "emails_failed": 8,
+    "vendor_errors": 0,
+    "spend_usd": 0.3999
+  },
+  "research": {
+    "openers": {
+      "prompts": 1,
+      "passed": 6,
+      "stopped": 7
+    },
+    "hooks": {
+      "people_by_status": {
+        "stamped": 4
+      },
+      "exa_usd": 0.056
+    }
+  },
+  "review": {
+    "rendered": 10,
+    "changed_last_render": 10,
+    "by_reason": {
+      "review:not_personalized": 3
+    }
+  },
+  "spend_usd": {
+    "finder": 0.5124,
+    "contact": 0.3999,
+    "hooks_exa": 0.056,
+    "total": 0.9683
+  },
+  "minutes_by_step": {
+    "find": 3.35,
+    "bank": null,
+    "listings": 20.7,
+    "contact": 2.93,
+    "openers": 30.25,
+    "hooks": null,
+    "review": 0.25
+  },
+  "run_files": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21c-b2-listings-facts.json",
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21c-b2-listings2-facts.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-c1-contact.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-c2-contact.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-8zrentals-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-amgrealtyllc-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-attardpropertymanagement-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-bpmlandlord-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-brichausgroup-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-carolinaunitedrealty-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-connectallpm-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-foursquarenc-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-infanteproperty-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-lasvegas-rentals-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-mcgarr-net.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-missioncenterproperties-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-montedavispm-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-mooremanagementinc-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-mypadrealty-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-oceanapm-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-onyxpropertymanager-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-pcsmgt-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-phoenixpropertymanagement-biz.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-pmirhodeisland-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-portolaonmcdowell-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-stoneroseresidential-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-strategicgrowthre-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-sulphuradventures-com.json",
+    "tools/finder/runs/2026-10-21-cursor-oct21c-b2-find-tampapropertymanagement-co.json",
+    "tools/ingest/runs/2026-10-21-cursor-oct21c-b2-review.json",
+    "tools/planner/runs/2026-10-06-cursor-oct21c-b2-final-plan.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b2-hooks/state.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b2-listings-all-facts.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b2-listings-facts.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b2-listings-listings-ingest.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b2-listings-listings-prepare.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b2-listings2-facts.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b2-listings2-listings-ingest.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b2-listings2-listings-prepare.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b2-openers-openers-ingest.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b2-openers-openers-prepare.json",
+    "tools/research/runs/2026-10-21-cursor-oct21c-b2-openers-openers-stamp.json"
+  ]
+}
+appended to context/history/batch-index.jsonl
+[exit 0]
