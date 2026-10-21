@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-21T10:43:45Z",
- "updated": "2026-10-21T11:44:40Z",
+ "updated": "2026-10-21T11:44:50Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct21a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct21a-b2-cursor-state.json",
@@ -97,7 +97,8 @@
   "tools/research/runs/2026-10-21-cursor-oct21a-b3-listings2/prompts/listings-01.md": 1,
   "tools/research/runs/2026-10-21-cursor-oct21a-b1-openers/prompts/openers-01.md": 1,
   "tools/research/runs/2026-10-21-cursor-oct21a-b2-openers/prompts/openers-01.md": 1,
-  "tools/research/runs/2026-10-21-cursor-oct21a-b4-openers/prompts/openers-01.md": 1
+  "tools/research/runs/2026-10-21-cursor-oct21a-b4-openers/prompts/openers-01.md": 1,
+  "tools/research/runs/2026-10-21-cursor-oct21a-b3-openers/prompts/openers-01.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-21-cursor-oct21a-b1-listings/prompts/listings-01.md": 1792580977.4547544,
@@ -111,7 +112,8 @@
   "tools/research/runs/2026-10-21-cursor-oct21a-b3-listings2/prompts/listings-01.md": 1792582413.2003188,
   "tools/research/runs/2026-10-21-cursor-oct21a-b1-openers/prompts/openers-01.md": 1792582413.2003276,
   "tools/research/runs/2026-10-21-cursor-oct21a-b2-openers/prompts/openers-01.md": 1792582413.200334,
-  "tools/research/runs/2026-10-21-cursor-oct21a-b4-openers/prompts/openers-01.md": 1792582413.2003398
+  "tools/research/runs/2026-10-21-cursor-oct21a-b4-openers/prompts/openers-01.md": 1792582413.2003398,
+  "tools/research/runs/2026-10-21-cursor-oct21a-b3-openers/prompts/openers-01.md": 1792583090.4874742
  },
  "gave_up": [],
  "waves": [
@@ -232,6 +234,21 @@
     }
    ],
    "held_s": 30
+  },
+  {
+   "at": "2026-10-21T11:44:50Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-openers",
+     "batch": "cursor-oct21a-b3",
+     "kind": "openers",
+     "prompts": [
+      "tools/research/runs/2026-10-21-cursor-oct21a-b3-openers/prompts/openers-01.md"
+     ]
+    }
+   ],
+   "held_s": 0
   }
  ],
  "report": {
@@ -300,7 +317,7 @@
    [
     "b3",
     "contact2",
-    "contact2",
+    "finish",
     [
      [
       "contact",
@@ -309,7 +326,7 @@
      ],
      [
       "contact2",
-      "running",
+      "done",
       "2026-10-21T11:44:20Z"
      ],
      [
@@ -346,8 +363,8 @@
     2
    ]
   ],
-  "changes": 26,
-  "at": "2026-10-21T11:44:40Z",
-  "stages_done": 12
+  "changes": 27,
+  "at": "2026-10-21T11:44:50Z",
+  "stages_done": 13
  }
 }
