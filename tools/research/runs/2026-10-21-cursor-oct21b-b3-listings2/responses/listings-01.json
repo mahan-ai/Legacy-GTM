@@ -1,0 +1,49 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "12c46dd7-36f7-43c0-af79-f803c0dfa04d",
+      "domain": "mauipropertymanagers.com",
+      "name": "Maui Property Managers",
+      "listing_model": "per-address",
+      "live_listings": 6,
+      "feed_url": "https://mauipropertymanagers.managebuilding.com/Resident/public/rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "15 Kulanihakoi Street",
+        "address_full": "15 Kulanihakoi Street #15, Kihei, HI 96753",
+        "days": 49,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/15-Kulanihakoi-Street-Kihei,-HI-96753_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Buildium listing 15 Kulanihakoi Street - 15 matches Zillow's Kihei townhouse for rent on address, $3,300 rent, 3 bed, 2 bath, and 932 sqft."
+      },
+      "evidence": "On 2026-10-21 the firm's Buildium rentals page listed 15 Kulanihakoi Street - 15, Kihei, HI 96753 at $3,300. Zillow's price history for that Kihei address shows the latest Listed for rent on 9/2/2026 at $3,300, which is 49 days before 2026-10-21.",
+      "unknowns": "Zillow does not name Maui Property Managers. 112 Oliona Street (listed 7/17/2026, 96 days) and 3567 Baldwin Avenue (listed 3/24/2026) are still on the feed but are 70+ days, so they were not used."
+    },
+    {
+      "account_id": "14060975-a579-491f-9e6e-e82e40abf154",
+      "domain": "dandmpropertymanagement.com",
+      "name": "D&M Realty and Management",
+      "listing_model": "per-address",
+      "live_listings": 10,
+      "feed_url": "https://dmmgmt.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "748 Lincoln Place",
+        "address_full": "748 Lincoln Place, El Cajon, CA 92020",
+        "days": 55,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-27",
+        "source_url": "https://www.zillow.com/homes/748-Lincoln-Place-El-Cajon,-CA-92020_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the firm's AppFolio feed (dmmgmt) today at the same address, $3,950 rent, 3 bed, 2.5 bath, and 1,618 sqft. Zillow shows a house for rent in El Cajon with a 10/3/2026 price change to $3,950."
+      },
+      "evidence": "On 2026-10-21 https://dmmgmt.appfolio.com/listings showed 748 Lincoln Place, El Cajon, CA 92020 at $3,950 (3 bd / 2.5 ba, 1,618 sqft). Zillow price history lists the latest Listed for rent on 8/27/2026 at $4,350, then a 10/3/2026 price change to $3,950, which is 55 days before 2026-10-21.",
+      "unknowns": "No explicit list date for 4165 Executive Drive F101 (Realtor.com and Zumper show $4,500; the feed shows $4,000) or 1259 Morena Blvd Unit A (Zumper and PadMapper show $1,800 and only '5+ days ago'). 3098 Rue Dorleans #325 was listed for rent on 9/1/2026 (50 days) with Zillow at $3,200 versus $3,195 on the feed, so it is newer than 748 Lincoln Place."
+    }
+  ]
+}
