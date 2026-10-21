@@ -354,3 +354,37 @@ TASK judge: 1 prompt file(s)
   tools/research/runs/2026-10-21-cursor-oct21b-b4-hooks/prompts/judge-01.md
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run finish   [2026-10-21T18:32:03Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T18:32:12Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-hooks/responses/judge-01.json --run 2026-10-21-cursor-oct21b-b4-hooks   [2026-10-21T18:32:12Z]
+judge  arrived 4  passed 3  stopped 1  BALANCED
+-- judge stopped, by reason --
+  judge:hold  (1)  2f51ac49-75bf-431a-a2b0-1519ba793789
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-openers/responses/openers-01.json --run 2026-10-21-cursor-oct21b-b4-openers   [2026-10-21T18:32:12Z]
+run 2026-10-21-cursor-oct21b-b4-openers
+openers /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-openers-openers.json  (3 passed)
+openers  arrived 9  passed 3  stopped 6  BALANCED
+-- openers stopped, by reason --
+  openers:held  (4)  7ad9edcf-d87d-4c96-b4d2-0fbbcb9b928b, a752233d-144c-45e5-ba11-d2b3cf4351d5, 2f51ac49-75bf-431a-a2b0-1519ba793789, 00272750-96d3-4143-9925-b5b05e50fed0
+  openers:not_sales  (2)  f6fcd14a-1a1a-4c08-a2f0-abd4f67138c4, 2742aef8-0e6c-4581-b38a-fe21aff10be6
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-21-cursor-oct21b-b4-openers --apply   [2026-10-21T18:32:12Z]
+run 2026-10-21-cursor-oct21b-b4-openers
+  45809fb1-d1e4-49ca-ade8-fbfcc9f2515b  hook_status=draft  outreach_hook='328 Kedzie St #15 is available now, a 2 bed at $1,200.'
+  b280d06e-8802-40d9-b6f1-4d9d5e91b64b  hook_status=draft  outreach_hook='The ask on 1429 Stratford Road #8 came down to $1,100 on September 11.'
+  b11a289d-3e0f-459b-b82a-dd83b659490d  hook_status=draft  outreach_hook='19821 Whitman Place N has been up for rent in Seattle since early September.'
+stamp  arrived 3  passed 3  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-21-cursor-oct21b-b4-hooks --apply   [2026-10-21T18:32:14Z]
+stamp  arrived 3  passed 3  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct21b-b4-final-routing.json --label cursor-oct21b-b4-review --apply   [2026-10-21T18:32:16Z]

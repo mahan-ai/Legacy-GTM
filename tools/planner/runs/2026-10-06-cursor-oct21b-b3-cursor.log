@@ -326,3 +326,21 @@ report /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b3-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-21-cursor-oct21b-b3-openers --apply   [2026-10-21T18:32:06Z]
+run 2026-10-21-cursor-oct21b-b3-openers
+  04621c36-3dc4-40e1-bd19-020d0a37b0f7  hook_status=draft  outreach_hook='2704 Highland Ave went from $2,688 to $2,588 in September.'
+  567ead3e-9a3e-4330-a9d5-f5a21539f08c  hook_status=draft  outreach_hook='The 2-bed at Bel-Air Apartments is up for rent over in Seattle.'
+  23d1d1da-ce45-4cc0-89a0-0b1a0d2552ae  hook_status=draft  outreach_hook='4675 Basilicata Ln #203 is listed for a gross lease at $1.32 a square foot a month.'
+  61302584-dfa6-4c58-b464-451f63ba73a6  hook_status=draft  outreach_hook='15 Kulanihakoi Street has been up for rent in Kihei since early September.'
+  d77aed33-1d89-491e-93cd-3e904d19ce0e  hook_status=draft  outreach_hook='748 Lincoln Place is a house for rent in El Cajon.'
+  3e073440-0cee-419a-b1a7-339365085c32  hook_status=draft  outreach_hook='In early October, rent on 748 Lincoln Place moved from $4,350 to $3,950.'
+stamp  arrived 6  passed 6  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b3-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-21-cursor-oct21b-b3-hooks --apply   [2026-10-21T18:32:11Z]
+stamp  arrived 4  passed 4  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct21b-b3-final-routing.json --label cursor-oct21b-b3-review --apply   [2026-10-21T18:32:15Z]
+batch_log: 78 rows (73 batches, 14 days) written to Batches!A1:Y79
+batch_log: Daily: 21 days; totals People contacted 2050, Emails sent 1951, Accounts used 1546, Accounts selected 1436, People found 10158, Contacted at searched accounts 1918, New conversations 9; reached to date 1087, In-ICP 3930, never picked 2117; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2

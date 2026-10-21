@@ -326,3 +326,31 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-hooks/responses/judge-01.json --run 2026-10-21-cursor-oct21b-b1-hooks   [2026-10-21T18:32:09Z]
+judge  arrived 6  passed 6  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-openers/responses/openers-01.json --run 2026-10-21-cursor-oct21b-b1-openers   [2026-10-21T18:32:09Z]
+run 2026-10-21-cursor-oct21b-b1-openers
+openers /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-openers-openers.json  (3 passed)
+openers  arrived 12  passed 3  stopped 9  BALANCED
+-- openers stopped, by reason --
+  openers:held  (4)  5bf855a6-64b2-4697-837a-16a56cbef09c, f9df4a05-8807-4b54-a68a-9285fb915f3d, f5041663-2811-401a-99ad-0e81053aa56c, 16cb76bd-7a4a-4f02-a9e9-ebb3f93928f6
+  openers:not_email  (3)  233a33ea-a3e1-4404-872f-c61f0de776b1, f53fd163-7154-4ff5-ac46-f6567d7d30c1, 66014bb2-3ee2-4368-b289-4255c4ee811e
+  openers:not_sales  (2)  471891b8-9e80-4149-8609-c95a23acc53f, bd815061-f871-4539-b113-b10e802ba6cb
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-21-cursor-oct21b-b1-openers --apply   [2026-10-21T18:32:10Z]
+run 2026-10-21-cursor-oct21b-b1-openers
+  23f4d92a-9f63-4f93-ab15-d7d344b387f0  hook_status=draft  outreach_hook='305 8th Ave E Unit 201 went from $1,145 to $1,075.'
+  ebe0e146-2701-496a-8fa0-42a91fb04743  hook_status=draft  outreach_hook='924 S 226th Pl is up for rent over in Des Moines.'
+  9503371d-ff4d-41ad-8f92-4f6b6a7b065b  hook_status=draft  outreach_hook='2612 N Halsted St #2RS has been up for rent in Lincoln Park since mid August.'
+stamp  arrived 3  passed 3  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-21-cursor-oct21b-b1-hooks --apply   [2026-10-21T18:32:12Z]
+stamp  arrived 6  passed 6  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-routing.json --label cursor-oct21b-b1-review --apply   [2026-10-21T18:32:15Z]
