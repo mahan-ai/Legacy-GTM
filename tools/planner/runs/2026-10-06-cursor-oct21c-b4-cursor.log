@@ -58,3 +58,6 @@ facts /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b4-listings-facts.
 listings  arrived 9  passed 9  stopped 0  BALANCED
 report /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b4-listings-listings-ingest.json
 [exit 0]
+[plan lock: waited 13s]   [2026-10-21T19:35:43Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21c-b4-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21c-b4-f1 --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b4-listings-facts.json   [2026-10-21T19:35:43Z]

@@ -60,3 +60,29 @@ report /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b2-listings-listi
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21c-b2-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21c-b2-f1 --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b2-listings-facts.json   [2026-10-21T19:35:28Z]
+batch_log: 82 rows (77 batches, 14 days) written to Batches!A1:Y83
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 13  stopped 12  BALANCED
+fill  arrived 23  passed 19  stopped 4  BALANCED
+route  arrived 19  passed 19  stopped 0  BALANCED
+research  arrived 7  passed 0  stopped 7  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (12)  1906cbea-dbb1-4d29-a732-adb66364c888, 199d2e69-30bf-4df2-a836-6ead432c27e6, 199eb6b7-cd4e-4d14-a8fa-3809671ea70d, 19b48cc1-0a76-4761-87e7-d41b21511cf1, 19ddd300-f269-403d-8ca7-360764f14a18
+-- fill stopped, by reason --
+  fill:level_taken  (4)  d5f91015-66ab-44b2-9022-8c903f021e37, e4009995-a535-43dd-badc-21ab43849b9e, c711eee0-0564-4a32-b29f-66fe7f4af1c8, 518696ce-5ef2-40b4-97c6-b0f5a308d3d5
+-- research stopped, by reason --
+  research:hook_pending  (7)  496c501f-9f52-4bd5-ae62-dadf616bae63, 541cf609-1ed1-49a8-8c83-da9f915f8f19, 1bf8a416-22bc-42b2-919f-4c00aa3c2b12, 3d84b3d2-93ec-46a1-9f68-7ebddd21778a, 0c021b93-cb54-446f-be29-282b235adf23
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct21c-b2-f1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct21c-b2-f1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct21c-b2-f1-presence-needed.json (14 to read)
+picks by channel: Email 19, LinkedIn 0
+accounts by size: 11-50 13
+applied: False
+attio writes skipped: 0
+[exit 0]

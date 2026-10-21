@@ -51,3 +51,12 @@ TASK listings: 3 prompt file(s)
   tools/research/runs/2026-10-21-cursor-oct21c-b3-listings/prompts/listings-03.md
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run contact   [2026-10-21T19:35:25Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T19:35:36Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research listings ingest /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-listings/responses/listings-01.json /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-listings/responses/listings-02.json /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-listings/responses/listings-03.json --run 2026-10-21-cursor-oct21c-b3-listings   [2026-10-21T19:35:36Z]
+facts /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-listings-facts.json  (24 facts: with_days 5, no_days 3, none 3)
+listings  arrived 11  passed 11  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-listings-listings-ingest.json
+[exit 0]
