@@ -91,3 +91,52 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-21T11:20:40Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct21a-b4-f1-contact.json --label cursor-oct21a-b4-c1 --cap-usd 1.70 --apply   [2026-10-21T11:20:40Z]
+pick  arrived 17  passed 17  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 17  passed 0  stopped 17  BALANCED
+finders  arrived 17  passed 6  stopped 11  BALANCED
+verify  arrived 6  passed 5  stopped 1  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 17  passed 5  stopped 12  BALANCED
+write  arrived 17  passed 17  stopped 0  BALANCED
+queue  arrived 5  passed 5  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (17)  08c5c941-870c-4b95-9f14-c0bcf8f47174, 18690fdc-9a2b-4948-ad06-964037c3335d, 210fae2c-003a-470f-bd36-10b10601b79f, 3cb85413-ec53-4da1-ae70-88646d85285a, 7c187340-ea4d-42a3-b86c-9e0c6111de66
+-- finders stopped, by reason --
+  finder:not_found  (11)  18690fdc-9a2b-4948-ad06-964037c3335d, 210fae2c-003a-470f-bd36-10b10601b79f, f6b8ca10-3640-405e-8e4a-10dca54b6378, 3307d366-19f1-48da-b51d-866afc89cb4d, ea6be148-3638-4d8e-b090-06b835c3a7bb
+-- verify stopped, by reason --
+  verify:invalid  (1)  6ea4684b-b43b-488c-8351-40525a04c659
+-- outcome stopped, by reason --
+  contact:not_found  (11)  18690fdc-9a2b-4948-ad06-964037c3335d, 210fae2c-003a-470f-bd36-10b10601b79f, f6b8ca10-3640-405e-8e4a-10dca54b6378, 3307d366-19f1-48da-b51d-866afc89cb4d, ea6be148-3638-4d8e-b090-06b835c3a7bb
+  contact:invalid  (1)  6ea4684b-b43b-488c-8351-40525a04c659
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21a-b4-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21a-b4-r1 --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b4-listings-facts.json   [2026-10-21T11:23:41Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 11  stopped 14  BALANCED
+fill  arrived 19  passed 6  stopped 13  BALANCED
+route  arrived 6  passed 6  stopped 0  BALANCED
+research  arrived 2  passed 0  stopped 2  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (10)  07e309e2-0a3d-4378-ab84-2eb60fc50ff6, 07fd161d-5b39-4522-b48e-2b87fd8d8a1d, 0802c27c-de10-4b04-be52-d8fd1c542c67, 0877b4ff-a21b-4731-9280-4ce27cf257e6, 08dfb52b-53d2-46b9-afea-da75a7ed886e
+  accounts:not_available  (4)  082832da-cde4-4c25-8973-52dafc507c37, 08451cd4-b854-4080-a74b-1bb9bc0c4d91, 0983b17a-7ab7-49b9-8962-0ab5105f3c9e, 0a237cf7-4f50-4b0b-8c34-372feef2c173
+-- fill stopped, by reason --
+  fill:lookup_failed  (8)  409f1705-7fe7-46a8-8934-c93829366f37, ea6be148-3638-4d8e-b090-06b835c3a7bb, 210fae2c-003a-470f-bd36-10b10601b79f, 18690fdc-9a2b-4948-ad06-964037c3335d, 6ea4684b-b43b-488c-8351-40525a04c659
+  fill:level_taken  (5)  31b7ea79-1a09-4409-b762-3cf89c75a5cc, 3df30b58-095e-4052-a654-11f6e82959fb, ae8e36da-0951-4401-944e-66a08cd6a87f, 86e06e6f-254a-4417-a9aa-bcd8341b964c, 8398f780-7979-46e1-9670-81c275650a8e
+-- research stopped, by reason --
+  research:hook_pending  (2)  3cb85413-ec53-4da1-ae70-88646d85285a, d5d0d266-1817-4a1f-a123-ebd44aceca99
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct21a-b4-r1-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct21a-b4-r1-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct21a-b4-r1-presence-needed.json (10 to read)
+picks by channel: Email 6, LinkedIn 0
+accounts by size: 11-50 11
+applied: False
+attio writes skipped: 0
+[exit 0]
