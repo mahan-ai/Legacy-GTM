@@ -1,0 +1,812 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-21-cursor-oct21b-precheck",
+ "label": "cursor-oct21b-precheck",
+ "started": "2026-10-21T17:23:06Z",
+ "ended": "2026-10-21T17:24:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 129,
+   "passed": 128,
+   "stopped": [
+    {
+     "id": "acct:215-management-inc.ueniweb.com",
+     "reason": "account:no_domain",
+     "detail": "215-management-inc.ueniweb.com"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 128,
+   "passed": 125,
+   "stopped": [
+    {
+     "id": "acct:myrealty4u.com",
+     "reason": "identity:unverified",
+     "detail": "site: Buy, Sell, Invest, Lease & Manage Properties; neither the attio name nor a site name shares a word with 'myrealty4u'"
+    },
+    {
+     "id": "acct:argroupre.com",
+     "reason": "identity:unverified",
+     "detail": "neither the attio name nor a site name shares a word with 'argroupre'"
+    },
+    {
+     "id": "acct:kbrents.com",
+     "reason": "identity:unverified",
+     "detail": "site: Property Management; neither the attio name nor a site name shares a word with 'kbrents'"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:greenlightresidential.com",
+     "reason": "identity:linkedin_from_homepage",
+     "detail": "https://www.linkedin.com/company/greenlight-residential"
+    },
+    {
+     "id": "acct:keenlivingmg.com",
+     "reason": "identity:name_fix",
+     "detail": "Forest Park Apartments -> Keen Living Management Group"
+    },
+    {
+     "id": "acct:rjamesproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "Hills at Greenbriar Apartments -> R. James Properties, Inc."
+    },
+    {
+     "id": "acct:prorealtyusa.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> ProRealty"
+    },
+    {
+     "id": "acct:rpmsignature.com",
+     "reason": "identity:name_fix",
+     "detail": "Real Property Management Hometown -> Real Property Management Signature"
+    }
+   ],
+   "seconds": 11.128
+  },
+  {
+   "name": "icp",
+   "arrived": 125,
+   "passed": 125,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:urbansettlements.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:pmiessential.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:wlpropertymanagementsandiego.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:houseinorderpm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:acurents.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:swann-realty.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:brgvc.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:vantagegrouprentals.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:empirewestrealty.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:hamiltonrentorown.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:keyrenterwestseattle.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:roiams.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:nuvo-properties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:18doors.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:ivypointkingwood.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:algonquin-properties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:walzrents.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:blazerrealestate.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:rebyangel.managebuilding.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:pmiterminus.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:lxtrealestate.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:rootsrealtypm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:tackservice.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:prvhome.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:andcomanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:perspectivepropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:estia.properties",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:greenlightresidential.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:yanceymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:newdividerealty.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:houstonpropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:keenlivingmg.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:veldyke.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:tricountypsm.net",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:pcshomegroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:dwrealtygroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:ruddymgt.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:denverleasingandpropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:bluecreekdenver.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:investedescapes.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:proflmanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:havenhurstrpm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:knmmanagementfl.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:fhrealty.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:westernvistasproperties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:queencitydenverhomes.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:mfcidaho.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:waddeyproperty.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:collierhomemanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:pmielite.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:pinnaclepropertieswv.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:liveatmoradawest.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:hfapm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:oasisathighwoods.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:property-management-tampa.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:tslpropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:flatironproperties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:beyondpropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:ybmproperties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:gloryliving.co",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:woodmansylvan.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:rpmphoenixvalley.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:htx4leasing.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:pmivirginia.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:tidalpm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:releasemiami.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:mauipropertymanagers.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:rjamesproperties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:bear-pm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:davispropmgmt.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:oxfordenterprisesinc.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:hrwrealty.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:thecreekcompanies.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:lawrencefamilyproperties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:dandmpropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:subletinn.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:pmisaccapital.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:smithmgt.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:skpropmgmtnn.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:prorealtyusa.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:tgamanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:westsideinvestments.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:foothillsre.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:elitaliving.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:trcstrategicrealty.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:evokelivingballantyne.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:thewilsonagencytn.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:ampmpropertymgmt.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:fredfloridalaw.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:fx3management.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:futura-lofts.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:triplettre.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:carltonmc.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:tideson51stave.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:southerncalstudenthousing.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:studiobdtla.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:tbpmg.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:avillamagnolia.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:thefirstvillagegreen.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:c21azwestrentals.managebuilding.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:stoneviewoncentral.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:greenoakstampa.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:sanriva.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:rentalhousesincharlotte.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:fridmanproperties.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:cdmpmanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:vynewmp.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:kdgpm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:rpmsignature.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:greenoakpropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:rise-texas.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:bella4u.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:bestorlandopm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:prudentprops.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:chicagocentralpropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:sincityrentals.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:vizapropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:activerenter.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:allcountyexpert.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:marbellapm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:hawkspropertymanagement.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:ingramrealtyservices.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:spg.xyz",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:yellowkeypm.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    },
+    {
+     "id": "acct:sandiegopropertygroup.com",
+     "reason": "icp:status_set",
+     "detail": "In ICP"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0,
+  "llm_usd": 0.0,
+  "accounts": 128
+ },
+ "timings": {
+  "total_seconds": 11.128,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 11.128,
+   "icp": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/workspace/tools/finder/runs/2026-10-21-cursor-oct21b-precheck-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 121,
+    "write": 4,
+    "unverified": 3
+   },
+   "linkedin_actions": {
+    "keep": 54,
+    "none": 73,
+    "write": 1
+   },
+   "name_changes": [
+    {
+     "domain": "keenlivingmg.com",
+     "old": "Forest Park Apartments",
+     "new": "Keen Living Management Group",
+     "source": "title"
+    },
+    {
+     "domain": "rjamesproperties.com",
+     "old": "Hills at Greenbriar Apartments",
+     "new": "R. James Properties, Inc.",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "prorealtyusa.com",
+     "old": null,
+     "new": "ProRealty",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "rpmsignature.com",
+     "old": "Real Property Management Hometown",
+     "new": "Real Property Management Signature",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [
+    {
+     "domain": "myrealty4u.com",
+     "attio_name": "Realty 4U",
+     "site_name": "Buy, Sell, Invest, Lease & Manage Properties",
+     "detail": "neither the attio name nor a site name shares a word with 'myrealty4u'"
+    },
+    {
+     "domain": "argroupre.com",
+     "attio_name": "A | R Realty Group",
+     "site_name": null,
+     "detail": "neither the attio name nor a site name shares a word with 'argroupre'"
+    },
+    {
+     "domain": "kbrents.com",
+     "attio_name": "K & B Property Management",
+     "site_name": "Property Management",
+     "detail": "neither the attio name nor a site name shares a word with 'kbrents'"
+    }
+   ],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 111,
+    "site": 9,
+    "site_text": 1,
+    "site_name": 4,
+    "none": 3
+   },
+   "linkedin_changes": [
+    {
+     "domain": "greenlightresidential.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/greenlight-residential",
+     "source": "homepage"
+    }
+   ]
+  },
+  "fixtures": null,
+  "icp": {
+   "model": "qwen/qwen3.7-flash",
+   "asked": 0,
+   "verdicts": {},
+   "not_asked": {
+    "icp_status set": 125
+   },
+   "out": [],
+   "usd": 0.0,
+   "cap_usd": 0.5
+  }
+ }
+}
