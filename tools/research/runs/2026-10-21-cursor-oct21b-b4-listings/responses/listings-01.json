@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "1440b781-3b58-411a-8e97-384988869cf1",
+      "domain": "pmisaccapital.com",
+      "name": "PMI Sac Capital",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://www.pmisaccapital.com/sacramento-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "160 Cathcart Avenue",
+        "address_full": "160 Cathcart Avenue, Sacramento, CA 95838",
+        "days": 41,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-10",
+        "source_url": "https://www.zillow.com/homes/160-Cathcart-Avenue-Sacramento,-CA-95838_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Zillow's rental page says Managed by PMI Sac Capital DRE#02156305 at $1,700, and the same address is on the firm's Rentvine homes-for-rent feed today."
+      },
+      "evidence": "Zillow price history for 160 Cathcart Ave, Sacramento, CA 95838 shows the latest Listed for rent row on 9/10/2026 at $1,700. 2026-10-21 minus that date is 41 days. The city matches. Newer feed listings (1516B McAllister Ave listed 9/28/2026, 3624 2nd Ave Unit 4 listed 9/30/2026, 4994 Mariah Pl listed 10/14/2026) are under 30 days. 6470 Stockton Blvd Unit 202 was listed 8/4/2026 (78 days) and was not used.",
+      "unknowns": "No Zillow rental page for 1121 Galston Dr (room rentals) or 3981 H St. 6470 Stockton Blvd Unit 203 resolved to the wrong city on both Zillow URL tries, and Zumper did not show a days-on-market count for that unit."
+    },
+    {
+      "account_id": "14486d44-9096-4e08-9852-4eae125dba09",
+      "domain": "smithmgt.com",
+      "name": "Smith Management Co., LLC",
+      "listing_model": "mixed",
+      "live_listings": 10,
+      "feed_url": "https://www.smithmgt.com/units",
+      "category": "no_days",
+      "listing": {
+        "name": "328 Kedzie St #15",
+        "address_full": "328 Kedzie St #15, Madison, WI 53704",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.smithmgt.com/properties/madison/apartments/garden-court-apartments/328-kedzie-st-15",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Smith Management Co., LLC's own units page and the Garden Court unit page list 328 Kedzie St #15 today at $1,200, 2 bed, available Now. The building page gives 324-328 Kedzie St, Madison, WI 53704."
+      },
+      "evidence": "The firm's units feed shows 10 residential vacancies. 328 Kedzie St #15 is the only one marked available Now; the others show future available dates (11/29/2026 or 08/16/2027). Zillow did not return a rental price history for the Madison addresses checked.",
+      "unknowns": "No listed-for-rent date. Zillow sent 328 Kedzie St and 15 W Gorham St to the wrong city, opened 20 N Blair St as a non-rental unit, and opened 114 S Bedford St, 519 W Wilson St, and 120 S Bassett St as off-market home-value pages. No Zumper or HotPads days-on-market figure. Resident sublets on the site were not counted."
+    },
+    {
+      "account_id": "14d6f8a2-9d2f-4639-acd3-26957e3afc8e",
+      "domain": "foothillsre.com",
+      "name": "Foothills Realty and Management",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://www.foothillsre.com/rentals/",
+      "category": "with_days",
+      "listing": {
+        "name": "4901 S Calle Los Cerros Dr #143",
+        "address_full": "4901 S Calle Los Cerros Dr #143, Tempe, AZ 85282",
+        "days": 67,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-15",
+        "source_url": "https://www.zillow.com/homes/4901-S-Calle-Los-Cerros-Dr-Unit-143-Tempe,-AZ-85282_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The firm's PropertyWare rentals widget lists this Tempe condo at $1,375 with the special TWO WEEKS FREE FOR MOVE IN BY NOVEMBER 1ST. The Zillow rental uses that same rent and special, and the page city is Tempe, AZ 85282."
+      },
+      "evidence": "Zillow price history for 4901 S Calle Los Cerros Dr Unit 143, Tempe, AZ 85282 shows the latest Listed for rent row on 8/15/2026. 2026-10-21 minus that date is 67 days. Later rows are price changes, down to $1,375 on 10/20/2026, matching the live feed. 18412 N Lariat Rd was listed 8/21/2026 (61 days). Duncan, Kenneth, Peoria, Grand Canyon, and Sunland show list or price-change activity on or before 8/9/2026 and were not used.",
+      "unknowns": "Duncan Dr and Kenneth Pl price histories were truncated after a price change on 8/9/2026 (Show more), so the exact Listed for rent row was not visible; that already puts them at 73 days or more."
+    },
+    {
+      "account_id": "15514e43-841d-4f12-8cb1-977b1e43bdcf",
+      "domain": "fredfloridalaw.com",
+      "name": "The Law Office of Frederic E. Waczewski, P.A.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "fredfloridalaw.com is an Orlando law office (business, injury, immigration, criminal defense). The homepage has no rental, property-management, AppFolio, or available-homes links, and the page text does not mention rentals or property management.",
+      "unknowns": "No separate property-management site was found under this domain."
+    },
+    {
+      "account_id": "15aff647-5f41-43bf-b34d-683b883c1237",
+      "domain": "fx3management.com",
+      "name": "Fx3 Management",
+      "listing_model": "mixed",
+      "live_listings": 2,
+      "feed_url": "https://fx3management.com/fx3propertymanagement/for-rent/",
+      "category": "no_days",
+      "listing": {
+        "name": "2535 Spruce St #C",
+        "address_full": "2535 Spruce St #C, Boulder, CO 80302",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://fx3management.com/fx3propertymanagement/2535-spruce-st/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Fx3 Management's For Rent page features 2535 Spruce St #C, Boulder, CO, 3 bed, $3,741, and the unit page is on fx3management.com. Zillow and Zumper both place 2535 Spruce St in Boulder, CO 80302."
+      },
+      "evidence": "The long-term For Rent page shows two residential listings today: 2535 Spruce St #C and 805 30th St, Boulder, CO 80303 ($2,800). Neither had a Zillow Listed for rent row or a Zumper days-on-market count.",
+      "unknowns": "Zillow's 2535 Spruce St page is a for-sale quadruplex, and 805 30th St is a sold duplex, not the unit rentals. Zumper says Updated 5+ Days Ago, which is not a days-on-market count. Nightly vacation listings on fx3management.bookeddirectly.com were not dated."
+    }
+  ]
+}
