@@ -712,6 +712,61 @@ def test_size_rule_10() -> None:
            ['in-1-10', 'in-big', 'in-blank', 'nil-small']))
 
 
+def test_size_rule_10_reaches_allocate_and_route() -> None:
+    """Bug hunt 2026-10-21: `allocate.row_matches` and `route._row_applies`
+    compare the pick's `employee_range` against a row's '11-250', and a raw
+    vendor '1-10' never fits that. They never see the raw range: the pick
+    stamps `size_band`'s band (11-50 for In ICP 1-10/blank), for both
+    `pick_accounts` and `pick_cohort`, so an In ICP 1-10 CEO is allotted a
+    row and routes. In ICP 251-1K and unverified 1-10 never reach fill."""
+    from . import allocate, route as route_mod
+    cos = [_company('r10-tiny', 'tiny.example.com', size='1-10', icp_status='In ICP'),
+           _co_size('r10-blank', None, 'In ICP'),
+           _company('r10-251', 'big.example.com', size='251-1K', icp_status='In ICP'),
+           _company('r10-nil', 'nil.example.com', size='1-10', icp_status=None)]
+    people = [_person(f'p-{Attio.record_id(c)}', Attio.record_id(c), persona='C-suite', title='CEO',
+                      level='L4', role='Executive / Owner', email=f'ceo@{Attio.record_id(c)}.example.com',
+                      verification='Verified', verified_on='2026-10-01') for c in cos]
+    rows = [r for r in live_rows() if r.row == 2]     # the one L4 Email row, 11-250
+    for how in ('pick_accounts', 'pick_cohort'):
+        ledger = _ledger('planner_test')
+        acc_stage, fill_stage = ledger.stage('accounts'), ledger.stage('fill')
+        uni = _grouped(cos, people, [])
+        if how == 'pick_accounts':
+            picked, _ = pick_accounts(None, 25, today=TODAY, stage=acc_stage, universe=uni,
+                                      rows=rows, persona_fn=fake_persona_fn)
+        else:
+            picked, _ = pick_cohort(None, [Attio.record_id(c) for c in cos], today=TODAY,
+                                    stage=acc_stage, universe=uni, rows=rows,
+                                    persona_fn=fake_persona_fn)
+        # pick_cohort keeps its exact list (10088378): the off-size two are
+        # picked with their raw range and their people stop fill:no_row.
+        check(f'{how}: In ICP 1-10/blank picked as 11-50',
+              sorted((p.record_id, p.employee_range) for p in picked),
+              [('r10-blank', '11-50'), ('r10-tiny', '11-50')] if how == 'pick_accounts' else
+              [('r10-251', '251-1K'), ('r10-blank', '11-50'), ('r10-nil', '1-10'), ('r10-tiny', '11-50')])
+        result = fill(picked, fill_stage, today=TODAY, rows=rows, max_per_level=1,
+                      remaining=dict(REMAINING), rank_fn=PRIORITY, persona_fn=fake_persona_fn)
+        stops = {s.id: s.reason for s in fill_stage._stopped}
+        check(f'{how}: the In ICP 1-10 and blank CEOs are never fill:no_row',
+              (stops.get('p-r10-tiny'), stops.get('p-r10-blank')), (None, None))
+        got = sorted(pp.person_id if hasattr(pp, 'person_id') else Attio.record_id(pp.person)
+                     for pp in result.picks)
+        check(f'{how}: both CEOs picked', got, ['p-r10-blank', 'p-r10-tiny'])
+        row2 = rows[0]
+        for pp in result.picks:
+            check(f'{how}: {Attio.record_id(pp.person)} carries the 11-50 band and routes to the 11-250 row',
+                  (pp.employee_range, route_mod._row_applies(row2, route_mod.slice_key(pp))),
+                  ('11-50', True))
+    # The raw vendor range is what would fail: proof the band stamp is the fix.
+    raw = allocate.Candidate(record_id='x', account_id='a', persona='C-suite', level='L4',
+                             role_type='Executive / Owner', rank_key=(0,), employee_range='1-10')
+    check('a raw 1-10 would not fit the 11-250 row (why the pick stamps the band)',
+          (allocate.row_matches(raw, rows[0]),
+           allocate.row_matches(dataclasses.replace(raw, employee_range='11-50'), rows[0])),
+          (False, True))
+
+
 def test_pick_cohort_has_no_size_split() -> None:
     """`--cohort` keeps its exact list: a cohort of 20 51-250 accounts is
     picked whole, in file order, with no size flag."""
@@ -1579,6 +1634,7 @@ TESTS = [
     test_pick_accounts_size_split_12_13,
     test_pick_accounts_short_band_fills_from_other,
     test_size_rule_10,
+    test_size_rule_10_reaches_allocate_and_route,
     test_pick_cohort_has_no_size_split,
     test_read_cohort_parses_first_column_in_file_order,
     test_pick_cohort_arrives_only_the_cohort_ids,

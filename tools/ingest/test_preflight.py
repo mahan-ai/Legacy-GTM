@@ -290,6 +290,29 @@ def test_judge_lead_first_name_reads_full_name() -> None:
         check(f"{full!r}: first_name held", [c for c, _ in failures] == ["first_name"], held)
 
 
+def test_judge_lead_size_rule10() -> None:
+    """Dispatch preflight's ICP gate uses the one size rule
+    (`size_rule.size_band`, Luka 2026-10-21, Rule 10): an In ICP account a
+    vendor sized 1-10 passes, In ICP at 251-1K holds `icp: size ... out of
+    band`, and an unverified (blank icp_status) 1-10 account still holds."""
+    def co(rid, size, icp=None):
+        c = _company(rid, size=size)
+        if icp:
+            c["values"]["icp_status"] = [{"option": {"title": icp}}]
+        return c
+
+    def judge(company):
+        person = _person("p-size", company=company["id"]["record_id"])
+        return judge_lead(Lead(person=person, company=company), icp=_ICP, in_campaigns=set())
+
+    check("preflight: In ICP + 1-10 passes", judge(co("co-r10a", "1-10", "In ICP")), ([], []))
+    check("preflight: In ICP + blank size passes, no size flag", judge(co("co-r10b", None, "In ICP")), ([], []))
+    check("preflight: In ICP + 251-1K holds",
+          judge(co("co-r10c", "251-1K", "In ICP"))[0], [("icp", "icp: size 251-1K out of band")])
+    check("preflight: blank icp_status + 1-10 holds",
+          judge(co("co-r10d", "1-10"))[0], [("icp", "icp: size 1-10 out of band")])
+
+
 # --------------------------------------------------------- account state
 
 def test_judge_lead_account_state() -> None:
@@ -1996,6 +2019,7 @@ TESTS = (
     test_verification_age_days,
     test_judge_lead_no_gates_unchanged,
     test_judge_lead_first_name_reads_full_name,
+    test_judge_lead_size_rule10,
     test_judge_lead_account_state,
     test_judge_lead_account_cap_and_slice_active,
     test_judge_lead_stale_verification,

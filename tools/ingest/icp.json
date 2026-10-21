@@ -1,6 +1,7 @@
 {
   "_comment": "The ICP gate. Change these lines, run `python3 -m tools.ingest.qualify sweep --apply`, and the Campaign queue rebuilds. Data is never deleted by the gate — failing records stay in Attio, they just don't queue.",
   "niche": "Property Management",
+  "_size_comment": "size_bands = the vendor employee_range an UNVERIFIED account needs (any icp_status but In ICP). icp_status In ICP is in size below 251-1K whatever the vendor range (blank or 1-10 fill the 11-50 side): account-mapping Rule 10, Luka 2026-10-21. The rule is tools/ingest/size_rule.py size_band, used by this gate (bank + dispatch preflight) and the planner's pick. size_blank: an unverified blank range passes flagged.",
   "size_bands": ["11-50", "51-250"],
   "size_blank": "pass_flagged",
   "require_verified_email": "at_dispatch",

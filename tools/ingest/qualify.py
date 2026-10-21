@@ -19,6 +19,7 @@ import json
 import os
 
 from .attio import Attio
+from .size_rule import size_band
 
 _CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icp.json")
 
@@ -57,10 +58,16 @@ def qualify_coded(company: dict | None, person: dict | None,
         elif not niches:
             flags.append(("gate:niche_unknown", "icp: niche unknown"))
 
+        # The one size rule (`size_rule.size_band`, Luka 2026-10-21, Rule
+        # 10), the same the planner's pick uses: In ICP is in size below
+        # 251-1K (1-10 or blank fill the small side); an unverified account
+        # needs a `size_bands` range. A blank range nobody verified still
+        # passes flagged (`size_blank`): a missing fact flags, never fails.
         size = Attio.value(company, "employee_range")
-        if size and size not in icp["size_bands"]:
+        band = size_band(company, icp.get("size_bands"))   # absent: icp.json's
+        if size and band is None:
             fails.append(("gate:size", f"icp: size {size} out of band"))
-        elif not size and icp.get("size_blank") == "pass_flagged":
+        elif band is None and icp.get("size_blank") == "pass_flagged":
             flags.append(("gate:size_unknown", "icp: size unknown"))
 
     # ---- person ----

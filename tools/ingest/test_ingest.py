@@ -692,6 +692,21 @@ def test_icp_gate():
     check("icp: blank size passes flagged", (fails, flags),
           ([], ["icp: size unknown"]))
 
+    # The one size rule (size_rule.size_band, Luka 2026-10-21, Rule 10):
+    # In ICP is in size below 251-1K whatever the vendor says; unverified
+    # accounts still need a size_bands range.
+    fails, flags = qualify(rec(niche=["Property Management"], employee_range="1-10",
+                               icp_status="In ICP"), good_p, icp)
+    check("icp: In ICP + 1-10 passes (Rule 10)", (fails, flags), ([], []))
+    fails, flags = qualify(rec(niche=["Property Management"], icp_status="In ICP"), good_p, icp)
+    check("icp: In ICP + blank size passes, no size flag", (fails, flags), ([], []))
+    fails, _ = qualify(rec(niche=["Property Management"], employee_range="251-1K",
+                           icp_status="In ICP"), good_p, icp)
+    check("icp: In ICP + 251-1K fails", fails, ["icp: size 251-1K out of band"])
+    fails, _ = qualify(rec(niche=["Property Management"], employee_range="1-10",
+                           icp_status="Unclassified"), good_p, icp)
+    check("icp: unverified (Unclassified) + 1-10 fails", fails, ["icp: size 1-10 out of band"])
+
     # gate:niche_unknown — a company on the record with no niche at all yet
     # (AI classification pending) flags rather than fails.
     no_niche = rec(employee_range="11-50")

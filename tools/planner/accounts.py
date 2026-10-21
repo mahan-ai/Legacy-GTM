@@ -29,7 +29,8 @@ import re
 from datetime import date
 
 from tools.ingest.attio import Attio
-from tools.ingest import account_state
+from tools.ingest import account_state, size_rule
+from tools.ingest.size_rule import size_band  # noqa: F401  (re-export)
 from tools.ingest.queue import Queue
 
 from . import fill, models
@@ -44,31 +45,12 @@ _SCHEME = re.compile(r'^[a-z][a-z0-9+.\-]*://', re.IGNORECASE)
 
 
 # Which accounts are size-eligible, and which batch band each fills (Luka,
-# 2026-10-21, after the account pool audit). `employee_range` is vendor
-# headcount, ~3x wrong for PM firms (`context/research/account-mapping.md`
-# Rule 10: never size-gate on one headcount source), and the September
-# mapping size-checked every account it stamped In ICP (undersize/oversize
-# verdicts). So an `icp_status` In ICP account is in size whatever its
-# vendor range says, except a vendor range of 251-1K or above (oversize).
-# An account nobody verified (blank status) still needs 11-50 or 51-250.
-# Band: 51-250 is the big side; 11-50, 1-10 and blank the small side
-# ("unknown size = small side").
-IN_ICP = 'In ICP'
-_SMALL_SIDE_IN_ICP = ('', '1-10')
-
-
-def size_band(company: dict) -> str | None:
-    """The batch band (`models.BAND_51_250` / `models.BAND_11_50`) this
-    account fills, or None when it is not size-eligible. Out/Unreachable/
-    Borderline are `_gate`'s stops, not this function's."""
-    size = Attio.value(company, 'employee_range') or ''
-    if size == models.BAND_51_250:
-        return models.BAND_51_250
-    if size == models.BAND_11_50:
-        return models.BAND_11_50
-    if (Attio.value(company, 'icp_status') or '') == IN_ICP and size in _SMALL_SIDE_IN_ICP:
-        return models.BAND_11_50
-    return None
+# 2026-10-21, Rule 10): `tools/ingest/size_rule.size_band`, the one rule the
+# ICP gate at bank and dispatch preflight uses too. In ICP is in size below
+# 251-1K (blank and 1-10 fill the 11-50 side); an unverified account needs
+# 11-50 or 51-250. Re-exported here: `accounts.size_band` is what the
+# planner and the batch workflows call.
+IN_ICP = size_rule.IN_ICP
 
 
 def load_universe(attio, *, niche: str = 'Property Management'
@@ -88,8 +70,8 @@ def load_universe(attio, *, niche: str = 'Property Management'
     companies = attio.query(COMPANIES, {
         '$and': [
             {'niche': niche},
-            {'$or': [{'employee_range': models.BAND_11_50}, {'employee_range': models.BAND_51_250},
-                     {'icp_status': IN_ICP}]},
+            {'$or': [{'employee_range': b} for b in size_rule.unverified_bands()]
+                    + [{'icp_status': IN_ICP}]},
         ],
     })
     companies = [c for c in companies if size_band(c)]
