@@ -231,3 +231,29 @@ accounts by size: 11-50 15
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T18:05:54Z]
+[commit: committed and pushed to main]   [2026-10-21T18:05:54Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-21-cursor-oct21b-b1-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-plan.json --label cursor-oct21b-b1-openers   [2026-10-21T18:05:54Z]
+run 2026-10-21-cursor-oct21b-b1-openers
+/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-openers/prompts/openers-01.md
+openers  arrived 12  passed 3  stopped 9  BALANCED
+-- openers stopped, by reason --
+  openers:held  (4)  5bf855a6-64b2-4697-837a-16a56cbef09c, f9df4a05-8807-4b54-a68a-9285fb915f3d, f5041663-2811-401a-99ad-0e81053aa56c, 16cb76bd-7a4a-4f02-a9e9-ebb3f93928f6
+  openers:not_email  (3)  233a33ea-a3e1-4404-872f-c61f0de776b1, f53fd163-7154-4ff5-ac46-f6567d7d30c1, 66014bb2-3ee2-4368-b289-4255c4ee811e
+  openers:not_sales  (2)  471891b8-9e80-4149-8609-c95a23acc53f, bd815061-f871-4539-b113-b10e802ba6cb
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-research-emailable.json   [2026-10-21T18:05:54Z]
+hookable: 7 of 7 -> tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-research-emailable.json Email 2, LinkedIn 5
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct21b-b1-final-research-emailable.json --label cursor-oct21b-b1-hooks --max-searches 600 --batch-size 5   [2026-10-21T18:05:54Z]
+/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-hooks/prompts/identify-01.md
+/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b1-hooks/prompts/identify-02.md
+intake  arrived 7  passed 7  stopped 0  BALANCED
+discover  arrived 7  passed 7  stopped 0  BALANCED
+exa: $0.10 total, $0.015/person (target $0.20), not adapted
+[exit 0]

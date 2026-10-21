@@ -1,0 +1,303 @@
+{
+ "run_id": "2026-10-21-cursor-oct21b-b1-listings",
+ "generated_at": "2026-10-21T17:52:51Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "0a7635a6-920f-4b19-9903-f11042ff0420",
+   "domain": "urbansettlements.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; AppFolio listed 3104 W Heroy Ave, Spokane, WA 99205 at $2,300 today, and Zillow's price history latest Listed for rent row is 2026-09-02, which is 49 days before 2026-10-21."
+  },
+  {
+   "scope": "account",
+   "account_id": "0a7635a6-920f-4b19-9903-f11042ff0420",
+   "domain": "urbansettlements.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "3104 W Heroy Ave",
+   "source_url": "https://www.zillow.com/homes/3104-W-Heroy-Ave-Spokane,-WA-99205_rb/",
+   "evidence": "Address, 4 bd/2 ba, and $2,300 rent match the Urban Settlements AppFolio feed on 2026-10-21. Zillow shows a house for rent in Spokane, WA 99205; latest Listed for rent is 2026-09-02 at $2,400, with a price change to $2,300 on 2026-09-30. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "0a7635a6-920f-4b19-9903-f11042ff0420",
+   "domain": "urbansettlements.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_days",
+   "value": "49",
+   "source_url": "https://www.zillow.com/homes/3104-W-Heroy-Ave-Spokane,-WA-99205_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-02"
+  },
+  {
+   "scope": "account",
+   "account_id": "0b4bea9d-ddd2-4848-9fcf-d66e0182b9cb",
+   "domain": "acurents.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Apartment Concepts Unlimited's own rental page lists individual apartment units, including unit 2416 at 24th Street Apartments. Zillow listed Grosvenor Arms unit 608 for rent on 2026-07-28 (85 days), so that unit was not used."
+  },
+  {
+   "scope": "account",
+   "account_id": "0b4bea9d-ddd2-4848-9fcf-d66e0182b9cb",
+   "domain": "acurents.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "unit 2416 at 24th Street Apartments",
+   "source_url": "https://acurents.com/rental-apartments/",
+   "evidence": "The firm's rental-apartments page (Rent Manager, aptconcepts) lists 24th Street Apartments #2416 at 2416 N. High Street, Denver, CO 80205, 1 bed, $1,395, available 10/31/2026. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "0b6e9ae5-2cf3-4126-9c85-1473a7028a11",
+   "domain": "swann-realty.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow's latest Listed for rent for 345 NW 44 Street is 2026-09-23, 28 days before 2026-10-21, so it is named only. Older AppFolio listings that dated at 70 or more days, including 1040 92nd St APT 2 (listed 2026-07-08, 105 days), were not used."
+  },
+  {
+   "scope": "account",
+   "account_id": "0b6e9ae5-2cf3-4126-9c85-1473a7028a11",
+   "domain": "swann-realty.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "345 NW 44 Street",
+   "source_url": "https://www.zillow.com/homes/345-NW-44-Street-Miami,-FL-33127_rb/",
+   "evidence": "The AppFolio feed linked from swann-realty.com/property-management lists 345 NW 44 Street, Miami, FL 33127, 3 bd/2 ba, 1,204 sq ft, $4,150. Zillow shows the same address, beds, baths, and square footage for rent in Miami; latest Listed for rent is 2026-09-23 (current asking about $4,125 after price changes). Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "0c9e8f35-07e6-4dea-9db3-7ee3d16684d8",
+   "domain": "18doors.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow price history for 11485 Spitfire Rd, San Diego, CA 92126 shows the latest Listed for rent on 2026-09-17, which is 34 days before 2026-10-21, and the home is still in the Tenant Turner feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "0c9e8f35-07e6-4dea-9db3-7ee3d16684d8",
+   "domain": "18doors.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "11485 Spitfire Road",
+   "source_url": "https://www.zillow.com/homes/11485-Spitfire-Road-San-Diego,-CA-92126_rb/",
+   "evidence": "The Tenant Turner widget (customer 2479) on 18doors.com/vacancies lists 11485 Spitfire Road, San Diego, CA 92126, 5 bd/3 ba, $4,695, with an apply link to 18doors.com. The Zillow rental description matches that listing, and the 2026-10-15 price change is $4,695. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "0c9e8f35-07e6-4dea-9db3-7ee3d16684d8",
+   "domain": "18doors.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_days",
+   "value": "34",
+   "source_url": "https://www.zillow.com/homes/11485-Spitfire-Road-San-Diego,-CA-92126_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-17"
+  },
+  {
+   "scope": "account",
+   "account_id": "0d6767eb-99c0-404c-80a1-ee390cf5796a",
+   "domain": "pmiterminus.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; The only live residential rental on the PMI Terminus feed today is 2672 Moss Lane, Marietta, GA 30067 at $2,500. Redfin shows it for rent and says 53 days on Redfin, a counter rather than a list date, so no days figure was used."
+  },
+  {
+   "scope": "account",
+   "account_id": "0d6767eb-99c0-404c-80a1-ee390cf5796a",
+   "domain": "pmiterminus.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "2672 Moss Lane",
+   "source_url": "https://pmiterminus.com/smyrna-homes-for-rent/42/2672-moss-lane-marietta-ga-30067",
+   "evidence": "PMI Terminus Rentvine public listings and the Smyrna homes-for-rent page show one active rental, 2672 Moss Lane, Marietta, GA 30067, $2,500, 4 bd/3 ba townhouse. Redfin's for-rent page uses the same description and names PMI Terminus as property management. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "0da1e11d-17b4-4a03-bfe5-a24f98d38ca4",
+   "domain": "rootsrealtypm.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; On 2026-10-21 the Roots Realty feed listed 1495 Vrain St #207 at $1,095 with the Sloan's Lake condo copy that Zillow repeats. Zillow's latest Listed for rent row is 2026-08-17, 65 days before 2026-10-21. 1336 N Logan St #203 (listed 2026-06-15) and 1245 N Lafayette St #204 (listed 2026-06-23) are on the same feed but past 70 days."
+  },
+  {
+   "scope": "account",
+   "account_id": "0da1e11d-17b4-4a03-bfe5-a24f98d38ca4",
+   "domain": "rootsrealtypm.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "1495 Vrain St #207",
+   "source_url": "https://www.zillow.com/homes/1495-Vrain-St-207-Denver,-CO-80204_rb/",
+   "evidence": "On the Roots Realty AppFolio feed today at $1,095, and the Zillow rental uses the same Sloan's Lake description and rent. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "0da1e11d-17b4-4a03-bfe5-a24f98d38ca4",
+   "domain": "rootsrealtypm.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_days",
+   "value": "65",
+   "source_url": "https://www.zillow.com/homes/1495-Vrain-St-207-Denver,-CO-80204_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-17"
+  },
+  {
+   "scope": "account",
+   "account_id": "0dad61da-a8d1-4cf0-83a6-ed2c6829ab13",
+   "domain": "tackservice.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; tackservice.com (Tack Properties, owner Jonathon Tack, Austin) has no vacancies page. AppFolio subdomains tackproperties, tackservice, tackmanagement, tackprop, and tack, and Buildium accounts of those names, are not this firm."
+  },
+  {
+   "scope": "account",
+   "account_id": "0e2347eb-8323-4e7b-9c70-2441ad653e5d",
+   "domain": "prvhome.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model per-address; On 2026-10-21 the Pacific Realty Ventures LLC Buildium rentals page said there are no available rentals. A cached detail URL for 1279 Kaeleku Street redirected to that empty page. prvhome.com's search is a Hawaii brokerage index, not their rental inventory."
+  },
+  {
+   "scope": "account",
+   "account_id": "0e3a4232-edf1-4b1a-8647-8a8c34921bb4",
+   "domain": "andcomanagement.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; https://andcomgmt.appfolio.com/listings/detail/5c24b56f-d81b-473b-815a-6988016f0add was live on 2026-10-21 at $3,800 and signs Andco Management, Ltd. (773) 477-3278. Zillow's latest Listed for rent row is 2026-08-13, 69 days before 2026-10-21. 1331 W Addison St #2A listed 2026-04-28 (176 days) and was not used."
+  },
+  {
+   "scope": "account",
+   "account_id": "0e3a4232-edf1-4b1a-8647-8a8c34921bb4",
+   "domain": "andcomanagement.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "2612 N Halsted St #2RS",
+   "source_url": "https://www.zillow.com/homes/2612-N-Halsted-St-2RS-Chicago,-IL-60614_rb/",
+   "evidence": "The AppFolio detail page prints Andco Management, Ltd. and (773) 477-3278, and the $3,800 rehabbed Lincoln Park copy matches the Zillow rental. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "0e3a4232-edf1-4b1a-8647-8a8c34921bb4",
+   "domain": "andcomanagement.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_days",
+   "value": "69",
+   "source_url": "https://www.zillow.com/homes/2612-N-Halsted-St-2RS-Chicago,-IL-60614_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-13"
+  },
+  {
+   "scope": "account",
+   "account_id": "0aee4766-7cc5-4450-88a1-757b1ba59f34",
+   "domain": "houseinorderpm.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; The AppFolio feed had 28 residential listings on 2026-10-21 (7 office spaces at 802 Fairview Rd and 2009 Asheville Highway excluded). Zillow price history for 305 8th Ave E Unit 201 shows the latest Listed for rent on 2026-08-19; 2026-10-21 minus that date is 63 days, and the $1,075 price matches the feed."
+  },
+  {
+   "scope": "account",
+   "account_id": "0aee4766-7cc5-4450-88a1-757b1ba59f34",
+   "domain": "houseinorderpm.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "305 8th Ave E Unit 201",
+   "source_url": "https://www.zillow.com/homes/305-8th-Ave-E-201-Hendersonville,-NC-28792_rb/",
+   "evidence": "Live on the House in Order AppFolio feed as a studio at $1,075 titled Move In Ready Studio Apartment. Zillow's rental page for Unit 201 in Hendersonville is the same studio, now $1,075 after an 8/19/2026 Listed for rent at $1,145. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "0aee4766-7cc5-4450-88a1-757b1ba59f34",
+   "domain": "houseinorderpm.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_days",
+   "value": "63",
+   "source_url": "https://www.zillow.com/homes/305-8th-Ave-E-201-Hendersonville,-NC-28792_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-19"
+  },
+  {
+   "scope": "account",
+   "account_id": "0c5abbe4-67c3-4d5b-8a11-34f23e5a0a19",
+   "domain": "keyrenterwestseattle.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Keyrenter094 AppFolio showed 20 residential listings on 2026-10-21. Zillow price history for 924 S 226th Pl, Des Moines, WA 98198 has the latest Listed for rent on 2026-08-24; 2026-10-21 minus that date is 58 days."
+  },
+  {
+   "scope": "account",
+   "account_id": "0c5abbe4-67c3-4d5b-8a11-34f23e5a0a19",
+   "domain": "keyrenterwestseattle.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_name",
+   "value": "924 S 226th Pl",
+   "source_url": "https://www.zillow.com/homes/924-S-226th-Pl-Des-Moines,-WA-98198_rb/",
+   "evidence": "On the Keyrenter West Seattle AppFolio feed at $3,495, and the Zillow rental page for that Des Moines address names Keyrenter and shows the same $3,495 after the 10/9/2026 price change. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "0c5abbe4-67c3-4d5b-8a11-34f23e5a0a19",
+   "domain": "keyrenterwestseattle.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_days",
+   "value": "58",
+   "source_url": "https://www.zillow.com/homes/924-S-226th-Pl-Des-Moines,-WA-98198_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-24"
+  },
+  {
+   "scope": "account",
+   "account_id": "0ced5443-5fcf-41ff-888e-5ffbe75cb45c",
+   "domain": "algonquin-properties.com",
+   "found_at": "2026-10-21",
+   "expires_at": "2026-10-23",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model per-address; algonquin-properties.com redirects to algonquin-pm.com, which has no rentals page. The firm's HAR office (NTREIS-ALGQ01C, Allen, TX) showed 4 active for-lease homes on 2026-10-21. MLS list dates put three of them past 70 days: 828 W Gandy St listed 2026-06-06 (137 days), 7812 Pleasant Valley Trl listed 2026-06-13 (130 days), and 9524 Military Pkwy #8002 listed 2026-06-22 (121 days)."
+  }
+ ]
+}
