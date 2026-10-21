@@ -1,0 +1,621 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-21-cursor-oct21c-b3-openers",
+ "label": "cursor-oct21c-b3-openers",
+ "started": "2026-10-21T19:52:56Z",
+ "today": "2026-10-21",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct21c-b3-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-21-cursor-oct21c-b3-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "281762a0-80e5-41e1-953b-fe6f69b1daa5": {
+   "record_id": "281762a0-80e5-41e1-953b-fe6f69b1daa5",
+   "account_id": "1d932bc8-994f-4a6a-abcb-a6fae325cfff",
+   "first_name": "Peggy",
+   "job_title": "Owner/Manager",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "sandiegodragonfly.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "3669 Argonne St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1d932bc8-994f-4a6a-abcb-a6fae325cfff",
+     "domain": "sandiegodragonfly.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; ShowMojo listing fea57c6083 is live for the 2-bed house at 3669 Argonne St, San Diego, CA 92117, $2,895, available 2026-10-07. Zillow's page for that address is a for-sale estimate, and the Zumper page has no Days on market figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1d932bc8-994f-4a6a-abcb-a6fae325cfff",
+     "domain": "sandiegodragonfly.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "3669 Argonne St",
+     "source_url": "https://showmojo.com/l/fea57c6083/3669-argonne-st-san-diego-ca-92117",
+     "evidence": "The ShowMojo page is titled Dragonfly Property Management and offers 3669 Argonne St at $2,895. The Zumper listing text says Dragonfly Property Management reviews applications. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "07",
+    "10",
+    "57",
+    "895",
+    "2026",
+    "3669",
+    "6083",
+    "92117"
+   ],
+   "body": ""
+  },
+  "97023d96-2bec-48d9-9a9c-1bb5d00557e2": {
+   "record_id": "97023d96-2bec-48d9-9a9c-1bb5d00557e2",
+   "account_id": "1cd24023-0590-4745-bd89-c56e59e33cbe",
+   "first_name": "Nabeel",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "pmiwillowglen.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2713 Laughlin Court",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1cd24023-0590-4745-bd89-c56e59e33cbe",
+     "domain": "pmiwillowglen.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 2713 Laughlin Ct, Merced, CA 95341 shows Listed for rent on 2026-08-30 at $2,500. 2026-10-21 minus 2026-08-30 is 52 days. The other Rentvine listing, 7379 Tulare Hill Drive, was advertised 2026-10-20."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1cd24023-0590-4745-bd89-c56e59e33cbe",
+     "domain": "pmiwillowglen.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "2713 Laughlin Court",
+     "source_url": "https://www.zillow.com/homes/2713-Laughlin-Court-Merced,-CA-95341_rb/",
+     "evidence": "On pmiwillowglen.rentvine.com and the PMI Willow Glen homes page at $2,500, contact nwkhashan@pmiwillowglen.com and phone 669-312-4774. Zillow lists the same address for rent at $2,500. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1cd24023-0590-4745-bd89-c56e59e33cbe",
+     "domain": "pmiwillowglen.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "52",
+     "source_url": "https://www.zillow.com/homes/2713-Laughlin-Court-Merced,-CA-95341_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-30"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "08",
+    "10",
+    "20",
+    "21",
+    "30",
+    "52",
+    "312",
+    "500",
+    "669",
+    "2026",
+    "2713",
+    "4774",
+    "7379",
+    "95341"
+   ],
+   "body": ""
+  },
+  "0c33a6a5-173d-40fa-9b52-ebf587f5fa20": {
+   "record_id": "0c33a6a5-173d-40fa-9b52-ebf587f5fa20",
+   "account_id": "1d7779fc-f9b9-46de-9e53-be10cfd24ff8",
+   "first_name": "Luisa",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "fathompm.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Unit 219 at 2230 4th Avenue",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1d7779fc-f9b9-46de-9e53-be10cfd24ff8",
+     "domain": "fathompm.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Fathom Property Management publishes Seattle apartment communities and a ShowMojo availability page that said 57 results on 2026-10-21, including Unit 219 at 2230 4th Avenue. No per-unit days were taken because this is an apartment-community operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1d7779fc-f9b9-46de-9e53-be10cfd24ff8",
+     "domain": "fathompm.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "Unit 219 at 2230 4th Avenue",
+     "source_url": "https://showmojo.com/d48a6470b6/l",
+     "evidence": "ShowMojo page is titled Fathom Property Management and lists 2230 4th Avenue 219, a studio at $1,305, available Dec 1. The same address is on fathompm.appfolio.com/listings. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "10",
+    "21",
+    "57",
+    "219",
+    "305",
+    "2026",
+    "2230"
+   ],
+   "body": ""
+  },
+  "4deec7c2-f51b-4b9f-adc5-a4357cc8b631": {
+   "record_id": "4deec7c2-f51b-4b9f-adc5-a4357cc8b631",
+   "account_id": "1d998289-403c-40d1-bacf-e18cbee0ed12",
+   "first_name": "Scott",
+   "job_title": "Founder & CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "zealmgmt.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "5740 Slick Rock Ct",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1d998289-403c-40d1-bacf-e18cbee0ed12",
+     "domain": "zealmgmt.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 5740 Slick Rock Ct, Boulder, CO 80301 shows Listed for rent on 2026-08-14 at $4,200, then price changes on 2026-09-21 and 2026-10-16 to $3,695. 2026-10-21 minus 2026-08-14 is 68 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1d998289-403c-40d1-bacf-e18cbee0ed12",
+     "domain": "zealmgmt.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "5740 Slick Rock Ct",
+     "source_url": "https://www.zillow.com/homes/5740-Slick-Rock-Ct-Boulder,-CO-80301_rb/",
+     "evidence": "On zealpropertymanagement.appfolio.com/listings at $3,695, available now. Zillow description matches the AppFolio text and the current rent is $3,695 after the 2026-10-16 price change. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1d998289-403c-40d1-bacf-e18cbee0ed12",
+     "domain": "zealmgmt.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "68",
+     "source_url": "https://www.zillow.com/homes/5740-Slick-Rock-Ct-Boulder,-CO-80301_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-14"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "4",
+    "08",
+    "09",
+    "10",
+    "14",
+    "16",
+    "21",
+    "68",
+    "200",
+    "695",
+    "2026",
+    "5740",
+    "80301"
+   ],
+   "body": ""
+  },
+  "9e65cc2e-d696-49be-8ee3-facbb8655681": {
+   "record_id": "9e65cc2e-d696-49be-8ee3-facbb8655681",
+   "account_id": "1d04cf3e-3d26-4aec-a85c-bcb7277f6f56",
+   "first_name": "Lizabeth",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "kypmllc.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "11812 Beacon Ct",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1d04cf3e-3d26-4aec-a85c-bcb7277f6f56",
+     "domain": "kypmllc.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 11812 Beacon Ct, Louisville, KY 40299 shows Listed for rent on 2026-08-20 at $2,700 and a price change to $2,600 on 2026-09-28. 2026-10-21 minus 2026-08-20 is 62 days. Older feed listings that dated at 80 or more days were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1d04cf3e-3d26-4aec-a85c-bcb7277f6f56",
+     "domain": "kypmllc.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "11812 Beacon Ct",
+     "source_url": "https://www.zillow.com/homes/11812-Beacon-Ct-Louisville,-KY-40299_rb/",
+     "evidence": "Address is on kypmllc.appfolio.com/listings (city spelled Louisvile on the feed). Zillow copy says Professionally managed by Kentuckiana Property Management. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1d04cf3e-3d26-4aec-a85c-bcb7277f6f56",
+     "domain": "kypmllc.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "62",
+     "source_url": "https://www.zillow.com/homes/11812-Beacon-Ct-Louisville,-KY-40299_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-20"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "08",
+    "09",
+    "10",
+    "20",
+    "21",
+    "28",
+    "62",
+    "80",
+    "600",
+    "700",
+    "2026",
+    "11812",
+    "40299"
+   ],
+   "body": ""
+  },
+  "047f925c-d82d-4c3c-a05d-94cf85f37b5a": {
+   "record_id": "047f925c-d82d-4c3c-a05d-94cf85f37b5a",
+   "account_id": "1c65b100-2ced-4dc8-b95a-6d97eb5797c3",
+   "first_name": "Bruno",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "pumpkinproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "239 Craddock Ave Unit B",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1c65b100-2ced-4dc8-b95a-6d97eb5797c3",
+     "domain": "pumpkinproperties.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Buildium feed lists four residential units today. Zillow price history for 239 Craddock Ave APT B, San Marcos, TX 78666 has a latest Listed for rent row on 9/21/2026; 2026-10-21 minus that date is 30 days. 9709 Sugar Hill Dr Unit A was listed for rent 8/12/2026 (70 days) and was not used. 7000 Guadalupe St #207 was listed 9/24/2026 (27 days) and 106 Highland Dr #A was listed 10/20/2026 (1 day)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1c65b100-2ced-4dc8-b95a-6d97eb5797c3",
+     "domain": "pumpkinproperties.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "239 Craddock Ave Unit B",
+     "source_url": "https://www.zillow.com/homes/239-Craddock-Avenue-Unit-B-San-Marcos,-TX-78666_rb/",
+     "evidence": "On the firm's Buildium feed today as 239 Craddock Avenue Unit B, San Marcos, TX 78666, 2 bed / 1 bath / 1004 sqft, contact bruno@pumpkinproperties.com. The Zillow rental page is that same unit and repeats the fourplex description (tile floors, newly painted, large backyard). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1c65b100-2ced-4dc8-b95a-6d97eb5797c3",
+     "domain": "pumpkinproperties.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "30",
+     "source_url": "https://www.zillow.com/homes/239-Craddock-Avenue-Unit-B-San-Marcos,-TX-78666_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-09-21"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "8",
+    "9",
+    "09",
+    "10",
+    "12",
+    "20",
+    "21",
+    "24",
+    "27",
+    "30",
+    "70",
+    "106",
+    "207",
+    "239",
+    "1004",
+    "2026",
+    "7000",
+    "9709",
+    "78666"
+   ],
+   "body": ""
+  },
+  "37ff0d97-cb8f-4bd5-b620-28f2dfc3e6a0": {
+   "record_id": "37ff0d97-cb8f-4bd5-b620-28f2dfc3e6a0",
+   "account_id": "1d04cf3e-3d26-4aec-a85c-bcb7277f6f56",
+   "first_name": "Travis",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "kypmllc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "11812 Beacon Ct",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1d04cf3e-3d26-4aec-a85c-bcb7277f6f56",
+     "domain": "kypmllc.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 11812 Beacon Ct, Louisville, KY 40299 shows Listed for rent on 2026-08-20 at $2,700 and a price change to $2,600 on 2026-09-28. 2026-10-21 minus 2026-08-20 is 62 days. Older feed listings that dated at 80 or more days were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1d04cf3e-3d26-4aec-a85c-bcb7277f6f56",
+     "domain": "kypmllc.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "11812 Beacon Ct",
+     "source_url": "https://www.zillow.com/homes/11812-Beacon-Ct-Louisville,-KY-40299_rb/",
+     "evidence": "Address is on kypmllc.appfolio.com/listings (city spelled Louisvile on the feed). Zillow copy says Professionally managed by Kentuckiana Property Management. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1d04cf3e-3d26-4aec-a85c-bcb7277f6f56",
+     "domain": "kypmllc.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_days",
+     "value": "62",
+     "source_url": "https://www.zillow.com/homes/11812-Beacon-Ct-Louisville,-KY-40299_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-21 minus listed 2026-08-20"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "08",
+    "09",
+    "10",
+    "20",
+    "21",
+    "28",
+    "62",
+    "80",
+    "600",
+    "700",
+    "2026",
+    "11812",
+    "40299"
+   ],
+   "body": ""
+  },
+  "12169e92-d933-4a8a-a404-d995f334a9f7": {
+   "record_id": "12169e92-d933-4a8a-a404-d995f334a9f7",
+   "account_id": "1d7779fc-f9b9-46de-9e53-be10cfd24ff8",
+   "first_name": "Tyler",
+   "job_title": "Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "fathompm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Unit 219 at 2230 4th Avenue",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1d7779fc-f9b9-46de-9e53-be10cfd24ff8",
+     "domain": "fathompm.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Fathom Property Management publishes Seattle apartment communities and a ShowMojo availability page that said 57 results on 2026-10-21, including Unit 219 at 2230 4th Avenue. No per-unit days were taken because this is an apartment-community operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1d7779fc-f9b9-46de-9e53-be10cfd24ff8",
+     "domain": "fathompm.com",
+     "found_at": "2026-10-21",
+     "expires_at": "2026-10-23",
+     "name": "listing_name",
+     "value": "Unit 219 at 2230 4th Avenue",
+     "source_url": "https://showmojo.com/d48a6470b6/l",
+     "evidence": "ShowMojo page is titled Fathom Property Management and lists 2230 4th Avenue 219, a studio at $1,305, available Dec 1. The same address is on fathompm.appfolio.com/listings. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "10",
+    "21",
+    "57",
+    "219",
+    "305",
+    "2026",
+    "2230"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "281762a0-80e5-41e1-953b-fe6f69b1daa5",
+    "97023d96-2bec-48d9-9a9c-1bb5d00557e2",
+    "0c33a6a5-173d-40fa-9b52-ebf587f5fa20",
+    "4deec7c2-f51b-4b9f-adc5-a4357cc8b631",
+    "9e65cc2e-d696-49be-8ee3-facbb8655681",
+    "047f925c-d82d-4c3c-a05d-94cf85f37b5a",
+    "37ff0d97-cb8f-4bd5-b620-28f2dfc3e6a0",
+    "12169e92-d933-4a8a-a404-d995f334a9f7"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "366288fc-85d4-4a31-b02e-174aadaf3821",
+   "reason": "openers:held",
+   "detail": "row 2 (tridentmanager.com): pick is held"
+  },
+  {
+   "id": "8773a399-dd64-4697-baf4-d3935724cfa5",
+   "reason": "openers:held",
+   "detail": "row 3 (pmilakeshore.com): pick is held"
+  },
+  {
+   "id": "47556cff-c2b4-452d-b0bf-3f31b3f2b8a9",
+   "reason": "openers:not_sales",
+   "detail": "row 5 (tridentmanager.com): lane content"
+  },
+  {
+   "id": "5b4137aa-0152-4e2f-bdae-7fc91b2ea784",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (zealmgmt.com): lane content"
+  },
+  {
+   "id": "ba94167e-c7a2-4338-9f35-baa4fb2a1a16",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (getgim.com): lane content"
+  },
+  {
+   "id": "e535db4d-287f-416d-a24d-451f1fa537fe",
+   "reason": "openers:not_sales",
+   "detail": "row 10 (fourwindsnorth.com): lane content"
+  },
+  {
+   "id": "4400656a-b030-4af3-ba58-2981018959a8",
+   "reason": "openers:not_sales",
+   "detail": "row 11 (tridentmanager.com): lane content"
+  },
+  {
+   "id": "237b0089-8f84-4d3e-9576-07570f33cc9a",
+   "reason": "openers:held",
+   "detail": "row 13 (cadisainc.com): pick is held"
+  },
+  {
+   "id": "91f1c8b7-9977-442c-8d03-585d32035ee5",
+   "reason": "openers:held",
+   "detail": "row 14 (ritzproperties.com): pick is held"
+  },
+  {
+   "id": "f192d025-2c78-49f0-8d3d-e60a2464c5e5",
+   "reason": "openers:held",
+   "detail": "row 17 (heartpm.com): pick is held"
+  },
+  {
+   "id": "ebb099db-f139-47e1-a1c3-3cbf3fd45917",
+   "reason": "openers:held",
+   "detail": "row 19 (libuttira.com): pick is held"
+  }
+ ]
+}
