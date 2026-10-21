@@ -91,3 +91,25 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-21T17:54:12Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct21b-b3-f1-contact.json --label cursor-oct21b-b3-c1 --cap-usd 1.60 --apply   [2026-10-21T17:54:12Z]
+pick  arrived 16  passed 16  stopped 0  BALANCED
+recheck  arrived 3  passed 3  stopped 0  BALANCED
+convention  arrived 13  passed 0  stopped 13  BALANCED
+finders  arrived 13  passed 9  stopped 4  BALANCED
+verify  arrived 9  passed 8  stopped 1  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 16  passed 11  stopped 5  BALANCED
+write  arrived 16  passed 16  stopped 0  BALANCED
+queue  arrived 11  passed 11  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (13)  04621c36-3dc4-40e1-bd19-020d0a37b0f7, 71acc61e-55fc-403f-a943-b8fe5d2bda49, ca1d78d2-b6c5-4aae-918d-b6fd957e3edc, d174ce0b-2742-4f42-9320-65a68cdaddcd, 567ead3e-9a3e-4330-a9d5-f5a21539f08c
+-- finders stopped, by reason --
+  finder:not_found  (4)  d174ce0b-2742-4f42-9320-65a68cdaddcd, 35a5d7b9-a0de-459b-bf50-3cc0f5032109, e33d83c1-bd98-4c48-9089-bf8d8d4af87d, 6762c34f-c650-40c7-bace-3cc311a5f190
+-- verify stopped, by reason --
+  verify:invalid  (1)  8eea04ec-0ba1-4a13-a8ff-b42508709786
+-- outcome stopped, by reason --
+  contact:not_found  (4)  d174ce0b-2742-4f42-9320-65a68cdaddcd, 35a5d7b9-a0de-459b-bf50-3cc0f5032109, e33d83c1-bd98-4c48-9089-bf8d8d4af87d, 6762c34f-c650-40c7-bace-3cc311a5f190
+  contact:invalid  (1)  8eea04ec-0ba1-4a13-a8ff-b42508709786
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21b-b3-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21b-b3-r1 --facts /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b3-listings-facts.json   [2026-10-21T17:56:51Z]
