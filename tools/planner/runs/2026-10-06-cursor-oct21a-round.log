@@ -304,3 +304,52 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-21T10:59:09Z] find done; commit: committed and pushed to main
 
 $ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct21a-find.txt --apply   [2026-10-21T10:59:09Z]
+100 accounts, missing [], people 93, accounts rows 98, team-page facts 7, finder spend $1.86
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    93 rows -> 93 kept, 0 dropped
+           team-page emails: 7 matched of 7 facts (2026-10-21-cursor-oct21a-site-email-facts.json)
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  93 rows: resolving row by row (CRM index starts at 200 rows)
+
+2 MATCH    93 people -> 92 matched, 0 new, 1 review
+                  1  matched_linkedin
+
+3 ENRICH   93/93 person rows classified
+                 84  lookup table — no model call
+                  9  model tail (qwen/qwen3.7-flash), 9 sent
+
+4 SCREEN   93 eligible, 0 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+
+5 WRITE    companies  0 created, 0 updated, 49 unchanged, 44 rows at a company already saved this run
+           people     91 created, 0 updated, 1 unchanged, 1 skipped (review)
+           team-page emails banked Unknown: 7, skipped {}
+
+6 QUEUE    0 queued, 0 already there, 0 suppressed
+
+7 STAMP    98 accounts, 98 stamped people_found_at = 2026-10-21
+           in the same PUT: 0 company names, 13 company LinkedIn pages (C10), 0 binned (icp_status Unreachable); 0 not written, Attio changed after the finder read it
+             linkedin        00556bf3-add6-484e-81d5-f07497a56e81 https://www.linkedin.com/company/elite-living-realty -> https://www.linkedin.com/company/eliteliving-realty
+             linkedin        0105aee8-b6a0-4cbb-a7eb-3ea88d059deb - -> https://www.linkedin.com/company/merchant-property-management
+             linkedin        0208590e-6bb7-4594-9ac5-088d2bc0962a - -> https://www.linkedin.com/company/repass-properties-llc
+             linkedin        02a1cabc-ba10-41f6-a834-a12fb5685595 - -> https://www.linkedin.com/company/hnn-atlanta-inc
+             linkedin        0387ed82-bd39-458f-8a88-2529609cc428 https://www.linkedin.com/company/west-point-property-management-inc. -> https://www.linkedin.com/company/west-point-property-management-inc
+             linkedin        04673974-e5f6-4dab-8b12-6f0896f6ed3d - -> https://www.linkedin.com/company/primera-property-management-llc
+             linkedin        06d1aa1b-552f-4fad-af6c-f5832211095a https://www.linkedin.com/company/torrey-pines-properties-llc -> https://www.linkedin.com/company/torrey-pines-property-management
+             linkedin        07e309e2-0a3d-4378-ab84-2eb60fc50ff6 - -> https://www.linkedin.com/company/pointegrand
+             linkedin        0844c20f-3179-4a95-852f-cd7caf290f50 - -> https://www.linkedin.com/company/gpk-inc
+             linkedin        08693626-69de-48dc-b391-7750e93166c1 - -> https://www.linkedin.com/company/ocean-development
+             linkedin        08f0ba53-9d47-4043-90b0-4bdda371036e - -> https://www.linkedin.com/company/remax-town-square
+             linkedin        092e5e92-2af5-4761-87ae-e915704b2930 https://www.linkedin.com/company/andoverllc -> https://www.linkedin.com/company/27057386
+             linkedin        0a237cf7-4f50-4b0b-8c34-372feef2c173 - -> https://www.linkedin.com/company/orlando-equity
+
+run report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21a-bank.json
+ledger: balanced — 93 rows in, 0 queued, 94 stopped with a reason
+batch_log: 74 rows (69 batches, 13 days) written to Batches!A1:Y75
+batch_log: Daily: 21 days; totals People contacted 2028, Emails sent 1929, Accounts used 1446, Accounts selected 1336, People found 10065, Contacted at searched accounts 1896, New conversations 9; reached to date 1068, In-ICP 3932, never picked 2219; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+[exit 0]
