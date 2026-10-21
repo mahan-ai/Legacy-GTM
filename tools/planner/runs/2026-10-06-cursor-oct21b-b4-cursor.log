@@ -281,3 +281,22 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-21T18:15:55Z]
 
 $ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-21-cursor-oct21b-b4-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct21b-b4-final-plan.json --label cursor-oct21b-b4-openers   [2026-10-21T18:15:55Z]
+run 2026-10-21-cursor-oct21b-b4-openers
+/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-openers/prompts/openers-01.md
+openers  arrived 9  passed 3  stopped 6  BALANCED
+-- openers stopped, by reason --
+  openers:held  (4)  7ad9edcf-d87d-4c96-b4d2-0fbbcb9b928b, a752233d-144c-45e5-ba11-d2b3cf4351d5, 2f51ac49-75bf-431a-a2b0-1519ba793789, 00272750-96d3-4143-9925-b5b05e50fed0
+  openers:not_sales  (2)  f6fcd14a-1a1a-4c08-a2f0-abd4f67138c4, 2742aef8-0e6c-4581-b38a-fe21aff10be6
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct21b-b4-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct21b-b4-final-research-emailable.json   [2026-10-21T18:15:55Z]
+hookable: 4 of 4 -> tools/planner/runs/2026-10-06-cursor-oct21b-b4-final-research-emailable.json Email 4
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct21b-b4-final-research-emailable.json --label cursor-oct21b-b4-hooks --max-searches 600 --batch-size 5   [2026-10-21T18:15:56Z]
+/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-hooks/prompts/identify-01.md
+intake  arrived 4  passed 4  stopped 0  BALANCED
+discover  arrived 4  passed 4  stopped 0  BALANCED
+exa: $0.06 total, $0.014/person (target $0.20), not adapted
+[exit 0]
