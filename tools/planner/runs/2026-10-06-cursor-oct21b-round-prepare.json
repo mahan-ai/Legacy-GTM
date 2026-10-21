@@ -1,11 +1,11 @@
 {
  "steps": {},
- "status": "retry",
- "pid": 3754,
+ "status": "failed",
+ "pid": 6461,
  "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
- "started": "2026-10-21T17:09:58Z",
- "ended": "2026-10-21T17:10:05Z",
- "error": null,
+ "started": "2026-10-21T17:13:08Z",
+ "ended": "2026-10-21T17:13:13Z",
+ "error": "check: batch.py check is not OK (nothing was paid):\nplan day 2026-10-21, LinkedIn: P 12 (Podcast LinkedIn 4, Mentorship LinkedIn 4, Sales LinkedIn 4)\nlinkedin engine: ENGINE_URL and ENGINE_FACADE_KEY set\nlinkedin engine: 10 of 17 campaigns live; seats sending: filip-main, luka-main, mahan-main\nlinkedin engine: dryRun is not readable from here (control:status has no facade route): the box or the laptop runs control:status for dryRun=false\napify: concurrent runs limit 128\nexa: HTTP 402 (out of credits: top up at dashboard.exa.ai)\nvendor health: 3 red flag(s)\n  RED FLAG Findymail: 514 refusals in the last 7d (402 refused \u00d7514)\n  RED FLAG Prospeo: 33 calls and 0 finds in the last 24h\n  RED FLAG InboxKit: balance 1 credits is under the 429 floor (auto top-up off)\n  spend guard: ok (Apify $109.04 left this cycle)\ngit push to main: FAILS: To https://github.com/nairon-ai/gtm-hub\n ! [rejected]          HEAD -> main (fetch first)\nerror: failed to push some refs to 'https://github.com/nairon-ai/gtm-h\ncheck: NOT READY (EXA_API_KEY)",
  "step": "check",
  "retried": "2026-10-21T17:13:02Z"
 }
