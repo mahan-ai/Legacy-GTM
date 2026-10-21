@@ -6,3 +6,37 @@ committed and pushed to main
 [plan lock: waited 13s]   [2026-10-21T19:22:08Z]
 
 $ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct21c-b3-cohort.txt --date 2026-10-06 --today 2026-10-21 --label cursor-oct21c-b3-p2   [2026-10-21T19:22:08Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 16  stopped 9  BALANCED
+fill  arrived 40  passed 23  stopped 17  BALANCED
+route  arrived 23  passed 23  stopped 0  BALANCED
+research  arrived 6  passed 0  stopped 6  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (9)  1baefbc7-097f-46bb-87b4-2498038eaed0, 1beecff1-9f41-49af-a69d-c93bd388d394, 1bf9e91a-a82d-47d7-9c1e-2b2bc2104d37, 1c1aef4d-10f4-4bd5-af7d-ed0dd58820c2, 1c5dab2b-14fa-4849-94ae-f8693fc079c3
+-- fill stopped, by reason --
+  fill:level_taken  (17)  ba94167e-c7a2-4338-9f35-baa4fb2a1a16, 8043432b-7dfa-48d4-9b64-7d25f7c94701, 91f1c8b7-9977-442c-8d03-585d32035ee5, 4400656a-b030-4af3-ba58-2981018959a8, 8fc10e2f-63cf-4394-af45-04af88afadb6
+-- research stopped, by reason --
+  research:hook_pending  (6)  2fa93e81-bee9-47db-a26e-1a7e9a1811c7, 366288fc-85d4-4a31-b02e-174aadaf3821, f328184a-8baa-4d37-9eea-973f436bb7c0, e535db4d-287f-416d-a24d-451f1fa537fe, b004eaea-fb57-4fb3-b768-c7c05b2378a7
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct21c-b3-p2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct21c-b3-p2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct21c-b3-p2-presence-needed.json (15 to read)
+picks by channel: Email 23, LinkedIn 0
+accounts by size: 11-50 16
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct21c-b3-p2-facts-needed.json --label cursor-oct21c-b3-listings   [2026-10-21T19:22:25Z]
+run 2026-10-21-cursor-oct21c-b3-listings
+/workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-listings/prompts/listings-01.md
+/workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-listings/prompts/listings-02.md
+/workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-listings/prompts/listings-03.md
+listings  arrived 11  passed 11  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-listings-listings-prepare.json
+[exit 0]
