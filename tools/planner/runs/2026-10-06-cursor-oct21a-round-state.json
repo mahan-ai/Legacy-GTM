@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-21T10:43:45Z",
- "updated": "2026-10-21T11:33:33Z",
+ "updated": "2026-10-21T11:44:20Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct21a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct21a-b2-cursor-state.json",
@@ -32,10 +32,37 @@
  },
  "runs": {
   "b1": {
-   "stage": "contact2",
-   "pid": 38958,
+   "stage": "finish",
+   "pid": 42691,
    "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
-   "started": "2026-10-21T11:33:03Z",
+   "started": "2026-10-21T11:44:20Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "finish": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b2": {
+   "stage": "finish",
+   "pid": 42692,
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+   "started": "2026-10-21T11:44:20Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "finish": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b3": {
+   "stage": "contact2",
+   "pid": 42693,
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+   "started": "2026-10-21T11:44:20Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
@@ -44,38 +71,15 @@
    "failed": false,
    "error": null
   },
-  "b2": {
-   "stage": "contact",
-   "pid": 22443,
-   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
-   "started": "2026-10-21T11:19:52Z",
-   "attempts": {
-    "prepare": 1,
-    "contact": 1
-   },
-   "failed": false,
-   "error": null
-  },
-  "b3": {
-   "stage": "contact",
-   "pid": 22444,
-   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
-   "started": "2026-10-21T11:19:52Z",
-   "attempts": {
-    "prepare": 1,
-    "contact": 1
-   },
-   "failed": false,
-   "error": null
-  },
   "b4": {
-   "stage": "contact",
-   "pid": 22445,
+   "stage": "finish",
+   "pid": 42694,
    "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
-   "started": "2026-10-21T11:19:52Z",
+   "started": "2026-10-21T11:44:20Z",
    "attempts": {
     "prepare": 1,
-    "contact": 1
+    "contact": 1,
+    "finish": 1
    },
    "failed": false,
    "error": null
