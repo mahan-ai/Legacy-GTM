@@ -278,3 +278,12 @@ report /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b2-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-21-cursor-oct21a-b2-openers --apply   [2026-10-21T11:44:23Z]
+run 2026-10-21-cursor-oct21a-b2-openers
+  1975c659-e51d-4c25-ae5a-b67763dc9d8c  hook_status=draft  outreach_hook='Unit 3809-106 at Expo Park is up for rent over in Dallas.'
+  88f96bad-9a79-4505-8569-f6d6a0e0d56e  hook_status=draft  outreach_hook='Starting at $3,500, unit 3809-106 at Expo Park is a 1-bed, 2-bath.'
+  e187397d-b3c5-41fb-b63b-bb6260d62a0e  hook_status=draft  outreach_hook='On the market, unit 3809-106 at Expo Park is a rental.'
+stamp  arrived 3  passed 3  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-21-cursor-oct21a-b2-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct21a-b2-final-routing.json --label cursor-oct21a-b2-review --apply   [2026-10-21T11:44:25Z]
