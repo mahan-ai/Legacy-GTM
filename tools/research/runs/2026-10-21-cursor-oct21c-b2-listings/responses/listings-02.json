@@ -1,0 +1,63 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "1ac9891b-5d16-411f-9dee-f5cc44d365f0",
+      "domain": "stoneroseresidential.com",
+      "name": "Stone Rose Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://stoneroseresidential.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Stone Rose Property Management's site describes multifamily management in the Oklahoma City metro and has no available-rentals page. AppFolio subdomains stonerose and stoneroseresidential return AppFolio's not-found page.",
+      "unknowns": "leasingoz.managebuilding.com is a different Stone Rose in Wichita (admin@stonerosepm.com) and was not counted. No OKC community or unit was found that names this firm as the manager."
+    },
+    {
+      "account_id": "1addca7d-9dd5-4add-a9b8-4b26f233a64d",
+      "domain": "lasvegas-rentals.com",
+      "name": "Sin City Real Estate and Management LLC",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://www.lasvegas-rentals.com/las-vegas-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "5783 Queenstown Way",
+        "address_full": "5783 Queenstown Way, Las Vegas, NV 89110",
+        "days": 49,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/5783-Queenstown-Way-Las-Vegas,-NV-89110_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The firm's Las Vegas homes-for-rent page lists 5783 Queenstown Way, Las Vegas, 89110 at $3,300. Zillow's Las Vegas page for that address shows Listed for rent on 2026-09-02 at $3,300 and the page text names Sin City."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 5783 Queenstown Way, Las Vegas, NV 89110 is 2026-09-02, 49 days before 2026-10-21. The address and $3,300 rent are on lasvegas-rentals.com today.",
+      "unknowns": "2659 S Van Patten St units 3, 4, 9, and 10 show Sin City price changes back to 2025 or early 2026, so those current listings are 70 or more days. 9477 Havasu Canyon Ave (2026-07-23), 222 Krameria Ave and 3366 La Cura Ave (2026-07-31), and 3213 Bracknell St (2026-08-05) are also past 70 days. 2659 S Van Patten St unit 21 is for rent and names Sin City, but the Zillow extract had no price history."
+    },
+    {
+      "account_id": "1ae6216e-cb47-46c4-be94-dc6193365fc3",
+      "domain": "oceanapm.com",
+      "name": "Oceana Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.oceanapm.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Oceana Property Management's site (North Haven, CT, 203-234-6320) describes association and investor management and has no available-rentals page. oceana.appfolio.com and oceanapm.appfolio.com are not found.",
+      "unknowns": "A direct request to www.oceanapm.com returned a Wix ConnectYourDomain error; Exa still returned the marketing pages. No third-party rental was found that names Oceana as the listing manager."
+    },
+    {
+      "account_id": "1ae9e64b-1731-436b-97ea-3b9bfd54ad49",
+      "domain": "pmirhodeisland.com",
+      "name": "PMI Rhode Island",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.middletownpropertymanagementinc.com/middletown-homes-for-rent",
+      "category": "none",
+      "listing": null,
+      "evidence": "pmirhodeisland.com redirects to middletownpropertymanagementinc.com. On 2026-10-21 the homes-for-rent page had its Propertyware listing widget commented out and showed no rental addresses.",
+      "unknowns": "rpmri001.appfolio.com and rentingri.appfolio.com have Rhode Island rentals but do not name PMI Rhode Island, so they were not counted. The RILiving office page links to office listings that were not opened as a rental feed."
+    }
+  ]
+}

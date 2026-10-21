@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "1984b1d5-2ec6-47b1-846b-8e8ff871cc99",
+      "domain": "foursquarenc.com",
+      "name": "Foursquare Property Management",
+      "listing_model": "per-address",
+      "live_listings": 19,
+      "feed_url": "https://foursquare.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "10410 Rosegate Ct",
+        "address_full": "10410 Rosegate Ct Unit 201, Raleigh, NC 27617",
+        "days": 14,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-07",
+        "source_url": "https://www.zillow.com/homes/10410-Rosegate-Ct-APT-201-Raleigh,-NC-27617_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Foursquare's AppFolio feed on 2026-10-21 lists 10410 Rosegate Ct Unit 201, Raleigh, NC 27617, 2 bd/2 ba, $1,997, available now. Zillow's page for that Raleigh unit shows the latest Listed for rent on 2026-10-07 at $1,997."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 10410 Rosegate Ct #201 is 2026-10-07, 14 days before 2026-10-21, so the listing is named only. It is the oldest dated Foursquare rental still under 70 days whose current rent matches the AppFolio feed.",
+      "unknowns": "109 Killam Ct (Zillow Listed for rent 2026-10-01 at $1,500 via Doorify MLS) and 108 Hassell Ct (Listed for rent 2026-10-02 at $2,397) are a few days older, but those asking rents do not match the feed ($1,397 and $2,297). 1016 Hildebran Ln matches at $2,997, but the visible Zillow history is only price changes back to 2026-08-14 and HotPads says Listed Jun 4 with no year, so it was not used. 4360 Lyman Ave, 2100 Trailridge Ct, 4329 Haverty Dr, 203 Virens Dr, 2418 Savior St, 6028 Kohler Ln, and 2767 Willow Rock Ln are on the feed but Zillow did not return a rental price history."
+    },
+    {
+      "account_id": "19d8827c-92f9-444b-8ef8-06d49e1575c1",
+      "domain": "mcgarr.net",
+      "name": "McGarr & Associates",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://mcgarr.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "On 2026-10-21 https://mcgarr.appfolio.com/listings said there are no available properties for rent, and https://www.mcgarr.net/properties/ had no listing cards. The Cottages at Williams Bend page names 141 homes and a contact, not an open rental.",
+      "unknowns": "The company site's properties page is blocked to a plain curl and the Exa text was only the Nashville address header, so a hidden listing on mcgarr.net itself was not seen."
+    },
+    {
+      "account_id": "19f165c6-6b6d-4bc7-9d9c-fe93ab6f1925",
+      "domain": "infanteproperty.com",
+      "name": "Infante Property Management",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://infanteproperty.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "40 Cochituate Road",
+        "address_full": "40 Cochituate Road, Unit 4, Framingham, MA 01701",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://infanteproperty.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "infanteproperty.com/apply links to infanteproperty.appfolio.com. On 2026-10-21 that feed listed 40 Cochituate Road 4, Framingham, MA 01701, studio, $1,600, available now."
+      },
+      "evidence": "Infante's AppFolio feed had five residential listings on 2026-10-21, all marked available now, including the studio at 40 Cochituate Road. Zillow did not return a Listed for rent date for any of the five.",
+      "unknowns": "Zillow URLs for 40 Cochituate Road, 11-15 Lilley Avenue, 25 West Main Street, and 153 and 161 Second Street resolved to off-market building pages or the wrong city. Zumper for 25 West Main Street names Infante Property Management at $2,050 but prints Updated 4 Days Ago, not days on market. No list date was found for the other four units either."
+    },
+    {
+      "account_id": "1a38a431-858b-4d90-a6d1-1ef679102dc7",
+      "domain": "phoenixpropertymanagement.biz",
+      "name": "SGI Property Management",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://www.phoenixpropertymanagement.biz/phoenix-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "942 S Ash Ave",
+        "address_full": "942 S Ash Ave, Unit 108, Tempe, AZ 85281",
+        "days": 69,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-13",
+        "source_url": "https://www.zillow.com/homes/942-S-Ash-Ave-108-Tempe,-AZ-85281_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The firm's Phoenix homes-for-rent page lists 942 S Ash Ave, 108, Tempe, AZ 85281 at $3,395, available immediately. Zillow's Tempe page for unit 108 shows Listed for rent on 2026-08-13 at $3,495 and a 2026-09-09 price change to $3,395."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 942 S Ash Ave Unit 108, Tempe, AZ 85281 is 2026-08-13, which is 69 days before 2026-10-21. The same unit is on SGI's rentals page today at $3,395.",
+      "unknowns": "10318 W Missouri Ave (listed 2026-07-09, 104 days) and 246 E Bahamas Dr (listed 2026-08-08, 74 days) are past 70 days and were not used. 12148 W Electra Ln opened on Zillow as Pine Knoll Shores, AZ, so that page was not used. 8811 W Nicolet Ave is on the feed but Zillow showed an off-market sale page."
+    },
+    {
+      "account_id": "1aae7549-0e75-4d7c-b627-d98158e0e8aa",
+      "domain": "8zrentals.com",
+      "name": "Noble Property Management Group",
+      "listing_model": "per-address",
+      "live_listings": 31,
+      "feed_url": "https://flrentals.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "12448 E Kansas Pl",
+        "address_full": "12448 E Kansas Pl, Aurora, CO 80012",
+        "days": 57,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-25",
+        "source_url": "https://www.zillow.com/homes/12448-E-Kansas-Pl-Aurora,-CO-80012_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "8zrentals.com redirects to noblepmg.com, and that site's owner portal is flrentals.appfolio.com, which brands Noble PMG and 8z. On 2026-10-21 the feed listed 12448 E Kansas Pl, Aurora, CO 80012, 3 bd/2 ba, $1,900, available now. Zillow's Aurora page lists it for rent on 2026-08-25 at $1,900."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 12448 E Kansas Pl, Aurora, CO 80012 is 2026-08-25, 57 days before 2026-10-21, and the $1,900 rent matches the Noble PMG / 8z AppFolio feed.",
+      "unknowns": "235 S Alcott St shows price changes back to 2026-07-27 with no newer Listed-for-rent row, so it was treated as 70 or more days. 1706 3rd Ave and 919 Spruce St are for rent on Zillow but the extracts had no price history. 569 Vicot Way #A and 3295 34th St Apt 66 opened as the building, not the unit."
+    }
+  ]
+}
