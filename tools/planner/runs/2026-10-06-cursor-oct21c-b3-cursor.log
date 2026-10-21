@@ -318,3 +318,8 @@ TASK identify: 2 prompt file(s)
   tools/research/runs/2026-10-21-cursor-oct21c-b3-hooks/prompts/identify-02.md
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run hooks-write   [2026-10-21T19:59:37Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T19:59:39Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research ingest identify /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-hooks/responses/identify-01.json /workspace/tools/research/runs/2026-10-21-cursor-oct21c-b3-hooks/responses/identify-02.json --run 2026-10-21-cursor-oct21c-b3-hooks   [2026-10-21T19:59:39Z]
