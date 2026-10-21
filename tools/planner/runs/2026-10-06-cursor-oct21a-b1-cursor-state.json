@@ -52,10 +52,11 @@
    "ended": "2026-10-21T11:33:30Z"
   },
   "finish": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-21T11:44:20Z",
    "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
-   "pid": 42691
+   "pid": 42691,
+   "ended": "2026-10-21T11:44:39Z"
   }
  },
  "facts": [
@@ -79,8 +80,13 @@
    "ingested": true
   }
  ],
- "tasks": [],
- "next": "finish",
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
  "current": "finish",
  "contact": {
   "rounds": 2,
@@ -127,9 +133,19 @@
   "final_picks": 15,
   "with_email": 11
  },
- "summary": {},
+ "summary": {
+  "final_picks": 15,
+  "with_email": 11,
+  "contact_spend_usd": 0.263,
+  "contact_rounds": 2,
+  "review_render_tail": "REVIEW   15 picks, 5 personalized rendered, 5 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n              4  review:not_email\n              4  review:missing_variable\n              2  review:not_personalized\n\nrun report: /workspace/tools/ingest/runs/2026-10-21-cursor-oct21a-b1-review.json",
+  "presence": {
+   "ok": true
+  },
+  "linkedin_queue": "skip Tom Repass | stamped False | hook False | name 'Tom' 'Repass'\nskip Federico Nunez | stamped False | hook False | name 'Federico' 'Nunez'\nskip Chris Creger | stamped False | hook False | name 'Chris' 'Creger'\nskip Shaw Saberi | stamped False | hook False | name 'Shaw' 'Saberi'\ncursor-oct21a-b1: 0 of 4 LinkedIn picks approved and queued"
+ },
  "created": "2026-10-21T10:43:45Z",
- "updated": "2026-10-21T11:44:20Z",
+ "updated": "2026-10-21T11:44:39Z",
  "p2_picks": 19,
  "presence_facts": "tools/finder/runs/2026-10-21-cursor-oct21a-b1-presence-presence-facts.json",
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct21a-b1-uncovered-facts-needed.json",
@@ -145,5 +161,7 @@
    "run_id": null,
    "identify": []
   }
- }
+ },
+ "linkedin_queued": true,
+ "linkedin_queue_tail": "skip Tom Repass | stamped False | hook False | name 'Tom' 'Repass'\nskip Federico Nunez | stamped False | hook False | name 'Federico' 'Nunez'\nskip Chris Creger | stamped False | hook False | name 'Chris' 'Creger'\nskip Shaw Saberi | stamped False | hook False | name 'Shaw' 'Saberi'\ncursor-oct21a-b1: 0 of 4 LinkedIn picks approved and queued"
 }

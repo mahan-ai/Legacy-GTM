@@ -730,3 +730,9 @@ $ /usr/bin/python3 -u -m tools.planner.batch_index --batch cursor-oct21a-b4 --pl
 }
 appended to context/history/batch-index.jsonl
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-21T11:44:41Z]
+committed and pushed to main
+batch cursor-oct21a-b4 | stage finish: done | next stage: None
+contact: 2 rounds, $0.23 of $2.00, 6 found
+TASK report: 0 prompt file(s)
