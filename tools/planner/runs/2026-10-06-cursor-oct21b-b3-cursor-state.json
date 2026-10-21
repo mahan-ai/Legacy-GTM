@@ -30,10 +30,11 @@
    "ended": "2026-10-21T17:39:04Z"
   },
   "contact": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-21T17:52:47Z",
    "host": "cursor:a6f362ff-361b-4791-afa2-ac9927bb3832",
-   "pid": 30652
+   "pid": 30652,
+   "ended": "2026-10-21T17:57:12Z"
   }
  },
  "facts": [
@@ -47,10 +48,23 @@
     "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b3-listings/prompts/listings-02.md"
    ],
    "ingested": true
+  },
+  {
+   "run_id": "2026-10-21-cursor-oct21b-b3-listings2",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b3-listings2/prompts/listings-01.md"
+   ]
   }
  ],
- "tasks": [],
- "next": "contact",
+ "tasks": [
+  {
+   "kind": "listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b3-listings2/prompts/listings-01.md"
+   ]
+  }
+ ],
+ "next": "contact2",
  "current": "contact",
  "contact": {
   "rounds": 1,
@@ -85,6 +99,8 @@
  },
  "summary": {},
  "created": "2026-10-21T17:09:53Z",
- "updated": "2026-10-21T17:57:09Z",
- "p2_picks": 16
+ "updated": "2026-10-21T17:57:12Z",
+ "p2_picks": 16,
+ "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct21b-b3-uncovered-facts-needed.json",
+ "uncovered": 2
 }
