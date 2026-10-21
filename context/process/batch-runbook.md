@@ -21,8 +21,10 @@ switch, and what to measure: "Speed-up 2026-10-16" below.
 - **North star:** 100 conversations by end of 2026 (an in-ICP person replying
   with interest). Optimise leads per account first, then cost per lead
   (vendor spend only, never Claude tokens).
-- **Accounts:** the In-ICP view only (niche PM, 11–250 employees). Each batch
-  is 12 at 51–250 + 13 at 11–50. Never re-pick or re-search an account that
+- **Accounts:** niche PM, in size: icp_status In ICP at any vendor size
+  below 251-1K (blank or 1-10 count as 11–50), or 11–250 by vendor size when
+  unverified (Luka 2026-10-21, Rule 10). Each batch is 12 at 51–250 + 13 at
+  11–50; a short 51–250 band fills from 11–50. Never re-pick or re-search an account that
   any earlier batch used. The pre-check runs before any account is pinned.
 - **People:** leasing roles only (C-suite, head of leasing/ops, leasing
   manager, leasing agent). Never property or community managers. Keep going

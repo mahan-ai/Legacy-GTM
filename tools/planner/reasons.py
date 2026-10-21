@@ -155,6 +155,10 @@ REASONS = {
         # Unclassified, Borderline): never selected for a batch (Luka,
         # 2026-10-06: "it must be in-icp only").
         'accounts:not_in_icp',
+        # No size band (`accounts.size_band`, Luka 2026-10-21): an In ICP
+        # account a vendor range calls 251-1K or above, or an unverified
+        # (blank icp_status) account not sized 11-50 or 51-250.
+        'accounts:out_of_size',
     }),
     'fill': frozenset(),  # set from FILL_PRECEDENCE below, the one ordered list
     'route': frozenset({

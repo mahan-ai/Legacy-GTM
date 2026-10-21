@@ -72,6 +72,10 @@ each batch.
 - **Every batch is size-split 12+13** (51-250/11-50 of 25), ranked order
   preserved, never size-first (`accounts.size_targets`, Rules tab share);
   full mechanics in `tools/planner/docs/channel-split.md`.
+- **Size is `accounts.size_band`, not vendor headcount alone** (Luka
+  2026-10-21, account-mapping Rule 10): icp_status In ICP is in size at any
+  `employee_range` below 251-1K (blank/1-10 count as 11-50); blank status
+  still needs 11-50 or 51-250. Else `accounts:out_of_size`.
 - **A pick may walk its `Fallback` chain** to the first row whose required
   facts (from `--facts`) are present and unexpired; no `--facts` = no
   walk, pick keeps its head. Full design in

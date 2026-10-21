@@ -43,7 +43,9 @@ def rid(n: int) -> str:
 
 def company(n: int, size: str, *, icp: str | None = None, domain: bool = True) -> dict:
     values = {'name': [{'value': f'co{n}'}], 'niche': [{'option': {'title': 'Property Management'}}],
-              'employee_range': [{'option': {'title': size}}], 'sub_niche': [{'option': {'title': 'Third-party PM'}}]}
+              'sub_niche': [{'option': {'title': 'Third-party PM'}}]}
+    if size:                    # None: no employee_range at all
+        values['employee_range'] = [{'option': {'title': size}}]
     if domain:
         values['domains'] = [{'domain': f'co{n}.com'}]
     if icp:
@@ -228,6 +230,57 @@ def test_pick_markers_and_syncs():
         pk.commit_pick = saved_commit
 
 
+def test_rule10_pool_and_fill():
+    """Luka, 2026-10-21 (Rule 10): In ICP accounts with a blank or 1-10 vendor
+    size count on the 11-50 side, In ICP 251-1K stays out, and so does an
+    unverified account with no size. A 51-250 band of 2 still fills the
+    batch to 25 from the small side (its spares pre-checked too)."""
+    cos = ([company(i, '51-250') for i in range(101, 103)]
+           + [company(i, None, icp='In ICP') for i in range(103, 118)]
+           + [company(i, '1-10', icp='In ICP') for i in range(118, 133)]
+           + [company(i, '251-1K', icp='In ICP') for i in range(133, 135)]
+           + [company(i, None) for i in range(135, 137)])
+    uni = (cos, {}, {})
+    with Root():
+        doc = pk.pool('r10', '2026-10-06', cos, pk.rank(None, uni, len(cos), '2026-10-06', [], None))
+        check('rule 10: in_icp counts the size-eligible only', doc['in_icp'], 32)
+        check('rule 10: never picked by band (blank and 1-10 on the 11-50 side)',
+              (doc['never_picked'], doc['never_picked_by_band']), (32, {'51-250': 2, '11-50': 30}))
+
+    fake = SimpleNamespace(load_universe=lambda attio: uni, pick_accounts=accounts.pick_accounts)
+    saved = pk.accounts_mod, pk.sheet_mod, pk.Attio, pk.subprocess
+
+    def run(cmd, check=False, **kw):
+        if cmd[2:4] == ['tools.finder', 'identity']:
+            cfile, label = cmd[cmd.index('--accounts-file') + 1], cmd[cmd.index('--label') + 1]
+            rows = json.load(open(cfile))['refill_accounts']
+            with open(f'tools/finder/runs/2026-10-21-{label}-identity.csv', 'w') as f:
+                f.write('record_id,icp_verdict,name_action,attio_icp_status\n')
+                f.writelines(f"{r['record_id']},in_third_party_pm,kept,In ICP\n" for r in rows)
+        return SimpleNamespace(returncode=0)
+
+    pk.accounts_mod = fake
+    pk.sheet_mod = SimpleNamespace(read_campaigns=lambda cli: [], GsheetsCLI=lambda dry_run: None)
+    pk.Attio = type('NoNetworkAttio', (saved[2],), {'__init__': lambda self, dry_run=True: None})
+    pk.subprocess = SimpleNamespace(run=run)
+    try:
+        with Root():
+            sys.argv = ['pick.py', '--label', 'r10', '--batches', 'b1']
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = pk.main()
+            out = buf.getvalue()
+            cand = json.load(open('tools/planner/runs/2026-10-06-r10-candidates.json'))['refill_accounts']
+            check('rule 10 pick: exit 0', code, 0)
+            check('rule 10 pick: the short 51-250 band\'s slots are pre-checked on the 11-50 side',
+                  len(cand) >= 25, True)
+            check('rule 10 pick: no 251-1K or unsized unverified account is a candidate',
+                  {c['record_id'] for c in cand} & {rid(i) for i in range(133, 137)}, set())
+            check('rule 10 pick: the batch is filled to 25 (2 at 51-250)', 'b1: 25 accounts (2 at 51-250)' in out, True)
+    finally:
+        pk.accounts_mod, pk.sheet_mod, pk.Attio, pk.subprocess = saved
+
+
 class GitRepo:
     """A throwaway work repo on main with a bare origin, as cwd and as the
     root Cursor's batch.py commits in. No global git config, no GitHub."""
@@ -391,7 +444,7 @@ def test_log_sync_command():
 
 if __name__ == '__main__':
     for t in (test_rank_uncapped, test_pool_counts, test_pool_only_cli, test_pick_markers_and_syncs,
-              test_commit_pick_git, test_log_sync_command):
+              test_rule10_pool_and_fill, test_commit_pick_git, test_log_sync_command):
         print(t.__name__)
         t()
     print(f'{len(FAILURES)} FAILED' if FAILURES else 'all pick tests passed')

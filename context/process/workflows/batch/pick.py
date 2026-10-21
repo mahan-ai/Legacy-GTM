@@ -11,7 +11,13 @@ and pin one cohort file per batch.
 - Takes 12 accounts at 51-250 + 13 at 11-50 per batch (Luka, 2026-10-08), plus
   spares, and runs the identity + ICP pre-check on them (about $0.0002 an
   account). Out verdicts and unverified identities are dropped; a short band
-  fills from the other band.
+  fills from the other band, so each batch still gets 25 (the other band's
+  spares are pre-checked for the slots the short band cannot fill).
+- Size (Luka, 2026-10-21, account-mapping.md Rule 10): an icp_status In ICP
+  account is in size at any vendor employee_range below 251-1K; an account
+  with a blank icp_status needs 11-50 or 51-250. The band is
+  `accounts.size_band`: 51-250 big, everything else (11-50, 1-10, blank)
+  the 11-50 side. A pick's `employee_range` below is that band.
 - `--apply` writes the pre-check's names and ICP verdicts to Attio (blank
   icp_status only) and pins the cohorts. Without it nothing is written.
 
@@ -42,8 +48,9 @@ are written. --pool-only counts it without picking:
 
     python3 context/process/workflows/batch/pick.py --label pool-oct15 --pool-only [--apply]
 
-- in_icp: Luka's In-ICP view (niche Property Management, 11-50 or 51-250)
-  minus icp_status Out - .../Unreachable/Borderline.
+- in_icp: the size-eligible universe (niche Property Management;
+  `accounts.size_band`: In ICP below 251-1K, or 11-50/51-250 when
+  unverified) minus icp_status Out - .../Unreachable/Borderline.
 - never_picked: every account pick_accounts would return, uncapped (the
   pick ranks from its top 200 per band), minus used_ids(). Dry prints the
   numbers; --apply writes the json (no Attio write, no sheet sync).
@@ -64,6 +71,7 @@ from datetime import date, datetime, timezone
 from tools.ingest.attio import Attio
 from tools.ingest.ledger import Ledger
 from tools.planner import accounts as accounts_mod, fill, reasons, sheet as sheet_mod
+from tools.planner.accounts import size_band
 
 BIG, SMALL = 12, 13          # 51-250 / 11-50 accounts per batch
 SPARE = 1.25                 # pre-check this many candidates per needed slot
@@ -174,10 +182,12 @@ def rank(attio, universe, n: int, plan_date: str, rows, persona_fn) -> list:
 
 
 def is_in_icp(company: dict) -> bool:
-    """Luka's In-ICP view: the universe minus the icp_status values the
-    pick's gate excludes (accounts._gate)."""
+    """The pool's In-ICP count: size-eligible (`accounts.size_band`, the
+    pick's own size rule) minus the icp_status values the pick's gate
+    excludes (accounts._gate)."""
     icp = Attio.value(company, 'icp_status') or ''
-    return not (icp.startswith('Out') or icp in ('Unreachable', 'Borderline'))
+    return bool(size_band(company)) and not (
+        icp.startswith('Out') or icp in ('Unreachable', 'Borderline'))
 
 
 def pool(label: str, plan_date: str, companies: list[dict], ranked_all: list, out=()) -> dict:
@@ -244,6 +254,8 @@ def main() -> int:
             bands[p.employee_range].append({'record_id': p.record_id, 'name': p.name, 'domain': p.domain,
                                             'employee_range': p.employee_range})
     want = {'51-250': int(BIG * n * SPARE) + 2, '11-50': int(SMALL * n * SPARE) + 2}
+    for b, other in (('51-250', '11-50'), ('11-50', '51-250')):   # a short band's slots
+        want[other] += max(0, want[b] - len(bands[b]))            # go to the other band
     cand = bands['51-250'][:want['51-250']] + bands['11-50'][:want['11-50']]
     print(f"fresh ranked: 51-250 {len(bands['51-250'])}, 11-50 {len(bands['11-50'])}; pre-checking {len(cand)}")
     print(f"fresh pool before this pick (uncapped): {pool_line(pool(a.label, a.plan_date, universe[0], ranked_all))}")
