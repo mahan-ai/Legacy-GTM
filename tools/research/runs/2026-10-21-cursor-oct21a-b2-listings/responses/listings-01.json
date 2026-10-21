@@ -1,0 +1,95 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "03c14ec8-de93-40fd-806d-38057c126f68",
+      "domain": "nearurbanliving.com",
+      "name": "Near Urban Living",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://nearurbanlivingllc.propertyware.com/rentals.html",
+      "category": "none",
+      "listing": null,
+      "evidence": "The current-listings page on nearurbanliving.com embeds Propertyware (sid 589627392). The listings endpoint on 2026-10-21 returned unitCount 0 and an empty buildings array, with search cities San Antonio, San Marcos, Converse, Parma, and South Euclid.",
+      "unknowns": "No third-party rental naming Near Urban Living was found. Could not confirm whether vacancies exist off this Propertyware feed."
+    },
+    {
+      "account_id": "03c7ace9-2d95-437d-a62d-591881d9cc65",
+      "domain": "augustrealestate.com",
+      "name": "August Real Estate Co.",
+      "listing_model": "mixed",
+      "live_listings": 1,
+      "feed_url": "https://expopark.securecafe.com/onlineleasing/expo-park-llc/floorplans/all-units",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 3809-106 at Expo Park",
+        "address_full": "4121 Commerce St, Dallas, TX 75226",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://expopark.securecafe.com/onlineleasing/expo-park-llc/floorplans/all-units",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Expo Park is on August Real Estate Co.'s properties page and expo-park page. expopark.com links to this RentCafe feed, which on 2026-10-21 showed one apartment, unit 3809-106, a 1-bed/2-bath starting at $3,500."
+      },
+      "evidence": "August Real Estate Co. is a Dallas developer and manager. Lakewood Tower on its site is an office building. The only residential availability on the Expo Park RentCafe feed was unit 3809-106; that community feed has no per-unit listed date.",
+      "unknowns": "Realtor.com still showed other Expo Park floor plans with May available dates. Those units were not on the live RentCafe all-units page, so they were not used. No listed date for unit 3809-106."
+    },
+    {
+      "account_id": "04333d6c-a6e8-46f8-bf9a-00935f75c1e7",
+      "domain": "domahomemanagement.com",
+      "name": "Dōma",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Dōma's site describes private residence care (preventive maintenance, vendors, travel readiness) in Dallas and Dallas Lake Country, with Charlotte on a 2027 waitlist. Checked the homepage, Dallas, Dallas Lake Country, Charlotte, and concierge pages; none is a rental listings feed.",
+      "unknowns": "No AppFolio, Buildium, Propertyware, or RentCafe feed was found for this domain."
+    },
+    {
+      "account_id": "04377b88-f214-4883-a4be-6924fad67d99",
+      "domain": "stintinomanagement.com",
+      "name": "Stintino Management",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://www.pineridgeatreynolda.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bedroom at Pine Ridge at Reynolda",
+        "address_full": "2745 Basswood Ct, Winston-Salem, NC 27106",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.pineridgeatreynolda.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Pine Ridge at Reynolda is a Stintino Management community site: the page uses the same G5 client id as stintinomanagement.com (g5-c-67q3v1civ-stintino-management-llc). The homepage advertises 1-bedrooms starting at $735, only 2 units."
+      },
+      "evidence": "Stintino Management's own site is an apartment operator (our-properties). The Pine Ridge homepage, checked 2026-10-21, offers 1-bedrooms (only 2 units) and 2-bedroom townhomes starting at $1,045. Community sites do not publish a per-unit listed date.",
+      "unknowns": "The 2-bedroom townhomes have no unit count on that page. Other Stintino communities were not inventoried, so 2 is only the stated open 1-bedrooms at Pine Ridge."
+    },
+    {
+      "account_id": "04673974-e5f6-4dab-8b12-6f0896f6ed3d",
+      "domain": "primeramanagement.com",
+      "name": "Primera Property Management",
+      "listing_model": "per-address",
+      "live_listings": 9,
+      "feed_url": "https://primeramgmt.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "6848 S Keeler Ave",
+        "address_full": "6848 S Keeler Ave, Chicago, IL 60629",
+        "days": 33,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-18",
+        "source_url": "https://www.zillow.com/homes/6848-S-Keeler-Ave-Chicago,-IL-60629_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "primeramgmt.appfolio.com/listings shows 6848 S. Keeler, Chicago, IL 60629 at $2,200, and the detail page names Primera Property Management LLC. The Zillow rental description matches that AppFolio text, and the latest rent is $2,200 after a 10/8/2026 price change."
+      },
+      "evidence": "AppFolio showed 9 Chicago rentals on 2026-10-21. Zillow's latest Listed for rent row for 6848 S Keeler Ave is 9/18/2026 ($2,300, then $2,200 on 10/8/2026), which is 33 days before 2026-10-21. 4117 S Albany Ave #3F was listed for rent the same day; 3128 W 54th St #2F was listed 10/9/2026 (12 days) and 4446 S Hermitage Ave #1F on 10/8/2026 (13 days).",
+      "unknowns": "No Zillow rental price history for the garden unit at 6204 S McVicker Ave, 7432 S Rhodes Ave, 6045 S Keating Ave unit 1, or 926 S Oakley Blvd unit 1. Those four are on the AppFolio feed but undated."
+    }
+  ]
+}
