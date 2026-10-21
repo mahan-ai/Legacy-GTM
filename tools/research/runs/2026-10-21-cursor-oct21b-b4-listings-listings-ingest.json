@@ -1,0 +1,97 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-21-cursor-oct21b-b4-listings-listings-ingest",
+ "label": "cursor-oct21b-b4-listings-listings-ingest",
+ "started": "2026-10-21T17:52:53Z",
+ "ended": "2026-10-21T17:52:53Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-21-cursor-oct21b-b4-listings",
+  "today": "2026-10-21",
+  "facts_path": "/workspace/tools/research/runs/2026-10-21-cursor-oct21b-b4-listings-facts.json",
+  "facts_written": 14,
+  "by_category": {
+   "with_days": 3,
+   "no_days": 2,
+   "none": 1
+  },
+  "accounts": [
+   {
+    "account_id": "1440b781-3b58-411a-8e97-384988869cf1",
+    "domain": "pmisaccapital.com",
+    "name": "PMI Sac Capital",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "14486d44-9096-4e08-9852-4eae125dba09",
+    "domain": "smithmgt.com",
+    "name": "Smith Management Co., LLC",
+    "listing_model": "mixed",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "14d6f8a2-9d2f-4639-acd3-26957e3afc8e",
+    "domain": "foothillsre.com",
+    "name": "Foothills Realty and Management",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "15514e43-841d-4f12-8cb1-977b1e43bdcf",
+    "domain": "fredfloridalaw.com",
+    "name": "The Law Office of Frederic E. Waczewski, P.A.",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "15aff647-5f41-43bf-b34d-683b883c1237",
+    "domain": "fx3management.com",
+    "name": "Fx3 Management",
+    "listing_model": "mixed",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "15cd1b88-c5f0-4ec4-bd24-85f5917e50f1",
+    "domain": "triplettre.com",
+    "name": "Triplett Companies",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}
