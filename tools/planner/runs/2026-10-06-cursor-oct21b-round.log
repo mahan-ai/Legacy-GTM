@@ -92,3 +92,10 @@ git push to main: FAILS: To https://github.com/nairon-ai/gtm-hub
  ! [rejected]          HEAD -> main (fetch first)
 error: failed to push some refs to 'https://github.com/nairon-ai/gtm-h
 check: NOT READY (EXA_API_KEY)
+batch_log: 74 rows (69 batches, 14 days) written to Batches!A1:Y75
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 0   [2026-10-21T17:13:20Z]
+batch_log: Daily: 21 days; totals People contacted 2035, Emails sent 1936, Accounts used 1446, Accounts selected 1361, People found 10095, Contacted at searched accounts 1903, New conversations 9; reached to date 1075, In-ICP 3932, never picked 2219; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+batch_log: 74 rows (69 batches, 14 days) written to Batches!A1:Y75
+batch_log: Daily: 21 days; totals People contacted 2035, Emails sent 1936, Accounts used 1446, Accounts selected 1361, People found 10095, Contacted at searched accounts 1903, New conversations 9; reached to date 1075, In-ICP 3932, never picked 2219; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M22 + Daily!O1:O2
+[2026-10-21T17:16:57Z] retry prepare: failure and attempt counters cleared
