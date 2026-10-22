@@ -1,0 +1,72 @@
+{
+ "run_id": "2026-10-22-cursor-oct22b-b1-listings2",
+ "generated_at": "2026-10-22T13:41:51Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "c743b11e-0d53-456c-8a29-a30ed7aa426b",
+   "domain": "awperry.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; A.W. Perry's site lists a commercial office and flex portfolio (https://awperry.com/properties/, including available flex office/warehouse at 1 Pond Park Road, Hingham) and for-sale residential home sites on https://awperry.com/residential-communities/ (Keene Street, Duxbury, and the Brio condos they developed in Hingham). awperry.appfolio.com/listings returns AppFolio's page-not-found. No residential rental feed."
+  },
+  {
+   "scope": "account",
+   "account_id": "785f673c-2194-476b-89a1-426478fed914",
+   "domain": "redrockrg.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model mixed; The AppFolio feed shows 51 residential listings (apartment communities plus two houses). Zillow price history for 1216 Krin Ave has a latest Listed for rent row on 2026-10-18 at $2,500, which is 4 days before 2026-10-22, so it is under the 30-day floor. 1200 Gladstone Ave is also on the feed (available 11/14/2026) but two Zillow URL attempts returned the home-value page, not a rental. 2217 Green Springs Hwy #H, a Green Springs Village unit still on the feed, was listed for rent 2026-02-12 (252 days) and was not used."
+  },
+  {
+   "scope": "account",
+   "account_id": "785f673c-2194-476b-89a1-426478fed914",
+   "domain": "redrockrg.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "1216 Krin Ave",
+   "source_url": "https://www.zillow.com/homes/1216-Krin-Ave-Birmingham,-AL-35213_rb/",
+   "evidence": "On Red Rock Realty Group's AppFolio feed today as a 3-bed/2-bath single-family home at $2,500, and the Zillow rental (Birmingham, AL 35213) repeats that listing's wording, including that the home is vacant and furnishings were for photos only. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "2c0ed19c-6298-4646-bfef-74870cf666fd",
+   "domain": "teamworkres.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow price history for 331 Crown Point Dr shows the latest Listed for rent on 2026-09-17 at $1,300, then a price change to $1,280 on 2026-09-30. 2026-10-22 minus 2026-09-17 is 35 days. Two other live homes are older than 70 days and were not used: 1619 Doverhill Pl, Charlotte, NC 28262 and 1909 E Ozark Ave APT 4, Gastonia, NC 28054 were both listed for rent on 2026-07-02 (112 days). The $0 listing at 4009 Corning Pl #E2-257 is the firm's office and was not counted."
+  },
+  {
+   "scope": "account",
+   "account_id": "2c0ed19c-6298-4646-bfef-74870cf666fd",
+   "domain": "teamworkres.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "331 Crown Point Dr",
+   "source_url": "https://www.zillow.com/homes/331-Crown-Point-Dr-Salisbury,-NC-28146_rb/",
+   "evidence": "On Teamwork Real Estate Solutions' AppFolio feed today as The Lofts at Crown Point, 3 bed/1 bath at $1,280, and the Zillow rental (Salisbury, NC 28146) uses that same loft-townhome description and current rent. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "2c0ed19c-6298-4646-bfef-74870cf666fd",
+   "domain": "teamworkres.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_days",
+   "value": "35",
+   "source_url": "https://www.zillow.com/homes/331-Crown-Point-Dr-Salisbury,-NC-28146_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-09-17"
+  }
+ ]
+}

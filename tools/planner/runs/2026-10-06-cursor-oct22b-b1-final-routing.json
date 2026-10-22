@@ -245,18 +245,14 @@
  },
  "Other+Property Management / no-sub / 11-50 / VP/Director / Executive / Owner / no-track": {
   "campaigns": [
-   "4086413"
+   "4091649"
   ],
   "require": [
-   "firstName",
-   "listing_name",
-   "outreach_hook"
+   "firstName"
   ],
   "require_by_campaign": {
-   "4086413": [
-    "firstName",
-    "listing_name",
-    "outreach_hook"
+   "4091649": [
+    "firstName"
    ]
   }
  },
@@ -298,7 +294,8 @@
  },
  "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track": {
   "campaigns": [
-   "4086413"
+   "4086413",
+   "4091649"
   ],
   "require": [
    "firstName",
@@ -310,24 +307,29 @@
     "firstName",
     "listing_name",
     "outreach_hook"
+   ],
+   "4091649": [
+    "firstName"
    ]
   }
  },
  "Other+Property Management / no-sub / 51-250 / VP/Director / Executive / Owner / no-track": {
   "campaigns": [
-   "4091646",
+   "4086413",
    "4091649"
   ],
   "require": [
    "firstName",
+   "listing_name",
    "outreach_hook"
   ],
   "require_by_campaign": {
    "4091649": [
     "firstName"
    ],
-   "4091646": [
+   "4086413": [
     "firstName",
+    "listing_name",
     "outreach_hook"
    ]
   }
@@ -414,7 +416,6 @@
   "a34b600f-51e0-4332-9307-de270c8b3372",
   "ba4eadc0-1314-4813-bf45-a3abf1b5af79",
   "c2640602-372d-4e27-902b-48813943daa3",
-  "c2da9ebb-2596-4574-8f47-a1c45d30866d",
   "ce542872-aa8c-4afc-8129-6188cedf9af6",
   "d2021ecf-15c7-4f0a-b1f7-0aca336b5fc7",
   "d55f40e1-0cc0-464d-abb3-dab205a4f9c5",
@@ -472,7 +473,6 @@
   "11b0e25c-3fd5-42b6-a003-4dcbe9a67cf0": "LinkedIn",
   "c2640602-372d-4e27-902b-48813943daa3": "Email",
   "ce542872-aa8c-4afc-8129-6188cedf9af6": "Email",
-  "c2da9ebb-2596-4574-8f47-a1c45d30866d": "Email",
   "ba4eadc0-1314-4813-bf45-a3abf1b5af79": "Email"
  },
  "person_campaign": {
@@ -493,27 +493,29 @@
   "7fdd0e02-2578-4e1c-895e-658cff059da0": "4091647",
   "69308467-a71a-42f1-bff0-3d98f6dd73b9": "4091659",
   "8f3c55e3-fa80-4d2a-a7f7-6f9ee90b4ecb": "4086413",
-  "a34b600f-51e0-4332-9307-de270c8b3372": "4086413",
+  "a34b600f-51e0-4332-9307-de270c8b3372": "4091649",
   "fc7f16ca-1da4-4213-a05b-979802553468": "li-sales-l4-mahan-no-note",
   "53c7f45b-ce98-439b-beaf-48e11d02c0db": "4091646",
   "6bdf2cc2-4eb2-491a-8966-fde78ad7568e": "4091654",
   "01008c9e-c030-4c0d-8181-0088fb42cff7": "4091647",
   "0e01a8c0-40c1-4acd-8406-e2398dea3e6b": "4086413",
   "626bf441-a946-4235-83db-67a2693bb40b": "4091649",
-  "63732602-c199-45e7-b27c-87d7df76aa0f": "4091649",
-  "86b34de9-cfe0-4f70-be18-75f1b6ebf3af": "4086413",
+  "63732602-c199-45e7-b27c-87d7df76aa0f": "4086413",
+  "86b34de9-cfe0-4f70-be18-75f1b6ebf3af": "4091649",
   "2ab10719-dbaa-4112-9fa8-9b827c578162": "4091651",
   "e3b8ab1c-e941-4a2f-9a12-cb3178afc484": "4091652",
   "a0f02b24-7c76-4aa5-b780-70aab7d87a17": "4091659",
   "11b0e25c-3fd5-42b6-a003-4dcbe9a67cf0": "li-podcast-l4-mahan-no-note",
   "c2640602-372d-4e27-902b-48813943daa3": "4091651",
   "ce542872-aa8c-4afc-8129-6188cedf9af6": "4091651",
-  "c2da9ebb-2596-4574-8f47-a1c45d30866d": "4091646",
   "ba4eadc0-1314-4813-bf45-a3abf1b5af79": "4091651"
  },
  "person_vars": {
   "08d8da78-2040-46d9-8b8b-ba81e66f11a0": {
    "listing_name": "unit 301 at Peabody Apartments"
+  },
+  "e020c83a-cb8a-4e2f-bcea-0b272358c028": {
+   "listing_name": "1216 Krin Ave"
   },
   "60cfa0d4-d6d7-42f0-ba18-4407bc5acf06": {
    "listing_name": "unit 5301 at The Avery"
@@ -536,6 +538,9 @@
   "0e01a8c0-40c1-4acd-8406-e2398dea3e6b": {
    "listing_name": "4329 Witherby St"
   },
+  "63732602-c199-45e7-b27c-87d7df76aa0f": {
+   "listing_name": "unit 5301 at The Avery"
+  },
   "2ab10719-dbaa-4112-9fa8-9b827c578162": {
    "listing_name": "525 W Lafayette Blvd, unit 12E"
   },
@@ -554,6 +559,7 @@
  },
  "person_vars_expire": {
   "08d8da78-2040-46d9-8b8b-ba81e66f11a0": "2026-10-24",
+  "e020c83a-cb8a-4e2f-bcea-0b272358c028": "2026-10-24",
   "60cfa0d4-d6d7-42f0-ba18-4407bc5acf06": "2026-10-24",
   "027a4a31-9b66-421a-9c9d-e4f9bad4f29c": "2026-10-24",
   "6320e785-d37d-45f4-889f-bdd8406d85de": "2026-10-24",
@@ -561,6 +567,7 @@
   "8f3c55e3-fa80-4d2a-a7f7-6f9ee90b4ecb": "2026-10-24",
   "6bdf2cc2-4eb2-491a-8966-fde78ad7568e": "2026-10-24",
   "0e01a8c0-40c1-4acd-8406-e2398dea3e6b": "2026-10-24",
+  "63732602-c199-45e7-b27c-87d7df76aa0f": "2026-10-24",
   "2ab10719-dbaa-4112-9fa8-9b827c578162": "2026-10-24",
   "a0f02b24-7c76-4aa5-b780-70aab7d87a17": "2026-10-24",
   "c2640602-372d-4e27-902b-48813943daa3": "2026-10-24",

@@ -1,0 +1,70 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-22-cursor-oct22b-b1-listings2-listings-ingest",
+ "label": "cursor-oct22b-b1-listings2-listings-ingest",
+ "started": "2026-10-22T13:41:51Z",
+ "ended": "2026-10-22T13:41:51Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-22-cursor-oct22b-b1-listings2",
+  "today": "2026-10-22",
+  "facts_path": "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-listings2-facts.json",
+  "facts_written": 6,
+  "by_category": {
+   "with_days": 1,
+   "no_days": 1,
+   "none": 1
+  },
+  "accounts": [
+   {
+    "account_id": "c743b11e-0d53-456c-8a29-a30ed7aa426b",
+    "domain": "awperry.com",
+    "name": "A.W. Perry",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "785f673c-2194-476b-89a1-426478fed914",
+    "domain": "redrockrg.com",
+    "name": "Red Rock Realty Group",
+    "listing_model": "mixed",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "2c0ed19c-6298-4646-bfef-74870cf666fd",
+    "domain": "teamworkres.com",
+    "name": "Teamwork Real Estate Solutions",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}
