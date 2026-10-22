@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-21T18:55:59Z",
- "updated": "2026-10-22T07:12:26Z",
+ "updated": "2026-10-22T07:13:39Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct21c-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct21c-b2-cursor-state.json",
@@ -670,7 +670,7 @@
    "commit": "committed and pushed to main"
   },
   "b4": {
-   "status": "dispatching",
+   "status": "done",
    "gate": {
     "ok": true,
     "checks": [
@@ -722,13 +722,19 @@
     "holds": {},
     "drafts": []
    },
-   "report": null,
-   "at": "2026-10-22T07:12:26Z",
+   "report": "tools/ingest/runs/2026-10-22-cursor-oct21c-b4-dispatch.json",
+   "at": "2026-10-22T07:13:39Z",
    "approved": 9,
    "flipped": 9,
    "approved_at": "2026-10-22T07:11:34Z",
    "dry_report": "tools/ingest/runs/2026-10-22-cursor-oct21c-b4-dispatch-dry-check.json",
-   "dispatch_started": 1792653146.776997
+   "dispatch_started": 1792653146.776997,
+   "pushed": 13,
+   "held": 0,
+   "held_by_reason": {},
+   "balanced": true,
+   "day": "2026-10-22",
+   "error": null
   }
  },
  "writeback": null,
