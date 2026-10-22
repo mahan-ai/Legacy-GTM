@@ -158,3 +158,23 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-22T13:17:57Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct22b-b4-c2-input.json --label cursor-oct22b-b4-c2 --cap-usd 1.50 --apply   [2026-10-22T13:17:57Z]
+pick  arrived 16  passed 15  stopped 1  BALANCED
+recheck  arrived 3  passed 3  stopped 0  BALANCED
+convention  arrived 12  passed 4  stopped 8  BALANCED
+finders  arrived 8  passed 2  stopped 6  BALANCED
+verify  arrived 6  passed 6  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 15  passed 9  stopped 6  BALANCED
+write  arrived 16  passed 16  stopped 0  BALANCED
+queue  arrived 9  passed 9  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (1)  14058aeb-0295-4b56-a48c-14168b005993
+-- convention stopped, by reason --
+  convention:no_pattern  (3)  c5946e55-dfde-4143-a783-1958b58b19f4, 1b9feaf7-29cb-4bb8-99e6-b1272658daa3, 25b19418-33ea-43aa-854e-668a85664a49
+  convention:not_verified  (5)  c2013889-2894-4d5d-a438-7505ba271808, 203587ab-9e17-4386-a19e-4db005c3126b, 15cd54a8-cb5c-4dd6-9b94-ff34ff5b5bec, 57eb7ef7-dae1-4a9c-89e7-302fed3b09eb, d28b40ba-3f9d-425d-b738-0b60f9a3b238
+-- finders stopped, by reason --
+  finder:not_found  (6)  1b9feaf7-29cb-4bb8-99e6-b1272658daa3, 25b19418-33ea-43aa-854e-668a85664a49, c2013889-2894-4d5d-a438-7505ba271808, 203587ab-9e17-4386-a19e-4db005c3126b, 57eb7ef7-dae1-4a9c-89e7-302fed3b09eb
+-- outcome stopped, by reason --
+  contact:not_found  (6)  c2013889-2894-4d5d-a438-7505ba271808, 203587ab-9e17-4386-a19e-4db005c3126b, 57eb7ef7-dae1-4a9c-89e7-302fed3b09eb, d28b40ba-3f9d-425d-b738-0b60f9a3b238, 1b9feaf7-29cb-4bb8-99e6-b1272658daa3
+[exit 0]
