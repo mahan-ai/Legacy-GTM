@@ -396,3 +396,5 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-22T08:16:59Z] b2: launched contact2 (pid 54648, attempt 1)
 [2026-10-22T08:16:59Z] b3: launched hooks-write (pid 54649, attempt 1)
 [2026-10-22T08:16:59Z] b4: launched hooks-judge (pid 54650, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T08:17:09Z]
