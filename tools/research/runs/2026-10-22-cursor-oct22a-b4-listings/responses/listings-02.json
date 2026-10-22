@@ -1,0 +1,83 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "2aa97afb-0526-4080-9166-4a803c8570b8",
+      "domain": "dimensions-apts.com",
+      "name": "Dimensions-Apts LLC",
+      "listing_model": "mixed",
+      "live_listings": 9,
+      "feed_url": "https://dimensions.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "808 W Junior Terrace",
+        "address_full": "808 W Junior Terrace #907, Chicago, IL 60613",
+        "days": 57,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-26",
+        "source_url": "https://www.zillow.com/homes/808-W-Junior-Ter-907-Chicago,-IL-60613_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "dimensions.appfolio.com/listings shows 808 W. Junior Terrace #907, Chicago, IL 60613, $1,695, 1 bed, available now, and the building is on dimensions-apts.com. Zillow names the building 808-12 W Junior Terrace, rent $1,695, and says to view it on dimensions-apts."
+      },
+      "evidence": "Latest Listed for rent row is 2026-08-26, 57 days before 2026-10-22. 525 S Dearborn APT 308 was listed 2026-09-17 (35 days). 537 S Dearborn 5C (2026-08-05, 78 days), 8D (2026-07-29, 85 days), and 525 S Dearborn 208 (2026-04-08, 197 days) are 70 or more days and were not used.",
+      "unknowns": "No Zillow rental price history for 4810 N Linder 2A, 3204 N Broadway, 7401 W Addison unit 1, or 7226 W Roosevelt 7226-2."
+    },
+    {
+      "account_id": "2ad55c9d-4136-4c20-a96c-f2a2653fb1e2",
+      "domain": "evolutionpmgroup.com",
+      "name": "Evolution Property Management LLC",
+      "listing_model": "per-address",
+      "live_listings": 16,
+      "feed_url": "https://evolutionpmgroup.com/status/for-rent",
+      "category": "none",
+      "listing": null,
+      "evidence": "The for-rent feed has 16 residential-lease posts (10 on page 1, 6 on page 2; page 3 is 404). Sampled pages, including 7710 Lake Vista Ct #205, and the RSS pubDates, all say Updated on February 15, 2022, and the copy still cites 2020-2021 seasons. That is far past 70 days.",
+      "unknowns": "Did not pull a Zillow listed-for-rent date for each of the 16; the site's own updated date is 2022-02-15 on every page checked."
+    },
+    {
+      "account_id": "2b26c2a4-35db-4cdc-859e-4884c748d562",
+      "domain": "integritypmlv.com",
+      "name": "Integrity Property Management and Investments",
+      "listing_model": "per-address",
+      "live_listings": 12,
+      "feed_url": "https://integrityrealestateandpropertymanagement.managebuilding.com/Resident/public/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "10406 Morning Drop Avenue",
+        "address_full": "10406 Morning Drop Avenue, Las Vegas, NV 89129",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://integrityrealestateandpropertymanagement.managebuilding.com/Resident/public/rentals",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On the firm's Buildium rentals page today at $2,410, 4 bed / 3 bath, available September 25. The Zillow rental description and $2,410 rent match that card."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 10406 Morning Drop Ave is 2026-09-24, which is 28 days before 2026-10-22, under the 30-day floor, so the home is named without a days figure. https://www.zillow.com/homes/10406-Morning-Drop-Ave-Las-Vegas,-NV-89129_rb/ 2003 High Mesa Dr listed 2026-08-02 (81 days), 11556 Kindle Corner Ave listed 2026-08-07 (76 days), 11073 Zampino St listed 2026-08-09 (74 days), and 8604 Splendid Leaf Ct listed 2026-07-21 (93 days) are 70 or more days and were not used.",
+      "unknowns": "510 Mahogany Ridge Street is on the Buildium feed (available 8/6/2026, MLS 2807055, courtesy Integrity Property Management) but Zillow opened a for-sale page and the MLS mirror had no list date."
+    },
+    {
+      "account_id": "2b2f8681-2791-44af-81c1-b33f4839dbf3",
+      "domain": "rbmofca.com",
+      "name": "RBM of California, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 10,
+      "feed_url": "https://www.rbmofca.com/residential-1",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at RBM Westwood Apartments",
+        "address_full": "2121 Westwood Blvd, Los Angeles, CA 90025",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.2121westwood.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "rbmofca.com/rbm2121westwood invites tours at 2121Westwood@RBMofCA.com. 2121westwood.com, using WestwoodLeasing@RBMofCA.com, lists a studio floor plan. HotPads titles the building RBM Westwood Apartments and shows studio unit 112."
+      },
+      "evidence": "Apartment community: no per-unit listed-for-rent date on the firm's pages. The residential menu markets 10 multifamily buildings. HotPads says Listed Mar 1 with no year, so that date was not turned into a days count.",
+      "unknowns": "HotPads year for Listed Mar 1 is not printed. Unit counts at the other nine communities were not totaled."
+    }
+  ]
+}
