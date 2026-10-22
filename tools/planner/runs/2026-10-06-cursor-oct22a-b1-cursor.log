@@ -388,3 +388,13 @@ report /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b1-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-22-cursor-oct22a-b1-openers --apply   [2026-10-22T08:24:10Z]
+run 2026-10-22-cursor-oct22a-b1-openers
+  8662db36-82cd-4785-9b1a-957710ba417e  hook_status=draft  outreach_hook='37 S Ellwood Ave in Baltimore went from $2,975 to $2,500.'
+  8c0edfd1-75ff-4b07-810e-7770d085099f  hook_status=draft  outreach_hook='11004 S Esmond St is up for rent over in Chicago.'
+  f440c085-51d0-4125-a85b-fd932732f9d5  hook_status=draft  outreach_hook="6733 Del Norte Ln's 2-bed is at $2,895 in Dallas."
+  635df6cb-1ea6-4572-a706-34a963740748  hook_status=draft  outreach_hook='Rent on 1017 Bren Arbor Ct is $1,850 in Fuquay Varina.'
+stamp  arrived 4  passed 4  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b1-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-22-cursor-oct22a-b1-hooks --apply   [2026-10-22T08:24:13Z]
