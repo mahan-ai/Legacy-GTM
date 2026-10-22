@@ -157,3 +157,37 @@ outcome  arrived 1  passed 1  stopped 0  BALANCED
 write  arrived 1  passed 1  stopped 0  BALANCED
 queue  arrived 1  passed 1  stopped 0  BALANCED
 [exit 0]
+[plan lock: waited 12s]   [2026-10-22T07:59:22Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct22a-b4-cohort.txt --date 2026-10-06 --today 2026-10-22 --label cursor-oct22a-b4-r2 --facts /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b4-listings-facts.json   [2026-10-22T07:59:22Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 15  stopped 10  BALANCED
+fill  arrived 25  passed 17  stopped 8  BALANCED
+route  arrived 17  passed 17  stopped 0  BALANCED
+research  arrived 6  passed 0  stopped 6  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (9)  29dff49d-42e3-4f42-9192-94271550d8c1, 29f77004-1d97-4130-8756-5ea3e4e89e28, 2a6a623f-7e50-48dd-9637-f6cbf6b9c7d0, 2a953d6e-4c73-4bd3-bf74-dd388d0e8e04, 2aa0b3a2-f211-42b4-a89d-b8d608cad10b
+  accounts:not_available  (1)  2aa97afb-0526-4080-9166-4a803c8570b8
+-- fill stopped, by reason --
+  fill:level_taken  (5)  a4b7485b-11c6-46c8-a686-38ecff16f060, 59cdf0fc-1e8b-4e2d-8404-479333207d69, 3f53ae22-6b30-4459-bfe5-cfb277e7cbb5, 43a8c7d1-78b9-4b40-9665-8eae631fe21a, fb03d0b9-3b61-4409-97f6-808924fef24c
+  fill:no_persona  (1)  01910087-3197-4bb9-9ebe-1d8513a96e6f
+  fill:lookup_failed  (2)  a092b28d-bfe6-4e08-9ef4-cde9b1517807, 6df6989e-36c0-4326-aaf9-30e1bf1216d3
+-- research stopped, by reason --
+  research:hook_pending  (6)  7cae7ca5-3998-4d62-a593-0765c9e0ce8e, 9efd7c5f-72d6-4f44-9c4b-1592a3b275b8, 992b4d94-4796-49fe-ba26-4058e3e6f89e, e41fc5f5-502e-4519-af0c-85416e4a632f, 6c7450f8-d7a3-4e1a-816a-22bfe80cc2f2
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct22a-b4-r2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct22a-b4-r2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct22a-b4-r2-presence-needed.json (13 to read)
+picks by channel: Email 17, LinkedIn 0
+accounts by size: 11-50 15
+applied: False
+attio writes skipped: 0
+[exit 0]
+[plan lock: waited 16s]   [2026-10-22T07:59:50Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct22a-b4-cohort.txt --date 2026-10-06 --today 2026-10-22 --label cursor-oct22a-b4-final --facts /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b4-listings-facts.json   [2026-10-22T07:59:50Z]
