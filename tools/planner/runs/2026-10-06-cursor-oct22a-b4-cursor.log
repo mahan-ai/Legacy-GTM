@@ -332,3 +332,608 @@ report /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b4-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-22-cursor-oct22a-b4-hooks --apply   [2026-10-22T08:24:18Z]
+stamp  arrived 6  passed 6  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct22a-b4-final-routing.json --label cursor-oct22a-b4-review --apply   [2026-10-22T08:24:22Z]
+REVIEW   17 picks, 12 personalized rendered, 12 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft
+              5  review:not_personalized
+
+run report: /workspace/tools/ingest/runs/2026-10-22-cursor-oct22a-b4-review.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner.batch_index --batch cursor-oct22a-b4 --plan-date 2026-10-06 --today 2026-10-22 --append   [2026-10-22T08:24:38Z]
+{
+  "batch": "cursor-oct22a-b4",
+  "plan_date": "2026-10-06",
+  "run_date": "2026-10-22",
+  "accounts": [
+    {
+      "record_id": "295b60a2-39ac-4a97-a767-3cd4953eec0c",
+      "name": "Coastal Property Group",
+      "domain": "flcpg.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "2975bac9-ae1d-4a34-8ee4-b4aef24df440",
+      "name": "Peach Blossom Property Management",
+      "domain": "peachblossomproperties.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "29bbe5db-1abd-48bf-b70a-64148919bde1",
+      "name": "Boardwalk Investment Group, . Amo",
+      "domain": "boardwalkonline.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 4,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "29eaa95e-23ef-457d-bcae-8e33535baaa9",
+      "name": "Leschi Lakeside LLC",
+      "domain": "llpmseattle.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Owner-operator"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 4,
+      "distinct_slices": 0,
+      "fillable": 4,
+      "bank_candidates": 4,
+      "levels_with_candidates": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "2a0ca2f8-5f54-4959-8992-2ae1a16f3258",
+      "name": "Vital Property Management NV",
+      "domain": "vitalpropertymanagementnv.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 0,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "2a1edb23-30e5-43cc-a9e9-dba4b9c89a27",
+      "name": "TrueNest Sarasota",
+      "domain": "truenestsarasota.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "2a2538e6-c388-4b44-80e7-d6350a04d2cc",
+      "name": "Raider Realty",
+      "domain": "raiderrealtychicago.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "2a4bdee7-440a-4c1f-979e-9dc34367a151",
+      "name": "All County Colorado Springs Company, CRMC\u00ae",
+      "domain": "allcountycs.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "2a6b8c26-3570-4768-a3db-19e4b169e42c",
+      "name": "Braddock Realty",
+      "domain": "braddockrealtycorp.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "2aa31beb-74c9-4e51-b594-9e5c77d55780",
+      "name": "Property Management by Design",
+      "domain": "pm-bydesign.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "2ad1d4a4-b949-4e66-9a3d-ac0c2b34ffb9",
+      "name": "Henley Tampa Palms Apartments",
+      "domain": "cr-henleyapts.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Owner-operator"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 0,
+      "distinct_slices": 0,
+      "fillable": 0,
+      "bank_candidates": 0,
+      "levels_with_candidates": [],
+      "people_found_at": null
+    },
+    {
+      "record_id": "2ad55c9d-4136-4c20-a96c-f2a2653fb1e2",
+      "name": "Evolution Property Management",
+      "domain": "evolutionpmgroup.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "2ada0e15-2cf4-4422-893d-59505d9ba0d8",
+      "name": "Orlando Property Management Realty",
+      "domain": "orlandopmrealty.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "2b26c2a4-35db-4cdc-859e-4884c748d562",
+      "name": "Integrity Property Management and Investments",
+      "domain": "integritypmlv.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Third-party PM"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 1,
+      "distinct_slices": 0,
+      "fillable": 1,
+      "bank_candidates": 1,
+      "levels_with_candidates": [
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    },
+    {
+      "record_id": "2b2f8681-2791-44af-81c1-b33f4839dbf3",
+      "name": "RBM of California, Inc.",
+      "domain": "rbmofca.com",
+      "employee_range": "11-50",
+      "sub_niches": [
+        "Owner-operator"
+      ],
+      "state": "Available",
+      "sweep_state": null,
+      "last_touch": null,
+      "benched_emailable": 2,
+      "distinct_slices": 0,
+      "fillable": 2,
+      "bank_candidates": 2,
+      "levels_with_candidates": [
+        "L2",
+        "L4"
+      ],
+      "people_found_at": "2026-10-22"
+    }
+  ],
+  "account_sizes": {
+    "11-50": 15
+  },
+  "finder": {
+    "searched_accounts": 25,
+    "people_found": 26,
+    "people_per_searched_account": 1.04,
+    "spend_usd": 0.5421
+  },
+  "banked": null,
+  "listing_groups": {
+    "with_days": 2,
+    "no_days": 2,
+    "none": 4,
+    "not_researched": 7
+  },
+  "picks": {
+    "total": 17,
+    "by": {
+      "content": {
+        "L4": 4,
+        "L2": 1
+      },
+      "podcast": {
+        "L4": 3
+      },
+      "mentorship": {
+        "L4": 3
+      },
+      "sales": {
+        "L4": 3,
+        "L2": 1,
+        "L1": 1,
+        "L3": 1
+      }
+    },
+    "by_channel": {
+      "Email": 17,
+      "LinkedIn": 0
+    },
+    "with_email": 17
+  },
+  "share_check": {
+    "groups": [
+      {
+        "persona": "C-suite",
+        "size": 13,
+        "rows": [
+          {
+            "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+            "status": "Live",
+            "share": 50.0,
+            "quota": 6,
+            "assigned": 6
+          },
+          {
+            "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+            "status": "Live",
+            "share": 20.0,
+            "quota": 3,
+            "assigned": 3
+          },
+          {
+            "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+            "status": "Live",
+            "share": 20.0,
+            "quota": 3,
+            "assigned": 3
+          },
+          {
+            "row": "content/Leasing/L4/C-suite/11-250/advice",
+            "status": "Live",
+            "share": 10.0,
+            "quota": 1,
+            "assigned": 1
+          }
+        ]
+      },
+      {
+        "persona": "Head of operations",
+        "size": 1,
+        "rows": [
+          {
+            "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+            "status": "Live",
+            "share": 90.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "podcast/Leasing/L3/Head/11-250/guest-invite",
+            "status": "Live",
+            "share": 10.0,
+            "quota": 0,
+            "assigned": 0
+          }
+        ]
+      },
+      {
+        "persona": "Leasing manager",
+        "size": 2,
+        "rows": [
+          {
+            "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+            "status": "Live",
+            "share": 70.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "content/Leasing/L2/Manager/11-250/advice",
+            "status": "Live",
+            "share": 30.0,
+            "quota": 1,
+            "assigned": 1
+          }
+        ]
+      },
+      {
+        "persona": "Leasing agent",
+        "size": 1,
+        "rows": [
+          {
+            "row": "sales/Leasing/L1/Agent/11-250/intro",
+            "status": "Live",
+            "share": 70.0,
+            "quota": 1,
+            "assigned": 1
+          },
+          {
+            "row": "content/Leasing/L1/Agent/11-250/advice",
+            "status": "Live",
+            "share": 30.0,
+            "quota": 0,
+            "assigned": 0
+          }
+        ]
+      }
+    ],
+    "walk": {
+      "facts": true,
+      "fell_back": 3,
+      "no_row_fits": 0,
+      "facts_pending": 0,
+      "landed": [
+        {
+          "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "status": "Live",
+          "count": 3
+        },
+        {
+          "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+          "row": "content/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 3
+        },
+        {
+          "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+          "status": "Live",
+          "count": 3
+        },
+        {
+          "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 3
+        },
+        {
+          "head": "content/Leasing/L4/C-suite/11-250/advice",
+          "row": "content/Leasing/L4/C-suite/11-250/advice",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L3/Head/11-250/slow-listing",
+          "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L2/Manager/11-250/slow-listing",
+          "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "content/Leasing/L2/Manager/11-250/advice",
+          "row": "content/Leasing/L2/Manager/11-250/advice",
+          "status": "Live",
+          "count": 1
+        },
+        {
+          "head": "sales/Leasing/L1/Agent/11-250/intro",
+          "row": "sales/Leasing/L1/Agent/11-250/intro",
+          "status": "Live",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "contact": {
+    "rounds": 2,
+    "emails_found": 17,
+    "emails_failed": 3,
+    "vendor_errors": 0,
+    "spend_usd": 0.3641
+  },
+  "research": {
+    "openers": {
+      "prompts": 1,
+      "passed": 6,
+      "stopped": 11
+    },
+    "hooks": {
+      "people_by_status": {
+        "stamped": 6
+      },
+      "exa_usd": 0.091
+    }
+  },
+  "review": {
+    "rendered": 12,
+    "changed_last_render": 12,
+    "by_reason": {
+      "review:not_personalized": 5
+    }
+  },
+  "spend_usd": {
+    "finder": 0.5421,
+    "contact": 0.3641,
+    "hooks_exa": 0.091,
+    "total": 0.9972
+  },
+  "minutes_by_step": {
+    "find": 2.07,
+    "bank": null,
+    "listings": 11.0,
+    "contact": 3.6,
+    "openers": 24.0,
+    "hooks": null,
+    "review": 0.27
+  },
+  "run_files": [
+    "/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b4-listings-facts.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-c1-contact.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-c2-contact.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-allcountycs-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-angelenoleasing-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-atlmanagement-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-boardwalkonline-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-braddockrealtycorp-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-cornerstonetexasproperty-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-cr-henleyapts-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-dimensions-apts-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-edgestonepm-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-evolutionpmgroup-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-flcpg-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-houston-propertymanagement-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-integritypmlv-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-llpmseattle-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-longrunpropertysolutions-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-orlandopmrealty-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-peachblossomproperties-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-pm-bydesign-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-raiderrealtychicago-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-rbmofca-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-rcgpm-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-townhomesrockhill-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-truenestsarasota-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-vitalpropertymanagementnv-com.json",
+    "tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-vpmsc-com.json",
+    "tools/ingest/runs/2026-10-22-cursor-oct22a-b4-review.json",
+    "tools/planner/runs/2026-10-06-cursor-oct22a-b4-final-plan.json",
+    "tools/research/runs/2026-10-22-cursor-oct22a-b4-hooks/state.json",
+    "tools/research/runs/2026-10-22-cursor-oct22a-b4-listings-facts.json",
+    "tools/research/runs/2026-10-22-cursor-oct22a-b4-listings-listings-ingest.json",
+    "tools/research/runs/2026-10-22-cursor-oct22a-b4-listings-listings-prepare.json",
+    "tools/research/runs/2026-10-22-cursor-oct22a-b4-openers-openers-ingest.json",
+    "tools/research/runs/2026-10-22-cursor-oct22a-b4-openers-openers-prepare.json",
+    "tools/research/runs/2026-10-22-cursor-oct22a-b4-openers-openers-stamp.json"
+  ]
+}
+appended to context/history/batch-index.jsonl
+[exit 0]
