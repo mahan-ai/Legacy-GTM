@@ -411,3 +411,7 @@ batch_log: 90 rows (85 batches, 15 days, 1 kept from the tab) written to Batches
 batch_log: Daily: 22 days; totals People contacted 2196, Emails sent 2085, Accounts used 1846, Accounts selected 1736, People found 10495, Contacted at searched accounts 2064, New conversations 10; reached to date 1208, In-ICP 4065, never picked 1988; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M23 + Daily!O1:O2
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T14:06:00Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T14:06:20Z]
+[2026-10-22T14:06:21Z] hard rule-breakers: 1 found, 0 drafts, status done
+[2026-10-22T14:06:22Z] every batch is in review or failed; report draft tools/planner/runs/2026-10-06-cursor-oct22b-round-report.md
