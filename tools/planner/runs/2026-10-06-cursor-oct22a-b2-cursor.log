@@ -465,3 +465,8 @@ batch_log: 86 rows (81 batches, 15 days, 1 kept from the tab) written to Batches
 batch_log: Daily: 22 days; totals People contacted 2145, Emails sent 2040, Accounts used 1746, Accounts selected 1636, People found 10375, Contacted at searched accounts 2013, New conversations 10; reached to date 1166, In-ICP 3926, never picked 1913; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M23 + Daily!O1:O2
 
 $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run contact2   [2026-10-22T08:16:59Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T08:17:07Z]
+committed and pushed to main
+
+$ /usr/bin/python3 -u -m tools.research listings ingest /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b2-listings2/responses/listings-01.json --run 2026-10-22-cursor-oct22a-b2-listings2   [2026-10-22T08:17:07Z]
