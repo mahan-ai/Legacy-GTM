@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-22T07:15:34Z",
- "updated": "2026-10-22T07:33:58Z",
+ "updated": "2026-10-22T07:42:59Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct22a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct22a-b2-cursor-state.json",
@@ -32,38 +32,46 @@
  },
  "runs": {
   "b1": {
-   "stage": null,
-   "pid": null,
-   "host": null,
-   "started": null,
-   "attempts": {},
+   "stage": "prepare",
+   "pid": 13773,
+   "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
+   "started": "2026-10-22T07:42:59Z",
+   "attempts": {
+    "prepare": 1
+   },
    "failed": false,
    "error": null
   },
   "b2": {
-   "stage": null,
-   "pid": null,
-   "host": null,
-   "started": null,
-   "attempts": {},
+   "stage": "prepare",
+   "pid": 13774,
+   "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
+   "started": "2026-10-22T07:42:59Z",
+   "attempts": {
+    "prepare": 1
+   },
    "failed": false,
    "error": null
   },
   "b3": {
-   "stage": null,
-   "pid": null,
-   "host": null,
-   "started": null,
-   "attempts": {},
+   "stage": "prepare",
+   "pid": 13775,
+   "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
+   "started": "2026-10-22T07:42:59Z",
+   "attempts": {
+    "prepare": 1
+   },
    "failed": false,
    "error": null
   },
   "b4": {
-   "stage": null,
-   "pid": null,
-   "host": null,
-   "started": null,
-   "attempts": {},
+   "stage": "prepare",
+   "pid": 13776,
+   "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
+   "started": "2026-10-22T07:42:59Z",
+   "attempts": {
+    "prepare": 1
+   },
    "failed": false,
    "error": null
   }
@@ -79,5 +87,44 @@
  "approval": null,
  "dispatch": {},
  "writeback": null,
- "updated_by": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7"
+ "updated_by": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
+ "batch_log": {
+  "sig": [
+   [
+    "b1",
+    null,
+    "prepare",
+    [],
+    null,
+    0
+   ],
+   [
+    "b2",
+    null,
+    "prepare",
+    [],
+    null,
+    0
+   ],
+   [
+    "b3",
+    null,
+    "prepare",
+    [],
+    null,
+    0
+   ],
+   [
+    "b4",
+    null,
+    "prepare",
+    [],
+    null,
+    0
+   ]
+  ],
+  "changes": 1,
+  "at": "2026-10-22T07:42:59Z",
+  "stages_done": 0
+ }
 }

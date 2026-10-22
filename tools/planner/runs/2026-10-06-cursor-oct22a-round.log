@@ -351,3 +351,10 @@ batch_log: Daily: 22 days; totals People contacted 2145, Emails sent 2040, Accou
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T07:42:56Z]
 [exit 0]
 [2026-10-22T07:42:57Z] bank done; commit: committed and pushed to main
+round prepare done: {"check": {"preflight": "tools/planner/runs/2026-10-06-cursor-oct22a-preflight.json", "vendor_flags": 2, "status": "done", "started": "2026-10-22T07:15:41Z", "at": "2026-10-22T07:15:50Z", "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7"}, "sweep": {"status": "done", "started": "2026-10-22T07:15:50Z", "at": "2026-10-22T07:17:18Z", "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7"}, "pick": {"accounts": 100, "pull": "pulled", "commit": "nothing new to commit", "status": "done", "started": "2026-10-22T07:17:18Z", "at": "2026-10-22T07:24:57Z", "host": "cursor:63cb5b27-f9b5-4f17-9163-14646
+[2026-10-22T07:42:59Z] b1: launched prepare (pid 13773, attempt 1)
+[2026-10-22T07:42:59Z] b2: launched prepare (pid 13774, attempt 1)
+[2026-10-22T07:42:59Z] b3: launched prepare (pid 13775, attempt 1)
+[2026-10-22T07:42:59Z] b4: launched prepare (pid 13776, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T07:42:59Z]
