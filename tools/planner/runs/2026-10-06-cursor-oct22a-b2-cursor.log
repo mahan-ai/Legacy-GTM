@@ -506,3 +506,47 @@ attio writes skipped: 0
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T08:17:23Z]
 [commit: committed and pushed to main]   [2026-10-22T08:17:23Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T08:17:25Z]
+[commit: committed and pushed to main]   [2026-10-22T08:17:25Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct22a-b2-c8-input.json --label cursor-oct22a-b2-c8 --cap-usd 0.10 --apply   [2026-10-22T08:17:25Z]
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 0  stopped 1  BALANCED
+finders  arrived 1  passed 0  stopped 1  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 0  stopped 1  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  a81e7d04-ddf4-43e7-a1e9-207a0f5dd097
+-- finders stopped, by reason --
+  finder:not_found  (1)  a81e7d04-ddf4-43e7-a1e9-207a0f5dd097
+-- outcome stopped, by reason --
+  contact:not_found  (1)  a81e7d04-ddf4-43e7-a1e9-207a0f5dd097
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-22-cursor-oct22a-b2-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct22a-b2-final-plan.json --label cursor-oct22a-b2-openers   [2026-10-22T08:18:09Z]
+run 2026-10-22-cursor-oct22a-b2-openers
+/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b2-openers/prompts/openers-01.md
+openers  arrived 10  passed 4  stopped 6  BALANCED
+-- openers stopped, by reason --
+  openers:held  (4)  7387ed02-ae00-4cfd-95d9-f70ab73494a1, ccf75fc3-f40c-47e5-aea1-e2ae673cd08d, 237a07b4-a5de-454e-af55-9ed525976719, 64fe2c16-7bbb-425f-894a-fb4f64a4ed8e
+  openers:no_email  (1)  a81e7d04-ddf4-43e7-a1e9-207a0f5dd097
+  openers:not_sales  (1)  6904201c-d5a4-460e-8ce7-cf6a6535ba90
+report /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b2-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct22a-b2-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct22a-b2-final-research-emailable.json   [2026-10-22T08:18:09Z]
+hookable: 4 of 4 -> tools/planner/runs/2026-10-06-cursor-oct22a-b2-final-research-emailable.json Email 4
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct22a-b2-final-research-emailable.json --label cursor-oct22a-b2-hooks --max-searches 600 --batch-size 5   [2026-10-22T08:18:10Z]
+/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b2-hooks/prompts/identify-01.md
+intake  arrived 4  passed 4  stopped 0  BALANCED
+discover  arrived 4  passed 4  stopped 0  BALANCED
+exa: $0.06 total, $0.016/person (target $0.20), not adapted
+[exit 0]

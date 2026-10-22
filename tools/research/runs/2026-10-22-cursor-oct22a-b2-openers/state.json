@@ -1,0 +1,343 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-22-cursor-oct22a-b2-openers",
+ "label": "cursor-oct22a-b2-openers",
+ "started": "2026-10-22T08:18:09Z",
+ "today": "2026-10-22",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct22a-b2-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-22-cursor-oct22a-b2-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "19e74e8c-6e69-41ca-ade8-8c890ac1b78b": {
+   "record_id": "19e74e8c-6e69-41ca-ade8-8c890ac1b78b",
+   "account_id": "25bd9028-db57-4aa1-a44b-c041c53842bd",
+   "first_name": "Shantay",
+   "job_title": "Owner and Operator",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rpmoceanfront.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2028 Americus #5",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "25bd9028-db57-4aa1-a44b-c041c53842bd",
+     "domain": "rpmoceanfront.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zumper shows 2028 Americus #5 listed by RPM Oceanfront on 08/20/2026 (the days-on-market counter reads 57 and is stale; 2026-10-22 minus 2026-08-20 is 63). It is still on the AppFolio feed today. The other residential listing, 3111 Van Day Way, Crestview, was Listed for rent on Zillow on 8/24/2026 (59 days), so Americus is older. The third feed item, 4100 W Fairfield Dr Unit A, is commercial space and was not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "25bd9028-db57-4aa1-a44b-c041c53842bd",
+     "domain": "rpmoceanfront.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "2028 Americus #5",
+     "source_url": "https://www.zumper.com/address/2028-americus-ave-pensacola-fl-32507-usa",
+     "evidence": "Zumper lists this $2,200 furnished townhome as Listed by RPM Oceanfront, and the same description is live on rpmfl084.appfolio.com, the listings widget on rpmoceanfront.com/houses-rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "25bd9028-db57-4aa1-a44b-c041c53842bd",
+     "domain": "rpmoceanfront.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "63",
+     "source_url": "https://www.zumper.com/address/2028-americus-ave-pensacola-fl-32507-usa",
+     "evidence": "zumper_days_on_market; 2026-10-22 minus listed 2026-08-20"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "5",
+    "8",
+    "08",
+    "10",
+    "20",
+    "22",
+    "24",
+    "57",
+    "59",
+    "63",
+    "084",
+    "200",
+    "2026",
+    "2028",
+    "3111",
+    "4100"
+   ],
+   "body": ""
+  },
+  "9336739d-17e7-4651-8142-f23ef18bdb74": {
+   "record_id": "9336739d-17e7-4651-8142-f23ef18bdb74",
+   "account_id": "25c0fc0c-1fc0-489a-8b27-81c89ce991b5",
+   "first_name": "Sam",
+   "job_title": "Chairman, President, and CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "hyperion-re.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "710 12th St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "25c0fc0c-1fc0-489a-8b27-81c89ce991b5",
+     "domain": "hyperion-re.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 710 12th St, Racine, WI 53403 shows the latest Listed for rent on 9/23/2026 at $1,350. Today 2026-10-22 minus 2026-09-23 is 29 days, under the 30-day floor, so the listing is named without a days claim. Other dated units on the same feed are newer: 10112 W Sharon Ln unit 2 listed 2026-09-28 (24 days) and both 1728 and 1730 Cleveland Ave listed 2026-10-20 (2 days). 910 E Moreland Blvd is commercial and was skipped."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "25c0fc0c-1fc0-489a-8b27-81c89ce991b5",
+     "domain": "hyperion-re.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "710 12th St",
+     "source_url": "https://www.zillow.com/homes/710-12th-St-Racine,-WI-53403_rb/",
+     "evidence": "Hyperion Buildium feed lists 710 12th St - Front, Racine, WI 53403 at $1,350, 3 bed / 2 bath, 1,496 sqft. Zillow uses the same introductory-rate description and the same rent, beds, baths, and square feet. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "9",
+    "09",
+    "10",
+    "12",
+    "20",
+    "22",
+    "23",
+    "24",
+    "28",
+    "29",
+    "30",
+    "350",
+    "496",
+    "710",
+    "910",
+    "1728",
+    "1730",
+    "2026",
+    "10112",
+    "53403"
+   ],
+   "body": ""
+  },
+  "2faefc5e-aa0a-4ed7-b176-53d02ed38d1a": {
+   "record_id": "2faefc5e-aa0a-4ed7-b176-53d02ed38d1a",
+   "account_id": "255bab28-060c-495d-b0ae-b525a7267708",
+   "first_name": "Alejandra",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "ironcladpm.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "48 Gridley St Unit 3",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "255bab28-060c-495d-b0ae-b525a7267708",
+     "domain": "ironcladpm.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Coldwell Banker price history shows Listed $1,582 on 8/19/2026 and a reduction to $1,482 on 8/27/2026, and the page says the rental was received on August 19, 2026 (added to site 64 days ago). Today 2026-10-22 minus 2026-08-19 is 64 days. 60 Lake St Floor 2 was listed for rent on Zillow on 2026-08-13 (70 days) and 3 Willow Ln, Avon on 2026-08-12 (71 days); both are on the feed but are 70 or more days, so they were not used. Next oldest dated unit is 1185 Randolph Rd back apartment, received 2026-09-08 (44 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "255bab28-060c-495d-b0ae-b525a7267708",
+     "domain": "ironcladpm.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "48 Gridley St Unit 3",
+     "source_url": "https://www.coldwellbankerhomes.com/ct/bristol/48-gridley-st-3/pid_73144982/",
+     "evidence": "Coldwell Banker MLS 24200454 lists 48 Gridley St #3 by Ironclad Real Estate, Michael Bernard. The same unit is on ironcladpm.appfolio.com/listings today (2 bed / 1 bath, Bristol, CT 06010). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "255bab28-060c-495d-b0ae-b525a7267708",
+     "domain": "ironcladpm.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_days",
+     "value": "64",
+     "source_url": "https://www.coldwellbankerhomes.com/ct/bristol/48-gridley-st-3/pid_73144982/",
+     "evidence": "mls_list_date; 2026-10-22 minus listed 2026-08-19"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "8",
+    "08",
+    "09",
+    "10",
+    "12",
+    "13",
+    "19",
+    "22",
+    "27",
+    "44",
+    "48",
+    "60",
+    "64",
+    "70",
+    "71",
+    "482",
+    "582",
+    "1185",
+    "2026",
+    "06010",
+    "24200454"
+   ],
+   "body": ""
+  },
+  "26082d34-a6d0-4055-8860-b519098667e3": {
+   "record_id": "26082d34-a6d0-4055-8860-b519098667e3",
+   "account_id": "25d0df9b-1adc-48d0-81be-390021dd938c",
+   "first_name": "Casey",
+   "job_title": "Managing Partner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "otherstreetcommunities.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "2251 NE 19th Ave, Lot #60",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "25d0df9b-1adc-48d0-81be-390021dd938c",
+     "domain": "otherstreetcommunities.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; The for-rent feed today shows three manufactured homes and seven vacant RV lots. 2251 NE 19th Ave, Lot #60 is the oldest home rental whose own page was published under 70 days (WordPress date 2026-08-20). 94 W Neptune St, Kissimmee, has been on that feed since 2026-02-23 and was not used. Zillow returned no rental price history for these park addresses (wrong city, or the off-market park record), and Zumper and HotPads had no days-on-market line for them."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "25d0df9b-1adc-48d0-81be-390021dd938c",
+     "domain": "otherstreetcommunities.com",
+     "found_at": "2026-10-22",
+     "expires_at": "2026-10-24",
+     "name": "listing_name",
+     "value": "2251 NE 19th Ave, Lot #60",
+     "source_url": "https://otherstreetcommunities.com/home/charming-cozy-dream-home/",
+     "evidence": "The firm's for-rent feed lists this 2-bed mobile home at The Arbors of Ocala for $1,300/mo, and the same address is on their listing page. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "02",
+    "08",
+    "19",
+    "20",
+    "23",
+    "60",
+    "70",
+    "94",
+    "300",
+    "2026",
+    "2251"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "19e74e8c-6e69-41ca-ade8-8c890ac1b78b",
+    "9336739d-17e7-4651-8142-f23ef18bdb74",
+    "2faefc5e-aa0a-4ed7-b176-53d02ed38d1a",
+    "26082d34-a6d0-4055-8860-b519098667e3"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "7387ed02-ae00-4cfd-95d9-f70ab73494a1",
+   "reason": "openers:held",
+   "detail": "row 2 (ironcladpm.com): pick is held"
+  },
+  {
+   "id": "ccf75fc3-f40c-47e5-aea1-e2ae673cd08d",
+   "reason": "openers:held",
+   "detail": "row 3 (kispropertymanagement.com): pick is held"
+  },
+  {
+   "id": "a81e7d04-ddf4-43e7-a1e9-207a0f5dd097",
+   "reason": "openers:no_email",
+   "detail": "row 4 (integritypropertymgt.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "6904201c-d5a4-460e-8ce7-cf6a6535ba90",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (keyrenterkaty.com): lane content"
+  },
+  {
+   "id": "237a07b4-a5de-454e-af55-9ed525976719",
+   "reason": "openers:held",
+   "detail": "row 9 (firstinrealty.com): pick is held"
+  },
+  {
+   "id": "64fe2c16-7bbb-425f-894a-fb4f64a4ed8e",
+   "reason": "openers:held",
+   "detail": "row 10 (wramanagement.com): pick is held"
+  }
+ ]
+}
