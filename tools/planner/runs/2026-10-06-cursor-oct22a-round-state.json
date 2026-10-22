@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-22T07:15:34Z",
- "updated": "2026-10-22T08:18:29Z",
+ "updated": "2026-10-22T08:24:08Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct22a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct22a-b2-cursor-state.json",
@@ -32,38 +32,26 @@
  },
  "runs": {
   "b1": {
-   "stage": "hooks-judge",
-   "pid": 54647,
+   "stage": "finish",
+   "pid": 62733,
    "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
-   "started": "2026-10-22T08:16:59Z",
+   "started": "2026-10-22T08:24:08Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
     "contact2": 1,
     "hooks-write": 1,
-    "hooks-judge": 1
+    "hooks-judge": 1,
+    "finish": 1
    },
    "failed": false,
    "error": null
   },
   "b2": {
-   "stage": "contact2",
-   "pid": 54648,
-   "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
-   "started": "2026-10-22T08:16:59Z",
-   "attempts": {
-    "prepare": 1,
-    "contact": 1,
-    "contact2": 1
-   },
-   "failed": false,
-   "error": null
-  },
-  "b3": {
    "stage": "hooks-write",
-   "pid": 54649,
+   "pid": 62734,
    "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
-   "started": "2026-10-22T08:16:59Z",
+   "started": "2026-10-22T08:24:08Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
@@ -73,16 +61,32 @@
    "failed": false,
    "error": null
   },
-  "b4": {
+  "b3": {
    "stage": "hooks-judge",
-   "pid": 54650,
+   "pid": 62735,
    "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
-   "started": "2026-10-22T08:16:59Z",
+   "started": "2026-10-22T08:24:08Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b4": {
+   "stage": "finish",
+   "pid": 62736,
+   "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
+   "started": "2026-10-22T08:24:08Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
     "hooks-write": 1,
-    "hooks-judge": 1
+    "hooks-judge": 1,
+    "finish": 1
    },
    "failed": false,
    "error": null
