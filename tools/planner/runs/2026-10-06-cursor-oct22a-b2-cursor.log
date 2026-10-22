@@ -425,3 +425,32 @@ attio writes skipped: 0
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T08:04:54Z]
 [commit: committed and pushed to main]   [2026-10-22T08:04:54Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T08:04:56Z]
+[commit: committed and pushed to main]   [2026-10-22T08:04:56Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct22a-b2-c7-input.json --label cursor-oct22a-b2-c7 --cap-usd 0.10 --apply   [2026-10-22T08:04:56Z]
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 0  stopped 1  BALANCED
+finders  arrived 1  passed 0  stopped 1  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 0  stopped 1  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  9d629b7d-03f3-4247-99a2-a615099f068a
+-- finders stopped, by reason --
+  finder:not_found  (1)  9d629b7d-03f3-4247-99a2-a615099f068a
+-- outcome stopped, by reason --
+  contact:not_found  (1)  9d629b7d-03f3-4247-99a2-a615099f068a
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct22a-b2-uncovered-facts-needed.json --label cursor-oct22a-b2-listings2   [2026-10-22T08:05:30Z]
+run 2026-10-22-cursor-oct22a-b2-listings2
+/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b2-listings2/prompts/listings-01.md
+listings  arrived 2  passed 2  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b2-listings2-listings-prepare.json
+[exit 0]
