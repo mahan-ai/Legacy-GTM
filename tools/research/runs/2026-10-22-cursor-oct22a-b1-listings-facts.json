@@ -1,0 +1,204 @@
+{
+ "run_id": "2026-10-22-cursor-oct22a-b1-listings",
+ "generated_at": "2026-10-22T07:54:51Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "215d6472-83e8-4d01-82bb-82bb4ced7eae",
+   "domain": "cimanagement.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model mixed; ShowMojo feed https://showmojo.com/ca7b2bd0ac/l showed 30 live Dallas and University Park rentals on 2026-10-22, including 6733 Del Norte Ln. Zillow rental price-history pages did not resolve for the addresses checked, and Rentler day counts tied to units still on that feed were under 30."
+  },
+  {
+   "scope": "account",
+   "account_id": "215d6472-83e8-4d01-82bb-82bb4ced7eae",
+   "domain": "cimanagement.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "6733 Del Norte Ln",
+   "source_url": "https://showmojo.com/ca7b2bd0ac/l",
+   "evidence": "On CI Management's ShowMojo feed, linked from cimanagement.com/vacancies, as 6733 Del Norte Ln, Dallas, TX 75225, a 2-bed apartment at $2,895, and the listing text names www.cimanagement.com. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "2228679d-f583-44ba-bd91-9262ab48bd90",
+   "domain": "mpghousing.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow price history for 11004 S Esmond St, Chicago, IL 60643 shows the latest Listed for rent on 2026-09-10 at $2,700; 2026-10-22 minus that date is 42 days. The same date is the latest Listed for rent for 6922 S Vernon Ave Unit 3. Older live units were past 70 days: 8401 S Muskegon Ave #2R listed 2026-05-29, 7822 S South Shore Dr #1C listed 2026-07-07, and 11335 S Langley Ave #1 listed 2026-07-24."
+  },
+  {
+   "scope": "account",
+   "account_id": "2228679d-f583-44ba-bd91-9262ab48bd90",
+   "domain": "mpghousing.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "11004 S Esmond St",
+   "source_url": "https://www.zillow.com/homes/11004-S-Esmond-St-Chicago,-IL-60643_rb/",
+   "evidence": "Buildium rentals page for Marblestone Property Group LLC lists 11004 South Esmond Street as a 3-bed house at $2,700, and the Zillow rental description matches that listing. mpghousing.com redirects to marblestonepropertygroup.com, which links this Buildium portal. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "2228679d-f583-44ba-bd91-9262ab48bd90",
+   "domain": "mpghousing.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_days",
+   "value": "42",
+   "source_url": "https://www.zillow.com/homes/11004-S-Esmond-St-Chicago,-IL-60643_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-09-10"
+  },
+  {
+   "scope": "account",
+   "account_id": "232ed437-8b1c-4cfd-9bd4-d783338f1aa5",
+   "domain": "duomorealestate.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; duomorealestate.com/properties has no rental inventory. The Zillow profile for Duomo Realty shows recent sales, for sale (0), and no for-rent section. Guessed AppFolio and Buildium subdomains were not this firm."
+  },
+  {
+   "scope": "account",
+   "account_id": "23403088-45e1-4ec3-a6dc-828029dc3f8f",
+   "domain": "simplylivingpm.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; simplylivingpm.com has no vacancies or available-rentals page. https://simplylivingpm.managebuilding.com/Resident/public/rentals redirects to the resident login and shows no public listings. Searches did not turn up an AppFolio feed or a rental attributed to this Boston firm."
+  },
+  {
+   "scope": "account",
+   "account_id": "238d3f39-d296-4d2f-8f17-97276f7c96fa",
+   "domain": "elevatesdproperties.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; AppFolio showed 9 live rentals on 2026-10-22. Zillow price history for 9430 Winter Gardens Blvd APT 14, Lakeside, CA 92040 has the latest Listed for rent on 2026-08-27; 2026-10-22 minus that date is 56 days. Newer dated units include 3088 State St #300 (2026-09-11, 41 days) and 2892 C St (2026-09-29, 23 days). 290 2nd Ave #2 (2026-07-31, 83 days), 3088 State St #208 (2026-06-22, 122 days), and 9430 Winter Gardens Blvd #26 (2026-03-12) are 70 or more days and were not used."
+  },
+  {
+   "scope": "account",
+   "account_id": "238d3f39-d296-4d2f-8f17-97276f7c96fa",
+   "domain": "elevatesdproperties.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "9430 Winter Gardens Blvd #14",
+   "source_url": "https://www.zillow.com/homes/9430-Winter-Gardens-Blvd-APT-14-Lakeside,-CA-92040_rb/",
+   "evidence": "Elevate SD Properties' AppFolio feed lists 9430 Winter Gardens Blvd #14, Lakeside, CA 92040 at $1,695, and the Zillow rental uses the same Windmill Senior Villas description. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "238d3f39-d296-4d2f-8f17-97276f7c96fa",
+   "domain": "elevatesdproperties.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_days",
+   "value": "56",
+   "source_url": "https://www.zillow.com/homes/9430-Winter-Gardens-Blvd-APT-14-Lakeside,-CA-92040_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-27"
+  },
+  {
+   "scope": "account",
+   "account_id": "23963339-9709-44ef-866e-b5559ae05c34",
+   "domain": "dobsonpropertymanagement.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow price history for 3346 W Harmont Dr Unit 3, Phoenix, AZ 85051 shows Listed for rent on 2026-09-15 at $1,495; 2026-10-22 minus that date is 37 days. The same apartment is on the firm's homes-for-rent page today."
+  },
+  {
+   "scope": "account",
+   "account_id": "23963339-9709-44ef-866e-b5559ae05c34",
+   "domain": "dobsonpropertymanagement.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "3346 W Harmont Dr #3",
+   "source_url": "https://www.zillow.com/homes/3346-W-Harmont-Dr-APT-3-Phoenix,-AZ-85051_rb/",
+   "evidence": "Address, $1,495 rent, 2 bed, and 987 sqft match the live card on dobsonpropertymanagement.com/dobson-homes-for-rent and the dobsonrealpm Rentvine listings feed today. Zillow's page is Phoenix, AZ 85051. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "23963339-9709-44ef-866e-b5559ae05c34",
+   "domain": "dobsonpropertymanagement.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_days",
+   "value": "37",
+   "source_url": "https://www.zillow.com/homes/3346-W-Harmont-Dr-APT-3-Phoenix,-AZ-85051_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-09-15"
+  },
+  {
+   "scope": "account",
+   "account_id": "240f1247-2de5-4c83-8c15-0b4b8a61ab3b",
+   "domain": "gameplanpropertymanagement.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow price history for 508B Waycross Dr, Nashville, TN 37211 shows Listed for rent on 2026-08-19 at $4,500, now $4,000 after price changes, with no later relist; 2026-10-22 minus 2026-08-19 is 64 days. The same house is on the firm's AppFolio feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "240f1247-2de5-4c83-8c15-0b4b8a61ab3b",
+   "domain": "gameplanpropertymanagement.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "508B Waycross Dr",
+   "source_url": "https://www.zillow.com/homes/508B-Waycross-Dr-Nashville,-TN-37211_rb/",
+   "evidence": "Address, 4 bed / 4.5 bath, and current $4,000 rent match the live card on gameplanpropertymanagement.appfolio.com/listings today. Zillow's page is Nashville, TN 37211. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "240f1247-2de5-4c83-8c15-0b4b8a61ab3b",
+   "domain": "gameplanpropertymanagement.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_days",
+   "value": "64",
+   "source_url": "https://www.zillow.com/homes/508B-Waycross-Dr-Nashville,-TN-37211_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-19"
+  },
+  {
+   "scope": "account",
+   "account_id": "24115b25-9ece-4f6f-b426-1b7802165e01",
+   "domain": "hpwrentals.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow price history for 1017 Bren Arbor Ct, Fuquay Varina, NC 27526 shows the latest Listed for rent on 2026-10-01 at $1,850; 2026-10-22 minus that date is 21 days, under the 30-day floor. The same house is on the HPW AppFolio feed today, tied with the other oldest dated rentals."
+  },
+  {
+   "scope": "account",
+   "account_id": "24115b25-9ece-4f6f-b426-1b7802165e01",
+   "domain": "hpwrentals.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "1017 Bren Arbor Ct",
+   "source_url": "https://www.zillow.com/homes/1017-Bren-Arbor-Ct-Fuquay-Varina,-NC-27526_rb/",
+   "evidence": "Address and $1,850 rent match the live card on howardperryandwalstonrealty.appfolio.com/listings and hpwrentals.com/raleigh-homes-for-rent today. Zillow's page is Fuquay Varina, NC 27526. Still on the firm feed today."
+  }
+ ]
+}
