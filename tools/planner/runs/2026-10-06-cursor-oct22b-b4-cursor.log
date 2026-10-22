@@ -97,3 +97,32 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-22T13:12:03Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct22b-b4-f1-contact.json --label cursor-oct22b-b4-c1 --cap-usd 2.00 --apply   [2026-10-22T13:12:03Z]
+pick  arrived 46  passed 45  stopped 1  BALANCED
+recheck  arrived 4  passed 3  stopped 1  BALANCED
+convention  arrived 42  passed 2  stopped 40  BALANCED
+finders  arrived 40  passed 22  stopped 18  BALANCED
+verify  arrived 24  passed 23  stopped 1  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 45  passed 25  stopped 20  BALANCED
+write  arrived 46  passed 46  stopped 0  BALANCED
+queue  arrived 25  passed 25  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (1)  1afd23eb-7cad-49fb-add8-9155e176e7c0
+-- recheck stopped, by reason --
+  verify:invalid  (1)  2cff1884-bce0-4985-acb4-98008996c086
+-- convention stopped, by reason --
+  convention:no_pattern  (35)  174ac7e7-bbe0-4f68-9423-69ec76cf7170, 3351d6ad-58ba-40f8-a24f-26374dca6710, 70eaf8d4-de4a-46c6-9184-39d3ce3591b4, 7f0ff9b6-a2a6-4a5a-b26d-849af945ed37, 82d47902-b305-4293-8054-4bfd0950a1a2
+  convention:not_verified  (5)  08ecc3f6-51ee-48d0-ac83-b76e2a8e50d9, 6ec09a55-749b-4f36-a184-ac2cbc7c4ffa, 05ba9345-f7d4-4dd4-bb48-66b4f57bf48a, 0e51447c-db04-46e2-9aa0-bbfdec1dba40, ab8b4107-177e-4d3a-b873-506b4fc8ed1c
+-- finders stopped, by reason --
+  finder:not_found  (18)  3351d6ad-58ba-40f8-a24f-26374dca6710, 70eaf8d4-de4a-46c6-9184-39d3ce3591b4, 7f0ff9b6-a2a6-4a5a-b26d-849af945ed37, 82d47902-b305-4293-8054-4bfd0950a1a2, ea593752-3983-4268-a6ef-5a685a7b25b2
+-- verify stopped, by reason --
+  verify:invalid  (1)  4c862abd-59a7-4792-8fe2-18d4f44ff7e7
+-- outcome stopped, by reason --
+  contact:not_found  (18)  3351d6ad-58ba-40f8-a24f-26374dca6710, 70eaf8d4-de4a-46c6-9184-39d3ce3591b4, 7f0ff9b6-a2a6-4a5a-b26d-849af945ed37, 82d47902-b305-4293-8054-4bfd0950a1a2, ea593752-3983-4268-a6ef-5a685a7b25b2
+  contact:email_taken  (1)  8693a533-e9d5-4a88-8ee7-5ed288100552
+  contact:invalid  (1)  4c862abd-59a7-4792-8fe2-18d4f44ff7e7
+[exit 0]
+[plan lock: waited 7s]   [2026-10-22T13:17:42Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct22b-b4-cohort.txt --date 2026-10-06 --today 2026-10-22 --label cursor-oct22b-b4-r1 --facts /workspace/tools/research/runs/2026-10-22-cursor-oct22b-b4-listings-facts.json   [2026-10-22T13:17:42Z]

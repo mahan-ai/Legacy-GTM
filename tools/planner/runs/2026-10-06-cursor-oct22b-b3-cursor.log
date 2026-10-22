@@ -97,3 +97,26 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-22T13:12:36Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct22b-b3-f1-contact.json --label cursor-oct22b-b3-c1 --cap-usd 2.00 --apply   [2026-10-22T13:12:36Z]
+pick  arrived 41  passed 41  stopped 0  BALANCED
+recheck  arrived 7  passed 6  stopped 1  BALANCED
+convention  arrived 35  passed 2  stopped 33  BALANCED
+finders  arrived 33  passed 25  stopped 8  BALANCED
+verify  arrived 27  passed 26  stopped 1  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 41  passed 32  stopped 9  BALANCED
+write  arrived 41  passed 41  stopped 0  BALANCED
+queue  arrived 32  passed 32  stopped 0  BALANCED
+-- recheck stopped, by reason --
+  verify:invalid  (1)  1561ad2b-8dc2-4dfd-906f-dbae86c5890e
+-- convention stopped, by reason --
+  convention:no_pattern  (29)  20582565-9772-42dc-b6da-f8f6b30ededd, 2e8a539e-9240-446a-bb88-369fd0c00add, 58cda1fb-9f97-4312-8e51-8bac3248eb19, e163b215-0055-47c3-addc-e3ea7446c7f8, e38ef611-0e13-4ad7-9732-871275c8189d
+  convention:not_verified  (4)  05cc0fe3-0e36-4118-82e5-81079c5762b2, d9b3a715-b75e-4415-88de-1a6048c936de, 2759d122-bfd2-4c8f-ad55-b21db7d9851d, 1561ad2b-8dc2-4dfd-906f-dbae86c5890e
+-- finders stopped, by reason --
+  finder:not_found  (8)  f0ceae37-1e73-4a15-b2ab-54bc12382e3c, 52f2df43-a6b1-48df-8d37-f11bc8279adc, 6e467faf-38e2-4d0d-8946-9d449ef47bde, a32828b6-89b2-49fd-a444-32a180f217b1, 0aa2a625-0da1-47e0-a426-bd688d7bf2c2
+-- verify stopped, by reason --
+  verify:invalid  (1)  1561ad2b-8dc2-4dfd-906f-dbae86c5890e
+-- outcome stopped, by reason --
+  contact:not_found  (8)  f0ceae37-1e73-4a15-b2ab-54bc12382e3c, 05cc0fe3-0e36-4118-82e5-81079c5762b2, 52f2df43-a6b1-48df-8d37-f11bc8279adc, d9b3a715-b75e-4415-88de-1a6048c936de, 6e467faf-38e2-4d0d-8946-9d449ef47bde
+  contact:invalid  (1)  1561ad2b-8dc2-4dfd-906f-dbae86c5890e
+[exit 0]
