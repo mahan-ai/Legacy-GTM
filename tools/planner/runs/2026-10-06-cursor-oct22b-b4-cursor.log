@@ -576,3 +576,36 @@ report /workspace/tools/research/runs/2026-10-22-cursor-oct22b-b4-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-22-cursor-oct22b-b4-openers --apply   [2026-10-22T13:58:02Z]
+run 2026-10-22-cursor-oct22b-b4-openers
+  174ac7e7-bbe0-4f68-9423-69ec76cf7170  hook_status=draft  outreach_hook='13151 Cayote Ave has been listed since early September, now at $2,750 from $3,000.'
+  f6bf082b-8df4-45f0-a066-bb17e3e1efb5  hook_status=draft  outreach_hook='Right now College Woods has 4 units available, including unit 1008 at College Woods.'
+  08ecc3f6-51ee-48d0-ac83-b76e2a8e50d9  hook_status=draft  outreach_hook='The renovated studio at Prairie Shores is up for rent in Chicago.'
+  8245f313-97a0-42da-a38f-30233598ca61  hook_status=draft  outreach_hook='Available now, unit 519 at Nova Quincy is on the market.'
+  15cd54a8-cb5c-4dd6-9b94-ff34ff5b5bec  hook_status=draft  outreach_hook='Unit 340 at Altura Apartments is listed for rent in Cincinnati.'
+  4d2855a6-583a-45bd-995a-cb686d7afa3e  hook_status=draft  outreach_hook='Open in Chicago, the renovated studio at Prairie Shores is listed.'
+  6c161fc2-58fc-49e4-9de4-8e72f9993346  hook_status=draft  outreach_hook='Up for rent is unit 1008 at College Woods.'
+  6edd13c9-4d5d-4c54-9683-9c8e1b2d51ed  hook_status=draft  outreach_hook='San Marco Villas is for lease in Pittsburg.'
+  ab8b4107-177e-4d3a-b873-506b4fc8ed1c  hook_status=draft  outreach_hook='Over in Minneapolis, the 1-bed at Mill District City Club Apartments is up for rent.'
+  882c1736-7c41-4ab9-909b-51ec604b4d40  hook_status=draft  outreach_hook='At least 18 units are available now at Altura Apartments, and unit 340 at Altura Apartments is one of them.'
+  c5946e55-dfde-4143-a783-1958b58b19f4  hook_status=draft  outreach_hook='3442 Congress St, over in Erlanger, is up for rent.'
+  6a24ba24-12f0-4fa3-b8ca-43086b109f50  hook_status=draft  outreach_hook='Up in Birmingham, the S2 studio at The Palmer is for rent.'
+  72ce3add-b27c-4246-a206-18de3985228c  hook_status=draft  outreach_hook='Rent on the renovated studio at Prairie Shores starts at $1,228 in Chicago.'
+  8dbc5e2d-f241-464d-a0fa-caff037f1eb6  hook_status=draft  outreach_hook='Nova Quincy has 10 units available now, including unit 519 at Nova Quincy.'
+  1464815b-8329-48de-99d4-b5d5d2b0b915  hook_status=draft  outreach_hook='Along with units 1C, 1E, and 1G, unit 1F at Iron City Lofts is available now.'
+  4e2e72fc-6f22-49c6-93e5-ddcd0c570331  hook_status=draft  outreach_hook='Apt 39E at The Summit is for rent at $14,850 in New York.'
+  bf658911-7c3f-4abf-bffa-ee43e6696794  hook_status=draft  outreach_hook='Leasing is open for the S2 studio at The Palmer in Birmingham.'
+  2cff1884-bce0-4985-acb4-98008996c086  hook_status=draft  outreach_hook='A 1-bed at a $1,031 monthly cost, unit 1008 at College Woods is available now.'
+  37aabe2e-7ef1-4c46-a4c8-97dff5e571d1  hook_status=draft  outreach_hook='In Somers, unit 1057-102 at Hawthorn Apartments is available now at $1,620.'
+  ab752a27-db3b-43ba-a726-e147e03845a9  hook_status=draft  outreach_hook='50 West Street, unit 42-C is listed for $26,000 in the Financial District.'
+  5aaf5972-0946-427d-963b-daab880e9ead  hook_status=draft  outreach_hook='The 1-bed available now is unit 1057-102 at Hawthorn Apartments at $1,620.'
+  46042863-10fc-47a8-80c1-376db0bf79e4  hook_status=draft  outreach_hook='The starting rent is $1,228 for the renovated studio at Prairie Shores.'
+  e7492ad8-847b-4a34-a409-8cc7377516a5  hook_status=draft  outreach_hook='At 2000 Villa Drive in Pittsburg, San Marco Villas is up for lease.'
+stamp  arrived 23  passed 23  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-22-cursor-oct22b-b4-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-22-cursor-oct22b-b4-hooks --apply   [2026-10-22T13:58:24Z]
+stamp  arrived 6  passed 6  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct22b-b4-final-routing.json --label cursor-oct22b-b4-review --apply   [2026-10-22T13:58:30Z]
