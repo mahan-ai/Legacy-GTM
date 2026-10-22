@@ -93,3 +93,28 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-22T07:55:46Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct22a-b3-f1-contact.json --label cursor-oct22a-b3-c1 --cap-usd 1.80 --apply   [2026-10-22T07:55:46Z]
+pick  arrived 18  passed 16  stopped 2  BALANCED
+recheck  arrived 1  passed 1  stopped 0  BALANCED
+convention  arrived 15  passed 0  stopped 15  BALANCED
+finders  arrived 15  passed 12  stopped 3  BALANCED
+verify  arrived 12  passed 11  stopped 1  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 16  passed 12  stopped 4  BALANCED
+write  arrived 18  passed 18  stopped 0  BALANCED
+queue  arrived 12  passed 12  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (2)  54d4f38d-b1c6-4f1f-a618-341487a3e388, 5e69fb55-3541-4a19-b157-c1e311398bad
+-- convention stopped, by reason --
+  convention:no_pattern  (15)  4d36f8d9-91f2-4c23-b468-3f0802348604, 81ed091c-43d9-4c51-80c6-1b63b620adf7, 8be265f0-6716-4bfd-902a-a48fa9a3aea8, 916aa837-f75b-4ec7-9aa5-a164d1e3e479, ba1f4518-7b85-4ede-bb56-61dadc31f530
+-- finders stopped, by reason --
+  finder:not_found  (3)  ba1f4518-7b85-4ede-bb56-61dadc31f530, df9dd6ad-9d7f-4669-83d4-fe8303e55e78, d3187784-d663-40d8-8a01-e0d944628ca5
+-- verify stopped, by reason --
+  verify:invalid  (1)  e84fe927-bfbb-473e-9262-aec960ef1c14
+-- outcome stopped, by reason --
+  contact:not_found  (3)  ba1f4518-7b85-4ede-bb56-61dadc31f530, df9dd6ad-9d7f-4669-83d4-fe8303e55e78, d3187784-d663-40d8-8a01-e0d944628ca5
+  contact:invalid  (1)  e84fe927-bfbb-473e-9262-aec960ef1c14
+[exit 0]
+[plan lock: waited 18s]   [2026-10-22T07:58:00Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct22a-b3-cohort.txt --date 2026-10-06 --today 2026-10-22 --label cursor-oct22a-b3-r1 --facts /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b3-listings-facts.json   [2026-10-22T07:58:00Z]
