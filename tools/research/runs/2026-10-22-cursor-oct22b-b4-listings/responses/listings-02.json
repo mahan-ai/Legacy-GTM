@@ -1,0 +1,105 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "185d6e9e-5309-43e8-947e-2c59dad37cbd",
+      "domain": "mshapirorealestate.com",
+      "name": "M. Shapiro Real Estate Group",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://kingarthurscourtmhc.com/availability/",
+      "category": "none",
+      "listing": null,
+      "evidence": "The firm's site is M. Shapiro Real Estate Group, a manufactured-home manager. King Arthur's Court availability (fetched 2026-10-22) and Grand Oaks at Liberty Hill availability are homes for sale (sale prices and 'own for' payments), not residential rentals. The Looplink 'current listings' URL returned 403.",
+      "unknowns": "No public for-rent home feed was found. Looplink search was blocked, so a rental hidden there was not ruled out."
+    },
+    {
+      "account_id": "5a414e08-3eac-4856-b906-bb9f1ed70706",
+      "domain": "lvpmllc.com",
+      "name": "Legacy Varin",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://lvpmllc.com/our-communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 1057-102 at Hawthorn Apartments",
+        "address_full": "12th Street and Highway 31, Somers, WI 53144",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/hawthorn-apartments-kenosha-wi/xtdrj6q/",
+        "residential": true,
+        "still_live_on_feed": null,
+        "attribution": "Legacy Varin's communities page lists Hawthorn Luxury Apartments and says LV owns and manages the apartments. Apartments.com shows Hallberry unit 1057-102, a 1-bed, available now at $1,620 at that community."
+      },
+      "evidence": "Apartments.com (fetched 2026-10-22) shows unit 1057-102 available now, plus other Hawthorn units. Legacy Varin's property page describes the same community at 12th Street and Highway 31 in Somers. hawthornapartments.com returned 403.",
+      "unknowns": "Apartments.com does not print the Legacy Varin name. A street number was not on the firm's page; the intersection is from lvpmllc.com and the ZIP 53144 is from Apartments.com. No listed-for-rent date."
+    },
+    {
+      "account_id": "615f212e-b7ee-4dee-9580-aa4bb22d163a",
+      "domain": "danielcorp.com",
+      "name": "Daniel Corporation",
+      "listing_model": "mixed",
+      "live_listings": 2,
+      "feed_url": "https://danielcorp.com/property/the-palmer-parkside-apartments-birmingham/",
+      "category": "no_days",
+      "listing": {
+        "name": "the S2 studio at The Palmer",
+        "address_full": "1415 Third Avenue South, Birmingham, AL 35233",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://thepalmerparkside.com/floorplans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Daniel Corporation's Palmer page gives leasing contact leasing@palmerparkside.com and links the community. The Palmer Parkside floor-plans page shows studio S2 starting at $1,549 with 'Only 2 left!'"
+      },
+      "evidence": "thepalmerparkside.com/floorplans/ (fetched 2026-10-22) lists studio S2 as only 2 left. Daniel's commercial listings page is office and retail; this residential opening is the community floor plan, so no per-unit days were used.",
+      "unknowns": "Other Palmer floor plans show starting rents without a remaining-unit count, so live_listings is the S2 remainder only. No Zillow listed-for-rent date."
+    },
+    {
+      "account_id": "b5a1b727-5d8e-4774-bf6a-9f001fa9682a",
+      "domain": "golubandcompany.com",
+      "name": "Golub & Company",
+      "listing_model": "mixed",
+      "live_listings": 12,
+      "feed_url": "https://golubandcompany.com/portfolio/prairie-shores/",
+      "category": "no_days",
+      "listing": {
+        "name": "the renovated studio at Prairie Shores",
+        "address_full": "2937 South King Drive, Chicago, IL 60616",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://liveprairieshores.com/floorplans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Golub's portfolio marks Prairie Shores current, multifamily, leasing, and management. The community site footer links to golubandcompany.com, and the floor-plans page lists a renovated studio starting at $1,228."
+      },
+      "evidence": "liveprairieshores.com/floorplans/ (fetched 2026-10-22) lists renovated and classic studio, 1-bed, 2-bed, and 3-bed plans with starting rents and an apply link, none marked sold out. Twelve plans were priced on that page. Apartment-community floor plan, so no days figure.",
+      "unknowns": "The page does not say how many of each plan are vacant, only starting rents. Other Golub communities were not unit-checked."
+    },
+    {
+      "account_id": "a9671eca-c140-4a00-8187-d66b4fd46a10",
+      "domain": "timeequities.com",
+      "name": "Time Equities Inc.",
+      "listing_model": "mixed",
+      "live_listings": 11,
+      "feed_url": "https://www.tebllc.com/Search/Rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "50 West Street, unit 42-C",
+        "address_full": "50 West Street, unit 42-C, New York, NY",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.tebllc.com/Search/Rentals",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Time Equities' site lists Time Equities Brokerage (TEB). TEB's rentals search shows 50 West Street, 42-C, Financial District, at $26,000."
+      },
+      "evidence": "tebllc.com/Search/Rentals (fetched 2026-10-22) lists 50 West Street 42-C and other residential rentals including 172 Spring Street unit 13 at $5,350. A Zillow URL for 50 West Street resolved to unit 55A and did not show a Listed for rent row for 42-C, so no days figure.",
+      "unknowns": "No listed date for 42-C, so it is not known whether that unit is inside 30-69 days. ZIP was not on the TEB card. 172 Spring Street unit 13 shows date available May 8, 2026, which was not used as a list date."
+    }
+  ]
+}
