@@ -1,0 +1,116 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-22-cursor-oct22b-b2-openers-openers-ingest",
+ "label": "cursor-oct22b-b2-openers-openers-ingest",
+ "started": "2026-10-22T14:04:54Z",
+ "ended": "2026-10-22T14:04:54Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 35,
+   "passed": 19,
+   "stopped": [
+    {
+     "id": "6519bc65-d651-4545-83be-3fbc065da19b",
+     "reason": "openers:held",
+     "detail": "row 2 (completepmalabama.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "8fdab4a0-77a7-43a1-9ab2-a082ddf4d3cc",
+     "reason": "openers:held",
+     "detail": "row 3 (lindyproperty.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "117b67fd-b797-439a-bf1b-604f66337635",
+     "reason": "openers:not_sales",
+     "detail": "row 5 (sageventures.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "b786cdb7-da3a-4400-80f5-38ed0cd7e309",
+     "reason": "openers:not_sales",
+     "detail": "row 9 (fred-inc.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "0816f6e4-4e84-4723-9fc9-712d34f964fd",
+     "reason": "openers:not_sales",
+     "detail": "row 11 (fred-inc.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "3a5a035a-2d95-4bb6-aa81-36cc785ec9cc",
+     "reason": "openers:not_sales",
+     "detail": "row 15 (capodagli.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "7073ef18-9ac3-41a8-9cc1-890258a4ea62",
+     "reason": "openers:no_email",
+     "detail": "row 17 (idmcompanies.com): no email yet, still needs a contact lookup (carried from prepare)"
+    },
+    {
+     "id": "0e60f01c-1bc0-49d7-ae04-0a38aafb5e85",
+     "reason": "openers:not_sales",
+     "detail": "row 20 (hdcweb.org): lane content (carried from prepare)"
+    },
+    {
+     "id": "24c18bc6-7378-4276-a995-55843efe11f2",
+     "reason": "openers:not_sales",
+     "detail": "row 21 (ingerman.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "443ec07f-e172-4c23-bdc9-5a45a05baacb",
+     "reason": "openers:held",
+     "detail": "row 22 (sageventures.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "479ef5bd-8948-44d6-a684-dfb9f4c175d4",
+     "reason": "openers:held",
+     "detail": "row 23 (verisresidential.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "10dcf0af-abeb-44dd-a4f4-06d6e63886a3",
+     "reason": "openers:not_sales",
+     "detail": "row 24 (verisresidential.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "563c9761-8acd-499e-b35d-820b0aa45087",
+     "reason": "openers:not_sales",
+     "detail": "row 25 (ingerman.com): lane content (carried from prepare)"
+    },
+    {
+     "id": "37b4355c-59e6-45b4-b320-c88d313c6998",
+     "reason": "openers:held",
+     "detail": "row 28 (capodagli.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "e58f8a2b-e10d-4bc5-8b2a-6f933a70e965",
+     "reason": "openers:held",
+     "detail": "row 30 (foreproperty.com): pick is held (carried from prepare)"
+    },
+    {
+     "id": "3562f174-4a63-43e4-8efd-9d4bbeb87b81",
+     "reason": "openers:held_by_writer",
+     "detail": "listing is not his book: he is Commercial Acquisitions & Leasing Manager, industrial acquisitions and commercial leasing, and the Cambridge 1-bed at Acero at Algodon Center is a residential apartment, so the listing in the subject line is not his"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "openers": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-22-cursor-oct22b-b2-openers",
+  "today": "2026-10-22",
+  "openers_path": "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b2-openers-openers.json",
+  "openers_written": 19,
+  "file_errors": [],
+  "unknown_record_ids": []
+ }
+}

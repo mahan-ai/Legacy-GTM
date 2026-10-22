@@ -635,3 +635,43 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-hooks/responses/judge-01.json --run 2026-10-22-cursor-oct22b-b1-hooks   [2026-10-22T14:04:52Z]
+judge  arrived 8  passed 8  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-openers/responses/openers-01.json /workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-openers/responses/openers-02.json --run 2026-10-22-cursor-oct22b-b1-openers   [2026-10-22T14:04:52Z]
+run 2026-10-22-cursor-oct22b-b1-openers
+openers /workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-openers-openers.json  (15 passed)
+openers  arrived 33  passed 15  stopped 18  BALANCED
+-- openers stopped, by reason --
+  openers:held  (8)  0dd39b31-2593-42b5-9852-c194656d0501, 3f5d0336-ddce-43e2-86ec-8e3bb817c980, 75800eb1-f3a9-4072-b5ec-b12b3fc88d1f, 7fdd0e02-2578-4e1c-895e-658cff059da0, 53c7f45b-ce98-439b-beaf-48e11d02c0db
+  openers:not_sales  (8)  d567b775-567d-47bf-92d6-dcc909615a7e, d55f40e1-0cc0-464d-abb3-dab205a4f9c5, e956a841-67db-45ab-9d83-5cc5a46abe1e, 10a4ddef-3add-4f7d-a43d-fa5f471b480a, 595fb480-2005-4ad9-ad39-21370c96d04d
+  openers:not_email  (2)  d2021ecf-15c7-4f0a-b1f7-0aca336b5fc7, fc7f16ca-1da4-4213-a05b-979802553468
+report /workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-22-cursor-oct22b-b1-openers --apply   [2026-10-22T14:04:52Z]
+run 2026-10-22-cursor-oct22b-b1-openers
+  08d8da78-2040-46d9-8b8b-ba81e66f11a0  hook_status=draft  outreach_hook='Unit 301 at Peabody Apartments is a studio available now at $950.'
+  e020c83a-cb8a-4e2f-bcea-0b272358c028  hook_status=draft  outreach_hook='1216 Krin Ave is listed at $2,500, and the home is vacant.'
+  60cfa0d4-d6d7-42f0-ba18-4407bc5acf06  hook_status=draft  outreach_hook='Base rent starting at $1,225, unit 5301 at The Avery is available now.'
+  027a4a31-9b66-421a-9c9d-e4f9bad4f29c  hook_status=draft  outreach_hook='701 NE 16th Ave #2 is up for rent in Fort Lauderdale.'
+  6320e785-d37d-45f4-889f-bdd8406d85de  hook_status=draft  outreach_hook='Available now, unit 421 at SYNC CityCentre is on the market in Houston.'
+  69308467-a71a-42f1-bff0-3d98f6dd73b9  hook_status=draft  outreach_hook='Up for rent is 701 NE 16th Ave #2 in Fort Lauderdale.'
+  8f3c55e3-fa80-4d2a-a7f7-6f9ee90b4ecb  hook_status=draft  outreach_hook='Listed since mid August, 701 NE 16th Ave #2 is now at $1,999 from $2,099.'
+  6bdf2cc2-4eb2-491a-8966-fde78ad7568e  hook_status=draft  outreach_hook='535 2nd St, unit 407 is for lease in Everett.'
+  0e01a8c0-40c1-4acd-8406-e2398dea3e6b  hook_status=draft  outreach_hook='4329 Witherby St is a 3 bed in San Diego at $4,795.'
+  63732602-c199-45e7-b27c-87d7df76aa0f  hook_status=draft  outreach_hook='In Austin, unit 5301 at The Avery is a 1 bed available now.'
+  2ab10719-dbaa-4112-9fa8-9b827c578162  hook_status=draft  outreach_hook='525 W Lafayette Blvd, unit 12E is available now in Detroit at $2,450.'
+  a0f02b24-7c76-4aa5-b780-70aab7d87a17  hook_status=draft  outreach_hook='Over in Detroit, 525 W Lafayette Blvd, unit 12E is up for rent.'
+  c2640602-372d-4e27-902b-48813943daa3  hook_status=draft  outreach_hook='For $950, unit 301 at Peabody Apartments is available now.'
+  ce542872-aa8c-4afc-8129-6188cedf9af6  hook_status=draft  outreach_hook='Right now the Tansy 1-bed at Dawson Park Apartments has 5 available.'
+  ba4eadc0-1314-4813-bf45-a3abf1b5af79  hook_status=draft  outreach_hook='At $2,750, 535 2nd St, unit 407 is available now in Everett.'
+stamp  arrived 15  passed 15  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-22-cursor-oct22b-b1-hooks --apply   [2026-10-22T14:05:07Z]
+stamp  arrived 8  passed 8  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct22b-b1-final-routing.json --label cursor-oct22b-b1-review --apply   [2026-10-22T14:05:14Z]

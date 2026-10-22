@@ -1,0 +1,64 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-22-cursor-oct22b-b2-hooks-ingest-3",
+ "label": "cursor-oct22b-b2-hooks-ingest",
+ "started": "2026-10-22T14:04:54Z",
+ "ended": "2026-10-22T14:04:54Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "judge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "479ef5bd-8948-44d6-a684-dfb9f4c175d4",
+     "reason": "judge:hold",
+     "detail": "Gone from the company. The May 27, 2026 8-K (item 5.02) closed the Affinius sale, and the filing summary says all prior directors and officers ceased their roles at closing. His July 2, 2026 LinkedIn post is past tense: since completing the sale he needed a minute, looking back on the board, the team, and employees. The investor page still lists him as CEO, and the June 23, 2026 Nareit piece quotes the office exit, but the record title and mnia@verisresidential.com are stale. Same person, not deceased. Do not email."
+    }
+   ],
+   "flags": [
+    {
+     "id": "6519bc65-d651-4545-83be-3fbc065da19b",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "6519bc65-d651-4545-83be-3fbc065da19b",
+     "reason": "judge:model_reject",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.002
+  }
+ ],
+ "cost": {
+  "exa_searches": 13,
+  "exa_usd": 0.091,
+  "exa_usd_by_person": {
+   "6519bc65-d651-4545-83be-3fbc065da19b": 0.014,
+   "8fdab4a0-77a7-43a1-9ab2-a082ddf4d3cc": 0.014,
+   "443ec07f-e172-4c23-bdc9-5a45a05baacb": 0.014,
+   "479ef5bd-8948-44d6-a684-dfb9f4c175d4": 0.014,
+   "37b4355c-59e6-45b4-b320-c88d313c6998": 0.021,
+   "e58f8a2b-e10d-4bc5-8b2a-6f933a70e965": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.0152
+ },
+ "timings": {
+  "total_seconds": 0.002,
+  "by_stage": {
+   "judge": 0.002
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "judged": 5,
+   "stopped": 1
+  },
+  "dig_list": []
+ }
+}
