@@ -1,0 +1,51 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "2ba0e80f-a2df-4f11-b504-197a154d0984",
+      "domain": "ipipropertymanagement.com",
+      "name": "IPI Property Management",
+      "listing_model": "per-address",
+      "live_listings": 4,
+      "feed_url": "https://ipipropertymanagement.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "4329 Witherby St",
+        "address_full": "4329 Witherby St, San Diego, CA 92103",
+        "days": 5,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-17",
+        "source_url": "https://www.zillow.com/homes/4329-Witherby-St-San-Diego,-CA-92103_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio feed at ipipropertymanagement.appfolio.com is the same firm as ipipropertymanagement.com: the site sitemap uses the same listing ids, and the feed's generic application is labeled IPI Property Management at 8799 Balboa Ave Ste. 235. The feed lists 4329 Witherby St., San Diego, CA 92103, 3 bed, $4,795, available 11/2/26, matching Zillow's latest Listed for rent price."
+      },
+      "evidence": "On 2026-10-22 the AppFolio feed showed four residential listings in San Diego plus a $0 generic application that is not a unit. Zillow for 4329 Witherby St, San Diego, CA 92103 has the latest Listed for rent row on 10/17/2026 at $4,795. 2026-10-22 minus 2026-10-17 is 5 days, under the 30-day floor, so the listing is named without a days claim. 1439 9th Ave APT 2 was listed 10/20/2026 (2 days) at $1,595, which matches the feed and is newer.",
+      "unknowns": "2226 Madison Ave Apt A ($1,995) and 4450 Marlborough Ave ($1,795) are on the feed and Zumper/Zillow copy names IPI Property Management, but neither produced a Listed for rent date: both Zillow address attempts for Madison resolved to the wrong city, and the Marlborough building page said no units were available. Their ages were not established."
+    },
+    {
+      "account_id": "2baa2798-7c3e-4655-a361-46f5ccb0ba0e",
+      "domain": "mangonc.com",
+      "name": "Mango Real Estate",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://www.mangonc.com/rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "On 2026-10-22 https://www.mangonc.com/rentals said all of Mango Real Estate's rentals are currently leased. The Buildium resident link mangorrllc.managebuilding.com/Resident/public/rentals redirected to the resident portal and did not show a public listing.",
+      "unknowns": "No dated off-market listing was checked because the firm's own page says nothing is available."
+    },
+    {
+      "account_id": "2bae35d2-f67e-453e-accf-d9aa8f7928b5",
+      "domain": "hearthstonerealtyinc.com",
+      "name": "Hearthstone Realty Inc",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.hearthstonerealtyinc.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Hearthstone Realty Inc in River Forest, IL (info@hearthstonerealtyinc.com, 708-856-7023) describes residential and condo-association management. Its sitemap has only home, about, FAQ, contact, privacy, and accessibility pages, with no rentals page. A search did not turn up a live rental that names this firm.",
+      "unknowns": "hearthstonerealty.appfolio.com/listings returned no vacancies and did not show this firm's River Forest phone or email, so it was not treated as their feed. No individual home they manage was identified."
+    }
+  ]
+}

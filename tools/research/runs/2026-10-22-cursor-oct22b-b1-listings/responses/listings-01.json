@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "4dd132a5-2600-46f6-8621-466d4898bba2",
+      "domain": "norhart.com",
+      "name": "Norhart",
+      "listing_model": "apartment-community",
+      "live_listings": 8,
+      "feed_url": "https://www.norhart.com/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Luna 1-bed at Encore Apartments",
+        "address_full": "1081 4th St SW, Forest Lake, MN 55025",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.norhart.com/forest-lake/encore-apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Norhart's own Encore page marks the Luna 1-bedroom floor plan Now Available, starting at $1,429, and the apartments index shows a rent range for Encore."
+      },
+      "evidence": "On 2026-10-22, https://www.norhart.com/apartments/ showed rent ranges for 8 Forest Lake communities (Encore, Gateway Green Apartments, Mill Pond, Birchview, Legacy Pointe, Heritage Heights, Springwood, Northbrook) and No Units Available for Gateway Green Townhomes and Greystone. The Encore page lists Luna (1 bed, 639 sq ft, starting at $1,429), Braxton, and Salina as Now Available.",
+      "unknowns": "No per-unit listed date. The site title also mentions Blaine and Oakdale, which were not on the apartments index loaded today."
+    },
+    {
+      "account_id": "5f78da2c-e782-4154-b28b-d82bf207e4c4",
+      "domain": "marketplacehomes.com",
+      "name": "Marketplace Homes",
+      "listing_model": "per-address",
+      "live_listings": 17,
+      "feed_url": "https://marketplacehomes.revela.co/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "525 W Lafayette Blvd, unit 12E",
+        "address_full": "525 W Lafayette Blvd, Unit 12E, Detroit, MI 48226",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://marketplacehomes.revela.co/listings/2025",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The unit is on Marketplace Homes' Revela feed, marked Available Now at $2,450, and the listing page is branded Marketplace Homes with a marketplacehomes.com leasing email."
+      },
+      "evidence": "The feed at https://marketplacehomes.revela.co/listings said 17 Available Homes on 2026-10-22, including 525 W Lafayette Blvd #12E (Detroit, MI 48226, 2 bed, $2,450, Available Now). Zillow for that building and several other feed addresses showed off-market home-value pages with no Listed for rent row, and Zumper address pages did not show Days on market.",
+      "unknowns": "No sourced days figure of 30-69. One of the 17 cards is a Mulberry Farms community application at $0 rather than a single house. Zumper copy for 1208 Edgar St and 22578 Raven Ave named other managers, so those pages were not used."
+    },
+    {
+      "account_id": "bd6cab16-3519-425d-aa18-7f18360f851b",
+      "domain": "thedaviscompanies.com",
+      "name": "The Davis Companies",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://thedaviscompanies.reslisting.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "The Davis Companies RentCafe portal at https://thedaviscompanies.reslisting.com/ loaded on 2026-10-22 as a search shell with resident and applicant login and no apartment units. Callia in Phoenix is on their portfolio as a Toll Brothers joint venture, and livecallia.com brands it Toll Brothers apartment living.",
+      "unknowns": "Did not find a residential unit The Davis Companies itself is leasing. House 55 (Brooklyn) is a joint venture with Lonicera Partners and Rabina; the leasing manager was not confirmed as Davis."
+    },
+    {
+      "account_id": "8205660b-1296-4d12-bce1-b5a1a615b78a",
+      "domain": "rkprop.com",
+      "name": "RK Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://www.rkdawsonpark.com/floorplans",
+      "category": "no_days",
+      "listing": {
+        "name": "the Tansy 1-bed at Dawson Park Apartments",
+        "address_full": "8451 Picardy Ave, Baton Rouge, LA 70809",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rkdawsonpark.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "RK Properties' property page for Dawson Park lists dawsonparkmgr@rkprop.com and (225) 329-2075, the same phone on rkdawsonpark.com, where the Tansy 1-bed floor plan shows 5 Available."
+      },
+      "evidence": "On 2026-10-22, https://www.rkdawsonpark.com/floorplans showed the Tansy plan (1 bed, 1 bath, 735 sq ft) with 5 Available, and https://www.rkgrandviewatclearpond.com/floorplans showed a 1-bedroom plan (772 sq ft) with 6 Available. Both communities are on https://rkprop.com/property/ with @rkprop.com manager emails.",
+      "unknowns": "Did not total availability at every RK community. The Riverstone floor-plan page did not show an available count in the extract. No per-unit listed date."
+    },
+    {
+      "account_id": "5e214b70-e9ed-41cb-8b6d-d7293979934a",
+      "domain": "charlesgate.com",
+      "name": "Charlesgate",
+      "listing_model": "per-address",
+      "live_listings": 226,
+      "feed_url": "https://charlesgatepm.boom.rent/charlesgatepm/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "535 2nd St, unit 407",
+        "address_full": "535 2nd St, Unit 407, Everett, MA 02149",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://charlesgatepm.boom.rent/charlesgatepm/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The unit is on the Charlesgate PM Boom feed (charlesgatepm.boom.rent), listed at $2,750, 2 bed, Available Now."
+      },
+      "evidence": "The Charlesgate PM feed at https://charlesgatepm.boom.rent/charlesgatepm/listings showed current rentals on 2026-10-22, including 535 2nd St, Unit 407, Everett, MA 02149 at $2,750, available now. Parsing the page found 226 distinct unit addresses. Availability is a move-in date (Now, 11/1/26, and later), not a listed date.",
+      "unknowns": "No days-on-market or listed-for-rent date, so the oldest unit under 70 days was not identified. The public /rent page showed $495,000 Brighton cards rather than street-level rents. pm.charlesgate.com sitemap listings were last modified in 2024 and were not used."
+    }
+  ]
+}
