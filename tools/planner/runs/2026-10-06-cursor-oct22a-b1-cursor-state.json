@@ -66,10 +66,11 @@
    "ended": "2026-10-22T08:17:04Z"
   },
   "finish": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-22T08:24:08Z",
    "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
-   "pid": 62733
+   "pid": 62733,
+   "ended": "2026-10-22T08:24:47Z"
   }
  },
  "facts": [
@@ -93,8 +94,13 @@
    "ingested": true
   }
  ],
- "tasks": [],
- "next": "finish",
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
  "current": "finish",
  "contact": {
   "rounds": 2,
@@ -141,9 +147,19 @@
   "final_picks": 13,
   "with_email": 7
  },
- "summary": {},
+ "summary": {
+  "final_picks": 13,
+  "with_email": 7,
+  "contact_spend_usd": 0.2164,
+  "contact_rounds": 2,
+  "review_render_tail": "REVIEW   13 picks, 6 personalized rendered, 6 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n              6  review:not_email\n              1  review:not_personalized\n\nrun report: /workspace/tools/ingest/runs/2026-10-22-cursor-oct22a-b1-review.json",
+  "presence": {
+   "ok": true
+  },
+  "linkedin_queue": "approved+queued Justin Dobson sales li-sales-l4-filip-no-note queued\napproved+queued Bryan Selser sales li-sales-l4-mahan-no-note queued\napproved+queued Jordan D'Silva podcast li-podcast-l4-mahan-no-note queued\napproved+queued Irina Polyak mentorship li-mentorship-l4-mahan-no-note queued\napproved+queued Adam Hunt sales li-sales-l4-luka-no-note queued\napproved+queued Jared Kott sales li-sales-l4-luka-note queued\ncursor-oct22a-b1: 6 of 6 LinkedIn picks approved and queued"
+ },
  "created": "2026-10-22T07:15:34Z",
- "updated": "2026-10-22T08:24:08Z",
+ "updated": "2026-10-22T08:24:47Z",
  "p2_picks": 19,
  "presence_facts": "tools/finder/runs/2026-10-22-cursor-oct22a-b1-presence-presence-facts.json",
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct22a-b1-uncovered-facts-needed.json",
@@ -168,5 +184,7 @@
     "/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b1-hooks/prompts/judge-01.md"
    ]
   }
- }
+ },
+ "linkedin_queued": true,
+ "linkedin_queue_tail": "approved+queued Justin Dobson sales li-sales-l4-filip-no-note queued\napproved+queued Bryan Selser sales li-sales-l4-mahan-no-note queued\napproved+queued Jordan D'Silva podcast li-podcast-l4-mahan-no-note queued\napproved+queued Irina Polyak mentorship li-mentorship-l4-mahan-no-note queued\napproved+queued Adam Hunt sales li-sales-l4-luka-no-note queued\napproved+queued Jared Kott sales li-sales-l4-luka-note queued\ncursor-oct22a-b1: 6 of 6 LinkedIn picks approved and queued"
 }
