@@ -256,3 +256,5 @@ TASK identify: 2 prompt file(s)
   tools/research/runs/2026-10-22-cursor-oct22a-b4-hooks/prompts/identify-02.md
 batch_log: 86 rows (81 batches, 15 days) written to Batches!A1:Y87
 batch_log: Daily: 22 days; totals People contacted 2145, Emails sent 2040, Accounts used 1746, Accounts selected 1636, People found 10375, Contacted at searched accounts 2013, New conversations 10; reached to date 1166, In-ICP 3926, never picked 1913; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M23 + Daily!O1:O2
+
+$ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py run hooks-write   [2026-10-22T08:10:36Z]

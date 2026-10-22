@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-22T07:15:34Z",
- "updated": "2026-10-22T08:03:26Z",
+ "updated": "2026-10-22T08:10:36Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct22a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct22a-b2-cursor-state.json",
@@ -32,14 +32,15 @@
  },
  "runs": {
   "b1": {
-   "stage": "contact2",
-   "pid": 39838,
+   "stage": "hooks-write",
+   "pid": 47874,
    "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
-   "started": "2026-10-22T08:02:05Z",
+   "started": "2026-10-22T08:10:36Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
-    "contact2": 1
+    "contact2": 1,
+    "hooks-write": 1
    },
    "failed": false,
    "error": null
@@ -57,25 +58,27 @@
    "error": null
   },
   "b3": {
-   "stage": "contact",
-   "pid": 24786,
+   "stage": "contact2",
+   "pid": 47875,
    "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
-   "started": "2026-10-22T07:54:48Z",
+   "started": "2026-10-22T08:10:36Z",
    "attempts": {
     "prepare": 1,
-    "contact": 1
+    "contact": 1,
+    "contact2": 1
    },
    "failed": false,
    "error": null
   },
   "b4": {
-   "stage": "contact",
-   "pid": 24787,
+   "stage": "hooks-write",
+   "pid": 47876,
    "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
-   "started": "2026-10-22T07:54:48Z",
+   "started": "2026-10-22T08:10:36Z",
    "attempts": {
     "prepare": 1,
-    "contact": 1
+    "contact": 1,
+    "hooks-write": 1
    },
    "failed": false,
    "error": null
@@ -295,11 +298,11 @@
    [
     "b2",
     "contact",
-    "contact",
+    "contact2",
     [
      [
       "contact",
-      "running",
+      "done",
       "2026-10-22T07:54:48Z"
      ],
      [
@@ -308,8 +311,8 @@
       "2026-10-22T07:42:59Z"
      ]
     ],
-    5,
-    5
+    7,
+    7
    ],
    [
     "b3",
@@ -350,8 +353,8 @@
     2
    ]
   ],
-  "changes": 24,
-  "at": "2026-10-22T08:03:26Z",
-  "stages_done": 8
+  "changes": 25,
+  "at": "2026-10-22T08:10:36Z",
+  "stages_done": 9
  }
 }

@@ -1,0 +1,49 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "26b8a31d-b31f-4d52-89a6-ef4965e7c18f",
+      "domain": "foundationgroupre.com",
+      "name": "Foundation Group",
+      "listing_model": "per-address",
+      "live_listings": 30,
+      "feed_url": "https://thefoundationgroup.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "745 Summit Ave E Apt 204",
+        "address_full": "745 Summit Ave E Apt 204, Seattle, WA 98102",
+        "days": 69,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/745-Summit-Ave-E-204-Seattle,-WA-98102_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Foundation Group's AppFolio feed today at $2,595 for 745 Summit Ave E unit 204, Seattle, WA 98102, and the Zillow rental description says Property Managed by The Foundation Group LLC."
+      },
+      "evidence": "Zillow's price history for 745 Summit Ave E APT 204, Seattle, WA 98102 shows the latest Listed for rent on 8/14/2026 at $2,695, then a 10/7/2026 price change to $2,595, which matches the AppFolio rent. 2026-10-22 minus 2026-08-14 is 69 days.",
+      "unknowns": "Did not open a Zillow price history for every one of the 30 AppFolio units. A latest Listed-for-rent date of 8/14/2026 is already 69 days, so anything listed earlier is 70 days or more and was not used. 9400 Roosevelt Way NE unit 100 was listed for rent 4/23/2025 (547 days). The Zillow URL for 1101 Boylston Ave resolved to Las Vegas, not Seattle."
+    },
+    {
+      "account_id": "27b054f1-acdb-4ab0-b4d0-36e7645ca318",
+      "domain": "keyrenteratlanta.com",
+      "name": "Keyrenter Atlanta",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://www.showmetherent.com/company/details/Keyrenter-Atlanta/f1150cac-3b0b-11e9-b1f6-1866da9edaae",
+      "category": "with_days",
+      "listing": {
+        "name": "12 Crown Dr",
+        "address_full": "12 Crown Dr, Dallas, GA 30132",
+        "days": 49,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-03",
+        "source_url": "https://www.zillow.com/homes/12-Crown-Dr-Dallas,-GA-30132_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "ShowMeTheRent's Keyrenter Atlanta page (AppFolio) lists 12 Crown Dr at $2,250, and the listing text names Keyrenter Atlanta Property Management, LLC, phone 404-490-1111, and www.KeyrenterAtlanta.com. Zillow's rental description uses the same text and rent."
+      },
+      "evidence": "Zillow's price history for 12 Crown Dr, Dallas, GA 30132 shows the latest Listed for rent on 9/3/2026 at $2,250, matching the live ShowMeTheRent rent. 2026-10-22 minus 2026-09-03 is 49 days. The other two live listings are older: 1155 United Ave SE was listed for rent 6/2/2026 (142 days) and 1596 Line Circle shows HotPads Listed Apr 13.",
+      "unknowns": "keyrenteratlanta.com/rentals returned HTTP 520, so the company marketing page could not be read; the live inventory is the AppFolio ShowMeTheRent company page (3 listings). No direct *.appfolio.com/listings subdomain was found. HotPads prints Listed Apr 13 for 1596 Line Circle with no year, and that page's rent is $1,050 against $995 on the live feed. Two Zillow URLs for 1596 Line Circle resolved to the wrong city. Zillow's 1155 United Ave SE page shows ZIP 30312 and $1,195, while the feed says 30316 and $1,050."
+    }
+  ]
+}

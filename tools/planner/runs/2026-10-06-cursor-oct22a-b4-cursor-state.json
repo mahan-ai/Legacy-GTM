@@ -35,6 +35,12 @@
    "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
    "pid": 24787,
    "ended": "2026-10-22T08:00:57Z"
+  },
+  "hooks-write": {
+   "status": "running",
+   "started": "2026-10-22T08:10:36Z",
+   "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
+   "pid": 47876
   }
  },
  "facts": [
@@ -50,23 +56,9 @@
    "ingested": true
   }
  ],
- "tasks": [
-  {
-   "kind": "openers",
-   "prompts": [
-    "/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b4-openers/prompts/openers-01.md"
-   ]
-  },
-  {
-   "kind": "identify",
-   "prompts": [
-    "/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b4-hooks/prompts/identify-01.md",
-    "/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b4-hooks/prompts/identify-02.md"
-   ]
-  }
- ],
+ "tasks": [],
  "next": "hooks-write",
- "current": "contact",
+ "current": "hooks-write",
  "contact": {
   "rounds": 2,
   "rounds_attempted": 2,
@@ -114,7 +106,7 @@
  },
  "summary": {},
  "created": "2026-10-22T07:15:35Z",
- "updated": "2026-10-22T08:00:57Z",
+ "updated": "2026-10-22T08:10:36Z",
  "p2_picks": 19,
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct22a-b4-uncovered-facts-needed.json",
  "uncovered": 0,
