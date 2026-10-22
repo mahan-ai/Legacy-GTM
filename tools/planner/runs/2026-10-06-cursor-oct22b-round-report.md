@@ -506,7 +506,7 @@ For each batch, confirm every item from the files named and fill in its Answer l
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. The 21 rendered greetings in `tools/ingest/runs/2026-10-22-cursor-oct22b-b1-review.json` are full first names: Matt Teichman, Kolby Knickerbocker, Will Vann, Holyce Hornischer, Oshin Lliuya Arrega, Marco Mendoza, Jonathan Wogan, Chris McAllister, Juan Pablo Peralta, Christopher Kennedy, Michael Dimella, Keith Dixon, Lindsey Klug, Ken Weiner, Gary Carmell, Chas Nichol, Leah Panagopoulos, Cayla Nichol, Anthony Prear, Tanja Pierce, Jared Clement.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
@@ -514,13 +514,14 @@ Answer: _(agent: confirmed / hits listed)_
 |---|---|---|---|
 | Ken Weiner | ipisandiego.com | ipipropertymanagement.com | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hit, Luka decides (domain not changed):
+- Ken Weiner, ken@ipisandiego.com vs ipipropertymanagement.com, in `tools/planner/runs/2026-10-06-cursor-oct22b-b1-final-plan.json`
 
 **3. Review rows without an email** (0 expected).
 
 0 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. `tools/ingest/runs/2026-10-22-cursor-oct22b-b1-review.json` has no `review:no_email` stop (the stops are `review:not_email` 3, `review:missing_variable` 1, `review:not_personalized` 8).
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In; pure office, retail or industrial, HOA-only, short-term rentals (STR), housing authorities, nonprofit housing and senior living are Out.
 
@@ -535,7 +536,15 @@ Answer: _(agent: confirmed / hits listed)_
 | mango real estate llc | listing category none | no listing of their own | Luka decides |
 | Hearthstone Realty, Inc | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides (icp_status not changed):
+- The Davis Companies: not a pure out. Category none. The RentCafe portal loaded as a search shell with no units. Callia is a Toll Brothers joint venture, in `tools/research/runs/2026-10-22-cursor-oct22b-b1-listings/responses/listings-01.json`.
+- Strata Equity Group: not a pure out. Category none. The portfolio page says it manages multifamily, and the vacancies found are managed by Cushman & Wakefield, in `listings-02.json`. Person on the content lane: Carlos Michan.
+- PK Companies: borderline. Category none. The housing search did not render a vacant unit. A third-party listing for Courtwood Apartments is age-restricted with a rental-subsidy waiting list and was not used, in `listings-02.json`. Person in review: Lindsey Klug.
+- LNWA (Leon N. Weiner & Associates): Out, subsidized and public housing. Category none. Arbor Management's property list is Section 8, tax credit, USDA rural, and public housing, and the pages say accepting applications, in `listings-02.json`. Person on the content lane: Sean Kelly.
+- Insite Properties: Out, commercial. Category none. The site describes a Charlotte and Nashville commercial firm (small-bay office, industrial, medical). The homepage mentions residential among asset types they invest in, and no residential rental was found, in `listings-03.json`. Person on the content lane: Jay Blanton.
+- AW Perry: Out, commercial. Category none. The site lists commercial office and flex, plus for-sale home sites. AppFolio listings is page-not-found, in `tools/research/runs/2026-10-22-cursor-oct22b-b1-listings2/responses/listings-01.json`. Person on the content lane: Siobhan Oday.
+- mango real estate llc: not a pure out. Category none. mangonc.com/rentals said all rentals are currently leased, in `listings-04.json`. Account exhausted, nobody going out.
+- Hearthstone Realty, Inc: not a pure out. Category none. The site describes residential and condo-association management and has no rentals page, in `listings-04.json`. Account exhausted, nobody going out.
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -543,13 +552,13 @@ Code found no dash or banned phrase in the rendered emails or the stamped lines.
 
 Read the 23 stamped openers and hooks for the last two rules: `tools/research/runs/2026-10-22-cursor-oct22b-b1-openers-openers-stamp.json`, `tools/research/runs/2026-10-22-cursor-oct22b-b1-hooks/state.json`.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. 15 openers are listing lines (Matt Teichman, Will Vann, Holyce Hornischer, Oshin Lliuya Arrega, Marco Mendoza, Juan Pablo Peralta, Christopher Kennedy, Keith Dixon, Ken Weiner, Gary Carmell, Chas Nichol, Cayla Nichol, Anthony Prear, Tanja Pierce, Jared Clement). Marco, Juan, and Cayla (L1) and Oshin and Keith (L2) do not give a day count. Christopher states listed since mid August and the price drop. 6 rendered hooks end on the lane ask (Kolby Knickerbocker, Jonathan Wogan, Chris McAllister, Michael Dimella, Lindsey Klug, Leah Panagopoulos). Mike Kaeding and John Fabirkiewicz are stamped and not in the rendered email set (LinkedIn). Karthik Kandavel and JC Davis have no hook. Each rendered email ends on a question. No em or en dash, and no "came across / saw / noticed". The openers state the listing fact. Files: `tools/research/runs/2026-10-22-cursor-oct22b-b1-openers-openers-stamp.json`, `tools/research/runs/2026-10-22-cursor-oct22b-b1-hooks/state.json`.
 
 **6. Full company names.** Never a company's full name in any email (Luka 10-12: "leasing at Atrium", not "Atrium Management Company").
 
 Code found no full company name in the rendered emails or the stamped lines (tools/ingest/reply_text.has_full_company_name).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits.
 
 ### cursor-oct22b-b2
 
@@ -557,7 +566,7 @@ Answer: _(agent: confirmed / hits listed)_
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. The 24 rendered greetings in `tools/ingest/runs/2026-10-22-cursor-oct22b-b2-review.json` are full first names: Christine Lanno, Brandy Herschbach, Frank Lindy, DeAndre Green-Roos, Robert H Clegg, Leann Johnstone, Tamika Morgan, Valerie Tovar, Chidera Ogbu, Alicia Porter, Kaya Banton, Jeff Gordon, Bill Arpe, Gil Horwitz, Janet Pursley, Joseph Eisenstein, George M Capodagli, Tom Wilkes, Christopher New, Brett Goldenhorn, Michael Gustin, Brandon Brown, Eric Baggett, Josh Gorokhovsky.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
@@ -565,13 +574,15 @@ Answer: _(agent: confirmed / hits listed)_
 |---|---|---|---|
 | Kaya Banton | comehometolindy.com | lindyproperty.com | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hit, Luka decides (domain not changed):
+- Kaya Banton, kb@comehometolindy.com vs lindyproperty.com, in `tools/planner/runs/2026-10-06-cursor-oct22b-b2-final-plan.json`
 
 **3. Review rows without an email** (0 expected).
 
 1 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hit:
+- Allen Chan, IDM Companies, stopped `review:no_email` (record `7073ef18-9ac3-41a8-9cc1-890258a4ea62`) and was not rendered. File: `tools/ingest/runs/2026-10-22-cursor-oct22b-b2-review.json`. Rendered rows whose frozen pick had no email: none.
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In; pure office, retail or industrial, HOA-only, short-term rentals (STR), housing authorities, nonprofit housing and senior living are Out.
 
@@ -582,7 +593,11 @@ Answer: _(agent: confirmed / hits listed)_
 | Ingerman | listing category none | no listing of their own | Luka decides |
 | InvestPro Realty | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides (icp_status not changed):
+- Mahbod Nia / Veris Residential: not an ICP out. He left the firm. The judge held him (May 27, 2026 8-K, prior officers ceased; July 2, 2026 LinkedIn farewell), in `tools/research/runs/2026-10-22-cursor-oct22b-b2-hooks/state.json`. Not rendered (`review:missing_variable`).
+- HDC Mid Atlantic: Out, income-restricted housing. Category none. The community pages are waiting lists or income-limited Section 8 applications, not an open rental, in `tools/research/runs/2026-10-22-cursor-oct22b-b2-listings/responses/listings-02.json`. Person on the content lane: Dana Hanchin.
+- Ingerman: Out, affordable housing, and the firm says management moved. Category none. The homepage says development and property management are now part of MRK (May 13, 2026), in `listings-02.json`. People on the content lane: Bret Ingerman, Dawn McCreary.
+- InvestPro Realty: not a pure out. Category none. The only rental, 6544 Timberview Ct, shows leased on MLS on 2026-07-02 and is over 70 days, so it was not used, in `listings-04.json`. Account exhausted, nobody going out.
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -590,13 +605,13 @@ Code found no dash or banned phrase in the rendered emails or the stamped lines.
 
 Read the 24 stamped openers and hooks for the last two rules: `tools/research/runs/2026-10-22-cursor-oct22b-b2-openers-openers-stamp.json`, `tools/research/runs/2026-10-22-cursor-oct22b-b2-hooks/state.json`.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. 19 openers are listing lines (Christine Lanno, DeAndre Green-Roos, Robert H Clegg, Leann Johnstone, Tamika Morgan, Valerie Tovar, Chidera Ogbu, Alicia Porter, Kaya Banton, Jeff Gordon, Bill Arpe, Janet Pursley, Joseph Eisenstein, Tom Wilkes, Brett Goldenhorn, Michael Gustin, Brandon Brown, Eric Baggett, Josh Gorokhovsky). Tamika, Valerie, Chidera, Alicia, and Kaya (L1) and DeAndre, Robert, and Leann (L2) do not give a day count. Christine states up since early September. Janet states mid September. 5 rendered hooks end on the lane ask (Brandy Herschbach, Frank Lindy, Gil Horwitz, George M Capodagli, Christopher New). Mahbod Nia's hook is judge:hold and was not rendered. Richard Bray was held by the opener writer and was not rendered. Each rendered email ends on a question. No em or en dash, and no "came across / saw / noticed". The openers state the listing fact. Files: `tools/research/runs/2026-10-22-cursor-oct22b-b2-openers-openers-stamp.json`, `tools/research/runs/2026-10-22-cursor-oct22b-b2-hooks/state.json`.
 
 **6. Full company names.** Never a company's full name in any email (Luka 10-12: "leasing at Atrium", not "Atrium Management Company").
 
 Code found no full company name in the rendered emails or the stamped lines (tools/ingest/reply_text.has_full_company_name).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits.
 
 ### cursor-oct22b-b3
 
@@ -604,7 +619,7 @@ Answer: _(agent: confirmed / hits listed)_
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. The 30 rendered greetings in `tools/ingest/runs/2026-10-22-cursor-oct22b-b3-review.json` are full first names: Vikki Carter, Nicholas Karris, Chris Elsey, Jessica Berzac, Kannon Callis, Hadi Darvish, Jim Saine, Janie Caroom, Bill Duffy, Kimberly Grubb, Maya Dailey, Tanner Ross, Michael Moskowitz, David L Schleyer, Brandon Brugal, Dell Loy Hansen, William Juliano, Kristi Allen, Seth Giersdorf, James Haverfield, Brittney Warters, Carly Dietz, David Peterson, Joel Ospovat, Beau May, Kaci Owens, Ryan Oberg, Kelly Brown, Joe Pergine, Jeff Holt.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
@@ -613,13 +628,15 @@ Answer: _(agent: confirmed / hits listed)_
 | James Haverfield | netwasatch.com | wasatchgroup.com | Luka decides |
 | Jeff Holt | netwasatch.com | wasatchgroup.com | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides (domains not changed):
+- James Haverfield, james.haverfield@netwasatch.com vs wasatchgroup.com, in `tools/planner/runs/2026-10-06-cursor-oct22b-b3-final-plan.json`
+- Jeff Holt, jeffrey.holt@netwasatch.com vs wasatchgroup.com, in the same plan
 
 **3. Review rows without an email** (0 expected).
 
 0 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. `tools/ingest/runs/2026-10-22-cursor-oct22b-b3-review.json` has no `review:no_email` stop (the stops are `review:missing_variable` 1, `review:not_personalized` 6).
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In; pure office, retail or industrial, HOA-only, short-term rentals (STR), housing authorities, nonprofit housing and senior living are Out.
 
@@ -629,7 +646,10 @@ Answer: _(agent: confirmed / hits listed)_
 | ensemble.net | listing category none | no listing of their own | Luka decides |
 | Trillist Investment Group | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides (icp_status not changed):
+- Selig Enterprises: not a pure out. Category none. The public search is retail and commercial, and Westbound at The Works is leased by RangeWater, in `tools/research/runs/2026-10-22-cursor-oct22b-b3-listings/responses/listings-01.json`. People on the content lane: Mindy Selig, Kimberly Boardman.
+- ensemble.net: not a pure out. Category none. The site lists multifamily developments. AVE Santa Clara is leased by Korman's AVE brand, and 442 Residences is marked Developed/Sold, in `listings-01.json`. Person on the content lane: Daniel Babaoff.
+- Trillist Investment Group: not a pure out. Category none. The site is an investment portfolio (condos at AQUA). No vacancy feed names Trillist as the manager, in `listings-03.json`.
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -637,13 +657,16 @@ Code found no dash or banned phrase in the rendered emails or the stamped lines.
 
 Read the 30 stamped openers and hooks for the last two rules: `tools/research/runs/2026-10-22-cursor-oct22b-b3-openers-openers-stamp.json`, `tools/research/runs/2026-10-22-cursor-oct22b-b3-hooks/state.json`.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hit:
+- Forrest Bassett, copy rule (mentorship hook uses "podcast"). The hook in `tools/research/runs/2026-10-22-cursor-oct22b-b3-hooks/state.json` is tier mentorship and ends "Would love to have you unpack that choice on my podcast." Status is `tiered`, not stamped, and the email was not rendered (`review:missing_variable`).
+
+The other 30 rendered emails are clean. 20 openers are listing lines (Vikki Carter, Jessica Berzac, Kannon Callis, Hadi Darvish, Janie Caroom, Bill Duffy, Kimberly Grubb, Maya Dailey, Tanner Ross, David L Schleyer, Brandon Brugal, Seth Giersdorf, James Haverfield, Brittney Warters, Carly Dietz, Beau May, Kaci Owens, Ryan Oberg, Kelly Brown, Jeff Holt). Kimberly, Maya, Tanner, James, and Ryan (L1) and Bill Duffy (L2) do not give a day count. Vikki and Hadi state mid September. Brandon states mid August. 10 rendered hooks end on the lane ask (Nicholas Karris, Chris Elsey, Jim Saine, Michael Moskowitz, Dell Loy Hansen, William Juliano, Kristi Allen, David Peterson, Joel Ospovat, Joe Pergine). Each rendered email ends on a question. No em or en dash, and no "came across / saw / noticed". The openers state the listing fact. Files: `tools/research/runs/2026-10-22-cursor-oct22b-b3-openers-openers-stamp.json`, `tools/research/runs/2026-10-22-cursor-oct22b-b3-hooks/state.json`.
 
 **6. Full company names.** Never a company's full name in any email (Luka 10-12: "leasing at Atrium", not "Atrium Management Company").
 
 Code found no full company name in the rendered emails or the stamped lines (tools/ingest/reply_text.has_full_company_name).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits.
 
 ### cursor-oct22b-b4
 
@@ -651,7 +674,7 @@ Answer: _(agent: confirmed / hits listed)_
 
 Code found no candidate in the plan names or the rendered greetings.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. The 29 rendered greetings in `tools/ingest/runs/2026-10-22-cursor-oct22b-b4-review.json` are full first names: Melissa Cohen, Brent Rogers, Kevin Crawford, Harry Fath, Rachel Gill, Yana Lutsenko, Brooklyn Johnson, Jordan Thompson, Carter Jenkins, Delaney Coleman, Britany Geidl, Greg Long, Rachel Precilla, Patrick Henry, Michael Newman, Francis Greenburger, Dobbs Ackermann, Margarita Casto, Douglas Messner, Michael Johnson, Francesca Zito, Stutts Everette, Jordann Morgan, Jayme Shin, Evan Kupferberg, Kim Cunningham, David Nankin, Gus Villalobos, Lilia Nath.
 
 **2. Email domain differs from the account domain.** Luka decides.
 
@@ -661,13 +684,17 @@ Answer: _(agent: confirmed / hits listed)_
 | Rachel Gill | junipersquare.com | golubandcompany.com | Luka decides |
 | Brooklyn Johnson | costar.com | ackermanngroup.com | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides (domains not changed):
+- Kevin Crawford, kevin@pmibeverlyhills.com vs beverlyhillspropertymanagementinc.com, in `tools/planner/runs/2026-10-06-cursor-oct22b-b4-final-plan.json`
+- Rachel Gill, rachel@junipersquare.com vs golubandcompany.com, in the same plan
+- Brooklyn Johnson, bjohnson@costar.com vs ackermanngroup.com, in the same plan
 
 **3. Review rows without an email** (0 expected).
 
 1 picks stopped review:no_email and were not rendered. Rendered rows whose frozen pick had no email: none (expected only when the last lookup round found the email after the freeze).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hit:
+- Nyeesha Caldwell, M. Shapiro Real Estate Group, stopped `review:no_email` (record `234cd109-4ee2-4ee5-8965-8a9adc1b9819`) and was not rendered. File: `tools/ingest/runs/2026-10-22-cursor-oct22b-b4-review.json`. Rendered rows whose frozen pick had no email: none.
 
 **4. Out-of-ICP or borderline accounts**, with evidence. Luka decides; never change icp_status. Mixed commercial and residential counts as In; pure office, retail or industrial, HOA-only, short-term rentals (STR), housing authorities, nonprofit housing and senior living are Out.
 
@@ -677,7 +704,10 @@ Answer: _(agent: confirmed / hits listed)_
 | M. Shapiro Real Estate Group | listing category none | no listing of their own | Luka decides |
 | RB Realty Group | listing category none | no listing of their own | Luka decides |
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed. Hits, Luka decides (icp_status not changed):
+- Ray Kawas / BLDG Management: not an ICP out of the account. He left the firm. The judge held him (LinkedIn and a May 2025 Real Estate NJ piece put him in commercial leasing at LeFrak), in `tools/research/runs/2026-10-22-cursor-oct22b-b4-hooks/state.json`. Not rendered (`review:missing_variable`).
+- M. Shapiro Real Estate Group: borderline, manufactured-home sales. Category none. The availability pages are homes for sale, not rentals, in `tools/research/runs/2026-10-22-cursor-oct22b-b4-listings/responses/listings-02.json`. Person on the content lane: Mark Kassab. No email yet: Nyeesha Caldwell.
+- RB Realty Group: not a pure out. Category none. The Propertyware widget returned 403, and the one WordPress listing says no current vacancies, in `listings-04.json`. Person on the content lane: Adam Salzberg.
 
 **5. Copy rules.** No em or en dashes, no "came across / saw / noticed", no explaining their business to them, a clear ask where the template requires one.
 
@@ -685,10 +715,10 @@ Code found no dash or banned phrase in the rendered emails or the stamped lines.
 
 Read the 29 stamped openers and hooks for the last two rules: `tools/research/runs/2026-10-22-cursor-oct22b-b4-openers-openers-stamp.json`, `tools/research/runs/2026-10-22-cursor-oct22b-b4-hooks/state.json`.
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits. 23 openers are listing lines (Melissa Cohen, Harry Fath, Rachel Gill, Yana Lutsenko, Brooklyn Johnson, Jordan Thompson, Carter Jenkins, Delaney Coleman, Britany Geidl, Greg Long, Rachel Precilla, Patrick Henry, Michael Newman, Margarita Casto, Michael Johnson, Francesca Zito, Stutts Everette, Jordann Morgan, Jayme Shin, Evan Kupferberg, David Nankin, Gus Villalobos, Lilia Nath). Brooklyn, Jordan, Carter, Delaney, Britany, and Rachel Precilla (L1) and Rachel Gill and Yana (L2) do not give a day count. Melissa states listed since early September and the price drop. 6 rendered hooks end on the lane ask (Brent Rogers, Kevin Crawford, Francis Greenburger, Dobbs Ackermann, Douglas Messner, Kim Cunningham). Ray Kawas is judge:hold and was not rendered. Each rendered email ends on a question. No em or en dash, and no "came across / saw / noticed". The openers state the listing fact. Files: `tools/research/runs/2026-10-22-cursor-oct22b-b4-openers-openers-stamp.json`, `tools/research/runs/2026-10-22-cursor-oct22b-b4-hooks/state.json`.
 
 **6. Full company names.** Never a company's full name in any email (Luka 10-12: "leasing at Atrium", not "Atrium Management Company").
 
 Code found no full company name in the rendered emails or the stamped lines (tools/ingest/reply_text.has_full_company_name).
 
-Answer: _(agent: confirmed / hits listed)_
+Answer: confirmed, no hits.
