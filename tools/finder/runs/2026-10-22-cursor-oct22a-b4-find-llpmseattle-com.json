@@ -1,0 +1,282 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b4-find-llpmseattle-com",
+ "label": "cursor-oct22a-b4-find-llpmseattle-com",
+ "started": "2026-10-22T07:28:14Z",
+ "ended": "2026-10-22T07:29:03Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.266
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.58
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.004
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:llpmseattle.com:ACwAAALNeNkBCpf-UYuijBCKQY28g3PrdQR59Lc",
+     "reason": "label:not_target",
+     "detail": "Senior Operations Manager"
+    },
+    {
+     "id": "li:llpmseattle.com:ACwAAGW546ABmkaIm1pmQlhFrzDkClDaTXJ4Me4",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:llpmseattle.com:matt-heredia",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:llpmseattle.com:chrystal-macpherson",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:llpmseattle.com:richard-wagner",
+     "reason": "label:not_target",
+     "detail": "Maintenance Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:llpmseattle.com:ACwAACqCOesBJ5fSga5jYCVyWU3Z1xBaEgKWFS8",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:llpmseattle.com:cody-gibson",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:llpmseattle.com:emma-souter",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 17.185
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:llpmseattle.com:nick-kafer",
+     "reason": "merge:duplicate",
+     "detail": "li:llpmseattle.com:ACwAABaDGdMBWt1UXoRYBb5-kmV8GDthzfsOVqc"
+    },
+    {
+     "id": "web:llpmseattle.com:emma-souter",
+     "reason": "merge:duplicate",
+     "detail": "li:llpmseattle.com:ACwAACqCOesBJ5fSga5jYCVyWU3Z1xBaEgKWFS8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000554,
+  "total_usd": 0.0331,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0331,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 46.042,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.266,
+   "linkedin": 10.58,
+   "website": 18.004,
+   "extract": 0.007,
+   "label": 17.185,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-llpmseattle-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-llpmseattle-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0331,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000298,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "llpmseattle.com",
+    "record_id": "29eaa95e-23ef-457d-bcae-8e33535baaa9",
+    "identity": {
+     "attio_name": "Leschi Lakeside LLC",
+     "site_name": "Leschi Lakeside Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/leschi-lakeside-llc",
+     "linkedin": "https://www.linkedin.com/company/leschi-lakeside-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'llpmseattle'; the site's title carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.llpmseattle.com/about-us"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b4-find-llpmseattle-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

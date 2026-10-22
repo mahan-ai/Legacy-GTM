@@ -1,0 +1,298 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b3-find-coresrealestate-com",
+ "label": "cursor-oct22a-b3-find-coresrealestate-com",
+ "started": "2026-10-22T07:27:14Z",
+ "ended": "2026-10-22T07:28:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.345
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:coresrealestate.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:coresrealestate.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/cores-real-estate"
+    }
+   ],
+   "seconds": 14.393
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.409
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:coresrealestate.com:hart-cohen",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman, Founding Member"
+    },
+    {
+     "id": "web:coresrealestate.com:mark-mcroskey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:coresrealestate.com:brian-dunn",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "web:coresrealestate.com:kimberly-chatfield",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:coresrealestate.com:ACwAABvwB60BVzZRx287gPlDU3bF5SXAD1j7R_Y",
+     "reason": "label:company_mismatch",
+     "detail": "Cores Real Estate"
+    },
+    {
+     "id": "li:coresrealestate.com:ACwAABvwB60BVzZRx287gPlDU3bF5SXAD1j7R_Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:coresrealestate.com:ACwAAAbyIwkBazp8_Qklukfh504der2jFtNtjho",
+     "reason": "label:company_mismatch",
+     "detail": "Cores Real Estate"
+    },
+    {
+     "id": "li:coresrealestate.com:ACwAAAbyIwkBazp8_Qklukfh504der2jFtNtjho",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:coresrealestate.com:evan-cohen",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.006
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:coresrealestate.com:teresa-atkinson",
+     "reason": "merge:duplicate",
+     "detail": "li:coresrealestate.com:ACwAABvwB60BVzZRx287gPlDU3bF5SXAD1j7R_Y"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.025,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000583,
+  "total_usd": 0.0326,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0326,
+  "usd_per_person": 0.0109
+ },
+ "timings": {
+  "total_seconds": 60.16,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.345,
+   "linkedin": 14.393,
+   "website": 30.409,
+   "extract": 0.007,
+   "label": 15.006,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-coresrealestate-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-coresrealestate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0326,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.025,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000227,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "coresrealestate.com",
+    "record_id": "27d87c4c-02f7-4db1-9f5c-e0fe64c595f6",
+    "identity": {
+     "attio_name": "Cores Management, Inc.",
+     "site_name": "Cores Real Estate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/cores-real-estate",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/cores-real-estate",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://coresrealestate.com/team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "coresrealestate.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/cores-real-estate",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "website": 1,
+   "linkedin, website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-coresrealestate-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

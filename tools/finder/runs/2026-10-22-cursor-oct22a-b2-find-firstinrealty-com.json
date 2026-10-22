@@ -1,0 +1,338 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b2-find-firstinrealty-com",
+ "label": "cursor-oct22a-b2-find-firstinrealty-com",
+ "started": "2026-10-22T07:26:02Z",
+ "ended": "2026-10-22T07:27:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.864
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:firstinrealty.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/first-in-realty-executives -> https://www.linkedin.com/company/first-in-realty"
+    }
+   ],
+   "seconds": 29.684
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 65.532
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.026
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:firstinrealty.com:ACwAACxeIQoB3k50YyBQTkBTAnBsVuqDmuKd-Mo",
+     "reason": "label:title_noise",
+     "detail": "Administrative Assistant"
+    },
+    {
+     "id": "li:firstinrealty.com:ACwAAEXqIQQB7XffGTCxyrtH45fAmL-jh3Q79wg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:bob-fleckenstein",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:sarah-malburg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:robert-alessi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:jennifer-rodenberg",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:firstinrealty.com:mark-madera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:kathleen-hall",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:brittany-villalobos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:maureen-mulchronegriffin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:david-gonsch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:mia-quaid",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:brian-quaid",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:tom-browne",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:brendan-ferguson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:firstinrealty.com:mary-kategiesen",
+     "reason": "label:not_target",
+     "detail": "Marketing Director"
+    },
+    {
+     "id": "web:firstinrealty.com:lucas-winter",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:firstinrealty.com:ACwAACFWzSEBkDk2hbHTgNgkjBNfimLU76dYx0g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.891
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:firstinrealty.com:dan-poole",
+     "reason": "merge:duplicate",
+     "detail": "li:firstinrealty.com:ACwAACFWzSEBkDk2hbHTgNgkjBNfimLU76dYx0g"
+    },
+    {
+     "id": "web:firstinrealty.com:mark-mielnicki",
+     "reason": "merge:duplicate",
+     "detail": "li:firstinrealty.com:ACwAAAGNugYB1hRfA5dHKHLfZJgVQegOLIZhhWY"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000766,
+  "total_usd": 0.0578,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0578,
+  "usd_per_person": 0.0289
+ },
+ "timings": {
+  "total_seconds": 111.997,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.864,
+   "linkedin": 29.684,
+   "website": 65.532,
+   "extract": 0.026,
+   "label": 13.891,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b2-find-firstinrealty-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b2-find-firstinrealty-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0578,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.00022,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "firstinrealty.com",
+    "record_id": "25770833-530f-4140-96c8-16a00a77ed13",
+    "identity": {
+     "attio_name": "First In Realty, Inc.",
+     "site_name": "Chicago, Illinois Real Estate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/first-in-realty-executives",
+     "linkedin": "https://www.linkedin.com/company/first-in-realty",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/first-in-realty-executives -> https://www.linkedin.com/company/first-in-realty",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.firstinrealty.com/our-team/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "firstinrealty.com",
+     "old": "https://www.linkedin.com/company/first-in-realty-executives",
+     "new": "https://www.linkedin.com/company/first-in-realty",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b2-find-firstinrealty-com-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}

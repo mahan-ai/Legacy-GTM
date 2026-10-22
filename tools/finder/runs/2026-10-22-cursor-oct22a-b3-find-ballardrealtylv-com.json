@@ -1,0 +1,369 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b3-find-ballardrealtylv-com",
+ "label": "cursor-oct22a-b3-find-ballardrealtylv-com",
+ "started": "2026-10-22T07:27:18Z",
+ "ended": "2026-10-22T07:28:10Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.239
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:ballardrealtylv.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:ballardrealtylv.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/remax-real-estate-centre-inc"
+    }
+   ],
+   "seconds": 16.719
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 21.103
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:ballardrealtylv.com:0",
+     "reason": "extract:site_email",
+     "detail": "dballard@ballardrealtylv.com"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 18,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:ballardrealtylv.com:ACwAAASvM7oBtobPs8Lel7dwcXWgJSFk5m4M4t8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAT3e6gBVpXx47NWhT78m1elxphPE2GxgJc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAABNVA9EBT0lMpaZ6BsXnq5xhnYp1C08AqFs",
+     "reason": "label:not_target",
+     "detail": "Sales Representative"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAED-ExYBs-TwEwZO6b-tOJODvW-YxTZ82ZY",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAU4L8UB6HHmC5fZUbiWzBhBIL0Wabo-eiI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAV8qzgBPS0nmluzLFtQlHY1X7D_99RLNFk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAD_lKj4BWbHFBCifhRx5uWRG115jgmQWwjQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAARyZAQBPuMMMK1nF_f_Wd9RPUOaJ2pCSv4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAALm6swB49A_8heJJctp7v1_qA0_aTCVnas",
+     "reason": "label:not_target",
+     "detail": "Sales Representative"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAADt4y5MBVcmnTlldXRpg49WZ3KYvd8minJI",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAPj3qUBJ6KDo4-XCvbmWWtwdwGoVs6W7wo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAIji_MB3KLyohW_Z0vGuRMwXTLsMTIt9go",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAA7mMFYBenMETMq7MbLPg73DFepbYdVxsDA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAFJ_6YBq2uX_GnZEVjv-GrA_FfkApdzg_w",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAABJ1odEBNUww8w3vAoszucQ4XUBA_jFNs6Y",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAQ0phgBFQy9dvxZulnNUQbZgdo0rZBRERA",
+     "reason": "label:not_target",
+     "detail": "Sales Rep"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAi8vncB9WNw3FqBplAwqp4qppVXMY5KCcA",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ballardrealtylv.com:ACwAAASvM7oBtobPs8Lel7dwcXWgJSFk5m4M4t8",
+     "reason": "label:company_mismatch",
+     "detail": "Remax Real Estate Centre Inc"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAT3e6gBVpXx47NWhT78m1elxphPE2GxgJc",
+     "reason": "label:company_mismatch",
+     "detail": "Remax Real Estate Centre"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAU4L8UB6HHmC5fZUbiWzBhBIL0Wabo-eiI",
+     "reason": "label:company_mismatch",
+     "detail": "Remax Real Estate Centre Inc"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAV8qzgBPS0nmluzLFtQlHY1X7D_99RLNFk",
+     "reason": "label:company_mismatch",
+     "detail": "REMAX Real Estate Centre Inc."
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAARyZAQBPuMMMK1nF_f_Wd9RPUOaJ2pCSv4",
+     "reason": "label:company_mismatch",
+     "detail": "Remax Centre"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAPj3qUBJ6KDo4-XCvbmWWtwdwGoVs6W7wo",
+     "reason": "label:company_mismatch",
+     "detail": "REMAX REAL ESTATE CENTRE"
+    },
+    {
+     "id": "li:ballardrealtylv.com:ACwAAAFJ_6YBq2uX_GnZEVjv-GrA_FfkApdzg_w",
+     "reason": "label:company_mismatch",
+     "detail": "paris taxi"
+    }
+   ],
+   "seconds": 11.075
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0625,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000454,
+  "total_usd": 0.07,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.07,
+  "usd_per_person": 0.07
+ },
+ "timings": {
+  "total_seconds": 49.137,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.239,
+   "linkedin": 16.719,
+   "website": 21.103,
+   "extract": 0.001,
+   "label": 11.075,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-ballardrealtylv-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-ballardrealtylv-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-ballardrealtylv-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.07,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.0625,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000183,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ballardrealtylv.com",
+    "record_id": "28773a79-cbd7-455e-889b-971615677495",
+    "identity": {
+     "attio_name": "Ballard Management Inc",
+     "site_name": "Ballard Realty Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/remax-real-estate-centre-inc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/remax-real-estate-centre-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 17
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.ballardrealtylv.com/"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "ballardrealtylv.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/remax-real-estate-centre-inc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-ballardrealtylv-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

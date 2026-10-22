@@ -1,0 +1,272 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22a-b3-find-calsur-com",
+ "label": "cursor-oct22a-b3-find-calsur-com",
+ "started": "2026-10-22T07:27:51Z",
+ "ended": "2026-10-22T07:28:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.983
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:calsur.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/calsur-property-management)"
+    }
+   ],
+   "seconds": 11.719
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.996
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:calsur.com:ACwAABlhtnwBelGxGLSJhlHpp_aCOeOOUWVeaIs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:calsur.com:ACwAAACazQQBeCwKge3bNEQNsItdoCWAvVGDzxw",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Real Estate Sales Agent "
+    },
+    {
+     "id": "web:calsur.com:jennifer-peltier",
+     "reason": "label:not_target",
+     "detail": "Rental Property Manager"
+    },
+    {
+     "id": "web:calsur.com:sylvia-wrosz",
+     "reason": "label:not_target",
+     "detail": "HOA Property Manager"
+    },
+    {
+     "id": "web:calsur.com:yesenia-alvarado",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:calsur.com:ACwAAAKIt8wBVwyJeB-lJ9NlLpC8Eo9bO7Zd0RA",
+     "reason": "label:company_mismatch",
+     "detail": "Calsur Property Management"
+    },
+    {
+     "id": "li:calsur.com:ACwAAAKIt8wBVwyJeB-lJ9NlLpC8Eo9bO7Zd0RA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 4.472
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:calsur.com:cynthia-essary",
+     "reason": "merge:duplicate",
+     "detail": "li:calsur.com:ACwAAAKIt8wBVwyJeB-lJ9NlLpC8Eo9bO7Zd0RA"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000582,
+  "total_usd": 0.0351,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0351,
+  "usd_per_person": 0.0175
+ },
+ "timings": {
+  "total_seconds": 56.181,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.983,
+   "linkedin": 11.719,
+   "website": 38.996,
+   "extract": 0.011,
+   "label": 4.472,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-calsur-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-calsur-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0351,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 7.7e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "calsur.com",
+    "record_id": "28f84fcc-70aa-4897-87a3-85b76202cc6d",
+    "identity": {
+     "attio_name": "Calsur Management & Realty",
+     "site_name": "San Diego Property Management Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/calsur-property-management",
+     "linkedin": "https://www.linkedin.com/company/calsur-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/calsur-property-management)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://calsur.com/team/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22a-b3-find-calsur-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
