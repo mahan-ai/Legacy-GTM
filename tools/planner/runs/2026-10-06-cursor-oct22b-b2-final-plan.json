@@ -1,0 +1,2097 @@
+{
+ "date": "2026-10-06",
+ "accounts_requested": 25,
+ "accounts_suggested": 113,
+ "cohort_path": "tools/planner/runs/2026-10-06-cursor-oct22b-b2-cohort.txt",
+ "cohort_ids": [
+  "4e63a278-5a37-4aea-b61e-a2847433a3a2",
+  "807baf6e-1cbe-49f4-92f5-6a1637c5db9e",
+  "85e3e97b-d231-43f6-82e9-9c412d33c762",
+  "8e5bbbb2-965c-482f-a9a8-ea7b8d81e648",
+  "bfa46630-f839-4c4e-88fa-bbc5571febf7",
+  "dbf7d39b-e251-432e-bdc4-92a77e0cdd78",
+  "e212c654-e79d-4f7c-9220-190d00365e95",
+  "14a25d6f-4d79-4f6e-aae2-7a4979902d1e",
+  "49f9e097-0aa2-474e-877f-4f56009a8cb0",
+  "70fad3a2-6c34-4dba-82bf-06b414dc5a8c",
+  "b91fe047-20b2-4a84-b24d-563ca5dac8ac",
+  "dbb26987-c287-48c2-971c-e7f3f8cee818",
+  "2c539fd6-dfe1-474e-8aec-354e8fa2fdd3",
+  "2c576095-dd77-43c3-a357-19371d63b8b3",
+  "2c6fd950-db65-45e4-b503-6e082a9becc8",
+  "2c92532c-c954-43fe-ba24-fd8032ef324d",
+  "2ca7646c-3924-4a17-8589-33a39ea9ac5c",
+  "2cd47ac3-ad9d-433f-b110-ae3a0ca9bea9",
+  "2cd56b65-66df-440d-a3e9-cbf0a6ffb750",
+  "2cff75b6-2d7b-48f7-a27a-36ebabaf2a70",
+  "2d2bea84-82e5-4efe-a2f6-5fe88f58e915",
+  "2d2e4538-f61e-4f10-83d4-365a7c283dd7",
+  "2d65db46-424d-4ef3-b6cc-066374f9f942",
+  "2d768de2-dbb5-405a-99eb-c6cfb6b92236",
+  "2d878fc0-93af-4a2c-a993-c0784a69fc70"
+ ],
+ "what_if_live": false,
+ "what_if_rows": [],
+ "max_per_level": 1,
+ "max_per_level_source": "rules_tab",
+ "size_split": {
+  "targets": null,
+  "picked": {
+   "51-250": 11,
+   "1K-5K": 1,
+   "11-50": 6
+  },
+  "short": []
+ },
+ "daily_totals": {
+  "Email": {
+   "channel": "Email",
+   "label": "Total",
+   "planned": 388,
+   "executed": 100,
+   "remaining": 288,
+   "row": 7,
+   "source": "total_row"
+  },
+  "LinkedIn": {
+   "channel": "LinkedIn",
+   "label": "LinkedIn total",
+   "planned": 12,
+   "executed": 7,
+   "remaining": 5,
+   "row": 14,
+   "source": "total_row"
+  }
+ },
+ "allocation": {
+  "groups": [
+   {
+    "persona": "C-suite",
+    "row_ids": [
+     2,
+     4,
+     5,
+     6
+    ],
+    "size": 15,
+    "rows": [
+     {
+      "row": 2,
+      "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "status": "Live",
+      "share": 50.0,
+      "quota": 8,
+      "assigned": 8
+     },
+     {
+      "row": 4,
+      "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 3,
+      "assigned": 3
+     },
+     {
+      "row": 5,
+      "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 3,
+      "assigned": 3
+     },
+     {
+      "row": 6,
+      "name": "content/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 1,
+      "assigned": 1
+     }
+    ]
+   },
+   {
+    "persona": "Head of leasing",
+    "row_ids": [
+     7,
+     8
+    ],
+    "size": 1,
+    "rows": [
+     {
+      "row": 7,
+      "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "status": "Live",
+      "share": 90.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 8,
+      "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 0,
+      "assigned": 0
+     }
+    ]
+   },
+   {
+    "persona": "Head of operations",
+    "row_ids": [
+     7,
+     8
+    ],
+    "size": 3,
+    "rows": [
+     {
+      "row": 7,
+      "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "status": "Live",
+      "share": 90.0,
+      "quota": 3,
+      "assigned": 3
+     },
+     {
+      "row": 8,
+      "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 0,
+      "assigned": 0
+     }
+    ]
+   },
+   {
+    "persona": "Leasing manager",
+    "row_ids": [
+     9,
+     10
+    ],
+    "size": 6,
+    "rows": [
+     {
+      "row": 9,
+      "name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "status": "Live",
+      "share": 70.0,
+      "quota": 4,
+      "assigned": 4
+     },
+     {
+      "row": 10,
+      "name": "content/Leasing/L2/Manager/11-250/advice",
+      "status": "Live",
+      "share": 30.0,
+      "quota": 2,
+      "assigned": 2
+     }
+    ]
+   },
+   {
+    "persona": "Leasing agent",
+    "row_ids": [
+     11,
+     12
+    ],
+    "size": 10,
+    "rows": [
+     {
+      "row": 11,
+      "name": "sales/Leasing/L1/Agent/11-250/intro",
+      "status": "Live",
+      "share": 70.0,
+      "quota": 7,
+      "assigned": 7
+     },
+     {
+      "row": 12,
+      "name": "content/Leasing/L1/Agent/11-250/advice",
+      "status": "Live",
+      "share": 30.0,
+      "quota": 3,
+      "assigned": 3
+     }
+    ]
+   }
+  ],
+  "channels": {
+   "Email": {
+    "remaining": 288,
+    "assigned_live": 35,
+    "kept": 35,
+    "trimmed": 0
+   },
+   "LinkedIn": {
+    "remaining": 5,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   }
+  },
+  "walk": {
+   "facts": true,
+   "fell_back": 2,
+   "no_row_fits": 0,
+   "facts_pending": 2,
+   "landed": [
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status": "Live",
+     "count": 7
+    },
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status": "Live",
+     "count": 3
+    },
+    {
+     "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 3
+    },
+    {
+     "head": "content/Leasing/L4/C-suite/11-250/advice",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status": "Live",
+     "count": 4
+    },
+    {
+     "head": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "row": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status": "Live",
+     "count": 4
+    },
+    {
+     "head": "content/Leasing/L2/Manager/11-250/advice",
+     "row": "content/Leasing/L2/Manager/11-250/advice",
+     "status": "Live",
+     "count": 2
+    },
+    {
+     "head": "sales/Leasing/L1/Agent/11-250/intro",
+     "row": "sales/Leasing/L1/Agent/11-250/intro",
+     "status": "Live",
+     "count": 6
+    },
+    {
+     "head": "sales/Leasing/L1/Agent/11-250/intro",
+     "row": "content/Leasing/L1/Agent/11-250/advice",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "content/Leasing/L1/Agent/11-250/advice",
+     "row": "content/Leasing/L1/Agent/11-250/advice",
+     "status": "Live",
+     "count": 3
+    }
+   ]
+  },
+  "channel_split": {
+   "linkedin_remaining": 5,
+   "linkedin_rows_fit": 81,
+   "capable": 0,
+   "lookup_failed_capable": 0,
+   "presence": {
+    "strong": 0,
+    "weak": 0,
+    "left": 0,
+    "none": 81
+   },
+   "chosen": {
+    "Email": 35,
+    "LinkedIn": 0
+   },
+   "picks": {
+    "Email": 35,
+    "LinkedIn": 0
+   },
+   "presence_needed": 15
+  },
+  "l3_first_name": {
+   "14a25d6f-4d79-4f6e-aae2-7a4979902d1e": "whoever runs leasing",
+   "2c92532c-c954-43fe-ba24-fd8032ef324d": "whoever runs leasing",
+   "2ca7646c-3924-4a17-8589-33a39ea9ac5c": "whoever runs leasing",
+   "2cd56b65-66df-440d-a3e9-cbf0a6ffb750": "whoever runs leasing",
+   "2cff75b6-2d7b-48f7-a27a-36ebabaf2a70": "whoever runs leasing",
+   "2d2bea84-82e5-4efe-a2f6-5fe88f58e915": "whoever runs leasing",
+   "2d65db46-424d-4ef3-b6cc-066374f9f942": "whoever runs leasing",
+   "49f9e097-0aa2-474e-877f-4f56009a8cb0": "Brett",
+   "4e63a278-5a37-4aea-b61e-a2847433a3a2": "Eric",
+   "70fad3a2-6c34-4dba-82bf-06b414dc5a8c": "whoever runs leasing",
+   "807baf6e-1cbe-49f4-92f5-6a1637c5db9e": "Bryan",
+   "85e3e97b-d231-43f6-82e9-9c412d33c762": "Michael",
+   "8e5bbbb2-965c-482f-a9a8-ea7b8d81e648": "Jane",
+   "b91fe047-20b2-4a84-b24d-563ca5dac8ac": "whoever runs leasing",
+   "bfa46630-f839-4c4e-88fa-bbc5571febf7": "Brandon",
+   "dbb26987-c287-48c2-971c-e7f3f8cee818": "whoever runs leasing",
+   "dbf7d39b-e251-432e-bdc4-92a77e0cdd78": "Ruth",
+   "e212c654-e79d-4f7c-9220-190d00365e95": "whoever runs leasing"
+  }
+ },
+ "demand": [
+  {
+   "lane": "podcast",
+   "label": "Podcast",
+   "planned": 70,
+   "executed": 16
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship",
+   "planned": 62,
+   "executed": 16
+  },
+  {
+   "lane": "sales",
+   "label": "Sales",
+   "planned": 210,
+   "executed": 45
+  },
+  {
+   "lane": "content",
+   "label": "Content",
+   "planned": 46,
+   "executed": 23
+  },
+  {
+   "lane": "podcast",
+   "label": "Podcast LinkedIn",
+   "planned": 4,
+   "executed": 1
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship LinkedIn",
+   "planned": 4,
+   "executed": 1
+  },
+  {
+   "lane": "sales",
+   "label": "Sales LinkedIn",
+   "planned": 4,
+   "executed": 5
+  },
+  {
+   "lane": null,
+   "label": "Content LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  }
+ ],
+ "accounts": [
+  {
+   "record_id": "4e63a278-5a37-4aea-b61e-a2847433a3a2",
+   "name": "Walton Communities",
+   "domain": "waltoncommunities.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-14",
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 21,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "807baf6e-1cbe-49f4-92f5-6a1637c5db9e",
+   "name": "Student Quarters has joined together with The Scion Group",
+   "domain": "livesq.com",
+   "employee_range": "1K-5K",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-14",
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 4,
+   "bank_candidates": 41,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "85e3e97b-d231-43f6-82e9-9c412d33c762",
+   "name": "Veris Residential",
+   "domain": "verisresidential.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-14",
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 10,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "8e5bbbb2-965c-482f-a9a8-ea7b8d81e648",
+   "name": "The Galman Group",
+   "domain": "galmangroup.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-14",
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 36,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "bfa46630-f839-4c4e-88fa-bbc5571febf7",
+   "name": "Sage Ventures",
+   "domain": "sageventures.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-14",
+   "benched_emailable": 4,
+   "distinct_slices": 0,
+   "fillable": 4,
+   "bank_candidates": 27,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "dbf7d39b-e251-432e-bdc4-92a77e0cdd78",
+   "name": "HDC Mid Atlantic",
+   "domain": "hdcweb.org",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-14",
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 7,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "e212c654-e79d-4f7c-9220-190d00365e95",
+   "name": "Fore Property",
+   "domain": "foreproperty.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-14",
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 34,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "14a25d6f-4d79-4f6e-aae2-7a4979902d1e",
+   "name": "fred-inc.com",
+   "domain": "fred-inc.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-15",
+   "benched_emailable": 3,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 33,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "49f9e097-0aa2-474e-877f-4f56009a8cb0",
+   "name": "Lindy Communities",
+   "domain": "lindyproperty.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-15",
+   "benched_emailable": 4,
+   "distinct_slices": 0,
+   "fillable": 4,
+   "bank_candidates": 17,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "70fad3a2-6c34-4dba-82bf-06b414dc5a8c",
+   "name": "Ingerman",
+   "domain": "ingerman.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-15",
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 12,
+   "levels_with_candidates": [
+    "L1",
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "b91fe047-20b2-4a84-b24d-563ca5dac8ac",
+   "name": "Capodagli",
+   "domain": "capodagli.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-15",
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 10,
+   "levels_with_candidates": [
+    "L1",
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "dbb26987-c287-48c2-971c-e7f3f8cee818",
+   "name": "IDM Companies",
+   "domain": "idmcompanies.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-15",
+   "benched_emailable": 2,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 22,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "2c92532c-c954-43fe-ba24-fd8032ef324d",
+   "name": "Real Property Management Sugarland",
+   "domain": "rpmsugarland.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "2ca7646c-3924-4a17-8589-33a39ea9ac5c",
+   "name": "Telos Properties",
+   "domain": "telosproperties.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "2cd56b65-66df-440d-a3e9-cbf0a6ffb750",
+   "name": "Home Rentals Depot",
+   "domain": "homerentalsdepot.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "2cff75b6-2d7b-48f7-a27a-36ebabaf2a70",
+   "name": "SunCastles Management Inc",
+   "domain": "suncastles.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "2d2bea84-82e5-4efe-a2f6-5fe88f58e915",
+   "name": "Alden Brown & Co., LLC.",
+   "domain": "aldenbrownco.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L2"
+   ],
+   "people_found_at": "2026-10-22"
+  },
+  {
+   "record_id": "2d65db46-424d-4ef3-b6cc-066374f9f942",
+   "name": "Complete Property Management",
+   "domain": "completepmalabama.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-22"
+  }
+ ],
+ "picks": [
+  {
+   "slice_derived": true,
+   "record_id": "2fc92f2f-0750-4ecb-acaf-646fd6b72333",
+   "account_id": "2cd56b65-66df-440d-a3e9-cbf0a6ffb750",
+   "name": "Christine Lanno",
+   "email": "christine@homerentalsdepot.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "homerentalsdepot.com",
+   "job_title": "Owner, Broker",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "1309 Pine Island Drive N"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "6519bc65-d651-4545-83be-3fbc065da19b",
+   "account_id": "2d65db46-424d-4ef3-b6cc-066374f9f942",
+   "name": "Brandy Herschbach",
+   "email": "brandy@completepmalabama.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAFJ40EBZyP7kgInBVVFbKzbjLBRN5ma8Ew",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "completepmalabama.com",
+   "job_title": "Owner and CEO.",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Third-party PM / no-size / C-suite / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "8fdab4a0-77a7-43a1-9ab2-a082ddf4d3cc",
+   "account_id": "49f9e097-0aa2-474e-877f-4f56009a8cb0",
+   "name": "Frank Lindy",
+   "email": "lindy@lindyproperty.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAFQjgUBkaVXR_KpQaSLOEhzaewgGkg_BA4",
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "lindyproperty.com",
+   "job_title": "Owner",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "05820bb3-eea7-4748-82f8-c3fd54aacd4d",
+   "account_id": "e212c654-e79d-4f7c-9220-190d00365e95",
+   "name": "DeAndre Green-Roos",
+   "email": "dgreenroos@foreproperty.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAD6MZ1MBx6LIV1d5mKhhGK7o698OCDueWTE",
+   "tried_use_cases": [],
+   "campaign_row": 9,
+   "campaign_ids": [
+    "4091654"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "foreproperty.com",
+   "job_title": "Leasing Manager/Assistant Project Manager",
+   "head_row": 9,
+   "vars": {
+    "listing_name": "the A7 one-bedroom at Lura"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "117b67fd-b797-439a-bf1b-604f66337635",
+   "account_id": "bfa46630-f839-4c4e-88fa-bbc5571febf7",
+   "name": "Daniah Clark",
+   "email": "dclark@sageventures.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L2/content",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAB9mbLQBJM-sqZweG9FW2ja5x5r0OrQYrnI",
+   "tried_use_cases": [],
+   "campaign_row": 10,
+   "campaign_ids": [
+    "4091656"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "sageventures.com",
+   "job_title": "Leasing Manager",
+   "head_row": 10,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management+Real Estate Brokerage / no-sub / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "3562f174-4a63-43e4-8efd-9d4bbeb87b81",
+   "account_id": "dbb26987-c287-48c2-971c-e7f3f8cee818",
+   "name": "Richard Bray",
+   "email": "richard.bray@idmcompanies.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAACt_VBEB1_Z3TMgmxeY8PddcNXwdg20dArw",
+   "tried_use_cases": [],
+   "campaign_row": 9,
+   "campaign_ids": [
+    "4091654"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "idmcompanies.com",
+   "job_title": "Commercial Acquisitions & Leasing Manager",
+   "head_row": 9,
+   "vars": {
+    "listing_name": "the Cambridge 1-bed at Acero at Algodon Center"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "98b8dbf1-03e5-49bb-9c7d-3b5ec0021a46",
+   "account_id": "49f9e097-0aa2-474e-877f-4f56009a8cb0",
+   "name": "Robert H Clegg",
+   "email": "rclegg@lindyproperty.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAN1GzwBXfVMp5p_SAkWapR_iOA4pJrVang",
+   "tried_use_cases": [],
+   "campaign_row": 9,
+   "campaign_ids": [
+    "4091654"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "lindyproperty.com",
+   "job_title": "Leasing Manager/Leasing Consultant",
+   "head_row": 9,
+   "vars": {
+    "listing_name": "the 1-bedroom at The Park at Westminster"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "aa86ae2a-05c3-4b3d-8cdd-e5f6438c6a92",
+   "account_id": "2d2bea84-82e5-4efe-a2f6-5fe88f58e915",
+   "name": "Leann Johnstone",
+   "email": "ljohnstone@aldenbrownco.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAABHtWrQB4SMejzGk0wLpAF8yf87KTciKl9Y",
+   "tried_use_cases": [],
+   "campaign_row": 9,
+   "campaign_ids": [
+    "4091654"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "aldenbrownco.com",
+   "job_title": "Leasing Manager",
+   "head_row": 9,
+   "vars": {
+    "listing_name": "940 E. 8th Avenue #14"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 1-10 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "b786cdb7-da3a-4400-80f5-38ed0cd7e309",
+   "account_id": "14a25d6f-4d79-4f6e-aae2-7a4979902d1e",
+   "name": "Laura Christianson",
+   "email": "lchristianson@fred-inc.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L2/content",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Leasing manager",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAABUuFnIBgDAAgPp4RN97fsQzXSevGOs0uTk",
+   "tried_use_cases": [],
+   "campaign_row": 10,
+   "campaign_ids": [
+    "4091656"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "fred-inc.com",
+   "job_title": "Leasing Manager",
+   "head_row": 10,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management+Real Estate Brokerage / no-sub / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "07d6f759-655d-47b2-b9d1-4c8bff061b40",
+   "account_id": "8e5bbbb2-965c-482f-a9a8-ea7b8d81e648",
+   "name": "Tamika Morgan",
+   "email": "tmorgan@galmangroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAtwSE8BtbVdo7QixMPkDRZxXrJMLH1Zzgs",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "galmangroup.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "the 1-bed at Plymouth Flats"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "0816f6e4-4e84-4723-9fc9-712d34f964fd",
+   "account_id": "14a25d6f-4d79-4f6e-aae2-7a4979902d1e",
+   "name": "Candice Ford",
+   "email": "cford@fred-inc.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAACBhpb0B4sCbrdavAXpBMQI2euGYnLa-TQM",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "fred-inc.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management+Real Estate Brokerage / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "085d4ea8-623d-41a1-8cc5-bd5b0e5c720d",
+   "account_id": "e212c654-e79d-4f7c-9220-190d00365e95",
+   "name": "Valerie Tovar",
+   "email": "vtovar@foreproperty.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAADphwGYBBFpcHASG55DeZgUAmyVt--FGxg4",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "foreproperty.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "the A7 one-bedroom at Lura"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "08873b7c-c0e5-4449-a548-9e5d14050601",
+   "account_id": "bfa46630-f839-4c4e-88fa-bbc5571febf7",
+   "name": "Chidera Ogbu",
+   "email": "cogbu@sageventures.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAF1CYsIBa6DTnUvLJUXPTyu_BjzzWI-EhoU",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "sageventures.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "unit FG04-411 at Fieldside Grande"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management+Real Estate Brokerage / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "21908b28-52d0-4d21-807e-70d49ce0216e",
+   "account_id": "4e63a278-5a37-4aea-b61e-a2847433a3a2",
+   "name": "Alicia Porter",
+   "email": "ap@waltoncommunities.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAHMEAIB6A0DuS16qUsi4MZCNBQOX-hjj5A",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "waltoncommunities.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "the B1 2-bed at Walton Trail"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "3a5a035a-2d95-4bb6-aa81-36cc785ec9cc",
+   "account_id": "b91fe047-20b2-4a84-b24d-563ca5dac8ac",
+   "name": "Jon Brennan",
+   "email": "jonathan@capodagli.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAFsLa90BM8Mq3kAh7PaQAAioEFM0Md2o9Ks",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "capodagli.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management+Real Estate Brokerage / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "e94d7f0d-3d34-4437-b18f-44c3d858ce84",
+   "account_id": "49f9e097-0aa2-474e-877f-4f56009a8cb0",
+   "name": "Kaya Banton",
+   "email": "kb@comehometolindy.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAC8mITQBKh_SZYSBqgJjQUxoDcMMChcansU",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "lindyproperty.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "the 1-bedroom at The Park at Westminster"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "6f3b6b55-0a4d-4800-a909-27784e9d5841",
+   "account_id": "dbb26987-c287-48c2-971c-e7f3f8cee818",
+   "name": "Travis Corral",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAcYbqgBHLLK5B3fhXpTGfwjhwxBwIWiukk",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "idmcompanies.com",
+   "job_title": "Leasing Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "the Cambridge 1-bed at Acero at Algodon Center"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "b705863a-a104-4c97-ac2a-7e6790857d40",
+   "account_id": "dbb26987-c287-48c2-971c-e7f3f8cee818",
+   "name": "Jeff Gordon",
+   "email": "jeffg@idmcompanies.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAEQpU8cBd7FS5z3V41HqbDBPWb-uxPDjc2A",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "idmcompanies.com",
+   "job_title": "CEO, Founder",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "the Cambridge 1-bed at Acero at Algodon Center"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / C-suite / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "bb28f2a6-f76a-4a37-9cf5-ab22121793d3",
+   "account_id": "14a25d6f-4d79-4f6e-aae2-7a4979902d1e",
+   "name": "Bill Arpe",
+   "email": "barpe@fred-inc.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/william-arpe-7ba5653b",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "fred-inc.com",
+   "job_title": "Founder",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "unit 209 in building F at Seasons at Mount Pleasant"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management+Real Estate Brokerage / no-sub / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "0e60f01c-1bc0-49d7-ae04-0a38aafb5e85",
+   "account_id": "dbf7d39b-e251-432e-bdc4-92a77e0cdd78",
+   "name": "Dana Hanchin",
+   "email": "dhanchin@hdcweb.org",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAs6YxIBCoej0He5PeV2qMldbGkHMP7li3U",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "hdcweb.org",
+   "job_title": "President and CEO",
+   "head_row": 6,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / C-suite / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "24c18bc6-7378-4276-a995-55843efe11f2",
+   "account_id": "70fad3a2-6c34-4dba-82bf-06b414dc5a8c",
+   "name": "Bret Ingerman",
+   "email": "bingerman@ingerman.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAA5h6gBWNF73P9HTGPOhGgo-ame5UbUnsw",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "ingerman.com",
+   "job_title": "President/CEO",
+   "head_row": 2,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / C-suite / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "443ec07f-e172-4c23-bdc9-5a45a05baacb",
+   "account_id": "bfa46630-f839-4c4e-88fa-bbc5571febf7",
+   "name": "Gil Horwitz",
+   "email": "gil@sageventures.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAOYkdEBZWSmsHR1VQ1bZggCY5klcnzpA7E",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "sageventures.com",
+   "job_title": "CEO",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management+Real Estate Brokerage / no-sub / 51-250 / C-suite / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "479ef5bd-8948-44d6-a684-dfb9f4c175d4",
+   "account_id": "85e3e97b-d231-43f6-82e9-9c412d33c762",
+   "name": "Mahbod Nia",
+   "email": "mnia@verisresidential.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "verisresidential.com",
+   "job_title": "CEO",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / C-suite / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "10dcf0af-abeb-44dd-a4f4-06d6e63886a3",
+   "account_id": "85e3e97b-d231-43f6-82e9-9c412d33c762",
+   "name": "Shane Ryan",
+   "email": "sryan@verisresidential.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAACtWQDoBKyRD9bb5vUyDk0qRPS7fvZ_4lZ4",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "verisresidential.com",
+   "job_title": "Leasing Specialist",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "563c9761-8acd-499e-b35d-820b0aa45087",
+   "account_id": "70fad3a2-6c34-4dba-82bf-06b414dc5a8c",
+   "name": "Dawn McCreary",
+   "email": "dmccreary@ingerman.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAEhDuqgBpqayj24Gsgjsbi3ucnHVW2Mw8dc",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "ingerman.com",
+   "job_title": "Regional Leasing Specialist",
+   "head_row": 11,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1895f5e7-32f3-41eb-aeb8-90ef5124fbd9",
+   "account_id": "2cff75b6-2d7b-48f7-a27a-36ebabaf2a70",
+   "name": "Janet Pursley",
+   "email": "janetpursley@suncastles.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAABL66KYBw7goo9omz-MYToNR-hebxPBBChE",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "suncastles.com",
+   "job_title": "President",
+   "head_row": 2,
+   "vars": {},
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 1-10 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1a85fb47-3530-4351-9840-2857ddc51920",
+   "account_id": "8e5bbbb2-965c-482f-a9a8-ea7b8d81e648",
+   "name": "Joseph Eisenstein",
+   "email": "jeisenstein@galmangroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "galmangroup.com",
+   "job_title": "Executive Vice President",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "the 1-bed at Plymouth Flats"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / VP/Director / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "37b4355c-59e6-45b4-b320-c88d313c6998",
+   "account_id": "b91fe047-20b2-4a84-b24d-563ca5dac8ac",
+   "name": "George M Capodagli",
+   "email": "george@capodagli.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAIUYEoBUNuAStTvpSLaolXKuq-POEc2vRg",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "capodagli.com",
+   "job_title": "President",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management+Real Estate Brokerage / no-sub / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "a89087c4-3092-47f5-be1b-5e1918a94616",
+   "account_id": "4e63a278-5a37-4aea-b61e-a2847433a3a2",
+   "name": "Tom Wilkes",
+   "email": "twilkes@waltoncommunities.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAADwZcYB2S9d2i9P8OFrkyjWf1Py0xvuS88",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "waltoncommunities.com",
+   "job_title": "President",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "the B1 2-bed at Walton Trail"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "e58f8a2b-e10d-4bc5-8b2a-6f933a70e965",
+   "account_id": "e212c654-e79d-4f7c-9220-190d00365e95",
+   "name": "Christopher New",
+   "email": "cnew@foreproperty.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAKiciIBYvmADDXZl5c0PTe-ocryyDyXIw4",
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "foreproperty.com",
+   "job_title": "Vice President and Regional Partner",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / VP/Director / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "0ed9fa51-69ca-4c93-a09d-1bcd1ade9d9b",
+   "account_id": "49f9e097-0aa2-474e-877f-4f56009a8cb0",
+   "name": "Brett Goldenhorn",
+   "email": "bgoldenhorn@lindyproperty.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAAHyZzsBPtIhlmutO3tBKBRLH7pzeb_MGrU",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "lindyproperty.com",
+   "job_title": "Sr. Vice President of Operations",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "the 1-bedroom at The Park at Westminster"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "c4aa08ff-56de-44de-8403-54dafccd86d2",
+   "account_id": "85e3e97b-d231-43f6-82e9-9c412d33c762",
+   "name": "Michael Gustin",
+   "email": "mgustin@verisresidential.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAACNG150BjVdS4JhX4HSWHcsyFLMicjkS1_o",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "verisresidential.com",
+   "job_title": "Vice President, Portfolio Infrastructure, Operations",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "the studio at Haus25"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "f7ff6220-67df-467f-b19d-2ec8230083e2",
+   "account_id": "bfa46630-f839-4c4e-88fa-bbc5571febf7",
+   "name": "Brandon Brown",
+   "email": "bbrown@sageventures.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Leasing/L3/sales",
+   "function": "Leasing",
+   "level": "L3",
+   "persona": "Head of leasing",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAABjdqHgBrTwuxW27FyfiwuFp9tEtsoCH3sU",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "sageventures.com",
+   "job_title": "Director of Leasing",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "unit FG04-411 at Fieldside Grande"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management+Real Estate Brokerage / no-sub / 51-250 / VP/Director / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "54dbea09-1489-4fd6-83f9-bff2c13124ee",
+   "account_id": "4e63a278-5a37-4aea-b61e-a2847433a3a2",
+   "name": "Eric Baggett",
+   "email": "ebaggett@waltoncommunities.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L3/sales",
+   "function": "Ops",
+   "level": "L3",
+   "persona": "Head of operations",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAE7zbyABrnE0WlY3w3_rGDra7OiCZJNkk7Y",
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "waltoncommunities.com",
+   "job_title": "Director of Operations",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "the B1 2-bed at Walton Trail"
+   },
+   "vars_expire": "2026-10-24",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Other+Property Management / no-sub / 51-250 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "32df9953-b420-4b6a-bd59-35cb01de7534",
+   "account_id": "2ca7646c-3924-4a17-8589-33a39ea9ac5c",
+   "name": "Josh Gorokhovsky",
+   "email": "josh@telosproperties.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-22",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAABOyLP4BXJeQF_9OkqlmtZE5ict0xYaOvcw",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "telosproperties.com",
+   "job_title": "Managing Principal",
+   "head_row": 2,
+   "vars": {},
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 1-10 / VP/Director / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  }
+ ],
+ "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
+ "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
+ "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct22b-b2-final-contact.json",
+ "facts_paths": [
+  "/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b2-listings-facts.json"
+ ],
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct22b-b2-final-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct22b-b2-final-presence-needed.json"
+}
