@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-22T07:15:34Z",
- "updated": "2026-10-22T08:11:26Z",
+ "updated": "2026-10-22T08:16:59Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct22a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct22a-b2-cursor-state.json",
@@ -32,10 +32,38 @@
  },
  "runs": {
   "b1": {
-   "stage": "hooks-write",
-   "pid": 47874,
+   "stage": "hooks-judge",
+   "pid": 54647,
    "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
-   "started": "2026-10-22T08:10:36Z",
+   "started": "2026-10-22T08:16:59Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b2": {
+   "stage": "contact2",
+   "pid": 54648,
+   "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
+   "started": "2026-10-22T08:16:59Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b3": {
+   "stage": "hooks-write",
+   "pid": 54649,
+   "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
+   "started": "2026-10-22T08:16:59Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
@@ -45,40 +73,16 @@
    "failed": false,
    "error": null
   },
-  "b2": {
-   "stage": "contact",
-   "pid": 24785,
-   "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
-   "started": "2026-10-22T07:54:48Z",
-   "attempts": {
-    "prepare": 1,
-    "contact": 1
-   },
-   "failed": false,
-   "error": null
-  },
-  "b3": {
-   "stage": "contact2",
-   "pid": 47875,
-   "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
-   "started": "2026-10-22T08:10:36Z",
-   "attempts": {
-    "prepare": 1,
-    "contact": 1,
-    "contact2": 1
-   },
-   "failed": false,
-   "error": null
-  },
   "b4": {
-   "stage": "hooks-write",
-   "pid": 47876,
+   "stage": "hooks-judge",
+   "pid": 54650,
    "host": "cursor:63cb5b27-f9b5-4f17-9163-1464692d85a7",
-   "started": "2026-10-22T08:10:36Z",
+   "started": "2026-10-22T08:16:59Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
-    "hooks-write": 1
+    "hooks-write": 1,
+    "hooks-judge": 1
    },
    "failed": false,
    "error": null
