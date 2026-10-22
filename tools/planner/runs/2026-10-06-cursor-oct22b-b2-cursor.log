@@ -6,3 +6,39 @@ committed and pushed to main
 [plan lock: waited 31s]   [2026-10-22T12:55:41Z]
 
 $ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct22b-b2-cohort.txt --date 2026-10-06 --today 2026-10-22 --label cursor-oct22b-b2-p2   [2026-10-22T12:55:41Z]
+demand  arrived 8  passed 7  stopped 1  BALANCED
+accounts  arrived 25  passed 19  stopped 6  BALANCED
+fill  arrived 316  passed 46  stopped 270  BALANCED
+route  arrived 46  passed 46  stopped 0  BALANCED
+research  arrived 8  passed 0  stopped 8  BALANCED
+-- demand stopped, by reason --
+  demand:no_demand  (1)  lane:Content LinkedIn
+-- accounts stopped, by reason --
+  accounts:nobody_found  (6)  2c539fd6-dfe1-474e-8aec-354e8fa2fdd3, 2c576095-dd77-43c3-a357-19371d63b8b3, 2c6fd950-db65-45e4-b503-6e082a9becc8, 2cd47ac3-ad9d-433f-b110-ae3a0ca9bea9, 2d768de2-dbb5-405a-99eb-c6cfb6b92236
+-- fill stopped, by reason --
+  fill:no_persona  (20)  60fec9cc-c8f2-4e54-88ea-63b0469ebd5b, 7b4c66d3-94cf-4a87-993a-35205d639e65, 84cf32df-2b2c-4b42-b535-e6f1972bdcd0, 633146ba-2bd6-4a79-82f8-563fba34f23f, 72b56995-d59e-459c-9eb7-7891614696e1
+  fill:level_taken  (250)  0f2e17ee-73fb-477a-bccc-7c6cff86ce4b, 7e52ec23-1469-4afe-934b-5d96352fc9ab, 18d152b8-e069-4a8c-85eb-acb25d99928a, 310908cf-e62f-489d-8f2b-6c5d5b60aa96, 9673b321-c91c-4caa-a6bb-471a9b6074b3
+-- research stopped, by reason --
+  research:hook_pending  (8)  6519bc65-d651-4545-83be-3fbc065da19b, 761b5737-1412-4ce6-a825-4fced3998192, 163f42b0-879b-4a56-89ef-8376fab9e35d, b705863a-a104-4c97-ac2a-7e6790857d40, 479ef5bd-8948-44d6-a684-dfb9f4c175d4
+plan: /workspace/tools/planner/runs/2026-10-06-plan.json
+routing: /workspace/tools/planner/runs/2026-10-06-routing.json
+research: /workspace/tools/planner/runs/2026-10-06-research.json
+refill: /workspace/tools/planner/runs/2026-10-06-refill.json
+contact: /workspace/tools/planner/runs/2026-10-06-cursor-oct22b-b2-p2-contact.json
+facts-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct22b-b2-p2-facts-needed.json
+presence-needed: /workspace/tools/planner/runs/2026-10-06-cursor-oct22b-b2-p2-presence-needed.json (15 to read)
+picks by channel: Email 46, LinkedIn 0
+accounts by size: 11-50 7, 51-250 12
+applied: False
+attio writes skipped: 0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct22b-b2-p2-facts-needed.json --label cursor-oct22b-b2-listings   [2026-10-22T12:56:08Z]
+run 2026-10-22-cursor-oct22b-b2-listings
+/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b2-listings/prompts/listings-01.md
+/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b2-listings/prompts/listings-02.md
+/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b2-listings/prompts/listings-03.md
+/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b2-listings/prompts/listings-04.md
+listings  arrived 16  passed 16  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-22-cursor-oct22b-b2-listings-listings-prepare.json
+[exit 0]
