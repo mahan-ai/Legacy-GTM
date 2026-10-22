@@ -264,3 +264,22 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-22T13:22:43Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct22b-b2-c4-input.json --label cursor-oct22b-b2-c4 --cap-usd 0.10 --apply   [2026-10-22T13:22:43Z]
+batch_log: 90 rows (85 batches, 15 days) written to Batches!A1:Y91
+batch_log: Daily: 22 days; totals People contacted 2196, Emails sent 2085, Accounts used 1846, Accounts selected 1736, People found 10495, Contacted at searched accounts 2064, New conversations 10; reached to date 1208, In-ICP 4065, never picked 1988; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M23 + Daily!O1:O2
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 0  stopped 1  BALANCED
+finders  arrived 1  passed 0  stopped 1  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 0  stopped 1  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (1)  32cc5020-3c27-44e5-b99e-3fa9e95c2900
+-- finders stopped, by reason --
+  finder:not_found  (1)  32cc5020-3c27-44e5-b99e-3fa9e95c2900
+-- outcome stopped, by reason --
+  contact:not_found  (1)  32cc5020-3c27-44e5-b99e-3fa9e95c2900
+[exit 0]
