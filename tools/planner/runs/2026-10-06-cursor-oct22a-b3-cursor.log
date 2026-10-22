@@ -369,3 +369,30 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b3-hooks/responses/judge-01.json --run 2026-10-22-cursor-oct22a-b3-hooks   [2026-10-22T08:28:12Z]
+judge  arrived 5  passed 5  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b3-openers/responses/openers-01.json --run 2026-10-22-cursor-oct22a-b3-openers   [2026-10-22T08:28:13Z]
+run 2026-10-22-cursor-oct22a-b3-openers
+openers /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b3-openers-openers.json  (7 passed)
+openers  arrived 13  passed 7  stopped 6  BALANCED
+-- openers stopped, by reason --
+  openers:held  (5)  6149992d-4f36-4616-8013-f131839e046a, 81ed091c-43d9-4c51-80c6-1b63b620adf7, 5aa4da41-9743-48d3-8586-6fe57acf78f8, aedc5b7e-c753-46af-9a55-64bee14b3746, c4afa0bb-fe80-4c69-ae82-89e7b5613ffb
+  openers:not_sales  (1)  e0d9d53a-cebd-419c-85aa-d091d23b25db
+report /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b3-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-22-cursor-oct22a-b3-openers --apply   [2026-10-22T08:28:13Z]
+run 2026-10-22-cursor-oct22a-b3-openers
+  4d36f8d9-91f2-4c23-b468-3f0802348604  hook_status=draft  outreach_hook='1769 North Saint Francis Place is listed at $1,950 in Casa Grande.'
+  8be265f0-6716-4bfd-902a-a48fa9a3aea8  hook_status=draft  outreach_hook='11816 Basking Dr in Charlotte has been up for rent since mid August.'
+  916aa837-f75b-4ec7-9aa5-a164d1e3e479  hook_status=draft  outreach_hook='529 Saint Andrews Blvd in Naples is at $2,995, down from $3,095.'
+  ed0944ac-686b-4748-b48a-38244c532db9  hook_status=draft  outreach_hook='Early September is when 12 Crown Dr was listed for rent in Dallas, GA.'
+  159229dc-7866-4823-91c1-ca3667ec371c  hook_status=draft  outreach_hook='The listing for 745 Summit Ave E Apt 204 in Seattle started in mid August.'
+  9fa3318e-c847-40ea-8717-a7a7b3cf23e9  hook_status=draft  outreach_hook='Unit 01-1208 at Azul Baldwin Park is a 1-bed at $1,791.'
+  17e7d909-768b-413e-add1-b7902509f230  hook_status=draft  outreach_hook='Rent for unit 317 at Nevele 22 in Chicago is $2,082.'
+stamp  arrived 7  passed 7  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b3-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-22-cursor-oct22a-b3-hooks --apply   [2026-10-22T08:28:17Z]
