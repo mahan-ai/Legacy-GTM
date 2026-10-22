@@ -3,3 +3,6 @@ $ /usr/bin/python3 -u /workspace/context/process/workflows/batch-cursor/batch.py
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T07:43:06Z]
 committed and pushed to main
+[plan lock: waited 33s]   [2026-10-22T07:43:39Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct22a-b4-cohort.txt --date 2026-10-06 --today 2026-10-22 --label cursor-oct22a-b4-p2   [2026-10-22T07:43:39Z]
