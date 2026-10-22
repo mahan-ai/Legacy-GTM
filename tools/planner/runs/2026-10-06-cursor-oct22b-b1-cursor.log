@@ -538,3 +538,26 @@ accounts by size: 11-50 9, 51-250 12
 applied: False
 attio writes skipped: 0
 [exit 0]
+batch_log: 90 rows (85 batches, 15 days) written to Batches!A1:Y91
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T13:42:05Z]
+[commit: committed and pushed to main]   [2026-10-22T13:42:05Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-22-cursor-oct22b-b1-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct22b-b1-final-plan.json --label cursor-oct22b-b1-openers   [2026-10-22T13:42:05Z]
+run 2026-10-22-cursor-oct22b-b1-openers
+/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-openers/prompts/openers-02.md
+openers  arrived 33  passed 15  stopped 18  BALANCED
+-- openers stopped, by reason --
+  openers:held  (8)  0dd39b31-2593-42b5-9852-c194656d0501, 3f5d0336-ddce-43e2-86ec-8e3bb817c980, 75800eb1-f3a9-4072-b5ec-b12b3fc88d1f, 7fdd0e02-2578-4e1c-895e-658cff059da0, 53c7f45b-ce98-439b-beaf-48e11d02c0db
+  openers:not_sales  (8)  d567b775-567d-47bf-92d6-dcc909615a7e, d55f40e1-0cc0-464d-abb3-dab205a4f9c5, e956a841-67db-45ab-9d83-5cc5a46abe1e, 10a4ddef-3add-4f7d-a43d-fa5f471b480a, 595fb480-2005-4ad9-ad39-21370c96d04d
+  openers:not_email  (2)  d2021ecf-15c7-4f0a-b1f7-0aca336b5fc7, fc7f16ca-1da4-4213-a05b-979802553468
+report /workspace/tools/research/runs/2026-10-22-cursor-oct22b-b1-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct22b-b1-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct22b-b1-final-research-emailable.json   [2026-10-22T13:42:05Z]
+hookable: 10 of 10 -> tools/planner/runs/2026-10-06-cursor-oct22b-b1-final-research-emailable.json Email 7, LinkedIn 3
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct22b-b1-final-research-emailable.json --label cursor-oct22b-b1-hooks --max-searches 600 --batch-size 5   [2026-10-22T13:42:06Z]
+batch_log: Daily: 22 days; totals People contacted 2196, Emails sent 2085, Accounts used 1846, Accounts selected 1736, People found 10495, Contacted at searched accounts 2064, New conversations 10; reached to date 1208, In-ICP 4065, never picked 1988; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M23 + Daily!O1:O2
