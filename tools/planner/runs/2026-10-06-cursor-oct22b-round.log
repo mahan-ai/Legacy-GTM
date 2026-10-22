@@ -288,3 +288,64 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-22T12:35:50Z] find done; commit: committed and pushed to main
 
 $ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct22b-find.txt --apply   [2026-10-22T12:35:50Z]
+100 accounts, missing [], people 808, accounts rows 98, team-page facts 31, finder spend $5.50
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    808 rows -> 797 kept, 11 dropped
+           team-page emails: 31 matched of 31 facts (2026-10-22-cursor-oct22b-site-email-facts.json)
+                  9  not_a_person
+                  2  in_batch_duplicate
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  [preload] indexing companies
+  [preload] indexing people
+  [preload] indexed 30515 domains, 43050 emails, 40803 linkedin urls
+  ...resolved 250/797
+  ...resolved 500/797
+  ...resolved 750/797
+
+2 MATCH    797 people -> 797 matched, 0 new, 0 review
+                 37  matched_linkedin
+                  5  matched_name_company
+
+3 ENRICH   797/797 person rows classified
+                588  lookup table — no model call
+                209  model tail (qwen/qwen3.7-flash), 209 sent
+
+4 SCREEN   797 eligible, 0 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+
+5 WRITE    companies  0 created, 46 updated, 34 unchanged, 717 rows at a company already saved this run
+           people     755 created, 38 updated, 4 unchanged, 0 skipped (review)
+           blank fields that would be filled:
+                 46  source_list
+                 38  persona
+                 38  bench
+                 34  seniority
+                 34  role_type
+                 29  job_title
+           team-page emails banked Unknown: 26, skipped {'record_has_email': 5}
+
+6 QUEUE    2 queued, 0 already there, 0 suppressed
+           top segments (agent picks a campaign per segment):
+                  1  Other+Property Management / no-sub / 51-250 / C-suite / Executive / Owner / no-track
+                  1  Other+Property Management / no-sub / 11-50 / Owner/Founder / Executive / Owner / no-track
+
+7 STAMP    98 accounts, 98 stamped people_found_at = 2026-10-22
+           in the same PUT: 0 company names, 7 company LinkedIn pages (C10), 0 binned (icp_status Unreachable); 0 not written, Attio changed after the finder read it
+             linkedin        cecfc0c7-153b-4672-8ce5-edd93d5fdd18 https://www.linkedin.com/company/mayfair-real-estate-property-management -> https://www.linkedin.com/company/mayfairpropertymanagement
+             linkedin        c743b11e-0d53-456c-8a29-a30ed7aa426b https://www.linkedin.com/company/a.w.-perry-inc. -> https://www.linkedin.com/company/a.w.-perry-inc
+             linkedin        2d65db46-424d-4ef3-b6cc-066374f9f942 - -> https://www.linkedin.com/company/complete-property-management-llc
+             linkedin        f4fedf1c-f365-4778-bb62-2fd8e97e6b9b https://www.linkedin.com/company/ensemble-real-estate-investments -> https://www.linkedin.com/company/ensembleinvestments
+             linkedin        2ec44075-964c-4843-99d5-de6c70acc62d https://www.linkedin.com/company/water-tower-realty-management -> https://www.linkedin.com/company/water-tower-realty-management-co
+             linkedin        2f2c693f-da58-4192-8c4e-658887202894 https://www.linkedin.com/company/united-states-realty-fund-inc. -> https://www.linkedin.com/company/united-states-realty-fund-inc
+             linkedin        2f3c4787-8451-4bf3-9914-61a9d8e58686 - -> https://www.linkedin.com/company/prudential-polska
+
+run report: /workspace/tools/ingest/runs/2026-10-22-cursor-oct22b-bank.json
+ledger: balanced — 808 rows in, 2 queued, 806 stopped with a reason
+batch_log: 90 rows (85 batches, 15 days) written to Batches!A1:Y91
+batch_log: Daily: 22 days; totals People contacted 2196, Emails sent 2085, Accounts used 1846, Accounts selected 1736, People found 10495, Contacted at searched accounts 2064, New conversations 10; reached to date 1208, In-ICP 4065, never picked 1988; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M23 + Daily!O1:O2
+[exit 0]
