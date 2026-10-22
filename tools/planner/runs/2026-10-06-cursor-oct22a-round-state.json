@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-22T07:15:34Z",
- "updated": "2026-10-22T08:33:55Z",
+ "updated": "2026-10-22T08:34:17Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct22a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct22a-b2-cursor-state.json",
@@ -440,8 +440,9 @@
   }
  ],
  "report": {
-  "status": "pending",
-  "path": null
+  "status": "drafted",
+  "path": "tools/planner/runs/2026-10-06-cursor-oct22a-round-report.md",
+  "drafted": "2026-10-22T08:34:17Z"
  },
  "approval": null,
  "dispatch": {},
@@ -491,7 +492,7 @@
    [
     "b2",
     "finish",
-    "finish",
+    null,
     [
      [
       "contact",
@@ -505,7 +506,7 @@
      ],
      [
       "finish",
-      "running",
+      "done",
       "2026-10-22T08:33:45Z"
      ],
      [
@@ -601,8 +602,18 @@
     2
    ]
   ],
-  "changes": 36,
-  "at": "2026-10-22T08:33:55Z",
-  "stages_done": 22
+  "changes": 37,
+  "at": "2026-10-22T08:34:15Z",
+  "stages_done": 23
+ },
+ "rule_rejects": {
+  "status": "done",
+  "at": "2026-10-22T08:34:15Z",
+  "applied": true,
+  "hits": 0,
+  "drafts": 0,
+  "by_id": {},
+  "log": null,
+  "error": null
  }
 }
