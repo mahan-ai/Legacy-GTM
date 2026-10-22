@@ -1,0 +1,61 @@
+{
+ "run_id": "2026-10-22-cursor-oct22a-b2-listings2",
+ "generated_at": "2026-10-22T08:17:07Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "25bd9028-db57-4aa1-a44b-c041c53842bd",
+   "domain": "rpmoceanfront.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zumper shows 2028 Americus #5 listed by RPM Oceanfront on 08/20/2026 (the days-on-market counter reads 57 and is stale; 2026-10-22 minus 2026-08-20 is 63). It is still on the AppFolio feed today. The other residential listing, 3111 Van Day Way, Crestview, was Listed for rent on Zillow on 8/24/2026 (59 days), so Americus is older. The third feed item, 4100 W Fairfield Dr Unit A, is commercial space and was not used."
+  },
+  {
+   "scope": "account",
+   "account_id": "25bd9028-db57-4aa1-a44b-c041c53842bd",
+   "domain": "rpmoceanfront.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "2028 Americus #5",
+   "source_url": "https://www.zumper.com/address/2028-americus-ave-pensacola-fl-32507-usa",
+   "evidence": "Zumper lists this $2,200 furnished townhome as Listed by RPM Oceanfront, and the same description is live on rpmfl084.appfolio.com, the listings widget on rpmoceanfront.com/houses-rent. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "25bd9028-db57-4aa1-a44b-c041c53842bd",
+   "domain": "rpmoceanfront.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_days",
+   "value": "63",
+   "source_url": "https://www.zumper.com/address/2028-americus-ave-pensacola-fl-32507-usa",
+   "evidence": "zumper_days_on_market; 2026-10-22 minus listed 2026-08-20"
+  },
+  {
+   "scope": "account",
+   "account_id": "25d0df9b-1adc-48d0-81be-390021dd938c",
+   "domain": "otherstreetcommunities.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model mixed; The for-rent feed today shows three manufactured homes and seven vacant RV lots. 2251 NE 19th Ave, Lot #60 is the oldest home rental whose own page was published under 70 days (WordPress date 2026-08-20). 94 W Neptune St, Kissimmee, has been on that feed since 2026-02-23 and was not used. Zillow returned no rental price history for these park addresses (wrong city, or the off-market park record), and Zumper and HotPads had no days-on-market line for them."
+  },
+  {
+   "scope": "account",
+   "account_id": "25d0df9b-1adc-48d0-81be-390021dd938c",
+   "domain": "otherstreetcommunities.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "2251 NE 19th Ave, Lot #60",
+   "source_url": "https://otherstreetcommunities.com/home/charming-cozy-dream-home/",
+   "evidence": "The firm's for-rent feed lists this 2-bed mobile home at The Arbors of Ocala for $1,300/mo, and the same address is on their listing page. Still on the firm feed today."
+  }
+ ]
+}
