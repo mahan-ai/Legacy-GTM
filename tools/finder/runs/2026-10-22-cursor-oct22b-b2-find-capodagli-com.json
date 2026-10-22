@@ -1,0 +1,406 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b2-find-capodagli-com",
+ "label": "cursor-oct22b-b2-find-capodagli-com",
+ "started": "2026-10-22T12:28:30Z",
+ "ended": "2026-10-22T12:29:49Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.159
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:capodagli.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 17.605
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.371
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.014
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:capodagli.com:ACwAABwI7NwBzAf1l-XbkkdJp_HmVWca4KsDEgU",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAAFqf3cBdlfowbVSuAcn9WMkNFMubPlW1AE",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:capodagli.com:ACwAACuQtHwBuBanMWeVCwcvhssYYwsGXOsOvJU",
+     "reason": "label:not_target",
+     "detail": "Assistant Project Manager/ Field Engineer "
+    },
+    {
+     "id": "li:capodagli.com:ACwAABVisAkBz1Jdaj_Z1BpLJe79oQXrSbRwclc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "web:capodagli.com:craig-ryno",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:capodagli.com:ACwAAAIUYEoBUNuAStTvpSLaolXKuq-POEc2vRg",
+     "reason": "label:company_mismatch",
+     "detail": "Meridia - Capodagli Property Company"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAAIUYEoBUNuAStTvpSLaolXKuq-POEc2vRg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAC0FuwQBzKRpJGYYKAiXDhfaHx-nHZuFi6o",
+     "reason": "label:company_mismatch",
+     "detail": "Capodagli Property Company"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAC0FuwQBzKRpJGYYKAiXDhfaHx-nHZuFi6o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAAmTV3EByND7edEmeayIicNlx4uOaSuRPo0",
+     "reason": "label:company_mismatch",
+     "detail": "Meridia - Capodagli Property Company"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAAmTV3EByND7edEmeayIicNlx4uOaSuRPo0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capodagli.com:ACwAABlMcqYBFBAlTYQ5cBbfXOg_crVhn15pEoo",
+     "reason": "label:company_mismatch",
+     "detail": "Meridia - Capodagli Property Company"
+    },
+    {
+     "id": "li:capodagli.com:ACwAABlMcqYBFBAlTYQ5cBbfXOg_crVhn15pEoo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAA6SutYB5gnkS11CPl5k4pXIVlgr_JMtgQ4",
+     "reason": "label:company_mismatch",
+     "detail": "Meridia - Capodagli Property Company"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAA6SutYB5gnkS11CPl5k4pXIVlgr_JMtgQ4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAAFqf3cBdlfowbVSuAcn9WMkNFMubPlW1AE",
+     "reason": "label:company_mismatch",
+     "detail": "Meridia - Capodagli Property Company"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAADTMOsB4TynM92Klf4sL4SowoF0IIyDqHI",
+     "reason": "label:company_mismatch",
+     "detail": "Meridia - Capodagli Property Company"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAADTMOsB4TynM92Klf4sL4SowoF0IIyDqHI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAAClwWEBcX2cm3mBXbZ9n5ulfrMx6rO7YHA",
+     "reason": "label:company_mismatch",
+     "detail": "Capodagli Property Company"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAAClwWEBcX2cm3mBXbZ9n5ulfrMx6rO7YHA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capodagli.com:ACwAACQJG1sBWoOwCoG3Frkvhlltb0neoBddHxI",
+     "reason": "label:company_mismatch",
+     "detail": "Meridia - Capodagli Property Company"
+    },
+    {
+     "id": "li:capodagli.com:ACwAACQJG1sBWoOwCoG3Frkvhlltb0neoBddHxI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAC5u9V4Bferq0xP1En5Z9U-WC1orX4ZwxzE",
+     "reason": "label:company_mismatch",
+     "detail": "Capodagli Property Company"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAC5u9V4Bferq0xP1En5Z9U-WC1orX4ZwxzE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAFsLa90BM8Mq3kAh7PaQAAioEFM0Md2o9Ks",
+     "reason": "label:company_mismatch",
+     "detail": "Meridia - Capodagli Property Company"
+    },
+    {
+     "id": "li:capodagli.com:ACwAAFsLa90BM8Mq3kAh7PaQAAioEFM0Md2o9Ks",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:capodagli.com:brian-pfistner",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:capodagli.com:dennis-liloia",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:capodagli.com:john-longo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 21.705
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:capodagli.com:george-capodagli",
+     "reason": "merge:duplicate",
+     "detail": "li:capodagli.com:ACwAAAIUYEoBUNuAStTvpSLaolXKuq-POEc2vRg"
+    },
+    {
+     "id": "web:capodagli.com:tom-farley",
+     "reason": "merge:duplicate",
+     "detail": "li:capodagli.com:ACwAAAmTV3EByND7edEmeayIicNlx4uOaSuRPo0"
+    },
+    {
+     "id": "web:capodagli.com:john-longo",
+     "reason": "merge:duplicate",
+     "detail": "li:capodagli.com:ACwAABlMcqYBFBAlTYQ5cBbfXOg_crVhn15pEoo"
+    },
+    {
+     "id": "web:capodagli.com:brian-pfistner",
+     "reason": "merge:duplicate",
+     "detail": "li:capodagli.com:ACwAAAClwWEBcX2cm3mBXbZ9n5ulfrMx6rO7YHA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:capodagli.com:ACwAAAmTV3EByND7edEmeayIicNlx4uOaSuRPo0",
+     "reason": "merge:name_variant",
+     "detail": "Tom Farley (web:capodagli.com:tom-farley)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.055,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000907,
+  "total_usd": 0.0629,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0629,
+  "usd_per_person": 0.0057
+ },
+ "timings": {
+  "total_seconds": 77.854,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.159,
+   "linkedin": 17.605,
+   "website": 38.371,
+   "extract": 0.014,
+   "label": 21.705,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-capodagli-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-capodagli-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0629,
+   "by_kind": {
+    "persona_profile": 0.055,
+    "exa_company": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.000335,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "capodagli.com",
+    "record_id": "b91fe047-20b2-4a84-b24d-563ca5dac8ac",
+    "identity": {
+     "attio_name": "Capodagli",
+     "site_name": "Capodagli",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/meridia-living---capodagli-property-company",
+     "linkedin": "https://www.linkedin.com/company/meridia-living---capodagli-property-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://capodagli.com/about-capodagli/"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "linkedin": 6,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-capodagli-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

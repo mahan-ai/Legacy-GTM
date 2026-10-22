@@ -1,0 +1,322 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b3-find-elmgrovecompanies-com",
+ "label": "cursor-oct22b-b3-find-elmgrovecompanies-com",
+ "started": "2026-10-22T12:30:24Z",
+ "ended": "2026-10-22T12:31:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.204
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.614
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.929
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 22,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:elmgrovecompanies.com:ACwAAAVlfAkB4Qi4lTog9SZ3PbbpzRXJEVIbCdY",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development & Construction"
+    },
+    {
+     "id": "li:elmgrovecompanies.com:ACwAABOM9pkBC56Mu5_coGKLUdYjzfVphD5UQtQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:elmgrovecompanies.com:ACwAACLL0MwBhsJpKtGrB1gqDdeHk7VcceBjJdc",
+     "reason": "label:not_target",
+     "detail": "Human Resources Generalist"
+    },
+    {
+     "id": "li:elmgrovecompanies.com:ACwAABiSuKIBCGr41X_fpCel4OMi1Yy88suY8v4",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Finance"
+    },
+    {
+     "id": "li:elmgrovecompanies.com:ACwAAAfVztYBRA4Dqx4veXi4H757FLLz0xprUXY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:elmgrovecompanies.com:ACwAAAHrnD8BhyZeAxUMDJXKqOJhrZfUDo6HtU0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:elmgrovecompanies.com:ACwAAA4V5xYBIzsQndMyuI2-gyaFF128Wsy3l6U",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:elmgrovecompanies.com:kristin-flink",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:elmgrovecompanies.com:matt-woods",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:elmgrovecompanies.com:aaron-ravenelle",
+     "reason": "label:not_target",
+     "detail": "VP of Development and Construction"
+    },
+    {
+     "id": "web:elmgrovecompanies.com:austin-smith",
+     "reason": "label:not_target",
+     "detail": "Director of Investments"
+    },
+    {
+     "id": "web:elmgrovecompanies.com:mike-jorgensen",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:elmgrovecompanies.com:brian-webster",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:elmgrovecompanies.com:paul-sevigny",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:elmgrovecompanies.com:ACwAAAfVztYBRA4Dqx4veXi4H757FLLz0xprUXY",
+     "reason": "label:company_mismatch",
+     "detail": "Elm Grove Realty"
+    }
+   ],
+   "seconds": 16.435
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:elmgrovecompanies.com:matt-menning",
+     "reason": "merge:duplicate",
+     "detail": "li:elmgrovecompanies.com:ACwAAAk3BOgBcdX7EMsdp9Xj4G9O8ibErHjxyD4"
+    },
+    {
+     "id": "web:elmgrovecompanies.com:david-schleyer",
+     "reason": "merge:duplicate",
+     "detail": "li:elmgrovecompanies.com:ACwAAAGwkZkBsPWMG7J5f4uk5zqc6sAlwud9b6g"
+    },
+    {
+     "id": "web:elmgrovecompanies.com:chris-schleyer",
+     "reason": "merge:duplicate",
+     "detail": "li:elmgrovecompanies.com:ACwAAAHpr3UBJx7qNctayNULLnRDMgKUvrMIyuU"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:elmgrovecompanies.com:newton-kershaw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/newtonkershawiii"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0475,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000555,
+  "total_usd": 0.0481,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0481,
+  "usd_per_person": 0.0096
+ },
+ "timings": {
+  "total_seconds": 66.185,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.204,
+   "linkedin": 30.614,
+   "website": 18.929,
+   "extract": 0.003,
+   "label": 16.435,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-elmgrovecompanies-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-elmgrovecompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0481,
+   "by_kind": {
+    "persona_profile": 0.0475,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000296,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "elmgrovecompanies.com",
+    "record_id": "a474f844-184a-4cc8-8415-814d57586a51",
+    "identity": {
+     "attio_name": "Elm Grove Companies",
+     "site_name": "Elm Grove Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/elm-grove-companies",
+     "linkedin": "https://www.linkedin.com/company/elm-grove-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.elmgrovecompanies.com/meet-the-team"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-elmgrovecompanies-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

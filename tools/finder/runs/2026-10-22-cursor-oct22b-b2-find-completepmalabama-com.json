@@ -1,0 +1,282 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b2-find-completepmalabama-com",
+ "label": "cursor-oct22b-b2-find-completepmalabama-com",
+ "started": "2026-10-22T12:29:34Z",
+ "ended": "2026-10-22T12:30:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.571
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:completepmalabama.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:completepmalabama.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/complete-property-management-llc"
+    }
+   ],
+   "seconds": 19.829
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:completepmalabama.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 36.751
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.048
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:completepmalabama.com:tanya-beach",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:completepmalabama.com:daniel-moreno",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:completepmalabama.com:john-doe",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:completepmalabama.com:ACwAAAFJ40EBZyP7kgInBVVFbKzbjLBRN5ma8Ew",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:completepmalabama.com:jane-smith",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 12.296
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:completepmalabama.com:brandy-herschbach",
+     "reason": "merge:duplicate",
+     "detail": "li:completepmalabama.com:ACwAAAFJ40EBZyP7kgInBVVFbKzbjLBRN5ma8Ew"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0225,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000891,
+  "total_usd": 0.0304,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0304,
+  "usd_per_person": 0.0152
+ },
+ "timings": {
+  "total_seconds": 69.495,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.571,
+   "linkedin": 19.829,
+   "website": 36.751,
+   "extract": 0.048,
+   "label": 12.296,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-completepmalabama-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-completepmalabama-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0304,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.0225,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000191,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "completepmalabama.com",
+    "record_id": "2d65db46-424d-4ef3-b6cc-066374f9f942",
+    "identity": {
+     "attio_name": "Complete Property Management",
+     "site_name": "Complete Property Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/complete-property-management-llc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/complete-property-management-llc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.completepmalabama.com/about",
+     "https://www.completepmalabama.com/our-team"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "completepmalabama.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/complete-property-management-llc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-completepmalabama-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

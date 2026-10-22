@@ -1,0 +1,304 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b2-find-verisresidential-com",
+ "label": "cursor-oct22b-b2-find-verisresidential-com",
+ "started": "2026-10-22T12:27:58Z",
+ "ended": "2026-10-22T12:29:15Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.129
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.96
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:verisresidential.com",
+     "reason": "website:fetch_errors",
+     "detail": "2"
+    }
+   ],
+   "seconds": 38.32
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.018
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:verisresidential.com:ACwAAAi-CyoBBXuD59oRDpUUgmLK7j_6e46UCTo",
+     "reason": "label:not_target",
+     "detail": "Senior Director, Asset Management"
+    },
+    {
+     "id": "li:verisresidential.com:ACwAAAJIT8cBRXzEc1cLU06BJboqIraEzEPeGxU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:verisresidential.com:ACwAABEkB2YB8sY-RxEGoZJUEV4YxG6Mjo36550",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:verisresidential.com:ACwAAAdItr8BBmcqJdLFu1ENfbHG74XXL_cfx24",
+     "reason": "label:not_target",
+     "detail": "Licensed NJ Real Estate Agent"
+    },
+    {
+     "id": "li:verisresidential.com:ACwAABfXPv4BdMRemfExH8N-8eudwZdQFYotpt4",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:verisresidential.com:ACwAABpWtUMBY7CGTvFle-ttxkPvkxWi-RhNvA4",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Legal"
+    },
+    {
+     "id": "li:verisresidential.com:ACwAAARspVQB6hvtD4r1W8t3qk3fC08kkjUjg0Y",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:verisresidential.com:ACwAAA1NY-cBtzIEpuFh7o74cS62zd0_vLP8nss",
+     "reason": "label:not_target",
+     "detail": "Vice President, Capital Markets & Strategic Finance "
+    },
+    {
+     "id": "li:verisresidential.com:ACwAACvgWo0BR9ZZudqwO_TE4EXBi6sm8QhXeHk",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "web:verisresidential.com:nicole-jones",
+     "reason": "label:not_target",
+     "detail": "SVP, Marketing & Comms"
+    },
+    {
+     "id": "web:verisresidential.com:taryn-fielder",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:verisresidential.com:karen-cusmano",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:verisresidential.com:christopher-papa",
+     "reason": "label:board_or_advisor",
+     "detail": "Board of Directors"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:verisresidential.com:ACwAABfXPv4BdMRemfExH8N-8eudwZdQFYotpt4",
+     "reason": "label:company_mismatch",
+     "detail": "Acquirer of Veris Residential REIT"
+    }
+   ],
+   "seconds": 16.193
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0675,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001004,
+  "total_usd": 0.0685,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0685,
+  "usd_per_person": 0.0057
+ },
+ "timings": {
+  "total_seconds": 72.62,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.129,
+   "linkedin": 17.96,
+   "website": 38.32,
+   "extract": 0.018,
+   "label": 16.193,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-verisresidential-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-verisresidential-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0685,
+   "by_kind": {
+    "persona_profile": 0.0675,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000301,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "verisresidential.com",
+    "record_id": "85e3e97b-d231-43f6-82e9-9c412d33c762",
+    "identity": {
+     "attio_name": "Veris Residential",
+     "site_name": "Veris Residential",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/verisresidential",
+     "linkedin": "https://www.linkedin.com/company/verisresidential",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 19
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://verisresidential.com/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 2,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 2,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b2-find-verisresidential-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

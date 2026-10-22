@@ -1,0 +1,628 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b3-find-theprimecompany-com",
+ "label": "cursor-oct22b-b3-find-theprimecompany-com",
+ "started": "2026-10-22T12:29:43Z",
+ "ended": "2026-10-22T12:31:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.323
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 35.611
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 44.728
+  },
+  {
+   "name": "extract",
+   "arrived": 36,
+   "passed": 36,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:theprimecompany.com:0",
+     "reason": "extract:site_email",
+     "detail": "chris@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:1",
+     "reason": "extract:site_email",
+     "detail": "bryan@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:2",
+     "reason": "extract:site_email",
+     "detail": "josh@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:3",
+     "reason": "extract:site_email",
+     "detail": "marc@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:4",
+     "reason": "extract:site_email",
+     "detail": "ben@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:5",
+     "reason": "extract:site_email",
+     "detail": "luke@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:6",
+     "reason": "extract:site_email",
+     "detail": "zane@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:7",
+     "reason": "extract:site_email",
+     "detail": "mickey@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:8",
+     "reason": "extract:site_email",
+     "detail": "andyk@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:9",
+     "reason": "extract:site_email",
+     "detail": "bburke@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:10",
+     "reason": "extract:site_email",
+     "detail": "mlouros@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:27",
+     "reason": "extract:site_email",
+     "detail": "victor@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:28",
+     "reason": "extract:site_email",
+     "detail": "steve@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:29",
+     "reason": "extract:site_email",
+     "detail": "randy@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:30",
+     "reason": "extract:site_email",
+     "detail": "stephanie@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:31",
+     "reason": "extract:site_email",
+     "detail": "levi@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:32",
+     "reason": "extract:site_email",
+     "detail": "jacob@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:33",
+     "reason": "extract:site_email",
+     "detail": "morgyn@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:34",
+     "reason": "extract:site_email",
+     "detail": "mspare@theprimecompany.com"
+    },
+    {
+     "id": "xr:theprimecompany.com:35",
+     "reason": "extract:site_email",
+     "detail": "caleb@theprimecompany.com"
+    }
+   ],
+   "seconds": 0.057
+  },
+  {
+   "name": "label",
+   "arrived": 62,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:theprimecompany.com:ACwAAAqEaiUBD-m4CsgrKiYURfjk2SlT61t9wBI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAAAJ6K4sBF3iEMpkB3bsGCHYOx0rCOQwspKQ",
+     "reason": "label:not_target",
+     "detail": "Vice President of Business Development"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAAAsDAYQBpIb3kqyJaVmVhKqKeL6nsx_RoU0",
+     "reason": "label:not_target",
+     "detail": "Vice President - Property Management "
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAAAQcnrkBnrAuDyG_Iqo4n_dRriBG624LPYk",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Construction"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAABMpU7QB5612E9tU2JV75DYW6-QhVNm4ZTg",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAABrauQwBy6_kOhEyRca7H5vXOB7frg0MzNs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAABL9lPYBTNDAD-YoFJ4U-4rNETNQJ_KUiE8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAABgpSC8BYd2onxo30EIkNLLfPQcysSRtiIQ",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Development"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAADZ_t3ABFizwXHonJPJbd1ORanmbc_hewKo",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAADP2rSsBrOmgCzrW9PqnO94JlPC-S3VYasc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAADH8A4sBklCTvcONA5YguHNxH3TLEeMbj1w",
+     "reason": "label:not_target",
+     "detail": "Construction Project Manager"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAAABlsRUBxhziyFL_RW-wfav7iyrLMyvOgvU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAAA--2W0BG0OJE8w2rdlmfQH63oXXpc7kNS0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAAEBUoDkBMNJyhjsw18XidhIqFxDNDDnP0j4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAAAMhZLoB5GG6Pkb0S9Uy-Fvgn4Er_gKyUjE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAABKtp58BOBOCHgm-zDrw_sG4AGCOzEHngok",
+     "reason": "label:not_target",
+     "detail": "Project Engineer"
+    },
+    {
+     "id": "web:theprimecompany.com:josh-adrian",
+     "reason": "label:not_target",
+     "detail": "VP of Development"
+    },
+    {
+     "id": "web:theprimecompany.com:marc-welk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:ben-brown",
+     "reason": "label:not_target",
+     "detail": "VP of Property Management"
+    },
+    {
+     "id": "web:theprimecompany.com:luke-schooler",
+     "reason": "label:not_target",
+     "detail": "VP of Construction"
+    },
+    {
+     "id": "web:theprimecompany.com:zane-sweet",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:mickey-zimmerman",
+     "reason": "label:not_target",
+     "detail": "VP of Finance"
+    },
+    {
+     "id": "web:theprimecompany.com:andy-kirby",
+     "reason": "label:not_target",
+     "detail": "VP of Precon & Business Development"
+    },
+    {
+     "id": "web:theprimecompany.com:brian-burke",
+     "reason": "label:not_target",
+     "detail": "VP of Business Development"
+    },
+    {
+     "id": "web:theprimecompany.com:michael-louros",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:harrison-staab",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:joe-stock",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:ryan-wilson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:diana-hernandez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:alex-marschman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:erik-rotramel",
+     "reason": "label:not_target",
+     "detail": "MEP Engineer"
+    },
+    {
+     "id": "web:theprimecompany.com:elizabeth-savage",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:kazem-namazi",
+     "reason": "label:not_target",
+     "detail": "Project Designer & BIM Coordinator"
+    },
+    {
+     "id": "web:theprimecompany.com:maryam-kazemi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:rosie-summers",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:molly-edelman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:kayla-bonczkowski",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:amin-akrami",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:samuel-nickols",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:dulce-salas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:anna-hurst",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:victor-vuong",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:steve-cameron",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:randy-friesen",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:theprimecompany.com:stephanie-burge",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:theprimecompany.com:levi-bailey",
+     "reason": "label:not_target",
+     "detail": "Director - Digital Marketing"
+    },
+    {
+     "id": "web:theprimecompany.com:jacob-kim",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:theprimecompany.com:morgyn-yearoutframe",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:theprimecompany.com:michael-spare",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:theprimecompany.com:caleb-dodd",
+     "reason": "label:not_target",
+     "detail": "Director - Facilities Maintenance"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:theprimecompany.com:ACwAACK4GaIBZF6amu-E7MSE46YX_plGeRSjItg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAAAlOACwBwKxRH3iwyGy0T9R11UjPGZOJ_vM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAACNwBJYB4pLP_uVXmpr8qI1OWkHVynxPVKo",
+     "reason": "label:company_mismatch",
+     "detail": "Prime Place "
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAACNwBJYB4pLP_uVXmpr8qI1OWkHVynxPVKo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAADy34-QBYawKTgKheb5eajbxiJxoy9ax5gw",
+     "reason": "label:company_mismatch",
+     "detail": "The Prime Company Texas LLC"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAADy34-QBYawKTgKheb5eajbxiJxoy9ax5gw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:theprimecompany.com:ACwAAAMhZLoB5GG6Pkb0S9Uy-Fvgn4Er_gKyUjE",
+     "reason": "label:company_mismatch",
+     "detail": "The GPM Company, Inc."
+    }
+   ],
+   "seconds": 28.599
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:theprimecompany.com:bryan-elsey",
+     "reason": "merge:duplicate",
+     "detail": "li:theprimecompany.com:ACwAAAlOACwBwKxRH3iwyGy0T9R11UjPGZOJ_vM"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:theprimecompany.com:ACwAAAlOACwBwKxRH3iwyGy0T9R11UjPGZOJ_vM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAlOACwBwKxRH3iwyGy0T9R11UjPGZOJ_vM -> https://www.linkedin.com/in/bryanelsey"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.085,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001275,
+  "total_usd": 0.0863,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0863,
+  "usd_per_person": 0.0078
+ },
+ "timings": {
+  "total_seconds": 109.318,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.323,
+   "linkedin": 35.611,
+   "website": 44.728,
+   "extract": 0.057,
+   "label": 28.599,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-theprimecompany-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-theprimecompany-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-theprimecompany-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0863,
+   "by_kind": {
+    "persona_profile": 0.085,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 25,
+    "distinct_rows": 25,
+    "batches": 1,
+    "answered": 25,
+    "retried": 0,
+    "usd": 0.000544,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "theprimecompany.com",
+    "record_id": "5c143734-8da3-4b99-8183-ffab0611e197",
+    "identity": {
+     "attio_name": "The Prime Company",
+     "site_name": "The Prime Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/prime-place-llc",
+     "linkedin": "https://www.linkedin.com/company/prime-place-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/theprimecompany",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 26
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.theprimecompany.com/",
+     "https://www.theprimecompany.com/about"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 3,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 3,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1,
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-theprimecompany-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

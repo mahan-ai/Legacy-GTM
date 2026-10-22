@@ -1,0 +1,456 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b1-find-charlesgate-com",
+ "label": "cursor-oct22b-b1-find-charlesgate-com",
+ "started": "2026-10-22T12:26:23Z",
+ "ended": "2026-10-22T12:28:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.369
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.284
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:charlesgate.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 34.944
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.08
+  },
+  {
+   "name": "label",
+   "arrived": 37,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:charlesgate.com:ACwAAAmExL4BvmOYvIkGFblIv29yVwnJ9zA0Uuk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAErWH1QBbB2BEA1oAW3BT36PDF5w1pjKS78",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAADNXs9YBMrvfdrFkpbHhh245eNJBPrt3m5g",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAGPyXABGK71cKwOvw0I1R0ZCcKhPBU3-KA",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAFOYYYBNgkhYyyDza2Z__Doqz7hS_mH17A",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAH_oYwBosB8b7F8igG2_dwW-ODXQjsVKnQ",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAK-zdQBuvNklG3ROWMNSAkRSXtafkupb-Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAhnW1oBSR9hfZZlI5TEUTMfkVjZVrtT5cc",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAABpEs78B9RFHsc862XFOLJ2Q6C92fnSg2tQ",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAB3648cB03KAj8X0k4kl8f4xmTebOYgFTwg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAIeAb0BasYh4LLtPGJakSnNRnKkuH5ygFc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAACn-CkBMgZ-Hhw1Vo93ScIzIJSiGzemPhM",
+     "reason": "label:not_target",
+     "detail": "Real Estate Sales Agent"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAACtKtEMBIQmdyr6rtX6-x0qgmho2vylWxLk",
+     "reason": "label:not_target",
+     "detail": "Licensed Real Estate Agent"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAatEfIBU1djPBxTOmb0aoPcK-k_SejCIuM",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAACVQ0AUBoMssKW_F5tIneQG4sxEpL00eIqc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance & Accounting"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAQmitwBKJnIIh6w8pyRXCezUCH-OCHrK-s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAGltg1cB1QD9WX7qczM3SufgSQUX2_aki_s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:charlesgate.com:alana-garrity",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "web:charlesgate.com:lauren-shore",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:charlesgate.com:michelle-vu",
+     "reason": "label:not_target",
+     "detail": "Executive Administrator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:charlesgate.com:ACwAAA7Kx7gBCIaH2jWhjeTNPuWh-RjmzVTtIN0",
+     "reason": "label:company_mismatch",
+     "detail": "Charlesgate Realty Group"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAA7Kx7gBCIaH2jWhjeTNPuWh-RjmzVTtIN0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAjaPj4BxrPgbgiM78UMbvZFJ78V2SdHyXk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAABujTgB-QX84OgxyFi0SFL-jZ1BtEbtLCo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAF4sCMBReTVDTuXR6GLzKKEVQKjEgyDJe0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAACddvQBJEaOw1A6wKdMSd3MQDkjCBz4y4U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAECpIdIBZdvkn4Aa6gJd4XQhcqpsd7sn7xM",
+     "reason": "label:company_mismatch",
+     "detail": "Charlesgate Capital"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAECpIdIBZdvkn4Aa6gJd4XQhcqpsd7sn7xM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAIeAb0BasYh4LLtPGJakSnNRnKkuH5ygFc",
+     "reason": "label:company_mismatch",
+     "detail": "Charlesgate Realty Group"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAW5NUwBBZ67Qs435zzI1Lra9RfL7DvqcZ0",
+     "reason": "label:company_mismatch",
+     "detail": "Charlesgate Realty Group"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAAW5NUwBBZ67Qs435zzI1Lra9RfL7DvqcZ0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAABH-muYB4k8XJCNIj6KA3AbAFqrmWBl_-iY",
+     "reason": "label:company_mismatch",
+     "detail": "Charlesgate Apartments"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAABH-muYB4k8XJCNIj6KA3AbAFqrmWBl_-iY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAACOdQf8BG1iRUqQCXz5qMePxyWW6A39Ymew",
+     "reason": "label:company_mismatch",
+     "detail": "Charlesgate Apartments"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAACOdQf8BG1iRUqQCXz5qMePxyWW6A39Ymew",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:charlesgate.com:pt-vineburgh",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:charlesgate.com:todd-mikelonis",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:charlesgate.com:paula-kowalczik",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 39.536
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:charlesgate.com:todd-mikelonis",
+     "reason": "merge:duplicate",
+     "detail": "li:charlesgate.com:ACwAAABujTgB-QX84OgxyFi0SFL-jZ1BtEbtLCo"
+    },
+    {
+     "id": "web:charlesgate.com:michael-dimella",
+     "reason": "merge:duplicate",
+     "detail": "li:charlesgate.com:ACwAAACGT_0BHdrx8PWvPj3VaJ-1Q_iJ1lstM7Q"
+    },
+    {
+     "id": "web:charlesgate.com:pt-vineburgh",
+     "reason": "merge:duplicate",
+     "detail": "li:charlesgate.com:ACwAAACddvQBJEaOw1A6wKdMSd3MQDkjCBz4y4U"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:charlesgate.com:ACwAAABujTgB-QX84OgxyFi0SFL-jZ1BtEbtLCo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAABujTgB-QX84OgxyFi0SFL-jZ1BtEbtLCo -> https://www.linkedin.com/in/todd-mikelonis-9345142"
+    },
+    {
+     "id": "li:charlesgate.com:ACwAAACGT_0BHdrx8PWvPj3VaJ-1Q_iJ1lstM7Q",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAACGT_0BHdrx8PWvPj3VaJ-1Q_iJ1lstM7Q -> https://www.linkedin.com/in/michaeldimella"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0825,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001303,
+  "total_usd": 0.0838,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0838,
+  "usd_per_person": 0.006
+ },
+ "timings": {
+  "total_seconds": 113.214,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.369,
+   "linkedin": 38.284,
+   "website": 34.944,
+   "extract": 0.08,
+   "label": 39.536,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-charlesgate-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-charlesgate-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0838,
+   "by_kind": {
+    "persona_profile": 0.0825,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 20,
+    "distinct_rows": 20,
+    "batches": 1,
+    "answered": 20,
+    "retried": 0,
+    "usd": 0.000674,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "charlesgate.com",
+    "record_id": "5e214b70-e9ed-41cb-8b6d-d7293979934a",
+    "identity": {
+     "attio_name": "CHARLESGATE",
+     "site_name": "CHARLESGATE",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/charlesgate-realty-group",
+     "linkedin": "https://www.linkedin.com/company/charlesgate-realty-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 30
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.charlesgate.com/about"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 10,
+   "website": 1,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-charlesgate-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

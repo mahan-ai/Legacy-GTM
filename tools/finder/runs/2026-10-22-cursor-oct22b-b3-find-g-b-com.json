@@ -1,0 +1,423 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b3-find-g-b-com",
+ "label": "cursor-oct22b-b3-find-g-b-com",
+ "started": "2026-10-22T12:30:26Z",
+ "ended": "2026-10-22T12:31:43Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.097
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.529
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:g-b.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 28.739
+  },
+  {
+   "name": "extract",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:g-b.com:0",
+     "reason": "extract:site_email",
+     "detail": "thomas.barbieri@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:2",
+     "reason": "extract:site_email",
+     "detail": "alicia.barbieri@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:3",
+     "reason": "extract:site_email",
+     "detail": "cory.barbieri@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:4",
+     "reason": "extract:site_email",
+     "detail": "stephen.barbieri@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:5",
+     "reason": "extract:site_email",
+     "detail": "bob.spooner@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:6",
+     "reason": "extract:site_email",
+     "detail": "ryan.oberg@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:7",
+     "reason": "extract:site_email",
+     "detail": "bill.duffy@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:8",
+     "reason": "extract:site_email",
+     "detail": "clayton.mcfarland@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:9",
+     "reason": "extract:site_email",
+     "detail": "chris.baird@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:10",
+     "reason": "extract:site_email",
+     "detail": "jj.robbins@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:11",
+     "reason": "extract:site_email",
+     "detail": "katie.bohr@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:12",
+     "reason": "extract:site_email",
+     "detail": "heather.teston@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:13",
+     "reason": "extract:site_email",
+     "detail": "kelli.livingston@g-b.com"
+    },
+    {
+     "id": "xr:g-b.com:14",
+     "reason": "extract:site_email",
+     "detail": "felicia.threlkeld@g-b.com"
+    }
+   ],
+   "seconds": 0.066
+  },
+  {
+   "name": "label",
+   "arrived": 25,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:g-b.com:ACwAABY4gv0Bq7DrV_5L7EhUISLKhxANtA4i7H0",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:g-b.com:ACwAACQXbMsBasCxdOKNTX22MOhd0UBuLhoypQc",
+     "reason": "label:title_noise",
+     "detail": "Human Resources Business Partner"
+    },
+    {
+     "id": "li:g-b.com:ACwAAA5wRB8B7D-vbf7F4HUbUlCJGmJZ1U9wdUY",
+     "reason": "label:not_target",
+     "detail": "Senior Commercial Leasing & Property Manager"
+    },
+    {
+     "id": "li:g-b.com:ACwAAE2x2RMBARNFah224N5BF9odkV3-ko546QM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:g-b.com:alicia-barbieri",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:g-b.com:cory-barbieri",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:g-b.com:chris-baird",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:g-b.com:heather-teston",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:g-b.com:kelli-livingston",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:g-b.com:felicia-threlkeld",
+     "reason": "label:not_target",
+     "detail": "Residential Portfolio Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:g-b.com:ACwAAAJUUpUBA63H69e6whyi49DGVt6Ehr5Hj9I",
+     "reason": "label:company_mismatch",
+     "detail": "Goodale & Barbieri Real Estate"
+    },
+    {
+     "id": "li:g-b.com:ACwAAAJUUpUBA63H69e6whyi49DGVt6Ehr5Hj9I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:g-b.com:ACwAAA7ZNdUBj7sgwn9jtKGhyXDsHKDluhDgV2Q",
+     "reason": "label:company_mismatch",
+     "detail": "Goodale & Barbieri Real Estate"
+    },
+    {
+     "id": "li:g-b.com:ACwAAA7ZNdUBj7sgwn9jtKGhyXDsHKDluhDgV2Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:g-b.com:ACwAAAmcP50BUyVWbvn__99ChCKV7z-CHqpMphw",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:g-b.com:david-peterson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:g-b.com:ryan-oberg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:g-b.com:jj-robbins",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 29.498
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:g-b.com:david-peterson",
+     "reason": "merge:duplicate",
+     "detail": "li:g-b.com:ACwAABF8hY0BW3L6PPKEAMSCNlFcnXtHfSruRxg"
+    },
+    {
+     "id": "web:g-b.com:clayton-mcfarland",
+     "reason": "merge:duplicate",
+     "detail": "li:g-b.com:ACwAAA7ZNdUBj7sgwn9jtKGhyXDsHKDluhDgV2Q"
+    },
+    {
+     "id": "web:g-b.com:bob-spooner",
+     "reason": "merge:duplicate",
+     "detail": "li:g-b.com:ACwAAAsV4AEBPF9C5hsUPs48lYLoyR6Buec1ebg"
+    },
+    {
+     "id": "web:g-b.com:ryan-oberg",
+     "reason": "merge:duplicate",
+     "detail": "li:g-b.com:ACwAAAmcP50BUyVWbvn__99ChCKV7z-CHqpMphw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:g-b.com:ACwAABF8hY0BW3L6PPKEAMSCNlFcnXtHfSruRxg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABF8hY0BW3L6PPKEAMSCNlFcnXtHfSruRxg -> https://www.linkedin.com/in/david-peterson-29130082"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001214,
+  "total_usd": 0.0462,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.0462,
+  "usd_per_person": 0.0042
+ },
+ "timings": {
+  "total_seconds": 73.93,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.097,
+   "linkedin": 15.529,
+   "website": 28.739,
+   "extract": 0.066,
+   "label": 29.498,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-g-b-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-g-b-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-g-b-com-site-email-facts.json",
+  "site_emails": 8,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0462,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000468,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "g-b.com",
+    "record_id": "31a9b976-36d9-44be-86be-192339d5647f",
+    "identity": {
+     "attio_name": "Goodale & Barbieri Company",
+     "site_name": "Goodale & Barbieri Company",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/goodale-&-barbieri-company",
+     "linkedin": "https://www.linkedin.com/company/goodale-&-barbieri-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://g-b.com/gb-team/"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing manager": 5,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing manager": 5,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 4,
+   "website": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-g-b-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

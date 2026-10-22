@@ -1,0 +1,349 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b1-find-lnwa-com",
+ "label": "cursor-oct22b-b1-find-lnwa-com",
+ "started": "2026-10-22T12:26:23Z",
+ "ended": "2026-10-22T12:27:43Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.153
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.74
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:lnwa.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 33.665
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:lnwa.com:3",
+     "reason": "extract:site_email",
+     "detail": "skelly@lnwa.com"
+    }
+   ],
+   "seconds": 0.073
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:lnwa.com:ACwAAAKEAvEBngzkN7nYxBqsgkk-NRZ9GzlvCaQ",
+     "reason": "label:not_target",
+     "detail": "Vice President Human Resources"
+    },
+    {
+     "id": "li:lnwa.com:ACwAADeE7LIBzb8SG65Eqp_odmzJ2Z5Anx80mhg",
+     "reason": "label:not_target",
+     "detail": "Vice President, Director of Property Management"
+    },
+    {
+     "id": "li:lnwa.com:ACwAAAOVsK0BS_plsba0Oz4yNKHKt6bh5nM3QBM",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Construction"
+    },
+    {
+     "id": "web:lnwa.com:david-lakari",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:lnwa.com:robert-bates",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:lnwa.com:chris-bartges",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lnwa.com:todd-alexander",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:lnwa.com:debra-finocchiaro",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Construction"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lnwa.com:ACwAAAJcLywB3zlDQrMB7MQngGggupc0rNF2Q0k",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:lnwa.com:ACwAAALnowMBudWe4aoqvr3uyGabktxKPirEhxQ",
+     "reason": "label:company_mismatch",
+     "detail": "Leon N. Weiner & Associates, Inc."
+    },
+    {
+     "id": "li:lnwa.com:ACwAAALnowMBudWe4aoqvr3uyGabktxKPirEhxQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lnwa.com:ACwAAAN2sksBa0Syf27hP1-xwGKn4-yuOTg-HNA",
+     "reason": "label:company_mismatch",
+     "detail": "LNWA & Arbor Management LLC"
+    },
+    {
+     "id": "li:lnwa.com:ACwAAAN2sksBa0Syf27hP1-xwGKn4-yuOTg-HNA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lnwa.com:ACwAAD2zXIYBcULMfAVbYKhxziesS7LUoKtQwxs",
+     "reason": "label:company_mismatch",
+     "detail": "LNWA & Arbor Management"
+    },
+    {
+     "id": "li:lnwa.com:ACwAAD2zXIYBcULMfAVbYKhxziesS7LUoKtQwxs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:lnwa.com:sean-kelly",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 28.851
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:lnwa.com:sean-kelly",
+     "reason": "merge:duplicate",
+     "detail": "li:lnwa.com:ACwAAAENNigBBlsUdIyWkWx9nX264xqIKJ1HR5E"
+    },
+    {
+     "id": "web:lnwa.com:david-curtis",
+     "reason": "merge:duplicate",
+     "detail": "li:lnwa.com:ACwAAAJcLywB3zlDQrMB7MQngGggupc0rNF2Q0k"
+    },
+    {
+     "id": "web:lnwa.com:kevin-kelly",
+     "reason": "merge:duplicate",
+     "detail": "li:lnwa.com:ACwAAAJwfR0B5bR2EdzCxy_p8Wi8wckS2Hmhu8E"
+    },
+    {
+     "id": "web:lnwa.com:glenn-brooks",
+     "reason": "merge:duplicate",
+     "detail": "li:lnwa.com:ACwAAD2zXIYBcULMfAVbYKhxziesS7LUoKtQwxs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lnwa.com:ACwAAAJcLywB3zlDQrMB7MQngGggupc0rNF2Q0k",
+     "reason": "merge:name_variant",
+     "detail": "David Curtis (web:lnwa.com:david-curtis)"
+    },
+    {
+     "id": "li:lnwa.com:ACwAAAENNigBBlsUdIyWkWx9nX264xqIKJ1HR5E",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAENNigBBlsUdIyWkWx9nX264xqIKJ1HR5E -> https://www.linkedin.com/in/seanckelly"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000994,
+  "total_usd": 0.046,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.046,
+  "usd_per_person": 0.0057
+ },
+ "timings": {
+  "total_seconds": 78.482,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.153,
+   "linkedin": 15.74,
+   "website": 33.665,
+   "extract": 0.073,
+   "label": 28.851,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-lnwa-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-lnwa-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-lnwa-com-site-email-facts.json",
+  "site_emails": 1,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.046,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000437,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lnwa.com",
+    "record_id": "7c888d6b-3154-4248-895b-10f59f36d854",
+    "identity": {
+     "attio_name": "LNWA",
+     "site_name": "LNWA",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lnwa-inc.",
+     "linkedin": "https://www.linkedin.com/company/lnwa-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/lnwa-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://lnwa.com/our-story/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 8
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8
+  },
+  "found_via_counts": {
+   "linkedin, website": 4,
+   "website": 1,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-lnwa-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

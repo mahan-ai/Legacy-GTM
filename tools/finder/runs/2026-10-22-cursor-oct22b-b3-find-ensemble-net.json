@@ -1,0 +1,571 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b3-find-ensemble-net",
+ "label": "cursor-oct22b-b3-find-ensemble-net",
+ "started": "2026-10-22T12:29:54Z",
+ "ended": "2026-10-22T12:32:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.098
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:ensemble.net:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/ensemble-real-estate-investments -> https://www.linkedin.com/company/ensembleinvestments"
+    },
+    {
+     "id": "pull:ensemble.net:M",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "26 already returned by the first pull"
+    }
+   ],
+   "seconds": 103.76
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.396
+  },
+  {
+   "name": "extract",
+   "arrived": 33,
+   "passed": 33,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.054
+  },
+  {
+   "name": "label",
+   "arrived": 59,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:ensemble.net:ACwAAAbSPnQBpjkuzc1S4fdwGYsLv7AIFYa7d8c",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development & Construction"
+    },
+    {
+     "id": "li:ensemble.net:ACwAACG-mFUBFgjSiU3FIviNvj8YETjm2vVUWUw",
+     "reason": "label:not_target",
+     "detail": "Facility and Operations Manager"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAADerg8BHjb3fulV_PhdXag1XGUJHDt8hzU",
+     "reason": "label:title_noise",
+     "detail": "Human Resources Business Partner"
+    },
+    {
+     "id": "li:ensemble.net:ACwAADgQHQcBnGXJ1egcutCcGpdA97bFKfCKrLg",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAGud0gBnEA9vbhc5dbH1apLW5f38-869t4",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Lifestyle Development"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAPhfdoBrQEB6DMtKNT5r3w5BdNP1TgYMl8",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAgUIKYBe4ONrroPeSnpQiJsTg0It8Prgfs",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAATSV24BbFQKfrRxyy4oCwj1m0G8B9JvtB0",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development"
+    },
+    {
+     "id": "li:ensemble.net:ACwAABdD-_kBtMJW11dYkXwyrA--PIxTKMXmq6c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAABg3HoBoJJgtf4gxJUfNHrbRhz6mKQSQRc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ensemble.net:ACwAADLKnqgBcW8oE95eNAIKiKhQjSlbQ8IvhFw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAB6gJ8BkbbyRJ1I9wo7aRwZJuQXBKD6Q4Q",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAALiwPAB4HM33oURyPmLizi1p8xSq2bEVtE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAf2nMUBOcCq-SJV70-7JInwbair4XprYeI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ensemble.net:ACwAADWuKH4Bl9aFlMrkD7tjM43ypTEGiXHxWrA",
+     "reason": "label:not_target",
+     "detail": "Internal Operations Assistant"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAC77WJEBj_Qycum8T8Enro5D0OoQ-JXlJAc",
+     "reason": "label:not_target",
+     "detail": "Food And Beverage Operations Manager"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAJlMmMBA1oQQIhO370dVZwIMlQOtdZXCk8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAR2RAABn7ycWOgdJMroHCfMUpXBCyzXXIU",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:ensemble.net:sandy-sotosalazar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ensemble.net:samuel-grant",
+     "reason": "label:not_target",
+     "detail": "Corporate Director, Hotel Finance"
+    },
+    {
+     "id": "web:ensemble.net:ana-citzman",
+     "reason": "label:not_target",
+     "detail": "Vice President of Hotel Sales"
+    },
+    {
+     "id": "web:ensemble.net:rachel-ferguson",
+     "reason": "label:not_target",
+     "detail": "Vice President, Human Resources, Hotels"
+    },
+    {
+     "id": "web:ensemble.net:olivia-hill",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ensemble.net:alison-deborba",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ensemble.net:carlos-jacinto",
+     "reason": "label:not_target",
+     "detail": "Corporate Director of Information Technology, Hotels"
+    },
+    {
+     "id": "web:ensemble.net:kiana-jackson",
+     "reason": "label:title_noise",
+     "detail": "Human Resources Business Partner \u2013 Hotels"
+    },
+    {
+     "id": "web:ensemble.net:conrad-garner",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:ensemble.net:brian-cohen",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:ensemble.net:mark-seltzer",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:ensemble.net:steve-edwards",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Lifestyle Development"
+    },
+    {
+     "id": "web:ensemble.net:donica-gorra",
+     "reason": "label:not_target",
+     "detail": "Vice President, Finance"
+    },
+    {
+     "id": "web:ensemble.net:sam-pierzina",
+     "reason": "label:not_target",
+     "detail": "Vice President, Investments"
+    },
+    {
+     "id": "web:ensemble.net:michael-ianni",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development and Construction"
+    },
+    {
+     "id": "web:ensemble.net:logan-murphy",
+     "reason": "label:not_target",
+     "detail": "Director \u2013 Investments"
+    },
+    {
+     "id": "web:ensemble.net:autumn-storm",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ensemble.net:rob-gomez",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "web:ensemble.net:peggy-himmelspach",
+     "reason": "label:not_target",
+     "detail": "Development Director"
+    },
+    {
+     "id": "web:ensemble.net:kate-vivaldo",
+     "reason": "label:not_target",
+     "detail": "Director - Property Management"
+    },
+    {
+     "id": "web:ensemble.net:barb-lucas",
+     "reason": "label:not_target",
+     "detail": "Director of Development and Property Accounting"
+    },
+    {
+     "id": "web:ensemble.net:dennis-peglowski",
+     "reason": "label:not_target",
+     "detail": "Corporate Controller"
+    },
+    {
+     "id": "web:ensemble.net:danielle-fuentes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:ensemble.net:stephanie-edmonson",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:ensemble.net:ACwAABBeNv4BfDn-_eny9Z-VerL4e8RXveIIvLw",
+     "reason": "label:company_mismatch",
+     "detail": "Ensemble"
+    },
+    {
+     "id": "li:ensemble.net:ACwAABBeNv4BfDn-_eny9Z-VerL4e8RXveIIvLw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAALaYxABaaeS6Zw14JLRqU70WVDIOBijCuQ",
+     "reason": "label:company_mismatch",
+     "detail": "Ensemble Investments, LLC"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAALaYxABaaeS6Zw14JLRqU70WVDIOBijCuQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAAE158BMPhPR03VjKvP29_wIItmBBMksvk",
+     "reason": "label:company_mismatch",
+     "detail": "Ensemble Investments, LLC"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAAE158BMPhPR03VjKvP29_wIItmBBMksvk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAFtwZUB3u0j1gwgnP1rGm77-58gCRvsLg8",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAG3Rj4B5Go9agpVVtMNb0TLDdoceFqvv5M",
+     "reason": "label:company_mismatch",
+     "detail": "Ensemble Investments, LLC"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAG3Rj4B5Go9agpVVtMNb0TLDdoceFqvv5M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ensemble.net:ACwAACOAmFoBKS9tJKAHZsLCak5_yk0JtSmA-kY",
+     "reason": "label:company_mismatch",
+     "detail": "Ensemble Investments, LLC"
+    },
+    {
+     "id": "li:ensemble.net:ACwAACOAmFoBKS9tJKAHZsLCak5_yk0JtSmA-kY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAX0WcgBou5vqWV6-oaF2heBvloGbOseCS8",
+     "reason": "label:company_mismatch",
+     "detail": "Ensemble Investments, LLC"
+    },
+    {
+     "id": "li:ensemble.net:ACwAAAX0WcgBou5vqWV6-oaF2heBvloGbOseCS8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:ensemble.net:ACwAACpJ2t4B8bQwxCB51Qi3KERg1NOt_ovKpgs",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:ensemble.net:kristi-allen",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:ensemble.net:jacob-owen",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 29.981
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "web:ensemble.net:jason-hammersmith",
+     "reason": "merge:duplicate",
+     "detail": "li:ensemble.net:ACwAAALaYxABaaeS6Zw14JLRqU70WVDIOBijCuQ"
+    },
+    {
+     "id": "web:ensemble.net:jacob-owen",
+     "reason": "merge:duplicate",
+     "detail": "li:ensemble.net:ACwAAAAE158BMPhPR03VjKvP29_wIItmBBMksvk"
+    },
+    {
+     "id": "web:ensemble.net:kristi-allen",
+     "reason": "merge:duplicate",
+     "detail": "li:ensemble.net:ACwAAAFtwZUB3u0j1gwgnP1rGm77-58gCRvsLg8"
+    },
+    {
+     "id": "web:ensemble.net:nelson-way",
+     "reason": "merge:duplicate",
+     "detail": "li:ensemble.net:ACwAAAG3Rj4B5Go9agpVVtMNb0TLDdoceFqvv5M"
+    },
+    {
+     "id": "web:ensemble.net:pam-ryan",
+     "reason": "merge:duplicate",
+     "detail": "li:ensemble.net:ACwAACOAmFoBKS9tJKAHZsLCak5_yk0JtSmA-kY"
+    },
+    {
+     "id": "web:ensemble.net:michael-moskowitz",
+     "reason": "merge:duplicate",
+     "detail": "li:ensemble.net:ACwAAAX0WcgBou5vqWV6-oaF2heBvloGbOseCS8"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1675,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001191,
+  "total_usd": 0.1757,
+  "accounts_searched": 1,
+  "people": 11,
+  "usd_per_account": 0.1757,
+  "usd_per_person": 0.016
+ },
+ "timings": {
+  "total_seconds": 175.289,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.098,
+   "linkedin": 103.76,
+   "website": 41.396,
+   "extract": 0.054,
+   "label": 29.981,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-ensemble-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-ensemble-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1757,
+   "by_kind": {
+    "persona_profile": 0.1675,
+    "exa_company": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 23,
+    "distinct_rows": 23,
+    "batches": 1,
+    "answered": 23,
+    "retried": 0,
+    "usd": 0.00054,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "ensemble.net",
+    "record_id": "f4fedf1c-f365-4778-bb62-2fd8e97e6b9b",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Ensemble Corporate",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/ensemble-real-estate-investments",
+     "linkedin": "https://www.linkedin.com/company/ensembleinvestments",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "attio name shares no word with 'ensemble'; the company page ensemble-real-estate-investments does; repair: exa https://www.linkedin.com/company/ensemble-real-estate-investments -> https://www.linkedin.com/company/ensembleinvestments",
+     "confirmed_by": "linkedin"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 26
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://ensemble.net/team/"
+    ],
+    "people_found": 11,
+    "people_banked": 11,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1,
+     "Head of operations": 5,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 11,
+   "banked": 11,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "linkedin": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "ensemble.net",
+     "old": "https://www.linkedin.com/company/ensemble-real-estate-investments",
+     "new": "https://www.linkedin.com/company/ensembleinvestments",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of leasing": 1,
+   "Head of operations": 5,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 6,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b3-find-ensemble-net-pulls.jsonl",
+   "entries": 2
+  }
+ }
+}

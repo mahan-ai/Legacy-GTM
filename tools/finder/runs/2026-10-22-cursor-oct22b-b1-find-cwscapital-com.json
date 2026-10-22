@@ -1,0 +1,581 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b1-find-cwscapital-com",
+ "label": "cursor-oct22b-b1-find-cwscapital-com",
+ "started": "2026-10-22T12:26:23Z",
+ "ended": "2026-10-22T12:28:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.673
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:cwscapital.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 22.001
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:cwscapital.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 40.233
+  },
+  {
+   "name": "extract",
+   "arrived": 35,
+   "passed": 35,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.158
+  },
+  {
+   "name": "label",
+   "arrived": 58,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:cwscapital.com:ACwAAAFJ72kB-BM6RyGOpXKIO_0Dm5WpgxiDAso",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAPCGOsBqINrK4Yau8ILg6PIVTlrH9HATww",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAACV5msUBu9aiAhdOOZ6yhPKYAuOvII0BS7g",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAJu3N8BwrDMaC7gxltHHy31KS0RX_KxzrA",
+     "reason": "label:not_target",
+     "detail": "Vice President, Human Resources"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAGkZPgBZ5KXEfxlh3cP-9XfbdKibGvD8Ho",
+     "reason": "label:not_target",
+     "detail": "Vice President of Investments"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAB75-LQBp_pytdD0l8ERmChm5OhGNfrz6Zc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAABX2gMBLUFK5X35n8sHm2bdvrpYIyWMUcg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAABLyyIBgUP-0_G4Y_w8D8Bkc43ikOmaSfc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAA6GdmwBTJMB9Tsfdr4Il0PN9dg7XM0XiNQ",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Management"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAAieaIBuh9BhaQO-CxDPPvlrf-U3NXIAGg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAABNHBgwBBb3tDGRmRX4k01ucv_s4qR-T47g",
+     "reason": "label:not_target",
+     "detail": "Operations Analyst"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAF4Be0BJfEeXl_pGiNHi-oiqvn7FeD_a7w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAA0lPHgB6F6k8toCYOyrOv06QhHHcyLeweI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAWtB1gBlfy8winDu0XIMv7_jFEKKbBMTuw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:gary-carmell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:mike-engels",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:mary-ellenbarlow",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:brent-downing",
+     "reason": "label:not_target",
+     "detail": "Vice President, Accounting"
+    },
+    {
+     "id": "web:cwscapital.com:benjamin-fowler",
+     "reason": "label:not_target",
+     "detail": "Vice President, Facilities Management"
+    },
+    {
+     "id": "web:cwscapital.com:david-greene",
+     "reason": "label:not_target",
+     "detail": "Vice President, Director of Technology"
+    },
+    {
+     "id": "web:cwscapital.com:amanda-haussler",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:linda-liles",
+     "reason": "label:not_target",
+     "detail": "Vice President, Human Resources"
+    },
+    {
+     "id": "web:cwscapital.com:tyler-rife",
+     "reason": "label:not_target",
+     "detail": "Vice President, Technology and Revenue Strategies"
+    },
+    {
+     "id": "web:cwscapital.com:marcus-lam",
+     "reason": "label:not_target",
+     "detail": "Vice President, Investments"
+    },
+    {
+     "id": "web:cwscapital.com:sunnie-juarezmills",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:susan-rayshell",
+     "reason": "label:not_target",
+     "detail": "Coordinator, Investor Relations Information Systems"
+    },
+    {
+     "id": "web:cwscapital.com:albert-stein",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:greg-miller",
+     "reason": "label:not_target",
+     "detail": "Vice President, Investments"
+    },
+    {
+     "id": "web:cwscapital.com:curtiss-house",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:ty-goode",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:kaitlyn-dorau",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:witt-featherston",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:amy-malone",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "web:cwscapital.com:ford-meadows",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "web:cwscapital.com:jared-buffington",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:sarah-colandra",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cwscapital.com:christine-donegan",
+     "reason": "label:not_target",
+     "detail": "Director, Development Operations"
+    },
+    {
+     "id": "web:cwscapital.com:jarrett-sullivan",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "web:cwscapital.com:andrew-simmons",
+     "reason": "label:not_target",
+     "detail": "Director, Development"
+    },
+    {
+     "id": "web:cwscapital.com:john-lewis",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cwscapital.com:ACwAAAB2gW8BXn7lcnfgeLG-1DedOMeMW17sHqc",
+     "reason": "label:company_mismatch",
+     "detail": "CWS Capital Partners, LLC"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAB2gW8BXn7lcnfgeLG-1DedOMeMW17sHqc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAMqTi4BP_FXVjHlrlYjEpXHWLhmNutnBwU",
+     "reason": "label:company_mismatch",
+     "detail": "CWS Capital Partners"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAMqTi4BP_FXVjHlrlYjEpXHWLhmNutnBwU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAF4mN1QBqvrQqWK3sKyKKfuJrcRv47KXH2w",
+     "reason": "label:company_mismatch",
+     "detail": "CWS Capital Partners LLC"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAF4mN1QBqvrQqWK3sKyKKfuJrcRv47KXH2w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAGd00ABm-jkIam0RsAO5PcMFN5NSMVD-Dk",
+     "reason": "label:company_mismatch",
+     "detail": "CWS Capital Partners, LLC"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAGd00ABm-jkIam0RsAO5PcMFN5NSMVD-Dk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAABX2gMBLUFK5X35n8sHm2bdvrpYIyWMUcg",
+     "reason": "label:company_mismatch",
+     "detail": "CWS Capital Partners"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAOkVKgBtSyuLzGZssh4N_ZKND3fMk-pfrg",
+     "reason": "label:company_mismatch",
+     "detail": "CWS Capital Partners"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAOkVKgBtSyuLzGZssh4N_ZKND3fMk-pfrg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAChQKpgBfbtt0BjRbB8MnzB4iuajRw1vlPI",
+     "reason": "label:company_mismatch",
+     "detail": "CWS Capital Partners"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAChQKpgBfbtt0BjRbB8MnzB4iuajRw1vlPI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAD2iy_4B701WyYXkGQn9zD34KnY3TdnIZlI",
+     "reason": "label:company_mismatch",
+     "detail": "CWS Capital Partners, LLC"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAD2iy_4B701WyYXkGQn9zD34KnY3TdnIZlI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAg-2WQBo0HgLWUHXrGLasCX3uUxwF5DBYM",
+     "reason": "label:company_mismatch",
+     "detail": "CWS Partners"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAAg-2WQBo0HgLWUHXrGLasCX3uUxwF5DBYM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAC2KT_IBgF8a5gb_rq89niw-p-XbZoJEHn0",
+     "reason": "label:company_mismatch",
+     "detail": "CWS Capital Partners, LLC"
+    },
+    {
+     "id": "li:cwscapital.com:ACwAAC2KT_IBgF8a5gb_rq89niw-p-XbZoJEHn0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:cwscapital.com:steve-sherwood",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:cwscapital.com:joe-krumrey",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:cwscapital.com:mark-ruggles",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 47.226
+  },
+  {
+   "name": "merge",
+   "arrived": 18,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:cwscapital.com:justin-leahy",
+     "reason": "merge:duplicate",
+     "detail": "li:cwscapital.com:ACwAAAB2gW8BXn7lcnfgeLG-1DedOMeMW17sHqc"
+    },
+    {
+     "id": "web:cwscapital.com:brian-rose",
+     "reason": "merge:duplicate",
+     "detail": "li:cwscapital.com:ACwAAAMqTi4BP_FXVjHlrlYjEpXHWLhmNutnBwU"
+    },
+    {
+     "id": "web:cwscapital.com:steve-sherwood",
+     "reason": "merge:duplicate",
+     "detail": "li:cwscapital.com:ACwAAF4mN1QBqvrQqWK3sKyKKfuJrcRv47KXH2w"
+    },
+    {
+     "id": "web:cwscapital.com:mike-brittingham",
+     "reason": "merge:duplicate",
+     "detail": "li:cwscapital.com:ACwAAAOkVKgBtSyuLzGZssh4N_ZKND3fMk-pfrg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cwscapital.com:ACwAAAOkVKgBtSyuLzGZssh4N_ZKND3fMk-pfrg",
+     "reason": "merge:name_variant",
+     "detail": "Mike Brittingham (web:cwscapital.com:mike-brittingham)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0775,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001679,
+  "total_usd": 0.0862,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0862,
+  "usd_per_person": 0.0062
+ },
+ "timings": {
+  "total_seconds": 110.292,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.673,
+   "linkedin": 22.001,
+   "website": 40.233,
+   "extract": 0.158,
+   "label": 47.226,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-cwscapital-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-cwscapital-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0862,
+   "by_kind": {
+    "persona_profile": 0.0775,
+    "exa_company": 0.007,
+    "llm_extract": 0.0009,
+    "llm_persona": 0.0008
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 31,
+    "distinct_rows": 31,
+    "batches": 1,
+    "answered": 31,
+    "retried": 0,
+    "usd": 0.00079,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cwscapital.com",
+    "record_id": "279a2442-4d49-4d72-b470-f5f314505eb1",
+    "identity": {
+     "attio_name": "CWS Capital",
+     "site_name": "CWS Capital",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cws-capital-partners",
+     "linkedin": "https://www.linkedin.com/company/cws-capital-partners",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa has no company page on the domain",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 23
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.cwscapital.com/people/"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of leasing": 1,
+     "Head of operations": 3,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of leasing": 1,
+   "Head of operations": 3,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 5,
+   "website": 5,
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-cwscapital-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

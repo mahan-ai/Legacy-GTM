@@ -1,0 +1,623 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b1-find-thedaviscompanies-com",
+ "label": "cursor-oct22b-b1-find-thedaviscompanies-com",
+ "started": "2026-10-22T12:26:23Z",
+ "ended": "2026-10-22T12:29:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.3
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 71.168
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:thedaviscompanies.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 62.089
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.333
+  },
+  {
+   "name": "label",
+   "arrived": 69,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:thedaviscompanies.com:ACwAABgNPvEBg-mFCh1_5nfUC20Tmyy0Eg6sTjc",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Management"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAF83nYBQWADaR8DQjLWw_ybmvxCcg1UdSs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAfbtdQBblPO1TOlOwFYnn6OESxzJN0ijV8",
+     "reason": "label:not_target",
+     "detail": "Vice President, Debt Capital Markets & Credit Investments"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAABGop1YB940bcBw6zsW738xzvxyH_poufLw",
+     "reason": "label:not_target",
+     "detail": "Vice President, Investments"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAY5iMQBUf20G39IQ_z6MXaXBa4O-VXPds4",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Construction"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAEAHVwB3PrAeKwTjA3dCNtEKuirwcDpams",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Asset Management"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAnLxJkBY7WBGTwQ_T-7PnGja_MudVWffpw",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Development, Co-Lead of Science & Technology Vertical"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAIm5M8Bscmxs8EwZWBJ792RskFbdOudR9c",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Development"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAACJh_IBw9LffYF2MB3au0N4fle3zBAqxSg",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAH3p_kBnn2T4u68ZXYj70_BWVuUtkxQLj8",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Asset Management"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAABXo2vIBLBuEV9BpByR_Vb3SQKz5mWAkWLM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAD4yn8kBjR3GpaQdxxPWMgbkds4y5PYKQx0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAE8jwjcBtw0zCUdyBwHSd0Q7qufc4VB0gYo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAQFzm0BG7M-Y0xReIODPvl7MbaqVucC27Y",
+     "reason": "label:not_target",
+     "detail": "Vice President Asset Management"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAbpNMoBszLyQW7wkiZtwJmFR8gBtzxJ8W4",
+     "reason": "label:not_target",
+     "detail": "Vice President, Investments"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAglr7gBQc6anIFztphd6VfWeIC4FPLhgNE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAExMVMBanmj6r9IGiLf7fUVfOjH2O52ebo",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAABzUI2gB4QzVQNGZz_c2QtEj2mFrfyVybac",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAfiwOQBZrS2rz4tBNvsKOHb4bEJt6lu-Lg",
+     "reason": "label:not_target",
+     "detail": "Vice President - Legal"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAADZwq0ABeM1jgkesmj9Oo3LIEerRSdTDWQQ",
+     "reason": "label:not_target",
+     "detail": "Household Operations Manager"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAI13K4BpYORXPTruOWKx5rf3nmRW2W7Qo8",
+     "reason": "label:title_noise",
+     "detail": "Senior Executive Assistant to Stephen Davis, President and Steve Coyle, IR Team"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAABhCLI8BKRIwvHAmk3ra05RNHOKiVyMcDMA",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President - Investor Relations"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAB1owPcBt0RuMlRDdxBb2ZRpgqy-iB27ywY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAJdxEcBjSEU0HxE9FjeArk4mQQKrtCou64",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAE751oB-61kG28zq8WandULjW0F6D7EJS8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAIxWIsBKKevJxtd_w0e1EZTq8EUDGi7zeA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAEIdJgBWa5mKV4ASBjbFdSc7JdNkNZL-_w",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Legal & Director of Responsible Investing"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAMhpAkBs_mn3jp11j6TV-q7LtySboT6ZOc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAACEQJgBfSCv7k97a8MNYraQDLHHSyR1fgQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAABh6J0UBC22GS38w6hiOsflqnrEcbZqnl9A",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAGFRiQ4B6_9xE5JK1nkltYFWF3uiilwT29U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAnMirEBJW5QcgWV0LWKGvr-Nc7JK_DuMnM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAfOU3cBcMKLyeB0FwMTnN2tZy8biNa4RQw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAW1ZfQBEyv_TVasNDs50znFIYLqvVkIVM4",
+     "reason": "label:not_target",
+     "detail": "Compliance Associate & Legal/Leasing Administrator"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAP1Gd4BP_192DbGEC2WEL2w9_Gm07cERA8",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAANxx3EBbSS6ceKa-ZttK-WAfPR-5fNt7uQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAABX7FxAB100TN1EwZp8MmihAhXoHrNVZ9wI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAABywwO8BTVWh5MIrgDJTC86CRx09m8jvog8",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAABY1bnsBJszgLP0ITld8xpuLjAwuceQ8O7A",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAGNE670B9wD-kdXE8U359_X07ZuE7jmyaSc",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAABEWVOYBLJrXvriXFrt3UYyovOKXtU4Ih8c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAA6Te78BklWPamywYSssCZTWsTh4LIGvtw8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAELznooBIRsH0iaVfNN6fw-a5abdIDLfqks",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAADdfp8UBq6IkfGUwoKT1c3j3qsjXAysf6tE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAEEWbWMBchxPK3bmRjutlZrgpjqPQPyU_gA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thedaviscompanies.com:mark-smith",
+     "reason": "label:not_target",
+     "detail": "Managing Director - Property Management & Operations"
+    },
+    {
+     "id": "web:thedaviscompanies.com:brendan-maher",
+     "reason": "label:not_target",
+     "detail": "Analyst \u2013 Investments"
+    },
+    {
+     "id": "web:thedaviscompanies.com:charlie-daly",
+     "reason": "label:not_target",
+     "detail": "Senior Analyst - Investments"
+    },
+    {
+     "id": "web:thedaviscompanies.com:lauren-levy",
+     "reason": "label:not_target",
+     "detail": "Senior Analyst - Investments"
+    },
+    {
+     "id": "web:thedaviscompanies.com:jake-brassard",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:thedaviscompanies.com:patrick-timperio",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAQc6aMBjnlddRaVsRoDORstofV17T9td2Y",
+     "reason": "label:company_mismatch",
+     "detail": "Davis"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAQc6aMBjnlddRaVsRoDORstofV17T9td2Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAM88asBwkHUJVYqlScmzdf7V9KKQqO2Eh0",
+     "reason": "label:company_mismatch",
+     "detail": "Davis"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAM88asBwkHUJVYqlScmzdf7V9KKQqO2Eh0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAd3H_ABdL8Ym2zD7TcE-jl3CFqcDRHujVs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAB1owPcBt0RuMlRDdxBb2ZRpgqy-iB27ywY",
+     "reason": "label:company_mismatch",
+     "detail": "Davis Corporation"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAJdxEcBjSEU0HxE9FjeArk4mQQKrtCou64",
+     "reason": "label:company_mismatch",
+     "detail": "J. Davis Companies"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAACEQJgBfSCv7k97a8MNYraQDLHHSyR1fgQ",
+     "reason": "label:company_mismatch",
+     "detail": "Davis, Inc."
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAfOU3cBcMKLyeB0FwMTnN2tZy8biNa4RQw",
+     "reason": "label:company_mismatch",
+     "detail": "REX CLUB"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAANxx3EBbSS6ceKa-ZttK-WAfPR-5fNt7uQ",
+     "reason": "label:company_mismatch",
+     "detail": "Davis Inc"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAVWwQYBzhtjAtWH1rYwW_6ZuwLwVQg7dSY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAEjOID8BIbolmk5FUjoZrVrvJXd6yt7QT7M",
+     "reason": "label:company_mismatch",
+     "detail": "Davis"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAEjOID8BIbolmk5FUjoZrVrvJXd6yt7QT7M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAELznooBIRsH0iaVfNN6fw-a5abdIDLfqks",
+     "reason": "label:company_mismatch",
+     "detail": "Davis LLC"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAADdfp8UBq6IkfGUwoKT1c3j3qsjXAysf6tE",
+     "reason": "label:company_mismatch",
+     "detail": "The Davis Way"
+    },
+    {
+     "id": "web:thedaviscompanies.com:cappy-daume",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:thedaviscompanies.com:josh-israel",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:thedaviscompanies.com:rob-kubica",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 37.99
+  },
+  {
+   "name": "merge",
+   "arrived": 18,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:thedaviscompanies.com:josh-israel",
+     "reason": "merge:duplicate",
+     "detail": "li:thedaviscompanies.com:ACwAAAQc6aMBjnlddRaVsRoDORstofV17T9td2Y"
+    },
+    {
+     "id": "web:thedaviscompanies.com:michael-cantalupa",
+     "reason": "merge:duplicate",
+     "detail": "li:thedaviscompanies.com:ACwAADM-Rw0BwzMsTybTE0KJhWqABmFK3U1g_98"
+    },
+    {
+     "id": "web:thedaviscompanies.com:stephen-davis",
+     "reason": "merge:duplicate",
+     "detail": "li:thedaviscompanies.com:ACwAAAM88asBwkHUJVYqlScmzdf7V9KKQqO2Eh0"
+    },
+    {
+     "id": "web:thedaviscompanies.com:cappy-daume",
+     "reason": "merge:duplicate",
+     "detail": "li:thedaviscompanies.com:ACwAAAd3H_ABdL8Ym2zD7TcE-jl3CFqcDRHujVs"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAEjOID8BIbolmk5FUjoZrVrvJXd6yt7QT7M",
+     "reason": "merge:duplicate",
+     "detail": "li:thedaviscompanies.com:ACwAAAAxLpABBQfz4vIBrvMNE-bJHqPgX0Aejro"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:thedaviscompanies.com:ACwAAEjOID8BIbolmk5FUjoZrVrvJXd6yt7QT7M",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:thedaviscompanies.com:ACwAAAAxLpABBQfz4vIBrvMNE-bJHqPgX0Aejro"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAQc6aMBjnlddRaVsRoDORstofV17T9td2Y",
+     "reason": "merge:name_variant",
+     "detail": "Josh Israel (web:thedaviscompanies.com:josh-israel)"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAQc6aMBjnlddRaVsRoDORstofV17T9td2Y",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAQc6aMBjnlddRaVsRoDORstofV17T9td2Y -> https://www.linkedin.com/in/joshua-israel1"
+    },
+    {
+     "id": "li:thedaviscompanies.com:ACwAAAIrICABOOq4ncy-1Q3TOXziaT_4UiTG6QY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAIrICABOOq4ncy-1Q3TOXziaT_4UiTG6QY -> https://www.linkedin.com/in/jon-davis-79422510"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.16,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00137,
+  "total_usd": 0.1614,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.1614,
+  "usd_per_person": 0.0124
+ },
+ "timings": {
+  "total_seconds": 172.881,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.3,
+   "linkedin": 71.168,
+   "website": 62.089,
+   "extract": 0.333,
+   "label": 37.99,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-thedaviscompanies-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-thedaviscompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1614,
+   "by_kind": {
+    "persona_profile": 0.16,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0007
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 30,
+    "distinct_rows": 30,
+    "batches": 1,
+    "answered": 30,
+    "retried": 0,
+    "usd": 0.000718,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "thedaviscompanies.com",
+    "record_id": "bd6cab16-3519-425d-aa18-7f18360f851b",
+    "identity": {
+     "attio_name": "The Davis Companies",
+     "site_name": "The Davis Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-davis-companies_2",
+     "linkedin": "https://www.linkedin.com/company/the-davis-companies_2",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 56
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.thedaviscompanies.com/team/"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 13
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 13
+  },
+  "found_via_counts": {
+   "linkedin": 6,
+   "website": 3,
+   "linkedin, website": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-thedaviscompanies-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,387 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b1-find-marketplacehomes-com",
+ "label": "cursor-oct22b-b1-find-marketplacehomes-com",
+ "started": "2026-10-22T12:26:23Z",
+ "ended": "2026-10-22T12:27:57Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.111
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 28.037
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:marketplacehomes.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 29.371
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.045
+  },
+  {
+   "name": "label",
+   "arrived": 34,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:marketplacehomes.com:ACwAABSQb-0BWHbcQvBGIcaoHhFrtx4aDnhYtvg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAApWPygB5X6Qec09zW2Weu1MErGEPb7edvw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAADPw2qwBe6tK5uhffLvOS-IZA62qLXXLuJY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAAFAF6sBtTzE54tt2lbE0Tl8ita759g0cEQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAADhZfggBhKC-EXX7leNJ_Ivoxgeqea1mVyo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAADQkylABKBJi6zJj5RvHqvmZ_rCpIYGOCHk",
+     "reason": "label:not_target",
+     "detail": "Client services agent, Virtual Assistant - leasing/maintenance"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAEbw8UABBVf8uIY6OY8L0z3f56vMw5l93j8",
+     "reason": "label:board_or_advisor",
+     "detail": "Director of Information Policy and Strategy (Board Member)"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAAw80fsBgzxm5KmwOuUQQpPSi2TBe5l0VoY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAFWrFb0BnAy1cI0mxgcdseI9IVieEIm5XlI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAEeTRVQBnSbGFhDKYvafeNTxEWz-tffhpRY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAAPY82kBdGGJn2xiuElLF4syDOJHFIsUU7k",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAEistT4Bu1x9rrkR-1Fa8CVIkWYlRNf0Q_c",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marketplacehomes.com:daniel-dickson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marketplacehomes.com:meaghan-najarian",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marketplacehomes.com:jon-wilson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:marketplacehomes.com:sam-arzola",
+     "reason": "label:not_target",
+     "detail": "Director of HR"
+    },
+    {
+     "id": "web:marketplacehomes.com:troy-evans",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:marketplacehomes.com:ACwAADDlLNMBiJiZDab5pua6tHQIBn1BtCzxmpE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAAGYEYUBeKfGbFCZCEmiu-zJUCV8V5s0VZM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAADwp6EUB8nrXLAx2j4mF-_2Q5ZI5woBzUBk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAACJRJQB0vbP1yYVKWItG6D8bStDHkMrG_s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAAFDdoYBv8ukKK9hN0DOLSxPbMWEBWqpJiw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAD62wdQBtSt5CHdvQiTYTbdHDfNLD2PU1MI",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAAEiaakBfvY01BJ6poXTqes7Qtai9sSyo0A",
+     "reason": "label:company_mismatch",
+     "detail": "Marketplace Homes Indiana"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAAEiaakBfvY01BJ6poXTqes7Qtai9sSyo0A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 32.859
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:marketplacehomes.com:mike-tamulevich",
+     "reason": "merge:duplicate",
+     "detail": "li:marketplacehomes.com:ACwAAAIJJgYB9WaCpo2W-l_D0VZbncQfJwbTK6I"
+    },
+    {
+     "id": "web:marketplacehomes.com:will-dickson",
+     "reason": "merge:duplicate",
+     "detail": "li:marketplacehomes.com:ACwAAAQsTkYBVUSINk5NXcDFHQ-qoRUyrPT46N0"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:marketplacehomes.com:ACwAAAQsTkYBVUSINk5NXcDFHQ-qoRUyrPT46N0",
+     "reason": "merge:name_variant",
+     "detail": "Will Dickson (web:marketplacehomes.com:will-dickson)"
+    },
+    {
+     "id": "li:marketplacehomes.com:ACwAAAQsTkYBVUSINk5NXcDFHQ-qoRUyrPT46N0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAQsTkYBVUSINk5NXcDFHQ-qoRUyrPT46N0 -> https://www.linkedin.com/in/william-dickson-59a5441b"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 15,
+   "passed": 15,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0825,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001194,
+  "total_usd": 0.0837,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.0837,
+  "usd_per_person": 0.0056
+ },
+ "timings": {
+  "total_seconds": 90.424,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.111,
+   "linkedin": 28.037,
+   "website": 29.371,
+   "extract": 0.045,
+   "label": 32.859,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-marketplacehomes-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-marketplacehomes-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0837,
+   "by_kind": {
+    "persona_profile": 0.0825,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 17,
+    "distinct_rows": 17,
+    "batches": 1,
+    "answered": 17,
+    "retried": 0,
+    "usd": 0.00052,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "marketplacehomes.com",
+    "record_id": "5f78da2c-e782-4154-b28b-d82bf207e4c4",
+    "identity": {
+     "attio_name": "Marketplace Homes",
+     "site_name": "Marketplace Homes",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/marketplacehomes",
+     "linkedin": "https://www.linkedin.com/company/marketplacehomes",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 25
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://marketplacehomes.com/about-us/",
+     "https://marketplacehomes.com/agents/"
+    ],
+    "people_found": 15,
+    "people_banked": 15,
+    "by_persona": {
+     "C-suite": 11,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 15,
+   "banked": 15,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 11,
+   "Head of leasing": 1,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 11,
+   "website": 2,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b1-find-marketplacehomes-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

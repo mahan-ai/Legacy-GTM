@@ -1,0 +1,264 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b4-find-lbcboston-com",
+ "label": "cursor-oct22b-b4-find-lbcboston-com",
+ "started": "2026-10-22T12:31:43Z",
+ "ended": "2026-10-22T12:32:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.891
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.511
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.442
+  },
+  {
+   "name": "extract",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "label",
+   "arrived": 9,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "li:lbcboston.com:ACwAAAbZY2QBGf8W7dFUJxrRhHIInuIynY92eOM",
+     "reason": "label:not_target",
+     "detail": "Director of Operations and HR"
+    },
+    {
+     "id": "li:lbcboston.com:ACwAAC3zBegB8iC9JYK1LEYpxtPAcf4kpAjBPoA",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:lbcboston.com:andrian-shapiro",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:lbcboston.com:alex-matov",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:lbcboston.com:paul-rayev",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 6.446
+  },
+  {
+   "name": "merge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:lbcboston.com:margarita-casto",
+     "reason": "merge:duplicate",
+     "detail": "li:lbcboston.com:ACwAAAQ90CsB5gok7S-U8A8lVqejRM-MT7zLjl4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lbcboston.com:ACwAAAQ90CsB5gok7S-U8A8lVqejRM-MT7zLjl4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAQ90CsB5gok7S-U8A8lVqejRM-MT7zLjl4 -> https://www.linkedin.com/in/mkvacheva"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0004,
+  "total_usd": 0.0329,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0329,
+  "usd_per_person": 0.0055
+ },
+ "timings": {
+  "total_seconds": 57.295,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.891,
+   "linkedin": 15.511,
+   "website": 34.442,
+   "extract": 0.005,
+   "label": 6.446,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-lbcboston-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-lbcboston-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0329,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000115,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lbcboston.com",
+    "record_id": "ce34ecd9-5f83-4129-8611-832bc52b61f8",
+    "identity": {
+     "attio_name": "LBC Boston",
+     "site_name": "LBC Boston",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lbcboston",
+     "linkedin": "https://www.linkedin.com/company/lbcboston",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lbcboston.com/team/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 1,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-lbcboston-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
