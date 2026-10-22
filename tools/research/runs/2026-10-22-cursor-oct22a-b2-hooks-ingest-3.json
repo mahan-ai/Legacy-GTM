@@ -1,0 +1,72 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-22-cursor-oct22a-b2-hooks-ingest-3",
+ "label": "cursor-oct22a-b2-hooks-ingest",
+ "started": "2026-10-22T08:33:47Z",
+ "ended": "2026-10-22T08:33:47Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "judge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "237a07b4-a5de-454e-af55-9ed525976719",
+     "reason": "judge:hold",
+     "detail": "Firm is outside the ICP. The agent page says the managed book is more than 500,000 square feet of commercial product, and the asset management page is retail centers (Starbucks, Five Guys, Dollar Tree, Ace Hardware). Residential services are purchase, sale, and rental brokerage, not long-term residential management. Out - Commercial. He is still Designated Managing Broker and Owner, but the firm should not be emailed."
+    }
+   ],
+   "flags": [
+    {
+     "id": "64fe2c16-7bbb-425f-894a-fb4f64a4ed8e",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "64fe2c16-7bbb-425f-894a-fb4f64a4ed8e",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "ccf75fc3-f40c-47e5-aea1-e2ae673cd08d",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "ccf75fc3-f40c-47e5-aea1-e2ae673cd08d",
+     "reason": "judge:model_reject",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {
+  "exa_searches": 9,
+  "exa_usd": 0.063,
+  "exa_usd_by_person": {
+   "7387ed02-ae00-4cfd-95d9-f70ab73494a1": 0.014,
+   "ccf75fc3-f40c-47e5-aea1-e2ae673cd08d": 0.014,
+   "237a07b4-a5de-454e-af55-9ed525976719": 0.014,
+   "64fe2c16-7bbb-425f-894a-fb4f64a4ed8e": 0.021
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.0158
+ },
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "judge": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "judged": 3,
+   "stopped": 1
+  },
+  "dig_list": []
+ }
+}

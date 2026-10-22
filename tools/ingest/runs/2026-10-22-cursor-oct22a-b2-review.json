@@ -1,0 +1,146 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-22-cursor-oct22a-b2-review",
+ "label": "cursor-oct22a-b2-review",
+ "started": "2026-10-22T08:33:52Z",
+ "ended": "2026-10-22T08:34:05Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 10,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "a81e7d04-ddf4-43e7-a1e9-207a0f5dd097",
+     "reason": "review:no_email",
+     "detail": "a81e7d04-ddf4-43e7-a1e9-207a0f5dd097"
+    },
+    {
+     "id": "6904201c-d5a4-460e-8ce7-cf6a6535ba90",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "237a07b4-a5de-454e-af55-9ed525976719",
+     "reason": "review:missing_variable",
+     "detail": "237a07b4-a5de-454e-af55-9ed525976719 outreach_hook"
+    }
+   ],
+   "flags": [],
+   "seconds": 12.363
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 12.363,
+  "by_stage": {
+   "review": 12.363
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 10,
+   "rendered": 7,
+   "written": 7,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:no_email": 1,
+    "review:not_personalized": 1,
+    "review:missing_variable": 1
+   },
+   "renders": [
+    {
+     "record_id": "19e74e8c-6e69-41ca-ade8-8c890ac1b78b",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "2028 Americus #5",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-24"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 2028 Americus #5\n\nHi Shantay,\n\n2028 Americus #5 has been listed since August, a furnished townhome at $2,200.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 2028 Americus #5\n\nHi Shantay,\n\n2028 Americus #5 has been listed since August, a furnished townhome at $2,200.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "7387ed02-ae00-4cfd-95d9-f70ab73494a1",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi Sam, i was looking for owners stuck in systems they built, and your peter lohmann episode came up, where an employee told you to let go of the vine. Would love to hear whether AI pulls you back in, on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi Sam, i was looking for owners stuck in systems they built, and your peter lohmann episode came up, where an employee told you to let go of the vine. Would love to hear whether AI pulls you back in, on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "ccf75fc3-f40c-47e5-aea1-e2ae673cd08d",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Rachael, i was searching linkedin for property management owners in san diego to learn from, and found you there.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Rachael, i was searching linkedin for property management owners in san diego to learn from, and found you there.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "9336739d-17e7-4651-8142-f23ef18bdb74",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "710 12th St",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-24"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 710 12th St\n\nHi Sam,\n\nThe 3 bed, 2 bath at 710 12th St is $1,350 in Racine.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 710 12th St\n\nHi Sam,\n\nThe 3 bed, 2 bath at 710 12th St is $1,350 in Racine.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "2faefc5e-aa0a-4ed7-b176-53d02ed38d1a",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "48 Gridley St Unit 3",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-24"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 48 Gridley St Unit 3\n\nHi Alejandra,\n\n48 Gridley St Unit 3 is up for rent over in Bristol.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 48 Gridley St Unit 3\n\nHi Alejandra,\n\n48 Gridley St Unit 3 is up for rent over in Bristol.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "26082d34-a6d0-4055-8860-b519098667e3",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "2251 NE 19th Ave, Lot #60",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-24"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 2251 NE 19th Ave, Lot #60\n\nHi Casey,\n\nOver at The Arbors of Ocala, 2251 NE 19th Ave, Lot #60 is a 2-bed mobile home at $1,300 a month.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 2251 NE 19th Ave, Lot #60\n\nHi Casey,\n\nOver at The Arbors of Ocala, 2251 NE 19th Ave, Lot #60 is a 2-bed mobile home at $1,300 a month.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "64fe2c16-7bbb-425f-894a-fb4f64a4ed8e",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Thiago, i was on chatgpt asking how a brokerage becomes a school for its agents, and your post came up, the part where you delegated before people were ready. Building it as a school is the kind of thinking i want in my corner.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Thiago, i was on chatgpt asking how a brokerage becomes a school for its agents, and your post came up, the part where you delegated before people were ready. Building it as a school is the kind of thinking i want in my corner.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}
