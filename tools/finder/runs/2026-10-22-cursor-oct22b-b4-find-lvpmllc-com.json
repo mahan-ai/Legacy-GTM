@@ -1,0 +1,451 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b4-find-lvpmllc-com",
+ "label": "cursor-oct22b-b4-find-lvpmllc-com",
+ "started": "2026-10-22T12:31:45Z",
+ "ended": "2026-10-22T12:33:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.397
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:lvpmllc.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/legacy-varin-property-management)"
+    }
+   ],
+   "seconds": 23.403
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 51.511
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.042
+  },
+  {
+   "name": "label",
+   "arrived": 33,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:lvpmllc.com:ACwAAAQ_kbQB65avi4o79n4NcNP_z6CiBfw1Jg8",
+     "reason": "label:not_target",
+     "detail": "Vice President | Director of Investments "
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAAb2W-MBfQ0K7ycYakS7pYexw9wL5OzKTR4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAF0v7iAB4H5Umx4JPCB6k16X1ZssTrKrzzU",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAAVhae8BAiSwdBtQdgZYCc7CMoROS6sf2PU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting and Administration"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAADvX6pEBS7kSnOabFSSPzkKr20usI7Ci4I8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAGbpxwgBqDmjH0TA9_FC3tCo0qhCXEWggio",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:lvpmllc.com:nick-defrank",
+     "reason": "label:not_target",
+     "detail": "Vice President of Investments"
+    },
+    {
+     "id": "web:lvpmllc.com:tim-burns",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting and Administration"
+    },
+    {
+     "id": "web:lvpmllc.com:michelle-herzberg",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:lvpmllc.com:shelly-alderson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lvpmllc.com:kellee-divine",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and Development"
+    },
+    {
+     "id": "web:lvpmllc.com:sam-moore",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:lvpmllc.com:alison-kelso",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:lvpmllc.com:stephanie-viljevac",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:lvpmllc.com:zach-nankin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lvpmllc.com:lisa-schwartz",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:lvpmllc.com:maile-winograd",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lvpmllc.com:andre-smith",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:lvpmllc.com:shreya-gupta",
+     "reason": "label:title_noise",
+     "detail": "Finance and Administrative Assistant"
+    },
+    {
+     "id": "web:lvpmllc.com:lon-knoedler",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:lvpmllc.com:ACwAAAO3PvoBYniKI8i__WGukGSOLcoJeUCS6ow",
+     "reason": "label:company_mismatch",
+     "detail": "LV Property Management"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAAO3PvoBYniKI8i__WGukGSOLcoJeUCS6ow",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAGgC2BMBoXS2HdjQ97qNIbB2Kq-_GbzZu24",
+     "reason": "label:company_mismatch",
+     "detail": "LV Property Management"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAGgC2BMBoXS2HdjQ97qNIbB2Kq-_GbzZu24",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAGERiLAB97PU2G7lOybSVCayfh4FPUWaCgs",
+     "reason": "label:company_mismatch",
+     "detail": "LV Property Management"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAGERiLAB97PU2G7lOybSVCayfh4FPUWaCgs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAACcO6EYBGH7P-COfw-Irw7iv4-e1_m_267Q",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Varin Property Management"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAACcO6EYBGH7P-COfw-Irw7iv4-e1_m_267Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAA_jOZIBR-6zK_BHrIk5VmrThBuS1X5y0VI",
+     "reason": "label:company_mismatch",
+     "detail": "LV Property Management"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAA_jOZIBR-6zK_BHrIk5VmrThBuS1X5y0VI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAAnR3coBsaLnQID4GAacC-KmjmLhETnHM3I",
+     "reason": "label:company_mismatch",
+     "detail": "LV Property Management"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAAnR3coBsaLnQID4GAacC-KmjmLhETnHM3I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAABhiOiwBc0WOQLZwLR_Q9efEG-Ic7jq5zaQ",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Varin Property Management, LLC"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAABhiOiwBc0WOQLZwLR_Q9efEG-Ic7jq5zaQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAF0v7iAB4H5Umx4JPCB6k16X1ZssTrKrzzU",
+     "reason": "label:company_mismatch",
+     "detail": "Legacy Varin property management "
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAA86LIkBo5daHE3qnkVRphTuajJ4ygQSQKk",
+     "reason": "label:company_mismatch",
+     "detail": "LV Property Management"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAA86LIkBo5daHE3qnkVRphTuajJ4ygQSQKk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAAk_hgkBhyyeKz6EEHIJR9BqbAN6aui3fDQ",
+     "reason": "label:company_mismatch",
+     "detail": "LV Property Management"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAAk_hgkBhyyeKz6EEHIJR9BqbAN6aui3fDQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lvpmllc.com:ACwAAE24j9UBBG3hWx95L1FXgIeBnWrvRmaWl6E",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 22.608
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:lvpmllc.com:jayme-shin",
+     "reason": "merge:duplicate",
+     "detail": "li:lvpmllc.com:ACwAAAO3PvoBYniKI8i__WGukGSOLcoJeUCS6ow"
+    },
+    {
+     "id": "web:lvpmllc.com:robin-nankin",
+     "reason": "merge:duplicate",
+     "detail": "li:lvpmllc.com:ACwAAA86LIkBo5daHE3qnkVRphTuajJ4ygQSQKk"
+    },
+    {
+     "id": "web:lvpmllc.com:david-nankin",
+     "reason": "merge:duplicate",
+     "detail": "li:lvpmllc.com:ACwAAAk_hgkBhyyeKz6EEHIJR9BqbAN6aui3fDQ"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000872,
+  "total_usd": 0.0679,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0679,
+  "usd_per_person": 0.0068
+ },
+ "timings": {
+  "total_seconds": 97.961,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.397,
+   "linkedin": 23.403,
+   "website": 51.511,
+   "extract": 0.042,
+   "label": 22.608,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-lvpmllc-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-lvpmllc-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0679,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "exa_company": 0.007,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 15,
+    "distinct_rows": 15,
+    "batches": 1,
+    "answered": 15,
+    "retried": 0,
+    "usd": 0.000387,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "lvpmllc.com",
+    "record_id": "5a414e08-3eac-4856-b906-bb9f1ed70706",
+    "identity": {
+     "attio_name": "Legacy Varin",
+     "site_name": "Legacy Varin",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/legacy-varin-property-management",
+     "linkedin": "https://www.linkedin.com/company/legacy-varin-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "repair: exa names the page already tried (https://www.linkedin.com/company/legacy-varin-property-management)",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://lvpmllc.com/our-team/"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-lvpmllc-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,451 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b4-find-onpointepm-com",
+ "label": "cursor-oct22b-b4-find-onpointepm-com",
+ "started": "2026-10-22T12:32:47Z",
+ "ended": "2026-10-22T12:34:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.18
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:onpointepm.com:M",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:onpointepm.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "none -> https://www.linkedin.com/company/prudential-polska"
+    }
+   ],
+   "seconds": 39.414
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:onpointepm.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 16.787
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 36,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "li:onpointepm.com:ACwAAAnBofgBuzDS2Fw_Di2heXFyb2SMd8aWXBU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAAA0t9oBZ758Pnfj_z7Pao2DiVWRB9bmLcg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAADqA110BQFVNVmYOflcDFxTLBINlN-xeG78",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAAYjtYAB93_tflkVeYmQqIunayREf0BN-e8",
+     "reason": "label:not_target",
+     "detail": "Finance Director"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAAEnMTMB329SjjebXfryYZLUlkFMx9_OhaA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAB6iSKsB6z6hvBe0Gnv2xLju2BPknksNA0I",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAC3QiAsBQxF-ncj1VACBd634sBO61mTHayU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAF53LfEBBdUgCe14k2nLGxClVi909r9rXdg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAACughTsBTIUBfe9yWGB4sieRUVe4r0SENaU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAACtRRwUBiQAteFeMrjINh5v0bxtrOPr0R2Q",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAEa9rjwB9TRrZHJeHrwboNRVzD9h7-AnByc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAB96VrgBmxayOqIjROqbQDchfzvDKQ6Mn3c",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAABpgeEABmF5l31lseEvTwDKKOiw9Ai7UHf0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAAEULQoBUwKyEy6l-e3bq-EZYTxDgiwkrXs",
+     "reason": "label:board_or_advisor",
+     "detail": "Financial Security Advisor"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAFckQssBdbGXBLp_AThTdDB10FFUPmA5lkA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAACp9YdUB9I1HebVvE7qKhiqILBNYOqjLTTc",
+     "reason": "label:title_noise",
+     "detail": "Office Coordinator/Personal Assistant to CEO"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAACeITLcB8ICymy4QN1fZ_r6sI3OZc1TkSgc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAABxmu0ByjFJq2ZKZ6mzLy3N5g9XPCSARTk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAGF757sBm49hKcpDqCXMPjWbooHCHbbW288",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAABHCPowBBC4-PUbPSiXX8dfTko-gGdXnaLM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAC7JjhMBL8WkQHtuqGwDSUq1ZgSvkw5HLTw",
+     "reason": "label:not_target",
+     "detail": "Agent ubezpieczeniowy"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAFioLmcBYquTOmTbivIVDLgyZvgSNidbjbA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAABwCxbIBECrt86px0OKXoSf81z2CQ_76ZrI",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAEEBjSIBze0UoXhB3cVo50dwt5w-whkhoew",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAAzWvrMBH1B2YcgBumgPt7JLssC3-20Gu-g",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAAXtNtABc_4CzGod02VveahwLTn6tB0bLTQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAADMdrGUBE0NVnweMidN1uiWLBy7C45RbVfk",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAERe5OUBKRU2DZICUG-lHzJ-F91NOQieY_c",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAAB1PusBiDdtKzmqepdjw6CsENDXNqvxzUM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAC2OZ9IBR9JTvJIV3i8ChwnjH8MoPpARBP0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAADcQdZgBkGw_lh5K1Ymy79KGLrKJNt9Jjtw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAAwubUoBPLX-XOxzuZmbKj3eRcGlE8O8j1A",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAAZSzx0B2bAKcQQ83ZXkC7TSBnvVByB2Q5c",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAG00yj8BtrANFcmNXwOFJIrGCoQPMJLplGQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAB6s7PsB3_gg0MF-24oLI1mxIw7-I_oZOrI",
+     "reason": "label:not_target",
+     "detail": "Data Warehouse Engineer"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAABWN9kkBODnQA1j31jPucI6I1zGCCCbshkc",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:onpointepm.com:ACwAAAA0t9oBZ758Pnfj_z7Pao2DiVWRB9bmLcg",
+     "reason": "label:company_mismatch",
+     "detail": "Pru \u2013 Prudential Polska"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAAEnMTMB329SjjebXfryYZLUlkFMx9_OhaA",
+     "reason": "label:company_mismatch",
+     "detail": "Pru \u2013 Prudential Polska"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAB6iSKsB6z6hvBe0Gnv2xLju2BPknksNA0I",
+     "reason": "label:company_mismatch",
+     "detail": "Prudential Polska "
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAF53LfEBBdUgCe14k2nLGxClVi909r9rXdg",
+     "reason": "label:company_mismatch",
+     "detail": "Pru \u2013 Prudential Polska"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAAFckQssBdbGXBLp_AThTdDB10FFUPmA5lkA",
+     "reason": "label:company_mismatch",
+     "detail": "Pru \u2013 Prudential Polska"
+    },
+    {
+     "id": "li:onpointepm.com:ACwAACeITLcB8ICymy4QN1fZ_r6sI3OZc1TkSgc",
+     "reason": "label:company_mismatch",
+     "detail": "Prudential Polska "
+    }
+   ],
+   "seconds": 17.482
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.11,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000504,
+  "total_usd": 0.1175,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.1175,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 74.863,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.18,
+   "linkedin": 39.414,
+   "website": 16.787,
+   "extract": 0.0,
+   "label": 17.482,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-onpointepm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-onpointepm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.1175,
+   "by_kind": {
+    "exa_company": 0.007,
+    "persona_profile": 0.11,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 28,
+    "distinct_rows": 28,
+    "batches": 1,
+    "answered": 28,
+    "retried": 0,
+    "usd": 0.000371,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "onpointepm.com",
+    "record_id": "2f3c4787-8451-4bf3-9914-61a9d8e58686",
+    "identity": {
+     "attio_name": "On Pointe Property Management",
+     "site_name": "Onpointe Property Mamagement",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": "https://www.linkedin.com/company/prudential-polska",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa none -> https://www.linkedin.com/company/prudential-polska",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 36
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 0,
+    "people_banked": 0,
+    "by_persona": {}
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 0,
+   "banked": 0,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "onpointepm.com",
+     "old": null,
+     "new": "https://www.linkedin.com/company/prudential-polska",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-onpointepm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,275 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b4-find-rbrealtygrp-com",
+ "label": "cursor-oct22b-b4-find-rbrealtygrp-com",
+ "started": "2026-10-22T12:32:59Z",
+ "ended": "2026-10-22T12:34:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.529
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:rbrealtygrp.com:M",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 19.864
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 34.893
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:rbrealtygrp.com:ACwAAAKtC_kBzxCjY9Cy2XOlJPi9trg33yUB2ec",
+     "reason": "label:not_target",
+     "detail": "Realtor"
+    },
+    {
+     "id": "li:rbrealtygrp.com:ACwAABTJGUIBnhx5qS0X4dPlR6WTzX-UqAfjE6I",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:rbrealtygrp.com:ACwAAArM4boBeOaYY4WDOlGeuzwLFnt2KGl4Tv4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rbrealtygrp.com:matthew-salzberg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rbrealtygrp.com:noah-wachtenheim",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:rbrealtygrp.com:ACwAACMjre8BtAm2LgtqVAFXb4XV6NLF1yRP5WU",
+     "reason": "label:company_mismatch",
+     "detail": "RB Realty"
+    },
+    {
+     "id": "li:rbrealtygrp.com:ACwAACMjre8BtAm2LgtqVAFXb4XV6NLF1yRP5WU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:rbrealtygrp.com:adam-salzberg",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 26.891
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000811,
+  "total_usd": 0.0378,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0378,
+  "usd_per_person": 0.0076
+ },
+ "timings": {
+  "total_seconds": 84.19,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.529,
+   "linkedin": 19.864,
+   "website": 34.893,
+   "extract": 0.013,
+   "label": 26.891,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-rbrealtygrp-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-rbrealtygrp-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-22",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0378,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "exa_company": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000367,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rbrealtygrp.com",
+    "record_id": "2f6ee0e4-43ee-4628-aa16-0e42f9cd87f8",
+    "identity": {
+     "attio_name": "RB Realty Group",
+     "site_name": "RB REALTY GROUP",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/rb-realty-group",
+     "linkedin": "https://www.linkedin.com/company/rb-realty-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'rbrealtygrp'; the site's og_site_name carries it; repair: exa has no company page on the domain",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.rbrealtygrp.com/about-us/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "website": 4,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-22-cursor-oct22b-b4-find-rbrealtygrp-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
