@@ -1,0 +1,392 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-22-cursor-oct22b-b3-c3-contact",
+ "label": "cursor-oct22b-b3-c3-contact",
+ "started": "2026-10-22T13:21:05Z",
+ "ended": "2026-10-22T13:21:49Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "4888c0a3-753b-40be-a9a1-e9269adba967",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "14f24f6a-622c-4fbc-910b-e9b792015c5f",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "833e389f-4c50-4bcf-8813-12d7bdd0a110",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.875
+  },
+  {
+   "name": "finders",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "4888c0a3-753b-40be-a9a1-e9269adba967",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "14f24f6a-622c-4fbc-910b-e9b792015c5f",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "833e389f-4c50-4bcf-8813-12d7bdd0a110",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 14.18
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "4888c0a3-753b-40be-a9a1-e9269adba967",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "14f24f6a-622c-4fbc-910b-e9b792015c5f",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "833e389f-4c50-4bcf-8813-12d7bdd0a110",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.532
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0061,
+  "by_kind": {
+   "catch_all_probe": 0.0001,
+   "verify": 0.006,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 29.587,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 12.875,
+   "finders": 14.18,
+   "verify": 0.0,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.0,
+   "write": 2.532,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct22b-b3-c3-input.json",
+  "today": "2026-10-22",
+  "rows": [
+   {
+    "record_id": "4888c0a3-753b-40be-a9a1-e9269adba967",
+    "account_id": "5c143734-8da3-4b99-8183-ffab0611e197",
+    "domain": "theprimecompany.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "14f24f6a-622c-4fbc-910b-e9b792015c5f",
+    "account_id": "5c143734-8da3-4b99-8183-ffab0611e197",
+    "domain": "theprimecompany.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "833e389f-4c50-4bcf-8813-12d7bdd0a110",
+    "account_id": "87b62f4d-aeae-416f-9944-8ff62a8c84c8",
+    "domain": "delcodevelopment.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-22"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 3,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "4888c0a3-753b-40be-a9a1-e9269adba967",
+   "14f24f6a-622c-4fbc-910b-e9b792015c5f",
+   "833e389f-4c50-4bcf-8813-12d7bdd0a110"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0061,
+   "by_kind": {
+    "catch_all_probe": 0.0001,
+    "verify": 0.006,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "theprimecompany.com": "No",
+   "delcodevelopment.com": "No"
+  },
+  "catch_all_control": {
+   "theprimecompany.com": {
+    "addresses": [
+     "rbmaaitjlgsc@theprimecompany.com",
+     "rsgminzwqvxk@theprimecompany.com",
+     "slhvhhqerqgt@theprimecompany.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "delcodevelopment.com": {
+    "addresses": [
+     "cmyrksusyqvc@delcodevelopment.com",
+     "inobfggpbqnp@delcodevelopment.com",
+     "fjksvazwhoeo@delcodevelopment.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "theprimecompany.com": "first",
+   "delcodevelopment.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 3
+   },
+   "prospeo": {
+    "400 not_found": 3
+   },
+   "anymailfinder": {
+    "200 not_found": 3
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}
