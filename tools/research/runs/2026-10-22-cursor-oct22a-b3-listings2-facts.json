@@ -1,0 +1,72 @@
+{
+ "run_id": "2026-10-22-cursor-oct22a-b3-listings2",
+ "generated_at": "2026-10-22T08:10:39Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "26b8a31d-b31f-4d52-89a6-ef4965e7c18f",
+   "domain": "foundationgroupre.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow's price history for 745 Summit Ave E APT 204, Seattle, WA 98102 shows the latest Listed for rent on 8/14/2026 at $2,695, then a 10/7/2026 price change to $2,595, which matches the AppFolio rent. 2026-10-22 minus 2026-08-14 is 69 days."
+  },
+  {
+   "scope": "account",
+   "account_id": "26b8a31d-b31f-4d52-89a6-ef4965e7c18f",
+   "domain": "foundationgroupre.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "745 Summit Ave E Apt 204",
+   "source_url": "https://www.zillow.com/homes/745-Summit-Ave-E-204-Seattle,-WA-98102_rb/",
+   "evidence": "On Foundation Group's AppFolio feed today at $2,595 for 745 Summit Ave E unit 204, Seattle, WA 98102, and the Zillow rental description says Property Managed by The Foundation Group LLC. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "26b8a31d-b31f-4d52-89a6-ef4965e7c18f",
+   "domain": "foundationgroupre.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_days",
+   "value": "69",
+   "source_url": "https://www.zillow.com/homes/745-Summit-Ave-E-204-Seattle,-WA-98102_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-08-14"
+  },
+  {
+   "scope": "account",
+   "account_id": "27b054f1-acdb-4ab0-b4d0-36e7645ca318",
+   "domain": "keyrenteratlanta.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Zillow's price history for 12 Crown Dr, Dallas, GA 30132 shows the latest Listed for rent on 9/3/2026 at $2,250, matching the live ShowMeTheRent rent. 2026-10-22 minus 2026-09-03 is 49 days. The other two live listings are older: 1155 United Ave SE was listed for rent 6/2/2026 (142 days) and 1596 Line Circle shows HotPads Listed Apr 13."
+  },
+  {
+   "scope": "account",
+   "account_id": "27b054f1-acdb-4ab0-b4d0-36e7645ca318",
+   "domain": "keyrenteratlanta.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_name",
+   "value": "12 Crown Dr",
+   "source_url": "https://www.zillow.com/homes/12-Crown-Dr-Dallas,-GA-30132_rb/",
+   "evidence": "ShowMeTheRent's Keyrenter Atlanta page (AppFolio) lists 12 Crown Dr at $2,250, and the listing text names Keyrenter Atlanta Property Management, LLC, phone 404-490-1111, and www.KeyrenterAtlanta.com. Zillow's rental description uses the same text and rent. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "27b054f1-acdb-4ab0-b4d0-36e7645ca318",
+   "domain": "keyrenteratlanta.com",
+   "found_at": "2026-10-22",
+   "expires_at": "2026-10-24",
+   "name": "listing_days",
+   "value": "49",
+   "source_url": "https://www.zillow.com/homes/12-Crown-Dr-Dallas,-GA-30132_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-22 minus listed 2026-09-03"
+  }
+ ]
+}
