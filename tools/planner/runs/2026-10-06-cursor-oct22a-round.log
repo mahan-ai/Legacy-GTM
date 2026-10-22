@@ -288,3 +288,62 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-22T07:30:22Z] find done; commit: committed and pushed to main
 
 $ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct22a-find.txt --apply   [2026-10-22T07:30:22Z]
+100 accounts, missing [], people 120, accounts rows 99, team-page facts 2, finder spend $2.33
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    120 rows -> 117 kept, 3 dropped
+           team-page emails: 2 matched of 2 facts (2026-10-22-cursor-oct22a-site-email-facts.json)
+                  3  not_a_person
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  117 rows: resolving row by row (CRM index starts at 200 rows)
+
+2 MATCH    117 people -> 115 matched, 0 new, 2 review
+                  1  matched_linkedin
+
+3 ENRICH   117/117 person rows classified
+                115  lookup table — no model call
+                  2  model tail (qwen/qwen3.7-flash), 2 sent
+
+4 SCREEN   115 eligible, 2 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+                  2  no reachable channel
+
+5 WRITE    companies  0 created, 0 updated, 61 unchanged, 56 rows at a company already saved this run
+           people     114 created, 0 updated, 1 unchanged, 2 skipped (review)
+           team-page emails banked Unknown: 2, skipped {}
+
+6 QUEUE    0 queued, 0 already there, 2 suppressed
+
+7 STAMP    99 accounts, 99 stamped people_found_at = 2026-10-22
+           in the same PUT: 0 company names, 24 company LinkedIn pages (C10), 0 binned (icp_status Unreachable); 0 not written, Attio changed after the finder read it
+             linkedin        20da8ad3-d2b5-4b21-9b9a-bd5036815a6d - -> https://www.linkedin.com/company/pmi-bmore-metro
+             linkedin        22681d96-6c58-40b6-a461-2b77e1f15e50 - -> https://www.linkedin.com/company/slater-realty-investments
+             linkedin        22b89505-e4c3-4260-9ffe-dbb816b5a297 - -> https://www.linkedin.com/company/sre-holdings-llc---corporate
+             linkedin        22ff1130-c427-4673-9304-5d37b6c99d6b - -> https://www.linkedin.com/company/nevada-state-properties
+             linkedin        23403088-45e1-4ec3-a6dc-828029dc3f8f - -> https://www.linkedin.com/company/simply-living-property-management
+             linkedin        23963339-9709-44ef-866e-b5559ae05c34 - -> https://www.linkedin.com/company/dobson-property-management
+             linkedin        24115b25-9ece-4f6f-b426-1b7802165e01 - -> https://www.linkedin.com/company/hpw-property-management
+             linkedin        255f6eca-584d-4a48-be05-52cead88b7c2 - -> https://www.linkedin.com/company/keyrenter-katy
+             linkedin        257317c4-5ce9-42a0-b8d8-48bab728a157 - -> https://www.linkedin.com/company/land-and-shore
+             linkedin        25770833-530f-4140-96c8-16a00a77ed13 https://www.linkedin.com/company/first-in-realty-executives -> https://www.linkedin.com/company/first-in-realty
+             linkedin        25930731-9f74-48b8-86f7-7eefff9246cd - -> https://www.linkedin.com/company/mssr-inc
+             linkedin        25c0fc0c-1fc0-489a-8b27-81c89ce991b5 https://www.linkedin.com/company/hyperion-holdings-inc -> https://www.linkedin.com/company/hyperion-propertymanagement
+             linkedin        25d0df9b-1adc-48d0-81be-390021dd938c - -> https://www.linkedin.com/company/other-street-management
+             linkedin        264c6b60-b4bd-4bab-8c0e-3f7db96ee487 - -> https://www.linkedin.com/company/doc-management
+             linkedin        2738c266-0d85-4e9a-b172-56272acb2c16 - -> https://www.linkedin.com/company/mtl-properties-llc
+             linkedin        27bda637-b497-4680-9aea-ce1beaa6b7d3 - -> https://www.linkedin.com/company/premier-management-group-inc
+             linkedin        27cd36c2-f86e-4824-8975-f1a37123d0d9 - -> https://www.linkedin.com/company/keyrenter-naples-property-management
+             linkedin        27d87c4c-02f7-4db1-9f5c-e0fe64c595f6 - -> https://www.linkedin.com/company/cores-real-estate
+             linkedin        28773a79-cbd7-455e-889b-971615677495 - -> https://www.linkedin.com/company/remax-real-estate-centre-inc
+             linkedin        28df47bc-5422-4353-95b0-d1d77ecfb13b https://www.linkedin.com/company/nayssan-properties-inc. -> https://www.linkedin.com/company/nayssan-properties-inc
+             ... 4 more in the run report
+
+run report: /workspace/tools/ingest/runs/2026-10-22-cursor-oct22a-bank.json
+ledger: balanced — 120 rows in, 0 queued, 122 stopped with a reason
+batch_log: 86 rows (81 batches, 15 days) written to Batches!A1:Y87
+batch_log: Daily: 22 days; totals People contacted 2145, Emails sent 2040, Accounts used 1746, Accounts selected 1636, People found 10375, Contacted at searched accounts 2013, New conversations 10; reached to date 1166, In-ICP 3926, never picked 1913; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M23 + Daily!O1:O2
+[exit 0]
