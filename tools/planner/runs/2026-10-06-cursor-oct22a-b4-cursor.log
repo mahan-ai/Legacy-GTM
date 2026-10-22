@@ -320,3 +320,15 @@ report /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b4-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-22-cursor-oct22a-b4-openers --apply   [2026-10-22T08:24:14Z]
+run 2026-10-22-cursor-oct22a-b4-openers
+  b3b91ad5-b82b-4475-9e52-830b4e28030f  hook_status=draft  outreach_hook='3204 Northwest Greenwood Street in Ankeny has been listed for rent since late August.'
+  c4a74fdc-e268-43f3-9a60-aaaf5608a42f  hook_status=draft  outreach_hook='Rent on 10406 Morning Drop Avenue in Las Vegas is $2,410.'
+  7842727b-e4b7-4870-a4a2-7d6af0af3820  hook_status=draft  outreach_hook='The studio at RBM Westwood Apartments is up for rent.'
+  4a96407b-b41f-44cb-bcb7-70ae1eb86fb8  hook_status=draft  outreach_hook='Studio unit 112 is listed at the studio at RBM Westwood Apartments.'
+  fa2eb896-4178-4609-b4cc-80a1e999d4ac  hook_status=draft  outreach_hook='921 1st Avenue West is up for rent over in Seattle.'
+  dba65956-4236-4878-b167-bc4364ea8b27  hook_status=draft  outreach_hook='Late August is when 921 1st Avenue West was listed for rent in Seattle.'
+stamp  arrived 6  passed 6  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b4-openers-openers-stamp.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-22-cursor-oct22a-b4-hooks --apply   [2026-10-22T08:24:18Z]

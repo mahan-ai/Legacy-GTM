@@ -398,3 +398,7 @@ report /workspace/tools/research/runs/2026-10-22-cursor-oct22a-b1-openers-opener
 [exit 0]
 
 $ /usr/bin/python3 -u -m tools.research stamp --run 2026-10-22-cursor-oct22a-b1-hooks --apply   [2026-10-22T08:24:13Z]
+stamp  arrived 8  passed 8  stopped 0  BALANCED
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.ingest.review render tools/planner/runs/2026-10-06-cursor-oct22a-b1-final-routing.json --label cursor-oct22a-b1-review --apply   [2026-10-22T08:24:19Z]
