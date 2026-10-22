@@ -302,7 +302,7 @@
    "facts": true,
    "fell_back": 0,
    "no_row_fits": 0,
-   "facts_pending": 1,
+   "facts_pending": 0,
    "landed": [
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
@@ -741,7 +741,10 @@
    "company_domain": "pmibmoremetro.com",
    "job_title": "Owner",
    "head_row": 2,
-   "vars": {},
+   "vars": {
+    "listing_name": "37 S Ellwood Ave"
+   },
+   "vars_expire": "2026-10-24",
    "use_cases": [
     "slow-listing"
    ],
@@ -1230,11 +1233,12 @@
  "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
  "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
  "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
- "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct22a-b1-final-contact.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct22a-b1-final2-contact.json",
  "facts_paths": [
   "/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b1-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-22-cursor-oct22a-b1-listings2-facts.json",
   "tools/finder/runs/2026-10-22-cursor-oct22a-b1-presence-presence-facts.json"
  ],
- "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct22a-b1-final-facts-needed.json",
- "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct22a-b1-final-presence-needed.json"
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct22a-b1-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct22a-b1-final2-presence-needed.json"
 }
