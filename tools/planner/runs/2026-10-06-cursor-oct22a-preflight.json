@@ -1,0 +1,69 @@
+{
+ "at": "2026-10-22T07:15:41Z",
+ "plan_today": "2026-10-22",
+ "linkedin": true,
+ "demand": {
+  "plan_today": "2026-10-22",
+  "tab": "Oct 2026",
+  "no_day_column": false,
+  "missing": [],
+  "planned": {
+   "Email": {
+    "Podcast": 70,
+    "Mentorship": 62,
+    "Sales": 210,
+    "Content": 46
+   },
+   "LinkedIn": {
+    "Podcast LinkedIn": 4,
+    "Mentorship LinkedIn": 4,
+    "Sales LinkedIn": 4
+   }
+  }
+ },
+ "linkedin_engine": {
+  "campaigns": 17,
+  "live": 10,
+  "seats_sending": [
+   "filip-main",
+   "luka-main",
+   "mahan-main"
+  ],
+  "blocked": [],
+  "dry_run": "not readable from the facade",
+  "problems": []
+ },
+ "vendor_health": {
+  "as_of": "2026-10-22 07:15 UTC",
+  "flags": [
+   "Findymail: 514 refusals in the last 7d (402 refused \u00d7514)",
+   "InboxKit: balance 1 credits is under the 429 floor (auto top-up off)"
+  ],
+  "table": [
+   "```",
+   "                                       \u2014 last 24h \u2014                  |              \u2014 last 7 days \u2014              ",
+   "Vendor                    calls  finds  refus errors       $  |  calls  finds  refus errors       $  balance",
+   "Findymail                   190    100      0      0    1.66  |    704    100    514      0    1.66  8,722 credits",
+   "Prospeo                      94      5      0      0    0.08  |   1201    246      0      0    4.08  1,676 credits (STARTER)",
+   "Anymailfinder                92     17      0      0    0.34  |   1004    255      0      0    5.10  19,635 credits",
+   "Icypeas                       0      0      0      0    0.00  |    189     18      0      0    0.34  no free balance read wired",
+   "Enrow                         0      0      0      0    0.00  |    189     17      0      0    0.29  900 credits",
+   "vulnv (Apify verifier)      135    123      0      0    1.35  |    938    851      0      0    9.68  \u2013",
+   "Apify (LinkedIn pulls)      203    310      0      0    5.02  |    683   4280      0      0   30.13  $104.72",
+   "Exa                          80      \u2013      0      0    2.58  |    506      \u2013      0      0    6.93  no balance API",
+   "OpenRouter                    \u2013      \u2013      0      0    0.11  |      \u2013      \u2013      0      0    0.45  $3.65",
+   "InboxKit (mailboxes)                                          |                                      1 credits, auto top-up off",
+   "```"
+  ],
+  "notes": []
+ },
+ "spend_guard": {
+  "ok": true,
+  "apify_left_usd": 104.72,
+  "findymail_has_capacity": true,
+  "refuse": [],
+  "warn": []
+ },
+ "bad": [],
+ "ready": true
+}
