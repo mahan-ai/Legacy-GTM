@@ -150,3 +150,20 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-22T07:58:14Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct22a-b3-c2-input.json --label cursor-oct22a-b3-c2 --cap-usd 0.20 --apply   [2026-10-22T07:58:14Z]
+pick  arrived 2  passed 2  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 2  passed 0  stopped 2  BALANCED
+finders  arrived 2  passed 1  stopped 1  BALANCED
+verify  arrived 1  passed 1  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 2  passed 1  stopped 1  BALANCED
+write  arrived 2  passed 2  stopped 0  BALANCED
+queue  arrived 1  passed 1  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (2)  d6ad7034-32a6-43a6-9402-024faaddbf3f, c4afa0bb-fe80-4c69-ae82-89e7b5613ffb
+-- finders stopped, by reason --
+  finder:not_found  (1)  d6ad7034-32a6-43a6-9402-024faaddbf3f
+-- outcome stopped, by reason --
+  contact:not_found  (1)  d6ad7034-32a6-43a6-9402-024faaddbf3f
+[exit 0]
