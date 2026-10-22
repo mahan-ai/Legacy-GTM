@@ -1,0 +1,115 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "b91fe047-20b2-4a84-b24d-563ca5dac8ac",
+      "domain": "capodagli.com",
+      "name": "Capodagli Property Company",
+      "listing_model": "apartment-community",
+      "live_listings": 300,
+      "feed_url": "https://meridiapm.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 209 at 1 West Dickerson Street",
+        "address_full": "1 West Dickerson Street, Unit 209, Dover, NJ 07801",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://meridiapm.appfolio.com/listings",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "capodagli.com links meridiapm.appfolio.com (Meridia Living, Capodagli's leasing arm). That feed shows Unit 209, 2 bd/1 ba, $2,475, available now."
+      },
+      "evidence": "On 2026-10-22 meridiapm.appfolio.com/listings showed 300 residential unit listings, including 1 West Dickerson Street, Unit 209, Dover, NJ 07801, available now at $2,475. Capodagli markets these as Meridia apartment communities, so this is named without a per-unit days figure.",
+      "unknowns": "Zillow listed-for-rent dates were not pulled for individual units on this 300-listing feed."
+    },
+    {
+      "account_id": "dbb26987-c287-48c2-971c-e7f3f8cee818",
+      "domain": "idmcompanies.com",
+      "name": "IDM Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 18,
+      "feed_url": "https://www.aceroliving.com/phoenix/acero-at-algodon-center/conventional/",
+      "category": "no_days",
+      "listing": {
+        "name": "the Cambridge 1-bed at Acero at Algodon Center",
+        "address_full": "3223 N Algodon Way, Phoenix, AZ 85037",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.aceroliving.com/phoenix/acero-at-algodon-center/conventional/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Acero is IDM Companies' apartment brand. idmcompanies.com/residential-property/acero-algodon-center/ lists the same community at 3223 N Algodon Way, phone (623) 471-9449, and says IDM staff manages the property."
+      },
+      "evidence": "The Acero at Algodon Center floor-plan page shows the Cambridge 1-bed/1-bath (768 sq ft, about $1,400–$1,751) with 6 available, plus Cobalt with 5 available and another plan with 7 available. No per-unit listed date is published.",
+      "unknowns": "18 is the available count visible on this one community page, not a company-wide unit census. Other IDM communities were not inventoried."
+    },
+    {
+      "account_id": "2c92532c-c954-43fe-ba24-fd8032ef324d",
+      "domain": "rpmsugarland.com",
+      "name": "Real Property Management Sugarland",
+      "listing_model": "per-address",
+      "live_listings": 8,
+      "feed_url": "https://www.rpmsugarland.com/houses-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "5730 Slate Valley Ct",
+        "address_full": "5730 Slate Valley Ct, Missouri City, TX 77459",
+        "days": 65,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-18",
+        "source_url": "https://www.zillow.com/homes/5730-Slate-Valley-Ct-Missouri-City,-TX-77459_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "rpmsugarland.com/houses-rent embeds rpmtx060.appfolio.com. That feed lists 5730 Slate Valley Ct at $2,350, available now, and the listing detail names Real Property Management Sugarland at (832) 333-9923. Zillow's latest Listed for rent is $2,350 on 2026-08-18."
+      },
+      "evidence": "Zillow price history for 5730 Slate Valley Ct, Missouri City, TX 77459 shows the latest Listed for rent on 2026-08-18 at $2,350, which is 65 days before 2026-10-22, and the same rent is on the firm's AppFolio feed today. 4410 Heatherwilde St's latest Listed for rent is 2026-08-12 (71 days) and was not used.",
+      "unknowns": "8131 Vacek Meadows Loop, 6330 Highland Bend Drive, and 5016 Higgins St #B had no rental Listed-for-rent row (Zillow showed a for-sale page or no price history). 18607 Pelham Grove Lane matches the feed at $3,500; HotPads says Listed Jun 17 with no year. 4810 Wilmington St #A was listed for rent 2026-07-06 (108 days) and 2299 Lone Star Dr #334 on 2026-06-10 (134 days)."
+    },
+    {
+      "account_id": "2cd56b65-66df-440d-a3e9-cbf0a6ffb750",
+      "domain": "homerentalsdepot.com",
+      "name": "Home Rentals Depot",
+      "listing_model": "per-address",
+      "live_listings": 13,
+      "feed_url": "https://www.homerentalsdepot.com/st-cloud-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "1309 Pine Island Drive N",
+        "address_full": "1309 Pine Island Drive N, St. Cloud, FL 34771",
+        "days": 43,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-09",
+        "source_url": "https://www.zillow.com/homes/1309-Pine-Island-Drive-N-St-Cloud,-FL-34771_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The St. Cloud homes-for-rent page, fed by hrd.rentvine.com, lists 1309 Pine Island Drive N., St. Cloud, 34771 at $1,550, available immediately. Zillow shows the same address in Saint Cloud, FL 34771, for rent at $1,550."
+      },
+      "evidence": "Zillow's latest Listed for rent row for 1309 Pine Island Dr N is 2026-09-09 at $1,550, 43 days before 2026-10-22. Older feed homes such as 2099 Tay Wes Dr (listed 2026-04-30) and 6168 Deepwater Dr (listed 2026-08-06, 77 days) are 70+ days and were not used.",
+      "unknowns": "5035 Down Court is on the feed at $3,500 and Zumper names Home Rentals Depot, but that page has no days-on-market figure and the Zillow URL resolved to a for-sale listing. 6160 Deepwater Drive Lot 7 and 1389 Shipwreck Lane had no rental price history on Zillow."
+    },
+    {
+      "account_id": "2d2bea84-82e5-4efe-a2f6-5fe88f58e915",
+      "domain": "aldenbrownco.com",
+      "name": "Alden Brown & Company, LLC",
+      "listing_model": "per-address",
+      "live_listings": 23,
+      "feed_url": "https://aldenbrown.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "940 E. 8th Avenue #14",
+        "address_full": "940 E. 8th Avenue #14, Denver, CO 80218",
+        "days": 50,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/940-E-8th-Avenue-14-Denver,-CO-80218_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "aldenbrown.appfolio.com/listings, linked from aldenbrownco.com, shows 940 E. 8th Avenue, 14, Denver, CO 80218 at $1,650, available now. Prior Zillow rental events on other Alden Brown units are sourced to Alden Brown & Company."
+      },
+      "evidence": "Zillow's latest Listed for rent for 940 E 8th Ave #14, Denver, CO 80218 is 2026-09-02 at $1,650, 50 days before 2026-10-22, matching the AppFolio rent. Two other available units, 930 Sherman Street #3 and 1085 Sherman St #207, share that same listed date; 945 Ogden Street #202 was listed 2026-07-24 (90 days) and was not used.",
+      "unknowns": "Nine units with future available dates (10/23/26 through 11/13/26) were not opened on Zillow."
+    }
+  ]
+}
