@@ -391,3 +391,30 @@ accounts by size: 11-50 8, 51-250 12
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-22T13:31:37Z]
+[commit: committed and pushed to main]   [2026-10-22T13:31:37Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-22-cursor-oct22b-b3-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct22b-b3-final-plan.json --label cursor-oct22b-b3-openers   [2026-10-22T13:31:37Z]
+run 2026-10-22-cursor-oct22b-b3-openers
+/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b3-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b3-openers/prompts/openers-02.md
+openers  arrived 37  passed 20  stopped 17  BALANCED
+-- openers stopped, by reason --
+  openers:held  (11)  2e8a539e-9240-446a-bb88-369fd0c00add, 35675c0b-1136-4ee4-b80a-57c09841dff2, ec086310-ed8b-4c42-af2c-fbe82a92a22d, cbba18c5-1269-4f5e-89aa-764234180a71, 06da5ed3-a6bb-4879-adc3-ac77878d0a49
+  openers:not_sales  (6)  e163b215-0055-47c3-addc-e3ea7446c7f8, 1165a601-4d65-49b6-a503-d75825bf615a, 39576d1c-1a42-4703-b1aa-9d822de1436b, 1667a877-225b-4c5e-8555-adc386a45473, 73728bd9-8703-4a01-a9af-c10711205ea7
+report /workspace/tools/research/runs/2026-10-22-cursor-oct22b-b3-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct22b-b3-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct22b-b3-final-research-emailable.json   [2026-10-22T13:31:37Z]
+hookable: 11 of 11 -> tools/planner/runs/2026-10-06-cursor-oct22b-b3-final-research-emailable.json Email 11
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct22b-b3-final-research-emailable.json --label cursor-oct22b-b3-hooks --max-searches 600 --batch-size 5   [2026-10-22T13:31:37Z]
+/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b3-hooks/prompts/identify-01.md
+/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b3-hooks/prompts/identify-02.md
+/workspace/tools/research/runs/2026-10-22-cursor-oct22b-b3-hooks/prompts/identify-03.md
+intake  arrived 11  passed 11  stopped 0  BALANCED
+discover  arrived 11  passed 11  stopped 0  BALANCED
+exa: $0.17 total, $0.015/person (target $0.20), not adapted
+[exit 0]
