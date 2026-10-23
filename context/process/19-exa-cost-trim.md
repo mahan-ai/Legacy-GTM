@@ -62,8 +62,17 @@ If a bar fails, flip that WP's switch and record it here.
 | 2 Logging (job, failures, per-round file committed) | done | on |
 | 3 Within-round cache | done | on (`EXA_CACHE=0` / `--no-cache` off) |
 | 4 Caps + "Already searched" | done, both batch paths (Cursor agent files; Claude Code v5 judge line; shared identify/listings prompts) | on |
-| 5 Repair: own site, 1 result | built and tested offline | **off**: Exa was out of credits on 10-23, so the one live call ([[falsify-contract-by-hand-first]]) is still to do. Then flip `exa_repair.own_domain_only` |
-| 6 Repair skips | done | both on |
+| 5 Repair: own site, 1 result | built, **rejected by the live check** | **off, stays off** |
+| 6a Skip when the homepage has no company link | built, **rejected by the live check** | **off, stays off** (was on in `603048f8` for ~1 h; no round ran in between) |
+| 6b Skip when the website gave people | done | on, tested by the next round |
+
+**Live check (2026-10-23, after Luka's top-up).** Eight accounts the repair had fixed in rounds since 10-21 (hnnatlanta, mpmsd, repassproperties, primeramanagement, westpointproperty, torreypinespm, fresnomanagementcompany, gpkassociates), plus 4 where it had found nothing:
+- Old search (`category: company`, 3 results): **8 of 8** right LinkedIn pages, $0.007 each.
+- `includeDomains` + 1 result: **0 of 8**, also $0.007 each. One result costs the same as three, so there was no saving either.
+- All 8 homepages were readable and carried **no** LinkedIn company link, so WP6a would have killed every successful repair. Exa's company entries carry the link; the firm's own pages don't.
+- The 4 "found nothing" accounts found nothing either way.
+- Lesson: the audit inferred both from logs. One live call disproved them ([[falsify-contract-by-hand-first]]).
+- Expected saving drops to about **$3–4.5 a week** (WP1–4 and 6b).
 
 - Tests: every finder, research and batch-cursor suite passes. One planner test (`test_channels`, LinkedIn copy sections) fails on `origin/main` too, so it's unrelated.
 - The first round after this push is the readout above. Its report shows subagent Exa split by job (`listings $x / n; identify …`).
