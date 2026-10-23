@@ -297,6 +297,16 @@ DEFAULT: dict = {
         'exa_num_results': 3,
         'exa_max_chars': 15000,
     },
+    # The LinkedIn repair's Exa search (identity.repair_linkedin; 2026-10-23
+    # cost trim, context/process/19-exa-cost-trim.md). Each switch off =
+    # the behaviour before. own_domain_only: search the firm's own site, 1
+    # result (the code only ever read own-domain results); off until one
+    # live call confirms Exa's answer (falsify by hand first; Exa was out of
+    # credits on 2026-10-23). The two skips:
+    # no Exa when the homepage was read and carries no company link, and no
+    # repair at all when the website already gave people for the account.
+    'exa_repair': {'own_domain_only': False, 'skip_without_homepage_link': True,
+                   'skip_when_site_found_people': True},
     'persona_model': {'batch': 40},
     # The identity command's ICP pre-check (2026-10-08): one cheap-model
     # call an account, capped per run; `llm_icp` above is the gate's

@@ -338,19 +338,27 @@ def _needs_repair(status: dict[str, str], records: list[SourceRecord] = (),
 def _repair_step(stage, searched: list[Account], identities: dict[str, Identity],
                  homes: dict[str, tuple[Page, int]], pull_status: dict, *, clients: dict,
                  config: dict, budget: Budget,
-                 records: list[SourceRecord] = ()) -> list[SourceRecord]:
+                 records: list[SourceRecord] = (),
+                 site_people: dict[str, int] | None = None) -> list[SourceRecord]:
     """Repair on empty (C9): at most one repair per account per run, in the
     main thread, in input order. The homepage link first (free), else one
     Exa company search ($0.007, gated: no room in the budget = no search).
     A different page found -> the pulls run once more on it, ledgered
     `pull:<domain>:<key>:r`, and their status replaces the first set's for
     the result stage. Flags sit on the account's first pull row. Returns
-    the second set's records."""
+    the second set's records.
+    `site_people` (domain -> website records), when given, skips the repair
+    for an account whose own website already gave people
+    (`exa_repair.skip_when_site_found_people`, 2026-10-23)."""
     keys = _pull_keys(clients, config)
     repaired: list[Account] = []
     for account in searched:
         if not _needs_repair(pull_status.get(account.domain, {}),
                              [r for r in records if r.account.domain == account.domain], keys):
+            continue
+        if site_people and site_people.get(account.domain):
+            stage.flag(pulls_mod.pull_row_id(account, keys[0]), 'linkedin:repair_skipped',
+                       detail=f'website gave {site_people[account.domain]} people')
             continue
         before = identities[account.domain]
         key = clients.get('exa_key')
@@ -764,14 +772,22 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         li, pull_status = _people_source(
             searched, ledger.stage('linkedin'), clients=c, config=cfg, budget=budget,
             stats=c.get('treg_stats'))
-        li += _repair_step(ledger.stage('linkedin'), searched, identities, homes, pull_status,
-                           clients=c, config=cfg, budget=budget, records=li)
+        site_first = (cfg.get('exa_repair') or {}).get('skip_when_site_found_people')
+        if not site_first:
+            li += _repair_step(ledger.stage('linkedin'), searched, identities, homes, pull_status,
+                               clients=c, config=cfg, budget=budget, records=li)
         web, site_status = teampage_mod.read_team_pages(
             searched, ledger.stage('website'), ledger.stage('extract'),
             fetch=c['fetch'], exa_transport=c['exa_transport'], model=model, config=cfg,
             budget=budget, exa_key=c.get('exa_key'), use_model=use_model, homes=homes,
             exa_names={d: i.site_name for d, i in identities.items()
                        if i.name_action == 'write' and i.site_name})
+        if site_first:
+            # 2026-10-23 (context/process/19-exa-cost-trim.md): team pages run
+            # first, so the repair skips accounts the website already covered.
+            li += _repair_step(ledger.stage('linkedin'), searched, identities, homes, pull_status,
+                               clients=c, config=cfg, budget=budget, records=li,
+                               site_people=collections.Counter(r.account.domain for r in web))
         labelled = persona_mod.label_records(
             li + web, ledger.stage('label'), model=model, budget=budget, config=cfg,
             model_stats=model_stats,

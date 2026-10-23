@@ -107,6 +107,22 @@ def _fixture_clients(**overrides) -> dict:
 PULL_KEYS = LEGACY_KEYS
 KEYS = active_keys(load_config())       # what `find` runs today: ('M',)
 
+# 2026-10-23 Exa cost trim (context/process/19-exa-cost-trim.md): the tests
+# written before it pin the repair's old behaviour (every `exa_repair` switch
+# off); test_exa_repair_* turn each one on.
+LEGACY_REPAIR = {'own_domain_only': False, 'skip_without_homepage_link': False,
+                 'skip_when_site_found_people': False}
+_real_find_load = find_mod.load_config
+
+
+def _legacy_repair_load(*args, **kwargs):
+    cfg = _real_find_load(*args, **kwargs)
+    cfg['exa_repair'] = dict(LEGACY_REPAIR)
+    return cfg
+
+
+find_mod.load_config = _legacy_repair_load
+
 
 @contextlib.contextmanager
 def _active(keys):
@@ -1301,6 +1317,33 @@ def _stranger(first: str, title: str, company: str = 'Vision Realty Kauai') -> d
                                   'companyLinkedinUrl': 'https://www.linkedin.com/company/vision-realty'}]}
 
 
+def test_exa_repair_skip_when_site_found_people() -> None:
+    """2026-10-23 (context/process/19-exa-cost-trim.md): with
+    `exa_repair.skip_when_site_found_people`, team pages run before the
+    repair, and an account whose website already gave people is not
+    repaired (flag linkedin:repair_skipped); an account the website didn't
+    cover still is."""
+    real = find_mod.load_config
+
+    def patched(*args, **kwargs):
+        cfg = real(*args, **kwargs)
+        cfg['exa_repair'] = dict(LEGACY_REPAIR, skip_when_site_found_people=True)
+        return cfg
+
+    find_mod.load_config = patched
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            code, report, _ = _batch(tmp, label='repair-skip', clients=_fixture_clients())
+    finally:
+        find_mod.load_config = real
+    check('repair-skip: balanced exit 0', (code, report.get('balanced')), (0, True))
+    flags = _flags(report, 'linkedin')
+    check('repair-skip: beta (website gave people) skipped',
+          (f'pull:beta-homes.com:{KEYS[0]}', 'linkedin:repair_skipped') in flags, True)
+    check('repair-skip: delta (no website people) still repairs',
+          (f'pull:delta-realty.com:{KEYS[0]}', 'linkedin:repair_none') in flags, True)
+
+
 def test_wrong_company_page_repairs() -> None:
     """Bug 21: delta's company page is the wrong firm's (elpasotxrentalmanager
     pointed at ep-vision-realty: 11 rows label:different_company, 0 people,
@@ -1972,7 +2015,7 @@ TESTS = (
     test_unanswered_label_flags_account, test_one_source_failing_keeps_the_people,
     test_every_source_failing_drops_the_account, test_budget_stop_is_not_searched,
     test_answers_of_nobody_still_count_as_searched, test_unreadable_site_is_not_searched,
-    test_wrong_company_page_repairs, test_site_builder_account_is_stamped,
+    test_exa_repair_skip_when_site_found_people, test_wrong_company_page_repairs, test_site_builder_account_is_stamped,
     test_bank_cap_big_account, test_bank_cap_account_cap_takes_turns, test_bank_cap_limits,
     test_bank_cap_fixture_batch, test_default_banks_everyone, test_merged_pull_labels_as_before,
     test_pull_cache_write_and_hit, test_pull_cache_what_is_never_cached,

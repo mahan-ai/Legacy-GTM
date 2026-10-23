@@ -743,13 +743,26 @@ def repair_linkedin(account: Account, identity: Identity, home: Page | None, *,
     gates the budget (api_key None = no Exa) and charges the usd. The key
     never reaches a detail."""
     tried = identity.linkedin
-    links = company_links(_home_html(home))
+    rcfg = config.get('exa_repair') or {}
+    html = _home_html(home)
+    links = company_links(html)
     if len(links) == 1 and not same_page(links[0], tried):
         return _found(identity, links[0], 'homepage'), 0.0
+    if rcfg.get('skip_without_homepage_link') and html and not links:
+        # 2026-10-23: 79% of repair searches found nothing new; a homepage
+        # that was read and links no company page rarely has one elsewhere.
+        return replace(identity, detail=_join(identity.detail,
+                                              'repair: homepage read, no company link (Exa skipped)')), 0.0
     if not api_key:
         return replace(identity, detail=_join(identity.detail, 'repair: no Exa key or budget')), 0.0
-    body = {'query': account.domain, 'category': 'company', 'numResults': EXA_COMPANY_RESULTS,
-            'contents': {'text': {'maxCharacters': EXA_COMPANY_CHARS}}}
+    if rcfg.get('own_domain_only'):
+        # Only a result on the account's own domain is ever read
+        # (exa_company_linkedin), so ask for just that, once.
+        body = {'query': account.domain, 'includeDomains': [account.domain], 'numResults': 1,
+                'contents': {'text': {'maxCharacters': EXA_COMPANY_CHARS}}}
+    else:
+        body = {'query': account.domain, 'category': 'company', 'numResults': EXA_COMPANY_RESULTS,
+                'contents': {'text': {'maxCharacters': EXA_COMPANY_CHARS}}}
     response = transport(EXA_ENDPOINT, {'x-api-key': api_key}, body)
     if response.status != 200 or not isinstance(response.body, dict):
         return replace(identity, detail=_join(identity.detail,
