@@ -281,3 +281,56 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-23T13:09:40Z] find done; commit: committed and pushed to main
 
 $ /usr/bin/python3 -u context/process/workflows/batch/bank.py tools/planner/runs/2026-10-06-cursor-oct23a-find.txt --apply   [2026-10-23T13:09:40Z]
+100 accounts, missing [], people 732, accounts rows 100, team-page facts 15, finder spend $4.73
+source mapping : finder  (header coverage 61%)
+
+1 CLEAN    732 rows -> 727 kept, 5 dropped
+           team-page emails: 15 matched of 15 facts (2026-10-23-cursor-oct23a-site-email-facts.json)
+                  5  not_a_person
+
+==============================================================
+APPLY — writing to Attio
+==============================================================
+  [preload] indexing companies
+  [preload] indexing people
+  [preload] indexed 30515 domains, 43188 emails, 41490 linkedin urls
+  ...resolved 250/727
+  ...resolved 500/727
+
+2 MATCH    727 people -> 716 matched, 0 new, 11 review
+                 56  matched_linkedin
+
+3 ENRICH   727/727 person rows classified
+                614  lookup table — no model call
+                113  model tail (qwen/qwen3.7-flash), 113 sent
+
+4 SCREEN   712 eligible, 15 suppressed
+             (no campaign-state feed — an Active enrollment with no
+              contact in 3d is treated as dead, not blocking)
+                  7  no reachable channel
+                  2  next_eligible 2027-01-20
+                  2  enrollment contacted 1d ago
+                  2  next_eligible 2027-01-18
+                  2  enrollment contacted 3d ago
+                  2  next_eligible 2027-01-17
+
+5 WRITE    companies  0 created, 0 updated, 100 unchanged, 627 rows at a company already saved this run
+           people     660 created, 26 updated, 30 unchanged, 11 skipped (review)
+           blank fields that would be filled:
+                 26  persona
+                 26  bench
+           team-page emails banked Unknown: 15, skipped {}
+
+6 QUEUE    0 queued, 2 already there, 15 suppressed
+
+7 STAMP    100 accounts, 100 stamped people_found_at = 2026-10-23
+           in the same PUT: 0 company names, 3 company LinkedIn pages (C10), 0 binned (icp_status Unreachable); 0 not written, Attio changed after the finder read it
+             linkedin        05a8aa81-462d-4f29-91ad-c16d3e9c6d33 https://www.linkedin.com/company/stylespm -> https://www.linkedin.com/company/styles-property-management-llc
+             linkedin        3232036b-95d5-4731-85dc-715782f7ada0 https://www.linkedin.com/company/wsh-management -> https://www.linkedin.com/company/wshmanagement
+             linkedin        0e9a15e4-6e12-406b-a7f1-e5cc2d32cc29 https://www.linkedin.com/company/farnsworthaz -> https://www.linkedin.com/company/farnsworth-realty-
+
+run report: /workspace/tools/ingest/runs/2026-10-23-cursor-oct23a-bank.json
+ledger: balanced — 732 rows in, 0 queued, 743 stopped with a reason
+batch_log: 94 rows (89 batches, 15 days) written to Batches!A1:Y95
+batch_log: Daily: 23 days; totals People contacted 2330, Emails sent 2217, Accounts used 1946, Accounts selected 1836, People found 11303, Contacted at searched accounts 2198, New conversations 13; reached to date 1277, In-ICP 4742, never picked 2566; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M24 + Daily!O1:O2
+[exit 0]
