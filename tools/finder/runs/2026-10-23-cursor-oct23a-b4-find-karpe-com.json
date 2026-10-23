@@ -1,0 +1,314 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b4-find-karpe-com",
+ "label": "cursor-oct23a-b4-find-karpe-com",
+ "started": "2026-10-23T13:06:49Z",
+ "ended": "2026-10-23T13:08:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.92
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.944
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 45.927
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.066
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:karpe.com:ACwAAAR5WeMBcYPA9Uyb5xweqkxu-NowQm1x67A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:karpe.com:ACwAAAfHk00BGnZ353gIWd6HCGFff-BzOWJLzIo",
+     "reason": "label:not_target",
+     "detail": "Sales Manager"
+    },
+    {
+     "id": "web:karpe.com:scott-berry",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:karpe.com:stephen-hale",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:karpe.com:liz-rodrigeuz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:karpe.com:susan-garcia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:karpe.com:anita-calvillo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:karpe.com:ashley-bernard",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:karpe.com:jeff-page",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:karpe.com:karina-cortez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:karpe.com:suzy-eves",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:karpe.com:natalia-meza",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    },
+    {
+     "id": "web:karpe.com:nicole-mcnabb",
+     "reason": "label:not_target",
+     "detail": "Property Management Assistant"
+    },
+    {
+     "id": "web:karpe.com:stephanie-salazar",
+     "reason": "label:not_target",
+     "detail": "Property Management Assistant"
+    },
+    {
+     "id": "web:karpe.com:monica-reclusado",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:karpe.com:haide-sotelo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:karpe.com:vanessa-marmolejo",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 17.594
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:karpe.com:tom-teagarden",
+     "reason": "merge:duplicate",
+     "detail": "li:karpe.com:ACwAABghSAEBl8oAxsgbT-AYCLOpym7xHVox708"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001008,
+  "total_usd": 0.031,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.031,
+  "usd_per_person": 0.0155
+ },
+ "timings": {
+  "total_seconds": 78.451,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.92,
+   "linkedin": 12.944,
+   "website": 45.927,
+   "extract": 0.066,
+   "label": 17.594,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-karpe-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-karpe-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.031,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000298,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "karpe.com",
+    "record_id": "08a58553-461e-45e1-a39a-edbe0fa7c22c",
+    "identity": {
+     "attio_name": "Karpe Real Estate Center",
+     "site_name": "KARPE",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/karpe-real-estate-center",
+     "linkedin": "https://www.linkedin.com/company/karpe-real-estate-center",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.karpe.com/about-us/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-karpe-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

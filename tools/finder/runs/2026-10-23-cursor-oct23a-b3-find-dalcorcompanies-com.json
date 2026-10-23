@@ -1,0 +1,299 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-dalcorcompanies-com",
+ "label": "cursor-oct23a-b3-find-dalcorcompanies-com",
+ "started": "2026-10-23T13:05:44Z",
+ "ended": "2026-10-23T13:06:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.136
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:dalcorcompanies.com:M",
+     "reason": "linkedin:repair_skipped",
+     "detail": "website gave 7 people"
+    }
+   ],
+   "seconds": 40.784
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 27.753
+  },
+  {
+   "name": "extract",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.012
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:dalcorcompanies.com:ACwAACK9lGsBS-YYYtATcidPRzX5z4JBdrGECIg",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "web:dalcorcompanies.com:lee-annrodgers",
+     "reason": "label:not_target",
+     "detail": "Vice President and Compliance Manager"
+    },
+    {
+     "id": "web:dalcorcompanies.com:dan-yeager",
+     "reason": "label:not_target",
+     "detail": "Vice President, Director of Construction"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dalcorcompanies.com:ACwAAAOWnmcB2lxAmLQxC-K3hyuEW7wokYOLwpQ",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:dalcorcompanies.com:ACwAAAJbCtQBV6IhH0lPAEvS_EMEoyaPkPbWpA8",
+     "reason": "label:company_mismatch",
+     "detail": "Dalcor Companies"
+    },
+    {
+     "id": "li:dalcorcompanies.com:ACwAAAJbCtQBV6IhH0lPAEvS_EMEoyaPkPbWpA8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dalcorcompanies.com:ACwAAAcRzq4Bue9R-6LiKwB8QUIZPs5_BECJ740",
+     "reason": "label:company_mismatch",
+     "detail": "Dalcor Companies LLC."
+    },
+    {
+     "id": "li:dalcorcompanies.com:ACwAAAcRzq4Bue9R-6LiKwB8QUIZPs5_BECJ740",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:dalcorcompanies.com:randy-plitt",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 7.822
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:dalcorcompanies.com:randy-plitt",
+     "reason": "merge:duplicate",
+     "detail": "li:dalcorcompanies.com:ACwAAAOWnmcB2lxAmLQxC-K3hyuEW7wokYOLwpQ"
+    },
+    {
+     "id": "web:dalcorcompanies.com:dale-dodson",
+     "reason": "merge:duplicate",
+     "detail": "li:dalcorcompanies.com:ACwAAAJbCtQBV6IhH0lPAEvS_EMEoyaPkPbWpA8"
+    },
+    {
+     "id": "web:dalcorcompanies.com:michael-weideman",
+     "reason": "merge:duplicate",
+     "detail": "li:dalcorcompanies.com:ACwAAAcRzq4Bue9R-6LiKwB8QUIZPs5_BECJ740"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:dalcorcompanies.com:ACwAAAcRzq4Bue9R-6LiKwB8QUIZPs5_BECJ740",
+     "reason": "merge:name_variant",
+     "detail": "Michael Weideman (web:dalcorcompanies.com:michael-weideman)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.03,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000535,
+  "total_usd": 0.0305,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0305,
+  "usd_per_person": 0.0061
+ },
+ "timings": {
+  "total_seconds": 76.507,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.136,
+   "linkedin": 40.784,
+   "website": 27.753,
+   "extract": 0.012,
+   "label": 7.822,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-dalcorcompanies-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-dalcorcompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0305,
+   "by_kind": {
+    "persona_profile": 0.03,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000129,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "dalcorcompanies.com",
+    "record_id": "0690065f-c153-4906-8b5b-9ba368e614af",
+    "identity": {
+     "attio_name": "Dalcor Management",
+     "site_name": "Dalcor Companies",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/dalcor-companies-llc",
+     "linkedin": "https://www.linkedin.com/company/dalcor-companies-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://dalcorcompanies.com/team/"
+    ],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-dalcorcompanies-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,350 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-questar-net",
+ "label": "cursor-oct23a-b3-find-questar-net",
+ "started": "2026-10-23T13:05:43Z",
+ "ended": "2026-10-23T13:07:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.179
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.504
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:questar.net",
+     "reason": "website:redirected",
+     "detail": "questarproperties.com"
+    }
+   ],
+   "seconds": 62.543
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.045
+  },
+  {
+   "name": "label",
+   "arrived": 29,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:questar.net:ACwAAAwgG3MB3vtCi73qi-VnM7BV9vczS9XbcgE",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:questar.net:ACwAAABHzGUBpHry8d7PVc5RSCdz0y5Gzsr5Idg",
+     "reason": "label:not_target",
+     "detail": "Vice President, Controller"
+    },
+    {
+     "id": "li:questar.net:ACwAAA1kMlIBv0I2THNXL04A6YI9QU4a8F7LWbA",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development & Acquisitions"
+    },
+    {
+     "id": "web:questar.net:ruthie-schuchalter",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "web:questar.net:frank-maccherone",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Development and Construction"
+    },
+    {
+     "id": "web:questar.net:john-droppa",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Construction"
+    },
+    {
+     "id": "web:questar.net:donald-richards",
+     "reason": "label:not_target",
+     "detail": "Vice President, Development and Construction"
+    },
+    {
+     "id": "web:questar.net:abdo-roffe",
+     "reason": "label:not_target",
+     "detail": "Vice President, Acquisitions and Development"
+    },
+    {
+     "id": "web:questar.net:tony-perichino",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management"
+    },
+    {
+     "id": "web:questar.net:christian-fohouo",
+     "reason": "label:not_target",
+     "detail": "Vice President, Controller"
+    },
+    {
+     "id": "web:questar.net:michele-graham",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:questar.net:diane-vankleeck",
+     "reason": "label:board_or_advisor",
+     "detail": "Senior Advisor"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:questar.net:ACwAABn6jFsBIN6ld_wZwEFCxhf0UhuSqL6aGEs",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:questar.net:ACwAAAG85RoB-CT71grdZR_QyQJrRm-bIX0brDc",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:questar.net:ACwAAA5FI6EBvH10r3tMUGI-A0TRUdq6iZJCVoI",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:questar.net:ACwAAAxgxLkBpO9Aqlm8c6m5Y6svaTKC1iwZG70",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:questar.net:ACwAAGCTpt8BTRO6WhNqfFDttyZ2YOJZ7hnYgQM",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:questar.net:zachary-gorn",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:questar.net:brian-strott",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 22.39
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "web:questar.net:patrick-welteroth",
+     "reason": "merge:duplicate",
+     "detail": "li:questar.net:ACwAAAMMMYMBU5ZIXNLZ5aM_yFuLjh7CbAv1KCE"
+    },
+    {
+     "id": "web:questar.net:zachary-gorn",
+     "reason": "merge:duplicate",
+     "detail": "li:questar.net:ACwAAA5FI6EBvH10r3tMUGI-A0TRUdq6iZJCVoI"
+    },
+    {
+     "id": "web:questar.net:brian-strott",
+     "reason": "merge:duplicate",
+     "detail": "li:questar.net:ACwAAAxgxLkBpO9Aqlm8c6m5Y6svaTKC1iwZG70"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:questar.net:ACwAAA5FI6EBvH10r3tMUGI-A0TRUdq6iZJCVoI",
+     "reason": "merge:name_variant",
+     "detail": "Zachary Gorn (web:questar.net:zachary-gorn)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000885,
+  "total_usd": 0.0609,
+  "accounts_searched": 1,
+  "people": 14,
+  "usd_per_account": 0.0609,
+  "usd_per_person": 0.0044
+ },
+ "timings": {
+  "total_seconds": 100.662,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.179,
+   "linkedin": 15.504,
+   "website": 62.543,
+   "extract": 0.045,
+   "label": 22.39,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-questar-net-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-questar-net-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0609,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000325,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "questar.net",
+    "record_id": "0587e6b8-9be9-4ed6-8e30-a19e4cc862de",
+    "identity": {
+     "attio_name": "Questar Properties",
+     "site_name": "Questar Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/questar-properties",
+     "linkedin": "https://www.linkedin.com/company/questar-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.questarproperties.com/about/team/"
+    ],
+    "people_found": 14,
+    "people_banked": 14,
+    "by_persona": {
+     "C-suite": 7,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 14,
+   "banked": 14,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 7,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin, website": 3,
+   "linkedin": 10
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-questar-net-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

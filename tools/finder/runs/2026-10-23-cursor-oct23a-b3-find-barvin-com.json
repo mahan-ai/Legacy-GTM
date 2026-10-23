@@ -1,0 +1,380 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-barvin-com",
+ "label": "cursor-oct23a-b3-find-barvin-com",
+ "started": "2026-10-23T13:04:14Z",
+ "ended": "2026-10-23T13:05:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.209
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.263
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:barvin.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:barvin.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 38.63
+  },
+  {
+   "name": "extract",
+   "arrived": 24,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "xr:barvin.com:11",
+     "reason": "extract:duplicate",
+     "detail": "ERIC BARVIN / Founder, Chairman, and CEO"
+    },
+    {
+     "id": "xr:barvin.com:12",
+     "reason": "extract:duplicate",
+     "detail": "JARVAN SHEN / Chief Investment Officer (CIO)"
+    },
+    {
+     "id": "xr:barvin.com:13",
+     "reason": "extract:duplicate",
+     "detail": "BRYAN GEORGE / Chief Operating Officer (COO)"
+    },
+    {
+     "id": "xr:barvin.com:14",
+     "reason": "extract:duplicate",
+     "detail": "MARK FORAKER / Senior Vice President - Operations"
+    },
+    {
+     "id": "xr:barvin.com:16",
+     "reason": "extract:duplicate",
+     "detail": "KATE KELM / Senior Vice President -Asset Management"
+    },
+    {
+     "id": "xr:barvin.com:17",
+     "reason": "extract:duplicate",
+     "detail": "MATT KOLENC / Controller"
+    },
+    {
+     "id": "xr:barvin.com:18",
+     "reason": "extract:duplicate",
+     "detail": "DIANA BANDA / Senior Property Accountant"
+    },
+    {
+     "id": "xr:barvin.com:20",
+     "reason": "extract:duplicate",
+     "detail": "CHRIS HA / Director - Acquisitions"
+    },
+    {
+     "id": "xr:barvin.com:21",
+     "reason": "extract:duplicate",
+     "detail": "KIM WATTS / Interior Coordinator"
+    },
+    {
+     "id": "xr:barvin.com:22",
+     "reason": "extract:duplicate",
+     "detail": "JAMIE GOSLIN / Due Diligence and Retail Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.011
+  },
+  {
+   "name": "label",
+   "arrived": 24,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:barvin.com:ACwAAEP5c8gBY2xgrcGq8CJZKf4_diTE2fm6Gkw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:barvin.com:ACwAAAKNJWYBZByCloKxskV6FkGD2SFf3OCeTmU",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Asset Management"
+    },
+    {
+     "id": "web:barvin.com:kate-kelm",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Asset Management"
+    },
+    {
+     "id": "web:barvin.com:matt-kolenc",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:barvin.com:ralph-armintor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:barvin.com:diana-banda",
+     "reason": "label:not_target",
+     "detail": "Manager | Accounting"
+    },
+    {
+     "id": "web:barvin.com:jamie-goslin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:barvin.com:kim-watts",
+     "reason": "label:not_target",
+     "detail": "Coordinator | Interior"
+    },
+    {
+     "id": "web:barvin.com:chris-ha",
+     "reason": "label:not_target",
+     "detail": "Director | Acquisitions"
+    },
+    {
+     "id": "web:barvin.com:seth-borland",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President -Acquisitions"
+    },
+    {
+     "id": "web:barvin.com:mark-cochran",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:barvin.com:sydney-wright",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:barvin.com:ACwAACQX-lEBzXdyJMv1txiVoEe5O9Az_7ykE3M",
+     "reason": "label:company_mismatch",
+     "detail": "Barvin Property Management"
+    },
+    {
+     "id": "li:barvin.com:ACwAACQX-lEBzXdyJMv1txiVoEe5O9Az_7ykE3M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.941
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:barvin.com:eric-barvin",
+     "reason": "merge:duplicate",
+     "detail": "li:barvin.com:ACwAAACeo3ABi-fZaIXJUmo-ElyL5OpHfwdeGHg"
+    },
+    {
+     "id": "li:barvin.com:ACwAAD4qhncBSDflLtbIOHWHnbONNkl1T3oxB48",
+     "reason": "merge:duplicate",
+     "detail": "li:barvin.com:ACwAAA1AjUwBZtd3gLOKUpqp7ANACGzYL7U2mjs"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:barvin.com:ACwAAD4qhncBSDflLtbIOHWHnbONNkl1T3oxB48",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:barvin.com:ACwAAA1AjUwBZtd3gLOKUpqp7ANACGzYL7U2mjs"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.045,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000917,
+  "total_usd": 0.0529,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0529,
+  "usd_per_person": 0.0053
+ },
+ "timings": {
+  "total_seconds": 88.055,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.209,
+   "linkedin": 33.263,
+   "website": 38.63,
+   "extract": 0.011,
+   "label": 15.941,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-barvin-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-barvin-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0529,
+   "by_kind": {
+    "persona_profile": 0.045,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000287,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "barvin.com",
+    "record_id": "1b791047-0790-4c82-bc91-c8e78c5cb46c",
+    "identity": {
+     "attio_name": "Barvin",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-barvin-group-llc",
+     "linkedin": "https://www.linkedin.com/company/the-barvin-group-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://invest.barvin.com/about",
+     "https://www.barvin.com/management-team"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 2,
+     "Leasing agent": 5
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 2,
+   "Leasing agent": 5
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 3,
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-barvin-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

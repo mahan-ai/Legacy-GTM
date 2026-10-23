@@ -1,0 +1,385 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-phillipsmanagement-com",
+ "label": "cursor-oct23a-b3-find-phillipsmanagement-com",
+ "started": "2026-10-23T13:04:30Z",
+ "ended": "2026-10-23T13:06:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.497
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.082
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:phillipsmanagement.com",
+     "reason": "website:fetch_errors",
+     "detail": "4"
+    },
+    {
+     "id": "site:phillipsmanagement.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 48.267
+  },
+  {
+   "name": "extract",
+   "arrived": 14,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "xr:phillipsmanagement.com:12",
+     "reason": "extract:title_not_near_name",
+     "detail": "Nikki Hodges / Property Manager"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.037
+  },
+  {
+   "name": "label",
+   "arrived": 31,
+   "passed": 16,
+   "stopped": [
+    {
+     "id": "li:phillipsmanagement.com:ACwAAAqCsxgBIPWI-noo4HkmtGgD6AbUwI9Gn4w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:phillipsmanagement.com:ACwAAAHwNw0BvItcUaTIvRL8HDEyoYWaKrcxKJs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:phillipsmanagement.com:ACwAAD2xmGIBJMwo0TPjDfY2dWXtN5zRC8QaSd0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:phillipsmanagement.com:ACwAAAIYPzwBl0Q0GYrG9GM87C2kje24J_gnP3Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:phillipsmanagement.com:ACwAAAGgWtEBhmQUqQS11Ro3OWeJqCA4whNIRyI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:phillipsmanagement.com:ACwAABN6is0BvuLilfSPj9NTh2XJQAt419A3EHw",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:phillipsmanagement.com:elizabeth-annerichardson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:phillipsmanagement.com:ashley-vetter",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing and Training"
+    },
+    {
+     "id": "web:phillipsmanagement.com:robin-hester",
+     "reason": "label:not_target",
+     "detail": "Director of Asset Management"
+    },
+    {
+     "id": "web:phillipsmanagement.com:kyle-pletcher",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:phillipsmanagement.com:jeff-reep",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:phillipsmanagement.com:trish-pullin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:phillipsmanagement.com:chris-tester",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:phillipsmanagement.com:andrew-bergeron",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:phillipsmanagement.com:raymond-ward",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:phillipsmanagement.com:ACwAAAb48toBkD2dTGrnSnwt_fv_3HBpkb7cirg",
+     "reason": "label:company_mismatch",
+     "detail": "PHILLIPS GROUP MANAGEMENT LLC"
+    },
+    {
+     "id": "li:phillipsmanagement.com:ACwAAAb48toBkD2dTGrnSnwt_fv_3HBpkb7cirg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:phillipsmanagement.com:ACwAAC85JowB6b2n-A2FOtp0dUBq-PoZO0ig_zM",
+     "reason": "label:company_mismatch",
+     "detail": "PHILLIPS PROPERTIES GROUP,LLC"
+    },
+    {
+     "id": "li:phillipsmanagement.com:ACwAAC85JowB6b2n-A2FOtp0dUBq-PoZO0ig_zM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:phillipsmanagement.com:ACwAAD2xmGIBJMwo0TPjDfY2dWXtN5zRC8QaSd0",
+     "reason": "label:company_mismatch",
+     "detail": "Blue Bear Mining"
+    },
+    {
+     "id": "li:phillipsmanagement.com:ACwAAAc5ohQBn-HRYgVDQ1iu9RyjsDAdLgyQuIk",
+     "reason": "label:company_mismatch",
+     "detail": "Brittany Downs Apartments"
+    },
+    {
+     "id": "li:phillipsmanagement.com:ACwAAAc5ohQBn-HRYgVDQ1iu9RyjsDAdLgyQuIk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:phillipsmanagement.com:ACwAAAJvx5MBQAQEmR_MdvkqWTu6sJyvlDffKHc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 30.356
+  },
+  {
+   "name": "merge",
+   "arrived": 16,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "web:phillipsmanagement.com:todd-topolka",
+     "reason": "merge:duplicate",
+     "detail": "li:phillipsmanagement.com:ACwAAASW_FUBFH0paXp6__3n4Ucy3E-TLC1uWrI"
+    },
+    {
+     "id": "web:phillipsmanagement.com:vicki-price",
+     "reason": "merge:duplicate",
+     "detail": "li:phillipsmanagement.com:ACwAAASH9ToBV_gIfWu0oxiVaIrjYr9zZ0RoY8Y"
+    },
+    {
+     "id": "web:phillipsmanagement.com:kevin-phillips",
+     "reason": "merge:duplicate",
+     "detail": "li:phillipsmanagement.com:ACwAAAJvx5MBQAQEmR_MdvkqWTu6sJyvlDffKHc"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:phillipsmanagement.com:ACwAAAJvx5MBQAQEmR_MdvkqWTu6sJyvlDffKHc",
+     "reason": "merge:name_variant",
+     "detail": "Kevin Phillips (web:phillipsmanagement.com:kevin-phillips)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.065,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001234,
+  "total_usd": 0.0732,
+  "accounts_searched": 1,
+  "people": 13,
+  "usd_per_account": 0.0732,
+  "usd_per_person": 0.0056
+ },
+ "timings": {
+  "total_seconds": 97.24,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.497,
+   "linkedin": 18.082,
+   "website": 48.267,
+   "extract": 0.037,
+   "label": 30.356,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-phillipsmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-phillipsmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0732,
+   "by_kind": {
+    "persona_profile": 0.065,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000484,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "phillipsmanagement.com",
+    "record_id": "23d0581e-71bf-4e60-b0c1-f572be3a2fdd",
+    "identity": {
+     "attio_name": "Phillips Management Group",
+     "site_name": "Phillips Management Group",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/phillipsmanagementgroup",
+     "linkedin": "https://www.linkedin.com/company/phillipsmanagementgroup",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 18
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.phillipsmanagement.com/about/our-team",
+     "https://www.phillipsmanagement.com/content/2023/05/lyceum-graduates"
+    ],
+    "people_found": 13,
+    "people_banked": 13,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of operations": 1,
+     "Leasing agent": 7
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 13,
+   "banked": 13,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of operations": 1,
+   "Leasing agent": 7
+  },
+  "found_via_counts": {
+   "linkedin": 9,
+   "website": 1,
+   "linkedin, website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-phillipsmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

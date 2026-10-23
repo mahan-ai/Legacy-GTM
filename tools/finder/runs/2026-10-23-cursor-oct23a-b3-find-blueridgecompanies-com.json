@@ -1,0 +1,318 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-blueridgecompanies-com",
+ "label": "cursor-oct23a-b3-find-blueridgecompanies-com",
+ "started": "2026-10-23T13:04:41Z",
+ "ended": "2026-10-23T13:06:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.148
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 45.723
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:blueridgecompanies.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.105
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 30,
+   "passed": 25,
+   "stopped": [
+    {
+     "id": "li:blueridgecompanies.com:ACwAAAV3wZUBw2cPijyT-lyr_IxHyc6kksknVdc",
+     "reason": "label:not_target",
+     "detail": "Vice President of Human Resources"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAAAE70bYBiAQfrnHlzAooGshY8SvRe5YJYB0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAAAFWTR8Bzj6USvEs9X8LmEDH1NG1z9r37eE",
+     "reason": "label:title_noise",
+     "detail": "Development Partner"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAAArUvAoBD1fpmBv-b9XeAuwsz11LBIaun1s",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAAGLWZWsBf6TLNKUXM6eRojWO7PHtfhG-8Dk",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:blueridgecompanies.com:ACwAAAE70bYBiAQfrnHlzAooGshY8SvRe5YJYB0",
+     "reason": "label:company_mismatch",
+     "detail": "Blue Ridge Compliance LLC"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAAAIZySYBQILnwMlVo3-nhzN5GK4ufqFS0G8",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAAEhOmGgBRhiQ6qPhYnPLyBye1fWIgOM_SkQ",
+     "reason": "label:company_mismatch",
+     "detail": "Blue Ridge"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAAEhOmGgBRhiQ6qPhYnPLyBye1fWIgOM_SkQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAADv29KIBhhQnzZLq9XKAt_Nv41IJMbPYCNs",
+     "reason": "label:company_mismatch",
+     "detail": "Blue Ridge"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAADv29KIBhhQnzZLq9XKAt_Nv41IJMbPYCNs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAAEiKp_UBYJUE0DHCNfgQ38qrH8ma6nMsXOY",
+     "reason": "label:company_mismatch",
+     "detail": "Blue Ridge Community"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAAEiKp_UBYJUE0DHCNfgQ38qrH8ma6nMsXOY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAAEBVkjQBvgktQp_rLhjnLmnFb86XjdpcWUA",
+     "reason": "label:company_mismatch",
+     "detail": "Blue Ridge Companies (we are not a solar company)"
+    },
+    {
+     "id": "li:blueridgecompanies.com:ACwAAEBVkjQBvgktQp_rLhjnLmnFb86XjdpcWUA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 23.994
+  },
+  {
+   "name": "merge",
+   "arrived": 25,
+   "passed": 24,
+   "stopped": [
+    {
+     "id": "li:blueridgecompanies.com:ACwAAFe43GoB3Lsj1pbfjKPgQCOF_c5QWq50ark",
+     "reason": "merge:duplicate",
+     "detail": "li:blueridgecompanies.com:ACwAACowvsEBKitD5yQObCdKgjsIBtvPkRjmf9c"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:blueridgecompanies.com:ACwAAFe43GoB3Lsj1pbfjKPgQCOF_c5QWq50ark",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:blueridgecompanies.com:ACwAACowvsEBKitD5yQObCdKgjsIBtvPkRjmf9c"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 24,
+   "passed": 24,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.095,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000586,
+  "total_usd": 0.0956,
+  "accounts_searched": 1,
+  "people": 24,
+  "usd_per_account": 0.0956,
+  "usd_per_person": 0.004
+ },
+ "timings": {
+  "total_seconds": 88.971,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.148,
+   "linkedin": 45.723,
+   "website": 19.105,
+   "extract": 0.0,
+   "label": 23.994,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-blueridgecompanies-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-blueridgecompanies-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0956,
+   "by_kind": {
+    "persona_profile": 0.095,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000454,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "blueridgecompanies.com",
+    "record_id": "29d179aa-5d63-4a18-8749-342da894901a",
+    "identity": {
+     "attio_name": "Blue Ridge Companies",
+     "site_name": "Blue Ridge Companies",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/blue-ridge-companies",
+     "linkedin": "https://www.linkedin.com/company/blue-ridge-companies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 30
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 24,
+    "people_banked": 24,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing agent": 19
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 24,
+   "banked": 24,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing agent": 19
+  },
+  "found_via_counts": {
+   "linkedin": 24
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-blueridgecompanies-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

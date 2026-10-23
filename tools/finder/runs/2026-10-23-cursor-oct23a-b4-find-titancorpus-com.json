@@ -1,0 +1,348 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b4-find-titancorpus-com",
+ "label": "cursor-oct23a-b4-find-titancorpus-com",
+ "started": "2026-10-23T13:06:13Z",
+ "ended": "2026-10-23T13:07:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.243
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 33.203
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:titancorpus.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 46.235
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.009
+  },
+  {
+   "name": "label",
+   "arrived": 23,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "li:titancorpus.com:ACwAAB8uenMBYUjtmpcn6BISAoTEKO7nRHyO4cw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAAAHMp-UB6AjDqboNqqpxrm0tyOtfYpY02Wo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAAC8oC70Bhlmu0mu85qJ-xRU134aWEIkDgOM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAADUzc_YBBE7kWrYCZRzz299Yur98YlqYnJQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAADbxLnwBPqZLecLOJFd6vyMvxN2qU88DcWs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAAAs-Hi0BS0n7iNQZKtOA1ZP-jN1SZxsaR-k",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAAA2RcQMB6e_Db7V_HKdILa0aFu9XV3dWRWs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAAClW6DUB2LhYRezxpIus_sVPyUMtkGWiKeE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:titancorpus.com:denise-patterson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:titancorpus.com:cole-gandolfo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:titancorpus.com:jesus-rivera",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:titancorpus.com:james-king",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    },
+    {
+     "id": "web:titancorpus.com:preston-henderson",
+     "reason": "label:not_target",
+     "detail": "VP of Capital and Construction"
+    },
+    {
+     "id": "web:titancorpus.com:mona-register",
+     "reason": "label:not_target",
+     "detail": "Senior Accountant"
+    },
+    {
+     "id": "web:titancorpus.com:vinny-magro",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:titancorpus.com:ACwAAB8uenMBYUjtmpcn6BISAoTEKO7nRHyO4cw",
+     "reason": "label:company_mismatch",
+     "detail": "Eos Real Estate Management Group, LLC"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAAAHMp-UB6AjDqboNqqpxrm0tyOtfYpY02Wo",
+     "reason": "label:company_mismatch",
+     "detail": "EOS Real Estate Management Group, LLC"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAAC8oC70Bhlmu0mu85qJ-xRU134aWEIkDgOM",
+     "reason": "label:company_mismatch",
+     "detail": "Eos Real Estate Management Group, LLC"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAADUzc_YBBE7kWrYCZRzz299Yur98YlqYnJQ",
+     "reason": "label:company_mismatch",
+     "detail": "Eos Real Estate Management Group, LLC"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAADbxLnwBPqZLecLOJFd6vyMvxN2qU88DcWs",
+     "reason": "label:company_mismatch",
+     "detail": "Eos Real Estate Management Group"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAAAs-Hi0BS0n7iNQZKtOA1ZP-jN1SZxsaR-k",
+     "reason": "label:company_mismatch",
+     "detail": "EOS Real Estate Management Group"
+    },
+    {
+     "id": "li:titancorpus.com:ACwAAClW6DUB2LhYRezxpIus_sVPyUMtkGWiKeE",
+     "reason": "label:company_mismatch",
+     "detail": "Eos Real Estate Management Group, LLC"
+    }
+   ],
+   "seconds": 18.222
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0575,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000801,
+  "total_usd": 0.0653,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0653,
+  "usd_per_person": 0.0082
+ },
+ "timings": {
+  "total_seconds": 97.912,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.243,
+   "linkedin": 33.203,
+   "website": 46.235,
+   "extract": 0.009,
+   "label": 18.222,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-titancorpus-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-titancorpus-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0653,
+   "by_kind": {
+    "persona_profile": 0.0575,
+    "exa_search": 0.007,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 10,
+    "distinct_rows": 10,
+    "batches": 1,
+    "answered": 10,
+    "retried": 0,
+    "usd": 0.000373,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "titancorpus.com",
+    "record_id": "2fbf835f-c01c-4631-95e7-1f7487055a13",
+    "identity": {
+     "attio_name": "Titancorp",
+     "site_name": "Titan Corp",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/titancorp",
+     "linkedin": "https://www.linkedin.com/company/titancorp",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 15
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://titancorpus.com/portfolio-category/team/",
+     "https://titancorpus.com/portfolio-item/jeff-tabor/"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 3
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-titancorpus-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

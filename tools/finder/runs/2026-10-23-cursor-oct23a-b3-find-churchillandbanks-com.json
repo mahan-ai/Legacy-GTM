@@ -1,0 +1,299 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-churchillandbanks-com",
+ "label": "cursor-oct23a-b3-find-churchillandbanks-com",
+ "started": "2026-10-23T13:05:31Z",
+ "ended": "2026-10-23T13:06:26Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.353
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.998
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.688
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "xr:churchillandbanks.com:1",
+     "reason": "extract:duplicate",
+     "detail": "Richard P. Baccari II / President and CEO"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.021
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:churchillandbanks.com:ACwAAAxM3_gB5cQ63TRYdRnfhyMzxrkW4bzvuF4",
+     "reason": "label:not_target",
+     "detail": "REALTOR and Commercial Real Estate Analyst "
+    },
+    {
+     "id": "li:churchillandbanks.com:ACwAABo4PbEBIS2EUoxkRHid-A08SKWvmFk3jF4",
+     "reason": "label:not_target",
+     "detail": "Real Estate Sales Associate"
+    },
+    {
+     "id": "li:churchillandbanks.com:ACwAAAJ7U54BGYozl1FBSQu--KCRunSaL3p7Ot8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:churchillandbanks.com:richard-baccari",
+     "reason": "label:board_or_advisor",
+     "detail": "Chairman"
+    },
+    {
+     "id": "web:churchillandbanks.com:bill-herendeen",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management"
+    },
+    {
+     "id": "web:churchillandbanks.com:christine-monaghan",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:churchillandbanks.com:luigi-aceto",
+     "reason": "label:not_target",
+     "detail": "Vice President, Construction"
+    },
+    {
+     "id": "web:churchillandbanks.com:deborah-riccio",
+     "reason": "label:title_noise",
+     "detail": "Office Manager/Executive Assistant"
+    },
+    {
+     "id": "web:churchillandbanks.com:gregory-jems",
+     "reason": "label:not_target",
+     "detail": "Realtor # 123.456.78"
+    },
+    {
+     "id": "web:churchillandbanks.com:don-white",
+     "reason": "label:not_target",
+     "detail": "Realtor # 123.456.78"
+    },
+    {
+     "id": "web:churchillandbanks.com:britney-bails",
+     "reason": "label:not_target",
+     "detail": "Realtor # 123.456.78"
+    },
+    {
+     "id": "web:churchillandbanks.com:brenda-rogers",
+     "reason": "label:not_target",
+     "detail": "Realtor # 123.456.78"
+    },
+    {
+     "id": "web:churchillandbanks.com:gerry-grossman",
+     "reason": "label:not_target",
+     "detail": "Realtor # 123.456.78"
+    },
+    {
+     "id": "web:churchillandbanks.com:mike-helman",
+     "reason": "label:not_target",
+     "detail": "Realtor # 123.456.78"
+    }
+   ],
+   "flags": [],
+   "seconds": 5.456
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00063,
+  "total_usd": 0.0281,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0281,
+  "usd_per_person": 0.0281
+ },
+ "timings": {
+  "total_seconds": 51.516,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.353,
+   "linkedin": 12.998,
+   "website": 32.688,
+   "extract": 0.021,
+   "label": 5.456,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-churchillandbanks-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-churchillandbanks-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0281,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 8.4e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "churchillandbanks.com",
+    "record_id": "0484e0a4-3a5e-415e-9255-69e2c39d07bc",
+    "identity": {
+     "attio_name": "Churchill & Banks Companies",
+     "site_name": "Churchill & Banks",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/churchill-&-banks-companies-llc",
+     "linkedin": "https://www.linkedin.com/company/churchill-&-banks-companies-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.churchillandbanks.com/leadership",
+     "https://www.churchillandbanks.com/team"
+    ],
+    "people_found": 1,
+    "people_banked": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 1,
+   "banked": 1,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-churchillandbanks-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

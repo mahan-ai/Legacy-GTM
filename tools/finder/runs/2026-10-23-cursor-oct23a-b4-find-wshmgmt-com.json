@@ -1,0 +1,284 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b4-find-wshmgmt-com",
+ "label": "cursor-oct23a-b4-find-wshmgmt-com",
+ "started": "2026-10-23T13:06:33Z",
+ "ended": "2026-10-23T13:07:17Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.224
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:wshmgmt.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:wshmgmt.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/wsh-management -> https://www.linkedin.com/company/wshmanagement"
+    }
+   ],
+   "seconds": 37.054
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:wshmgmt.com",
+     "reason": "website:no_team_page",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:wshmgmt.com",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:wshmgmt.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 1.552
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:wshmgmt.com:ACwAADT87Q8BWZkwG4UXa5fXaPiXGccb76UXnlA",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:wshmgmt.com:ACwAACGBNj4BPPKVfqFfBd15hhHO0XLMZNyMBuA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:wshmgmt.com:ACwAAB-D1VoB4Fg9krcZviOV7TbuATjjNrm_q7Q",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:wshmgmt.com:ACwAAB_TnMABoW6GILrVKnhjhpnPAeG3y4DTru8",
+     "reason": "label:not_target",
+     "detail": "Risk Management Analyst"
+    },
+    {
+     "id": "li:wshmgmt.com:ACwAABXws50BrP9PAaxD0sc9xpfMYoa2IeWqtx0",
+     "reason": "label:not_target",
+     "detail": "Social Services Coordinator"
+    }
+   ],
+   "flags": [],
+   "seconds": 5.043
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.014,
+  "llm_usd": 9.1e-05,
+  "total_usd": 0.0541,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0541,
+  "usd_per_person": 0.0271
+ },
+ "timings": {
+  "total_seconds": 43.873,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.224,
+   "linkedin": 37.054,
+   "website": 1.552,
+   "extract": 0.0,
+   "label": 5.043,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-wshmgmt-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-wshmgmt-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0541,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "exa_search": 0.007,
+    "exa_company": 0.007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 9.1e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [
+   {
+    "domain": "wshmgmt.com",
+    "record_id": "3232036b-95d5-4731-85dc-715782f7ada0",
+    "identity": {
+     "attio_name": "Wsh Management",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/wsh-management",
+     "linkedin": "https://www.linkedin.com/company/wshmanagement",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/wsh-management -> https://www.linkedin.com/company/wshmanagement",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "website:no_team_page",
+    "pages": [],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "wshmgmt.com",
+     "old": "https://www.linkedin.com/company/wsh-management",
+     "new": "https://www.linkedin.com/company/wshmanagement",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-wshmgmt-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

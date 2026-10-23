@@ -1,0 +1,369 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b4-find-onicx-com",
+ "label": "cursor-oct23a-b4-find-onicx-com",
+ "started": "2026-10-23T13:07:21Z",
+ "ended": "2026-10-23T13:08:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.139
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.981
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:onicx.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 35.587
+  },
+  {
+   "name": "extract",
+   "arrived": 20,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "xr:onicx.com:10",
+     "reason": "extract:duplicate",
+     "detail": "Dhvanit Patel / CEO"
+    },
+    {
+     "id": "xr:onicx.com:11",
+     "reason": "extract:duplicate",
+     "detail": "Ali Wald / President"
+    },
+    {
+     "id": "xr:onicx.com:19",
+     "reason": "extract:title_not_near_name",
+     "detail": "Dhvanit Patel / President/CEO"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.027
+  },
+  {
+   "name": "label",
+   "arrived": 26,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:onicx.com:ACwAAAJcSFUBEXF4fJsQVOmrMCWPUsE52A-Vd68",
+     "reason": "label:not_target",
+     "detail": "Head of Healthcare Real Estate Acquisitions / Vice President"
+    },
+    {
+     "id": "li:onicx.com:ACwAAA1B-qkBXnc0ZdLwfTdbQfZNzoTcY1d54z8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:onicx.com:ACwAADQi3RQBCa7XWNm0vSj6eA-ufAWL3r9ORrc",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "li:onicx.com:ACwAAAD3-kUBPEBHgGcXeiI13AgxRC7fAO1SfwE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:onicx.com:ACwAACYDBWsBTcguntIhCNMOW2UTmpRwcl5irYM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:onicx.com:ACwAABLNAYkBDNFcPRylsLOq1UF2HrbzBlBNOtY",
+     "reason": "label:not_target",
+     "detail": "Vice President of Asset Management"
+    },
+    {
+     "id": "web:onicx.com:ali-wald",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "web:onicx.com:jackie-mcintosh",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President of Finance"
+    },
+    {
+     "id": "web:onicx.com:ilya-hvostikov",
+     "reason": "label:not_target",
+     "detail": "Vice President of Acquisitions"
+    },
+    {
+     "id": "web:onicx.com:angela-meyers",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "web:onicx.com:gabe-lamontagne",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:onicx.com:juan-fuentes",
+     "reason": "label:not_target",
+     "detail": "Facilities Director"
+    },
+    {
+     "id": "web:onicx.com:regina-davis",
+     "reason": "label:not_target",
+     "detail": "Development Accounting Manager"
+    },
+    {
+     "id": "web:onicx.com:jose-borrego",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:onicx.com:shanda-hughes",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:onicx.com:stephen-fisher",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:onicx.com:varun-patel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:onicx.com:dan-darden",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:onicx.com:mike-patel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:onicx.com:akash-yadav",
+     "reason": "label:not_target",
+     "detail": "Project Engineer"
+    },
+    {
+     "id": "web:onicx.com:owais-kharodia",
+     "reason": "label:not_target",
+     "detail": "Project Engineer"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:onicx.com:ACwAAAMzDXEB7m7o06E8hopgkhb8Pm9KAgjZ3lI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 27.388
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:onicx.com:dhvanit-patel",
+     "reason": "merge:duplicate",
+     "detail": "li:onicx.com:ACwAAAJ85KYBndAEuYIUbD7AWfD13r1x6DD5Y7A"
+    },
+    {
+     "id": "web:onicx.com:jon-sajeski",
+     "reason": "merge:duplicate",
+     "detail": "li:onicx.com:ACwAAALff1UBN6BKShBEq3vy_nUbhs_U9oCvMZc"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0425,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001093,
+  "total_usd": 0.0506,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0506,
+  "usd_per_person": 0.0169
+ },
+ "timings": {
+  "total_seconds": 76.122,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.139,
+   "linkedin": 12.981,
+   "website": 35.587,
+   "extract": 0.027,
+   "label": 27.388,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-onicx-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-onicx-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0506,
+   "by_kind": {
+    "persona_profile": 0.0425,
+    "exa_search": 0.007,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000463,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "onicx.com",
+    "record_id": "0d08e245-69b0-4c38-ba44-5c9ca3ece093",
+    "identity": {
+     "attio_name": "Onicx Group",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/onicx",
+     "linkedin": "https://www.linkedin.com/company/onicx",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 9
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://onicx.com/construction-2/our-team-construction/",
+     "https://onicx.com/our-team/"
+    ],
+    "people_found": 3,
+    "people_banked": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 3,
+   "banked": 3,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-onicx-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

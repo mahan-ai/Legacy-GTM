@@ -1,0 +1,275 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-valleyincome-com",
+ "label": "cursor-oct23a-b3-find-valleyincome-com",
+ "started": "2026-10-23T13:05:02Z",
+ "ended": "2026-10-23T13:06:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.073
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.712
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 32.333
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:valleyincome.com:ACwAAE5LUJkBUoNolMyFBT2p4J4wcc729VNZxSc",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:valleyincome.com:ACwAAE5LUJkBUoNolMyFBT2p4J4wcc729VNZxSc",
+     "reason": "label:company_mismatch",
+     "detail": "Pro Residential"
+    },
+    {
+     "id": "li:valleyincome.com:ACwAAFEd4ukBwurZL7B0eQq81xoRVNfLn6oWyqg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:valleyincome.com:jeffery-hanrath",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 11.425
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:valleyincome.com:ACwAAALJrSsBthTmyhf56HtFp93P8mpiJPlaCPA",
+     "reason": "merge:duplicate",
+     "detail": "li:valleyincome.com:ACwAAA7GkU0B8o7rbmZsUK7yzJrQYT4BHxS1uxY"
+    },
+    {
+     "id": "web:valleyincome.com:michael-calkins",
+     "reason": "merge:duplicate",
+     "detail": "li:valleyincome.com:ACwAAA7GkU0B8o7rbmZsUK7yzJrQYT4BHxS1uxY"
+    },
+    {
+     "id": "web:valleyincome.com:jeffery-hanrath",
+     "reason": "merge:duplicate",
+     "detail": "li:valleyincome.com:ACwAAFEd4ukBwurZL7B0eQq81xoRVNfLn6oWyqg"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:valleyincome.com:ACwAAALJrSsBthTmyhf56HtFp93P8mpiJPlaCPA",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:valleyincome.com:ACwAAA7GkU0B8o7rbmZsUK7yzJrQYT4BHxS1uxY"
+    },
+    {
+     "id": "li:valleyincome.com:ACwAAA7GkU0B8o7rbmZsUK7yzJrQYT4BHxS1uxY",
+     "reason": "merge:name_variant",
+     "detail": "Michael Calkins (web:valleyincome.com:michael-calkins)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000505,
+  "total_usd": 0.0405,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0405,
+  "usd_per_person": 0.0067
+ },
+ "timings": {
+  "total_seconds": 60.55,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.073,
+   "linkedin": 15.712,
+   "website": 32.333,
+   "extract": 0.007,
+   "label": 11.425,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-valleyincome-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-valleyincome-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0405,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000183,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "valleyincome.com",
+    "record_id": "0206de46-e122-44b2-ac83-0b51e7a410ac",
+    "identity": {
+     "attio_name": "Valley Income Properties",
+     "site_name": "Valley Income Properties",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/valley-income-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/valley-income-properties-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 8
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://valleyincome.com/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 4,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-valleyincome-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

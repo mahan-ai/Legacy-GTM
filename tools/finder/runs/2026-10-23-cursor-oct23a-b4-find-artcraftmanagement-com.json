@@ -1,0 +1,345 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b4-find-artcraftmanagement-com",
+ "label": "cursor-oct23a-b4-find-artcraftmanagement-com",
+ "started": "2026-10-23T13:05:45Z",
+ "ended": "2026-10-23T13:06:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.287
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.907
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:artcraftmanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 28.996
+  },
+  {
+   "name": "extract",
+   "arrived": 17,
+   "passed": 17,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.084
+  },
+  {
+   "name": "label",
+   "arrived": 32,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "li:artcraftmanagement.com:ACwAAAptcVoBlZMMvawKkS_PbG4iPXNsSpvsrE8",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance Operations"
+    },
+    {
+     "id": "li:artcraftmanagement.com:ACwAADDlk3oBd1GsenY681S2fE0_Ga61MFQznPs",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager | Community Operations & Resident Experience"
+    },
+    {
+     "id": "li:artcraftmanagement.com:ACwAAEmc3cMBy_bhtGpupT1fwmF_fyVtUI2Z6X0",
+     "reason": "label:not_target",
+     "detail": "Director of maintenance operations"
+    },
+    {
+     "id": "web:artcraftmanagement.com:hilda-machado",
+     "reason": "label:not_target",
+     "detail": "Vice-President of Human Resources"
+    },
+    {
+     "id": "web:artcraftmanagement.com:eva-cole",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:artcraftmanagement.com:lisa-martin",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:artcraftmanagement.com:whitney-leichssenring",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:artcraftmanagement.com:jeffrey-sterlachini",
+     "reason": "label:not_target",
+     "detail": "Financials Accountant"
+    },
+    {
+     "id": "web:artcraftmanagement.com:darrin-martin",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:artcraftmanagement.com:chrissy-vanderlinden",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:artcraftmanagement.com:tammy-manns",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:artcraftmanagement.com:jessica-griffithheberle",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:artcraftmanagement.com:jay-melton",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:artcraftmanagement.com:roberta-manning",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:artcraftmanagement.com:heather-carter",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:artcraftmanagement.com:philathea-murray",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:artcraftmanagement.com:ali-wall",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:artcraftmanagement.com:ACwAAAOk-_gBNwQcc9m4rsyiYP8Ich7qH2P8PQU",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "web:artcraftmanagement.com:pat-shumaker",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 8.232
+  },
+  {
+   "name": "merge",
+   "arrived": 15,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:artcraftmanagement.com:pat-shumaker",
+     "reason": "merge:duplicate",
+     "detail": "li:artcraftmanagement.com:ACwAAAOk-_gBNwQcc9m4rsyiYP8Ich7qH2P8PQU"
+    },
+    {
+     "id": "web:artcraftmanagement.com:alethea-parker",
+     "reason": "merge:duplicate",
+     "detail": "li:artcraftmanagement.com:ACwAAAKlQmABy_dK7f_M-Z7fHAIL82c5U6reJ9A"
+    },
+    {
+     "id": "web:artcraftmanagement.com:adam-watkins",
+     "reason": "merge:duplicate",
+     "detail": "li:artcraftmanagement.com:ACwAAAI-GlYBw-FsiQZ6TVaB-F5Q9AAABotVlbU"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0575,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000839,
+  "total_usd": 0.0583,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0583,
+  "usd_per_person": 0.0049
+ },
+ "timings": {
+  "total_seconds": 45.506,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.287,
+   "linkedin": 7.907,
+   "website": 28.996,
+   "extract": 0.084,
+   "label": 8.232,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-artcraftmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-artcraftmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0583,
+   "by_kind": {
+    "persona_profile": 0.0575,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000125,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "artcraftmanagement.com",
+    "record_id": "2a379839-e34b-4784-9c0a-42d66f595f47",
+    "identity": {
+     "attio_name": "Artcraft Management",
+     "site_name": "Artcraft Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/artcraft-management-inc.",
+     "linkedin": "https://www.linkedin.com/company/artcraft-management-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "homepage links https://www.linkedin.com/company/artcraft-management-inc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 15
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.artcraftmanagement.com/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 9
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of operations": 1,
+   "Leasing agent": 9
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b4-find-artcraftmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
