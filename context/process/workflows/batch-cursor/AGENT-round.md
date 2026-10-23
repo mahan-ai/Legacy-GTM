@@ -148,9 +148,11 @@ then `round.py next` again.
 Give each subagent the Exa MCP tools when they're available (load them via ToolSearch
 first). When they are not, use the terminal instead:
 ```bash
-python3 X/exa_cli.py search "<query>" --n 5
-python3 X/exa_cli.py fetch <url>
+python3 X/exa_cli.py search "<query>" --job <job>
+python3 X/exa_cli.py fetch <url> --job <job>
 ```
+`<job>` is the subagent's job (listings, identify, openers, judge). Searches return 3 results
+by default; don't raise `--n` (context/process/19-exa-cost-trim.md).
 A prompt file that asks you to load `mcp__exa__web_search_exa` / `web_fetch_exa` through
 ToolSearch means these two tools, by either route.
 

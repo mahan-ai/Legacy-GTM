@@ -310,9 +310,12 @@ def subagent_exa(rs: dict, root: str, end: datetime | None = None) -> dict:
     `logged` is False only when no exa-calls file exists for any date the
     window touches -- reported as "not logged", never as zero spend."""
     start, end = exa_log_window(rs, end)
-    out = {'total': 0.0, 'calls': 0, 'by_tag': {}, 'logged': False}
-    for d in exa_log_dates(start, end):
-        p = os.path.join(root, EXA_LOG_DIR, f'exa-calls-{d}.jsonl')
+    out = {'total': 0.0, 'calls': 0, 'by_tag': {}, 'by_job': {}, 'logged': False}
+    paths = [os.path.join(root, EXA_LOG_DIR, f'exa-calls-{d}.jsonl') for d in exa_log_dates(start, end)]
+    # 2026-10-23 (context/process/19-exa-cost-trim.md): on a round VM exa_cli
+    # writes <D>-<L>-exa-calls.jsonl, committed with the round's run files.
+    paths += sorted(glob.glob(os.path.join(root, EXA_LOG_DIR, f"*-{rs.get('label')}-exa-calls.jsonl")))
+    for p in paths:
         if not os.path.exists(p):
             continue
         out['logged'] = True
@@ -341,6 +344,11 @@ def subagent_exa(rs: dict, root: str, end: datetime | None = None) -> dict:
                     bt = out['by_tag'].setdefault(tag, {'total': 0.0, 'calls': 0})
                     bt['total'] += cost
                     bt['calls'] += 1
+                job = row.get('job') if isinstance(row.get('job'), str) else None
+                if job:
+                    bj = out['by_job'].setdefault(job, {'total': 0.0, 'calls': 0})
+                    bj['total'] += cost
+                    bj['calls'] += 1
     return out
 
 
@@ -1116,7 +1124,9 @@ def render(rs: dict, root: str, facts: list[dict], bank: dict) -> str:
                          + (f', subagent Exa ${se["total"]:.2f}' if se['logged'] else ', subagent Exa not logged')
                          + ' included)'),
         ('Subagent Exa (listing research, identify, opener checks)',
-         f'${se["total"]:.2f} ({se["calls"]} calls)' if se['logged']
+         f'${se["total"]:.2f} ({se["calls"]} calls'
+         + ''.join(f'; {j} ${v["total"]:.2f} / {v["calls"]}' for j, v in sorted(se.get('by_job', {}).items()))
+         + ')' if se['logged']
          else f'not logged (exa_cli.py logging started {EXA_LOGGING_STARTED})'),
         ('Round wall clock (prepare start to last batch in review)',
          fmt_clock(wall) + ('' if len(in_review) == len(facts) else f' ({len(in_review)} of {len(facts)} in review)')),
