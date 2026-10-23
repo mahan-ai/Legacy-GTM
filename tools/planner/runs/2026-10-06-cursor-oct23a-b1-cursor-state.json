@@ -14,7 +14,13 @@
  "push_main": true,
  "round": true,
  "linkedin": true,
- "presence": {},
+ "presence": {
+  "pid": 20049,
+  "host": "cursor:8e0f10d7-8177-4ed7-8ed6-11b0e4f5c9f0",
+  "label": "cursor-oct23a-b1-presence",
+  "started": "2026-10-23T13:28:32Z",
+  "log": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-presence.log"
+ },
  "final": {
   "plan": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-plan.json",
   "routing": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-routing.json",
@@ -23,16 +29,39 @@
  },
  "stages": {
   "prepare": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-23T13:27:53Z",
    "host": "cursor:8e0f10d7-8177-4ed7-8ed6-11b0e4f5c9f0",
-   "pid": 16089
+   "pid": 16089,
+   "ended": "2026-10-23T13:28:32Z"
   }
  },
  "facts": [],
- "listings": [],
- "tasks": [],
- "next": "prepare",
+ "listings": [
+  {
+   "run_id": "2026-10-23-cursor-oct23a-b1-listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-01.md",
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-02.md",
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-03.md",
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-04.md",
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-05.md"
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "kind": "listings",
+   "prompts": [
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-01.md",
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-02.md",
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-03.md",
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-04.md",
+    "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-05.md"
+   ]
+  }
+ ],
+ "next": "contact",
  "current": "prepare",
  "contact": {
   "rounds": 0,
@@ -45,5 +74,6 @@
  },
  "summary": {},
  "created": "2026-10-23T12:46:43Z",
- "updated": "2026-10-23T13:27:53Z"
+ "updated": "2026-10-23T13:28:32Z",
+ "p2_picks": 72
 }
