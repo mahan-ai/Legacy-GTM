@@ -46,8 +46,9 @@ Rules (they win over any tier in the prompt):
 
 The judge's own rules, on top of the block above:
 - No discovery verbs (human-copy).
-- Verify the hook's facts at the source when in doubt (Exa MCP, or
-  `python3 context/process/workflows/batch-cursor/exa_cli.py fetch <url>`).
+- Verify the hook's facts at the source when in doubt: at most 1 fetch per person, of the
+  artifact URL the hook cites, and no searches (Exa MCP, or
+  `python3 context/process/workflows/batch-cursor/exa_cli.py fetch <url> --job judge`).
 - Anyone deceased, gone from the company, retired/emeritus, whose identity doesn't hold, or
   whose firm is outside the ICP gets the verdict "hold" (it stops them before the stamp).
 

@@ -23,7 +23,7 @@ Luka's opener rules (these win):
 - No two openers in the batch share a sentence shape, especially two at the same firm.
 - Only facts in the prompt evidence or verified at the source with an Exa fetch (max 3 per
   person; Exa MCP if available, else
-  `python3 context/process/workflows/batch-cursor/exa_cli.py fetch <url>`). Never claim a
+  `python3 context/process/workflows/batch-cursor/exa_cli.py fetch <url> --job openers`). Never claim a
   unit is available unless the source shows it.
 - When a listing is commercial, gone, not the firm's, over 70 days, or the firm is outside
   the ICP, put "hold": "<reason>" in that person's answer row (ingest then stops them; never

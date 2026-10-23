@@ -143,7 +143,7 @@ def test_prepare_csv() -> None:
         for needle in (run.response_path('listings', 1), TX, 'texasbmg.com',
                        'exactly 5 entries', 'Listed for rent', 'ZIP', 'never'.upper(),
                        'Zumper', 'HotPads', 'select:mcp__claude_ai_Exa__web_fetch_exa',
-                       'mcp__exa__', 'name collisions', '25 Exa calls', '"batch": 1',
+                       'mcp__exa__', 'name collisions', 'at most 6 Exa calls per firm', '"batch": 1',
                        'the 2-bed at Hillcrest Apartments', f'Today is {TODAY}',
                        # the 70-day rule, numbers tied to the constants decide() enforces
                        f'UNDER {listings.MAX_DAYS} days', 'abandoned or unleasable',

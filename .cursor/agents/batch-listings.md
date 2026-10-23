@@ -25,8 +25,8 @@ Hard rules (Luka):
   developed but someone else manages is not theirs.
 - Never invent a listing, address, date or URL.
 - At most 6 Exa calls per account. Exa: the Exa MCP tools if available, else
-  `python3 context/process/workflows/batch-cursor/exa_cli.py search "<query>"` and
-  `... exa_cli.py fetch <url>`. Zillow blocks curl; Exa fetch works. curl works for AppFolio
+  `python3 context/process/workflows/batch-cursor/exa_cli.py search "<query>" --job listings` and
+  `... exa_cli.py fetch <url> --job listings` (batch Zillow URLs into one fetch). Zillow blocks curl; Exa fetch works. curl works for AppFolio
   listing pages.
 
 Never edit any file other than the response files, never commit. Return a one-line summary:

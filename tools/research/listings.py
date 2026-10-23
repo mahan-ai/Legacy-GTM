@@ -128,7 +128,7 @@ _METHOD = """## Rules
 
 - Every number needs a source URL. Never invent a number. Do not speculate: what you cannot verify goes in "unknowns".
 - Load Exa first: ToolSearch query "select:mcp__claude_ai_Exa__web_fetch_exa,mcp__claude_ai_Exa__web_search_exa" (fallback "select:mcp__exa__web_fetch_exa,mcp__exa__web_search_exa"). Zillow blocks curl; Exa fetch works. curl works for AppFolio listing pages.
-- Budget: about 25 Exa calls per firm. If a firm takes far longer, record what you have and move on.
+- Budget: at most 6 Exa calls per firm (a fetch of several Zillow URLs at once counts as one). If a firm needs more, record what you have and move on.
 - Read-only: do not edit any repo file, do not contact anyone, do not spawn subagents.
 
 ## Method, per firm

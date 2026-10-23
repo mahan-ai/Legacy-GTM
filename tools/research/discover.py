@@ -129,7 +129,10 @@ def build_pack(p: Person, hits: dict[str, list[dict]], *, budget_chars: int = 12
     """Pure. Dedupes hits by normalised URL (first shape to find a URL wins,
     in QUERY_SHAPES order), drops empty-text hits, ranks by (shape index,
     then -score), truncates each hit's text, then drops from the tail until
-    the serialised pack fits `budget_chars` (~3k tokens)."""
+    the serialised pack fits `budget_chars` (~3k tokens). `searched` lists
+    the queries that actually ran (a shape is a key of `hits` once it was
+    searched, hits or not), so identify can tell its agent not to pay for
+    them again (context/process/19-exa-cost-trim.md)."""
     seen_urls: set[str] = set()
     ranked: list[dict] = []
     shapes_with_hits: list[str] = []
@@ -170,6 +173,7 @@ def build_pack(p: Person, hits: dict[str, list[dict]], *, budget_chars: int = 12
     return {
         'person': p.to_json(),
         'queries': [[shape, q] for shape, q in queries_for(p)],
+        'searched': [[shape, q] for shape, q in queries_for(p) if shape in hits],
         'hits': ranked,
         'chars': _size(ranked),
         'shapes_with_hits': shapes_with_hits,

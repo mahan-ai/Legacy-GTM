@@ -32,6 +32,17 @@ _TASK = (
     "(outreach-hooks: \"the specific selects, the general invites\")."
 )
 
+# 2026-10-23 cost trim (context/process/19-exa-cost-trim.md): the agent's own
+# searches find 40% of chosen artifacts and the "left the firm" flags, so
+# they stay, capped, and never repeat what discover already paid for.
+_SEARCH_RULES = (
+    "Exa budget: start from the evidence hits. At most 4 Exa calls per person, "
+    "at most 2 wordings of the same question, and never re-run a query listed "
+    "under \"Already searched\" (or a close rewording). Keep one call for the "
+    "\"still at the firm?\" check when the hits hint at a sale, merger, new "
+    "role or retirement."
+)
+
 # the schema is reproduced verbatim from the WP7 spec; __BATCH__ is the only
 # substitution, so a reader can diff this against the spec unchanged.
 _SCHEMA = """{"stage":"identify","batch":__BATCH__,"people":[{"key":"","identity":"confirmed|collision|unknown",
@@ -42,20 +53,28 @@ _SCHEMA = """{"stage":"identify","batch":__BATCH__,"people":[{"key":"","identity
 _HIT_TEXT_CHARS = 800
 
 
-def _read_pack(run: 'RunDir', key: str) -> list[dict]:
-    """Best-effort: a missing or unreadable pack is an empty evidence set,
-    never a crash — `identify:no_artifact` is how that shows up downstream."""
+def _read_pack_full(run: 'RunDir', key: str) -> tuple[list[dict], list[str]]:
+    """(hits, queries already searched). Best-effort: a missing or
+    unreadable pack is an empty evidence set, never a crash —
+    `identify:no_artifact` is how that shows up downstream. A pack written
+    before 2026-10-23 has no `searched`, so it lists none."""
     try:
         with open(run.pack_path(key)) as f:
             data = json.load(f)
     except (OSError, ValueError):
-        return []
+        return [], []
     if isinstance(data, dict):
         hits = data.get('hits', [])
-        return hits if isinstance(hits, list) else []
+        searched = [q[1] for q in data.get('searched') or []
+                    if isinstance(q, (list, tuple)) and len(q) == 2 and isinstance(q[1], str) and q[1]]
+        return (hits if isinstance(hits, list) else []), searched
     if isinstance(data, list):
-        return data
-    return []
+        return data, []
+    return [], []
+
+
+def _read_pack(run: 'RunDir', key: str) -> list[dict]:
+    return _read_pack_full(run, key)[0]
 
 
 def _who(entry: dict) -> dict:
@@ -66,7 +85,7 @@ def _who(entry: dict) -> dict:
     return entry.get('person') or {}
 
 
-def _person_block(key: str, entry: dict, hits: list[dict]) -> str:
+def _person_block(key: str, entry: dict, hits: list[dict], searched: list[str] = ()) -> str:
     who = _who(entry)
     lines = [
         f"### {key}",
@@ -88,6 +107,10 @@ def _person_block(key: str, entry: dict, hits: list[dict]) -> str:
             lines.append(f"   published: {hit.get('publishedDate', '')}")
             lines.append(f"   author: {hit.get('author', '')}")
             lines.append(f"   text: {text}")
+    if searched:
+        lines.append("")
+        lines.append("Already searched (don't run these again):")
+        lines.extend(f"- {q}" for q in searched)
     lines.append("")
     return "\n".join(lines)
 
@@ -118,9 +141,9 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 5) -> list[str]:
 
     paths: list[str] = []
     for n, keys in enumerate(batches, start=1):
-        parts = [SKILLS_INSTRUCTION, "", _TASK, ""]
+        parts = [SKILLS_INSTRUCTION, "", _TASK, "", _SEARCH_RULES, ""]
         for key in keys:
-            parts.append(_person_block(key, people[key], _read_pack(run, key)))
+            parts.append(_person_block(key, people[key], *_read_pack_full(run, key)))
         parts.append(
             f"This batch has {len(keys)} people; your people array must have "
             f"exactly {len(keys)} entries with these keys: {', '.join(keys)}."

@@ -173,7 +173,7 @@ Return written=true only when every response file exists and parses.`, { label: 
 4. ${ENV} && python3 -m tools.research ingest write tools/research/runs/${RUN}/responses/write-*.json --run ${RUN}   Then run ${LOGSYNC} (it never fails).
 5. ${ENV} && python3 -m tools.research prepare judge --run ${RUN}   Return its judge-NN.md prompt paths (ABSOLUTE) in judge_prompts.`, { label: 'hooks-write', phase: 'Write', schema: S_STAGE })
   if (!wr || !wr.ok || !(wr.judge_prompts || []).length) return wr
-  return agent(`You are the judge of research run ${RUN} (the one verifier). ${GUARD} Read ${R}/.claude/skills/outreach-hooks/SKILL.md and ${R}/.claude/skills/human-copy/SKILL.md, then each judge prompt below, and write each response JSON to the exact path it names, judging strictly by those skills and these rules: ${HOOK_RULES}
+  return agent(`You are the judge of research run ${RUN} (the one verifier). ${GUARD} Read ${R}/.claude/skills/outreach-hooks/SKILL.md and ${R}/.claude/skills/human-copy/SKILL.md, then each judge prompt below, and write each response JSON to the exact path it names, judging strictly by those skills and these rules: ${HOOK_RULES} Exa budget (context/process/19-exa-cost-trim.md): verify a hook's facts at the source only when in doubt, with at most 1 mcp__exa__web_fetch_exa per person, of the artifact URL the hook cites, and no searches.
 ${wr.judge_prompts.join('\n')}
 Then run: ${ENV} && python3 -m tools.research ingest judge tools/research/runs/${RUN}/responses/judge-*.json --run ${RUN}   ok = exit 0 and balanced; notes = passed/stopped counts, every stop reason, every flag. Then run ${LOGSYNC} (hooks done; it never fails).`, { label: 'hooks-judge', phase: 'Write', schema: S_STAGE })
 }
