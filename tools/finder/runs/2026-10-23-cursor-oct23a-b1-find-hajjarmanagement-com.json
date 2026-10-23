@@ -1,0 +1,295 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-hajjarmanagement-com",
+ "label": "cursor-oct23a-b1-find-hajjarmanagement-com",
+ "started": "2026-10-23T13:00:40Z",
+ "ended": "2026-10-23T13:01:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.099
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.192
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 27.363
+  },
+  {
+   "name": "extract",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.028
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:hajjarmanagement.com:ACwAAAEEnecBOEpOhFNL2WLejy7s7oRkROQjrWc",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:hajjarmanagement.com:anne-mariecorraro",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hajjarmanagement.com:joseph-olbrys",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hajjarmanagement.com:brad-hickey",
+     "reason": "label:not_target",
+     "detail": "Assistant General Counsel"
+    },
+    {
+     "id": "web:hajjarmanagement.com:georgia-marakas",
+     "reason": "label:not_target",
+     "detail": "Director of Finance and Administration"
+    },
+    {
+     "id": "web:hajjarmanagement.com:rachel-aurelia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hajjarmanagement.com:anne-tamerhajjar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hajjarmanagement.com:thomas-ford",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Connecticut"
+    },
+    {
+     "id": "web:hajjarmanagement.com:charles-richardhajjar",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:hajjarmanagement.com:christopher-hajjar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:hajjarmanagement.com:richard-hajjar",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 9.93
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:hajjarmanagement.com:paul-mahoney",
+     "reason": "merge:duplicate",
+     "detail": "li:hajjarmanagement.com:ACwAAANZ5aYB3fjF0SmWr_zPQdJbzvqWl1qI8iQ"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:hajjarmanagement.com:ACwAADBY6xsBGhRsKd2jIpN74v8dNIr3OGEyGWs",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAADBY6xsBGhRsKd2jIpN74v8dNIr3OGEyGWs -> https://www.linkedin.com/in/camille-vito-10b7921a7"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0275,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00054,
+  "total_usd": 0.028,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.028,
+  "usd_per_person": 0.007
+ },
+ "timings": {
+  "total_seconds": 55.612,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.099,
+   "linkedin": 18.192,
+   "website": 27.363,
+   "extract": 0.028,
+   "label": 9.93,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-hajjarmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-hajjarmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.028,
+   "by_kind": {
+    "persona_profile": 0.0275,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000167,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "hajjarmanagement.com",
+    "record_id": "2707c4bb-081d-4c2d-a2c1-13c5c3615eb9",
+    "identity": {
+     "attio_name": "Hajjar Management",
+     "site_name": "Hajjar Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/hajjar-management-co.-inc.",
+     "linkedin": "https://www.linkedin.com/company/hajjar-management-co.-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://hajjarmanagement.com/about-us"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-hajjarmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

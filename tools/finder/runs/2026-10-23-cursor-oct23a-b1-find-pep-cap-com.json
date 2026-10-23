@@ -1,0 +1,279 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-pep-cap-com",
+ "label": "cursor-oct23a-b1-find-pep-cap-com",
+ "started": "2026-10-23T13:00:40Z",
+ "ended": "2026-10-23T13:01:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.187
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 23.288
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.816
+  },
+  {
+   "name": "extract",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 17,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "li:pep-cap.com:ACwAAAOEn1kBri91_oNlD47RrqJ9dJR5xJEP6lE",
+     "reason": "label:not_target",
+     "detail": "VP of Finance"
+    },
+    {
+     "id": "li:pep-cap.com:ACwAAD1vfw4B6XwmV-5v_XFrTlavnomtgbH-8Ts",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:pep-cap.com:ACwAABJFXhsB47N3bNdhqLrrsNnjsnd_fgN64SE",
+     "reason": "label:not_target",
+     "detail": "Construction Project Manager"
+    },
+    {
+     "id": "li:pep-cap.com:ACwAABY6z3IBszjEZugZQ2wEOGhMYdSOVlRASZI",
+     "reason": "label:not_target",
+     "detail": "Regional Vice President of Construction"
+    },
+    {
+     "id": "li:pep-cap.com:ACwAAEq76hgB2h4LOhPXkxWQDlqgYajOUK5hvJs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:pep-cap.com:jacob-repasky",
+     "reason": "label:not_target",
+     "detail": "Director of Acquisitions"
+    },
+    {
+     "id": "web:pep-cap.com:steve-pogozelski",
+     "reason": "label:not_target",
+     "detail": "Director of Accounting"
+    }
+   ],
+   "flags": [],
+   "seconds": 12.365
+  },
+  {
+   "name": "merge",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:pep-cap.com:paul-kiebler",
+     "reason": "merge:duplicate",
+     "detail": "li:pep-cap.com:ACwAAABS6BEBFooCDH5binNWyEJgY4PgBtcFeIs"
+    },
+    {
+     "id": "li:pep-cap.com:ACwAAD9ZAQ8Bfum178gumydETeNctHHqD8B3EAE",
+     "reason": "merge:duplicate",
+     "detail": "li:pep-cap.com:ACwAAFGyPbYBwDrPYCCabxipx4XP6IM65afzH0g"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pep-cap.com:ACwAAD9ZAQ8Bfum178gumydETeNctHHqD8B3EAE",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:pep-cap.com:ACwAAFGyPbYBwDrPYCCabxipx4XP6IM65afzH0g"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.055,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000457,
+  "total_usd": 0.0555,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0555,
+  "usd_per_person": 0.0069
+ },
+ "timings": {
+  "total_seconds": 53.663,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.187,
+   "linkedin": 23.288,
+   "website": 17.816,
+   "extract": 0.007,
+   "label": 12.365,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-pep-cap-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-pep-cap-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0555,
+   "by_kind": {
+    "persona_profile": 0.055,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000154,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pep-cap.com",
+    "record_id": "c603828d-caea-44f4-a838-83169ce43c12",
+    "identity": {
+     "attio_name": "Pepper Pike Capital Partners",
+     "site_name": "Pepper Pike Capital Partners",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pepperpikecapitalpartners",
+     "linkedin": "https://www.linkedin.com/company/pepperpikecapitalpartners",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'pepcap'; the site's title carries it",
+     "confirmed_by": "site"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.pep-cap.com/our-team"
+    ],
+    "people_found": 8,
+    "people_banked": 8,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 6
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 8,
+   "banked": 8,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "site": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1,
+   "Leasing agent": 6
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 7
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-pep-cap-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

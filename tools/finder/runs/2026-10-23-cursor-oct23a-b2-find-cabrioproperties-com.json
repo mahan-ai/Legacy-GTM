@@ -1,0 +1,306 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b2-find-cabrioproperties-com",
+ "label": "cursor-oct23a-b2-find-cabrioproperties-com",
+ "started": "2026-10-23T13:02:46Z",
+ "ended": "2026-10-23T13:04:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.06
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.973
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:cabrioproperties.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 39.743
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.047
+  },
+  {
+   "name": "label",
+   "arrived": 16,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:cabrioproperties.com:ACwAAAyvYpEBwWIvjoa1ZB6rhRNdcJMiq03KBdE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:cabrioproperties.com:ACwAAB_HyZEBFs0uA8YBsLf_zcqNcfHbkTvYRc8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cabrioproperties.com:yelena-kovalik",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF FINANCE"
+    },
+    {
+     "id": "web:cabrioproperties.com:mariah-page",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cabrioproperties.com:natalie-forshee",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF PROPERTY MANAGEMENT"
+    },
+    {
+     "id": "web:cabrioproperties.com:deshon-blaylock",
+     "reason": "label:not_target",
+     "detail": "DIRECTOR OF MAINTENANCE AND CONSTRUCTION"
+    },
+    {
+     "id": "web:cabrioproperties.com:amanda-wallen",
+     "reason": "label:board_or_advisor",
+     "detail": "CORPORATE DEVELOPMENT ADVISOR"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:cabrioproperties.com:ACwAAAC4eE4Bdrg7Ot-Rj12gwcXk1YGhDrV4aOM",
+     "reason": "label:company_mismatch",
+     "detail": "The Cabrio Group"
+    },
+    {
+     "id": "li:cabrioproperties.com:ACwAAAC4eE4Bdrg7Ot-Rj12gwcXk1YGhDrV4aOM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:cabrioproperties.com:jeremy-matthews",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "web:cabrioproperties.com:james-mordaunt",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.797
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:cabrioproperties.com:bennett-borsuk",
+     "reason": "merge:duplicate",
+     "detail": "li:cabrioproperties.com:ACwAAABFpIYBYLhyuWe7A5h0LhxbiAurnPOfGfE"
+    },
+    {
+     "id": "web:cabrioproperties.com:rob-spears",
+     "reason": "merge:duplicate",
+     "detail": "li:cabrioproperties.com:ACwAAAae7r8Bec3PIRc_1NJXWKKOO47HMU79jII"
+    },
+    {
+     "id": "web:cabrioproperties.com:jason-costello",
+     "reason": "merge:duplicate",
+     "detail": "li:cabrioproperties.com:ACwAAAC4eE4Bdrg7Ot-Rj12gwcXk1YGhDrV4aOM"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.00107,
+  "total_usd": 0.0361,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.0361,
+  "usd_per_person": 0.006
+ },
+ "timings": {
+  "total_seconds": 75.62,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.06,
+   "linkedin": 17.973,
+   "website": 39.743,
+   "extract": 0.047,
+   "label": 17.797,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-cabrioproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-cabrioproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0361,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000352,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "cabrioproperties.com",
+    "record_id": "822f6fe4-5fa1-4b14-a444-3f12fe2ee3ac",
+    "identity": {
+     "attio_name": "Cabrio Properties",
+     "site_name": "Cabrio Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cabrio-properties",
+     "linkedin": "https://www.linkedin.com/company/cabrio-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://cabrioproperties.com/about/leadership/"
+    ],
+    "people_found": 6,
+    "people_banked": 6,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 1,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 6,
+   "banked": 6,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 1,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin, website": 3,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-cabrioproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

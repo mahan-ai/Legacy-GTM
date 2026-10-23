@@ -1,0 +1,259 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b3-find-goparkproperties-com",
+ "label": "cursor-oct23a-b3-find-goparkproperties-com",
+ "started": "2026-10-23T13:03:56Z",
+ "ended": "2026-10-23T13:04:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.078
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.533
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:goparkproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 8.68
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:goparkproperties.com:ACwAAAFa9tUB7TAjswwUvViJJmso1ZIvTY0mcc4",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:goparkproperties.com:ACwAACaXzdwBR99ca-ajLklny8KKctzzWyBIVR0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:goparkproperties.com:ACwAADtdR50BJi_JFkS34YPyZRYG4LxXuPYiq20",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:goparkproperties.com:ACwAAFVIruMBovjFGkQeIdYy1bP13hS7FLpgo9o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:goparkproperties.com:ACwAAAGKysEB2B34gvrwqM0dwZeROX-xOAUhnmM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:goparkproperties.com:alice-fletcher",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 19.326
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000379,
+  "total_usd": 0.0449,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0449,
+  "usd_per_person": 0.0225
+ },
+ "timings": {
+  "total_seconds": 43.618,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.078,
+   "linkedin": 15.533,
+   "website": 8.68,
+   "extract": 0.001,
+   "label": 19.326,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-goparkproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-goparkproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0449,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "exa_search": 0.007,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000301,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "goparkproperties.com",
+    "record_id": "1a97fd10-ed3e-4f17-afb1-8f36e0a48033",
+    "identity": {
+     "attio_name": "Park Properties Management Company",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/park-properties-management-company",
+     "linkedin": "https://www.linkedin.com/company/park-properties-management-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.goparkproperties.com/contact/"
+    ],
+    "people_found": 2,
+    "people_banked": 2,
+    "by_persona": {
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 2,
+   "banked": 2,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b3-find-goparkproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

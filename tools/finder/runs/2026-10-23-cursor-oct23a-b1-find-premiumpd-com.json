@@ -1,0 +1,446 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-premiumpd-com",
+ "label": "cursor-oct23a-b1-find-premiumpd-com",
+ "started": "2026-10-23T13:00:40Z",
+ "ended": "2026-10-23T13:02:18Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.523
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 41.31
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 22.123
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "xr:premiumpd.com:0",
+     "reason": "extract:site_email",
+     "detail": "sam@premiumpd.com"
+    },
+    {
+     "id": "xr:premiumpd.com:1",
+     "reason": "extract:site_email",
+     "detail": "maria@premiumpd.com"
+    },
+    {
+     "id": "xr:premiumpd.com:2",
+     "reason": "extract:site_email",
+     "detail": "natalie@premiumpd.com"
+    },
+    {
+     "id": "xr:premiumpd.com:3",
+     "reason": "extract:site_email",
+     "detail": "asmith@premiumpd.com"
+    },
+    {
+     "id": "xr:premiumpd.com:4",
+     "reason": "extract:site_email",
+     "detail": "luis@premiumpd.com"
+    },
+    {
+     "id": "xr:premiumpd.com:5",
+     "reason": "extract:site_email",
+     "detail": "melinda@premiumpd.com"
+    },
+    {
+     "id": "xr:premiumpd.com:7",
+     "reason": "extract:site_email",
+     "detail": "salvador@premiumpd.com"
+    }
+   ],
+   "seconds": 0.029
+  },
+  {
+   "name": "label",
+   "arrived": 42,
+   "passed": 20,
+   "stopped": [
+    {
+     "id": "li:premiumpd.com:ACwAAABPFqkBuQM97CqgBQnqMBaQr7ZYgJYD6gE",
+     "reason": "label:not_target",
+     "detail": "Sales Manager"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAD_AM8BFjiipYu4XvRj7y-u2UIWDnH9N14",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAABiqdfIBwiBb87uhqBxMPQz6eNbpIn0gNYM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAA2keFEBqiQxYaDlpA_Qq4OvZ1bQcAKPTQM",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAz40NsBynKpb318RW4fMxVsOaGUbDui7d8",
+     "reason": "label:not_target",
+     "detail": "Office Assistant"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAGaGqsBnwM6tCJEl7gHaTJAYHN37prKwYk",
+     "reason": "label:not_target",
+     "detail": "Manufacturing Operations Coordinator - Materials Handling"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAACY5DUIBODx9_yEUe0R0M16j68GWQqwdsb8",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAJEtoMByKJ5-O55lk7iyYmfVUxHIb7LafQ",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAJ3-tsB--wmJgY0v2pHU5NgszJ1XGRmQUg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAA1FUpQBrKMyM75HGswFYhY4gnB7ahR7WI8",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAFp_L8BRXvVZTc8K5h9pqIOBWinpQhqejA",
+     "reason": "label:not_target",
+     "detail": "Agent"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAABQT_7gB8zAEJ199CiNNpo-LwC56sh0i7vc",
+     "reason": "label:not_target",
+     "detail": "Real Estate Agent"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAABYeZsBWmfeqgjH564A3QQbRE9Ek9-cDoA",
+     "reason": "label:not_target",
+     "detail": "Compliance Administrator"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAFpZiYBiRD37i4JuPqy2rvcO4TiRHAu7UA",
+     "reason": "label:not_target",
+     "detail": "Commercial / Residential Realtor"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAqE99cBqdJee-HJdu_a3ml7TH0t4DPFijk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAfwAF8Bc0YLd9Lo3BysYS_TTJGoD0JAuqU",
+     "reason": "label:not_target",
+     "detail": "Commercial Residential Realtor"
+    },
+    {
+     "id": "web:premiumpd.com:maria-diblasi",
+     "reason": "label:not_target",
+     "detail": "Vice President & Senior Portfolio Manager"
+    },
+    {
+     "id": "web:premiumpd.com:natalie-lewis",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager"
+    },
+    {
+     "id": "web:premiumpd.com:luis-garcia",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:premiumpd.com:melinda-lee",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:premiumpd.com:david-cohen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:premiumpd.com:salvador-quiroz",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:premiumpd.com:ACwAAAUDMKIBdP5-BpOMMi4xjv50CaCj-VYl-s0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAj-29kB-gvf2cmc1IjJs_OayH34X34mYEU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAACS0nIBbCGDLQWNLQ9ht4bSLrRN4BIyRJk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAD_AM8BFjiipYu4XvRj7y-u2UIWDnH9N14",
+     "reason": "label:company_mismatch",
+     "detail": "Post Tension Pacific Inc."
+    },
+    {
+     "id": "li:premiumpd.com:ACwAABiqdfIBwiBb87uhqBxMPQz6eNbpIn0gNYM",
+     "reason": "label:company_mismatch",
+     "detail": "Jones and Son Excavating Inc. "
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAJ3-tsB--wmJgY0v2pHU5NgszJ1XGRmQUg",
+     "reason": "label:company_mismatch",
+     "detail": "Premium Properties BG"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAACA8vQBkuEZ0bJXyTosWPryFF9As_EKgB0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAABlfCdABbTo7L6G75TzrkOjAJRFIrCzY4GM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAGs-_8AB2Q4SLYR0cE5plz2CKXyvXY51mcI",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 31.542
+  },
+  {
+   "name": "merge",
+   "arrived": 20,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "li:premiumpd.com:ACwAAAdW8tsB7a6Wb-8Q2CX63P1wS-PH6o38TfI",
+     "reason": "merge:duplicate",
+     "detail": "li:premiumpd.com:ACwAAAZk3dgB_ItAnl2JEnGSKAMB1bxezK2Mds4"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAY-GxoBBYCSDXUhqaSZIlj1hJyFjYNt3NQ",
+     "reason": "merge:duplicate",
+     "detail": "li:premiumpd.com:ACwAAAZk3dgB_ItAnl2JEnGSKAMB1bxezK2Mds4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:premiumpd.com:ACwAAAdW8tsB7a6Wb-8Q2CX63P1wS-PH6o38TfI",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:premiumpd.com:ACwAAAZk3dgB_ItAnl2JEnGSKAMB1bxezK2Mds4"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAAAY-GxoBBYCSDXUhqaSZIlj1hJyFjYNt3NQ",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:premiumpd.com:ACwAAAZk3dgB_ItAnl2JEnGSKAMB1bxezK2Mds4"
+    },
+    {
+     "id": "li:premiumpd.com:ACwAABX8sxYBDwiECDvVwU8JWHSC2IempOLgemU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABX8sxYBDwiECDvVwU8JWHSC2IempOLgemU -> https://www.linkedin.com/in/michelle-jenkins-786655a3"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.095,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000841,
+  "total_usd": 0.0958,
+  "accounts_searched": 1,
+  "people": 18,
+  "usd_per_account": 0.0958,
+  "usd_per_person": 0.0053
+ },
+ "timings": {
+  "total_seconds": 95.528,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.523,
+   "linkedin": 41.31,
+   "website": 22.123,
+   "extract": 0.029,
+   "label": 31.542,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-premiumpd-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-premiumpd-com-accounts.csv",
+  "site_email_facts": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-premiumpd-com-site-email-facts.json",
+  "site_emails": 2,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0958,
+   "by_kind": {
+    "persona_profile": 0.095,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 12,
+    "distinct_rows": 12,
+    "batches": 1,
+    "answered": 12,
+    "retried": 0,
+    "usd": 0.000468,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "premiumpd.com",
+    "record_id": "a30ce109-ecf2-4a1b-bb23-4fdfb70f6198",
+    "identity": {
+     "attio_name": "Premium Properties",
+     "site_name": "Premium Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/premium-properties",
+     "linkedin": "https://www.linkedin.com/company/premium-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 34
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://premiumpd.com/about-us/"
+    ],
+    "people_found": 18,
+    "people_banked": 18,
+    "by_persona": {
+     "C-suite": 16,
+     "Head of leasing": 1,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 18,
+   "banked": 18,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 16,
+   "Head of leasing": 1,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 16,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-premiumpd-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

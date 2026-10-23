@@ -1,0 +1,264 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-stylespm-com",
+ "label": "cursor-oct23a-b1-find-stylespm-com",
+ "started": "2026-10-23T13:00:40Z",
+ "ended": "2026-10-23T13:01:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.117
+  },
+  {
+   "name": "linkedin",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:stylespm.com:M",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:stylespm.com:M",
+     "reason": "linkedin:repaired",
+     "detail": "https://www.linkedin.com/company/stylespm -> https://www.linkedin.com/company/styles-property-management-llc"
+    }
+   ],
+   "seconds": 45.706
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:stylespm.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.378
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:stylespm.com:ACwAAAF70RkB9s4ABB32mcLkjedpMbjnHlNZxIY",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:stylespm.com:ACwAACPzdycB1X0GbJQL5YbDKP2YQxp-j91o_IA",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:stylespm.com:ACwAACPzdycB1X0GbJQL5YbDKP2YQxp-j91o_IA",
+     "reason": "label:company_mismatch",
+     "detail": "Preferred Campus Management"
+    }
+   ],
+   "seconds": 5.376
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000291,
+  "total_usd": 0.0473,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0473,
+  "usd_per_person": 0.0095
+ },
+ "timings": {
+  "total_seconds": 61.577,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.117,
+   "linkedin": 45.706,
+   "website": 10.378,
+   "extract": 0.0,
+   "label": 5.376,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-stylespm-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-stylespm-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0473,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0002,
+    "exa_company": 0.007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 6.8e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "stylespm.com",
+    "record_id": "05a8aa81-462d-4f29-91ad-c16d3e9c6d33",
+    "identity": {
+     "attio_name": "Styles Property Management",
+     "site_name": "Styles Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/stylespm",
+     "linkedin": "https://www.linkedin.com/company/styles-property-management-llc",
+     "linkedin_source": "exa",
+     "linkedin_action": "write",
+     "detail": "repair: exa https://www.linkedin.com/company/stylespm -> https://www.linkedin.com/company/styles-property-management-llc",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "Head of operations": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "write": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": [
+    {
+     "domain": "stylespm.com",
+     "old": "https://www.linkedin.com/company/stylespm",
+     "new": "https://www.linkedin.com/company/styles-property-management-llc",
+     "source": "exa"
+    }
+   ]
+  },
+  "persona_counts": {
+   "Head of operations": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-stylespm-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

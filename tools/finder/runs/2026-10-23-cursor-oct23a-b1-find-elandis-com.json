@@ -1,0 +1,341 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-elandis-com",
+ "label": "cursor-oct23a-b1-find-elandis-com",
+ "started": "2026-10-23T13:00:40Z",
+ "ended": "2026-10-23T13:01:58Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.641
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.617
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 38.734
+  },
+  {
+   "name": "extract",
+   "arrived": 20,
+   "passed": 20,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.048
+  },
+  {
+   "name": "label",
+   "arrived": 34,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "li:elandis.com:ACwAAFyGxb0B69_RF--QjrRKVAd8Uy2qOmg1qQk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:elandis.com:ACwAABttr5cBGDPEYAGj1OWC3CWe1JcG7tnCG0s",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:elandis.com:ACwAABLMr6oBssEnPykPeYxkr6lgrTjeEyaBKGo",
+     "reason": "label:not_target",
+     "detail": "Vice President Of Accounting"
+    },
+    {
+     "id": "li:elandis.com:ACwAABOPC0oBmci7i3pDRo-bqE0Bo_T9ZNncAco",
+     "reason": "label:not_target",
+     "detail": "Managing Director"
+    },
+    {
+     "id": "web:elandis.com:jelmanie-coleman",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance and Capital Projects Manager/AL"
+    },
+    {
+     "id": "web:elandis.com:jorge-delvalle",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:elandis.com:elizabeth-dearmond",
+     "reason": "label:not_target",
+     "detail": "Marketing & Communications Manager"
+    },
+    {
+     "id": "web:elandis.com:david-ferreira",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:elandis.com:yanelis-garcia",
+     "reason": "label:not_target",
+     "detail": "Accounting Director"
+    },
+    {
+     "id": "web:elandis.com:natalia-guardiola",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:elandis.com:guillermo-guerra",
+     "reason": "label:not_target",
+     "detail": "IT Manager"
+    },
+    {
+     "id": "web:elandis.com:amber-holsomback",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:elandis.com:andrew-ionescu",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:elandis.com:donna-kolman",
+     "reason": "label:not_target",
+     "detail": "Human Resources Director"
+    },
+    {
+     "id": "web:elandis.com:ilya-krivitskiy",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance and Capital Projects Manager/FL"
+    },
+    {
+     "id": "web:elandis.com:joseph-mahar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:elandis.com:marcus-mcdaniels",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance and Capital Projects Manager/TX"
+    },
+    {
+     "id": "web:elandis.com:camilo-ramos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:elandis.com:luz-sarabia",
+     "reason": "label:not_target",
+     "detail": "Accounting Associate"
+    },
+    {
+     "id": "web:elandis.com:yoseelinne-valdes",
+     "reason": "label:not_target",
+     "detail": "Accounting Associate"
+    }
+   ],
+   "flags": [],
+   "seconds": 17.108
+  },
+  {
+   "name": "merge",
+   "arrived": 14,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "web:elandis.com:ted-lawson",
+     "reason": "merge:duplicate",
+     "detail": "li:elandis.com:ACwAAALIn6QBR05935flLQcrcMWgNoA0UgmBGcw"
+    },
+    {
+     "id": "web:elandis.com:frank-espinosa",
+     "reason": "merge:duplicate",
+     "detail": "li:elandis.com:ACwAAB-34b0Bas6VK3fDUdU5UAqmhCYYJd_laHw"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.02,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000756,
+  "total_usd": 0.0208,
+  "accounts_searched": 1,
+  "people": 12,
+  "usd_per_account": 0.0208,
+  "usd_per_person": 0.0017
+ },
+ "timings": {
+  "total_seconds": 72.149,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.641,
+   "linkedin": 15.617,
+   "website": 38.734,
+   "extract": 0.048,
+   "label": 17.108,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-elandis-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-elandis-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0208,
+   "by_kind": {
+    "persona_profile": 0.02,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000283,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "elandis.com",
+    "record_id": "0687e045-bd22-462f-a5f1-e53e5ba54434",
+    "identity": {
+     "attio_name": "Elandis",
+     "site_name": "Elandis Multifamily Real Estate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/elandis",
+     "linkedin": "https://www.linkedin.com/company/elandis",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 14
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://elandis.com/about/"
+    ],
+    "people_found": 12,
+    "people_banked": 12,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 12,
+   "banked": 12,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 2,
+   "linkedin": 8
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-elandis-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

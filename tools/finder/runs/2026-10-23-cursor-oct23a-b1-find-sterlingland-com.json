@@ -1,0 +1,258 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-sterlingland-com",
+ "label": "cursor-oct23a-b1-find-sterlingland-com",
+ "started": "2026-10-23T13:01:23Z",
+ "ended": "2026-10-23T13:02:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.14
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.97
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:sterlingland.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 10.102
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:sterlingland.com:ACwAAAE4fOUBRg_UJTYs6aJKbmGzdbVo5_efM6c",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sterlingland.com:ACwAAA447qcBambtaNUxxC4A_uO7kcko7PaStps",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 15.197
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:sterlingland.com:ACwAAEWvPAEBBDk0xG2zk9znCA34MuqgYZW4eng",
+     "reason": "merge:duplicate",
+     "detail": "li:sterlingland.com:ACwAAAj6R2sByWlTb7EpQ_fhN6UR--hYcfjuO3k"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sterlingland.com:ACwAAEWvPAEBBDk0xG2zk9znCA34MuqgYZW4eng",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:sterlingland.com:ACwAAAj6R2sByWlTb7EpQ_fhN6UR--hYcfjuO3k"
+    },
+    {
+     "id": "li:sterlingland.com:ACwAACP3dGAB6j3SkPBceeQhbMIOvSYyOhw1UrQ",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACP3dGAB6j3SkPBceeQhbMIOvSYyOhw1UrQ -> https://www.linkedin.com/in/averybaker412"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0375,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000416,
+  "total_usd": 0.0379,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0379,
+  "usd_per_person": 0.0076
+ },
+ "timings": {
+  "total_seconds": 38.409,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.14,
+   "linkedin": 12.97,
+   "website": 10.102,
+   "extract": 0.0,
+   "label": 15.197,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-sterlingland-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-sterlingland-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0379,
+   "by_kind": {
+    "persona_profile": 0.0375,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000228,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sterlingland.com",
+    "record_id": "2f8765a7-bf13-4063-9677-e5afe06d9eca",
+    "identity": {
+     "attio_name": "Sterling Land",
+     "site_name": "Sterling Land Company",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/sterling-land-co",
+     "linkedin": "https://www.linkedin.com/company/sterling-land-co",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 5,
+    "people_banked": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 5,
+   "banked": 5,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-sterlingland-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

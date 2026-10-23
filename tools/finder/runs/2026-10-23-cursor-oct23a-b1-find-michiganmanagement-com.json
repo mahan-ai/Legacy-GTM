@@ -1,0 +1,279 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-michiganmanagement-com",
+ "label": "cursor-oct23a-b1-find-michiganmanagement-com",
+ "started": "2026-10-23T13:01:36Z",
+ "ended": "2026-10-23T13:02:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.443
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.079
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:michiganmanagement.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 26.202
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.013
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:michiganmanagement.com:ACwAAAKOBzwB897o72ESwzhGhH54cXVkjZT8BUc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:michiganmanagement.com:ACwAAAPl1e0BNQfxuQLxuMoX7wYiFhhxZKpeh9E",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:michiganmanagement.com:ACwAAAzgpvIBxwoGvknSoNeIwQQcKDnqLU_Wgfo",
+     "reason": "label:company_mismatch",
+     "detail": "Michigan Management Services"
+    },
+    {
+     "id": "li:michiganmanagement.com:ACwAAAzgpvIBxwoGvknSoNeIwQQcKDnqLU_Wgfo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:michiganmanagement.com:jeffrey-scott",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:michiganmanagement.com:bradley-sandberg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.081
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:michiganmanagement.com:ACwAABlN7YYBXBrmM3NVKgg_fCYllWjpkcOfyao",
+     "reason": "merge:duplicate",
+     "detail": "li:michiganmanagement.com:ACwAABn6pY0BNm-DdljphCfLwB0OTIoThf7z8TY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:michiganmanagement.com:ACwAABlN7YYBXBrmM3NVKgg_fCYllWjpkcOfyao",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:michiganmanagement.com:ACwAABn6pY0BNm-DdljphCfLwB0OTIoThf7z8TY"
+    },
+    {
+     "id": "li:michiganmanagement.com:ACwAABn6pY0BNm-DdljphCfLwB0OTIoThf7z8TY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABn6pY0BNm-DdljphCfLwB0OTIoThf7z8TY -> https://www.linkedin.com/in/brittany-groff-4b2215ba"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000764,
+  "total_usd": 0.0333,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0333,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 56.818,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.443,
+   "linkedin": 13.079,
+   "website": 26.202,
+   "extract": 0.013,
+   "label": 17.081,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-michiganmanagement-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-michiganmanagement-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0333,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000246,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "michiganmanagement.com",
+    "record_id": "4fcf1bb0-46ff-472a-b0a2-cda54f7d26f9",
+    "identity": {
+     "attio_name": "Michigan Management And Property Maintenance",
+     "site_name": "Michigan Management and Property Maintenance, LLC",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/michigan-management-and-property-maintenance-llc",
+     "linkedin": "https://www.linkedin.com/company/michigan-management-and-property-maintenance-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 5
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://michiganmanagement.com/about-us"
+    ],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-michiganmanagement-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

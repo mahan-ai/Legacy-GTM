@@ -1,0 +1,323 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b2-find-caliberliving-com",
+ "label": "cursor-oct23a-b2-find-caliberliving-com",
+ "started": "2026-10-23T13:02:31Z",
+ "ended": "2026-10-23T13:04:13Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.35
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 53.386
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 21.578
+  },
+  {
+   "name": "extract",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.003
+  },
+  {
+   "name": "label",
+   "arrived": 38,
+   "passed": 29,
+   "stopped": [
+    {
+     "id": "li:caliberliving.com:ACwAAALvKAMBOplLd760eU8KOysuIWKnUrdzcKU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:caliberliving.com:ACwAAEpOYI4BFG5GC3nbHB4B0swo4dust4vtRLc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:caliberliving.com:ACwAAGBounQBMihkLAbXz7VJRLQCY_3dOJ4ltEg",
+     "reason": "label:not_target",
+     "detail": "Assistant General Manager"
+    },
+    {
+     "id": "li:caliberliving.com:ACwAACZhvN8B_ka7fcUZIMIXISKOzddqYzmOdBw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:caliberliving.com:ACwAAAPbMOgBteY6ZgeKxxx-VTXhiA2Xr2wuUI4",
+     "reason": "label:not_target",
+     "detail": "Building Engineer"
+    },
+    {
+     "id": "web:caliberliving.com:nandra-jackson",
+     "reason": "label:not_target",
+     "detail": "Sr. Regional Manager"
+    },
+    {
+     "id": "web:caliberliving.com:tanya-duke",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:caliberliving.com:daniel-woodward",
+     "reason": "label:not_target",
+     "detail": "Sr. Accountant"
+    },
+    {
+     "id": "web:caliberliving.com:richard-mccollum",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:caliberliving.com:ACwAAB0baEMBMdhcdNQPSgTzN7O6sl2wK5KfUsU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:caliberliving.com:ACwAAG5OLvUBU7EvfLloFwrvHFI_n4EQowhhP_8",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:caliberliving.com:ACwAAB8uWjUBvLGEWu5oQpCIAA3W4VV-r48BwOM",
+     "reason": "label:company_mismatch",
+     "detail": "Caliber Living (Bellamy Florence)"
+    },
+    {
+     "id": "li:caliberliving.com:ACwAAB8uWjUBvLGEWu5oQpCIAA3W4VV-r48BwOM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:caliberliving.com:craig-haughton",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 25.551
+  },
+  {
+   "name": "merge",
+   "arrived": 29,
+   "passed": 26,
+   "stopped": [
+    {
+     "id": "web:caliberliving.com:dez-grayer",
+     "reason": "merge:duplicate",
+     "detail": "li:caliberliving.com:ACwAABfOoSsBnM6vWPXTzF4aRRcT8-nmCBC4lKk"
+    },
+    {
+     "id": "web:caliberliving.com:rick-jones",
+     "reason": "merge:duplicate",
+     "detail": "li:caliberliving.com:ACwAAAMA6qQBiO1XL92FW28TT3avh0BwB1rKbpQ"
+    },
+    {
+     "id": "web:caliberliving.com:jake-dzurino",
+     "reason": "merge:duplicate",
+     "detail": "li:caliberliving.com:ACwAABWxgDEBWLMV5cJ-0Ze9a_aUaw7jXoh0yX8"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:caliberliving.com:ACwAABfOoSsBnM6vWPXTzF4aRRcT8-nmCBC4lKk",
+     "reason": "merge:name_variant",
+     "detail": "Dez Grayer (web:caliberliving.com:dez-grayer)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "cap",
+   "arrived": 26,
+   "passed": 26,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0825,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000752,
+  "total_usd": 0.0833,
+  "accounts_searched": 1,
+  "people": 26,
+  "usd_per_account": 0.0833,
+  "usd_per_person": 0.0032
+ },
+ "timings": {
+  "total_seconds": 100.869,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.35,
+   "linkedin": 53.386,
+   "website": 21.578,
+   "extract": 0.003,
+   "label": 25.551,
+   "merge": 0.001,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-caliberliving-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-caliberliving-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0833,
+   "by_kind": {
+    "persona_profile": 0.0825,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000456,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "caliberliving.com",
+    "record_id": "164363be-2e10-45c1-95f9-b3d2e0f9680b",
+    "identity": {
+     "attio_name": "Caliber Living",
+     "site_name": "Caliber Living",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/caliber-living-llc",
+     "linkedin": "https://www.linkedin.com/company/caliber-living-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 30
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.caliberliving.com/team-3"
+    ],
+    "people_found": 26,
+    "people_banked": 26,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1,
+     "Leasing manager": 5,
+     "Leasing agent": 15
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 26,
+   "banked": 26,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1,
+   "Leasing manager": 5,
+   "Leasing agent": 15
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 22,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-caliberliving-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

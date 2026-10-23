@@ -1,0 +1,258 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b1-find-pearl-properties-com",
+ "label": "cursor-oct23a-b1-find-pearl-properties-com",
+ "started": "2026-10-23T13:01:53Z",
+ "ended": "2026-10-23T13:02:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.146
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.215
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:pearl-properties.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:pearl-properties.com",
+     "reason": "website:redirected",
+     "detail": "pearl-apartments.com"
+    }
+   ],
+   "seconds": 17.185
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li:pearl-properties.com:ACwAACSLv_QBKeN40tSqRkdPov0Hn3TqgLYx-04",
+     "reason": "label:not_target",
+     "detail": "Tenant Relations Front Desk Operations Manager"
+    },
+    {
+     "id": "li:pearl-properties.com:ACwAABQUMLEBfJnRXXgenNXOlFPKLqSIf2P_ujg",
+     "reason": "label:not_target",
+     "detail": "Assistant Director Of Operations"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pearl-properties.com:ACwAAArAFNwB1h3D4tnshRCqRAEU9FdjGDyla3g",
+     "reason": "label:model",
+     "detail": "Head of leasing"
+    }
+   ],
+   "seconds": 8.935
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:pearl-properties.com:ACwAAAIM7AIBfEsw-0Cp-IBAfe1cSzJ__dqMGYE",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAIM7AIBfEsw-0Cp-IBAfe1cSzJ__dqMGYE -> https://www.linkedin.com/in/angela-gray-196630b"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000339,
+  "total_usd": 0.0353,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0353,
+  "usd_per_person": 0.0088
+ },
+ "timings": {
+  "total_seconds": 44.481,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.146,
+   "linkedin": 18.215,
+   "website": 17.185,
+   "extract": 0.0,
+   "label": 8.935,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-pearl-properties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-pearl-properties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.0353,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 0.000129,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pearl-properties.com",
+    "record_id": "6371245a-8c35-4691-9640-6676dfd854c4",
+    "identity": {
+     "attio_name": "Pearl Properties Commercial Management",
+     "site_name": "Pearl Apartments",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pearl-properties-commercial-management-llc",
+     "linkedin": "https://www.linkedin.com/company/pearl-properties-commercial-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 4,
+    "people_banked": 4,
+    "by_persona": {
+     "Head of leasing": 2,
+     "Head of operations": 1,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 4,
+   "banked": 4,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Head of leasing": 2,
+   "Head of operations": 1,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin": 4
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-find-pearl-properties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}

@@ -1,0 +1,331 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-23-cursor-oct23a-b2-find-jennetteproperties-com",
+ "label": "cursor-oct23a-b2-find-jennetteproperties-com",
+ "started": "2026-10-23T13:03:01Z",
+ "ended": "2026-10-23T13:04:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.248
+  },
+  {
+   "name": "linkedin",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.135
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 36.883
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.03
+  },
+  {
+   "name": "label",
+   "arrived": 28,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:jennetteproperties.com:ACwAAAahfU8BjEELWDu1Nx6_4E1w1ksl4THoWQY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jennetteproperties.com:ACwAABHb3DcBpoeIlq_YCUVdzjjG35hs3y20JJQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jennetteproperties.com:teresa-ribaudo",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:alison-hunter",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:roxanne-klopp",
+     "reason": "label:not_target",
+     "detail": "Agent, Top Producer , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:margie-young",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:ronda-banks",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:jennetteproperties.com:bridget-gennett",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:cathy-foley",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:jane-hunter",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:kim-blakeney",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:chrissie-cummings",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:lyle-aulwurm",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:shawna-baker",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:lisa-king",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:wendy-scott",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    },
+    {
+     "id": "web:jennetteproperties.com:toyia-youtzy",
+     "reason": "label:not_target",
+     "detail": "Agent , Jennette Properties"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jennetteproperties.com:ACwAABHb3DcBpoeIlq_YCUVdzjjG35hs3y20JJQ",
+     "reason": "label:company_mismatch",
+     "detail": "jennette partnership"
+    }
+   ],
+   "seconds": 15.389
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:jennetteproperties.com:richard-jennette",
+     "reason": "merge:duplicate",
+     "detail": "li:jennetteproperties.com:ACwAAAWmwb4BduGMxOE4PhhaIh6sWeA5Qoe7LHo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jennetteproperties.com:ACwAABK6o5UBhM3TmZjf5O78q0Y2CgeZdffmujk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABK6o5UBhM3TmZjf5O78q0Y2CgeZdffmujk -> https://www.linkedin.com/in/roxanne-klopp-15929589"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "cap",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.05,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000997,
+  "total_usd": 0.051,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.051,
+  "usd_per_person": 0.0051
+ },
+ "timings": {
+  "total_seconds": 70.685,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.248,
+   "linkedin": 18.135,
+   "website": 36.883,
+   "extract": 0.03,
+   "label": 15.389,
+   "merge": 0.0,
+   "cap": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-jennetteproperties-com-people.csv",
+  "accounts_csv": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-jennetteproperties-com-accounts.csv",
+  "site_email_facts": null,
+  "site_emails": 0,
+  "source_list": "finder-persona-2026-10-23",
+  "budget": {
+   "cap_usd": 0.6,
+   "spent_usd": 0.051,
+   "by_kind": {
+    "persona_profile": 0.05,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000232,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jennetteproperties.com",
+    "record_id": "930179e1-a048-4b70-a96d-287b497e0d48",
+    "identity": {
+     "attio_name": "Jennette Properties",
+     "site_name": "Jennette Properties",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/jennette-properties-inc.",
+     "linkedin": "https://www.linkedin.com/company/jennette-properties-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "",
+     "confirmed_by": "attio_name"
+    },
+    "pulls": {
+     "M": {
+      "status": "passed",
+      "people": 12
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://jennetteproperties.com/about-us/",
+     "https://jennetteproperties.com/our-team/"
+    ],
+    "people_found": 10,
+    "people_banked": 10,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1,
+     "Leasing agent": 8
+    }
+   }
+  ],
+  "pulls_active": [
+   "M"
+  ],
+  "bank_cap": {
+   "per_level": null,
+   "per_account": null,
+   "found": 10,
+   "banked": 10,
+   "cut": 0,
+   "by_reason": {},
+   "accounts": [],
+   "people": []
+  },
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "retry": [],
+   "confirmed_by": {
+    "attio_name": 1
+   },
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1,
+   "Leasing agent": 8
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 9
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [],
+  "budget_skipped": {
+   "cap_usd": 0.6,
+   "pulls": 0,
+   "by_pull": {},
+   "website": 0,
+   "label_rows": 0,
+   "accounts": []
+  },
+  "fixtures": null,
+  "throttled": {},
+  "pulls_cache": {
+   "path": "/workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b2-find-jennetteproperties-com-pulls.jsonl",
+   "entries": 1
+  }
+ }
+}
