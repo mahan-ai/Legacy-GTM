@@ -36,3 +36,33 @@ run report: /workspace/tools/ingest/runs/2026-10-23-sweep-completed.json
 [exit 0]
 
 $ /usr/bin/python3 -u context/process/workflows/batch/pick.py --label cursor-oct23a --batches b1,b2,b3,b4 --plan-date 2026-10-06 --apply   [2026-10-23T12:50:33Z]
+fresh ranked: 51-250 308, 11-50 2358; pre-checking 129
+fresh pool before this pick (uncapped): In-ICP 4742, never picked 2666 (51-250 308, 11-50 2358)
+batch_log: 94 rows (89 batches, 15 days) written to Batches!A1:Y95
+batch_log: Daily: 23 days; totals People contacted 2330, Emails sent 2217, Accounts used 1846, Accounts selected 1836, People found 11303, Contacted at searched accounts 2198, New conversations 13; reached to date 1277, In-ICP 4065, never picked 1988; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M24 + Daily!O1:O2
+account  arrived 129  passed 129  stopped 0  BALANCED
+identity  arrived 129  passed 129  stopped 0  BALANCED
+icp  arrived 129  passed 129  stopped 0  BALANCED
+[identity] names: {'keep': 129}; linkedin: {'keep': 129}
+[identity] icp: {} asked 0, not asked {'icp_status set': 129}; $0.0000 of $0.50
+[identity] /workspace/tools/finder/runs/2026-10-23-cursor-oct23a-precheck-identity.csv
+==============================================================
+APPLY — writing to Attio
+==============================================================
+
+IDENTITY   129 accounts, 0 written: 0 company names, 0 company LinkedIn pages, 0 binned (icp_status Unreachable), 0 ICP verdicts on blank accounts; 0 not written, Attio changed after the finder read it
+                129  identity:nothing_to_write
+
+run report: /workspace/tools/ingest/runs/2026-10-23-cursor-oct23a-precheck.json
+ledger: balanced — 129 accounts in, 129 stopped with a reason
+passing pre-check: 51-250 62, 11-50 67
+b1: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct23a-b1-cohort.txt
+b2: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct23a-b2-cohort.txt
+b3: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct23a-b3-cohort.txt
+b4: 25 accounts (12 at 51-250) -> tools/planner/runs/2026-10-06-cursor-oct23a-b4-cohort.txt
+finder job list: tools/planner/runs/2026-10-06-cursor-oct23a-find.txt
+pool after this pick: In-ICP 4742, never picked 2566 (51-250 260, 11-50 2306) -> tools/planner/runs/2026-10-23-cursor-oct23a-pool.json
+git: pick files committed and pushed to main (10 files)
+batch_log: 94 rows (89 batches, 15 days) written to Batches!A1:Y95
+batch_log: Daily: 23 days; totals People contacted 2330, Emails sent 2217, Accounts used 1946, Accounts selected 1836, People found 11303, Contacted at searched accounts 2198, New conversations 13; reached to date 1277, In-ICP 4742, never picked 2566; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M24 + Daily!O1:O2
+[exit 0]
