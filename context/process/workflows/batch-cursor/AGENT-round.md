@@ -151,8 +151,8 @@ first). When they are not, use the terminal instead:
 python3 X/exa_cli.py search "<query>" --job <job>
 python3 X/exa_cli.py fetch <url> --job <job>
 ```
-`<job>` is the subagent's job (listings, identify, openers, judge). Searches return 3 results
-by default; don't raise `--n` (context/process/19-exa-cost-trim.md).
+`<job>` is the subagent's job (listings, identify, openers, judge). Exa bills a flat $0.007
+per search, so what costs money is the number of calls, not results (context/process/19-exa-cost-trim.md).
 A prompt file that asks you to load `mcp__exa__web_search_exa` / `web_fetch_exa` through
 ToolSearch means these two tools, by either route.
 

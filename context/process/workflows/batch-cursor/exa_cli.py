@@ -3,15 +3,16 @@
 agents on a Cursor cloud VM where the Exa MCP tools may not be configured. A
 prompt that says "mcp__exa__web_search_exa" / "web_fetch_exa" means these.
 
-    exa_cli.py search "Zillow 123 Main St Springfield IL rental" [--n 3] [--job listings]
+    exa_cli.py search "Zillow 123 Main St Springfield IL rental" [--n 5] [--job listings]
     exa_cli.py fetch https://www.zillow.com/homes/... [--chars 6000] [--job openers]
 
 Prints JSON: a list of {title, url, published, text}. The key comes from
 EXA_API_KEY (environment or the repo's .env) and is never printed.
 
 2026-10-23 cost trim (context/process/19-exa-cost-trim.md):
-- `--n` defaults to 3, not 5. The code-side hook search has run on 3 since
-  2026-09-15, and each extra result is a billed page of text.
+- `--n` stays at 5: a live check on 2026-10-23 showed Exa bills a flat
+  $0.007 per search for 1, 3, 5 or 10 results, text included, so fewer
+  results save nothing and only cost evidence.
 - `--job` (listings / identify / openers / judge) is logged on every line,
   so a round's subagent spend can be split by job.
 - A failed call is logged too (`status`, `error`), not just exited on.
@@ -195,7 +196,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest='cmd', required=True)
     s = sub.add_parser('search')
     s.add_argument('query')
-    s.add_argument('--n', type=int, default=3)
+    s.add_argument('--n', type=int, default=5)
     s.add_argument('--chars', type=int, default=1500)
     f = sub.add_parser('fetch')
     f.add_argument('urls', nargs='+')

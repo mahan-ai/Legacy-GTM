@@ -58,7 +58,7 @@ If a bar fails, flip that WP's switch and record it here.
 
 | WP | Status | Switch state shipped |
 |---|---|---|
-| 1 Results 5 → 3 | done | on |
+| 1 Results 5 → 3 | **reverted by a live check** | off (back to 5) |
 | 2 Logging (job, failures, per-round file committed) | done | on |
 | 3 Within-round cache | done | on (`EXA_CACHE=0` / `--no-cache` off) |
 | 4 Caps + "Already searched" | done, both batch paths (Cursor agent files; Claude Code v5 judge line; shared identify/listings prompts) | on |
@@ -72,7 +72,8 @@ If a bar fails, flip that WP's switch and record it here.
 - All 8 homepages were readable and carried **no** LinkedIn company link, so WP6a would have killed every successful repair. Exa's company entries carry the link; the firm's own pages don't.
 - The 4 "found nothing" accounts found nothing either way.
 - Lesson: the audit inferred both from logs. One live call disproved them ([[falsify-contract-by-hand-first]]).
-- Expected saving drops to about **$3–4.5 a week** (WP1–4 and 6b).
+- **WP1 too:** the same day, `numResults` 3, 5 and 10 (and no text) each billed exactly **$0.007**. Exa's pricing is now flat per search with text included, so WP1 saved nothing and only cut evidence. `--n` is back to 5. **Exa cost is the number of calls, nothing else.** That leaves WP3 (no repeat calls), WP4 (call caps) and 6b (no repair call when the website covered the account).
+- Expected saving drops to about **$2–3.5 a week**.
 
 - Tests: every finder, research and batch-cursor suite passes. One planner test (`test_channels`, LinkedIn copy sections) fails on `origin/main` too, so it's unrelated.
 - The first round after this push is the readout above. Its report shows subagent Exa split by job (`listings $x / n; identify …`).

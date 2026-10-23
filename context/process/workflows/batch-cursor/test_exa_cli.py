@@ -206,7 +206,7 @@ def counting_post(doc):
     return _post, calls
 
 
-def test_default_n_is_3_and_job_logged():
+def test_default_n_is_5_and_job_logged():
     def body(root):
         real_post = ec.post
         ec.post, calls = counting_post({'results': [], 'costDollars': {'total': 0.004}})
@@ -215,9 +215,9 @@ def test_default_n_is_3_and_job_logged():
                 ec.main(['search', 'q', '--job', 'identify'])
         finally:
             ec.post = real_post
-        check('numResults sent', calls[0][1]['numResults'], 3)
+        check('numResults sent', calls[0][1]['numResults'], 5)
         row = log_lines(root)[0]
-        check('num_results logged', row['num_results'], 3)
+        check('num_results logged', row['num_results'], 5)
         check('job logged', row['job'], 'identify')
     with_root(body)
 
@@ -315,7 +315,7 @@ def test_round_vm_logs_per_round_file():
 
 TESTS = [test_search_logs_without_network, test_fetch_logs_urls_truncated, test_tags_included_only_when_set,
          test_no_tags_when_unset, test_unwritable_log_never_breaks_the_call, test_main_never_prints_the_key,
-         test_default_n_is_3_and_job_logged, test_failure_is_logged_and_exits_1, test_repeat_call_served_from_cache,
+         test_default_n_is_5_and_job_logged, test_failure_is_logged_and_exits_1, test_repeat_call_served_from_cache,
          test_cache_off_switches, test_round_vm_logs_per_round_file]
 
 
