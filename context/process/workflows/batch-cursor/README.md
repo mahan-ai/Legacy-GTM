@@ -124,7 +124,7 @@ What this fixes:
 | `gsheets_replay.py` | A read-only stand-in for `~/bin/gsheets`. It serves a sheet snapshot (the 3 ranges the planner reads), so the cloud VM needs no crm@ Google login, and it refuses writes |
 | `exa_cli.py` | Exa search / fetch from the terminal, for when the Exa MCP isn't configured |
 | `AGENT.md` | The cloud agent's procedure, rules, tasks, report format and the approved-dispatch steps |
-| `.cursor/agents/batch-*.md` | The 5 judgment subagents, `model: inherit` (stays on the parent's Grok) |
+| `.cursor/agents/batch-*.md` | The 5 judgment subagents, pinned to `model: grok-4.7[fast=false]` (standard-tier Grok, not Fast) |
 
 ## One-time setup (Luka, about 15 minutes)
 

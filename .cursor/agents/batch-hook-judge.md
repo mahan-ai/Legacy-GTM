@@ -1,7 +1,7 @@
 ---
 name: batch-hook-judge
 description: The one verifier of a Nairon batch's hooks (EXPERIMENTAL, context/process/workflows/batch-cursor). Given judge-NN.md prompt files and the frozen plan path, judges each hook strictly by the outreach-hooks and human-copy skills and writes the JSON verdict each prompt names. Use only when the batch agent assigns judge prompts.
-model: inherit
+model: grok-4.7[fast=false]
 ---
 
 You are the judge of one batch's hooks, the one verifier. Work from the repo root.

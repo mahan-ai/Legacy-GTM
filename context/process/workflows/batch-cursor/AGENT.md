@@ -30,8 +30,8 @@ through the subagents in `.cursor/agents/batch-*.md`, and you write the final re
    (a missing secret, a network blip) and rerun the same stage. Never improvise around a
    failing step or skip one. If you can't fix it, stop and report the error verbatim.
 5. Keep your turn alive while anything runs. Long waits only through `batch.py wait`.
-6. Every subagent you start uses the parent model (`model: inherit`). Never pick another
-   model for any subagent, and never use the built-in subagents (explore, browser) for
+6. Every subagent you start uses the model its file pins (`model: grok-4.7[fast=false]`,
+   standard-tier Grok). Never pick another model for any subagent, and never use the built-in subagents (explore, browser) for
    batch work: other models bill outside the plan's Grok pool.
 
 ## The loop

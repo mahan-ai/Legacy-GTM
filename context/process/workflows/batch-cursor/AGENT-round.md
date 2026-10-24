@@ -28,11 +28,13 @@ report at the end.** You do not decide what runs next, ever.
    Anything else — a code bug, a vendor outage, bad data, money (the spend guard) — you
    stop and report the error verbatim. Never improvise around a failing step, never skip
    one, never hand-edit a state or run file.
-6. Every subagent runs with `model: inherit` (stays on the parent's Grok). Only launch
-   the five `batch-*` subagents this file names (`batch-listings`, `batch-openers`,
-   `batch-identify`, `batch-hook-writer`, `batch-hook-judge`). Never the built-in
-   subagents (explore, browser) for batch work — another model bills outside the plan's
-   Grok pool.
+6. Every subagent runs on the model its file pins: `model: grok-4.7[fast=false]`, standard
+   (non-Fast) Grok 4.7, half the Fast rate (Fast is the default tier on our plan, so
+   `inherit` billed every subagent at 2x; 2026-10-24 cost research). Never name another
+   model when you launch one. Only launch the five `batch-*` subagents this file names
+   (`batch-listings`, `batch-openers`, `batch-identify`, `batch-hook-writer`,
+   `batch-hook-judge`). Never the built-in subagents (explore, browser) for batch work —
+   another model bills outside the plan's Grok pool.
 
 ## The loop
 

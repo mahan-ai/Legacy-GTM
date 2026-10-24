@@ -72,7 +72,8 @@ flowchart TD
    - run `round.py next`, which advances everything it can, waits up to 9 minutes, and
      prints the pending tasks
    - launch one Cursor subagent per task, in parallel (`.cursor/agents/batch-*.md`,
-     `model: inherit`, so it stays in the Grok pool)
+     pinned to `model: grok-4.7[fast=false]`: standard-tier Grok in the Grok pool, half
+     the Fast rate that `inherit` billed; 2026-10-24 cost research)
    - run `round.py next` again, and repeat until it prints DONE
 
    It never decides what comes next. `round.py` checks every response file and re-issues

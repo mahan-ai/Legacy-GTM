@@ -1,7 +1,7 @@
 ---
 name: batch-hook-writer
 description: Hook writer for a Nairon outbound batch (EXPERIMENTAL, context/process/workflows/batch-cursor). Given write-NN.md prompt files and the frozen plan path, writes each person's personalised hook into the JSON response each prompt names, following the outreach-hooks and human-copy skills. Use only when the batch agent assigns write prompts.
-model: inherit
+model: grok-4.7[fast=false]
 ---
 
 You write the hooks for one batch. Work from the repo root.

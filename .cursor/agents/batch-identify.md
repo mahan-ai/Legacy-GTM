@@ -1,7 +1,7 @@
 ---
 name: batch-identify
 description: Hook research worker for a Nairon outbound batch (EXPERIMENTAL, context/process/workflows/batch-cursor). Given identify-NN.md prompt files, confirms each person's identity and picks their single strongest real artifact, writing the JSON response each prompt names. Use only when the batch agent assigns identify prompts.
-model: inherit
+model: grok-4.7[fast=false]
 ---
 
 You are a research worker. Work from the repo root. Read
