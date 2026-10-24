@@ -1,0 +1,27 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "040128d8-fe24-469c-a859-9d1b4f58a60c",
+      "domain": "plusmanagement.net",
+      "name": "Plus Property Management",
+      "listing_model": "per-address",
+      "live_listings": 28,
+      "feed_url": "https://plusproperty.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "736 Hillside Drive",
+        "address_full": "736 Hillside Drive, Solvang, CA 93463",
+        "days": 69,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-16",
+        "source_url": "https://www.zillow.com/homes/736-Hillside-Drive-Solvang,-CA-93463_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Plus Property Management's AppFolio feed today as 736 Hillside Drive, Solvang, CA 93463, $4,500, 3 bd/2 ba, contact PLUS PROPERTY MANAGEMENT (SANTA YNEZ VALLEY). The Zillow rental description matches that feed verbatim and the 10/7/2026 price change is $4,500."
+      },
+      "evidence": "AppFolio https://plusproperty.appfolio.com/listings/detail/2e585119-47f1-4337-a383-a6d5429b3763 showed 736 Hillside Drive live on 2026-10-24. Zillow price history's latest Listed for rent row is 2026-08-16 ($5,195), then price changes through 2026-10-07 at $4,500; 2026-10-24 minus 2026-08-16 is 69 days. The page city is Solvang, CA 93463.",
+      "unknowns": "The other 27 live feed addresses were not individually dated. Anything listed before 2026-08-16 would be 70 or more days and is excluded, so this is the oldest date still inside the window; a same-day tie was not checked."
+    }
+  ]
+}
