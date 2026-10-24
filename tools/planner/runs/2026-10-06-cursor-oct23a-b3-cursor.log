@@ -530,3 +530,45 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-24T17:08:41Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct23a-b3-c8-input.json --label cursor-oct23a-b3-c8 --cap-usd 0.10 --apply   [2026-10-24T17:08:41Z]
+pick  arrived 1  passed 1  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 1  passed 0  stopped 1  BALANCED
+finders  arrived 1  passed 0  stopped 1  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 1  passed 0  stopped 1  BALANCED
+write  arrived 1  passed 1  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (1)  7f5f6d31-1306-47ac-b27a-166d91bf6cd7
+-- finders stopped, by reason --
+  finder:not_found  (1)  7f5f6d31-1306-47ac-b27a-166d91bf6cd7
+-- outcome stopped, by reason --
+  contact:not_found  (1)  7f5f6d31-1306-47ac-b27a-166d91bf6cd7
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-23-cursor-oct23a-b3-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct23a-b3-final-plan.json --label cursor-oct23a-b3-openers   [2026-10-24T17:09:58Z]
+run 2026-10-24-cursor-oct23a-b3-openers
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-02.md
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-03.md
+openers  arrived 42  passed 26  stopped 16  BALANCED
+-- openers stopped, by reason --
+  openers:held  (10)  576c78c1-edb7-43e5-b6f9-4c4bdc114690, 78033fa8-e6e8-4e6d-b013-ce35a0cb7888, 5cce5dea-b812-465d-a14e-b2c9c33f53fa, 7c48f43c-aa6c-482f-933e-72d41ed606d9, 00734351-07a4-44d8-ac30-fc4a12ca9924
+  openers:not_sales  (5)  52945893-0001-4ae7-b301-af3aeefab880, 1266a785-1fd1-4754-a7ed-be3847684335, 3adc240e-e91d-4cf4-8dc9-5824a5281d9d, 8a665811-3719-420a-b147-f9595a6516fe, 2558c02c-f54d-4885-be5d-45bb58cd3c8c
+  openers:no_email  (1)  7f5f6d31-1306-47ac-b27a-166d91bf6cd7
+report /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b3-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct23a-b3-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct23a-b3-final-research-emailable.json   [2026-10-24T17:09:58Z]
+hookable: 10 of 10 -> tools/planner/runs/2026-10-06-cursor-oct23a-b3-final-research-emailable.json Email 10
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct23a-b3-final-research-emailable.json --label cursor-oct23a-b3-hooks --max-searches 600 --batch-size 5   [2026-10-24T17:09:59Z]
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/identify-01.md
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b3-hooks/prompts/identify-02.md
+intake  arrived 10  passed 10  stopped 0  BALANCED
+discover  arrived 10  passed 10  stopped 0  BALANCED
+exa: $0.17 total, $0.017/person (target $0.20), not adapted
+[exit 0]

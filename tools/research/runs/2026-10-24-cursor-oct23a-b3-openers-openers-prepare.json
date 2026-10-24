@@ -1,0 +1,118 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-24-cursor-oct23a-b3-openers-openers-prepare",
+ "label": "cursor-oct23a-b3-openers-openers-prepare",
+ "started": "2026-10-24T17:09:58Z",
+ "ended": "2026-10-24T17:09:58Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 42,
+   "passed": 26,
+   "stopped": [
+    {
+     "id": "576c78c1-edb7-43e5-b6f9-4c4bdc114690",
+     "reason": "openers:held",
+     "detail": "row 2 (plusmanagement.net): pick is held"
+    },
+    {
+     "id": "78033fa8-e6e8-4e6d-b013-ce35a0cb7888",
+     "reason": "openers:held",
+     "detail": "row 3 (cityhabitatchicago.com): pick is held"
+    },
+    {
+     "id": "52945893-0001-4ae7-b301-af3aeefab880",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (homeleasing.net): lane content"
+    },
+    {
+     "id": "1266a785-1fd1-4754-a7ed-be3847684335",
+     "reason": "openers:not_sales",
+     "detail": "row 12 (celticpropertymanagement.com): lane content"
+    },
+    {
+     "id": "3adc240e-e91d-4cf4-8dc9-5824a5281d9d",
+     "reason": "openers:not_sales",
+     "detail": "row 15 (jacobsonequities.com): lane content"
+    },
+    {
+     "id": "5cce5dea-b812-465d-a14e-b2c9c33f53fa",
+     "reason": "openers:held",
+     "detail": "row 17 (thecopleygroup.com): pick is held"
+    },
+    {
+     "id": "7c48f43c-aa6c-482f-933e-72d41ed606d9",
+     "reason": "openers:held",
+     "detail": "row 18 (eaglepointco.com): pick is held"
+    },
+    {
+     "id": "8a665811-3719-420a-b147-f9595a6516fe",
+     "reason": "openers:not_sales",
+     "detail": "row 20 (goparkproperties.com): lane content"
+    },
+    {
+     "id": "7f5f6d31-1306-47ac-b27a-166d91bf6cd7",
+     "reason": "openers:no_email",
+     "detail": "row 21 (blueridgecompanies.com): no email yet, still needs a contact lookup"
+    },
+    {
+     "id": "00734351-07a4-44d8-ac30-fc4a12ca9924",
+     "reason": "openers:held",
+     "detail": "row 23 (celticpropertymanagement.com): pick is held"
+    },
+    {
+     "id": "03184014-060d-497a-a6c4-1fac4e5161d9",
+     "reason": "openers:held",
+     "detail": "row 24 (questar.net): pick is held"
+    },
+    {
+     "id": "2558c02c-f54d-4885-be5d-45bb58cd3c8c",
+     "reason": "openers:not_sales",
+     "detail": "row 27 (blueridgecompanies.com): lane content"
+    },
+    {
+     "id": "3d3a6001-2526-443d-9047-f9c03b0764d7",
+     "reason": "openers:held",
+     "detail": "row 29 (cwres.com): pick is held"
+    },
+    {
+     "id": "3dde2c9d-7db5-4c70-8a81-c9bda45ed4d2",
+     "reason": "openers:held",
+     "detail": "row 30 (pihc.com): pick is held"
+    },
+    {
+     "id": "ce353084-5f33-4bd7-a602-ad3d4d2fdfdb",
+     "reason": "openers:held",
+     "detail": "row 36 (trprop.com): pick is held"
+    },
+    {
+     "id": "453a2175-2994-4b3c-ba67-1247868a3d74",
+     "reason": "openers:held",
+     "detail": "row 42 (trprop.com): pick is held"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.006
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.006,
+  "by_stage": {
+   "openers": 0.006
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-24-cursor-oct23a-b3-openers",
+  "today": "2026-10-24",
+  "source": "tools/planner/runs/2026-10-06-cursor-oct23a-b3-final-plan.json",
+  "prompts": [
+   "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-01.md",
+   "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-02.md",
+   "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b3-openers/prompts/openers-03.md"
+  ]
+ }
+}

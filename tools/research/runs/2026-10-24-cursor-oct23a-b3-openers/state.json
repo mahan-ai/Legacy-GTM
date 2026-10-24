@@ -1,0 +1,1665 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-24-cursor-oct23a-b3-openers",
+ "label": "cursor-oct23a-b3-openers",
+ "started": "2026-10-24T17:09:58Z",
+ "today": "2026-10-24",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct23a-b3-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-23-cursor-oct23a-b3-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "02655912-b2d3-4c33-bd07-40b2cf84428c": {
+   "record_id": "02655912-b2d3-4c33-bd07-40b2cf84428c",
+   "account_id": "0206de46-e122-44b2-ac83-0b51e7a410ac",
+   "first_name": "Jeff",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "valleyincome.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "unit 12 at 6802 N 17th Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0206de46-e122-44b2-ac83-0b51e7a410ac",
+     "domain": "valleyincome.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 6802 N 17th Ave, APT 12, Phoenix, AZ 85015 has a latest Listed for rent row on 9/14/2026 at $995. 2026-10-23 minus 2026-09-14 is 39 days. The same unit is on the AppFolio feed today. Dated comparisons that were newer: 6112 N 35th Ave unit 2 listed 10/7/2026 (16 days) and 6448 W Fawn Dr listed 10/8/2026 (15 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0206de46-e122-44b2-ac83-0b51e7a410ac",
+     "domain": "valleyincome.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "unit 12 at 6802 N 17th Ave",
+     "source_url": "https://www.zillow.com/homes/6802-N-17th-Avenue-Phoenix,-AZ-85015_rb/",
+     "evidence": "valleyincome.com links to valleyincomeprop.appfolio.com, which lists 6802 N 17th Ave, #12, Phoenix, AZ 85015 as a 1-bed available now at $995. Zillow's rental page for that unit, in Phoenix, shows the same $995. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "0206de46-e122-44b2-ac83-0b51e7a410ac",
+     "domain": "valleyincome.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "39",
+     "source_url": "https://www.zillow.com/homes/6802-N-17th-Avenue-Phoenix,-AZ-85015_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-09-14"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "7",
+    "8",
+    "9",
+    "09",
+    "10",
+    "12",
+    "14",
+    "15",
+    "16",
+    "17",
+    "23",
+    "35",
+    "39",
+    "995",
+    "2026",
+    "6112",
+    "6448",
+    "6802",
+    "85015"
+   ],
+   "body": ""
+  },
+  "4dfa10c1-a401-4fd0-a8d6-886e440ec995": {
+   "record_id": "4dfa10c1-a401-4fd0-a8d6-886e440ec995",
+   "account_id": "02d0ad87-e479-405c-8631-f5bc7f5389dd",
+   "first_name": "Diane",
+   "job_title": "SENIOR VICE PRESIDENT OPERATIONS",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "zocalodevelopment.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Reno studio at EDIT at River North",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "02d0ad87-e479-405c-8631-f5bc7f5389dd",
+     "domain": "zocalodevelopment.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; editatrivernorth.com/apartments/ lists Reno as a studio with 1 unit available. Zillow's EDIT building page at 3463 Walnut St, Denver, CO 80205 shows 18 available units, including a 439 sq ft studio (unit 705) available now. livecoda.com/apartments/ separately shows 13 available units across seven floor plans."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "02d0ad87-e479-405c-8631-f5bc7f5389dd",
+     "domain": "zocalodevelopment.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the Reno studio at EDIT at River North",
+     "source_url": "https://editatrivernorth.com/apartments/",
+     "evidence": "Zocalo Community Development's EDIT community page lists its role as Developer, General Contractor, and Property Manager, and the EDIT apartments page shows the Reno studio (439 sq ft, 1 unit available, from $1,146). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "13",
+    "18",
+    "146",
+    "439",
+    "705",
+    "3463",
+    "80205"
+   ],
+   "body": ""
+  },
+  "37d8348b-f1f1-4d03-a4a1-4e8ed749e2fb": {
+   "record_id": "37d8348b-f1f1-4d03-a4a1-4e8ed749e2fb",
+   "account_id": "23d0581e-71bf-4e60-b0c1-f572be3a2fdd",
+   "first_name": "McKenzie",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "phillipsmanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Colfax at Brigham Ridge",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "23d0581e-71bf-4e60-b0c1-f572be3a2fdd",
+     "domain": "phillipsmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Colfax page lists apartment 12281H at $1,345 as Available Now, plus 12243D (July 26, 2026) and 12262H (August 20, 2026). The Brigham Ridge floor-plan index also marks The Oak Ridge, The Stokesdale, and The Summerfield available, including a Colfax date of October 20, 2026."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "23d0581e-71bf-4e60-b0c1-f572be3a2fdd",
+     "domain": "phillipsmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the Colfax at Brigham Ridge",
+     "source_url": "https://www.brighamridgeapartments.com/floorplans/one-bedroom/the-colfax",
+     "evidence": "Phillips Management Group's site hosts https://www.phillipsmanagement.com/apartments/North%20Carolina/Greensboro/brigham-ridge-apartments/the-summerfield, titled as a Brigham Ridge floor plan of Phillips Management Group. The community site shows The Colfax unit 12281H available now at 1220 Pleasant Ridge Road, Greensboro, NC 27409. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "20",
+    "26",
+    "345",
+    "1220",
+    "2026",
+    "12243",
+    "12262",
+    "12281",
+    "27409"
+   ],
+   "body": ""
+  },
+  "684b8f2b-3f56-40a6-a0ca-655cc17a6233": {
+   "record_id": "684b8f2b-3f56-40a6-a0ca-655cc17a6233",
+   "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+   "first_name": "Zachary",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "thecopleygroup.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 44A-02 at 44A Joy St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+     "domain": "thecopleygroup.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; apartments.json on thecopleygroup.com currently holds 45 residential units. RentCafe's 44A Joy St floor plan lists #44A-02 (379 sq ft, $2,350) and #44A-03 ($2,500). The JSON available date for 44A-02 is 08/01/2026, which is a move-in date, not a listed date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+     "domain": "thecopleygroup.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "unit 44A-02 at 44A Joy St",
+     "source_url": "https://44a-joy-st-1-rentcafewebsite.securecafe.com/onlineleasing/44a-joy-st-1/availableunits.aspx?myOlePropertyId=1316342&floorPlans=4258043",
+     "evidence": "The Copley Group's apartment search is fed by its apartments.json, which lists unit 44A-02 at 44a Joy St, Boston, MA 02114, a 1-bed at $2,350, and the 44-44A Joy Street property page is on thecopleygroup.com. The linked RentCafe floor plan shows apartment #44A-02 at $2,350. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "01",
+    "02",
+    "03",
+    "08",
+    "44",
+    "45",
+    "350",
+    "379",
+    "500",
+    "2026",
+    "02114"
+   ],
+   "body": ""
+  },
+  "7d04a6bd-7d12-43b2-8148-6a7e10f0c075": {
+   "record_id": "7d04a6bd-7d12-43b2-8148-6a7e10f0c075",
+   "account_id": "18c27797-635c-4501-8d30-54e3596e5b34",
+   "first_name": "Andriella",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "landcoapartments.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed, 585 sq ft at Peppercorn Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "18c27797-635c-4501-8d30-54e3596e5b34",
+     "domain": "landcoapartments.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The properties page embeds 17 RentCafe communities, all marked active with available units (367 units across the feed). Peppercorn at 3475 Woodward Avenue SW, Wyoming, MI 49509 lists floor plan '1 Bed, 1 Bath - 585 sq ft' as available with 3 units."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "18c27797-635c-4501-8d30-54e3596e5b34",
+     "domain": "landcoapartments.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the 1-bed, 585 sq ft at Peppercorn Apartments",
+     "source_url": "https://www.landcoapartments.com/apartments/peppercorn-apartments/",
+     "evidence": "Peppercorn Apartments is on Land & Company's properties feed, and that page's floor-plan data shows the 1 Bed, 1 Bath, 585 sq ft plan with 3 units available from $1,040. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "17",
+    "040",
+    "367",
+    "585",
+    "3475",
+    "49509"
+   ],
+   "body": ""
+  },
+  "88773ec7-aada-4f85-bf68-81f45d2b2739": {
+   "record_id": "88773ec7-aada-4f85-bf68-81f45d2b2739",
+   "account_id": "1b791047-0790-4c82-bc91-c8e78c5cb46c",
+   "first_name": "Luis",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "barvin.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the A5 1-bed at Revl Heights",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1b791047-0790-4c82-bc91-c8e78c5cb46c",
+     "domain": "barvin.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; barvin.com describes Barvin as a multifamily manager and its RentCafe search lists communities with rents, including Revl Heights at 825 Usener St, Houston, TX 77009, where the 1-bed A5 plan shows 'Only 1 Left!'."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1b791047-0790-4c82-bc91-c8e78c5cb46c",
+     "domain": "barvin.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the A5 1-bed at Revl Heights",
+     "source_url": "https://www.barvin.com/apartments/tx/houston/heights-at-woodland-park/default",
+     "evidence": "The Revl Heights page is on barvin.com and is titled as a Barvin property; its availability section lists the A5 1-bed, 844 sq ft, as only 1 left from $1,829. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "5",
+    "825",
+    "829",
+    "844",
+    "77009"
+   ],
+   "body": ""
+  },
+  "465022a3-5d46-4ca6-8f3f-d519857457d9": {
+   "record_id": "465022a3-5d46-4ca6-8f3f-d519857457d9",
+   "account_id": "1b791047-0790-4c82-bc91-c8e78c5cb46c",
+   "first_name": "Eric",
+   "job_title": "Founder, Chairman, and CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "barvin.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the A5 1-bed at Revl Heights",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1b791047-0790-4c82-bc91-c8e78c5cb46c",
+     "domain": "barvin.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; barvin.com describes Barvin as a multifamily manager and its RentCafe search lists communities with rents, including Revl Heights at 825 Usener St, Houston, TX 77009, where the 1-bed A5 plan shows 'Only 1 Left!'."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1b791047-0790-4c82-bc91-c8e78c5cb46c",
+     "domain": "barvin.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the A5 1-bed at Revl Heights",
+     "source_url": "https://www.barvin.com/apartments/tx/houston/heights-at-woodland-park/default",
+     "evidence": "The Revl Heights page is on barvin.com and is titled as a Barvin property; its availability section lists the A5 1-bed, 844 sq ft, as only 1 left from $1,829. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "5",
+    "825",
+    "829",
+    "844",
+    "77009"
+   ],
+   "body": ""
+  },
+  "a8fd9c55-e816-4d47-a26b-6660565076dd": {
+   "record_id": "a8fd9c55-e816-4d47-a26b-6660565076dd",
+   "account_id": "02d0ad87-e479-405c-8631-f5bc7f5389dd",
+   "first_name": "Susan",
+   "job_title": "CO-FOUNDER, PRINCIPAL CHIEF OPERATING OFFICER CAPS",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "zocalodevelopment.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Reno studio at EDIT at River North",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "02d0ad87-e479-405c-8631-f5bc7f5389dd",
+     "domain": "zocalodevelopment.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; editatrivernorth.com/apartments/ lists Reno as a studio with 1 unit available. Zillow's EDIT building page at 3463 Walnut St, Denver, CO 80205 shows 18 available units, including a 439 sq ft studio (unit 705) available now. livecoda.com/apartments/ separately shows 13 available units across seven floor plans."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "02d0ad87-e479-405c-8631-f5bc7f5389dd",
+     "domain": "zocalodevelopment.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the Reno studio at EDIT at River North",
+     "source_url": "https://editatrivernorth.com/apartments/",
+     "evidence": "Zocalo Community Development's EDIT community page lists its role as Developer, General Contractor, and Property Manager, and the EDIT apartments page shows the Reno studio (439 sq ft, 1 unit available, from $1,146). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "13",
+    "18",
+    "146",
+    "439",
+    "705",
+    "3463",
+    "80205"
+   ],
+   "body": ""
+  },
+  "4ff7cdd7-4d10-4f97-ba69-ed2806b0ac52": {
+   "record_id": "4ff7cdd7-4d10-4f97-ba69-ed2806b0ac52",
+   "account_id": "040128d8-fe24-469c-a859-9d1b4f58a60c",
+   "first_name": "Marina",
+   "job_title": "Marketing and Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "plusmanagement.net",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "736 Hillside Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "040128d8-fe24-469c-a859-9d1b4f58a60c",
+     "domain": "plusmanagement.net",
+     "found_at": "2026-10-24",
+     "expires_at": "2026-10-26",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; AppFolio https://plusproperty.appfolio.com/listings/detail/2e585119-47f1-4337-a383-a6d5429b3763 showed 736 Hillside Drive live on 2026-10-24. Zillow price history's latest Listed for rent row is 2026-08-16 ($5,195), then price changes through 2026-10-07 at $4,500; 2026-10-24 minus 2026-08-16 is 69 days. The page city is Solvang, CA 93463."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "040128d8-fe24-469c-a859-9d1b4f58a60c",
+     "domain": "plusmanagement.net",
+     "found_at": "2026-10-24",
+     "expires_at": "2026-10-26",
+     "name": "listing_name",
+     "value": "736 Hillside Drive",
+     "source_url": "https://www.zillow.com/homes/736-Hillside-Drive-Solvang,-CA-93463_rb/",
+     "evidence": "On Plus Property Management's AppFolio feed today as 736 Hillside Drive, Solvang, CA 93463, $4,500, 3 bd/2 ba, contact PLUS PROPERTY MANAGEMENT (SANTA YNEZ VALLEY). The Zillow rental description matches that feed verbatim and the 10/7/2026 price change is $4,500. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "040128d8-fe24-469c-a859-9d1b4f58a60c",
+     "domain": "plusmanagement.net",
+     "found_at": "2026-10-24",
+     "expires_at": "2026-10-26",
+     "name": "listing_days",
+     "value": "69",
+     "source_url": "https://www.zillow.com/homes/736-Hillside-Drive-Solvang,-CA-93463_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-24 minus listed 2026-08-16"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "7",
+    "07",
+    "08",
+    "10",
+    "16",
+    "24",
+    "69",
+    "195",
+    "500",
+    "736",
+    "2026",
+    "93463"
+   ],
+   "body": ""
+  },
+  "fdc1b9fe-8705-4f10-8244-9766ae103e81": {
+   "record_id": "fdc1b9fe-8705-4f10-8244-9766ae103e81",
+   "account_id": "01bd1ae3-da81-40a2-a077-76efa96665c5",
+   "first_name": "Jean",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "micozzimanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 4106 at Bainbridge Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "01bd1ae3-da81-40a2-a077-76efa96665c5",
+     "domain": "micozzimanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The firm's RentCafe search header reads '80 apartments' and the Johnston filter returns Bainbridge from $1,795 with 815-965 sq ft. Apartment Finder, last updated 2 weeks ago, lists unit 4106 available now on the One Bedroom plan."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "01bd1ae3-da81-40a2-a077-76efa96665c5",
+     "domain": "micozzimanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "unit 4106 at Bainbridge Apartments",
+     "source_url": "https://www.apartmentfinder.com/Rhode-Island/Johnston-Apartments/Bainbridge-Apartment-Homes-Apartments",
+     "evidence": "micozzimanagement.com redirects to micozzicompanies.com, whose Bainbridge Apartments page points at apartments.micozzicompanies.com. That RentCafe search lists Bainbridge Apartments at 363 Simmonsville Avenue, Johnston, RI 02919, 1- and 2-bedrooms from $1,795. Apartment Finder's matching floor plan shows unit 4106, a 1-bed, 815 sq ft, at $1,795, available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "80",
+    "363",
+    "795",
+    "815",
+    "965",
+    "4106",
+    "02919"
+   ],
+   "body": ""
+  },
+  "51065fc0-ca22-4b61-ad26-46394e7a0fdf": {
+   "record_id": "51065fc0-ca22-4b61-ad26-46394e7a0fdf",
+   "account_id": "0505f71b-5bf5-4104-9489-3861ee7ac93f",
+   "first_name": "Matt",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "tmrealtyservices.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 345 at Shalimar at Plantation",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0505f71b-5bf5-4104-9489-3861ee7ac93f",
+     "domain": "tmrealtyservices.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Apartments.com shows the A2 floor plan with unit 345, 1 bed / 1 bath, 756 sq ft, $2,350, availability Now. The same page shows 16 distinct units (several marked Now, including 137, 326, 334, and 205) before a repeated block; B2.1 also says one more unit is hidden. The community floor-plan pages load units in a RealPage widget, so the unit row itself is on Apartments.com."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0505f71b-5bf5-4104-9489-3861ee7ac93f",
+     "domain": "tmrealtyservices.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "unit 345 at Shalimar at Plantation",
+     "source_url": "https://www.apartments.com/shalimar-at-plantation-plantation-fl/1ndrfv5/",
+     "evidence": "TM Realty Services' site lists Shalimar at Plantation East and West under communities they manage. The East community site's marketing account is named tm-real-estate-realty-services-plantation-fl, and ApartmentSearch lists Shalimar at Plantation, 8500 Cleary Boulevard, as managed by TM Real Estate Group, the parent TM Realty Services names on its own site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "16",
+    "137",
+    "205",
+    "326",
+    "334",
+    "345",
+    "350",
+    "756",
+    "8500"
+   ],
+   "body": ""
+  },
+  "f4f52a1d-e13b-492d-935f-31658dfbbc4f": {
+   "record_id": "f4f52a1d-e13b-492d-935f-31658dfbbc4f",
+   "account_id": "0690065f-c153-4906-8b5b-9ba368e614af",
+   "first_name": "Dale",
+   "job_title": "CEO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "dalcorcompanies.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 1-2267 at Vista on Gessner",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0690065f-c153-4906-8b5b-9ba368e614af",
+     "domain": "dalcorcompanies.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; https://www.vistaongessner.com/floorplans/1-bed-1-bath shows 19 priced available apartments on the 612 sq ft 1-bed plan, including Apartment #1-2267 starting at $785. The page is a Dalcor community site (vistaongessner@dalcorcompanies.com); no per-unit listed date is printed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0690065f-c153-4906-8b5b-9ba368e614af",
+     "domain": "dalcorcompanies.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "unit 1-2267 at Vista on Gessner",
+     "source_url": "https://www.vistaongessner.com/floorplans/1-bed-1-bath",
+     "evidence": "Dalcor Companies lists Vista on Gessner at 6425 S Gessner Rd, Houston, TX 77036, phone (713) 776-8900, on https://dalcorcompanies.com/properties/. The community RentCafe page uses that phone and vistaongessner@dalcorcompanies.com, and lists Apartment #1-2267 under Available Units. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "19",
+    "612",
+    "713",
+    "776",
+    "785",
+    "2267",
+    "6425",
+    "8900",
+    "77036"
+   ],
+   "body": ""
+  },
+  "24cf7149-7b14-4a2e-8091-fcc492f2d3f3": {
+   "record_id": "24cf7149-7b14-4a2e-8091-fcc492f2d3f3",
+   "account_id": "21724194-8481-4ff1-a928-b2ca17260cc0",
+   "first_name": "Megan",
+   "job_title": "Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "homeleasing.net",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bedroom at Kibler Senior Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "21724194-8481-4ff1-a928-b2ca17260cc0",
+     "domain": "homeleasing.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-23 the Kibler Senior Apartments page states 'One and two bedroom apartments are available now' with rents of $764 (1-bedroom) and $867 (2-bedroom). The other community pages checked publish income-qualified rent schedules and admission PDFs, not an open unit."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "21724194-8481-4ff1-a928-b2ca17260cc0",
+     "domain": "homeleasing.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the 1-bedroom at Kibler Senior Apartments",
+     "source_url": "https://homeleasing.net/kibler-senior-apartments",
+     "evidence": "Home Leasing's own community page says one- and two-bedroom apartments are available now, lists 284 Main Street, Tonawanda, NY 14150, and gives kibler@homeleasing.net. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "10",
+    "23",
+    "284",
+    "764",
+    "867",
+    "2026",
+    "14150"
+   ],
+   "body": ""
+  },
+  "0c8c7c7a-9646-4ae2-959b-3b5c8f0afbc5": {
+   "record_id": "0c8c7c7a-9646-4ae2-959b-3b5c8f0afbc5",
+   "account_id": "05ff7233-f31e-4c07-be0c-81c2bd8c7d58",
+   "first_name": "Robin",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "solanopm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2827 Owens St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "05ff7233-f31e-4c07-be0c-81c2bd8c7d58",
+     "domain": "solanopm.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; solanopm.appfolio.com/listings showed 34 residential rentals on 2026-10-23, including 2827 Owens St at $3,095, available now. Zillow's price history for that Fairfield, CA 94534 house lists the latest Listed for rent on 8/20/2026, which is 64 days before 2026-10-23. Newer dated feed matches include 3891 Danbury Way (9/1/2026, 52 days), 100 Luzena Ave (9/3/2026, 50 days), 553 Refosco Ct (9/9/2026, 44 days), and 354 Bradley Dr (9/10/2026, 43 days). 766 E Tabor Ave #8 (11/11/2025) and 2401 Broadway St #102 (6/22/2026) are past 70 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "05ff7233-f31e-4c07-be0c-81c2bd8c7d58",
+     "domain": "solanopm.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "2827 Owens St",
+     "source_url": "https://www.zillow.com/homes/2827-Owens-St-Fairfield,-CA-94534_rb/",
+     "evidence": "The AppFolio detail page is branded Solano Property Management and the description, $3,095 rent, 3 bed / 2 bath, and 1,450 sq ft match the Zillow rental at the same Fairfield address. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "05ff7233-f31e-4c07-be0c-81c2bd8c7d58",
+     "domain": "solanopm.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "64",
+     "source_url": "https://www.zillow.com/homes/2827-Owens-St-Fairfield,-CA-94534_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-08-20"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "6",
+    "8",
+    "9",
+    "08",
+    "10",
+    "11",
+    "20",
+    "22",
+    "23",
+    "34",
+    "43",
+    "44",
+    "50",
+    "52",
+    "64",
+    "70",
+    "095",
+    "100",
+    "102",
+    "354",
+    "450",
+    "553",
+    "766",
+    "2025",
+    "2026",
+    "2401",
+    "2827",
+    "3891",
+    "94534"
+   ],
+   "body": ""
+  },
+  "0f3a9a32-7b72-4276-9ddc-5ce3e9ff5f7b": {
+   "record_id": "0f3a9a32-7b72-4276-9ddc-5ce3e9ff5f7b",
+   "account_id": "23d0581e-71bf-4e60-b0c1-f572be3a2fdd",
+   "first_name": "Maria",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "phillipsmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Colfax at Brigham Ridge",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "23d0581e-71bf-4e60-b0c1-f572be3a2fdd",
+     "domain": "phillipsmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Colfax page lists apartment 12281H at $1,345 as Available Now, plus 12243D (July 26, 2026) and 12262H (August 20, 2026). The Brigham Ridge floor-plan index also marks The Oak Ridge, The Stokesdale, and The Summerfield available, including a Colfax date of October 20, 2026."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "23d0581e-71bf-4e60-b0c1-f572be3a2fdd",
+     "domain": "phillipsmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the Colfax at Brigham Ridge",
+     "source_url": "https://www.brighamridgeapartments.com/floorplans/one-bedroom/the-colfax",
+     "evidence": "Phillips Management Group's site hosts https://www.phillipsmanagement.com/apartments/North%20Carolina/Greensboro/brigham-ridge-apartments/the-summerfield, titled as a Brigham Ridge floor plan of Phillips Management Group. The community site shows The Colfax unit 12281H available now at 1220 Pleasant Ridge Road, Greensboro, NC 27409. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "20",
+    "26",
+    "345",
+    "1220",
+    "2026",
+    "12243",
+    "12262",
+    "12281",
+    "27409"
+   ],
+   "body": ""
+  },
+  "2b9f54d6-a875-4a81-95e4-59549e647beb": {
+   "record_id": "2b9f54d6-a875-4a81-95e4-59549e647beb",
+   "account_id": "26384a98-b98a-4f05-b126-109ef18c4c54",
+   "first_name": "Frankie",
+   "job_title": "President, Taft Family Office",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "taftfamilyventures.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Martinsborough at The Heritage at Arlington",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "26384a98-b98a-4f05-b126-109ef18c4c54",
+     "domain": "taftfamilyventures.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; theheritagenc.com/floorplans prices six floor plans (Martinsborough $1,277, Brightleaf with Study $1,392, Greene $1,500, Reynolda $1,500, Burley $1,689, Oxford $1,689) at 2700 West Arlington Blvd, Greenville, NC 27834. RentCafe, updated today, shows Martinsborough unit 2760-208 at $1,277."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "26384a98-b98a-4f05-b126-109ef18c4c54",
+     "domain": "taftfamilyventures.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the Martinsborough at The Heritage at Arlington",
+     "source_url": "https://www.theheritagenc.com/floorplans",
+     "evidence": "Taft Family Ventures' portfolio page for The Heritage at Arlington (operating, Greenville, NC) links the property site https://www.theheritagenc.com/. That floor-plan page lists the Martinsborough 1-bed, 776 sq ft, at $1,277. RentCafe shows Martinsborough unit 2760-208 at the same community. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "208",
+    "277",
+    "392",
+    "500",
+    "689",
+    "776",
+    "2700",
+    "2760",
+    "27834"
+   ],
+   "body": ""
+  },
+  "79244819-9b54-4a79-938b-3b6abef76920": {
+   "record_id": "79244819-9b54-4a79-938b-3b6abef76920",
+   "account_id": "1d4b0e9a-2de7-43b7-a03a-1d37c8742bdd",
+   "first_name": "Benjamin",
+   "job_title": "Vice President, Leasing - Southeast Region",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "pihc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 207 at 670 Bedford Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1d4b0e9a-2de7-43b7-a03a-1d37c8742bdd",
+     "domain": "pihc.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; A scan of the 52 listing URLs in the site sitemap found priced Units Available rows on the firm's pages, including unit 207 at 670 Bedford Street. Zillow for that exact unit (Whitman, MA 02382) had no Listed for rent row."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1d4b0e9a-2de7-43b7-a03a-1d37c8742bdd",
+     "domain": "pihc.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "unit 207 at 670 Bedford Street",
+     "source_url": "https://www.pihc.com/listing/whitman/",
+     "evidence": "Philips International's own listing page for 670 Bedford Street, Whitman, MA 02382 shows unit 207, 2 bed / 2 bath, at $2,300/mo in the Units Available table. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "52",
+    "207",
+    "300",
+    "670",
+    "02382"
+   ],
+   "body": ""
+  },
+  "1a1e7ead-90b7-427e-b7ee-0a27bc304af1": {
+   "record_id": "1a1e7ead-90b7-427e-b7ee-0a27bc304af1",
+   "account_id": "26384a98-b98a-4f05-b126-109ef18c4c54",
+   "first_name": "Ashleigh",
+   "job_title": "Vice President",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "taftfamilyventures.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Martinsborough at The Heritage at Arlington",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "26384a98-b98a-4f05-b126-109ef18c4c54",
+     "domain": "taftfamilyventures.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; theheritagenc.com/floorplans prices six floor plans (Martinsborough $1,277, Brightleaf with Study $1,392, Greene $1,500, Reynolda $1,500, Burley $1,689, Oxford $1,689) at 2700 West Arlington Blvd, Greenville, NC 27834. RentCafe, updated today, shows Martinsborough unit 2760-208 at $1,277."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "26384a98-b98a-4f05-b126-109ef18c4c54",
+     "domain": "taftfamilyventures.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the Martinsborough at The Heritage at Arlington",
+     "source_url": "https://www.theheritagenc.com/floorplans",
+     "evidence": "Taft Family Ventures' portfolio page for The Heritage at Arlington (operating, Greenville, NC) links the property site https://www.theheritagenc.com/. That floor-plan page lists the Martinsborough 1-bed, 776 sq ft, at $1,277. RentCafe shows Martinsborough unit 2760-208 at the same community. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "208",
+    "277",
+    "392",
+    "500",
+    "689",
+    "776",
+    "2700",
+    "2760",
+    "27834"
+   ],
+   "body": ""
+  },
+  "35d8ed95-6a20-42ba-89b6-f3e5f7740931": {
+   "record_id": "35d8ed95-6a20-42ba-89b6-f3e5f7740931",
+   "account_id": "1de67bba-aa7d-42f6-b6c6-af9b20df123d",
+   "first_name": "Melissa",
+   "job_title": "Vice President of Washington",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "cwres.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at Hi Lan Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1de67bba-aa7d-42f6-b6c6-af9b20df123d",
+     "domain": "cwres.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Shopify apartment collection has five communities; Hi Lan at 12628 Northup Way, Bellevue, WA 98005 states a 2 bedroom / 1 bathroom is available, while Bridge Creek says no units are available. The Sites Available collection lists 59 manufactured-home communities with monthly site rent."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1de67bba-aa7d-42f6-b6c6-af9b20df123d",
+     "domain": "cwres.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the 2-bed at Hi Lan Apartments",
+     "source_url": "https://cwres.com/collections/apartment-complexes/products/hi-lan-apartments",
+     "evidence": "Hi Lan Apartments is on Commonwealth's apartment-complexes collection, managed at a @cwres.com address, and the listing says a 2 bedroom / 1 bathroom is available from $1,750. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "59",
+    "750",
+    "12628",
+    "98005"
+   ],
+   "body": ""
+  },
+  "1a2bd34d-6eb1-4642-8506-a6c5160c6f26": {
+   "record_id": "1a2bd34d-6eb1-4642-8506-a6c5160c6f26",
+   "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+   "first_name": "Benjamin",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "thecopleygroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 44A-02 at 44A Joy St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+     "domain": "thecopleygroup.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; apartments.json on thecopleygroup.com currently holds 45 residential units. RentCafe's 44A Joy St floor plan lists #44A-02 (379 sq ft, $2,350) and #44A-03 ($2,500). The JSON available date for 44A-02 is 08/01/2026, which is a move-in date, not a listed date."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "02298d7c-cc5a-409b-a978-b8f33102b731",
+     "domain": "thecopleygroup.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "unit 44A-02 at 44A Joy St",
+     "source_url": "https://44a-joy-st-1-rentcafewebsite.securecafe.com/onlineleasing/44a-joy-st-1/availableunits.aspx?myOlePropertyId=1316342&floorPlans=4258043",
+     "evidence": "The Copley Group's apartment search is fed by its apartments.json, which lists unit 44A-02 at 44a Joy St, Boston, MA 02114, a 1-bed at $2,350, and the 44-44A Joy Street property page is on thecopleygroup.com. The linked RentCafe floor plan shows apartment #44A-02 at $2,350. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "01",
+    "02",
+    "03",
+    "08",
+    "44",
+    "45",
+    "350",
+    "379",
+    "500",
+    "2026",
+    "02114"
+   ],
+   "body": ""
+  },
+  "7f06d04c-bfcd-450d-ae9d-1172ebd4ebd4": {
+   "record_id": "7f06d04c-bfcd-450d-ae9d-1172ebd4ebd4",
+   "account_id": "1fad7104-d000-4324-9bc3-05e083ace5fd",
+   "first_name": "Nicole",
+   "job_title": "Senior Director of Operations & Regulatory Affairs",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "eaglepointco.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 1-109 at Forest Glen",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1fad7104-d000-4324-9bc3-05e083ace5fd",
+     "domain": "eaglepointco.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; eaglepointco.com/virginia lists Forest Glen in Centreville and links the community site. That site's availability feed shows 16 open units, including 1-109 available 10/24/2026 at $1,560, plus a lease special to sign by November 30."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1fad7104-d000-4324-9bc3-05e083ace5fd",
+     "domain": "eaglepointco.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "unit 1-109 at Forest Glen",
+     "source_url": "https://www.forestglenseniorapartments.com/ajax/availabilityv2/",
+     "evidence": "Forest Glen is one of The Eagle Point Companies' Virginia communities, and the community site's availability feed lists apartment 1-109 (1BR-1/1BA, 535 sq ft, $1,560) as available. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "10",
+    "16",
+    "24",
+    "30",
+    "109",
+    "535",
+    "560",
+    "2026"
+   ],
+   "body": ""
+  },
+  "f5173813-1dbe-40b3-aeac-50940c2889d0": {
+   "record_id": "f5173813-1dbe-40b3-aeac-50940c2889d0",
+   "account_id": "0505f71b-5bf5-4104-9489-3861ee7ac93f",
+   "first_name": "Jim",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "tmrealtyservices.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 345 at Shalimar at Plantation",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0505f71b-5bf5-4104-9489-3861ee7ac93f",
+     "domain": "tmrealtyservices.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Apartments.com shows the A2 floor plan with unit 345, 1 bed / 1 bath, 756 sq ft, $2,350, availability Now. The same page shows 16 distinct units (several marked Now, including 137, 326, 334, and 205) before a repeated block; B2.1 also says one more unit is hidden. The community floor-plan pages load units in a RealPage widget, so the unit row itself is on Apartments.com."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0505f71b-5bf5-4104-9489-3861ee7ac93f",
+     "domain": "tmrealtyservices.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "unit 345 at Shalimar at Plantation",
+     "source_url": "https://www.apartments.com/shalimar-at-plantation-plantation-fl/1ndrfv5/",
+     "evidence": "TM Realty Services' site lists Shalimar at Plantation East and West under communities they manage. The East community site's marketing account is named tm-real-estate-realty-services-plantation-fl, and ApartmentSearch lists Shalimar at Plantation, 8500 Cleary Boulevard, as managed by TM Real Estate Group, the parent TM Realty Services names on its own site. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "16",
+    "137",
+    "205",
+    "326",
+    "334",
+    "345",
+    "350",
+    "756",
+    "8500"
+   ],
+   "body": ""
+  },
+  "84b5e093-0e8c-4ffd-8bee-05b7dcac604d": {
+   "record_id": "84b5e093-0e8c-4ffd-8bee-05b7dcac604d",
+   "account_id": "21724194-8481-4ff1-a928-b2ca17260cc0",
+   "first_name": "Amanda",
+   "job_title": "Regional Leader, Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "homeleasing.net",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bedroom at Kibler Senior Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "21724194-8481-4ff1-a928-b2ca17260cc0",
+     "domain": "homeleasing.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-23 the Kibler Senior Apartments page states 'One and two bedroom apartments are available now' with rents of $764 (1-bedroom) and $867 (2-bedroom). The other community pages checked publish income-qualified rent schedules and admission PDFs, not an open unit."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "21724194-8481-4ff1-a928-b2ca17260cc0",
+     "domain": "homeleasing.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the 1-bedroom at Kibler Senior Apartments",
+     "source_url": "https://homeleasing.net/kibler-senior-apartments",
+     "evidence": "Home Leasing's own community page says one- and two-bedroom apartments are available now, lists 284 Main Street, Tonawanda, NY 14150, and gives kibler@homeleasing.net. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "10",
+    "23",
+    "284",
+    "764",
+    "867",
+    "2026",
+    "14150"
+   ],
+   "body": ""
+  },
+  "d8cabfde-3658-4fe3-b68c-665556b78cac": {
+   "record_id": "d8cabfde-3658-4fe3-b68c-665556b78cac",
+   "account_id": "23d0581e-71bf-4e60-b0c1-f572be3a2fdd",
+   "first_name": "Vicki",
+   "job_title": "Sr. Director of Financial Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "phillipsmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the Colfax at Brigham Ridge",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "23d0581e-71bf-4e60-b0c1-f572be3a2fdd",
+     "domain": "phillipsmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Colfax page lists apartment 12281H at $1,345 as Available Now, plus 12243D (July 26, 2026) and 12262H (August 20, 2026). The Brigham Ridge floor-plan index also marks The Oak Ridge, The Stokesdale, and The Summerfield available, including a Colfax date of October 20, 2026."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "23d0581e-71bf-4e60-b0c1-f572be3a2fdd",
+     "domain": "phillipsmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the Colfax at Brigham Ridge",
+     "source_url": "https://www.brighamridgeapartments.com/floorplans/one-bedroom/the-colfax",
+     "evidence": "Phillips Management Group's site hosts https://www.phillipsmanagement.com/apartments/North%20Carolina/Greensboro/brigham-ridge-apartments/the-summerfield, titled as a Brigham Ridge floor plan of Phillips Management Group. The community site shows The Colfax unit 12281H available now at 1220 Pleasant Ridge Road, Greensboro, NC 27409. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "20",
+    "26",
+    "345",
+    "1220",
+    "2026",
+    "12243",
+    "12262",
+    "12281",
+    "27409"
+   ],
+   "body": ""
+  },
+  "042ef8b7-3e55-4ea4-b1bd-3754400f8bb8": {
+   "record_id": "042ef8b7-3e55-4ea4-b1bd-3754400f8bb8",
+   "account_id": "01bd1ae3-da81-40a2-a077-76efa96665c5",
+   "first_name": "Joseph",
+   "job_title": "CFO",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "micozzimanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "unit 4106 at Bainbridge Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "01bd1ae3-da81-40a2-a077-76efa96665c5",
+     "domain": "micozzimanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The firm's RentCafe search header reads '80 apartments' and the Johnston filter returns Bainbridge from $1,795 with 815-965 sq ft. Apartment Finder, last updated 2 weeks ago, lists unit 4106 available now on the One Bedroom plan."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "01bd1ae3-da81-40a2-a077-76efa96665c5",
+     "domain": "micozzimanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "unit 4106 at Bainbridge Apartments",
+     "source_url": "https://www.apartmentfinder.com/Rhode-Island/Johnston-Apartments/Bainbridge-Apartment-Homes-Apartments",
+     "evidence": "micozzimanagement.com redirects to micozzicompanies.com, whose Bainbridge Apartments page points at apartments.micozzicompanies.com. That RentCafe search lists Bainbridge Apartments at 363 Simmonsville Avenue, Johnston, RI 02919, 1- and 2-bedrooms from $1,795. Apartment Finder's matching floor plan shows unit 4106, a 1-bed, 815 sq ft, at $1,795, available now. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "80",
+    "363",
+    "795",
+    "815",
+    "965",
+    "4106",
+    "02919"
+   ],
+   "body": ""
+  },
+  "7bac925b-463a-4a70-986b-205aa7be1126": {
+   "record_id": "7bac925b-463a-4a70-986b-205aa7be1126",
+   "account_id": "18c27797-635c-4501-8d30-54e3596e5b34",
+   "first_name": "Jason",
+   "job_title": "Chief Financial Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "landcoapartments.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed, 585 sq ft at Peppercorn Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "18c27797-635c-4501-8d30-54e3596e5b34",
+     "domain": "landcoapartments.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The properties page embeds 17 RentCafe communities, all marked active with available units (367 units across the feed). Peppercorn at 3475 Woodward Avenue SW, Wyoming, MI 49509 lists floor plan '1 Bed, 1 Bath - 585 sq ft' as available with 3 units."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "18c27797-635c-4501-8d30-54e3596e5b34",
+     "domain": "landcoapartments.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the 1-bed, 585 sq ft at Peppercorn Apartments",
+     "source_url": "https://www.landcoapartments.com/apartments/peppercorn-apartments/",
+     "evidence": "Peppercorn Apartments is on Land & Company's properties feed, and that page's floor-plan data shows the 1 Bed, 1 Bath, 585 sq ft plan with 3 units available from $1,040. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "17",
+    "040",
+    "367",
+    "585",
+    "3475",
+    "49509"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "02655912-b2d3-4c33-bd07-40b2cf84428c",
+    "4dfa10c1-a401-4fd0-a8d6-886e440ec995",
+    "37d8348b-f1f1-4d03-a4a1-4e8ed749e2fb",
+    "684b8f2b-3f56-40a6-a0ca-655cc17a6233",
+    "7d04a6bd-7d12-43b2-8148-6a7e10f0c075",
+    "88773ec7-aada-4f85-bf68-81f45d2b2739",
+    "465022a3-5d46-4ca6-8f3f-d519857457d9",
+    "a8fd9c55-e816-4d47-a26b-6660565076dd",
+    "4ff7cdd7-4d10-4f97-ba69-ed2806b0ac52",
+    "fdc1b9fe-8705-4f10-8244-9766ae103e81"
+   ],
+   [
+    "51065fc0-ca22-4b61-ad26-46394e7a0fdf",
+    "f4f52a1d-e13b-492d-935f-31658dfbbc4f",
+    "24cf7149-7b14-4a2e-8091-fcc492f2d3f3",
+    "0c8c7c7a-9646-4ae2-959b-3b5c8f0afbc5",
+    "0f3a9a32-7b72-4276-9ddc-5ce3e9ff5f7b",
+    "2b9f54d6-a875-4a81-95e4-59549e647beb",
+    "79244819-9b54-4a79-938b-3b6abef76920",
+    "1a1e7ead-90b7-427e-b7ee-0a27bc304af1",
+    "35d8ed95-6a20-42ba-89b6-f3e5f7740931",
+    "1a2bd34d-6eb1-4642-8506-a6c5160c6f26"
+   ],
+   [
+    "7f06d04c-bfcd-450d-ae9d-1172ebd4ebd4",
+    "f5173813-1dbe-40b3-aeac-50940c2889d0",
+    "84b5e093-0e8c-4ffd-8bee-05b7dcac604d",
+    "d8cabfde-3658-4fe3-b68c-665556b78cac",
+    "042ef8b7-3e55-4ea4-b1bd-3754400f8bb8",
+    "7bac925b-463a-4a70-986b-205aa7be1126"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "576c78c1-edb7-43e5-b6f9-4c4bdc114690",
+   "reason": "openers:held",
+   "detail": "row 2 (plusmanagement.net): pick is held"
+  },
+  {
+   "id": "78033fa8-e6e8-4e6d-b013-ce35a0cb7888",
+   "reason": "openers:held",
+   "detail": "row 3 (cityhabitatchicago.com): pick is held"
+  },
+  {
+   "id": "52945893-0001-4ae7-b301-af3aeefab880",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (homeleasing.net): lane content"
+  },
+  {
+   "id": "1266a785-1fd1-4754-a7ed-be3847684335",
+   "reason": "openers:not_sales",
+   "detail": "row 12 (celticpropertymanagement.com): lane content"
+  },
+  {
+   "id": "3adc240e-e91d-4cf4-8dc9-5824a5281d9d",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (jacobsonequities.com): lane content"
+  },
+  {
+   "id": "5cce5dea-b812-465d-a14e-b2c9c33f53fa",
+   "reason": "openers:held",
+   "detail": "row 17 (thecopleygroup.com): pick is held"
+  },
+  {
+   "id": "7c48f43c-aa6c-482f-933e-72d41ed606d9",
+   "reason": "openers:held",
+   "detail": "row 18 (eaglepointco.com): pick is held"
+  },
+  {
+   "id": "8a665811-3719-420a-b147-f9595a6516fe",
+   "reason": "openers:not_sales",
+   "detail": "row 20 (goparkproperties.com): lane content"
+  },
+  {
+   "id": "7f5f6d31-1306-47ac-b27a-166d91bf6cd7",
+   "reason": "openers:no_email",
+   "detail": "row 21 (blueridgecompanies.com): no email yet, still needs a contact lookup"
+  },
+  {
+   "id": "00734351-07a4-44d8-ac30-fc4a12ca9924",
+   "reason": "openers:held",
+   "detail": "row 23 (celticpropertymanagement.com): pick is held"
+  },
+  {
+   "id": "03184014-060d-497a-a6c4-1fac4e5161d9",
+   "reason": "openers:held",
+   "detail": "row 24 (questar.net): pick is held"
+  },
+  {
+   "id": "2558c02c-f54d-4885-be5d-45bb58cd3c8c",
+   "reason": "openers:not_sales",
+   "detail": "row 27 (blueridgecompanies.com): lane content"
+  },
+  {
+   "id": "3d3a6001-2526-443d-9047-f9c03b0764d7",
+   "reason": "openers:held",
+   "detail": "row 29 (cwres.com): pick is held"
+  },
+  {
+   "id": "3dde2c9d-7db5-4c70-8a81-c9bda45ed4d2",
+   "reason": "openers:held",
+   "detail": "row 30 (pihc.com): pick is held"
+  },
+  {
+   "id": "ce353084-5f33-4bd7-a602-ad3d4d2fdfdb",
+   "reason": "openers:held",
+   "detail": "row 36 (trprop.com): pick is held"
+  },
+  {
+   "id": "453a2175-2994-4b3c-ba67-1247868a3d74",
+   "reason": "openers:held",
+   "detail": "row 42 (trprop.com): pick is held"
+  }
+ ]
+}
