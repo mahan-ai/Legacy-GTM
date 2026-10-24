@@ -483,3 +483,27 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-24T16:40:36Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct23a-b1-c7-input.json --label cursor-oct23a-b1-c7 --cap-usd 0.20 --apply   [2026-10-24T16:40:36Z]
+pick  arrived 2  passed 2  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 2  passed 0  stopped 2  BALANCED
+finders  arrived 2  passed 0  stopped 2  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 2  passed 0  stopped 2  BALANCED
+write  arrived 2  passed 2  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (2)  8cf69f34-fad4-4135-8e60-65a859b24ceb, cf20b3db-e3be-4462-9313-47596c680dc0
+-- finders stopped, by reason --
+  finder:not_found  (2)  8cf69f34-fad4-4135-8e60-65a859b24ceb, cf20b3db-e3be-4462-9313-47596c680dc0
+-- outcome stopped, by reason --
+  contact:not_found  (2)  8cf69f34-fad4-4135-8e60-65a859b24ceb, cf20b3db-e3be-4462-9313-47596c680dc0
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research listings prepare --accounts tools/planner/runs/2026-10-06-cursor-oct23a-b1-uncovered-facts-needed.json --label cursor-oct23a-b1-listings2   [2026-10-24T16:41:14Z]
+run 2026-10-24-cursor-oct23a-b1-listings2
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-listings2/prompts/listings-01.md
+listings  arrived 1  passed 1  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-listings2-listings-prepare.json
+[exit 0]
