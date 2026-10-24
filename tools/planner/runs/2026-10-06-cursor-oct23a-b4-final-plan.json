@@ -229,21 +229,21 @@
   },
   "walk": {
    "facts": true,
-   "fell_back": 3,
+   "fell_back": 4,
    "no_row_fits": 0,
-   "facts_pending": 4,
+   "facts_pending": 0,
    "landed": [
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "status": "Live",
-     "count": 9
+     "count": 8
     },
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "row": "content/Leasing/L4/C-suite/11-250/advice",
      "status": "Live",
-     "count": 1
+     "count": 2
     },
     {
      "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
@@ -411,7 +411,7 @@
    "benched_emailable": 2,
    "distinct_slices": 0,
    "fillable": 3,
-   "bank_candidates": 6,
+   "bank_candidates": 5,
    "levels_with_candidates": [
     "L1",
     "L3",
@@ -1137,21 +1137,21 @@
    "email": "dpatel@onicx.com",
    "verification": "Verified",
    "verified_on": "2026-10-24",
-   "slice": "Ops/L4/sales",
+   "slice": "Ops/L4/content",
    "function": "Ops",
    "level": "L4",
    "persona": "C-suite",
    "employee_range": "11-50",
    "sub_niches": [],
-   "lane": "sales",
+   "lane": "content",
    "channel": "Email",
    "linkedin": "https://www.linkedin.com/in/ACwAAAJ85KYBndAEuYIUbD7AWfD13r1x6DD5Y7A",
    "tried_use_cases": [],
-   "campaign_row": 2,
+   "campaign_row": 6,
    "campaign_ids": [
-    "4086413"
+    "4091649"
    ],
-   "use_case": "slow-listing",
+   "use_case": "advice",
    "needs_contact": false,
    "persona_source": "record",
    "company_domain": "onicx.com",
@@ -1159,7 +1159,7 @@
    "head_row": 2,
    "vars": {},
    "use_cases": [
-    "slow-listing"
+    "advice"
    ],
    "segment_key": "Property Management / no-sub / 11-50 / C-suite / Executive / Owner / no-track",
    "hold": false,
@@ -1395,42 +1395,6 @@
   },
   {
    "slice_derived": true,
-   "record_id": "f02217c2-863c-464f-8f3c-c0fa053fc2fd",
-   "account_id": "2a379839-e34b-4784-9c0a-42d66f595f47",
-   "name": "Juan Guzman",
-   "email": "",
-   "verification": null,
-   "verified_on": null,
-   "slice": "Leasing/L1/content",
-   "function": "Leasing",
-   "level": "L1",
-   "persona": "Leasing agent",
-   "employee_range": "51-250",
-   "sub_niches": [],
-   "lane": "content",
-   "channel": "Email",
-   "linkedin": "https://www.linkedin.com/in/ACwAAF74yfEBPkm9oXMVhjTKAvEr_QC07fHjQLM",
-   "tried_use_cases": [],
-   "campaign_row": 12,
-   "campaign_ids": [
-    "4091660"
-   ],
-   "use_case": "advice",
-   "needs_contact": true,
-   "persona_source": "record",
-   "company_domain": "artcraftmanagement.com",
-   "job_title": "Leasing Specialist",
-   "head_row": 12,
-   "vars": {},
-   "use_cases": [
-    "advice"
-   ],
-   "segment_key": "Property Management / no-sub / 51-250 / IC / Leasing / no-track",
-   "hold": false,
-   "queued": false
-  },
-  {
-   "slice_derived": true,
    "record_id": "cb93e46c-ab96-424c-a987-11fe02e2ec4e",
    "account_id": "0bcc65ce-247a-4e79-abdd-a4731875099c",
    "name": "Ben Obletz",
@@ -1467,6 +1431,42 @@
   },
   {
    "slice_derived": true,
+   "record_id": "afa503f8-6f94-4562-91c2-36481b2553f6",
+   "account_id": "2a379839-e34b-4784-9c0a-42d66f595f47",
+   "name": "Simone Smith",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/ACwAAElGwyQBCzAUdB57fIf5lioLOH_E5WHHLyg",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "artcraftmanagement.com",
+   "job_title": "Leasing Professional",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / no-sub / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
    "record_id": "4550de43-24f9-436a-bb36-ce8eaa462234",
    "account_id": "2b81d37a-725c-42bc-bf18-7c3fcdab5920",
    "name": "Rick Nixon",
@@ -1493,7 +1493,10 @@
    "company_domain": "summitmanagementliving.com",
    "job_title": "Executive Vice President",
    "head_row": 2,
-   "vars": {},
+   "vars": {
+    "listing_name": "the Bittersweet 2-bed at Ten West Apartments"
+   },
+   "vars_expire": "2026-10-26",
    "use_cases": [
     "slow-listing"
    ],
@@ -1529,7 +1532,10 @@
    "company_domain": "hunterscapital.com",
    "job_title": "President",
    "head_row": 2,
-   "vars": {},
+   "vars": {
+    "listing_name": "Apt 212 at Capitol Hilltop Apartments"
+   },
+   "vars_expire": "2026-10-26",
    "use_cases": [
     "slow-listing"
    ],
@@ -1712,7 +1718,10 @@
    "company_domain": "ftipm.com",
    "job_title": "COO",
    "head_row": 2,
-   "vars": {},
+   "vars": {
+    "listing_name": "the 1-bed at Rustic Cove"
+   },
+   "vars_expire": "2026-10-26",
    "use_cases": [
     "slow-listing"
    ],
@@ -2177,10 +2186,11 @@
  "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
  "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
  "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
- "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct23a-b4-final-contact.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct23a-b4-final2-contact.json",
  "facts_paths": [
-  "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b4-listings-facts.json"
+  "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b4-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b4-listings2-facts.json"
  ],
- "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct23a-b4-final-facts-needed.json",
- "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct23a-b4-final-presence-needed.json"
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct23a-b4-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct23a-b4-final2-presence-needed.json"
 }
