@@ -1,0 +1,1894 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-24-cursor-oct23a-b1-openers",
+ "label": "cursor-oct23a-b1-openers",
+ "started": "2026-10-24T16:50:27Z",
+ "today": "2026-10-24",
+ "source": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "1f3ee9c0-43ac-4242-8e48-75b376cdbc3f": {
+   "record_id": "1f3ee9c0-43ac-4242-8e48-75b376cdbc3f",
+   "account_id": "3e7377d4-7d66-46b5-9313-fe52ff35ac19",
+   "first_name": "Matthew",
+   "job_title": "Broker, Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "atwoodmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1132 7th Ave S",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3e7377d4-7d66-46b5-9313-fe52ff35ac19",
+     "domain": "atwoodmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Zillow price history's latest Listed for rent is 9/9/2026 at $2,649 (same-day listing-removed row sits under it; the page is a live house for rent). 2026-10-23 minus 9/9/2026 is 44 days. A cleaner unit match, 318 E Walnut St #2 in Mankato at $824, was listed 10/14/2026 (9 days), so this house is the older one under 70 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3e7377d4-7d66-46b5-9313-fe52ff35ac19",
+     "domain": "atwoodmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "1132 7th Ave S",
+     "source_url": "https://www.zillow.com/homes/1132-7th-Ave-S-South-Saint-Paul,-MN-55075_rb/",
+     "evidence": "atwoodmanagement.com (Mankato office) uses AppFolio database atwood. The feed lists 1132 7th Ave S, South St. Paul, at $2,649, available now, and the description is a rambler with 4 bedrooms, three on the main floor. Zillow's house-for-rent copy matches that description and the $2,649 rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "3e7377d4-7d66-46b5-9313-fe52ff35ac19",
+     "domain": "atwoodmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "44",
+     "source_url": "https://www.zillow.com/homes/1132-7th-Ave-S-South-Saint-Paul,-MN-55075_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-09-09"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "4",
+    "7",
+    "9",
+    "09",
+    "10",
+    "14",
+    "23",
+    "44",
+    "70",
+    "318",
+    "649",
+    "824",
+    "1132",
+    "2026"
+   ],
+   "body": ""
+  },
+  "08e4335f-5cbe-41c3-93ad-2ad25272ccd8": {
+   "record_id": "08e4335f-5cbe-41c3-93ad-2ad25272ccd8",
+   "account_id": "591aed34-9601-45a0-9842-f840ce633896",
+   "first_name": "Rashad",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "busboomgroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the B3 2-bed at The Drake on Summit Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "591aed34-9601-45a0-9842-f840ce633896",
+     "domain": "busboomgroup.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Search at busboomgroup.com returned six communities with availability (69 bedroom-type matches). The Drake community API lists floor plan B3, slug b3, 2 bedrooms, availability 'Available'. The floor-plan page returns HTTP 200. No per-unit list date is published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "591aed34-9601-45a0-9842-f840ce633896",
+     "domain": "busboomgroup.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the B3 2-bed at The Drake on Summit Apartments",
+     "source_url": "https://www.busboomgroup.com/apartments/Texas/Fort%20Worth/the-drake-on-summit-apartments/b3",
+     "evidence": "Busboom Group's own RentVision search lists six Texas communities. The Drake on Summit Apartments (community 3923) floor plan B3 is a 2-bed/2-bath marked Available, rent $1,635. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "69",
+    "200",
+    "635",
+    "3923"
+   ],
+   "body": ""
+  },
+  "2fd55021-1d26-4422-a390-e4c9a53d54de": {
+   "record_id": "2fd55021-1d26-4422-a390-e4c9a53d54de",
+   "account_id": "2707c4bb-081d-4c2d-a2c1-13c5c3615eb9",
+   "first_name": "Camille",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "hajjarmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Unit 9 at Lafayette Lofts",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2707c4bb-081d-4c2d-a2c1-13c5c3615eb9",
+     "domain": "hajjarmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-23 https://hajjarmanagement.com/residential describes Lafayette Lofts in Fall River and links to https://www.apartments.com/lafayette-lofts-fall-river-ma/b9ss6yb/. That page, at 34 Saint Joseph St, Fall River, MA 02723, shows five units available now: Unit 9 and Unit 12 at $1,995 (2 bed / 1 bath, 725 sq ft), Unit 6 at $2,095, Unit 36 at $2,195 (2-bed loft), and Unit 19 at $1,695 (1 bed)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2707c4bb-081d-4c2d-a2c1-13c5c3615eb9",
+     "domain": "hajjarmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "Unit 9 at Lafayette Lofts",
+     "source_url": "https://www.apartments.com/lafayette-lofts-fall-river-ma/b9ss6yb/",
+     "evidence": "Hajjar Management's residential pages link this Apartments.com listing as Lafayette Lofts, their Fall River community. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "9",
+    "10",
+    "12",
+    "19",
+    "23",
+    "34",
+    "36",
+    "095",
+    "195",
+    "695",
+    "725",
+    "995",
+    "2026",
+    "02723"
+   ],
+   "body": ""
+  },
+  "440c6c03-5705-4da2-90ee-a1dad82ad7e8": {
+   "record_id": "440c6c03-5705-4da2-90ee-a1dad82ad7e8",
+   "account_id": "13451bdd-1ff8-44de-b95c-8753254b580d",
+   "first_name": "Jessica",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "continentalrealestate.net",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "305 Hill Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "13451bdd-1ff8-44de-b95c-8753254b580d",
+     "domain": "continentalrealestate.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; On 2026-10-23 the AppFolio feed had 63 listings, 62 of them residential. 305 Hill Drive is a 2 bed / 1.5 bath at $1,795, available 11/12/26. Zillow's price history for that State College address shows the latest Listed for rent on 9/23/2026 at $1,795, which is 30 days before 2026-10-23. Other dated homes were younger (1200 W Beaver Ave listed 9/29/2026; 711 and 717 W College Ave, 318 and 428 W Nittany Ave, and 125 E Fairmount Ave listed 9/29/2026 through 10/21/2026) or 70+ days (117 Deans Way listed 8/13/2026; 136 Haverford Cir listed 2/12/2026)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "13451bdd-1ff8-44de-b95c-8753254b580d",
+     "domain": "continentalrealestate.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "305 Hill Drive",
+     "source_url": "https://www.zillow.com/homes/305-Hill-Drive-State-College,-PA-16801_rb/",
+     "evidence": "The AppFolio listing and the Zillow description match, including rent $1,795, available 11/12/26, and the office at 403 S. Allen St. The listing page names Continental Real Estate Management. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "13451bdd-1ff8-44de-b95c-8753254b580d",
+     "domain": "continentalrealestate.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "30",
+     "source_url": "https://www.zillow.com/homes/305-Hill-Drive-State-College,-PA-16801_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-09-23"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "8",
+    "9",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "21",
+    "23",
+    "26",
+    "29",
+    "30",
+    "62",
+    "63",
+    "70",
+    "117",
+    "125",
+    "136",
+    "305",
+    "318",
+    "403",
+    "428",
+    "711",
+    "717",
+    "795",
+    "1200",
+    "2026"
+   ],
+   "body": ""
+  },
+  "53c72c51-acc1-443a-bda8-5cd2982f1886": {
+   "record_id": "53c72c51-acc1-443a-bda8-5cd2982f1886",
+   "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+   "first_name": "Camille",
+   "job_title": "Regional Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "secondavenue.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "9424 S Champlain Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+     "domain": "secondavenue.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Second Avenue's market API listed 271 single-family homes. Zillow for 9424 S Champlain Ave, Chicago, IL 60619 shows the latest Listed for rent row on 8/25/2026 at $2,150, which is 59 days before 2026-10-23. The page city is Chicago. Homes checked with earlier list dates (9743 Edgefield Dr 8/4/2026, 10935 S Buffalo Ave 8/7/2026, 149 Alspaugh Dr 8/6/2026, 14101 Dream River Trl and 167 Sunflower St 8/5/2026) were 70 or more days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+     "domain": "secondavenue.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "9424 S Champlain Ave",
+     "source_url": "https://www.zillow.com/homes/9424-S-Champlain-Ave-Chicago,-IL-60619_rb/",
+     "evidence": "Zillow's rental description says the house is professionally managed by Second Avenue, and the same address is a VACANT_UNRENTED_READY single-family home on secondavenue.com's Chicago market feed (property id 9345). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+     "domain": "secondavenue.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "59",
+     "source_url": "https://www.zillow.com/homes/9424-S-Champlain-Ave-Chicago,-IL-60619_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-08-25"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "08",
+    "10",
+    "23",
+    "25",
+    "59",
+    "70",
+    "149",
+    "150",
+    "167",
+    "271",
+    "2026",
+    "9345",
+    "9424",
+    "9743",
+    "10935",
+    "14101",
+    "60619"
+   ],
+   "body": ""
+  },
+  "a45fb57f-e204-4189-bbe2-aaa24ee3affc": {
+   "record_id": "a45fb57f-e204-4189-bbe2-aaa24ee3affc",
+   "account_id": "6f9555e5-bd02-46d6-913e-946098bcc9c0",
+   "first_name": "Michael",
+   "job_title": "Commercial Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "fxmessina.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "330 West Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6f9555e5-bd02-46d6-913e-946098bcc9c0",
+     "domain": "fxmessina.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Zillow price history for 330 West St, Braintree, MA 02184 shows the latest Listed for rent on 9/25/2026 at $3,700. 2026-10-23 minus that date is 28 days, under the 30-day floor, so the home is named without a days claim. It was still marked AVAILABLE on https://www.fxmessina.com/homes-for-rent."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6f9555e5-bd02-46d6-913e-946098bcc9c0",
+     "domain": "fxmessina.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "330 West Street",
+     "source_url": "https://www.zillow.com/homes/330-West-St-Braintree,-MA-02184_rb/",
+     "evidence": "Marked AVAILABLE at $3,700 for a 4-bed, 1.5-bath on fxmessina.com/homes-for-rent and /330-west-street. The Zillow rental at that address is $3,700/mo with the same bed and bath count. Coldwell Banker lists 330 West St by Laura Taylor of Landmark Limited Partnership; she is FX Messina's Director of Residential Properties (ltaylor@fxmessina.com). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "9",
+    "10",
+    "23",
+    "25",
+    "28",
+    "30",
+    "330",
+    "700",
+    "2026",
+    "02184"
+   ],
+   "body": ""
+  },
+  "ea565b1a-ff91-48ea-86c2-6836f834f55e": {
+   "record_id": "ea565b1a-ff91-48ea-86c2-6836f834f55e",
+   "account_id": "24590502-098c-4fd7-a936-ccd7b06c5f35",
+   "first_name": "Randi",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "hometeamproperties.net",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "53 W 8th Ave #F",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "24590502-098c-4fd7-a936-ccd7b06c5f35",
+     "domain": "hometeamproperties.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; On 2026-10-23 the available-now page listed 20 unit links, including 53 W 8th Ave #F (4 bed / 2 bath, immediate move-in, $2,150 per month on the unit page). Zillow for 53 W 8th Ave, Columbus, OH 43201, and for unit F, was an off-market building page with no Listed for rent row. Unit-style Zillow URLs for 43 W 8th Ave and 1444 N High St resolved to the wrong city. Zumper and HotPads did not return a days-on-market figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "24590502-098c-4fd7-a936-ccd7b06c5f35",
+     "domain": "hometeamproperties.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "53 W 8th Ave #F",
+     "source_url": "https://www.hometeamproperties.net/unit-listings/53-w-8th-ave-f",
+     "evidence": "The unit is on Hometeam Properties' available-now feed, and the unit page says it is managed by Hometeam at 222 E 11th Ave, Columbus, OH 43201, (614) 291-2600. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "4",
+    "8",
+    "10",
+    "11",
+    "20",
+    "23",
+    "43",
+    "53",
+    "150",
+    "222",
+    "291",
+    "614",
+    "1444",
+    "2026",
+    "2600",
+    "43201"
+   ],
+   "body": ""
+  },
+  "46cec3ca-dc09-41d3-915b-b4633a3fc4a7": {
+   "record_id": "46cec3ca-dc09-41d3-915b-b4633a3fc4a7",
+   "account_id": "2707c4bb-081d-4c2d-a2c1-13c5c3615eb9",
+   "first_name": "Charles",
+   "job_title": "Founder and President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "hajjarmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Unit 9 at Lafayette Lofts",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2707c4bb-081d-4c2d-a2c1-13c5c3615eb9",
+     "domain": "hajjarmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-23 https://hajjarmanagement.com/residential describes Lafayette Lofts in Fall River and links to https://www.apartments.com/lafayette-lofts-fall-river-ma/b9ss6yb/. That page, at 34 Saint Joseph St, Fall River, MA 02723, shows five units available now: Unit 9 and Unit 12 at $1,995 (2 bed / 1 bath, 725 sq ft), Unit 6 at $2,095, Unit 36 at $2,195 (2-bed loft), and Unit 19 at $1,695 (1 bed)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2707c4bb-081d-4c2d-a2c1-13c5c3615eb9",
+     "domain": "hajjarmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "Unit 9 at Lafayette Lofts",
+     "source_url": "https://www.apartments.com/lafayette-lofts-fall-river-ma/b9ss6yb/",
+     "evidence": "Hajjar Management's residential pages link this Apartments.com listing as Lafayette Lofts, their Fall River community. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "9",
+    "10",
+    "12",
+    "19",
+    "23",
+    "34",
+    "36",
+    "095",
+    "195",
+    "695",
+    "725",
+    "995",
+    "2026",
+    "02723"
+   ],
+   "body": ""
+  },
+  "e7df01d7-07bb-4565-a770-4edb49d7b6e1": {
+   "record_id": "e7df01d7-07bb-4565-a770-4edb49d7b6e1",
+   "account_id": "591aed34-9601-45a0-9842-f840ce633896",
+   "first_name": "Jason",
+   "job_title": "President and Founder",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "busboomgroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the B3 2-bed at The Drake on Summit Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "591aed34-9601-45a0-9842-f840ce633896",
+     "domain": "busboomgroup.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Search at busboomgroup.com returned six communities with availability (69 bedroom-type matches). The Drake community API lists floor plan B3, slug b3, 2 bedrooms, availability 'Available'. The floor-plan page returns HTTP 200. No per-unit list date is published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "591aed34-9601-45a0-9842-f840ce633896",
+     "domain": "busboomgroup.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the B3 2-bed at The Drake on Summit Apartments",
+     "source_url": "https://www.busboomgroup.com/apartments/Texas/Fort%20Worth/the-drake-on-summit-apartments/b3",
+     "evidence": "Busboom Group's own RentVision search lists six Texas communities. The Drake on Summit Apartments (community 3923) floor plan B3 is a 2-bed/2-bath marked Available, rent $1,635. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "69",
+    "200",
+    "635",
+    "3923"
+   ],
+   "body": ""
+  },
+  "0d4a8402-e303-4b51-b6f5-9e487394cd25": {
+   "record_id": "0d4a8402-e303-4b51-b6f5-9e487394cd25",
+   "account_id": "24590502-098c-4fd7-a936-ccd7b06c5f35",
+   "first_name": "Ethan",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "hometeamproperties.net",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "53 W 8th Ave #F",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "24590502-098c-4fd7-a936-ccd7b06c5f35",
+     "domain": "hometeamproperties.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; On 2026-10-23 the available-now page listed 20 unit links, including 53 W 8th Ave #F (4 bed / 2 bath, immediate move-in, $2,150 per month on the unit page). Zillow for 53 W 8th Ave, Columbus, OH 43201, and for unit F, was an off-market building page with no Listed for rent row. Unit-style Zillow URLs for 43 W 8th Ave and 1444 N High St resolved to the wrong city. Zumper and HotPads did not return a days-on-market figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "24590502-098c-4fd7-a936-ccd7b06c5f35",
+     "domain": "hometeamproperties.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "53 W 8th Ave #F",
+     "source_url": "https://www.hometeamproperties.net/unit-listings/53-w-8th-ave-f",
+     "evidence": "The unit is on Hometeam Properties' available-now feed, and the unit page says it is managed by Hometeam at 222 E 11th Ave, Columbus, OH 43201, (614) 291-2600. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "4",
+    "8",
+    "10",
+    "11",
+    "20",
+    "23",
+    "43",
+    "53",
+    "150",
+    "222",
+    "291",
+    "614",
+    "1444",
+    "2026",
+    "2600",
+    "43201"
+   ],
+   "body": ""
+  },
+  "8edc7c91-2c23-432d-b9c7-f1686586c195": {
+   "record_id": "8edc7c91-2c23-432d-b9c7-f1686586c195",
+   "account_id": "13451bdd-1ff8-44de-b95c-8753254b580d",
+   "first_name": "Pat",
+   "job_title": "Commercial Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "continentalrealestate.net",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "305 Hill Drive",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "13451bdd-1ff8-44de-b95c-8753254b580d",
+     "domain": "continentalrealestate.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; On 2026-10-23 the AppFolio feed had 63 listings, 62 of them residential. 305 Hill Drive is a 2 bed / 1.5 bath at $1,795, available 11/12/26. Zillow's price history for that State College address shows the latest Listed for rent on 9/23/2026 at $1,795, which is 30 days before 2026-10-23. Other dated homes were younger (1200 W Beaver Ave listed 9/29/2026; 711 and 717 W College Ave, 318 and 428 W Nittany Ave, and 125 E Fairmount Ave listed 9/29/2026 through 10/21/2026) or 70+ days (117 Deans Way listed 8/13/2026; 136 Haverford Cir listed 2/12/2026)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "13451bdd-1ff8-44de-b95c-8753254b580d",
+     "domain": "continentalrealestate.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "305 Hill Drive",
+     "source_url": "https://www.zillow.com/homes/305-Hill-Drive-State-College,-PA-16801_rb/",
+     "evidence": "The AppFolio listing and the Zillow description match, including rent $1,795, available 11/12/26, and the office at 403 S. Allen St. The listing page names Continental Real Estate Management. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "13451bdd-1ff8-44de-b95c-8753254b580d",
+     "domain": "continentalrealestate.net",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "30",
+     "source_url": "https://www.zillow.com/homes/305-Hill-Drive-State-College,-PA-16801_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-09-23"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "8",
+    "9",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "21",
+    "23",
+    "26",
+    "29",
+    "30",
+    "62",
+    "63",
+    "70",
+    "117",
+    "125",
+    "136",
+    "305",
+    "318",
+    "403",
+    "428",
+    "711",
+    "717",
+    "795",
+    "1200",
+    "2026"
+   ],
+   "body": ""
+  },
+  "9c152eab-dffe-4beb-a80e-81bb97fd1506": {
+   "record_id": "9c152eab-dffe-4beb-a80e-81bb97fd1506",
+   "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+   "first_name": "Jessica",
+   "job_title": "Portfolio Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "secondavenue.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "9424 S Champlain Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+     "domain": "secondavenue.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Second Avenue's market API listed 271 single-family homes. Zillow for 9424 S Champlain Ave, Chicago, IL 60619 shows the latest Listed for rent row on 8/25/2026 at $2,150, which is 59 days before 2026-10-23. The page city is Chicago. Homes checked with earlier list dates (9743 Edgefield Dr 8/4/2026, 10935 S Buffalo Ave 8/7/2026, 149 Alspaugh Dr 8/6/2026, 14101 Dream River Trl and 167 Sunflower St 8/5/2026) were 70 or more days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+     "domain": "secondavenue.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "9424 S Champlain Ave",
+     "source_url": "https://www.zillow.com/homes/9424-S-Champlain-Ave-Chicago,-IL-60619_rb/",
+     "evidence": "Zillow's rental description says the house is professionally managed by Second Avenue, and the same address is a VACANT_UNRENTED_READY single-family home on secondavenue.com's Chicago market feed (property id 9345). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+     "domain": "secondavenue.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "59",
+     "source_url": "https://www.zillow.com/homes/9424-S-Champlain-Ave-Chicago,-IL-60619_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-08-25"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "08",
+    "10",
+    "23",
+    "25",
+    "59",
+    "70",
+    "149",
+    "150",
+    "167",
+    "271",
+    "2026",
+    "9345",
+    "9424",
+    "9743",
+    "10935",
+    "14101",
+    "60619"
+   ],
+   "body": ""
+  },
+  "c2b37f12-00c8-447b-ba52-cc160d1430db": {
+   "record_id": "c2b37f12-00c8-447b-ba52-cc160d1430db",
+   "account_id": "5a702a76-3705-457c-91c7-1e9ab188e77f",
+   "first_name": "Lisiana",
+   "job_title": "Property Manager, Leasing Specialist, Realtor, Interior Designer",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "fmgrealestate.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1200 Pensacola Ct",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "5a702a76-3705-457c-91c7-1e9ab188e77f",
+     "domain": "fmgrealestate.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history's latest Listed for rent is 8/27/2026 at $2,500, then a price change on 10/9/2026 to $2,300. 2026-10-23 minus 8/27/2026 is 57 days. 5667 Anders Way was listed 9/9/2026 (44 days). 2980 Scarlett Dr (7/22/2026), 5554 Palm Lake Cir (7/28/2026), 9421 Dugard Ct (5/30/2026), 1555 Reflection Cove (5/14/2026), and 402 Bridgewater Ct (4/30/2026) are 70+ days and were not used."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "5a702a76-3705-457c-91c7-1e9ab188e77f",
+     "domain": "fmgrealestate.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "1200 Pensacola Ct",
+     "source_url": "https://www.zillow.com/homes/1200-Pensacola-Ct-Kissimmee,-FL-34744_rb/",
+     "evidence": "fmgrealestate.com links to fusilier.appfolio.com and the vacancies widget database is fusilier. The feed lists 1200 Pensacola Ct., Kissimmee, FL 34744, 4 bd / 2.5 ba, 1,969 sqft, $2,300, available now. Zillow shows that bed, bath, and sqft count, with a 10/9/2026 price change to $2,300. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "5a702a76-3705-457c-91c7-1e9ab188e77f",
+     "domain": "fmgrealestate.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "57",
+     "source_url": "https://www.zillow.com/homes/1200-Pensacola-Ct-Kissimmee,-FL-34744_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-08-27"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "08",
+    "10",
+    "14",
+    "22",
+    "23",
+    "27",
+    "28",
+    "30",
+    "44",
+    "57",
+    "70",
+    "300",
+    "402",
+    "500",
+    "969",
+    "1200",
+    "1555",
+    "2026",
+    "2980",
+    "5554",
+    "5667",
+    "9421",
+    "34744"
+   ],
+   "body": ""
+  },
+  "f466122e-8b89-4a45-bf37-a02f7868dd82": {
+   "record_id": "f466122e-8b89-4a45-bf37-a02f7868dd82",
+   "account_id": "3e7377d4-7d66-46b5-9313-fe52ff35ac19",
+   "first_name": "Cassie",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "atwoodmanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1132 7th Ave S",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3e7377d4-7d66-46b5-9313-fe52ff35ac19",
+     "domain": "atwoodmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; Zillow price history's latest Listed for rent is 9/9/2026 at $2,649 (same-day listing-removed row sits under it; the page is a live house for rent). 2026-10-23 minus 9/9/2026 is 44 days. A cleaner unit match, 318 E Walnut St #2 in Mankato at $824, was listed 10/14/2026 (9 days), so this house is the older one under 70 days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3e7377d4-7d66-46b5-9313-fe52ff35ac19",
+     "domain": "atwoodmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "1132 7th Ave S",
+     "source_url": "https://www.zillow.com/homes/1132-7th-Ave-S-South-Saint-Paul,-MN-55075_rb/",
+     "evidence": "atwoodmanagement.com (Mankato office) uses AppFolio database atwood. The feed lists 1132 7th Ave S, South St. Paul, at $2,649, available now, and the description is a rambler with 4 bedrooms, three on the main floor. Zillow's house-for-rent copy matches that description and the $2,649 rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "3e7377d4-7d66-46b5-9313-fe52ff35ac19",
+     "domain": "atwoodmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "44",
+     "source_url": "https://www.zillow.com/homes/1132-7th-Ave-S-South-Saint-Paul,-MN-55075_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-09-09"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "4",
+    "7",
+    "9",
+    "09",
+    "10",
+    "14",
+    "23",
+    "44",
+    "70",
+    "318",
+    "649",
+    "824",
+    "1132",
+    "2026"
+   ],
+   "body": ""
+  },
+  "f4f34762-4691-463d-887b-e4d8a0e1e46e": {
+   "record_id": "f4f34762-4691-463d-887b-e4d8a0e1e46e",
+   "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+   "first_name": "Greg",
+   "job_title": "Principal, Chief Executive Officer",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "urbansites.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2378 Park Ave #32",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+     "domain": "urbansites.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; On 2026-10-23 https://urbansitespm.appfolio.com/listings showed 43 rentals, including 2378 Park Avenue - 32, Cincinnati, OH 45206, 2 bed / 1 bath, $1,270, available now. Zillow price history for 2378 Park Ave APT 32, Cincinnati, OH 45206, has the latest Listed for rent on 9/22/2026 at $1,270, which is 31 days before 2026-10-23. Dated listings that were older are past 70 days: 2716 Woodburn Ave #8 listed 8/4/2026 (80 days) and 1208 Main St #4 listed 7/22/2026 (93 days). 303 Greenup St #302 was listed 10/5/2026 (18 days) and 2716 Woodburn Ave #10 was listed 10/15/2026 (8 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+     "domain": "urbansites.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "2378 Park Ave #32",
+     "source_url": "https://www.zillow.com/homes/2378-Park-Avenue-Cincinnati,-OH-45206_rb/",
+     "evidence": "AppFolio lists 2378 Park Avenue - 32 at $1,270, available now, under Urban Sites Property Management LLC. Zillow's latest Listed for rent for APT 32 is that same rent. Zumper names Urban Sites Property Management LLC as the manager at 2378 Park Ave. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+     "domain": "urbansites.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "31",
+     "source_url": "https://www.zillow.com/homes/2378-Park-Avenue-Cincinnati,-OH-45206_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-09-22"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "09",
+    "10",
+    "15",
+    "18",
+    "22",
+    "23",
+    "31",
+    "32",
+    "43",
+    "70",
+    "80",
+    "93",
+    "270",
+    "302",
+    "303",
+    "1208",
+    "2026",
+    "2378",
+    "2716",
+    "45206"
+   ],
+   "body": ""
+  },
+  "153fc2db-d713-4744-baf7-ae128222d2b4": {
+   "record_id": "153fc2db-d713-4744-baf7-ae128222d2b4",
+   "account_id": "2f8765a7-bf13-4063-9677-e5afe06d9eca",
+   "first_name": "Ann",
+   "job_title": "Co-President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "sterlingland.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "3955 Bigelow Blvd Apt 415",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2f8765a7-bf13-4063-9677-e5afe06d9eca",
+     "domain": "sterlingland.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 3955 Bigelow Blvd APT 415, Pittsburgh, PA 15213 has latest Listed for rent on 9/22/2026 at $1,425; 2026-10-23 minus that date is 31 days. Same-building apt 303 (listed 7/28/2026, 87 days) and apt 916 (listed 6/25/2026, 120 days) are 70+ days and were not used. Apt 102 and apt 309 were listed 10/2/2026 and 10/1/2026 (22 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2f8765a7-bf13-4063-9677-e5afe06d9eca",
+     "domain": "sterlingland.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "3955 Bigelow Blvd Apt 415",
+     "source_url": "https://www.zillow.com/homes/3955-Bigelow-Blvd-APT-415-Pittsburgh,-PA-15213_rb/",
+     "evidence": "sterlingland.com vacancies widget is AppFolio database sterlingland. The feed lists 3955 Bigelow Boulevard apt. 415, studio, 567 sqft, $1,425, available 12/15/26. Zillow shows the same unit, rent, size, and Dec 15 2026 availability, and the description says all Sterling Land buildings use Comcast Xfinity. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2f8765a7-bf13-4063-9677-e5afe06d9eca",
+     "domain": "sterlingland.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "31",
+     "source_url": "https://www.zillow.com/homes/3955-Bigelow-Blvd-APT-415-Pittsburgh,-PA-15213_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-09-22"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "7",
+    "9",
+    "09",
+    "10",
+    "12",
+    "15",
+    "22",
+    "23",
+    "25",
+    "26",
+    "28",
+    "31",
+    "70",
+    "87",
+    "102",
+    "120",
+    "303",
+    "309",
+    "415",
+    "425",
+    "567",
+    "916",
+    "2026",
+    "3955",
+    "15213"
+   ],
+   "body": ""
+  },
+  "43392495-d1fe-4d27-805c-9b308148fbe6": {
+   "record_id": "43392495-d1fe-4d27-805c-9b308148fbe6",
+   "account_id": "2f8765a7-bf13-4063-9677-e5afe06d9eca",
+   "first_name": "Michael",
+   "job_title": "Residential Leasing",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "sterlingland.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "3955 Bigelow Blvd Apt 415",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2f8765a7-bf13-4063-9677-e5afe06d9eca",
+     "domain": "sterlingland.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history for 3955 Bigelow Blvd APT 415, Pittsburgh, PA 15213 has latest Listed for rent on 9/22/2026 at $1,425; 2026-10-23 minus that date is 31 days. Same-building apt 303 (listed 7/28/2026, 87 days) and apt 916 (listed 6/25/2026, 120 days) are 70+ days and were not used. Apt 102 and apt 309 were listed 10/2/2026 and 10/1/2026 (22 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2f8765a7-bf13-4063-9677-e5afe06d9eca",
+     "domain": "sterlingland.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "3955 Bigelow Blvd Apt 415",
+     "source_url": "https://www.zillow.com/homes/3955-Bigelow-Blvd-APT-415-Pittsburgh,-PA-15213_rb/",
+     "evidence": "sterlingland.com vacancies widget is AppFolio database sterlingland. The feed lists 3955 Bigelow Boulevard apt. 415, studio, 567 sqft, $1,425, available 12/15/26. Zillow shows the same unit, rent, size, and Dec 15 2026 availability, and the description says all Sterling Land buildings use Comcast Xfinity. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2f8765a7-bf13-4063-9677-e5afe06d9eca",
+     "domain": "sterlingland.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "31",
+     "source_url": "https://www.zillow.com/homes/3955-Bigelow-Blvd-APT-415-Pittsburgh,-PA-15213_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-09-22"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "7",
+    "9",
+    "09",
+    "10",
+    "12",
+    "15",
+    "22",
+    "23",
+    "25",
+    "26",
+    "28",
+    "31",
+    "70",
+    "87",
+    "102",
+    "120",
+    "303",
+    "309",
+    "415",
+    "425",
+    "567",
+    "916",
+    "2026",
+    "3955",
+    "15213"
+   ],
+   "body": ""
+  },
+  "f5786743-9551-45df-9eba-280147eaec97": {
+   "record_id": "f5786743-9551-45df-9eba-280147eaec97",
+   "account_id": "59c5134c-d1e7-4b53-8634-bc3ef25351b1",
+   "first_name": "Doug",
+   "job_title": "Managing Partner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "kingston-mg.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "1931 W 39th Pl",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "59c5134c-d1e7-4b53-8634-bc3ef25351b1",
+     "domain": "kingston-mg.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow price history's latest Listed for rent is 9/1/2026 at $3,668. 2026-10-23 minus 9/1/2026 is 52 days. Among other dated feed matches, 6125 10th Ave was listed 9/4/2026 (49 days) and 233 W 81st St was listed 9/23/2026 (30 days), both newer than this one."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "59c5134c-d1e7-4b53-8634-bc3ef25351b1",
+     "domain": "kingston-mg.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "1931 W 39th Pl",
+     "source_url": "https://www.zillow.com/homes/1931-W-39th-Pl-Los-Angeles,-CA-90062_rb/",
+     "evidence": "kingston-mg.com vacancies widget is AppFolio database kingstonmanagementgroup. The feed lists 1931 W. 39th Place, Los Angeles, CA 90062, 4 bd / 2 ba, $3,668, available now. Zillow shows that address as a 4-bed/2-bath apartment for rent at $3,668 with the same LA voucher wording used on the firm's other listings. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "59c5134c-d1e7-4b53-8634-bc3ef25351b1",
+     "domain": "kingston-mg.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "52",
+     "source_url": "https://www.zillow.com/homes/1931-W-39th-Pl-Los-Angeles,-CA-90062_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-09-01"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "9",
+    "01",
+    "09",
+    "10",
+    "23",
+    "30",
+    "39",
+    "49",
+    "52",
+    "81",
+    "233",
+    "668",
+    "1931",
+    "2026",
+    "6125",
+    "90062"
+   ],
+   "body": ""
+  },
+  "2b5d086e-7599-4eda-a66e-27d16674d69a": {
+   "record_id": "2b5d086e-7599-4eda-a66e-27d16674d69a",
+   "account_id": "0687e045-bd22-462f-a5f1-e53e5ba54434",
+   "first_name": "Ilya",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "elandis.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Plan A at Kirkwood Landing",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "0687e045-bd22-462f-a5f1-e53e5ba54434",
+     "domain": "elandis.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-23, https://elandis.com/project-status/owned/ lists Kirkwood Landing with a link to elandiskirkwood.com, and https://www.apartments.com/pmc/elandis/qy2bhnz/ shows Elandis with 14 communities, including Kirkwood Landing Apartments at 9850 S Kirkwood Rd, Houston, TX 77099, $901\u2013$1,174, 1\u20133 beds. The brochure at https://www.elandiskirkwood.com/brochure lists Plan A as 1 bed / 1 bath, 546 sq ft, rent $820\u2013$845. RentCafe's Kirkwood Landing page shows Plan A unit 0303 at $770 available now."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "0687e045-bd22-462f-a5f1-e53e5ba54434",
+     "domain": "elandis.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "Plan A at Kirkwood Landing",
+     "source_url": "https://www.elandiskirkwood.com/brochure",
+     "evidence": "Elandis's owned-projects page links Kirkwood Landing to elandiskirkwood.com, and Apartments.com lists the community under Elandis Property Management Company. The brochure on that domain offers Plan A. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "10",
+    "14",
+    "23",
+    "174",
+    "546",
+    "770",
+    "820",
+    "845",
+    "901",
+    "0303",
+    "2026",
+    "9850",
+    "77099"
+   ],
+   "body": ""
+  },
+  "d61376d5-5b16-4419-aaa2-9c79c2bf5795": {
+   "record_id": "d61376d5-5b16-4419-aaa2-9c79c2bf5795",
+   "account_id": "05a8aa81-462d-4f29-91ad-c16d3e9c6d33",
+   "first_name": "Angel",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "stylespm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 1-bedroom at Palm Harbor Villas",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "05a8aa81-462d-4f29-91ad-c16d3e9c6d33",
+     "domain": "stylespm.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Palm Harbor Villas floor-plans page, linked from the Styles portfolio, advertises Plan A, a 1-bedroom of about 576 sq ft starting at $1,185, with a check-availability link. The community homepage is offering a $500 gift card for any October 2026 move-in. Waterford Bay, Regal Court, and Stone Cove also publish floor plans from the same portfolio."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "05a8aa81-462d-4f29-91ad-c16d3e9c6d33",
+     "domain": "stylespm.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the 1-bedroom at Palm Harbor Villas",
+     "source_url": "https://palmharborvillasfl.com/floor-plans/",
+     "evidence": "stylespm.com/portfolio lists Palm Harbor Villas as a community Styles owns and operates, and palmharborvillasfl.com says maintenance is backed by Styles Property Management. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "185",
+    "500",
+    "576",
+    "2026"
+   ],
+   "body": ""
+  },
+  "5ccc0c86-7eb3-40fc-a11b-89cdfe9fca29": {
+   "record_id": "5ccc0c86-7eb3-40fc-a11b-89cdfe9fca29",
+   "account_id": "42ba4b23-abff-4b45-a4c4-d316154dbd1e",
+   "first_name": "James",
+   "job_title": "Principal- Real Estate Development",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "ironstate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "the 413 sq ft studio at 330 Angelo Cifelli",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "42ba4b23-abff-4b45-a4c4-d316154dbd1e",
+     "domain": "ironstate.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-23 https://ironstate.com/property/330-angelo-cifelli/ showed Available Residences including a studio at $2,145, 413 sq ft, available 11/13/2026, marked 3 Available, and a 417 sq ft studio marked 1 Available, plus four 1-bed plans with available dates. The street is 330 Angelo Cifelli Drive; Zillow's building page gives Harrison, NJ 07029. The property-search HTML lists 23 communities; its '3 Properties Found' line is the page's default counter."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "42ba4b23-abff-4b45-a4c4-d316154dbd1e",
+     "domain": "ironstate.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "the 413 sq ft studio at 330 Angelo Cifelli",
+     "source_url": "https://ironstate.com/property/330-angelo-cifelli/",
+     "evidence": "330 Angelo Cifelli is on Ironstate Properties' for-rent search, and the property page lists this studio under Available Residences with Ironstate's info@ironstate.com contact. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "10",
+    "11",
+    "13",
+    "23",
+    "145",
+    "330",
+    "413",
+    "417",
+    "2026",
+    "07029"
+   ],
+   "body": ""
+  },
+  "0a1550ea-203d-4827-840e-d66c206673ed": {
+   "record_id": "0a1550ea-203d-4827-840e-d66c206673ed",
+   "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+   "first_name": "Rob",
+   "job_title": "Director, Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "urbansites.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "with_days",
+   "listing_name": "2378 Park Ave #32",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+     "domain": "urbansites.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; On 2026-10-23 https://urbansitespm.appfolio.com/listings showed 43 rentals, including 2378 Park Avenue - 32, Cincinnati, OH 45206, 2 bed / 1 bath, $1,270, available now. Zillow price history for 2378 Park Ave APT 32, Cincinnati, OH 45206, has the latest Listed for rent on 9/22/2026 at $1,270, which is 31 days before 2026-10-23. Dated listings that were older are past 70 days: 2716 Woodburn Ave #8 listed 8/4/2026 (80 days) and 1208 Main St #4 listed 7/22/2026 (93 days). 303 Greenup St #302 was listed 10/5/2026 (18 days) and 2716 Woodburn Ave #10 was listed 10/15/2026 (8 days)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+     "domain": "urbansites.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "2378 Park Ave #32",
+     "source_url": "https://www.zillow.com/homes/2378-Park-Avenue-Cincinnati,-OH-45206_rb/",
+     "evidence": "AppFolio lists 2378 Park Avenue - 32 at $1,270, available now, under Urban Sites Property Management LLC. Zillow's latest Listed for rent for APT 32 is that same rent. Zumper names Urban Sites Property Management LLC as the manager at 2378 Park Ave. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+     "domain": "urbansites.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_days",
+     "value": "31",
+     "source_url": "https://www.zillow.com/homes/2378-Park-Avenue-Cincinnati,-OH-45206_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-23 minus listed 2026-09-22"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "09",
+    "10",
+    "15",
+    "18",
+    "22",
+    "23",
+    "31",
+    "32",
+    "43",
+    "70",
+    "80",
+    "93",
+    "270",
+    "302",
+    "303",
+    "1208",
+    "2026",
+    "2378",
+    "2716",
+    "45206"
+   ],
+   "body": ""
+  },
+  "15b34c10-631f-40ae-9b55-0ff3e78a1926": {
+   "record_id": "15b34c10-631f-40ae-9b55-0ff3e78a1926",
+   "account_id": "a30ce109-ecf2-4a1b-bb23-4fdfb70f6198",
+   "first_name": "Ana",
+   "job_title": "Director of Property Management & Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "premiumpd.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "2338 Telegraph Ave #301",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a30ce109-ecf2-4a1b-bb23-4fdfb70f6198",
+     "domain": "premiumpd.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; The ShowMojo feed had 5 live residential listings today, including 2338 Telegraph Ave unit 301 (studio, $1,300). Zumper lists that unit as Listed on 10/09/2026 (14 days before 2026-10-23; the page's days-on-market counter said 12). That is the oldest dated listing still under 70 days. 2738 Parker St was listed for rent on Zillow on 10/19/2026 (4 days) and 2740 Parker St on 10/24/2026."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a30ce109-ecf2-4a1b-bb23-4fdfb70f6198",
+     "domain": "premiumpd.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "2338 Telegraph Ave #301",
+     "source_url": "https://www.zumper.com/address/2338-telegraph-ave-berkeley-ca-94704-usa",
+     "evidence": "ShowMojo gallery embedded on premiumpd.com/residential lists this unit for Premium Properties Corp., and Zumper says unit 301 is listed by Premium Properties at the same $1,300 rent. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "5",
+    "09",
+    "10",
+    "12",
+    "14",
+    "19",
+    "23",
+    "24",
+    "70",
+    "300",
+    "301",
+    "2026",
+    "2338",
+    "2738",
+    "2740"
+   ],
+   "body": ""
+  },
+  "1b8eebe9-cadd-465a-9ee5-a136a8f298ee": {
+   "record_id": "1b8eebe9-cadd-465a-9ee5-a136a8f298ee",
+   "account_id": "2707c4bb-081d-4c2d-a2c1-13c5c3615eb9",
+   "first_name": "Michael",
+   "job_title": "Director of Residential Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "hajjarmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "channel": "Email",
+   "has_email": true,
+   "needs_contact": false,
+   "category": "no_days",
+   "listing_name": "Unit 9 at Lafayette Lofts",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2707c4bb-081d-4c2d-a2c1-13c5c3615eb9",
+     "domain": "hajjarmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; On 2026-10-23 https://hajjarmanagement.com/residential describes Lafayette Lofts in Fall River and links to https://www.apartments.com/lafayette-lofts-fall-river-ma/b9ss6yb/. That page, at 34 Saint Joseph St, Fall River, MA 02723, shows five units available now: Unit 9 and Unit 12 at $1,995 (2 bed / 1 bath, 725 sq ft), Unit 6 at $2,095, Unit 36 at $2,195 (2-bed loft), and Unit 19 at $1,695 (1 bed)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2707c4bb-081d-4c2d-a2c1-13c5c3615eb9",
+     "domain": "hajjarmanagement.com",
+     "found_at": "2026-10-23",
+     "expires_at": "2026-10-25",
+     "name": "listing_name",
+     "value": "Unit 9 at Lafayette Lofts",
+     "source_url": "https://www.apartments.com/lafayette-lofts-fall-river-ma/b9ss6yb/",
+     "evidence": "Hajjar Management's residential pages link this Apartments.com listing as Lafayette Lofts, their Fall River community. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "6",
+    "9",
+    "10",
+    "12",
+    "19",
+    "23",
+    "34",
+    "36",
+    "095",
+    "195",
+    "695",
+    "725",
+    "995",
+    "2026",
+    "02723"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "1f3ee9c0-43ac-4242-8e48-75b376cdbc3f",
+    "08e4335f-5cbe-41c3-93ad-2ad25272ccd8",
+    "2fd55021-1d26-4422-a390-e4c9a53d54de",
+    "440c6c03-5705-4da2-90ee-a1dad82ad7e8",
+    "53c72c51-acc1-443a-bda8-5cd2982f1886",
+    "a45fb57f-e204-4189-bbe2-aaa24ee3affc",
+    "ea565b1a-ff91-48ea-86c2-6836f834f55e",
+    "46cec3ca-dc09-41d3-915b-b4633a3fc4a7",
+    "e7df01d7-07bb-4565-a770-4edb49d7b6e1",
+    "0d4a8402-e303-4b51-b6f5-9e487394cd25"
+   ],
+   [
+    "8edc7c91-2c23-432d-b9c7-f1686586c195",
+    "9c152eab-dffe-4beb-a80e-81bb97fd1506",
+    "c2b37f12-00c8-447b-ba52-cc160d1430db",
+    "f466122e-8b89-4a45-bf37-a02f7868dd82",
+    "f4f34762-4691-463d-887b-e4d8a0e1e46e",
+    "153fc2db-d713-4744-baf7-ae128222d2b4",
+    "43392495-d1fe-4d27-805c-9b308148fbe6",
+    "f5786743-9551-45df-9eba-280147eaec97",
+    "2b5d086e-7599-4eda-a66e-27d16674d69a",
+    "d61376d5-5b16-4419-aaa2-9c79c2bf5795"
+   ],
+   [
+    "5ccc0c86-7eb3-40fc-a11b-89cdfe9fca29",
+    "0a1550ea-203d-4827-840e-d66c206673ed",
+    "15b34c10-631f-40ae-9b55-0ff3e78a1926",
+    "1b8eebe9-cadd-465a-9ee5-a136a8f298ee"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "7093fe80-a030-49c1-afb3-23826b4d8d64",
+   "reason": "openers:held",
+   "detail": "row 2 (scbodner.com): pick is held"
+  },
+  {
+   "id": "88c7d725-57f5-4539-8e77-e201afe70796",
+   "reason": "openers:held",
+   "detail": "row 3 (fmgrealestate.com): pick is held"
+  },
+  {
+   "id": "dcf391c6-47fa-457c-9d95-46865dc6caba",
+   "reason": "openers:not_sales",
+   "detail": "row 4 (mitchellcompany.com): lane content"
+  },
+  {
+   "id": "27dfdb03-44aa-4a0a-b6e9-83267f11b183",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (urbansites.com): lane content"
+  },
+  {
+   "id": "785f6bf6-1b40-47d9-b5f4-a8edfa0cd412",
+   "reason": "openers:not_sales",
+   "detail": "row 10 (sterlingland.com): lane content"
+  },
+  {
+   "id": "ed4d84cf-05d4-4d15-ae5c-8450b6430599",
+   "reason": "openers:not_sales",
+   "detail": "row 13 (jammrealestate.com): lane content"
+  },
+  {
+   "id": "deb21c90-eec4-4434-89c4-4486b6619874",
+   "reason": "openers:not_email",
+   "detail": "row 14 (premiumpd.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "b94ac37c-7432-4544-baf8-678275b31281",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (dasmenresidential.com): lane content"
+  },
+  {
+   "id": "d42a5441-ee90-4fb5-8c3e-8d2cb342c09f",
+   "reason": "openers:not_sales",
+   "detail": "row 16 (dasmenresidential.com): lane content"
+  },
+  {
+   "id": "659a888f-907e-4add-a3f1-7efe12354cf0",
+   "reason": "openers:not_sales",
+   "detail": "row 18 (secondavenue.com): lane content"
+  },
+  {
+   "id": "0aa87dc2-4195-4248-a18b-39d3656f8aa2",
+   "reason": "openers:not_sales",
+   "detail": "row 20 (urbansites.com): lane content"
+  },
+  {
+   "id": "97058a03-6699-446f-920a-5f682a2e0f16",
+   "reason": "openers:not_email",
+   "detail": "row 24 (pep-cap.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "1cd8a530-8149-48bf-b3f1-eaa93d5075e4",
+   "reason": "openers:held",
+   "detail": "row 25 (dasmenresidential.com): pick is held"
+  },
+  {
+   "id": "008b232c-e266-4473-be89-9adff413850b",
+   "reason": "openers:not_sales",
+   "detail": "row 26 (ironstate.com): lane content"
+  },
+  {
+   "id": "9cbb6532-efee-4b30-9fb6-8d4f9e678b9a",
+   "reason": "openers:held",
+   "detail": "row 29 (elandis.com): pick is held"
+  },
+  {
+   "id": "3f9d2124-5be8-43c7-8a62-77a7fc478c79",
+   "reason": "openers:held",
+   "detail": "row 32 (continentalrealestate.net): pick is held"
+  },
+  {
+   "id": "20e31b95-27f2-4a27-a8ef-f94126440a1b",
+   "reason": "openers:not_sales",
+   "detail": "row 33 (fxmessina.com): lane content"
+  },
+  {
+   "id": "fc1f4b4a-4ff6-4bfd-8546-84c813e6ce9d",
+   "reason": "openers:held",
+   "detail": "row 35 (bookandladderpm.com): pick is held"
+  },
+  {
+   "id": "3bd84ae5-7860-402e-ab37-251c996a0215",
+   "reason": "openers:not_email",
+   "detail": "row 36 (ironstate.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "57f5f1b4-12f9-418a-988f-db12906a9f7a",
+   "reason": "openers:held",
+   "detail": "row 37 (fxmessina.com): pick is held"
+  },
+  {
+   "id": "49be509d-2715-4016-83a1-8cf94784106d",
+   "reason": "openers:not_email",
+   "detail": "row 43 (dasmenresidential.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "ade6436f-dad8-4a3f-9507-d250527ffab3",
+   "reason": "openers:held",
+   "detail": "row 44 (hometeamproperties.net): pick is held"
+  },
+  {
+   "id": "234c037c-d25a-4ae5-83ba-a8eef8c8a6c6",
+   "reason": "openers:not_email",
+   "detail": "row 47 (scswiderski.com): LinkedIn pick, its copy uses only the hook"
+  },
+  {
+   "id": "6b94460a-1dcb-46f5-bc5a-9f47164d280d",
+   "reason": "openers:held",
+   "detail": "row 48 (scswiderski.com): pick is held"
+  },
+  {
+   "id": "18bcf727-8523-4cbf-ba5c-a1e1a1939ca3",
+   "reason": "openers:not_sales",
+   "detail": "row 49 (michiganmanagement.com): lane content"
+  }
+ ]
+}

@@ -315,3 +315,24 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-24T16:49:29Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct23a-b3-c5-input.json --label cursor-oct23a-b3-c5 --cap-usd 0.30 --apply   [2026-10-24T16:49:29Z]
+pick  arrived 3  passed 2  stopped 1  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 2  passed 0  stopped 2  BALANCED
+finders  arrived 2  passed 0  stopped 2  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 2  passed 0  stopped 2  BALANCED
+write  arrived 3  passed 3  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (1)  b0f49219-db03-4e17-b91e-ba6cfd563be1
+-- convention stopped, by reason --
+  convention:not_verified  (2)  5713c159-72bd-4bda-b1b9-452eb027d0a5, ac26ba32-2532-44af-bf55-0dea8f9a7ef5
+-- finders stopped, by reason --
+  finder:not_found  (2)  5713c159-72bd-4bda-b1b9-452eb027d0a5, ac26ba32-2532-44af-bf55-0dea8f9a7ef5
+-- outcome stopped, by reason --
+  contact:not_found  (2)  5713c159-72bd-4bda-b1b9-452eb027d0a5, ac26ba32-2532-44af-bf55-0dea8f9a7ef5
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct23a-b3-cohort.txt --date 2026-10-06 --today 2026-10-23 --label cursor-oct23a-b3-r5 --facts /workspace/tools/research/runs/2026-10-23-cursor-oct23a-b3-listings-facts.json   [2026-10-24T16:50:55Z]

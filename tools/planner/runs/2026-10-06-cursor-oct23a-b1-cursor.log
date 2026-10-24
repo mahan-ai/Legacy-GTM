@@ -560,3 +560,53 @@ attio writes skipped: 0
 
 $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-24T16:49:42Z]
 [commit: committed and pushed to main]   [2026-10-24T16:49:42Z]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-24T16:49:44Z]
+[commit: committed and pushed to main]   [2026-10-24T16:49:44Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct23a-b1-c8-input.json --label cursor-oct23a-b1-c8 --cap-usd 0.20 --apply   [2026-10-24T16:49:44Z]
+pick  arrived 2  passed 2  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 2  passed 0  stopped 2  BALANCED
+finders  arrived 2  passed 1  stopped 1  BALANCED
+verify  arrived 1  passed 1  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 2  passed 1  stopped 1  BALANCED
+write  arrived 2  passed 2  stopped 0  BALANCED
+queue  arrived 1  passed 1  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:not_verified  (2)  b94ac37c-7432-4544-baf8-678275b31281, d42a5441-ee90-4fb5-8c3e-8d2cb342c09f
+-- finders stopped, by reason --
+  finder:not_found  (1)  d42a5441-ee90-4fb5-8c3e-8d2cb342c09f
+-- outcome stopped, by reason --
+  contact:not_found  (1)  d42a5441-ee90-4fb5-8c3e-8d2cb342c09f
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-23-cursor-oct23a-b1-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-plan.json --label cursor-oct23a-b1-openers   [2026-10-24T16:50:26Z]
+run 2026-10-24-cursor-oct23a-b1-openers
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-02.md
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-03.md
+openers  arrived 49  passed 24  stopped 25  BALANCED
+-- openers stopped, by reason --
+  openers:held  (9)  7093fe80-a030-49c1-afb3-23826b4d8d64, 88c7d725-57f5-4539-8e77-e201afe70796, 1cd8a530-8149-48bf-b3f1-eaa93d5075e4, 9cbb6532-efee-4b30-9fb6-8d4f9e678b9a, 3f9d2124-5be8-43c7-8a62-77a7fc478c79
+  openers:not_sales  (11)  dcf391c6-47fa-457c-9d95-46865dc6caba, 27dfdb03-44aa-4a0a-b6e9-83267f11b183, 785f6bf6-1b40-47d9-b5f4-a8edfa0cd412, ed4d84cf-05d4-4d15-ae5c-8450b6430599, b94ac37c-7432-4544-baf8-678275b31281
+  openers:not_email  (5)  deb21c90-eec4-4434-89c4-4486b6619874, 97058a03-6699-446f-920a-5f682a2e0f16, 3bd84ae5-7860-402e-ab37-251c996a0215, 49be509d-2715-4016-83a1-8cf94784106d, 234c037c-d25a-4ae5-83ba-a8eef8c8a6c6
+report /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-research-emailable.json   [2026-10-24T16:50:27Z]
+hookable: 14 of 14 -> tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-research-emailable.json Email 6, LinkedIn 8
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-research-emailable.json --label cursor-oct23a-b1-hooks --max-searches 600 --batch-size 5   [2026-10-24T16:50:27Z]
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-01.md
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-02.md
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-03.md
+intake  arrived 14  passed 13  stopped 1  BALANCED
+discover  arrived 13  passed 13  stopped 0  BALANCED
+-- intake stopped, by reason --
+  intake:not_target_level  (1)  234c037c-d25a-4ae5-83ba-a8eef8c8a6c6
+exa: $0.18 total, $0.014/person (target $0.20), not adapted
+[exit 0]
