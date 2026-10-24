@@ -69,9 +69,16 @@ def _exception(exc: BaseException) -> dict:
     return {'values': list(reversed(chain))}  # Sentry wants the root cause first
 
 
+def _under_test() -> bool:
+    """Test suites and selftests break things on purpose; never page #bugs."""
+    argv0 = os.path.basename(sys.argv[0]) if sys.argv else ''
+    return (argv0.startswith('test_') or 'pytest' in sys.modules
+            or '--selftest' in sys.argv or os.environ.get('OBSERVE_OFF') == '1')
+
+
 def _send(event: dict) -> str | None:
     dsn = os.environ.get(DSN_ENV, '').strip()
-    if not dsn:
+    if not dsn or _under_test():
         return None
     try:
         scheme, rest = dsn.split('://', 1)

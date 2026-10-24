@@ -21,6 +21,13 @@ from datetime import datetime, timezone
 
 from .ledger import Ledger, LedgerError
 
+# Silent failures -> Better Stack #bugs (2026-10-24). `observe` is
+# tools/observe.py on the CLI and observe.py at the Lambda zip's root.
+try:
+    from .. import observe
+except ImportError:
+    import observe
+
 
 def now_iso() -> str:
     """ISO-8601 UTC, seconds precision, always ending in Z."""
@@ -115,6 +122,10 @@ def write_report(*, tool, label, ledger: Ledger, started: str, ended: str,
     report = build_report(tool=tool, label=label, ledger=ledger, started=started,
                            ended=ended, cost=cost, applied=applied, extra=extra,
                            ledger_errors=ledger_errors)
+    if report.get('unbalanced'):
+        # arrived != passed + stopped: rows went missing without a reason.
+        observe.problem('ledger: a stage does not balance', tool=str(tool),
+                        label=label, applied=applied, unbalanced=report['unbalanced'][:5])
     target_dir = directory if directory is not None else runs_dir(tool)
     date = started[:10]
     slug = _slugify(label)
