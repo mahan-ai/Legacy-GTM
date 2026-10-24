@@ -151,3 +151,33 @@ accounts by size: 11-50 13, 51-250 11
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-24T16:28:59Z]
+[commit: committed and pushed to main]   [2026-10-24T16:28:59Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct23a-b2-c2-input.json --label cursor-oct23a-b2-c2 --cap-usd 1.38 --apply   [2026-10-24T16:28:59Z]
+batch_log: 94 rows (89 batches, 15 days) written to Batches!A1:Y95
+batch_log: Daily: 24 days; totals People contacted 2330, Emails sent 2217, Accounts used 1946, Accounts selected 1836, People found 11303, Contacted at searched accounts 2198, New conversations 13; reached to date 1277, In-ICP 4742, never picked 2566; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M25 + Daily!O1:O2
+pick  arrived 17  passed 16  stopped 1  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 16  passed 4  stopped 12  BALANCED
+finders  arrived 12  passed 2  stopped 10  BALANCED
+verify  arrived 6  passed 6  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 16  passed 6  stopped 10  BALANCED
+write  arrived 17  passed 17  stopped 0  BALANCED
+queue  arrived 6  passed 6  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (1)  7b960087-3236-400e-8c74-a390f3f3096e
+-- convention stopped, by reason --
+  convention:no_pattern  (2)  236e7641-e703-409a-9b3e-67dc0c2515ac, dd89ae5e-7e2d-4c9c-b490-cd622fa37d95
+  convention:not_verified  (10)  db420c09-9928-474c-9614-6fd2fe2c62cf, 8a21dbe7-b2a4-46e8-bbab-e2b806a70d77, a0eb858e-953d-4344-8cac-58a624f3d49a, f6533ef6-9bee-457a-8d31-d22b93aa4aca, 21aee4da-b794-4faf-9aa3-4d818026275a
+-- finders stopped, by reason --
+  finder:not_found  (10)  236e7641-e703-409a-9b3e-67dc0c2515ac, db420c09-9928-474c-9614-6fd2fe2c62cf, 8a21dbe7-b2a4-46e8-bbab-e2b806a70d77, a0eb858e-953d-4344-8cac-58a624f3d49a, f6533ef6-9bee-457a-8d31-d22b93aa4aca
+-- outcome stopped, by reason --
+  contact:not_found  (10)  db420c09-9928-474c-9614-6fd2fe2c62cf, 8a21dbe7-b2a4-46e8-bbab-e2b806a70d77, a0eb858e-953d-4344-8cac-58a624f3d49a, f6533ef6-9bee-457a-8d31-d22b93aa4aca, 21aee4da-b794-4faf-9aa3-4d818026275a
+[exit 0]
+[plan lock: waited 7s]   [2026-10-24T16:31:24Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct23a-b2-cohort.txt --date 2026-10-06 --today 2026-10-23 --label cursor-oct23a-b2-r2 --facts /workspace/tools/research/runs/2026-10-23-cursor-oct23a-b2-listings-facts.json   [2026-10-24T16:31:24Z]
