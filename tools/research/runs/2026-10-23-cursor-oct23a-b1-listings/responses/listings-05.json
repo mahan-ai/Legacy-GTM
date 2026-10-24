@@ -1,0 +1,49 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "6371245a-8c35-4691-9640-6676dfd854c4",
+      "domain": "pearl-properties.com",
+      "name": "Pearl Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 11,
+      "feed_url": "https://pearl-apartments.com/search-results/?rent_min=1300&rent_max=15000&availability=1",
+      "category": "no_days",
+      "listing": {
+        "name": "unit 1107 at The Latham",
+        "address_full": "135 S 17th St, Philadelphia, PA 19103",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://pearl-apartments.com/floorplans/the-latham-a7/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "pearl-properties.com redirects to pearl-apartments.com, operated by Pearl Properties (leasing@pearl-properties.com). Their availability search returned The Latham floor plan A7 with has_available_units, and that page lists unit #1107."
+      },
+      "evidence": "The Pearl availability search returned 11 floor plans with has_available_units, including The Latham studio A7. https://pearl-apartments.com/floorplans/the-latham-a7/ lists unit #1107 on floor 11 at $1,525/mo, available 12/03/2026, and the building page says Welcome to 135 S 17th St.",
+      "unknowns": "The other 10 available floor plans were not opened, so the unit count may be higher than 11. No per-unit listed date exists on this community feed. The property page does not print a ZIP; 19103 is the OpenStreetMap ZIP for the Latham Hotel at 135 South 17th Street."
+    },
+    {
+      "account_id": "6f9555e5-bd02-46d6-913e-946098bcc9c0",
+      "domain": "fxmessina.com",
+      "name": "FX Messina Enterprises",
+      "listing_model": "mixed",
+      "live_listings": 10,
+      "feed_url": "https://www.fxmessina.com/homes-for-rent",
+      "category": "no_days",
+      "listing": {
+        "name": "330 West Street",
+        "address_full": "330 West Street, Braintree, MA 02184",
+        "days": 28,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-25",
+        "source_url": "https://www.zillow.com/homes/330-West-St-Braintree,-MA-02184_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Marked AVAILABLE at $3,700 for a 4-bed, 1.5-bath on fxmessina.com/homes-for-rent and /330-west-street. The Zillow rental at that address is $3,700/mo with the same bed and bath count. Coldwell Banker lists 330 West St by Laura Taylor of Landmark Limited Partnership; she is FX Messina's Director of Residential Properties (ltaylor@fxmessina.com)."
+      },
+      "evidence": "Zillow price history for 330 West St, Braintree, MA 02184 shows the latest Listed for rent on 9/25/2026 at $3,700. 2026-10-23 minus that date is 28 days, under the 30-day floor, so the home is named without a days claim. It was still marked AVAILABLE on https://www.fxmessina.com/homes-for-rent.",
+      "unknowns": "101 Pond Street is also marked available on that feed at $6,950, but the active MLS rental (73568428, received 2026-08-26; Zillow listed for rent 2026-08-27) is Coldwell Banker agent Kerrin Rowley, not FX Messina, so that date was not used. The Landmark page lists eight open apartments with availability dates only, not days on market. The other homes on the rent page are marked unavailable. A separate MLS listing for 330 West St at $3,800 was received 2026-09-17; the Zillow rental that matches the firm's $3,700 price is the one dated here."
+    }
+  ]
+}

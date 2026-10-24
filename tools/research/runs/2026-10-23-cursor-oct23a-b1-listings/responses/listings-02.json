@@ -1,0 +1,115 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "897764a1-13bb-4917-989a-8fd4b015d226",
+      "domain": "scswiderski.com",
+      "name": "S.C. Swiderski",
+      "listing_model": "apartment-community",
+      "live_listings": 300,
+      "feed_url": "https://scswiderski.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 3 at SCS Sturgeon Bay Estates",
+        "address_full": "445 S Grant Ave #3, Sturgeon Bay, WI 54235",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://scswiderski.appfolio.com/listings/detail/a2f0aab7-7020-46aa-b719-937c042c76bb",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The unit is on S.C. Swiderski's own AppFolio feed at scswiderski.appfolio.com, titled SCS Sturgeon Bay Estates Apartment Community, and livescs.com is the resident site linked from scswiderski.com."
+      },
+      "evidence": "On 2026-10-23 the AppFolio feed showed 300 residential apartment-community listings. Unit 3 at 445 S Grant Ave, Sturgeon Bay, WI 54235 is a 2-bed/1-bath at $1,435, available 12/1/26, and the detail page is live. AppFolio does not show a listed date, so this is named as the community unit only.",
+      "unknowns": "No per-unit listed date on the AppFolio feed. Days on market were not taken from Zillow because these are apartment-community units."
+    },
+    {
+      "account_id": "a30ce109-ecf2-4a1b-bb23-4fdfb70f6198",
+      "domain": "premiumpd.com",
+      "name": "Premium Properties",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://showmojo.com/a2a2489044/l",
+      "category": "no_days",
+      "listing": {
+        "name": "2338 Telegraph Ave #301",
+        "address_full": "2338 Telegraph Ave #301, Berkeley, CA 94704",
+        "days": 14,
+        "days_signal": "zumper_days_on_market",
+        "listed_date": "2026-10-09",
+        "source_url": "https://www.zumper.com/address/2338-telegraph-ave-berkeley-ca-94704-usa",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "ShowMojo gallery embedded on premiumpd.com/residential lists this unit for Premium Properties Corp., and Zumper says unit 301 is listed by Premium Properties at the same $1,300 rent."
+      },
+      "evidence": "The ShowMojo feed had 5 live residential listings today, including 2338 Telegraph Ave unit 301 (studio, $1,300). Zumper lists that unit as Listed on 10/09/2026 (14 days before 2026-10-23; the page's days-on-market counter said 12). That is the oldest dated listing still under 70 days. 2738 Parker St was listed for rent on Zillow on 10/19/2026 (4 days) and 2740 Parker St on 10/24/2026.",
+      "unknowns": "Zillow URLs for the Telegraph units resolved to the wrong cities, so those unit pages were not used. Unit 335-A1 is on the ShowMojo feed at $850 but had no list date. Zumper's 12-day counter was not used; days are 2026-10-23 minus the 10/09/2026 listed date."
+    },
+    {
+      "account_id": "c603828d-caea-44f4-a838-83169ce43c12",
+      "domain": "pep-cap.com",
+      "name": "Pepper Pike Capital Partners",
+      "listing_model": "apartment-community",
+      "live_listings": 6,
+      "feed_url": "https://www.livecrookedcreek.com/floorplans",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Crooked Creek",
+        "address_full": "3947 Point Bar Road, Indianapolis, IN 46268",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.livecrookedcreek.com/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "pep-cap.com/portfolio links Crooked Creek to livecrookedcreek.com with a Pepper Pike campaign tag, and that site is the community's leasing page."
+      },
+      "evidence": "Crooked Creek's own floor-plans page lists the Sage and Emerald & Jade 2-bed/1.5-bath plans at 947 sq ft, with starting rents of $1,345 to $1,525, and an Available On date of 7/24/2026. Pepper Pike's portfolio page presents these Midwest communities as the firm's own apartments.",
+      "unknowns": "The floor-plans text does not tie the 7/24/2026 date to a unit number. a62apts.com's homepage had no unit list. An ApartmentHomeLiving page naming Pepper Pike as manager showed May 2025 dates and was not used."
+    },
+    {
+      "account_id": "0088556c-0a21-4d61-950d-7ecebdf86cc0",
+      "domain": "secondavenue.com",
+      "name": "Second Avenue",
+      "listing_model": "per-address",
+      "live_listings": 271,
+      "feed_url": "https://secondavenue.com/explore-homes",
+      "category": "with_days",
+      "listing": {
+        "name": "9424 S Champlain Ave",
+        "address_full": "9424 S Champlain Ave, Chicago, IL 60619",
+        "days": 59,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-25",
+        "source_url": "https://www.zillow.com/homes/9424-S-Champlain-Ave-Chicago,-IL-60619_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Zillow's rental description says the house is professionally managed by Second Avenue, and the same address is a VACANT_UNRENTED_READY single-family home on secondavenue.com's Chicago market feed (property id 9345)."
+      },
+      "evidence": "Second Avenue's market API listed 271 single-family homes. Zillow for 9424 S Champlain Ave, Chicago, IL 60619 shows the latest Listed for rent row on 8/25/2026 at $2,150, which is 59 days before 2026-10-23. The page city is Chicago. Homes checked with earlier list dates (9743 Edgefield Dr 8/4/2026, 10935 S Buffalo Ave 8/7/2026, 149 Alspaugh Dr 8/6/2026, 14101 Dream River Trl and 167 Sunflower St 8/5/2026) were 70 or more days and were not used.",
+      "unknowns": "Not every one of the 271 homes was opened on Zillow. 1195 Woodbury St, Memphis, hid its Listed for rent row behind Show more, so that home was not used."
+    },
+    {
+      "account_id": "05a8aa81-462d-4f29-91ad-c16d3e9c6d33",
+      "domain": "stylespm.com",
+      "name": "Styles Property Management",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://stylespm.com/portfolio/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bedroom at Palm Harbor Villas",
+        "address_full": "820 N Wickham Rd, Melbourne, FL 32935",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://palmharborvillasfl.com/floor-plans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "stylespm.com/portfolio lists Palm Harbor Villas as a community Styles owns and operates, and palmharborvillasfl.com says maintenance is backed by Styles Property Management."
+      },
+      "evidence": "The Palm Harbor Villas floor-plans page, linked from the Styles portfolio, advertises Plan A, a 1-bedroom of about 576 sq ft starting at $1,185, with a check-availability link. The community homepage is offering a $500 gift card for any October 2026 move-in. Waterford Bay, Regal Court, and Stone Cove also publish floor plans from the same portfolio.",
+      "unknowns": "No unit number or listed date was published. The secureCafe availability page returned 403 and the apply sites timed out, so a specific vacant unit was not confirmed."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "0687e045-bd22-462f-a5f1-e53e5ba54434",
+      "domain": "elandis.com",
+      "name": "Elandis",
+      "listing_model": "apartment-community",
+      "live_listings": 14,
+      "feed_url": "https://www.apartments.com/pmc/elandis/qy2bhnz/",
+      "category": "no_days",
+      "listing": {
+        "name": "Plan A at Kirkwood Landing",
+        "address_full": "9850 S Kirkwood Rd, Houston, TX 77099",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.elandiskirkwood.com/brochure",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Elandis's owned-projects page links Kirkwood Landing to elandiskirkwood.com, and Apartments.com lists the community under Elandis Property Management Company. The brochure on that domain offers Plan A."
+      },
+      "evidence": "On 2026-10-23, https://elandis.com/project-status/owned/ lists Kirkwood Landing with a link to elandiskirkwood.com, and https://www.apartments.com/pmc/elandis/qy2bhnz/ shows Elandis with 14 communities, including Kirkwood Landing Apartments at 9850 S Kirkwood Rd, Houston, TX 77099, $901–$1,174, 1–3 beds. The brochure at https://www.elandiskirkwood.com/brochure lists Plan A as 1 bed / 1 bath, 546 sq ft, rent $820–$845. RentCafe's Kirkwood Landing page shows Plan A unit 0303 at $770 available now.",
+      "unknowns": "No per-unit listed date. Plan A rents do not match across the brochure ($820–$845), RentCafe ($760–$770), and Apartments.com ($800–$900); the Apartments.com special still says move in by 4/30/25. Hills at Hoover's site says managed by Carbon Residential. elandiscrestwood.com redirects to Incline at Crestwood, which does not name Elandis. The residential projects page had an empty project list."
+    },
+    {
+      "account_id": "0cbac2f8-ef3e-413d-870f-f9553f50d2e1",
+      "domain": "scbodner.com",
+      "name": "SC Bodner Company",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.scbodner.com/community-search-list-view.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Arden Pines Luxury Apartments",
+        "address_full": "103 Arden Pines Trail, Arden, NC 28704",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.scbodner.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "SC Bodner Company's homepage features Arden Pines Luxury Apartments as one of its communities, and the community site is ardenpines.com."
+      },
+      "evidence": "On 2026-10-23, https://www.scbodner.com/ features Arden Pines Luxury Apartments in Arden, NC, with rent $1,364–$2,200, and 1201 at Covell Village in Edmond, OK. The community search at https://www.scbodner.com/community-search-list-view.aspx is the firm's leasing index. https://www.ardenpines.com/Floor-Plans.aspx describes 1-, 2-, and 3-bedroom apartments at 103 Arden Pines Trail. Their leasing data also lists floor plan The A as the 1-bed at $1,364–$1,444, which matches the homepage starting rent.",
+      "unknowns": "No unit number or listed date. The search returned 5 communities (Arden Pines, 1201 at Covell Village, Pavilion at Twin Creek, Mountaineer Place, The Elle), not the 26 properties the firm says it has developed. Floor-plan available dates were blank, and the public floor-plan pages do not print a vacant unit."
+    },
+    {
+      "account_id": "13451bdd-1ff8-44de-b95c-8753254b580d",
+      "domain": "continentalrealestate.net",
+      "name": "Continental Real Estate Management",
+      "listing_model": "per-address",
+      "live_listings": 62,
+      "feed_url": "https://continentalre.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "305 Hill Drive",
+        "address_full": "305 Hill Drive, State College, PA 16801",
+        "days": 30,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-23",
+        "source_url": "https://www.zillow.com/homes/305-Hill-Drive-State-College,-PA-16801_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The AppFolio listing and the Zillow description match, including rent $1,795, available 11/12/26, and the office at 403 S. Allen St. The listing page names Continental Real Estate Management."
+      },
+      "evidence": "On 2026-10-23 the AppFolio feed had 63 listings, 62 of them residential. 305 Hill Drive is a 2 bed / 1.5 bath at $1,795, available 11/12/26. Zillow's price history for that State College address shows the latest Listed for rent on 9/23/2026 at $1,795, which is 30 days before 2026-10-23. Other dated homes were younger (1200 W Beaver Ave listed 9/29/2026; 711 and 717 W College Ave, 318 and 428 W Nittany Ave, and 125 E Fairmount Ave listed 9/29/2026 through 10/21/2026) or 70+ days (117 Deans Way listed 8/13/2026; 136 Haverford Cir listed 2/12/2026).",
+      "unknowns": "112 West Foster Avenue is an 8,800 sq ft NNN listing at $23,466 and was not used. Several Zillow URLs resolved to the wrong city or to a for-sale page (215 E Calder Way, 1730 Bristol Ave, 424 Waupelani Dr, 127 Aeropointe Ln). Not every one of the 62 was dated."
+    },
+    {
+      "account_id": "1c576b9a-8d3f-463d-a8d3-81348e578964",
+      "domain": "urbansites.com",
+      "name": "Urban Sites",
+      "listing_model": "per-address",
+      "live_listings": 43,
+      "feed_url": "https://urbansitespm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "2378 Park Ave #32",
+        "address_full": "2378 Park Ave #32, Cincinnati, OH 45206",
+        "days": 31,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-22",
+        "source_url": "https://www.zillow.com/homes/2378-Park-Avenue-Cincinnati,-OH-45206_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "AppFolio lists 2378 Park Avenue - 32 at $1,270, available now, under Urban Sites Property Management LLC. Zillow's latest Listed for rent for APT 32 is that same rent. Zumper names Urban Sites Property Management LLC as the manager at 2378 Park Ave."
+      },
+      "evidence": "On 2026-10-23 https://urbansitespm.appfolio.com/listings showed 43 rentals, including 2378 Park Avenue - 32, Cincinnati, OH 45206, 2 bed / 1 bath, $1,270, available now. Zillow price history for 2378 Park Ave APT 32, Cincinnati, OH 45206, has the latest Listed for rent on 9/22/2026 at $1,270, which is 31 days before 2026-10-23. Dated listings that were older are past 70 days: 2716 Woodburn Ave #8 listed 8/4/2026 (80 days) and 1208 Main St #4 listed 7/22/2026 (93 days). 303 Greenup St #302 was listed 10/5/2026 (18 days) and 2716 Woodburn Ave #10 was listed 10/15/2026 (8 days).",
+      "unknowns": "Not every one of the 43 was dated. HotPads for 2378-2384 Park Avenue shows unit 16 listed Jun 13 with no year; that unit is not on the current AppFolio feed. Several Zillow building URLs opened an off-market or for-sale unit instead of the feed unit."
+    },
+    {
+      "account_id": "2707c4bb-081d-4c2d-a2c1-13c5c3615eb9",
+      "domain": "hajjarmanagement.com",
+      "name": "Hajjar Management",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://hajjarmanagement.com/residential",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 9 at Lafayette Lofts",
+        "address_full": "Unit 9, 34 Saint Joseph St, Fall River, MA 02723",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/lafayette-lofts-fall-river-ma/b9ss6yb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Hajjar Management's residential pages link this Apartments.com listing as Lafayette Lofts, their Fall River community."
+      },
+      "evidence": "On 2026-10-23 https://hajjarmanagement.com/residential describes Lafayette Lofts in Fall River and links to https://www.apartments.com/lafayette-lofts-fall-river-ma/b9ss6yb/. That page, at 34 Saint Joseph St, Fall River, MA 02723, shows five units available now: Unit 9 and Unit 12 at $1,995 (2 bed / 1 bath, 725 sq ft), Unit 6 at $2,095, Unit 36 at $2,195 (2-bed loft), and Unit 19 at $1,695 (1 bed).",
+      "unknowns": "No listed date; this is an apartment community. The Apartments.com text that was fetched does not print the manager name. Sea Street, Edgartown Lofts, and Douglas say call for availability. Midd Town floor plans say contact for availability. Boston-area units are offered through FlatHound Realty and were not used. hajjar.twa.rentmanager.com returned 404."
+    }
+  ]
+}
