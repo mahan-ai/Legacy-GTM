@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-23T12:46:43Z",
- "updated": "2026-10-24T17:34:54Z",
+ "updated": "2026-10-24T17:35:50Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct23a-b2-cursor-state.json",
@@ -759,8 +759,9 @@
   }
  ],
  "report": {
-  "status": "pending",
-  "path": null
+  "status": "drafted",
+  "path": "tools/planner/runs/2026-10-06-cursor-oct23a-round-report.md",
+  "drafted": "2026-10-24T17:35:50Z"
  },
  "approval": null,
  "dispatch": {},
@@ -849,7 +850,7 @@
    [
     "b3",
     "finish",
-    "finish",
+    null,
     [
      [
       "contact",
@@ -863,7 +864,7 @@
      ],
      [
       "finish",
-      "running",
+      "done",
       "2026-10-24T17:34:44Z"
      ],
      [
@@ -925,8 +926,21 @@
     8
    ]
   ],
-  "changes": 39,
-  "at": "2026-10-24T17:34:54Z",
-  "stages_done": 23
+  "changes": 40,
+  "at": "2026-10-24T17:35:44Z",
+  "stages_done": 24
+ },
+ "rule_rejects": {
+  "status": "done",
+  "at": "2026-10-24T17:35:44Z",
+  "applied": true,
+  "hits": 7,
+  "drafts": 2,
+  "by_id": {
+   "3b7295c6-8515-44d5-8099-04a753994d8c": "rejected in Attio (hook_status draft -> rejected)",
+   "117f77d2-df02-436a-878b-6a87daf509d9": "rejected in Attio (hook_status draft -> rejected)"
+  },
+  "log": "tools/ingest/runs/2026-10-24-cursor-oct23a-rule-rejects.json",
+  "error": null
  }
 }

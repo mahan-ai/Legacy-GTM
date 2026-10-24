@@ -1,0 +1,117 @@
+{
+ "label": "cursor-oct23a",
+ "what": "hard rule-breakers set to hook_status=rejected before approval (round_dispatch.reject_rule_breakers)",
+ "runs": [
+  {
+   "at": "2026-10-24T17:35:44Z",
+   "status": "done",
+   "error": null,
+   "hits": [
+    {
+     "record_id": "3b7295c6-8515-44d5-8099-04a753994d8c",
+     "name": "Teresa Ribaudo",
+     "company": "Jennette Properties",
+     "channel": "Email",
+     "rule": "listing_70",
+     "evidence": "listing_days 69 on 2026-10-23, so 70 days by 2026-10-24",
+     "source": "listing facts",
+     "draft": true,
+     "bN": "b2",
+     "B": "cursor-oct23a-b2"
+    },
+    {
+     "record_id": "117f77d2-df02-436a-878b-6a87daf509d9",
+     "name": "Laurie Francey",
+     "company": "Jennette Properties",
+     "channel": "Email",
+     "rule": "listing_70",
+     "evidence": "listing_days 69 on 2026-10-23, so 70 days by 2026-10-24",
+     "source": "listing facts",
+     "draft": true,
+     "bN": "b2",
+     "B": "cursor-oct23a-b2"
+    },
+    {
+     "record_id": "3f06b41b-9591-47cf-bb9d-721cfd924062",
+     "name": "Tehaera Carr",
+     "company": "Mccaffery",
+     "channel": "Email",
+     "rule": "listing_gone",
+     "evidence": "listing is not hers: she is Leasing Manager at Lincoln Common, and the studio at The Yards is a Pittsburgh community, so the listing in the subject line is not hers",
+     "source": "opener writer hold",
+     "draft": false,
+     "bN": "b2",
+     "B": "cursor-oct23a-b2"
+    },
+    {
+     "record_id": "9eaac009-dfd8-40e5-9671-910f5978329d",
+     "name": "Christi Hoekstra",
+     "company": "Mccaffery",
+     "channel": "Email",
+     "rule": "listing_gone",
+     "evidence": "listing is not hers: she is Leasing Consultant at Tapestry Naperville, and the studio at The Yards is a Pittsburgh community, so the listing in the subject line is not hers",
+     "source": "opener writer hold",
+     "draft": false,
+     "bN": "b2",
+     "B": "cursor-oct23a-b2"
+    },
+    {
+     "record_id": "15b25bdb-cf50-49a2-8d4e-de9d9de29f78",
+     "name": "Riley Snell",
+     "company": "Jl Properties",
+     "channel": "Email",
+     "rule": "listing_gone",
+     "evidence": "no live unit: Jillian Square's floor-plan page does not mark a unit available or give a list date, and the homepage is a standing welcome with no vacancy, so nothing is up for rent",
+     "source": "opener writer hold",
+     "draft": false,
+     "bN": "b2",
+     "B": "cursor-oct23a-b2"
+    },
+    {
+     "record_id": "d0432e2b-9fe9-4af5-a554-58995088cfcc",
+     "name": "Picerne The View",
+     "company": "Picerne",
+     "channel": "Email",
+     "rule": "listing_gone",
+     "evidence": "not a person, and the listing is not theirs: the record is the community mailbox for The View (picerne@picernefl.com, name Picerne The View), while Apt 2108 is at Level 25 at The Curve in Las Vegas",
+     "source": "opener writer hold",
+     "draft": false,
+     "bN": "b2",
+     "B": "cursor-oct23a-b2"
+    },
+    {
+     "record_id": "79244819-9b54-4a79-938b-3b6abef76920",
+     "name": "Benjamin Brody",
+     "company": "Philips International",
+     "channel": "Email",
+     "rule": "listing_gone",
+     "evidence": "listing is not his book: he is Vice President, Leasing for the Southeast Region, big box and retail leasing out of Miami, and unit 207 at 670 Bedford Street is a residential apartment in Whitman, MA",
+     "source": "opener writer hold",
+     "draft": false,
+     "bN": "b3",
+     "B": "cursor-oct23a-b3"
+    }
+   ],
+   "changes": [
+    {
+     "record_id": "3b7295c6-8515-44d5-8099-04a753994d8c",
+     "name": "Teresa Ribaudo",
+     "batch": "cursor-oct23a-b2",
+     "rule": "listing_70",
+     "evidence": "listing_days 69 on 2026-10-23, so 70 days by 2026-10-24",
+     "before": "draft",
+     "outcome": "rejected in Attio (hook_status draft -> rejected)"
+    },
+    {
+     "record_id": "117f77d2-df02-436a-878b-6a87daf509d9",
+     "name": "Laurie Francey",
+     "batch": "cursor-oct23a-b2",
+     "rule": "listing_70",
+     "evidence": "listing_days 69 on 2026-10-23, so 70 days by 2026-10-24",
+     "before": "draft",
+     "outcome": "rejected in Attio (hook_status draft -> rejected)"
+    }
+   ]
+  }
+ ]
+}
