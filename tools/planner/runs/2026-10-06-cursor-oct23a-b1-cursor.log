@@ -610,3 +610,17 @@ discover  arrived 13  passed 13  stopped 0  BALANCED
   intake:not_target_level  (1)  234c037c-d25a-4ae5-83ba-a8eef8c8a6c6
 exa: $0.18 total, $0.014/person (target $0.20), not adapted
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-24T16:51:04Z]
+committed and pushed to main
+batch cursor-oct23a-b1 | stage contact2: done | next stage: hooks-write
+contact: 8 rounds, $0.84 of $2.00, 40 found
+linkedin presence: ok
+TASK openers: 3 prompt file(s)
+  tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-01.md
+  tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-02.md
+  tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/prompts/openers-03.md
+TASK identify: 3 prompt file(s)
+  tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-01.md
+  tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-02.md
+  tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/identify-03.md
