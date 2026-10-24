@@ -79,6 +79,14 @@ MAX_ROUNDS_DEFAULT = 6        # the round cap in force (a 3-round cap is propose
 BUDGET_DEFAULT = 2.00         # email-lookup dollars per batch, all rounds
 CAP_PER_PICK = 0.10           # lookup cap per pick in a round (5-vendor waterfall)
 PRESENCE_CAP_USD = '0.25'     # the LinkedIn presence read's cap, as in v5
+# The first listings task also covers every account with a person still waiting
+# on an email lookup (p2 contact list), not only the accounts p2 planned facts
+# for. Every round 10-14..10-22 had a second listings wave of 1-4 firms per batch
+# (66 firms, all of them such accounts): a found email let the re-plan move a
+# podcast/mentorship/content person onto sales at an account nobody researched.
+# Up front costs ~$0.4 a firm; the late wave cost ~$3 a job and 7-11 min.
+# Off switch: LISTINGS_COVER_CONTACT=0 (p2 facts-needed only, listings2 as before).
+LISTINGS_COVER_CONTACT = os.environ.get('LISTINGS_COVER_CONTACT', '1') != '0'
 PRESENCE_POLL_S = 10          # contact waits for the background presence read...
 PRESENCE_WAIT_S = 25 * 60     # ...at most this long (a read normally takes 1-3 min)
 PUSH_RETRY_S = 3
@@ -562,6 +570,32 @@ def last_round_and_coverage(s: dict, final_label: str) -> None:
     save(s)
 
 
+def first_listings_accounts(s: dict) -> str:
+    """The accounts file for the first listings task: p2's facts-needed, plus
+    (LISTINGS_COVER_CONTACT) each account of the p2 contact list it lacks, with
+    no names so every listing fact is wanted. The final coverage check and
+    listings2 stay as the safety net."""
+    D, B = s['plan_date'], s['B']
+    needed = f'{RUNS}/{D}-{B}-p2-facts-needed.json'
+    if not LISTINGS_COVER_CONTACT:
+        return needed
+    rows = list(readj(needed, []) or [])
+    have = {r.get('account_id') for r in rows}
+    added = 0
+    for p in readj(f'{RUNS}/{D}-{B}-p2-contact.json', []) or []:
+        aid = p.get('account_id') if isinstance(p, dict) else None
+        if aid and aid not in have:
+            have.add(aid)
+            rows.append({'account_id': aid, 'domain': p.get('company_domain') or p.get('domain') or ''})
+            added += 1
+    if not added:
+        return needed
+    out = f'{RUNS}/{D}-{B}-p2-listings-accounts.json'
+    writej(out, rows)
+    s['listings_cover_contact'] = added
+    return out
+
+
 def listings_prepare(s: dict, accounts_path: str, label: str) -> dict:
     out = sh_prepare(s, py('-m', 'tools.research', 'listings', 'prepare', '--accounts', accounts_path,
                            '--label', label))
@@ -734,7 +768,7 @@ def stage_prepare(s: dict) -> None:
         _plan(s, f'{B}-p2', [])
         p2 = readj(f'{RUNS}/{D}-plan.json', {})     # read under the lock: a sibling's plan overwrites it
     s['p2_picks'] = len(p2.get('picks') or [])
-    lp = listings_prepare(s, f'{RUNS}/{D}-{B}-p2-facts-needed.json', f'{B}-listings')
+    lp = listings_prepare(s, first_listings_accounts(s), f'{B}-listings')
     s['listings'] = [lp]
     s['tasks'] = [{'kind': 'listings', 'prompts': lp['prompts']}] if lp['prompts'] else []
     if s.get('linkedin'):
