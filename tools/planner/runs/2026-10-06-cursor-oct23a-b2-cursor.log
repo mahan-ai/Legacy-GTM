@@ -449,3 +449,24 @@ accounts by size: 11-50 13, 51-250 11
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-24T16:41:46Z]
+[commit: committed and pushed to main]   [2026-10-24T16:41:46Z]
+
+$ /usr/bin/python3 -u -m tools.research openers prepare --facts tools/research/runs/2026-10-23-cursor-oct23a-b2-listings-all-facts.json --people tools/planner/runs/2026-10-06-cursor-oct23a-b2-final-plan.json --label cursor-oct23a-b2-openers   [2026-10-24T16:41:46Z]
+run 2026-10-24-cursor-oct23a-b2-openers
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b2-openers/prompts/openers-01.md
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b2-openers/prompts/openers-02.md
+/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b2-openers/prompts/openers-03.md
+openers  arrived 48  passed 21  stopped 27  BALANCED
+-- openers stopped, by reason --
+  openers:held  (13)  eb1ff88e-8986-4aff-9ce2-1307d00111a3, 244ff0f6-f6d4-408b-b589-f0d497ffbb68, 50f5f163-bcf6-4885-8e15-bacf4fbf76a5, f57acaa7-4e47-482f-a7c3-f7083c3314c9, 4935b430-49f5-4e72-9f84-b37c92027b91
+  openers:not_sales  (14)  0b191234-e06a-4424-8198-ee1e7cdac76e, 6deaa8d3-8c56-4546-9d46-b790a82e2bfe, bb45d3ff-0b60-4325-917e-b0fd06e6c80f, 12077d22-88b9-458d-8ef9-6d009eee3aa8, 879f4e03-20e3-4074-8bd3-c991bced5c05
+report /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b2-openers-openers-prepare.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.planner hookable tools/planner/runs/2026-10-06-cursor-oct23a-b2-final-research.json --out tools/planner/runs/2026-10-06-cursor-oct23a-b2-final-research-emailable.json   [2026-10-24T16:41:47Z]
+hookable: 13 of 13 -> tools/planner/runs/2026-10-06-cursor-oct23a-b2-final-research-emailable.json Email 13
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research prepare identify --from tools/planner/runs/2026-10-06-cursor-oct23a-b2-final-research-emailable.json --label cursor-oct23a-b2-hooks --max-searches 600 --batch-size 5   [2026-10-24T16:41:47Z]
