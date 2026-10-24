@@ -412,3 +412,6 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-24T17:27:33Z] wave 10: 1 jobs, 1 prompts
 batch_log: 94 rows (89 batches, 15 days, 1 kept from the tab) written to Batches!A1:Y95
 batch_log: Daily: 24 days; totals People contacted 2330, Emails sent 2217, Accounts used 1946, Accounts selected 1836, People found 11303, Contacted at searched accounts 2198, New conversations 13; reached to date 1277, In-ICP 4742, never picked 2566; 1 conversation(s) before 10-01 counted on 10-01; written to Daily!A1:M25 + Daily!O1:O2
+[2026-10-24T17:34:44Z] b3: launched finish (pid 82156, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-24T17:34:44Z]

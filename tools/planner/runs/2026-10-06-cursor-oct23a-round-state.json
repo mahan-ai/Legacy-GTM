@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-23T12:46:43Z",
- "updated": "2026-10-24T17:27:33Z",
+ "updated": "2026-10-24T17:34:44Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct23a-b2-cursor-state.json",
@@ -64,16 +64,17 @@
    "error": null
   },
   "b3": {
-   "stage": "hooks-judge",
-   "pid": 78524,
+   "stage": "finish",
+   "pid": 82156,
    "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
-   "started": "2026-10-24T17:27:23Z",
+   "started": "2026-10-24T17:34:44Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
     "contact2": 1,
     "hooks-write": 1,
-    "hooks-judge": 1
+    "hooks-judge": 1,
+    "finish": 1
    },
    "failed": false,
    "error": null
@@ -882,7 +883,7 @@
    [
     "b4",
     "finish",
-    "finish",
+    null,
     [
      [
       "contact",
@@ -896,7 +897,7 @@
      ],
      [
       "finish",
-      "running",
+      "done",
       "2026-10-24T17:27:23Z"
      ],
      [
@@ -919,8 +920,8 @@
     8
    ]
   ],
-  "changes": 37,
-  "at": "2026-10-24T17:27:33Z",
-  "stages_done": 22
+  "changes": 38,
+  "at": "2026-10-24T17:34:44Z",
+  "stages_done": 23
  }
 }
