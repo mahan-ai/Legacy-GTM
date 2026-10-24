@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-23T12:46:43Z",
- "updated": "2026-10-24T16:36:36Z",
+ "updated": "2026-10-24T16:37:06Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct23a-b2-cursor-state.json",
@@ -99,7 +99,8 @@
   "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-01.md": 2,
   "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-02.md": 2,
   "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-03.md": 2,
-  "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-04.md": 2
+  "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-04.md": 2,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-listings2/prompts/listings-01.md": 1
  },
  "prompt_issued": {
   "tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/prompts/listings-01.md": 1792858117.624623,
@@ -120,7 +121,8 @@
   "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-01.md": 1792859023.2472997,
   "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-02.md": 1792859023.247303,
   "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-03.md": 1792859023.2473054,
-  "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-04.md": 1792859023.2473085
+  "tools/research/runs/2026-10-23-cursor-oct23a-b4-listings/prompts/listings-04.md": 1792859023.2473085,
+  "tools/research/runs/2026-10-24-cursor-oct23a-b2-listings2/prompts/listings-01.md": 1792859826.1968732
  },
  "gave_up": [],
  "waves": [
@@ -379,6 +381,21 @@
     }
    ],
    "held_s": 0
+  },
+  {
+   "at": "2026-10-24T16:37:06Z",
+   "jobs": [
+    {
+     "n": 1,
+     "subagent": "batch-listings",
+     "batch": "cursor-oct23a-b2",
+     "kind": "listings",
+     "prompts": [
+      "tools/research/runs/2026-10-24-cursor-oct23a-b2-listings2/prompts/listings-01.md"
+     ]
+    }
+   ],
+   "held_s": 0
   }
  ],
  "report": {
@@ -413,11 +430,11 @@
    [
     "b2",
     "contact",
-    "contact",
+    "contact2",
     [
      [
       "contact",
-      "running",
+      "done",
       "2026-10-24T16:23:43Z"
      ],
      [
@@ -468,8 +485,8 @@
     0
    ]
   ],
-  "changes": 12,
-  "at": "2026-10-24T16:36:36Z",
-  "stages_done": 4
+  "changes": 13,
+  "at": "2026-10-24T16:37:06Z",
+  "stages_done": 5
  }
 }
