@@ -303,3 +303,29 @@ accounts by size: 11-50 12, 51-250 11
 applied: False
 attio writes skipped: 0
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-24T16:45:00Z]
+[commit: committed and pushed to main]   [2026-10-24T16:45:00Z]
+
+$ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct23a-b4-c5-input.json --label cursor-oct23a-b4-c5 --cap-usd 0.20 --apply   [2026-10-24T16:45:00Z]
+pick  arrived 2  passed 2  stopped 0  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 2  passed 0  stopped 2  BALANCED
+finders  arrived 2  passed 0  stopped 2  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 2  passed 0  stopped 2  BALANCED
+write  arrived 2  passed 2  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- convention stopped, by reason --
+  convention:no_pattern  (1)  bc2e2aa7-20c0-4bca-a675-ebdbb7b0a459
+  convention:not_verified  (1)  eaf3741e-9d11-4f90-a17c-d16391f198a2
+-- finders stopped, by reason --
+  finder:not_found  (2)  bc2e2aa7-20c0-4bca-a675-ebdbb7b0a459, eaf3741e-9d11-4f90-a17c-d16391f198a2
+-- outcome stopped, by reason --
+  contact:not_found  (2)  bc2e2aa7-20c0-4bca-a675-ebdbb7b0a459, eaf3741e-9d11-4f90-a17c-d16391f198a2
+[exit 0]
+[plan lock: waited 8s]   [2026-10-24T16:45:52Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct23a-b4-cohort.txt --date 2026-10-06 --today 2026-10-23 --label cursor-oct23a-b4-r5 --facts /workspace/tools/research/runs/2026-10-23-cursor-oct23a-b4-listings-facts.json   [2026-10-24T16:45:52Z]
