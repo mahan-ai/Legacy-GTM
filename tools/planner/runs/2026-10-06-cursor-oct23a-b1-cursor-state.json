@@ -72,10 +72,11 @@
    "ended": "2026-10-24T17:08:23Z"
   },
   "finish": {
-   "status": "running",
+   "status": "done",
    "started": "2026-10-24T17:19:57Z",
    "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
-   "pid": 73490
+   "pid": 73490,
+   "ended": "2026-10-24T17:21:14Z"
   }
  },
  "facts": [
@@ -102,8 +103,13 @@
    "ingested": true
   }
  ],
- "tasks": [],
- "next": "finish",
+ "tasks": [
+  {
+   "kind": "report",
+   "prompts": []
+  }
+ ],
+ "next": null,
  "current": "finish",
  "contact": {
   "rounds": 8,
@@ -234,9 +240,20 @@
   "final_picks": 49,
   "with_email": 40
  },
- "summary": {},
+ "summary": {
+  "final_picks": 49,
+  "with_email": 40,
+  "contact_spend_usd": 0.836,
+  "contact_rounds": 8,
+  "review_render_tail": "REVIEW   49 picks, 30 personalized rendered, 30 written; 0 unchanged (status kept), 0 approval kept, 0 reset to draft\n             10  review:not_personalized\n              8  review:not_email\n              1  review:no_email\n\nrun report: /workspace/tools/ingest/runs/2026-10-24-cursor-oct23a-b1-review.json",
+  "presence": {
+   "ok": true,
+   "note": "the presence read started on another machine (lost VM)"
+  },
+  "linkedin_queue": "approved+queued Paul Kiebler sales li-sales-l4-mahan-no-note queued\napproved+queued Dillon Deffense podcast li-podcast-l4-mahan-no-note queued\napproved+queued Conor Malaney sales li-sales-l4-filip-no-note queued\napproved+queued Boruch Grossberger sales li-sales-l4-mahan-no-note queued\nskip Katherine W | stamped False | hook False | name 'Katherine' 'W'\nskip Kari Kussow | stamped False | hook False | name 'Kari Kussow' ''\napproved+queued Arnold Arnie Olson mentorship li-mentorship-l4-mahan-no-note queued\ncursor-oct23a-b1: 6 of 8 LinkedIn picks approved and queued"
+ },
  "created": "2026-10-23T12:46:43Z",
- "updated": "2026-10-24T17:19:57Z",
+ "updated": "2026-10-24T17:21:14Z",
  "p2_picks": 72,
  "presence_facts": "tools/finder/runs/2026-10-23-cursor-oct23a-b1-presence2-presence-facts.json",
  "uncovered_path": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-uncovered-facts-needed.json",
@@ -266,5 +283,7 @@
     "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/judge-02.md"
    ]
   }
- }
+ },
+ "linkedin_queued": true,
+ "linkedin_queue_tail": "approved+queued Paul Kiebler sales li-sales-l4-mahan-no-note queued\napproved+queued Dillon Deffense podcast li-podcast-l4-mahan-no-note queued\napproved+queued Conor Malaney sales li-sales-l4-filip-no-note queued\napproved+queued Boruch Grossberger sales li-sales-l4-mahan-no-note queued\nskip Katherine W | stamped False | hook False | name 'Katherine' 'W'\nskip Kari Kussow | stamped False | hook False | name 'Kari Kussow' ''\napproved+queued Arnold Arnie Olson mentorship li-mentorship-l4-mahan-no-note queued\ncursor-oct23a-b1: 6 of 8 LinkedIn picks approved and queued"
 }
