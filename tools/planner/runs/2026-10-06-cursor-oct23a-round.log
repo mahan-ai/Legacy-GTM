@@ -400,3 +400,6 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [2026-10-24T17:19:57Z] b1: launched finish (pid 73490, attempt 1)
 [2026-10-24T17:19:57Z] b3: launched hooks-write (pid 73491, attempt 1)
 [2026-10-24T17:19:57Z] b4: launched hooks-judge (pid 73492, attempt 1)
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-24T17:20:07Z]
+[2026-10-24T17:20:07Z] wave 9: 2 jobs, 2 prompts
