@@ -226,3 +226,26 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 [commit: committed and pushed to main]   [2026-10-24T16:34:42Z]
 
 $ /usr/bin/python3 -u -m tools.finder contact --picks tools/planner/runs/2026-10-06-cursor-oct23a-b1-c3-input.json --label cursor-oct23a-b1-c3 --cap-usd 0.90 --apply   [2026-10-24T16:34:42Z]
+pick  arrived 9  passed 6  stopped 3  BALANCED
+recheck  arrived 0  passed 0  stopped 0  BALANCED
+convention  arrived 6  passed 0  stopped 6  BALANCED
+finders  arrived 6  passed 0  stopped 6  BALANCED
+verify  arrived 0  passed 0  stopped 0  BALANCED
+refind  arrived 0  passed 0  stopped 0  BALANCED
+reverify  arrived 0  passed 0  stopped 0  BALANCED
+outcome  arrived 6  passed 0  stopped 6  BALANCED
+write  arrived 9  passed 9  stopped 0  BALANCED
+queue  arrived 0  passed 0  stopped 0  BALANCED
+-- pick stopped, by reason --
+  contact:short_last_name  (3)  555c9213-a00c-4c7d-9d77-74f5d5d7de2a, 7abbc570-9c27-40ac-835e-21dd904b2043, 526daaa1-468e-438e-ba4d-3cee3e838b91
+-- convention stopped, by reason --
+  convention:no_pattern  (5)  576075fc-3c41-4b32-8c33-c0fff7188287, 1cc0b0f9-6935-4d94-8ba2-a3ff09457fb8, 5319bfda-0c99-4dcc-a719-deaf00f34272, 3fbfa465-b5eb-472c-9eb6-fbf080439dad, e8511095-d07f-4fc6-89ca-433eb3cea0ca
+  convention:not_verified  (1)  bacc77c6-847a-4c36-8bee-1e43cce42fe4
+-- finders stopped, by reason --
+  finder:not_found  (6)  576075fc-3c41-4b32-8c33-c0fff7188287, 1cc0b0f9-6935-4d94-8ba2-a3ff09457fb8, 5319bfda-0c99-4dcc-a719-deaf00f34272, 3fbfa465-b5eb-472c-9eb6-fbf080439dad, e8511095-d07f-4fc6-89ca-433eb3cea0ca
+-- outcome stopped, by reason --
+  contact:not_found  (6)  576075fc-3c41-4b32-8c33-c0fff7188287, 1cc0b0f9-6935-4d94-8ba2-a3ff09457fb8, 5319bfda-0c99-4dcc-a719-deaf00f34272, bacc77c6-847a-4c36-8bee-1e43cce42fe4, 3fbfa465-b5eb-472c-9eb6-fbf080439dad
+[exit 0]
+[plan lock: waited 14s]   [2026-10-24T16:36:00Z]
+
+$ /usr/bin/python3 -u -m tools.planner plan --cohort tools/planner/runs/2026-10-06-cursor-oct23a-b1-cohort.txt --date 2026-10-06 --today 2026-10-23 --label cursor-oct23a-b1-r3 --facts /workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings-facts.json --facts tools/finder/runs/2026-10-23-cursor-oct23a-b1-presence2-presence-facts.json   [2026-10-24T16:36:00Z]
