@@ -83,6 +83,13 @@ from .report import build_report, now_iso, write_report
 from .segment import flatten, key_and_facts
 from .write import SENDABLE_VERIFICATION
 
+# Silent failures -> Better Stack #bugs (2026-10-24). `observe` is
+# tools/observe.py on the CLI and observe.py at the Lambda zip's root.
+try:
+    from .. import observe
+except ImportError:
+    import observe
+
 PEOPLE = "people"
 ENROLLMENTS = "campaign_enrollments"
 
@@ -983,6 +990,29 @@ class PushHeld(RuntimeError):
 
 
 # ──────────────────────────────────────────────────────────────────── the work
+
+def _report_silent_failures(report: dict) -> None:
+    """An --apply run that "succeeded" but sent less than it routed, or left
+    an enrollment it could not close (2026-10-24, Better Stack #bugs). A dry
+    run, or a run where everyone was held or already enrolled, is normal."""
+    if not report.get("applied"):
+        return
+    routed, pushed = report.get("routed", 0), report.get("pushed", 0)
+    ctx = {"provider": report.get("provider"), "routed": routed, "pushed": pushed}
+    if routed and pushed < routed:
+        # e.g. no Smartlead key: add_lead skips the push yet says True, so
+        # enrollments are written for emails that never go out.
+        observe.problem("dispatch: routed leads never reached the sending provider",
+                        tool="ingest.dispatch", **ctx)
+    if report.get("failures"):
+        observe.problem("dispatch: pushes failed", tool="ingest.dispatch",
+                        failures=len(report["failures"]), first=str(report["failures"][0])[:300], **ctx)
+    rollback_failures = (report.get("rollbacks") or {}).get("failures") or []
+    if rollback_failures:
+        observe.problem("dispatch: a failed push left an enrollment it could not close",
+                        tool="ingest.dispatch", failures=len(rollback_failures),
+                        first=str(rollback_failures[0])[:300], **ctx)
+
 
 class Dispatcher:
     def __init__(self, attio: Attio, provider=None, icp: dict | None = None, *,
@@ -2567,6 +2597,7 @@ class Dispatcher:
             for cid, stats in report["by_campaign"].items()
             if campaigns.get(cid, {}).get("status") == 'draft' and stats["routed"] > 0
         ]
+        _report_silent_failures(report)
         return _finish(report)
 
     def _enroll_and_push(self, q: Queued, campaign_id: str,
@@ -2624,6 +2655,9 @@ class Dispatcher:
         # `None`) — there is then nothing a later `PushFailed` could point
         # at to compensate, which is exactly right: nothing was written.
         enrollment_id = Attio.record_id(created["data"]) if created else None
+        if enrollment_id is None and not getattr(self.attio, "dry_run", True):
+            observe.problem("dispatch: pushed a lead with no Attio enrollment", tool="ingest.dispatch",
+                            person=q.record_id, campaign_id=campaign_id, channel=channel)
         # Every fact we hold rides along as a custom variable. Code never
         # learns which ones matter — copy references what it needs, so a new
         # personalization idea is an Attio write plus a line of copy, never a

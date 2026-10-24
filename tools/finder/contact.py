@@ -77,6 +77,7 @@ from .handoff import FindSink
 from .http import Response, throttled, throttled_since, urllib_transport
 from .models import Account, ApifyRun, Find, Person, bare_domain, split_name
 from .reasons import FLAGS as FINDER_FLAGS, REASONS as FINDER_REASONS
+from .. import observe
 
 # ------------------------------------------------------------- vocabulary
 
@@ -1551,6 +1552,10 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         extra['station_error'] = station_error
     for line in _vendor_warnings(vendor_calls):
         print(line, file=sys.stderr)
+    if fixtures_dir is None and transport is None:
+        for problem in _zero_find_vendors(vendor_calls):
+            observe.problem('finder: a paid vendor returned zero finds', tool='finder.contact',
+                            label=label, applied=apply, **problem)
     return finish(extra, cost, error=bool(setup_error))
 
 
@@ -1567,6 +1572,27 @@ def vendor_http_status(calls: list[dict]) -> dict[str, dict[str, int]]:
         key = f"{status} {call['verdict']}"
         bucket[key] = bucket.get(key, 0) + 1
     return {vendor: dict(sorted(bucket.items())) for vendor, bucket in out.items()}
+
+
+ZERO_FIND_MIN_CALLS = 5
+
+
+def _zero_find_vendors(calls: list[dict]) -> list[dict]:
+    """Vendors paid for at least ZERO_FIND_MIN_CALLS live lookups this run
+    that found nobody (Luka 2026-10-08: a paid vendor with zero finds is an
+    alarm, the Anymailfinder/Prospeo miss). Reused finds and picks never sent
+    don't count as lookups."""
+    out = []
+    for vendor in dict.fromkeys(c['vendor'] for c in calls):
+        live = [c for c in calls if c['vendor'] == vendor and c['http_status'] is not None
+                and not str(c.get('detail') or '').startswith('reused')]
+        if len(live) < ZERO_FIND_MIN_CALLS or any(c['verdict'] == 'found' for c in live):
+            continue
+        out.append({'vendor': vendor, 'lookups': len(live),
+                    'refused': sum(1 for c in live if c['verdict'] == 'refused'),
+                    'errors': sum(1 for c in live if c['verdict'] == 'error'),
+                    'first_detail': str(live[0].get('detail') or '')[:200]})
+    return out
 
 
 def _vendor_warnings(calls: list[dict]) -> list[str]:
