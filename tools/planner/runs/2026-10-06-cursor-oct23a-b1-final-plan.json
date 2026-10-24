@@ -523,15 +523,21 @@
   },
   "walk": {
    "facts": true,
-   "fell_back": 2,
+   "fell_back": 3,
    "no_row_fits": 0,
-   "facts_pending": 1,
+   "facts_pending": 0,
    "landed": [
     {
      "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
      "status": "Live",
-     "count": 8
+     "count": 7
+    },
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 1
     },
     {
      "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
@@ -789,7 +795,7 @@
    "benched_emailable": 1,
    "distinct_slices": 0,
    "fillable": 4,
-   "bank_candidates": 16,
+   "bank_candidates": 14,
    "levels_with_candidates": [
     "L1",
     "L2",
@@ -1300,21 +1306,21 @@
    "email": "mitchell@mitchellcompany.com",
    "verification": "Verified",
    "verified_on": "2026-10-24",
-   "slice": "Ops/L4/sales",
+   "slice": "Ops/L4/content",
    "function": "Ops",
    "level": "L4",
    "persona": "C-suite",
    "employee_range": "51-250",
    "sub_niches": [],
-   "lane": "sales",
+   "lane": "content",
    "channel": "Email",
    "linkedin": "https://www.linkedin.com/in/ACwAAAZsMIMBv36txBdhgXyb_7nCe1l2yVnkG5U",
    "tried_use_cases": [],
-   "campaign_row": 2,
+   "campaign_row": 6,
    "campaign_ids": [
-    "4086413"
+    "4091649"
    ],
-   "use_case": "slow-listing",
+   "use_case": "advice",
    "needs_contact": false,
    "persona_source": "record",
    "company_domain": "mitchellcompany.com",
@@ -1322,7 +1328,7 @@
    "head_row": 2,
    "vars": {},
    "use_cases": [
-    "slow-listing"
+    "advice"
    ],
    "segment_key": "Property Management / no-sub / 51-250 / Owner/Founder / Executive / Owner / no-track",
    "hold": false,
@@ -1710,9 +1716,9 @@
   },
   {
    "slice_derived": true,
-   "record_id": "8cf69f34-fad4-4135-8e60-65a859b24ceb",
+   "record_id": "b94ac37c-7432-4544-baf8-678275b31281",
    "account_id": "68a923af-76af-4b03-90ef-dff92c618457",
-   "name": "Maria Robinson",
+   "name": "Madison Orr",
    "email": "",
    "verification": null,
    "verified_on": null,
@@ -1724,7 +1730,7 @@
    "sub_niches": [],
    "lane": "content",
    "channel": "Email",
-   "linkedin": "https://www.linkedin.com/in/ACwAAELwfdcB5elAViT7jairrWxc7KB2uIMXgTo",
+   "linkedin": "https://www.linkedin.com/in/ACwAAFI6AUYBqruIkfWD5Ra0hdHi8ZYXFtnehcY",
    "tried_use_cases": [],
    "campaign_row": 10,
    "campaign_ids": [
@@ -1746,9 +1752,9 @@
   },
   {
    "slice_derived": true,
-   "record_id": "cf20b3db-e3be-4462-9313-47596c680dc0",
+   "record_id": "d42a5441-ee90-4fb5-8c3e-8d2cb342c09f",
    "account_id": "68a923af-76af-4b03-90ef-dff92c618457",
-   "name": "Brenda Zelaya",
+   "name": "Serenity Lee",
    "email": "",
    "verification": null,
    "verified_on": null,
@@ -1760,7 +1766,7 @@
    "sub_niches": [],
    "lane": "content",
    "channel": "Email",
-   "linkedin": "https://www.linkedin.com/in/ACwAACRxRgoBqQUJAnH3kCYCY7a9i-T4A2JMHW0",
+   "linkedin": "https://www.linkedin.com/in/ACwAADz_6OIBQjMDUdqT7_rj35XKw5XA_PJ24lk",
    "tried_use_cases": [],
    "campaign_row": 12,
    "campaign_ids": [
@@ -3037,11 +3043,12 @@
  "routing_path": "/workspace/tools/planner/runs/2026-10-06-routing.json",
  "research_path": "/workspace/tools/planner/runs/2026-10-06-research.json",
  "refill_path": "/workspace/tools/planner/runs/2026-10-06-refill.json",
- "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-contact.json",
+ "contact_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct23a-b1-final2-contact.json",
  "facts_paths": [
   "/workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings-facts.json",
+  "/workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-listings2-facts.json",
   "tools/finder/runs/2026-10-23-cursor-oct23a-b1-presence2-presence-facts.json"
  ],
- "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-facts-needed.json",
- "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-presence-needed.json"
+ "facts_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct23a-b1-final2-facts-needed.json",
+ "presence_needed_path": "/workspace/tools/planner/runs/2026-10-06-cursor-oct23a-b1-final2-presence-needed.json"
 }
