@@ -506,3 +506,11 @@ $ /usr/bin/python3 -u -m tools.research prepare write --run 2026-10-24-cursor-oc
 /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/write-02.md
 exa: $0.20 total, $0.015/person (target $0.20), not adapted
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-24T16:49:25Z]
+committed and pushed to main
+batch cursor-oct23a-b2 | stage hooks-write: done | next stage: hooks-judge
+contact: 5 rounds, $0.89 of $2.00, 48 found
+TASK write: 2 prompt file(s)
+  tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/write-01.md
+  tools/research/runs/2026-10-24-cursor-oct23a-b2-hooks/prompts/write-02.md
