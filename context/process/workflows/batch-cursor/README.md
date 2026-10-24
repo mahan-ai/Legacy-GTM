@@ -125,6 +125,33 @@ What this fixes:
 | `exa_cli.py` | Exa search / fetch from the terminal, for when the Exa MCP isn't configured |
 | `AGENT.md` | The cloud agent's procedure, rules, tasks, report format and the approved-dispatch steps |
 | `.cursor/agents/batch-*.md` | The 5 judgment subagents, pinned to `model: grok-4.7[fast=false]` (standard-tier Grok, not Fast) |
+| `cursor_cost.py` | A round's scorecard: Cursor $ (total, per phase, per person sent, model/price per event class), speed (wall time, waves, dispatch) and output (sent, listing day counts, judge verdicts, holds, emails per account). `--baseline` puts oct19a, oct21c, oct22a, oct22b side by side and checks Luka's bar |
+
+## Measuring a round's Cursor cost (2026-10-24)
+
+Cursor's usage page has no per-round view, so the main session (the laptop or box
+Claude Code session, logged in to cursor.com in its browser) exports the raw events:
+
+1. In the logged-in cursor.com dashboard tab, POST to
+   `/api/dashboard/get-filtered-usage-events` (same origin, so the session cookie
+   carries it) with the cycle's `startDate` / `endDate` in ms, paging with `page` and
+   `pageSize` until every event is in.
+2. Save each event as one row, `[timestamp_ms, model, kind, total_tokens,
+   cache_read_tokens, output_tokens, charged_cents, conversationId, requestsCosts]`,
+   in one JSON list, outside the repo (it is account data, never committed).
+3. Run, read-only:
+   ```bash
+   python3 context/process/workflows/batch-cursor/cursor_cost.py --events EVENTS.json --label oct25a
+   python3 context/process/workflows/batch-cursor/cursor_cost.py --events EVENTS.json --baseline --label oct25a
+   ```
+   `--agent bc-...` names the round's cloud agent when the automatic match (the bc-
+   conversation with events at the round's waves) is wrong.
+
+Luka's bar for the 2026-10-24 cost changes (`context/research/cursor-cost-plan-2026-10-24.md`):
+Cursor $ per person sent down, wall time at most +15% over the baseline median, and
+every quality metric at least the baseline's. `--baseline --label` prints PASS/FAIL per
+line. Wave minutes are read from `round.log` (a wave ends at the next logged step), so
+they are close, not exact.
 
 ## One-time setup (Luka, about 15 minutes)
 

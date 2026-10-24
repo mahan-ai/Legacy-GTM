@@ -34,7 +34,7 @@ vendor cost.
 | # | Change | Where | Expected saving per full round |
 |---|---|---|---|
 | F1 | Pin the 5 batch subagents to standard-tier Grok (`model: grok-4.7[fast=false]`, exact id per Cursor docs `docs/subagents`) instead of `inherit` | `.cursor/agents/batch-*.md`, AGENT-round.md rule 6, DESIGN-v3 | ~$32 (40%) |
-| F2 | Listings research budget = the agent file's own: at most 6 Exa calls per firm (prompt said ~25); trimmed page fetches; ≤5 firms per job | `tools/research/listings.py` prompt text, `.cursor/agents/batch-listings.md` | ~$10-20 (estimate) |
+| F2 | Listings research cuts tokens, not calls (revised per the bar below): search highlights first, ≤6,000 characters per fetched page, no repeat fetches, ≤5 firms per subagent with a listings wave of up to 12; call allowance 12 per firm (above today's use) | `tools/research/listings.py` prompt text, `.cursor/agents/batch-listings.md` | ~$10-20 (estimate) |
 | F3 | One listings wave covers every account, so no second single-prompt wave | round.py / batch.py wave planning | ~$3 and 7-11 min |
 | F4 | Grok's status routine stops at `WAITING FOR APPROVAL` and on `DISPATCHED`/`STOPPED`; no 15-min "nothing changed" pings | `prompt-for-grok-round.md` | ~$5 |
 | F5 | Measurement: `cursor_cost.py` turns an exported usage-events JSON plus a round label into $ per phase and per person sent | `context/process/workflows/batch-cursor/` | lets us test the thesis |
@@ -56,6 +56,22 @@ vendor cost.
   against recent rounds. If it drops by more than about 10 points, revert F2 alone.
 - **Both systems.** The Claude Code side doesn't use `.cursor/agents`. `listings.py` is shared: F2
   changes Claude Code listings too, and it is measured the same way.
+
+## The bar (Luka, 2026-10-24)
+
+"output/quality, speed and token cost must all hold or improve" → hard bar:
+- **Pass** = Cursor $ per person sent goes down, **and** wall time (launch to `WAITING FOR
+  APPROVAL`) is at most +15% over the baseline median, **and** every quality metric is at
+  least the baseline's (people sent per batch, listings with a day count per planned
+  account, hooks judged pass, emails found per account; holds before approval and judge
+  holds reported next to them).
+- Baseline: oct19a, oct21c, oct22a, oct22b. `cursor_cost.py --events EVENTS.json --baseline
+  --label <round>` prints the scorecard side by side with PASS/FAIL per line.
+- Exa searches are not cut below what listings jobs use today (measured 1.8-8.7 calls per
+  listings firm, all subagents included); F2 cuts page text, not calls.
+- Each F-item is its own commit with an off switch and a one-line revert (`git revert
+  <commit>`; switches in `context/process/workflows/batch-cursor/DESIGN-v3.md`, "v3.2 cost
+  cut"). F1 carries the speed risk (standard tier is slower than Fast).
 
 ## Test (Luka runs it through Grok)
 
