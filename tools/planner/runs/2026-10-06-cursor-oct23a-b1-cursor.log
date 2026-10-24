@@ -664,3 +664,12 @@ $ /usr/bin/python3 -u -m tools.research prepare judge --run 2026-10-24-cursor-oc
 /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/judge-02.md
 exa: $0.18 total, $0.014/person (target $0.20), not adapted
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-24T17:08:29Z]
+committed and pushed to main
+batch cursor-oct23a-b1 | stage hooks-judge: done | next stage: finish
+contact: 8 rounds, $0.84 of $2.00, 40 found
+linkedin presence: ok
+TASK judge: 2 prompt file(s)
+  tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/judge-01.md
+  tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/prompts/judge-02.md
