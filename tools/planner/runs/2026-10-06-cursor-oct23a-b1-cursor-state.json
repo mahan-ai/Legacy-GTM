@@ -19,7 +19,15 @@
   "host": "cursor:8e0f10d7-8177-4ed7-8ed6-11b0e4f5c9f0",
   "label": "cursor-oct23a-b1-presence",
   "started": "2026-10-23T13:28:32Z",
-  "log": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-presence.log"
+  "log": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-presence.log",
+  "note": "the presence read started on another machine (lost VM)",
+  "exit": null,
+  "retry": {
+   "label": "cursor-oct23a-b1-presence2",
+   "exit": 0,
+   "tail": "presence  arrived 36  passed 36  stopped 0  BALANCED\npresence: {'strong': 10, 'weak': 21, 'left': 5} (cached 0, read 36, activity 21); spend $0.1791\nfacts: /workspace/tools/finder/runs/2026-10-23-cursor-oct23a-b1-presence2-presence-facts.json"
+  },
+  "ok": true
  },
  "final": {
   "plan": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-final-plan.json",
@@ -68,10 +76,15 @@
   "found": 0,
   "failed": 0,
   "by_round": [],
-  "notes": []
+  "notes": [],
+  "replanned": 0,
+  "f1_done": true,
+  "round_started": 1,
+  "round_started_at": "2026-10-24T16:25:25Z"
  },
  "summary": {},
  "created": "2026-10-23T12:46:43Z",
- "updated": "2026-10-24T16:23:47Z",
- "p2_picks": 72
+ "updated": "2026-10-24T16:25:25Z",
+ "p2_picks": 72,
+ "presence_facts": "tools/finder/runs/2026-10-23-cursor-oct23a-b1-presence2-presence-facts.json"
 }
