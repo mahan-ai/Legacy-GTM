@@ -475,3 +475,10 @@ run 2026-10-24-cursor-oct23a-b3-listings2
 listings  arrived 1  passed 1  stopped 0  BALANCED
 report /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b3-listings2-listings-prepare.json
 [exit 0]
+
+$ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply --quiet --min-interval-s 120   [2026-10-24T16:53:58Z]
+committed and pushed to main
+batch cursor-oct23a-b3 | stage contact: done | next stage: contact2
+contact: 7 rounds, $1.13 of $2.00, 41 found
+TASK listings: 1 prompt file(s)
+  tools/research/runs/2026-10-24-cursor-oct23a-b3-listings2/prompts/listings-01.md

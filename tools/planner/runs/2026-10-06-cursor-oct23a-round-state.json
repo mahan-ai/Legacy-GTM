@@ -16,7 +16,7 @@
  "sheet_snapshot": null,
  "no_push": false,
  "created": "2026-10-23T12:46:43Z",
- "updated": "2026-10-24T16:51:09Z",
+ "updated": "2026-10-24T16:58:42Z",
  "state_paths": {
   "b1": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-cursor-state.json",
   "b2": "tools/planner/runs/2026-10-06-cursor-oct23a-b2-cursor-state.json",
@@ -32,28 +32,30 @@
  },
  "runs": {
   "b1": {
-   "stage": "contact2",
-   "pid": 47665,
-   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
-   "started": "2026-10-24T16:49:19Z",
-   "attempts": {
-    "prepare": 1,
-    "contact": 1,
-    "contact2": 1
-   },
-   "failed": false,
-   "error": null
-  },
-  "b2": {
    "stage": "hooks-write",
-   "pid": 47666,
+   "pid": 57688,
    "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
-   "started": "2026-10-24T16:49:19Z",
+   "started": "2026-10-24T16:58:42Z",
    "attempts": {
     "prepare": 1,
     "contact": 1,
     "contact2": 1,
     "hooks-write": 1
+   },
+   "failed": false,
+   "error": null
+  },
+  "b2": {
+   "stage": "hooks-judge",
+   "pid": 57689,
+   "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
+   "started": "2026-10-24T16:58:42Z",
+   "attempts": {
+    "prepare": 1,
+    "contact": 1,
+    "contact2": 1,
+    "hooks-write": 1,
+    "hooks-judge": 1
    },
    "failed": false,
    "error": null
@@ -71,13 +73,14 @@
    "error": null
   },
   "b4": {
-   "stage": "contact",
-   "pid": 25663,
+   "stage": "contact2",
+   "pid": 57690,
    "host": "cursor:b9eaec6a-9516-4dc0-b090-58dcce6ac44e",
-   "started": "2026-10-24T16:35:26Z",
+   "started": "2026-10-24T16:58:42Z",
    "attempts": {
     "prepare": 1,
-    "contact": 1
+    "contact": 1,
+    "contact2": 1
    },
    "failed": false,
    "error": null
@@ -615,11 +618,11 @@
    [
     "b3",
     "contact",
-    "contact",
+    "contact2",
     [
      [
       "contact",
-      "running",
+      "done",
       "2026-10-24T16:35:26Z"
      ],
      [
@@ -628,8 +631,8 @@
       "2026-10-23T13:27:53Z"
      ]
     ],
-    6,
-    5
+    7,
+    7
    ],
    [
     "b4",
@@ -651,8 +654,8 @@
     7
    ]
   ],
-  "changes": 24,
-  "at": "2026-10-24T16:51:09Z",
-  "stages_done": 10
+  "changes": 25,
+  "at": "2026-10-24T16:58:42Z",
+  "stages_done": 11
  }
 }
