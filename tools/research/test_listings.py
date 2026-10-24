@@ -143,7 +143,7 @@ def test_prepare_csv() -> None:
         for needle in (run.response_path('listings', 1), TX, 'texasbmg.com',
                        'exactly 5 entries', 'Listed for rent', 'ZIP', 'never'.upper(),
                        'Zumper', 'HotPads', 'select:mcp__claude_ai_Exa__web_fetch_exa',
-                       'mcp__exa__', 'name collisions', 'at most 6 Exa calls per firm', '"batch": 1',
+                       'mcp__exa__', 'name collisions', '"batch": 1',
                        'the 2-bed at Hillcrest Apartments', f'Today is {TODAY}',
                        # the 70-day rule, numbers tied to the constants decide() enforces
                        f'UNDER {listings.MAX_DAYS} days', 'abandoned or unleasable',
@@ -154,6 +154,23 @@ def test_prepare_csv() -> None:
                        'office, retail, medical, industrial',
                        'An address listing with no `listed_date` is only used when this is true'):
             check(f'LST-2 prompt 1 contains {needle!r}', needle in text, True)
+        # cost research 2026-10-24: the text budget, same numbers as .cursor/agents/batch-listings.md
+        for needle in (f'at most {listings.EXA_BUDGET} Exa calls per firm',
+                       f'maxCharacters at most {listings.PAGE_CHARS} per URL',
+                       'read the highlights', 'Never fetch the same URL twice',
+                       'Check up to 12 of the oldest-looking listings', 'batches of 6-8 URLs'):
+            check(f'LST-2 prompt 1 contains {needle!r}', needle in text, True)
+        check('LST-2 defaults: 12 calls (above the measured 8.7/firm), 6000 chars, lean on',
+              (listings.EXA_BUDGET, listings.PAGE_CHARS, listings.LEAN), (12, 6000, True))
+        check('LST-2 no placeholder left', any(x in text for x in ('__EXA__', '__LEAN__', '__CHARS__')), False)
+        old = listings.method_text(exa=6, lean=False)
+        check('LST-2 LISTINGS_LEAN=0 drops the text rules', ('Page text' in old, 'at most 6 Exa calls per firm' in old),
+              (False, True))
+        agent = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
+                                  '.cursor', 'agents', 'batch-listings.md')).read()
+        check('LST-2 the Cursor agent file says the same numbers',
+              (f'At most {listings.EXA_BUDGET} Exa calls per account' in agent,
+               f'maxCharacters\n  at most {listings.PAGE_CHARS} per URL' in agent), (True, True))
         check('LST-2 step 6 no longer says pick the oldest, full stop',
               '**Pick the oldest attributable live listing**' in text, False)
         text2 = open(res['prompts'][1]).read()

@@ -24,7 +24,10 @@ Hard rules (Luka):
 - Attribution: the listing names the firm or matches its own feed; a building the firm
   developed but someone else manages is not theirs.
 - Never invent a listing, address, date or URL.
-- At most 6 Exa calls per account. Exa: the Exa MCP tools if available, else
+- At most 12 Exa calls per account (the prompt's number, tools/research/listings.py
+  EXA_BUDGET). Keep page text small: read search highlights first; fetch only the listing
+  feed and the listing pages that show the date, never a home or about page; maxCharacters
+  at most 6000 per URL; never fetch the same URL twice. Exa: the Exa MCP tools if available, else
   `python3 context/process/workflows/batch-cursor/exa_cli.py search "<query>" --job listings` and
   `... exa_cli.py fetch <url> --job listings` (batch Zillow URLs into one fetch). Zillow blocks curl; Exa fetch works. curl works for AppFolio
   listing pages.

@@ -311,3 +311,15 @@ no credit alarms.
 - Luka's 6 lookup rounds + final
 - the model
 - the per-person research steps
+
+## v3.2 cost cut (2026-10-24)
+
+**Why.** A full round cost about $80 of Cursor usage ($0.81 per person sent), and the
+weekly pool ran out. Evidence: `context/research/cursor-cost-research-2026-10-24.md`;
+plan: `context/research/cursor-cost-plan-2026-10-24.md`. Each change is its own commit:
+
+| Change | Where | Off switch (old value) |
+|---|---|---|
+| F1: the 5 batch subagents pinned to standard-tier Grok 4.7 (`inherit` ran them on Fast, 2x). Speed risk: standard is slower than Fast | `.cursor/agents/batch-*.md` `model: grok-4.7[fast=false]` | `sed -i '' 's/^model: grok-4.7\[fast=false\]$/model: inherit/' .cursor/agents/batch-*.md` (or `git revert` the F1 commit) |
+| F2: listings page text cut, not calls: search highlights first, fetch only feed + listing pages, at most 6,000 characters per URL, never the same URL twice; call allowance 12 per firm (above the measured 1.8-8.7) | `tools/research/listings.py` `EXA_BUDGET`, `PAGE_CHARS`, `LEAN`; `.cursor/agents/batch-listings.md` | `LISTINGS_LEAN=0` (and `LISTINGS_EXA_BUDGET=6`, the 10-23 prompt) |
+| F2: at most 5 firms (one prompt) per listings subagent; a listings wave may run up to 12 subagents so a 4-batch round stays at 1-2 listings waves | `round.py` `LISTINGS_FIRMS_PER_JOB`, `LISTINGS_MAX_JOBS` | `LISTINGS_FIRMS_PER_JOB=0` (one job per batch at `--max-jobs`) |

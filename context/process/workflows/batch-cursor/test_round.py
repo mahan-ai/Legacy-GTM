@@ -455,7 +455,7 @@ def repo(scenario=None):
 
 def test_group_jobs():
     with repo() as (root, rp):
-        g = rp.group_jobs
+        g = lambda *a, **k: rp.group_jobs(*a, **dict({'listings_firms': 0}, **k))   # the rules before 2026-10-24
         ps = lambda tag, n: [f'{tag}-{i:02d}' for i in range(1, n + 1)]
         jobs = g([('b1', 'listings', ps('b1L', 13)), ('b2', 'listings', ps('b2L', 2)), ('b1', 'openers', ps('b1O', 5)),
                   ('b2', 'identify', ps('b2I', 9))], ['b1', 'b2'], 6)
@@ -484,6 +484,32 @@ def test_group_jobs():
         check('5 identify -> 3+2; an empty kind is no job', [len(j['prompts']) for j in jobs], [3, 2])
         jobs = g([('b1', 'identify', ps('i', 4))], ['b1'], 6)
         check('identify split further into spare slots', sorted(len(j['prompts']) for j in jobs), [1, 1, 1, 1])
+        # LISTINGS_FIRMS_PER_JOB (cost research 2026-10-24): on by default, 5 firms = one prompt per job;
+        # a listings wave may use up to LISTINGS_MAX_JOBS subagents so it stays one or two waves
+        g = rp.group_jobs
+        check('listings: 5 firms per job, up to 12 jobs, by default',
+              (rp.LISTINGS_FIRMS_PER_JOB, rp.LISTINGS_MAX_JOBS), (5, 12))
+        jobs = g([('b1', 'listings', ps('b1L', 4)), ('b2', 'listings', ps('b2L', 3)), ('b1', 'openers', ps('o', 1))],
+                 ['b1', 'b2'], 6)
+        check('on: one listings prompt per job, the wave widens to 7 for them; openers wait',
+              [(j['b'], j['kind'], j['prompts']) for j in jobs],
+              [('b1', 'listings', ['b1L-01']), ('b1', 'listings', ['b1L-02']), ('b1', 'listings', ['b1L-03']),
+               ('b1', 'listings', ['b1L-04']), ('b2', 'listings', ['b2L-01']), ('b2', 'listings', ['b2L-02']),
+               ('b2', 'listings', ['b2L-03'])])
+        pend = [(b, 'listings', ps(f'{b}L', 5)) for b in ('b1', 'b2', 'b3', 'b4')]
+        jobs = g(pend, ['b1', 'b2', 'b3', 'b4'], 6)
+        check('20 listings prompts: 12 now (LISTINGS_MAX_JOBS), 8 on the next call',
+              (len(jobs), all(len(j['prompts']) == 1 for j in jobs), jobs[-1]['prompts']), (12, True, ['b3L-02']))
+        jobs = g([('b1', 'listings', ps('L', 2)), ('b1', 'identify', ps('i', 4))], ['b1'], 6)
+        check('a small listings wave keeps --max-jobs and still splits identify into spare slots',
+              sorted((j['kind'], len(j['prompts'])) for j in jobs),
+              [('identify', 1), ('identify', 1), ('identify', 1), ('identify', 1), ('listings', 1), ('listings', 1)])
+        jobs = g([('b1', 'listings', ps('L', 4)), ('b1', 'openers', ps('o', 1))], ['b1'], 2, listings_firms=0)
+        check('off (LISTINGS_FIRMS_PER_JOB=0): one listings job per batch at --max-jobs',
+              [(j['kind'], len(j['prompts'])) for j in jobs], [('listings', 4), ('openers', 1)])
+        jobs = g([('b1', 'listings', ps('L', 5))], ['b1'], 6, listings_firms=10)
+        check('10 firms: chunks of 2 prompts, spare slots still split', sorted(len(j['prompts']) for j in jobs),
+              [1, 1, 1, 1, 1])
 
 
 def test_paths_and_responses():
@@ -509,6 +535,7 @@ def test_paths_and_responses():
 
 def test_full_round():
     with repo({'b1': {'tasks': {'openers': 3}}}) as (root, rp):
+        rp.LISTINGS_FIRMS_PER_JOB = 0   # the --max-jobs cap rules below; per-job listings chunks: test_group_jobs
         FakeReport.calls = 0
         code, out = init(rp, 'b1,b2,b3,b4', '--max-jobs', '3')
         check('init exit', code, 0)

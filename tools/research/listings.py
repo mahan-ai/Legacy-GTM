@@ -53,6 +53,19 @@ MIN_DAYS = 30
 # by name (Luka, 2026-10-06). decide() drops any claim this old to none.
 MAX_DAYS = 70
 DEFAULT_BATCH_SIZE = 5
+# Research budget per firm, written into every prompt; .cursor/agents/batch-listings.md
+# says the same (test LST-2 holds them together). Cursor cost research 2026-10-24:
+# a listings job's tokens are the page text in its context, re-read on every tool
+# call, so the cut is on text, not on calls (Luka 2026-10-24: never fewer searches
+# than the jobs use). Measured: the rounds' logged subagent Exa calls were 1.8-8.7
+# per listings firm (median 3.9, identify/openers included, so an upper bound);
+# EXA_BUDGET sits above the highest. PAGE_CHARS: Zillow's "Listed for rent" row
+# sat at ~4,500-5,500 characters of Exa's page text in a 2026-10-24 check, so
+# 6,000 per URL keeps the listing and the date. Off switch for the text rules:
+# LISTINGS_LEAN=0 (the prompt as of 2026-10-23).
+EXA_BUDGET = int(os.environ.get('LISTINGS_EXA_BUDGET') or 12)
+PAGE_CHARS = int(os.environ.get('LISTINGS_PAGE_CHARS') or 6000)
+LEAN = os.environ.get('LISTINGS_LEAN', '1') != '0'
 
 
 # ------------------------------------------------------------------ input
@@ -128,8 +141,8 @@ _METHOD = """## Rules
 
 - Every number needs a source URL. Never invent a number. Do not speculate: what you cannot verify goes in "unknowns".
 - Load Exa first: ToolSearch query "select:mcp__claude_ai_Exa__web_fetch_exa,mcp__claude_ai_Exa__web_search_exa" (fallback "select:mcp__exa__web_fetch_exa,mcp__exa__web_search_exa"). Zillow blocks curl; Exa fetch works. curl works for AppFolio listing pages.
-- Budget: at most 6 Exa calls per firm (a fetch of several Zillow URLs at once counts as one). If a firm needs more, record what you have and move on.
-- Read-only: do not edit any repo file, do not contact anyone, do not spawn subagents.
+- Budget: at most __EXA__ Exa calls per firm (a fetch of several Zillow URLs at once counts as one). If a firm needs more, record what you have and move on.
+__LEAN__- Read-only: do not edit any repo file, do not contact anyone, do not spawn subagents.
 
 ## Method, per firm
 
@@ -161,6 +174,22 @@ It goes into an email as written: "<name> is still on the market." The most spec
 - `category` `none`: `listing` may be null."""
 
 
+_LEAN_RULES = """- Page text (it stays in your context for every later call, so keep it small; never fewer calls than the work needs):
+  - Search first and read the highlights: a search result that already shows the date (Zumper "Days on market", HotPads "Listed <date>", an MLS "List Date") needs no fetch.
+  - Fetch only the pages that carry the listing or its date: the firm's listing feed (when curl cannot read it) and the listing pages. Never a home page, an about page or a whole site: search for the feed instead.
+  - maxCharacters at most __CHARS__ per URL on every fetch (Zillow's price history sits inside the first 6000).
+  - Never fetch the same URL twice: what you fetched is already in your context.
+"""
+
+
+def method_text(exa: int | None = None, lean: bool | None = None, chars: int | None = None) -> str:
+    """The rules + method with this run's budget in them."""
+    lean = LEAN if lean is None else lean
+    rules = _LEAN_RULES.replace('__CHARS__', str(PAGE_CHARS if chars is None else chars)) if lean else ''
+    return (_METHOD.replace('__EXA__', str(EXA_BUDGET if exa is None else exa))
+            .replace('__LEAN__', rules))
+
+
 def _account_line(i: int, acc: dict) -> str:
     name = acc['name'] or '(not given: find it from the domain)'
     domain = acc['domain'] or '(not given: find it from the name)'
@@ -175,7 +204,7 @@ def build_prompt(run: RunDir, n: int, total: int, batch: list[dict], today: str)
         "and write ONE JSON file. For each firm: find its oldest live listing of its own "
         f"that has been up under {MAX_DAYS} days, and how many days it has been listed.",
         "",
-        _METHOD,
+        method_text(),
         "",
         "## The firms",
         "",
