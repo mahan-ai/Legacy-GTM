@@ -1,0 +1,363 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-24-cursor-oct23a-b1-c6-contact",
+ "label": "cursor-oct23a-b1-c6-contact",
+ "started": "2026-10-24T16:39:10Z",
+ "ended": "2026-10-24T16:40:09Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "caf87d0f-92d7-49e8-94d2-7aba731fd377",
+     "reason": "contact:short_last_name",
+     "detail": "last name 'T': no vendor can match it; not looked up, stamped so the slot is refilled"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "94364e93-d8f4-4527-bb76-06b78886fbfb",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "7de5c9d4-b327-46b9-8de9-da244b0a4473",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 7.963
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "94364e93-d8f4-4527-bb76-06b78886fbfb",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "7de5c9d4-b327-46b9-8de9-da244b0a4473",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 30.878
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "refind",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "reverify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "7de5c9d4-b327-46b9-8de9-da244b0a4473",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "94364e93-d8f4-4527-bb76-06b78886fbfb",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.002
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0121,
+  "by_kind": {
+   "catch_all_probe": 0.012,
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 40.843,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 7.963,
+   "finders": 30.878,
+   "verify": 0.0,
+   "refind": 0.0,
+   "reverify": 0.0,
+   "outcome": 0.0,
+   "write": 2.002,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-cursor-oct23a-b1-c6-input.json",
+  "today": "2026-10-24",
+  "rows": [
+   {
+    "record_id": "7de5c9d4-b327-46b9-8de9-da244b0a4473",
+    "account_id": "68a923af-76af-4b03-90ef-dff92c618457",
+    "domain": "dasmenresidential.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.008,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   },
+   {
+    "record_id": "caf87d0f-92d7-49e8-94d2-7aba731fd377",
+    "account_id": "68a923af-76af-4b03-90ef-dff92c618457",
+    "domain": "dasmenresidential.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:short_last_name",
+    "detail": "last name 'T': no vendor can match it; not looked up, stamped so the slot is refilled",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": []
+   },
+   {
+    "record_id": "94364e93-d8f4-4527-bb76-06b78886fbfb",
+    "account_id": "c603828d-caea-44f4-a838-83169ce43c12",
+    "domain": "pep-cap.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.006,
+    "writes": {
+     "contact_checked_at": "2026-10-24"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null,
+    "vendor_calls": [
+     {
+      "vendor": "findymail",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "prospeo",
+      "http_status": 400,
+      "verdict": "not_found",
+      "detail": ""
+     },
+     {
+      "vendor": "anymailfinder",
+      "http_status": 200,
+      "verdict": "not_found",
+      "detail": ""
+     }
+    ]
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 3,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "7de5c9d4-b327-46b9-8de9-da244b0a4473",
+   "caf87d0f-92d7-49e8-94d2-7aba731fd377",
+   "94364e93-d8f4-4527-bb76-06b78886fbfb"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "pending_on_file": {
+   "picks": 0,
+   "used": 0,
+   "fell_through": 0
+  },
+  "budget": {
+   "cap_usd": 0.3,
+   "spent_usd": 0.0121,
+   "by_kind": {
+    "catch_all_probe": 0.012,
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "dasmenresidential.com": "No",
+   "pep-cap.com": "No"
+  },
+  "catch_all_control": {
+   "dasmenresidential.com": {
+    "addresses": [
+     "dkkquqznpmsw@dasmenresidential.com",
+     "ulpufphzmwuc@dasmenresidential.com",
+     "rcutylwtfeky@dasmenresidential.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   },
+   "pep-cap.com": {
+    "addresses": [
+     "upjampemqoie@pep-cap.com",
+     "vrokxjbcgtbj@pep-cap.com",
+     "hllixigrvvoy@pep-cap.com"
+    ],
+    "verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ]
+   }
+  },
+  "attio_writes": [],
+  "conventions": {
+   "dasmenresidential.com": "flast"
+  },
+  "vendor_http_status": {
+   "findymail": {
+    "200 not_found": 2
+   },
+   "prospeo": {
+    "400 not_found": 2
+   },
+   "anymailfinder": {
+    "200 not_found": 2
+   }
+  },
+  "second_pass": {
+   "picks": 0,
+   "found": 0
+  },
+  "reused_finds": 0,
+  "throttled": {}
+ }
+}
