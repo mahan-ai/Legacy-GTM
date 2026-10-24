@@ -1,0 +1,39 @@
+{
+  "batch": 5,
+  "accounts": [
+    {
+      "account_id": "eb17c060-fbcf-44a5-abf6-f0de98cfe856",
+      "domain": "sima.net",
+      "name": "SIMA Corporation",
+      "listing_model": "per-address",
+      "live_listings": 13,
+      "feed_url": "https://www.sima.net/leasing-listings/",
+      "category": "none",
+      "listing": null,
+      "evidence": "SIMA Corporation (Santa Barbara; SIMA Management Corporation does its leasing) publishes 13 spaces on https://www.sima.net/leasing-listings/ as of 2026-10-23. Each one checked is office, retail, fitness, or a shopping center (for example 1129 State Street Suite 3F is Type Office, 303 RSF, $925/month; 1113 State Street is retail/fitness; 718-B State Street is office). Portfolio pages for Wood Springs, Little Creek, Wood Gardens, Sweetwater, Azalea Hills, The Villas of East Cobb, and The Reserve at Lakeshore describe apartment communities and do not list an open residential unit.",
+      "unknowns": "No RentCafe, Entrata, or firm-branded apartment availability feed was found. simacorp.appfolio.com/listings returned no vacancies and no SIMA name, so it was not treated as this firm's feed."
+    },
+    {
+      "account_id": "ecb9d10e-fb63-4342-90e0-3c1cdd3fdfcf",
+      "domain": "mountain-n-plains.com",
+      "name": "Mountain-n-Plains, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 7,
+      "feed_url": "https://mountainnplains.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "1628 Azalea Drive #2",
+        "address_full": "1628 Azalea Drive #2, Fort Collins, CO 80526",
+        "days": 11,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-10-12",
+        "source_url": "https://www.zillow.com/homes/1628-Azalea-Drive-Fort-Collins,-CO-80526_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Mountain-n-Plains, Inc.'s AppFolio feed today as 1628 Azalea Drive #2, Fort Collins, CO 80526, 3 bd, $1,495. Zillow's Fort Collins page (building name 1628 Azalea Drive, Unit 2, $1,495) uses the same description and says the unit is third party managed by MNP Inc. The AppFolio detail names Mountain-n-Plains, Inc. (970) 221-2323."
+      },
+      "evidence": "Oldest live residential listing under 70 days is 1628 Azalea Drive #2. Zillow price history's latest Listed for rent row is 10/12/2026; 2026-10-23 minus that date is 11 days, so the category is no_days. Same feed also has 640 Lesser Drive (listed for rent 10/15/2026, 8 days) and 1614 Edora Road (listed for rent 10/24/2026). 230 N Whitcomb Street's latest Listed for rent is 8/14/2026 (70 days) and was not used.",
+      "unknowns": "1628 Azalea Drive #4 is live on the AppFolio feed ($1,595, 3 bd / 2 ba) but its Zillow URL is an off-market page with no Listed for rent row. A HotPads page says Listed Jun 23 with no year, at $1,695 and 1.5 baths, which does not match the current unit, so that date was not used. 1729 Palm Drive #B latest Listed for rent is 7/25/2026 (90 days) and 1321 Lakewood Drive's is 4/17/2026 (189 days); both were excluded."
+    }
+  ]
+}

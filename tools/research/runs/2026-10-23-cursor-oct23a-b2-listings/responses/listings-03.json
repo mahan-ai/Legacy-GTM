@@ -1,0 +1,115 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "7b075628-0439-4d60-ba42-d32355d8e5c4",
+      "domain": "wolverinecrossing.com",
+      "name": "Wolverine Crossing",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://wolverinecrossing.com/apartment-floor-plans-orem-utah/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 3-bedroom, 3-bathroom at Wolverine Crossing",
+        "address_full": "1270 W 1130 S, Orem, UT 84058",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://wolverinecrossing.com/apartment-floor-plans-orem-utah/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Floor plans and rates are published on Wolverine Crossing's own site, which also shows a fall special and an apply link."
+      },
+      "evidence": "The floor-plans page lists a 3-bedroom, 3-bathroom apartment with rates starting at $462 / $385 and an Apply Today button. The contact page gives the community address as 1270 W 1130 S, Orem, UT 84058.",
+      "unknowns": "Other plan rates on that page were unfilled template tokens, so only the 3-bedroom, 3-bathroom showed a numeric rate. The footer says the community is managed by Redstone Residential; no per-unit list date was published."
+    },
+    {
+      "account_id": "7d2cf383-35c6-43e5-b9d3-deed16a2c528",
+      "domain": "chasonaffinitycompanies.com",
+      "name": "Chason Affinity Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.kvbuffalo.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bedroom at Kensington Village",
+        "address_full": "1 Oaks Lane, Buffalo, NY 14215",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.kvbuffalo.com/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Kensington Village's application forms are hosted at chasonaffinity.formstack.com, and the community page states current 1-bedroom availability."
+      },
+      "evidence": "kvbuffalo.com says it is now accepting applications, with one 1-bedroom available November 6 and another December 11, plus three dated 2-bedroom openings. The office address on that page is 1 Oaks Lane, Buffalo, NY 14215.",
+      "unknowns": "The corporate site has no vacancy index. Collegiate Village Buffalo (6 Affinity Lane) also uses Chason Affinity application forms, but unit counts there were not dated. The November and December dates are move-in dates, not days on market."
+    },
+    {
+      "account_id": "822f6fe4-5fa1-4b14-a444-3f12fe2ee3ac",
+      "domain": "cabrioproperties.com",
+      "name": "Cabrio Properties",
+      "listing_model": "mixed",
+      "live_listings": 222,
+      "feed_url": "https://showmojo.com/8f47a0401c/l",
+      "category": "with_days",
+      "listing": {
+        "name": "1000 W Huron St #A8",
+        "address_full": "1000 W Huron St #A8, Ann Arbor, MI 48103",
+        "days": 57,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-27",
+        "source_url": "https://www.zillow.com/homes/1000-W-Huron-St-APT-A8-Ann-Arbor,-MI-48103_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Cabrio Properties' ShowMojo feed lists 1000 W Huron St #A8 at $1,250, the same rent as the Zillow rental page for that unit in Ann Arbor."
+      },
+      "evidence": "ShowMojo (titled Cabrio Properties, 222 results) lists #A8 Traditional 1-bedroom at Atrio, 1000 W Huron St, Ann Arbor, MI 48103, at $1,250. Zillow's price history for that unit has one Listed for rent row on 2026-08-27 at $1,250, which is 57 days before 2026-10-23.",
+      "unknowns": "Not every one of the 222 listings was dated. Units C6, C7, and C8 at 1000 W Huron St were listed for rent on 2026-06-08 (137 days) and were not used. Houses checked (Belmar, Sylvan, Kingsley, First, Eisenhower, Thayer, 541 S 4th) were relisted in October 2026, under 30 days. 400 Maynard is managed by Cardinal Group, NoCa Lofts by MTH Management, and Elevation Okemos by WestPac, so those sites were not counted as Cabrio's."
+    },
+    {
+      "account_id": "930179e1-a048-4b70-a96d-287b497e0d48",
+      "domain": "jennetteproperties.com",
+      "name": "Jennette Properties",
+      "listing_model": "per-address",
+      "live_listings": 99,
+      "feed_url": "https://jennetteproperties.com/search-results/?status%5B%5D=long-term-rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "3850 Mariners Walk #723",
+        "address_full": "3850 Mariners Walk #723, Cortez, FL 34215",
+        "days": 69,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-15",
+        "source_url": "https://www.zillow.com/homes/3850-Mariners-Walk-723-Cortez,-FL-34215_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Jennette Properties' long-term rental search and property page list 3850 Mariners Walk #723 in Cortez, FL 34215, and the Zillow rental page is that same condo."
+      },
+      "evidence": "The property page (published 2026-08-16, still in the long-term results) shows $5,200. Zillow price history for 3850 Mariners Walk APT 723, Cortez, FL 34215 lists the latest Listed for rent on 2026-08-15 at $6,000 (MLS A4703098), 69 days before 2026-10-23; the rent was $5,200 on 2026-09-17 and $5,000 on 2026-10-23.",
+      "unknowns": "The long-term search reports 99 results; later pages go back years and were not used. 3892 Canopy Way's site date is 2026-08-13 (71 days), so it was skipped. 17202 Cresswind Terrace was newer on the site than 3850 and its Zillow URL did not open a rental page."
+    },
+    {
+      "account_id": "a62950c6-07bc-4a70-b280-04a7e84fcef2",
+      "domain": "campusrealtyadvisors.com",
+      "name": "Campus Realty",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.crm-living.com/portfolio/",
+      "category": "no_days",
+      "listing": {
+        "name": "the A1 1-bed at Catalyst Midtown",
+        "address_full": "1011 Northside Drive NW, Atlanta, GA 30318",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.catalystmidtown.com/floor-plans/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "campusrealtyadvisors.com redirects to crm-living.com, whose portfolio links to Catalyst Midtown, and that community site shows the Campus Realty Management logo."
+      },
+      "evidence": "Catalyst Midtown's floor-plans page lists plan A1 as a 1-bed, 1-bath at $2,049 per month and says it is now leasing. The community address on the site is 1011 Northside Drive NW, Atlanta, GA 30318. The Beacon, The Monroe, University Landing, and The Foundry also show Campus Realty Management and a now-leasing banner.",
+      "unknowns": "No per-unit list date is published. One09 West's site (junctionsanmarcos.com) did not load, and The Hudson had no website link on the portfolio page."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "ab83f8b6-850b-4284-a08b-f68ff8f4c295",
+      "domain": "paramountinv.com",
+      "name": "Paramount Investments",
+      "listing_model": "apartment-community",
+      "live_listings": 95,
+      "feed_url": "https://www.resortatjeffersonpark.com/apartments/tx/irving/floor-plans",
+      "category": "no_days",
+      "listing": {
+        "name": "the Antigua-A1 1-bed at Resort at Jefferson Park",
+        "address_full": "1127 Hidden Ridge, Irving, TX 75038",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://inventory.g5marketingcloud.com/api/v1/apartment_complexes/g5-cl-1p4bl0dmd8-westcorp-management-client-irving-tx/floorplans",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Paramount Investments' own site says it owns and operates Resort at Jefferson Park, Resort at Jefferson Ridge, and Resort at 925 Main. The Resorts Apartments office is the same 925 S Main St, Grapevine address as Paramount and names the on-site managers. The Jefferson Park floor-plan inventory behind that community site shows Antigua-A1, a 1-bed/1-bath, 588 sq ft, 6 units available, asking $999-$1,330."
+      },
+      "evidence": "paramountinv.com has no unit feed; current-properties describes investments. The three Resort community sites load G5 floor plans. Jefferson Park has 36 available units across 7 plans, Jefferson Ridge 26 across 5, and 925 Main 33 across 11. Antigua-A1 is an open 1-bed on the Jefferson Park inventory. Apartment community, so no per-unit days.",
+      "unknowns": "The G5 client slug is westcorp-management, and the community pages copyright Resort at Jefferson Park rather than printing Paramount Investments. A Washington-state paramount.appfolio.com feed is a different firm (Kitsap County) and was ignored."
+    },
+    {
+      "account_id": "b444ab70-886b-47b2-9db8-1c3a934e9fe2",
+      "domain": "cityrealtyboston.com",
+      "name": "City Realty Boston",
+      "listing_model": "per-address",
+      "live_listings": 19,
+      "feed_url": "https://crgboston.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "32 Orkney Rd #1",
+        "address_full": "32 Orkney Rd #1, Boston, MA 02135",
+        "days": 57,
+        "days_signal": "mls_list_date",
+        "listed_date": "2026-08-27",
+        "source_url": "https://crgboston.com/listings/Boston/MA/02135/32+Orkney+Rd.+%231%2C+Boston%2C+MA+02135/248811945",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Active on crgboston.com, the listings site linked from cityrealtyboston.com/apartment-listings (CRM Property Management). MLS #73571636, listing date Aug 27, 2026, $5,350, 5-bed apartment. Other actives on the same feed name Listing Office City Realty Group and agent CRM Rentals Team."
+      },
+      "evidence": "The feed showed 19 active rentals. 32 Orkney Rd #1 is the oldest under 70 days: MLS listing date Aug 27, 2026, which is 57 days before 2026-10-23. Next is 3147-3149 Washington St #3 on Sep 18, 2026 (35 days). Jun 9, 2026 and earlier (62 Gordon St #1 and the rest) are 136 days or more. Zillow for 32 Orkney Rd resolved to unit #2, a for-sale condo MLS #73561059, not this rental.",
+      "unknowns": "The Orkney #1 page shows listing agent id TM308356 and does not repeat the Listing Office line that older units on the same feed show as City Realty Group. No Zillow Listed-for-rent row was found for unit #1."
+    },
+    {
+      "account_id": "b761b1ef-a4a5-42a0-9051-fe92f4d718da",
+      "domain": "continentalproperties.com",
+      "name": "Continental Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://continentalproperties.com/residential-properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "continentalproperties.com (1480 Route 9 North, Woodbridge, NJ, 732-855-8484) is an investment manager. Its residential-properties page and the seven property pages name completed communities and publish no vacancies. Durham Woods in Edison is leased from durhamwoodsapartments.com and Garden Communities at 32 N Reading Road, 732-549-7999, not by this office.",
+      "unknowns": "Did not check every historical community for a hidden vacancy page. This is not Continental Properties Company at cproperties.com, the Springs apartment operator."
+    },
+    {
+      "account_id": "b9d026aa-8b54-4fe3-b840-e261c903b21c",
+      "domain": "nationalhomerentals.com",
+      "name": "National Home Rentals",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://www.nationalhomerentals.com/find-a-property/",
+      "category": "none",
+      "listing": null,
+      "evidence": "The firm's find-a-property page is a Propify search (token on the page); the units API returned 401, and the old Rently iframe at u13081.rently.com errors. HotPads homes whose text says professionally managed by National Home Rentals and that are still up are all older than 70 days: 16658 E Lynbrook, Montgomery, TX 77316 listed Jun 17 (page dated 2026-06-19; 128 days if 2026), 4029 Dublin Ridge Dr, Crowley, TX 76036 listed May 12 (164 days if 2026), 204 S Swain St, Raleigh, NC 27601 listed Jun 22 (123 days if 2026), and 260 Asher Hills Ct, Raleigh, NC 27601 listed Apr 22 (184 days if 2026). HotPads prints no year; a 2025 year would be older. 5860 Virginia Ave was taken off the market on 09/09/25.",
+      "unknowns": "Could not read the Propify widget, so a newer home on that search is unverified. Apartments.com pages that name the firm said Check Back Soon. property.nationalhomerentals.com/properties/398571 returned 404."
+    },
+    {
+      "account_id": "d77a84ca-e970-4e72-ad7d-f762443e49bb",
+      "domain": "daylightproperties.com",
+      "name": "Daylight Properties LLC",
+      "listing_model": "mixed",
+      "live_listings": 2,
+      "feed_url": "https://daylightproperties.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "1205 N State St #26",
+        "address_full": "1205 N State St #26, Bellingham, WA 98225",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://daylightproperties.appfolio.com/listings/detail/12ad28df-4314-4ebc-baab-c8e1ad4371d9",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On Daylight Properties' AppFolio feed today: Downtown Studio Apartment in Historic Building - Daylight 26, $885, studio, available now, at 1205 N State St #26, Bellingham, WA 98225."
+      },
+      "evidence": "AppFolio shows 18 listings. Two are residential: unit 26, studio, $885, available now, and unit 44, 5-bed, $2,950, available 12/1/26. The other 16 are office or retail. Zillow URLs for 1205 N State St resolved to Brentwood CA, Toledo, Endicott, Katy, and Columbia, not Bellingham. No listed date on the AppFolio pages.",
+      "unknowns": "HotPads fetches for both units timed out and Zumper returned HTTP 406, so days on market are unknown. The residential page on daylightproperties.com is a widget filtered to Residential Listings - WEBSITE; the static HTML showed 0 results before JavaScript, while AppFolio shows the two apartments."
+    }
+  ]
+}
