@@ -1,0 +1,105 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "2a379839-e34b-4784-9c0a-42d66f595f47",
+      "domain": "artcraftmanagement.com",
+      "name": "Artcraft Management",
+      "listing_model": "mixed",
+      "live_listings": 148,
+      "feed_url": "https://artcraft.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "Apt 316 at The Gardens at Manchester",
+        "address_full": "1420 Hull St Apt 316, Richmond, VA 23224",
+        "days": 47,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-06",
+        "source_url": "https://www.zillow.com/homes/1420-Hull-St-Apt-316-Richmond,-VA-23224_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Artcraft's AppFolio feed lists 1420 Hull St Apt 316 at $1,310, 2 bd / 2 ba, 1,040 sq ft, available now, for The Gardens at Manchester, which is on Artcraft's Richmond communities page. Zillow's rental for that unit matches the rent, beds, baths, square feet, and building name."
+      },
+      "evidence": "Zillow price history for 1420 Hull St #316, Richmond, VA 23224 shows the latest Listed for rent row on 9/6/2026 at $1,195, then a price change to $1,310 on 10/6/2026. From 2026-10-23 that is 47 days. The same unit is on https://artcraft.appfolio.com/listings/detail/cccaa078-9ec3-4042-bdbc-b3c7d134767b.",
+      "unknowns": "Zillow notes the unit is income-restricted. Other dated Artcraft rentals were outside 30-69 days: 2153 Cool Lane listed 10/13/2026 (10 days); Eastwind at 1997 Eastwood Villa Lane listed 7/21/2026 (94 days); City Lofts listed 9/9/2025; Cadence Crossing listed 3/31/2026; Villas at Cedarhurst listed 4/15/2026; Mallard Greens listed 1/30/2026. Several addresses resolved to the wrong Zillow city. One $0 CAM row on the feed was excluded."
+    },
+    {
+      "account_id": "2c37c577-bcc4-4ba2-bf23-65e1df0bff47",
+      "domain": "kromerinvestments.com",
+      "name": "Kromer Investments",
+      "listing_model": "apartment-community",
+      "live_listings": 17,
+      "feed_url": "https://www.kromerinvestments.com/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Stone Village Apartments",
+        "address_full": "4060 Gardella Ave, Reno, NV 89512",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.kromerinvestments.com/apartments/stone-village-apartments/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Kromer Investments' apartments index lists Stone Village Apartments at 4060 Gardella Ave with Units Available including a 652 sq ft studio, and the community page offers a current studio special of $2,500 rent credit toward December rent on 13-16 month leases."
+      },
+      "evidence": "The apartments feed (page 1 and page 2) shows 17 communities, each with a Units Available or Units Offered list of floor plans. Stone Village's own page markets studio floor plans with a December rent-credit special. No per-unit listed date is published.",
+      "unknowns": "Floor-plan image filenames use names such as The Opal, but the visible label is only Studio, 652 sq ft, so the unit name was not used. No days-on-market figure was found for any community."
+    },
+    {
+      "account_id": "2d0cb112-6be7-40b4-9f0b-5f9ca250abdc",
+      "domain": "arnel.com",
+      "name": "Arnel Management Company",
+      "listing_model": "apartment-community",
+      "live_listings": 19,
+      "feed_url": "https://www.rentarnel.com/searchlisting",
+      "category": "no_days",
+      "listing": {
+        "name": "Apt Z203 at South Pointe",
+        "address_full": "655 Baker Street, Apt Z203, Costa Mesa, CA 92626",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentcafe.com/apartments/ca/costa-mesa/south-pointe-1/default.aspx",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "rentarnel.com/searchlisting, Arnel's RentCafe directory, lists South Pointe at 655 Baker Street, Costa Mesa, phone 833-411-5594. The community site rentsouthpointe.com uses that phone and offers Apply Now for apartment #Z203. RentCafe says the property is managed by Arnel Residential Management and shows unit Z203 available now."
+      },
+      "evidence": "RentCafe's South Pointe floor-plan table, updated today, lists Eastwick unit Z203 at $3,240 with availability Now, and the contact block says managed by Arnel Residential Management. The same unit has an Apply Now link on https://www.rentsouthpointe.com/floorplans/foxboro.",
+      "unknowns": "arnel.appfolio.com is a different firm (Chesterton, Indiana) and was ignored. The RentCafe directory also includes a record named Test Wimbledon Glen, which was not counted. Unit rows differ slightly between the filtered community page (Z203, X104, E103) and RentCafe (Z203 now; X203 on Dec 5). No listed date was published."
+    },
+    {
+      "account_id": "2eb1bff1-97b5-4a50-9f94-8f2f2fdf9043",
+      "domain": "charitieshousing.org",
+      "name": "Charities Housing",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://charitieshousing.org/find-a-home/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Charities Housing's Find a Home page marks affordable communities as accepting applications, and How to Apply says each community keeps its own waiting list that is updated when vacancies occur. The Charles waiting list is closed, and 1265 Montecito Ave shows a waitlist status. These are income-restricted waitlists, not open rental listings.",
+      "unknowns": "Did not open every property page. Branham Station is marketed as townhomes for sale, not a rental. No market-rate unit with a rent and a listed date was found."
+    },
+    {
+      "account_id": "2f2e9556-fc00-4005-b365-2e24f648c066",
+      "domain": "ebmc.com",
+      "name": "Eugene Burger Management Corporation",
+      "listing_model": "mixed",
+      "live_listings": 23,
+      "feed_url": "https://www.ebmcportals.com/searchlisting.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "Apt 2 at Carson Catalina Apartments",
+        "address_full": "712 Hot Springs Road #2, Carson City, NV 89706",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://cac.ebmcportals.com/availableunits",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Carson Catalina's available-units page on cac.ebmcportals.com lists apartment #712-002 at 712 Hot Springs Road #2 with Apply Now. The community site says it is managed by Eugene Burger Management Corporation, and Carson Catalina appears on ebmcportals.com/searchlisting.aspx."
+      },
+      "evidence": "EBMC's RentCafe search lists 23 residential properties, including Carson Catalina at 700 Hot Springs Road. The community available-units table shows apartment #712-002 (2 bed / 1 bath, 786 sq ft) open to apply. Zillow home pages for 10 Freedom Lane, 1228 McMinn Ave, and 4724 Rio Poco Rd had no rental price history.",
+      "unknowns": "Zillow sent 10 Freedom Lane to 10 Freedom Ln S, Petaluma, CA 94952 instead of ZIP 94954, and the other two addresses showed home values rather than a Listed for rent row. Commercial Looplink search was blocked. No days figure was found for the scattered-site addresses or for Carson Catalina units."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "08a58553-461e-45e1-a39a-edbe0fa7c22c",
+      "domain": "karpe.com",
+      "name": "KARPE",
+      "listing_model": "per-address",
+      "live_listings": 23,
+      "feed_url": "https://karperealestate.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "8201 Laborough Dr",
+        "address_full": "8201 Laborough Dr, Unit A, Bakersfield, CA 93311",
+        "days": 66,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-18",
+        "source_url": "https://www.zillow.com/homes/8201-Laborough-Dr-APT-A-Bakersfield,-CA-93311_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "On KARPE's AppFolio feed as 8201 Laborough Dr A-D Unit A at $1,850, 3 bed / 2 bath. Zillow is the same Bakersfield address, rent $1,850, and the description names Karpe Property Management Cal DRE #00179232."
+      },
+      "evidence": "The AppFolio feed embedded on karpe.com/properties-for-rent had 23 Bakersfield rentals. Zillow price history for 8201 Laborough Dr shows the latest Listed for rent on 8/18/2026 at $1,850; 2026-10-23 minus that date is 66 days. Older dated listings were not used: 1818 Hasti Acres listed 5/14/2026, 10314 Iroquois Ln 7/21/2026, 3539 Pine Meadow Dr 7/22/2026, and 14111 Via Contento 8/14/2026 (70 days).",
+      "unknowns": "No Zillow rental price history for 7817 S Laurelglen Blvd Unit D, 2300 Gosford Rd #3, or 337 W China Grade Loop after two URL tries. 1909 Dracena St is a live Karpe rental on Zillow but the page had no Listed for rent row."
+    },
+    {
+      "account_id": "0a5e07a1-b476-4e43-a854-d8165d572331",
+      "domain": "tbretexas.com",
+      "name": "Turner Brothers Real Estate",
+      "listing_model": "mixed",
+      "live_listings": 42,
+      "feed_url": "https://tbretexas.com/rentals/",
+      "category": "with_days",
+      "listing": {
+        "name": "11516 Ceres St",
+        "address_full": "11516 Ceres St, Lorena, TX 76655",
+        "days": 51,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/11516-Ceres-St-Lorena,-TX-76655_rb/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "The Propertyware rentals widget on tbretexas.com/rentals lists 11516 Ceres St, Lorena, at $2,700 as the Hazel 4-bed/3-bath, 2,036 sq ft home. Zillow's Lorena rental uses that same Hazel wording, size, and $2,700 rent."
+      },
+      "evidence": "The rentals widget (website id 171343872) had 46 published for-rent records, including houses and The Exchange at 2100 S 19th St, which the community site says is managed by Turner Brothers Property Management. Zillow's latest Listed for rent for 11516 Ceres St is 9/2/2026; 2026-10-23 minus that date is 51 days. 11509 Solar St and 3300 Dottavio Rd share that same list date. Downtown Temple units such as 4 N 4th St #1202 and 5 N 2nd St #1211 were listed 6/11/2026 (134 days) and were not used.",
+      "unknowns": "Zillow had no rental page for 2812 Ethel Ave, 11500 Orbital St, 11501 Solar St, 11508 Ullrich Ct, 11500 Ceres St, 700 Franklin Ave Apt 5, 1500 Speight Ave, 410 Daughtrey Ave, 600 E Panther Way, or 834 N 62nd St. A few 0-bed suites on the widget look commercial and were not counted as residential."
+    },
+    {
+      "account_id": "0acb43e2-21d3-4bda-b2a4-d40b6893d546",
+      "domain": "risepartners.net",
+      "name": "Rise Partners",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://www.risepartners.net/featured-listings/",
+      "category": "none",
+      "listing": null,
+      "evidence": "The Buildout inventory on risepartners.net/featured-listings has 12 live listings, all commercial: retail pads and centers, office, and warehouse/distribution, for sale or lease. Cherokee Apartments at 369 Warren St, Madisonville, is an apartment building for sale and under contract, not a home for rent. Cottages at Thrasher is a Rise build-to-rent project in lease-up, and RentCafe lists it as managed by Hawthorne Residential Partners.",
+      "unknowns": "No Rise-operated residential rental feed turned up besides the Hawthorne-managed Cottages at Thrasher community site."
+    },
+    {
+      "account_id": "0b9db81a-c018-4011-b0da-db3225aaaaa1",
+      "domain": "hurdapts.com",
+      "name": "Hurd Real Estate",
+      "listing_model": "apartment-community",
+      "live_listings": 15,
+      "feed_url": "https://hurdapts.com/communities",
+      "category": "no_days",
+      "listing": {
+        "name": "Whittle Springs Apartments",
+        "address_full": "4415 Whittle Springs, Knoxville, TN 37917",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://hurdapts.com/community/8/WhittleSpringsApartments",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Whittle Springs Apartments is one of 15 communities on hurdapts.com/api/communities, and the page footer says professionally managed by Hurd Real Estate."
+      },
+      "evidence": "hurdapts.com/communities is an apartment-community map. The communities API lists 15 Tennessee apartment communities with floor plans and no unit-level listed date. Whittle Springs Apartments is also the featured community on hurdapts.com/api/overview.",
+      "unknowns": "The community API publishes floor plans but not which floor plan is vacant today, so no unit number was named."
+    },
+    {
+      "account_id": "0bcc65ce-247a-4e79-abdd-a4731875099c",
+      "domain": "firstamherst.com",
+      "name": "First Amherst Development",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://firstamherst.com/fad_properties/residential/",
+      "category": "no_days",
+      "listing": {
+        "name": "Unit 405 at Nineteen North",
+        "address_full": "19 North St, Buffalo, NY 14202",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/buffalo-ny/nineteen-north/CpJwvk/",
+        "residential": true,
+        "still_live_on_feed": true,
+        "attribution": "Nineteen North is on First Amherst's residential properties page. Zillow shows Unit 405, a 2-bed, available now, and says Listing by First Amherst Development."
+      },
+      "evidence": "firstamherst.com/fad_properties/residential lists five Buffalo apartment communities: Nineteen North, The Lofts at Elk Terminal, The Knights @ 506 Delaware, The Granite Works, and 100 South. Zillow's Nineteen North building page shows Unit 405 available now at $2,495, listed by First Amherst Development. These are community listings, so there is no per-unit days figure.",
+      "unknowns": "Unit 405 was not repeated as a unit number on the First Amherst WordPress page itself; availability is on the Zillow building page."
+    }
+  ]
+}
