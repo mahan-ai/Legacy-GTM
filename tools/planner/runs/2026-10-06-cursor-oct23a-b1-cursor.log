@@ -682,3 +682,20 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research ingest judge /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/responses/judge-01.json /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-hooks/responses/judge-02.json --run 2026-10-24-cursor-oct23a-b1-hooks   [2026-10-24T17:19:59Z]
+judge  arrived 13  passed 12  stopped 1  BALANCED
+-- judge stopped, by reason --
+  judge:rewrite_failed  (1)  ade6436f-dad8-4a3f-9507-d250527ffab3
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers ingest /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/responses/openers-01.json /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/responses/openers-02.json /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-openers/responses/openers-03.json --run 2026-10-24-cursor-oct23a-b1-openers   [2026-10-24T17:20:00Z]
+run 2026-10-24-cursor-oct23a-b1-openers
+openers /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-openers-openers.json  (24 passed)
+openers  arrived 49  passed 24  stopped 25  BALANCED
+-- openers stopped, by reason --
+  openers:held  (9)  7093fe80-a030-49c1-afb3-23826b4d8d64, 88c7d725-57f5-4539-8e77-e201afe70796, 1cd8a530-8149-48bf-b3f1-eaa93d5075e4, 9cbb6532-efee-4b30-9fb6-8d4f9e678b9a, 3f9d2124-5be8-43c7-8a62-77a7fc478c79
+  openers:not_sales  (11)  dcf391c6-47fa-457c-9d95-46865dc6caba, 27dfdb03-44aa-4a0a-b6e9-83267f11b183, 785f6bf6-1b40-47d9-b5f4-a8edfa0cd412, ed4d84cf-05d4-4d15-ae5c-8450b6430599, b94ac37c-7432-4544-baf8-678275b31281
+  openers:not_email  (5)  deb21c90-eec4-4434-89c4-4486b6619874, 97058a03-6699-446f-920a-5f682a2e0f16, 3bd84ae5-7860-402e-ab37-251c996a0215, 49be509d-2715-4016-83a1-8cf94784106d, 234c037c-d25a-4ae5-83ba-a8eef8c8a6c6
+report /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-openers-openers-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.research openers stamp --run 2026-10-24-cursor-oct23a-b1-openers --apply   [2026-10-24T17:20:00Z]
