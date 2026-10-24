@@ -60,3 +60,9 @@ $ /usr/bin/python3 -u context/process/workflows/batch/batch_log.py sync --apply 
 committed and pushed to main
 
 $ /usr/bin/python3 -u -m tools.research listings ingest /workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/responses/listings-01.json /workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/responses/listings-02.json /workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/responses/listings-03.json /workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/responses/listings-04.json /workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings/responses/listings-05.json --run 2026-10-23-cursor-oct23a-b1-listings   [2026-10-24T16:23:47Z]
+facts /workspace/tools/research/runs/2026-10-23-cursor-oct23a-b1-listings-facts.json  (50 facts: with_days 7, no_days 14, none 1)
+listings  arrived 22  passed 22  stopped 0  BALANCED
+report /workspace/tools/research/runs/2026-10-24-cursor-oct23a-b1-listings-listings-ingest.json
+[exit 0]
+
+$ /usr/bin/python3 -u -m tools.finder presence --needed tools/planner/runs/2026-10-06-cursor-oct23a-b1-p2-presence-needed.json --label cursor-oct23a-b1-presence2 --cap-usd 0.25 --today 2026-10-23   [2026-10-24T16:23:47Z]
