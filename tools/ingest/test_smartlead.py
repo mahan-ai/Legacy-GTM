@@ -34,9 +34,11 @@ from .smartlead import (
     SMARTLEAD_LEAD_CAP,
     LEAD_BATCH_MAX,
     CUSTOM_FIELD_CAP,
+    HTML_CUSTOM_FIELDS,
     SMARTLEAD_STATUS,
     SMARTLEAD_IGNORED,
     SMARTLEAD_WEEKDAYS_MON_FRI,
+    html_field,
     SmartleadError,
     SmartleadRenameUnsupported,
     SmartleadProvider,
@@ -909,6 +911,129 @@ def test_custom_fields_landed_counts_the_readback_not_the_push():
           smartlead._custom_fields_landed([{"id": 1, "custom_fields": {"a": 1}}]), 1)
 
 
+# ----------------------------------------------- 6b. DS-4: html_field / HTML_CUSTOM_FIELDS
+
+def test_html_custom_fields_constant():
+    check("HTML_CUSTOM_FIELDS is exactly the 3 per-lead body variables",
+          HTML_CUSTOM_FIELDS, frozenset({"email_1", "email_2", "email_3"}))
+
+
+def test_html_field_paragraphs_and_line_breaks():
+    check("one paragraph, no line break", html_field("hello"), "<p>hello</p>")
+    check("a line break within one paragraph becomes <br>",
+          html_field("line one\nline two"), "<p>line one<br>line two</p>")
+    check("a blank line separates paragraphs into separate <p> tags",
+          html_field("para one\n\npara two"), "<p>para one</p><p>para two</p>")
+    check("multiple blank lines still separate exactly two paragraphs",
+          html_field("para one\n\n\n\npara two"), "<p>para one</p><p>para two</p>")
+    check("leading/trailing whitespace on the whole text is stripped first",
+          html_field("\n\n  hello  \n\n"), "<p>hello</p>")
+
+
+def test_html_field_escapes_and_never_quotes():
+    check("& and < are escaped", html_field("a & b < c"), "<p>a &amp; b &lt; c</p>")
+    check("a literal quote is left alone (quote=False, matching referrals.to_field)",
+          html_field('say "hi"'), '<p>say "hi"</p>')
+    check("none/empty text is an empty string, never a <p></p> shell",
+          (html_field(None), html_field("")), ("", ""))
+    check("whitespace-only text is also empty", html_field("   \n   "), "")
+
+
+def test_html_field_matches_referrals_to_field_byte_for_byte():
+    # DS-4: referrals.to_field('html', ...) is specified to delegate to this
+    # exact function; a lazy import here (not at module import time) avoids
+    # referrals.py's own heavier import chain just to prove the contract.
+    from .referrals import to_field as referrals_to_field
+    for sample in ("hi {{first_name}},\n\nhere's the link.\n\nBest,\nLuka",
+                  "one & two < three\n\nnext paragraph", "", "no paragraphs at all here"):
+        check(f"referrals.to_field({sample!r}, 'html') == smartlead.html_field(...)",
+              referrals_to_field(sample, "html"), html_field(sample))
+
+
+def test_lead_body_html_converts_only_the_3_email_fields():
+    lead = {"email": "bob@examplepm.com",
+            "custom_variables": {
+                "subject_1": "leasing at Acme & co",
+                "email_1": "Hi Bob,\n\nline one & line two.\n\nBest,\nLuka",
+                "email_2": "Bob, one more thing.\n\nBest,\nLuka",
+                "email_3": "Last note.\n\nBest,\nLuka",
+                "outreach_hook": "stays untouched\nwith a raw newline",
+            }}
+    cf = lead_body(lead)["lead_list"][0]["custom_fields"]
+    check("subject_1 stays raw (never HTML-converted, even though it holds '&')",
+          cf["subject_1"], "leasing at Acme & co")
+    for key in ("email_1", "email_2", "email_3"):
+        check(f"{key} is HTML-converted (matches html_field directly)",
+              cf[key], html_field(lead["custom_variables"][key]))
+        check(f"{key} is no longer the raw text (the & got escaped somewhere)",
+              "&" not in cf[key] or "&amp;" in cf[key], True)
+    check("a field outside HTML_CUSTOM_FIELDS keeps its raw newline untouched",
+          cf["outreach_hook"], "stays untouched\nwith a raw newline")
+
+
+def test_lead_body_html_conversion_skips_a_blank_or_missing_email_field():
+    lead = {"email": "bob@examplepm.com",
+            "custom_variables": {"subject_1": "x", "email_1": "", "email_2": "body two"}}
+    cf = lead_body(lead)["lead_list"][0]["custom_fields"]
+    check("a blank email_1 stays the empty string, not '<p></p>'-wrapped", cf.get("email_1"), "")
+    check("email_3, entirely absent, never appears as a key", "email_3" in cf, False)
+    check("email_2 (present, non-blank) is still converted",
+          cf["email_2"], html_field("body two"))
+
+
+# -------------------------------------------------------- 6c. DS-4: resume_lead
+
+def test_resume_lead_dry_run_or_no_key_short_circuits_true():
+    for p in (SmartleadProvider(api_key="k", dry_run=True),
+             SmartleadProvider(api_key="", dry_run=False)):
+        check("resume_lead short-circuits True with no live call possible",
+              p.resume_lead("cid-1", "bob@examplepm.com"), True)
+
+
+def test_resume_lead_resolves_the_id_then_posts_resume():
+    calls = []
+
+    def fake(req, timeout=None):
+        calls.append((req.get_method(), req.full_url))
+        if "/leads/" in req.full_url and req.get_method() == "GET":
+            return _FakeResponse(b'{"data": [{"id": 777, "email": "bob@examplepm.com"}]}')
+        return _FakeResponse(b'{"ok": true}')
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    got = _with_urlopen(fake, lambda: p.resume_lead("cid-1", "bob@examplepm.com"))
+    check("resume_lead returns True once the lead resolves", got, True)
+    check("it POSTs to the campaign's lead-resume endpoint, by the resolved id",
+          calls[-1], ("POST", f"{SMARTLEAD_BASE}/campaigns/cid-1/leads/777/resume?api_key=test-key"))
+
+
+def test_resume_lead_false_when_the_lead_cannot_be_resolved():
+    def fake(req, timeout=None):
+        return _FakeResponse(b'{"data": []}')
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    got = _with_urlopen(fake, lambda: p.resume_lead("cid-1", "ghost@examplepm.com"))
+    check("resume_lead is False, not an exception, when Smartlead has no such lead", got, False)
+
+
+def test_resume_lead_and_pause_lead_use_the_sibling_endpoint_shape():
+    # Byte-for-byte proof the two are a mirrored pair — only the verb differs.
+    calls = []
+
+    def fake(req, timeout=None):
+        calls.append((req.get_method(), req.full_url))
+        if req.get_method() == "GET":
+            return _FakeResponse(b'{"data": [{"id": 42}]}')
+        return _FakeResponse(b'{"ok": true}')
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    _with_urlopen(fake, lambda: p.pause_lead("cid-9", "a@x.com"))
+    _with_urlopen(fake, lambda: p.resume_lead("cid-9", "a@x.com"))
+    posts = [url for method, url in calls if method == "POST"]
+    check("pause_lead POSTs .../leads/42/pause",
+          any(u.startswith(f"{SMARTLEAD_BASE}/campaigns/cid-9/leads/42/pause") for u in posts), True)
+    check("resume_lead POSTs .../leads/42/resume (the same shape, verb swapped)",
+          any(u.startswith(f"{SMARTLEAD_BASE}/campaigns/cid-9/leads/42/resume") for u in posts), True)
+
+
 # ------------------------------------------------------------------ 7. lead_cap arithmetic
 
 def test_lead_cap_arithmetic():
@@ -1673,6 +1798,16 @@ def test_enrich_warmup():
 
 
 TESTS = (
+    test_html_custom_fields_constant,
+    test_html_field_paragraphs_and_line_breaks,
+    test_html_field_escapes_and_never_quotes,
+    test_html_field_matches_referrals_to_field_byte_for_byte,
+    test_lead_body_html_converts_only_the_3_email_fields,
+    test_lead_body_html_conversion_skips_a_blank_or_missing_email_field,
+    test_resume_lead_dry_run_or_no_key_short_circuits_true,
+    test_resume_lead_resolves_the_id_then_posts_resume,
+    test_resume_lead_false_when_the_lead_cannot_be_resolved,
+    test_resume_lead_and_pause_lead_use_the_sibling_endpoint_shape,
     test_enrich_warmup,
     test_no_network_guard,
     test_module_never_logs_a_built_url,
