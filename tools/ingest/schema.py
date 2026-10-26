@@ -144,6 +144,28 @@ DESIRED: dict[str, list[dict]] = {
             "options": [],
             "description": "When an email lookup last ran for this person (emails are looked up only for picks).",
         },
+        # The mobile-number button (Luka, 2026-10-21): a provenance note
+        # for phone_numbers, never a confirmation. "<provider>, $<cost>,
+        # <date>, unverified" — see phone_find.py's module docstring for why
+        # a found number is never trusted blind (a 2026-10-21 hand test
+        # caught a wrong one in 5).
+        {
+            "api_slug": "phone_source",
+            "title": "Phone source",
+            "type": "text",
+            "options": [],
+            "description": "Where phone_numbers' mobile number came from: provider, cost, date. Never a confirmation that the number is correct.",
+        },
+        # The LinkedIn-finder button (Luka, 2026-10-22): same provenance
+        # pattern as phone_source. Unlocks the phone waterfall's `parvenu`
+        # step for people banked without a LinkedIn URL.
+        {
+            "api_slug": "linkedin_source",
+            "title": "LinkedIn source",
+            "type": "text",
+            "options": [],
+            "description": "Where the linkedin URL came from: provider, cost, date. Never a confirmation that it's the right person.",
+        },
         # R4/R7 (context/process/16-research-driven-allocation.md; Luka
         # 2026-10-05, decisions.md "Send-time variables live on the person as
         # one `send_vars` field": "exactly two new people fields, ever").

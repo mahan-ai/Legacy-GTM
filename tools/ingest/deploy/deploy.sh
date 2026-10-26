@@ -39,6 +39,14 @@
 #                       "ALL replies!"). Default luka@naironai.com.
 #   DIGEST=off          disable the daily 07:00 UTC morning digest rule
 #                       (gtm-reply-agent-digest). Default on.
+#   CALL_PREP=off       no call-prep block on the reply's Attio task for a
+#                       sales-lane yes/later/question (call_prep.py,
+#                       2026-10-24). Default on (also needs ATTIO_API_KEY,
+#                       same gate as lead_lists). Its phone-find kick-off
+#                       (no number on file) is one async invoke of
+#                       gtm-ingest's existing phone-find job, never a copy
+#                       of phone_find.py's vendor clients in this Lambda —
+#                       REPLY_ROLE's policy below grants it that one invoke.
 # Referral follow-up rides the same agent and is off until .env carries
 # REFERRAL_CAMPAIGNS_JSON (the four referral/Leasing/L1..L4 ids, from
 # `referrals campaigns --env prod --apply` with REFERRAL_PROD_GO=1);
@@ -133,9 +141,15 @@ BUILD=$(mktemp -d)
 cp -R tools/ingest "$BUILD/ingest"
 cp tools/ingest/deploy/lambda_handler.py tools/ingest/deploy/reply_handler.py tools/observe.py "$BUILD/"
 # The people finder's Apify client + LinkedIn source (the referral title
-# lookup), as a top-level `finder` package beside `ingest`: code + config only.
+# lookup) + treg client (the mobile-number button, phone_find.py), as a
+# top-level `finder` package beside `ingest`: code + config only.
 mkdir -p "$BUILD/finder" && cp tools/finder/__init__.py tools/finder/apify.py tools/finder/budget.py \
-  tools/finder/models.py tools/finder/pulls.py tools/finder/config.json "$BUILD/finder/"
+  tools/finder/models.py tools/finder/pulls.py tools/finder/config.json tools/finder/treg.py "$BUILD/finder/"
+# The research tool's Exa client (phone_find.py step 5, the manual-search
+# fallback), as a top-level `research` package beside `ingest`: this one
+# file plus __init__.py, nothing else — exa.py is stdlib-only, no other
+# research/ module is needed here.
+mkdir -p "$BUILD/research" && cp tools/research/__init__.py tools/research/exa.py "$BUILD/research/"
 # The state -> time zone table, as a top-level `linkedin` package (cal.lead_zone:
 # never a time before 8am in the lead's zone). Without it every lead reads ET.
 mkdir -p "$BUILD/linkedin" && cp tools/linkedin/__init__.py tools/linkedin/timezones.py "$BUILD/linkedin/"
@@ -185,6 +199,10 @@ REPLY_AGENT_FUNCTION="$([ "$FAST_REPLY" = on ] && echo "$REPLY_FUNCTION" || true
 REFERRAL_CAMPAIGNS_JSON="${REFERRAL_CAMPAIGNS_JSON:-}" \
 INBOXKIT_API_KEY="${INBOXKIT_API_KEY:-}" \
 INBOX_CHECK_PREFIX="inbox-check/" \
+APIFY_TOKEN="${APIFY_TOKEN:-}" \
+TREG_TOKEN="${TREG_TOKEN:-}" \
+TREG_ORG="${TREG_ORG:-}" \
+EXA_API_KEY="${EXA_API_KEY:-}" \
 python3 -c '
 import json, os, sys
 keys = ["BETTERSTACK_DSN_PY", "INGEST_BUCKET", "APP_PASSWORD", "ATTIO_API_KEY", "OPENROUTER_API_KEY",
@@ -192,7 +210,7 @@ keys = ["BETTERSTACK_DSN_PY", "INGEST_BUCKET", "APP_PASSWORD", "ATTIO_API_KEY", 
         "SMARTLEAD_API_KEY", "SMARTLEAD_WEBHOOK_SECRET", "SLACK_WEBHOOK_URL",
         "SLACK_BOT_TOKEN", "SLACK_ALERTS_CHANNEL", "TYPESAFE_API_KEY", "SENDING_PROVIDER",
         "REPLY_AGENT_FUNCTION", "REFERRAL_CAMPAIGNS_JSON", "INBOXKIT_API_KEY",
-        "INBOX_CHECK_PREFIX"]
+        "INBOX_CHECK_PREFIX", "APIFY_TOKEN", "TREG_TOKEN", "TREG_ORG", "EXA_API_KEY"]
 out = {k: os.environ.get(k, "") for k in keys}
 json.dump({"Variables": out}, sys.stdout)
 ' > "$ENVFILE"
@@ -229,7 +247,9 @@ if [ "$FAST_REPLY" = on ]; then
                                                  \"${REPLY_STATE_PREFIX}reply-categories/*\",
                                                  \"${REPLY_STATE_PREFIX}reply-edits/*\"]}}},
       {\"Effect\":\"Allow\",\"Action\":\"logs:FilterLogEvents\",
-       \"Resource\":\"arn:aws:logs:$REGION:$ACCOUNT:log-group:/aws/lambda/$REPLY_FUNCTION:*\"}]}" >/dev/null
+       \"Resource\":\"arn:aws:logs:$REGION:$ACCOUNT:log-group:/aws/lambda/$REPLY_FUNCTION:*\"},
+      {\"Effect\":\"Allow\",\"Action\":\"lambda:InvokeFunction\",
+       \"Resource\":\"arn:aws:lambda:$REGION:$ACCOUNT:function:$FUNCTION\"}]}" >/dev/null
 
   REPLY_ENVFILE=$(mktemp -t gtm-reply-agent-env)
   trap 'rm -f "$ENVFILE" "$REPLY_ENVFILE"' EXIT
@@ -254,6 +274,7 @@ if [ "$FAST_REPLY" = on ]; then
   REPLY_AUTOBOOK="${REPLY_AUTOBOOK:-off}" \
   REPLY_POINTER="${REPLY_POINTER:-on}" \
   SMARTLEAD_CATEGORY_WRITES="${SMARTLEAD_CATEGORY_WRITES:-on}" \
+  CALL_PREP="${CALL_PREP:-on}" \
   GSHEETS_CLIENT_FILE="$HOME/.config/gsheets-oauth.json" \
   GSHEETS_TOKEN_FILE="$HOME/.config/gcp/crm-bot-token.json" \
   python3 -c '
@@ -263,7 +284,7 @@ keys = ["BETTERSTACK_DSN_PY", "INGEST_BUCKET", "ATTIO_API_KEY", "SMARTLEAD_API_K
         "REPLY_SEND_DELAY_SECONDS", "REPLY_MAX_AUTO_SENDS", "REPLY_AGENT_MODEL",
         "REPLY_SHEET_ID", "REPLY_SHEET_TAB", "REFERRAL_CAMPAIGNS_JSON", "REFERRAL_FIELD_FORMAT",
         "REFERRAL_ATTIO_WRITES", "REFERRAL_LANES", "EXA_API_KEY", "REPLY_AUTOBOOK",
-        "SMARTLEAD_CATEGORY_WRITES", "APIFY_TOKEN", "REPLY_CC", "REPLY_POINTER"]
+        "SMARTLEAD_CATEGORY_WRITES", "APIFY_TOKEN", "REPLY_CC", "REPLY_POINTER", "CALL_PREP"]
 env = {k: os.environ.get(k, "") for k in keys}
 # Cal.com bookings of the lead (read-only GET /v2/bookings, Bearer CAL_API_KEY):
 # booking fixes check them before any auto-booking, the chase before any touch

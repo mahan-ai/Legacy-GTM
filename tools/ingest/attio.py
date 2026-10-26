@@ -337,6 +337,56 @@ class Attio:
             return None
         return self._request("POST", f"/objects/{obj}/records", {"data": {"values": values}})
 
+    # ------------------------------------------------------------------ tasks
+
+    # Attio's task API, confirmed against docs.attio.com (2026-10-24): PATCH
+    # /v2/tasks/{id} only touches deadline_at, is_completed, linked_records
+    # and assignees — content is create-only, there is no update route for
+    # it. A caller that wants to "edit" a task's text has one path: create
+    # the task it actually wants, then delete the old one (never the other
+    # order — a failed delete leaves a harmless duplicate, a failed create
+    # would leave nothing).
+
+    def tasks_for(self, obj: str, record_id: str) -> list[dict]:
+        """Every task (open and completed) linked to one record. Read-only;
+        the same `GET /tasks?linked_object=...&linked_record_id=...` query
+        `events.create_task` already uses to dedupe."""
+        data = self._request("GET", f"/tasks?linked_object={obj}&linked_record_id={record_id}&limit=50")
+        return [row.get("data", row) for row in (data or {}).get("data") or []]
+
+    def create_task(self, content: str, *, linked_object: str, linked_record_id: str,
+                     deadline_at: str | None = None, is_completed: bool = False,
+                     assignees: list | None = None) -> str | None:
+        """POST /tasks — the same shape `events.create_task` already posts,
+        exposed here so a caller outside events.py never has to reach for
+        `_request` directly. Dry-run guarded like merge/create."""
+        if self.dry_run:
+            self.writes_skipped += 1
+            return None
+        body = {"data": {
+            "content": content,
+            "format": "plaintext",
+            "deadline_at": deadline_at,
+            "is_completed": is_completed,
+            "linked_records": [{"target_object": linked_object, "target_record_id": linked_record_id}],
+            "assignees": assignees or [],
+        }}
+        created = self._request("POST", "/tasks", body)
+        data = (created or {}).get("data") or {}
+        task_id = data.get("id")
+        if isinstance(task_id, dict):
+            return task_id.get("task_id")
+        return task_id or None
+
+    def delete_task(self, task_id: str) -> bool:
+        """DELETE /tasks/{id}. Dry-run guarded like merge/create — a dry run
+        leaves the old task exactly as it was."""
+        if self.dry_run:
+            self.writes_skipped += 1
+            return False
+        self._request("DELETE", f"/tasks/{task_id}")
+        return True
+
     # ---------------------------------------------------------------- schema
 
     # Create-only, deliberately: an option title, once created, can only be
