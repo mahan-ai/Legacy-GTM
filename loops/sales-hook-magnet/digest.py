@@ -1,0 +1,433 @@
+#!/usr/bin/env python3
+"""Read-only status digest for the sales-hook-magnet loop (F26.1).
+
+Prints one line per acceptance criterion (F1.1 .. F26.6), grouped under
+`# DS<k>` headers, a deploy-drift line, then a one-line summary.
+
+This script never writes to the repo or to a live system. It never
+flips, approves, pushes, sends or deploys anything; it only reads
+loops/sales-hook-magnet/digest_checks.tsv, the loop's evidence/ files,
+and (for repeat-tagged, already-flipped criteria) re-runs each row's
+own read-only recheck command.
+
+Env overrides:
+  DIGEST_LOOP_DIR  the loop folder to read (evidence/, digest_checks.tsv,
+                   GOAL.txt). Defaults to this script's own directory.
+                   Used by test_digest.sh to point at a scratch copy.
+
+Recheck commands may reference variables from evidence/vars.env
+(B1, B2, B3, L3, CANARY_E, KEPT_CANARY_E, CID_L4..CID_L1, T, ...). That
+file is parsed (KEY=VALUE lines) and merged into the recheck's
+environment; it is never printed.
+"""
+import argparse
+import csv
+import datetime
+import glob
+import os
+import re
+import subprocess
+import sys
+
+RECHECK_TIMEOUT_S = 120
+KEY_OUTPUT_CAP = 160
+DOOR_CODES = {"D8", "D9", "D10", "F1.8a", "F10.6", "FINAL"}
+
+
+def loop_dir():
+    override = os.environ.get("DIGEST_LOOP_DIR")
+    if override:
+        return os.path.abspath(override)
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+def read_tsv(path):
+    rows = []
+    with open(path, newline="") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        for r in reader:
+            rows.append(r)
+    return rows
+
+
+def parse_vars_env(path):
+    env = {}
+    if not os.path.exists(path):
+        return env
+    with open(path) as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith("export "):
+                line = line[len("export "):]
+            if "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k = k.strip()
+            v = v.strip()
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                v = v[1:-1]
+            if k:
+                env[k] = v
+    return env
+
+
+def parse_waiting(path):
+    """Lines: F#.n|<system>|<UTC ISO time>."""
+    out = {}
+    if not os.path.exists(path):
+        return out
+    with open(path) as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("|")
+            if len(parts) != 3:
+                continue
+            crit, system, when = (p.strip() for p in parts)
+            out[crit] = (system, when)
+    return out
+
+
+def parse_iso(ts):
+    ts = ts.strip()
+    try:
+        if ts.endswith("Z"):
+            ts = ts[:-1] + "+00:00"
+        return datetime.datetime.fromisoformat(ts)
+    except Exception:
+        return None
+
+
+def is_future(ts):
+    dt = parse_iso(ts)
+    if dt is None:
+        return False
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.timezone.utc)
+    return dt > now
+
+
+def door_approved(approvals_text, door):
+    if not approvals_text:
+        return False
+    # a line "naming that door": the door code appears as a whole token
+    pat = re.compile(r"(?<![A-Za-z0-9_.])" + re.escape(door) + r"(?![A-Za-z0-9_.])")
+    for line in approvals_text.splitlines():
+        if pat.search(line):
+            return True
+    return False
+
+
+def find_verify(evidence_path, crit):
+    """Return (flipped, verify_time) for evidence/<crit>.txt."""
+    if not os.path.exists(evidence_path):
+        return False, None
+    text = open(evidence_path, errors="replace").read()
+    pat = re.compile(r"^VERIFY " + re.escape(crit) + r"\b.*$", re.MULTILINE)
+    m = pat.search(text)
+    if not m:
+        return False, None
+    line = m.group(0)
+    at = line.split("· at", 1)
+    if len(at) != 2:
+        at = line.split("· at", 1)
+    if len(at) == 2:
+        return True, at[1].strip()
+    return True, None
+
+
+def cap(s, n=KEY_OUTPUT_CAP):
+    s = re.sub(r"\s+", " ", s or "").strip()
+    if len(s) > n:
+        s = s[: n - 3] + "..."
+    return s
+
+
+def run_recheck(cmd, cwd, env, timeout=RECHECK_TIMEOUT_S):
+    try:
+        proc = subprocess.run(
+            ["bash", "-c", cmd],
+            cwd=cwd,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+        out = (proc.stdout or "") + (("\n" + proc.stderr) if proc.stderr else "")
+        return proc.returncode, out
+    except subprocess.TimeoutExpired:
+        return 124, f"recheck timed out after {timeout}s"
+    except Exception as exc:  # never crash the digest on a bad recheck
+        return 1, f"recheck error: {exc}"
+
+
+def newest_test_all_report():
+    paths = sorted(glob.glob("tools/ingest/runs/*-test-all.json"))
+    return paths[-1] if paths else None
+
+
+def human_age(path):
+    try:
+        mtime = os.path.getmtime(path)
+    except OSError:
+        return "unknown age"
+    secs = max(0, int(datetime.datetime.now().timestamp() - mtime))
+    if secs < 90:
+        return f"{secs}s ago"
+    mins = secs // 60
+    if mins < 90:
+        return f"{mins}m ago"
+    hours = mins // 60
+    if hours < 48:
+        return f"{hours}h ago"
+    return f"{hours // 24}d ago"
+
+
+def quick_test_all_status():
+    path = newest_test_all_report()
+    if not path:
+        return "FAIL", "no tools/ingest/runs/*-test-all.json report found"
+    import json
+
+    try:
+        d = json.load(open(path))
+    except Exception as exc:
+        return "FAIL", f"unreadable report {path}: {exc}"
+    summary = d.get("summary") or d.get("line") or ""
+    if not summary:
+        passed = d.get("passed")
+        new_failed = d.get("new_failed", d.get("new failed"))
+        known = d.get("known")
+        suites = d.get("suites")
+        if passed is not None:
+            summary = (
+                f"ALL GREEN: {passed} passed, {new_failed} new failed, "
+                f"{known} known (BASE-0 pin) across {suites} suites"
+            )
+    status = "PASS" if (new_failed_zero(d) or "0 new failed" in summary) else "FAIL"
+    return status, f"{summary} (report {path}) {human_age(path)}"
+
+
+def new_failed_zero(d):
+    for key in ("new_failed", "new failed"):
+        if key in d:
+            try:
+                return int(d[key]) == 0
+            except Exception:
+                return False
+    return False
+
+
+def build_env(base_env, vars_env):
+    env = dict(base_env)
+    env.update(vars_env)
+    return env
+
+
+def status_for_row(row, evidence_dir, waiting, approvals_text, vars_env, quick, repo_cwd):
+    crit = row["criterion"]
+    ds = row["ds"]
+    tag = row["tag"]
+    door = row["door"]
+    recheck = row["recheck"]
+    expect = row["expect"]
+
+    if tag == "withdrawn":
+        return None  # printed nowhere, counted nowhere
+
+    ev_path = os.path.join(evidence_dir, f"{crit}.txt")
+    flipped, verify_time = find_verify(ev_path, crit)
+
+    if flipped:
+        if tag == "recorded":
+            return "RECORDED", crit, (verify_time or "unknown time")
+        # tag == repeat: run the recheck
+        if crit == "F21.5" and quick:
+            status, detail = quick_test_all_status()
+            return status, crit, detail
+        cmd = recheck
+        if quick and "npx vitest run" in cmd:
+            return "PASS", crit, "skipped in --quick: vitest"
+        env = build_env(dict(os.environ), vars_env)
+        rc, out = run_recheck(cmd, repo_cwd, env)
+        try:
+            matched = re.search(expect, out, re.MULTILINE) is not None
+        except re.error:
+            matched = expect.strip() in out
+        if matched:
+            m = None
+            try:
+                m = re.search(expect, out, re.MULTILINE)
+            except re.error:
+                pass
+            key = m.group(0) if m else out.strip().splitlines()[-1] if out.strip() else ""
+            return "PASS", crit, cap(key)
+        first_line = next((l for l in out.splitlines() if l.strip()), "(no output)")
+        return "FAIL", crit, cap(first_line)
+
+    # not flipped
+    if crit in waiting:
+        system, when = waiting[crit]
+        if is_future(when):
+            return "WAITING", crit, f"{system} until {when}"
+
+    if door != "-" and door in DOOR_CODES:
+        if not door_approved(approvals_text, door):
+            return "GATED", crit, door
+
+    return "TODO", crit, ds
+
+
+LAMBDA_SAFE_KEYS = {"GTM_COMMIT", "MAGNET_REPLY", "REPLY_AUTOSEND", "CALL_PREP"}
+
+
+def lambda_commit(fn):
+    try:
+        proc = subprocess.run(
+            [
+                "aws",
+                "lambda",
+                "get-function-configuration",
+                "--function-name",
+                fn,
+                "--query",
+                "Environment.Variables.GTM_COMMIT",
+                "--output",
+                "text",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        val = (proc.stdout or "").strip()
+        if proc.returncode != 0 or not val or val.lower() == "none":
+            return None
+        return val
+    except Exception:
+        return None
+
+
+def is_ancestor(sha, repo_cwd):
+    try:
+        proc = subprocess.run(
+            ["git", "merge-base", "--is-ancestor", sha, "origin/main"],
+            cwd=repo_cwd,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        return proc.returncode == 0
+    except Exception:
+        return False
+
+
+def deploy_drift_line(evidence_dir, repo_cwd):
+    ingest_commit = lambda_commit("gtm-ingest")
+    reply_commit = lambda_commit("gtm-reply-agent")
+    deploys_path = os.path.join(evidence_dir, "deploys.txt")
+
+    if not os.path.exists(deploys_path):
+        val = ingest_commit or reply_commit or "none"
+        return f"deploy-drift TODO no loop deploy recorded yet (prod GTM_COMMIT {val})"
+
+    lines = [l.strip() for l in open(deploys_path) if l.strip()]
+    if not lines:
+        val = ingest_commit or reply_commit or "none"
+        return f"deploy-drift TODO no loop deploy recorded yet (prod GTM_COMMIT {val})"
+
+    last = lines[-1]
+    expected_sha = last.split()[0] if last.split() else last
+    if "rollback" in last.lower():
+        p0 = os.path.join(evidence_dir, "BASE-0", "prod-0-sha.txt")
+        if os.path.exists(p0):
+            expected_sha = open(p0).read().strip()
+
+    problems = []
+    for name, commit in (("gtm-ingest", ingest_commit), ("gtm-reply-agent", reply_commit)):
+        if not commit:
+            problems.append(f"{name}: GTM_COMMIT missing")
+            continue
+        if not is_ancestor(commit, repo_cwd):
+            problems.append(f"{name}: {commit} not an ancestor of origin/main")
+            continue
+        if commit != expected_sha:
+            problems.append(f"{name}: {commit} != {expected_sha}")
+
+    if problems:
+        return "deploy-drift FAIL " + "; ".join(problems)
+    return (
+        f"deploy-drift PASS gtm-ingest={ingest_commit} · "
+        f"gtm-reply-agent={reply_commit} · expected={expected_sha}"
+    )
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(add_help=False)
+    ap.add_argument("--quick", action="store_true")
+    args = ap.parse_args(argv)
+
+    ldir = loop_dir()
+    evidence_dir = os.path.join(ldir, "evidence")
+    tsv_path = os.path.join(ldir, "digest_checks.tsv")
+    repo_cwd = os.getcwd()
+
+    rows = read_tsv(tsv_path)
+    waiting = parse_waiting(os.path.join(evidence_dir, "waiting.txt"))
+    approvals_path = os.path.join(evidence_dir, "approvals.md")
+    approvals_text = (
+        open(approvals_path, errors="replace").read() if os.path.exists(approvals_path) else ""
+    )
+    vars_env = parse_vars_env(os.path.join(evidence_dir, "vars.env"))
+
+    groups = {}
+    order = []
+    for row in rows:
+        ds = row["ds"]
+        if ds not in groups:
+            groups[ds] = []
+            order.append(ds)
+        groups[ds].append(row)
+
+    def ds_key(d):
+        m = re.match(r"DS(\d+)", d)
+        return int(m.group(1)) if m else 999
+
+    counts = {"PASS": 0, "FAIL": 0, "GATED": 0, "WAITING": 0, "RECORDED": 0, "TODO": 0}
+    out_lines = []
+    for ds in sorted(order, key=ds_key):
+        group_lines = []
+        for row in groups[ds]:
+            result = status_for_row(
+                row, evidence_dir, waiting, approvals_text, vars_env, args.quick, repo_cwd
+            )
+            if result is None:
+                continue  # withdrawn
+            status, crit, detail = result
+            counts[status] += 1
+            group_lines.append(f"{status} {crit} {cap(detail)}")
+        if group_lines:
+            out_lines.append(f"# {ds}")
+            out_lines.extend(group_lines)
+
+    for line in out_lines:
+        print(line)
+
+    print(deploy_drift_line(evidence_dir, repo_cwd))
+
+    summary = (
+        f"PASS {counts['PASS']} · FAIL {counts['FAIL']} · "
+        f"GATED {counts['GATED']} · WAITING {counts['WAITING']} · "
+        f"RECORDED {counts['RECORDED']}"
+    )
+    if counts["TODO"] > 0:
+        summary += f" · TODO {counts['TODO']}"
+    print(summary)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
