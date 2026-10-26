@@ -153,6 +153,62 @@ def _ref_ids(record: dict, slug: str) -> list[str]:
     return [e.get("target_record_id") for e in entries if e.get("target_record_id")]
 
 
+# call_prep.py's own block marker (its MARKER, "── Next ──"), copied as a
+# literal rather than imported: events.py must stay importable whether or
+# not call_prep.py's feature happens to be wired up in a given run, and the
+# two must never silently drift apart on this exact string either way.
+_CALL_PREP_MARKER = "── Next ──"
+
+# Attio's own task content cap (call_prep.py's MAX_CONTENT_CHARS, confirmed
+# against docs.attio.com 2026-10-24); kept as its own constant here rather
+# than imported for the same importability reason as the marker above.
+MAX_TASK_CONTENT_CHARS = 2000
+
+_THEY_WROTE_RE = re.compile(r'They wrote: "(.*?)"', re.DOTALL)
+
+
+def _strip_call_prep_block(content: str) -> str:
+    """Never carries a stale phone number or opener line forward from an
+    outdated reply (Luka, 2026-10-24) — call_prep.py's block is that
+    reply's own moment-in-time phone-call script, not context about the
+    lead worth folding into a consolidated task."""
+    return content.split(_CALL_PREP_MARKER, 1)[0].rstrip()
+
+
+def _earlier_context_line(old_content: str) -> str:
+    """One line bringing the OLD task's own situation forward, so a
+    consolidated task reads as ONE coherent picture of where the lead
+    stands right now — not two disconnected fragments stitched together
+    (Luka, 2026-10-24: "it always needs to make sense taking everything
+    into consideration" — a bare "Previously: <old line>" tacked on
+    underneath the new reply failed that bar).
+
+    Prefers the old task's own quoted reply: the only `They wrote: "..."`
+    it can carry is its own newest one (this function's own output below
+    never writes a second "They wrote", only "Earlier they also said"), so
+    one fold back is as deep as the chain ever reaches — a third reply
+    consolidating a twice-folded task picks up the SECOND reply's words,
+    never a stack of every reply this lead ever sent. Falls back to the old
+    task's own headline line when it carries no reply text at all (a
+    lead_interested / lead_meeting_booked task, say)."""
+    stripped = _strip_call_prep_block(old_content)
+    quotes = _THEY_WROTE_RE.findall(stripped)
+    if quotes:
+        return f'Earlier they also said: "{quotes[-1].strip()}"'
+    header = next((ln.strip() for ln in stripped.splitlines() if ln.strip()), "")
+    return f"Earlier: {header}" if header else ""
+
+
+def consolidated_content(new_content: str, old_content: str) -> str:
+    """The single task's content when a new reply consolidates an already-
+    open one: the new reply stays the headline — what a salesperson reads
+    first — with the old task's own context folded in right after it, to
+    inform that headline rather than sit underneath it as an unrelated
+    second note."""
+    line = _earlier_context_line(old_content)
+    return f"{new_content}\n\n{line}" if line else new_content
+
+
 class EventSink:
     """Applies one normalized event to Attio. Read-only under dry_run."""
 
@@ -163,6 +219,13 @@ class EventSink:
         # no-op) — the caller uses this to decide whether the skip is worth
         # flagging `events:task_not_created`.
         self.last_task_skip: str | None = None
+        # Set by create_task() to the OLD task's id whenever this call
+        # consolidated one (Luka, 2026-10-24: "there can never be more than
+        # 1" open task per person); None on every other outcome (a fresh
+        # create with nothing open, an exact-duplicate skip, or a dry run).
+        # Purely informational for a caller/report — nothing downstream
+        # gates on it today.
+        self.last_task_consolidated: str | None = None
         # None until `preload_sweep_states` is called (the ordinary,
         # single-event webhook path never calls it, and `company_sweep_
         # state` keeps its original per-id read in that case). Once set, a
@@ -349,18 +412,37 @@ class EventSink:
 
         Idempotent by construction: providers retry, so before creating this
         reads the person's open tasks (`GET /tasks?linked_object=people&
-        linked_record_id=<id>&limit=50`) and skips one whose `content`
-        already matches. That read is wrapped in try/except and, on error,
-        this creates anyway — a missing task is worse than an occasional
-        duplicate. `self.last_task_skip` is set to `"duplicate"` on that
-        skip specifically (never on the dry-run no-op, which is the
-        ordinary default and not worth flagging) so the caller can decide
-        whether to flag `events:task_not_created`.
+        linked_record_id=<id>&limit=50`). A task whose `content` already
+        matches exactly is a skip (`self.last_task_skip = "duplicate"`,
+        never set on the ordinary dry-run no-op) — that read is wrapped in
+        try/except and, on error, this creates anyway, since a missing task
+        is worse than an occasional duplicate.
+
+        Luka, 2026-10-24: "there can never be more than 1" open task per
+        person, for ANY reply-triggered task, on any lane — Tyler Olivieri
+        and Brittany Pokorzynski each replied twice before their first
+        reply's task was ever actioned, and each reply had made its OWN,
+        separate task. So a genuinely new reply (different content) that
+        finds an open task already there does not stack a second: it
+        consolidates — creates ONE new task whose content folds the old
+        task's own context into the new reply (`consolidated_content`,
+        reading as one coherent picture of where the lead stands, never a
+        disconnected "Previously:" fragment), then deletes the old one.
+        Consolidating against more than one open row (should that somehow
+        happen — a race, a pre-fix straggler) picks the NEWEST by
+        `created_at`. Create first, delete second, same discipline as
+        `attio.py`'s own task-edit comment and `call_prep.py`'s identical
+        sequence: a failed delete just leaves a harmless duplicate, while a
+        failed create after a premature delete would leave the person with
+        no task at all. `self.last_task_consolidated` is set to the deleted
+        task's id on that path, None otherwise.
         """
         self.last_task_skip = None
+        self.last_task_consolidated = None
         if self.attio.dry_run:
             self.attio.writes_skipped += 1
             return None
+        open_rows: list[dict] = []
         try:
             existing = self.attio._request(
                 "GET",
@@ -370,17 +452,35 @@ class EventSink:
                 data = row.get("data", row)
                 if data.get("is_completed"):
                     continue
-                if data.get("content") == content:
+                # Attio's GET /tasks answers `content_plaintext`, never the
+                # `content` the POST body takes (confirmed live, 2026-10-24,
+                # debugging call_prep.py's own copy of this exact mistake).
+                # Reading `content` here always read None, so this never
+                # matched anything — every retry since fast reply went live
+                # (2026-10-08) could have been silently making a duplicate
+                # task instead of being caught as one.
+                if data.get("content_plaintext") == content:
                     self.last_task_skip = "duplicate"
                     return None
+                open_rows.append(data)
         except Exception:
             pass  # a missing task is worse than a duplicate — create anyway
+
+        old_task: dict | None = None
+        if open_rows:
+            open_rows.sort(key=lambda d: d.get("created_at") or "", reverse=True)
+            old_task = open_rows[0]
+
+        final_content = content
+        if old_task is not None:
+            old_content = old_task.get("content_plaintext") or old_task.get("content") or ""
+            final_content = consolidated_content(content, old_content)[:MAX_TASK_CONTENT_CHARS]
 
         deadline = (datetime.now(timezone.utc) + timedelta(days=deadline_days)) \
             .strftime("%Y-%m-%dT%H:%M:%SZ")
         body = {
             "data": {
-                "content": content,
+                "content": final_content,
                 "format": "plaintext",
                 "deadline_at": deadline,
                 "is_completed": False,
@@ -392,8 +492,21 @@ class EventSink:
         data = (created or {}).get("data") or {}
         task_id = data.get("id")
         if isinstance(task_id, dict):
-            return task_id.get("task_id")
-        return task_id or None
+            task_id = task_id.get("task_id")
+        new_id = task_id or None
+
+        if old_task is not None and new_id:
+            old_id = old_task.get("id")
+            if isinstance(old_id, dict):
+                old_id = old_id.get("task_id")
+            if old_id:
+                try:
+                    self.attio._request("DELETE", f"/tasks/{old_id}")
+                    self.last_task_consolidated = old_id
+                except Exception:
+                    pass  # a failed delete just leaves a harmless duplicate
+
+        return new_id
 
 
 def _assignees() -> list[dict]:
@@ -961,6 +1074,7 @@ def _engage(sink: EventSink, person: dict, company_id: str | None,
     task_id = sink.create_task(pid, content)
     result["task_id"] = task_id
     result["task_skipped_duplicate"] = task_id is None and sink.last_task_skip == "duplicate"
+    result["task_consolidated_from"] = sink.last_task_consolidated
 
     if not notify:
         result["slack_sent"] = None
@@ -2441,21 +2555,23 @@ def webhook_auth_flag(source: str, headers: dict) -> str | None:
 class _FakeEventsAttio:
     """No network, duck-typed like Attio. `merge`/`create` mirror the real
     dry-run guard so a fixture can genuinely exercise "dry run never
-    writes"; `_request` serves canned `/tasks` GET/POST responses and
+    writes"; `_request` serves canned `/tasks` GET/POST/DELETE responses and
     records every call for assertions."""
 
     def __init__(self, *, dry_run=True, people=None, enrollments_by_person=None,
                 existing_tasks=None, get_tasks_error=False, companies=None,
-                by_ids_fail_ids=frozenset()):
+                by_ids_fail_ids=frozenset(), delete_task_error=False):
         self.dry_run = dry_run
         self.writes_skipped = 0
         self.merged: list = []
         self.created: list = []
         self.requests: list = []
+        self.deleted_task_ids: list = []
         self._people = list(people or [])
         self._enrollments_by_person = enrollments_by_person or {}
         self._existing_tasks = existing_tasks or {}
         self._get_tasks_error = get_tasks_error
+        self._delete_task_error = delete_task_error
         # {company_id: company record} — read by EventSink.company_sweep_state
         # (review fix, 2026-09-15: the Blocked-overwrite guard). Absent by
         # default so every pre-existing fixture that never populates this
@@ -2528,6 +2644,11 @@ class _FakeEventsAttio:
             rid = f"fx-task-{self._next_id}"
             self._next_id += 1
             return {"data": {"id": {"task_id": rid}}}
+        if method == "DELETE" and path.startswith("/tasks/"):
+            if self._delete_task_error:
+                raise RuntimeError("fixture: DELETE /tasks -> 500")
+            self.deleted_task_ids.append(path.split("/tasks/", 1)[1])
+            return {}
         raise AssertionError(f"selftest fixture got an unexpected request: {method} {path}")
 
 
@@ -2787,7 +2908,7 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
            fake_new.requests[-1][2]["data"]["assignees"] == [], failures)
 
     fake_dup = _FakeEventsAttio(dry_run=False, existing_tasks={
-        "p1": [{"content": "hello task", "is_completed": False}]})
+        "p1": [{"content_plaintext": "hello task", "is_completed": False}]})
     sink_dup = EventSink(fake_dup)
     tid2 = sink_dup.create_task("p1", "hello task")
     _check("an existing open task with the same content is a skip, flagged as duplicate",
@@ -2796,7 +2917,7 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
            not any(m == "POST" and p == "/tasks" for m, p, b in fake_dup.requests), failures)
 
     fake_completed = _FakeEventsAttio(dry_run=False, existing_tasks={
-        "p1": [{"content": "hello task", "is_completed": True}]})
+        "p1": [{"content_plaintext": "hello task", "is_completed": True}]})
     sink_completed = EventSink(fake_completed)
     tid3 = sink_completed.create_task("p1", "hello task")
     _check("a COMPLETED task with the same content does not block a new one",
@@ -2814,6 +2935,168 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     _check("dry run: no GET/POST at all, writes_skipped counted, not a 'duplicate' skip",
            tid5 is None and fake_dryrun_task.requests == []
            and fake_dryrun_task.writes_skipped == 1 and sink_dt.last_task_skip is None, failures)
+
+    # ---- create_task: consolidation (Luka, 2026-10-24, "never more than 1") ----
+    print("create_task: consolidation")
+    fake_consolidate = _FakeEventsAttio(dry_run=False, existing_tasks={
+        "p1": [{"id": {"task_id": "old-task-1"}, "created_at": "2026-10-20T10:00:00Z",
+                "content_plaintext": 'reply_received: Tyler Olivieri — review and reply\n\n'
+                                      'They wrote: "thinking about it, give me a week"',
+                "is_completed": False}]})
+    sink_c = EventSink(fake_consolidate)
+    new_content = ('reply_received: Tyler Olivieri — review and reply\n\n'
+                   'They wrote: "ok I am ready, let\'s set up a call"')
+    tid_c = sink_c.create_task("p1", new_content)
+    _check("a genuinely new reply with a different open task consolidates (a real new task, not a skip)",
+           tid_c is not None and tid_c != "old-task-1", failures)
+    _check("the old task is deleted once the new one exists",
+           fake_consolidate.deleted_task_ids == ["old-task-1"], failures)
+    _check("last_task_consolidated records the deleted task's id",
+           sink_c.last_task_consolidated == "old-task-1", failures)
+    methods_order = [m for m, _, _ in fake_consolidate.requests]
+    _check("create happens before delete (GET, then POST, then DELETE — never the other order)",
+           methods_order == ["GET", "POST", "DELETE"], failures)
+    post_body = next(b for m, p, b in fake_consolidate.requests if m == "POST" and p == "/tasks")
+    final_text = post_body["data"]["content"]
+    _check("the new reply stays the headline, first",
+           final_text.startswith(new_content), failures)
+    _check("the old reply's own words fold in as a connecting reference, never a bare 'Previously:'",
+           'Earlier they also said: "thinking about it, give me a week"' in final_text
+           and "Previously:" not in final_text, failures)
+
+    fake_multi_open = _FakeEventsAttio(dry_run=False, existing_tasks={
+        "p1": [
+            {"id": {"task_id": "old-older"}, "created_at": "2026-10-18T09:00:00Z",
+             "content_plaintext": 'reply_received: X — review and reply\n\nThey wrote: "older one"',
+             "is_completed": False},
+            {"id": {"task_id": "old-newer"}, "created_at": "2026-10-22T09:00:00Z",
+             "content_plaintext": 'reply_received: X — review and reply\n\nThey wrote: "newer one"',
+             "is_completed": False},
+        ]})
+    sink_multi = EventSink(fake_multi_open)
+    sink_multi.create_task("p1", 'reply_received: X — review and reply\n\nThey wrote: "today"')
+    _check("more than one open task (a race, a straggler): consolidates against the NEWEST by created_at",
+           sink_multi.last_task_consolidated == "old-newer", failures)
+
+    # The exact-duplicate path (above, `fake_dup`) never reaches any of this —
+    # same content on an open task is still a plain skip, no POST, no DELETE.
+    _check("the exact-duplicate skip still makes no DELETE call either",
+           not any(m == "DELETE" for m, _, _ in fake_dup.requests), failures)
+
+    # ---- create_task + call_prep.py: the two consolidation passes compose ----
+    # A concrete walk-through of the scenario the brief calls out: one old
+    # open task (plain, no call-prep) from reply #1, reply #2 comes in and is
+    # ALSO sales-lane yes/later/question — `_engage`'s own consolidation runs,
+    # then call_prep.py's runs right after, exactly as they do moments apart
+    # on a live webhook + reply-agent turn.
+    print("create_task + call_prep.py: composed consolidation")
+    from . import call_prep as call_prep_mod
+
+    class _FakeComboAttio:
+        """Both shapes ONE real Attio object answers in production —
+        `_request` (EventSink.create_task's own path) and the
+        `tasks_for`/`create_task`/`delete_task` wrappers (call_prep.py's
+        path) — over ONE shared in-memory task store, so this test can run
+        both consolidation passes back to back and see the same state a
+        live reply chain actually produces."""
+
+        def __init__(self) -> None:
+            self.dry_run = False
+            self.writes_skipped = 0
+            self._tasks: dict[str, list[dict]] = {}
+            self._next = 1
+
+        def _row(self, content: str, is_completed: bool, deadline_at=None) -> dict:
+            tid = f"combo-task-{self._next}"
+            self._next += 1
+            return {"id": {"task_id": tid}, "content_plaintext": content, "content": content,
+                   "is_completed": is_completed, "deadline_at": deadline_at,
+                   "created_at": f"2026-10-24T00:00:{self._next:02d}Z"}
+
+        def _drop(self, task_id: str) -> None:
+            for rows in self._tasks.values():
+                rows[:] = [r for r in rows if r["id"]["task_id"] != task_id]
+
+        def _request(self, method, path, body=None):
+            if method == "GET" and path.startswith("/tasks?"):
+                pid = path.split("linked_record_id=")[1].split("&")[0]
+                return {"data": list(self._tasks.get(pid, []))}
+            if method == "POST" and path == "/tasks":
+                data = body["data"]
+                row = self._row(data["content"], data["is_completed"], data.get("deadline_at"))
+                for link in data["linked_records"]:
+                    self._tasks.setdefault(link["target_record_id"], []).append(row)
+                return {"data": {"id": row["id"]}}
+            if method == "DELETE" and path.startswith("/tasks/"):
+                self._drop(path.split("/tasks/", 1)[1])
+                return {}
+            raise AssertionError(f"combo fixture: unexpected request {method} {path}")
+
+        def tasks_for(self, obj, record_id):
+            return list(self._tasks.get(record_id, []))
+
+        def create_task(self, content, *, linked_object, linked_record_id,
+                        deadline_at=None, is_completed=False, assignees=None):
+            row = self._row(content, is_completed, deadline_at)
+            self._tasks.setdefault(linked_record_id, []).append(row)
+            return row["id"]["task_id"]
+
+        def delete_task(self, task_id):
+            self._drop(task_id)
+            return True
+
+    combo = _FakeComboAttio()
+    sink_combo = EventSink(combo)
+    pid_combo = "person-combo"
+
+    # Reply #1, webhook time: `_engage`'s own content shape, no call-prep yet.
+    content_r1 = ('reply_received: Alex Combo — review and reply\n\n'
+                  'They wrote: "thinking about it, give me a week"')
+    sink_combo.create_task(pid_combo, content_r1)
+    _check("reply #1 creates the only open task",
+           len(combo.tasks_for("people", pid_combo)) == 1, failures)
+
+    out1 = call_prep_mod.append_call_prep(
+        attio=combo, person_id=pid_combo, person=None, intent="later", lane="sales", name="Alex Combo")
+    _check("call-prep #1 found and rewrote reply #1's task, not a second one",
+           out1["applied"] and out1["task_found"], failures)
+    _check("still exactly one open task after call-prep #1",
+           len(combo.tasks_for("people", pid_combo)) == 1, failures)
+
+    # Reply #2, webhook time, before reply #1's task is ever actioned — the
+    # exact Tyler Olivieri / Brittany Pokorzynski scenario — ALSO sales-lane
+    # yes/later/question.
+    content_r2 = ('reply_received: Alex Combo — review and reply\n\n'
+                  'They wrote: "ok I\'m ready, let\'s do a call"')
+    sink_combo.create_task(pid_combo, content_r2)
+    rows_after_engage2 = combo.tasks_for("people", pid_combo)
+    _check("reply #2 consolidates: still exactly one open task",
+           len(rows_after_engage2) == 1, failures)
+    engage2_content = rows_after_engage2[0]["content_plaintext"]
+    _check("reply #2's own words are the headline",
+           engage2_content.startswith(content_r2), failures)
+    _check("reply #1's words fold in as the earlier reference",
+           'Earlier they also said: "thinking about it, give me a week"' in engage2_content, failures)
+    _check("reply #1's call-prep block (stale phone/opener) was NOT carried forward",
+           call_prep_mod.MARKER not in engage2_content, failures)
+
+    out2 = call_prep_mod.append_call_prep(
+        attio=combo, person_id=pid_combo, person=None, intent="yes", lane="sales", name="Alex Combo")
+    _check("call-prep #2 applied against the just-consolidated task",
+           out2["applied"] and out2["task_found"], failures)
+
+    final_rows = combo.tasks_for("people", pid_combo)
+    _check("end state: exactly ONE open task after both engage passes and both call-prep passes",
+           len(final_rows) == 1, failures)
+    final_content = final_rows[0]["content_plaintext"]
+    _check("final task's headline is reply #2's content",
+           final_content.startswith(content_r2), failures)
+    _check("final task still carries the one-line reference to reply #1",
+           'Earlier they also said: "thinking about it, give me a week"' in final_content, failures)
+    _check("final task carries call-prep's fresh block (reply #2's own 'yes' opener)",
+           call_prep_mod.MARKER in final_content, failures)
+    _check("no stacked 'Earlier they also said' lines — one fold back only",
+           final_content.count("Earlier they also said") == 1, failures)
 
     # ---- _assignees ----
     print("_assignees")
@@ -2957,7 +3240,7 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
         people=[person_a, person_b, person_c],
         enrollments_by_person={"person-a": [enr_a], "person-b": [enr_b_nocompany], "person-c": []},
         existing_tasks={"person-c": [
-            {"content": "lead_meeting_booked: Cy Fox — review and reply", "is_completed": False}]},
+            {"content_plaintext": "lead_meeting_booked: Cy Fox — review and reply", "is_completed": False}]},
     )
     led = Ledger("ingest", vocabulary=EVENT_REASONS, flag_vocabulary=EVENT_FLAGS)
     follow_ups: list[dict] = []

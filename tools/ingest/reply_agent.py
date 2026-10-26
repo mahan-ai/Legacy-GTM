@@ -159,6 +159,27 @@ JEV_CATEGORY = {"interested": 1, "meeting_request": 2, "question": 5,
 LANES = ("sales", "podcast", "mentorship", "content")
 INTENTS = ("yes", "later", "question", "objection", "other")
 AUTO_INTENTS = frozenset({"yes", "later"})
+
+# Call-prep's phone-find kick-off (Luka, 2026-10-24): a callable
+# `(record_id, email, linkedin_url, full_name) -> None` the Lambda installs
+# at import time (reply_handler.py — same pattern as events.SLACK_NOTIFIER),
+# one async cross-Lambda invoke of gtm-ingest's existing phone-find job
+# (lambda_handler.run_phone_find_job) rather than a second copy of
+# phone_find.py's Apify/treg/Exa clients in this Lambda. None here (CLI,
+# tests, dev) means "no trigger installed": the call-prep block just says
+# the number is being looked up, nothing fires.
+PHONE_FIND_TRIGGER = None
+
+
+def trigger_phone_find(record_id: str, email: str | None, linkedin_url: str | None,
+                       full_name: str | None) -> bool:
+    if PHONE_FIND_TRIGGER is None:
+        return False
+    try:
+        PHONE_FIND_TRIGGER(record_id, email, linkedin_url, full_name)
+        return True
+    except Exception:
+        return False
 # Each lane's fixed next step: a call on its own Cal.com calendar
 # (`assets.json` -> `calendars`), and for sales also the tour video.
 SEND_ACTION_ID = "fastreply_send"
@@ -354,6 +375,9 @@ class Config:
     cal_api_key: str = ""
     # The named pointer ask (Luka, 2026-10-12, pointer.py): REPLY_POINTER=off disables.
     pointer: bool = True
+    # The call-prep block (Luka, 2026-10-24, call_prep.py). Same gate as
+    # lead_lists: needs a live Attio, never on with DEV_FIXTURES.
+    call_prep: bool = False
 
     @classmethod
     def from_env(cls, env: dict | None = None) -> "Config":
@@ -401,6 +425,9 @@ class Config:
             category_writes=str(env.get("SMARTLEAD_CATEGORY_WRITES", "off")).strip().lower() == "on",
             cal_api_key=env.get("CAL_API_KEY", ""),
             pointer=str(env.get("REPLY_POINTER", "on")).strip().lower() != "off",
+            call_prep=(str(env.get("CALL_PREP", "on")).strip().lower() != "off"
+                      and bool(env.get("ATTIO_API_KEY"))
+                      and str(env.get("DEV_FIXTURES", "")).strip() != "1"),
         )
 
 
@@ -2679,6 +2706,7 @@ class Agent:
         # The chase (2026-10-09): any human reply resets it to touch 0.
         self._chase_on_reply(ev, email, result)
         self._lead_lists_reply(ev, email, result)
+        self._call_prep(ev, email, result)
         self.log(kind="reply", lead=email, person=ev.get("person_id"),
                  campaign=ev.get("campaign_id"), positive=ev.get("is_positive"),
                  auto_reply=ev.get("is_auto_reply"),
@@ -3004,6 +3032,50 @@ class Agent:
         if intent:
             extra["intent"] = intent
         self._lead_lists(state, email, **extra)
+
+    # call-prep (Luka, 2026-10-24) -------------------------------------------
+
+    def _call_prep(self, ev: dict, email: str, result: dict) -> None:
+        """A sales-lane reply whose final intent is yes / later / question
+        (`lead_lists.intent_for`, the same read `interested_leads` uses)
+        gets a call-prep block appended to the Attio task `_engage` already
+        made at webhook time (events.py) — never a second task (call_prep.py
+        finds and replaces it; Attio's task API has no content-update route).
+        Never raises, never blocks a reply or a Send."""
+        if not self.config.call_prep or not email or ev.get("is_auto_reply") or is_empty_reply(ev):
+            return
+        person_id = ev.get("person_id")
+        if not person_id:
+            return
+        from . import lead_lists
+        intent = lead_lists.intent_for(result, ev)
+        if intent not in ("yes", "later", "question"):
+            return
+        try:
+            state = self.store.get(self.thread_key(email))
+        except Exception:
+            state = None
+        lane = self._row.get("lane") or lane_of((state or {}).get("campaign_name")) \
+            or lane_of(ev.get("campaign_name"))
+        if lane != "sales":
+            return
+        from . import call_prep as call_prep_mod
+        from .attio import Attio
+        attio = getattr(self, "call_prep_attio", None) or Attio(dry_run=False)
+        try:
+            person = attio.by_ids("people", [person_id]).get(person_id)
+        except Exception:
+            person = None
+        linkedin_url = Attio.value(person, "linkedin") if person else None
+        name = ev.get("lead_name")
+        kick = lambda: trigger_phone_find(person_id, email, linkedin_url, name)  # noqa: E731
+        try:
+            out = call_prep_mod.append_call_prep(
+                attio=attio, person_id=person_id, person=person, intent=intent,
+                lane=lane, name=name, kick_off_phone_find=kick)
+        except Exception as e:
+            out = {"applied": False, "reason": f"unexpected {type(e).__name__}"}
+        self.log(kind="call_prep", lead=email, person=person_id, intent=intent, **out)
 
     # objections (Luka, 2026-10-08) ----------------------------------------
 
@@ -13890,6 +13962,148 @@ def _lead_lists_selftest() -> list[str]:
     return failures
 
 
+def _call_prep_selftest() -> list[str]:
+    """The call-prep block (call_prep.py, 2026-10-24): a sales-lane yes /
+    later / question reply appends to the task `_engage` already made,
+    never a second task; every other lane or intent is a no-op."""
+    import contextlib
+    import io
+
+    from . import call_prep
+
+    failures: list[str] = []
+    now = datetime(2026, 10, 8, 7, 40, 0, tzinfo=timezone.utc)
+    reply_at = now - timedelta(seconds=40)
+    words = "Yes, I'm interested, let's talk."
+    logs: list[str] = []
+
+    class _FakeCallPrepAttio:
+        def __init__(self, people: dict | None = None, tasks: dict | None = None) -> None:
+            self.people = people or {}
+            self.tasks = tasks or {}
+            self.dry_run = False
+            self.created: list[dict] = []
+            self.deleted: list[str] = []
+            self._next = 1
+
+        def by_ids(self, obj, ids):
+            return {i: self.people[i] for i in ids if i in self.people}
+
+        def tasks_for(self, obj, record_id):
+            return list(self.tasks.get(record_id, []))
+
+        def create_task(self, content, *, linked_object, linked_record_id,
+                        deadline_at=None, is_completed=False, assignees=None):
+            tid = f"task-{self._next}"
+            self._next += 1
+            self.created.append({"content": content, "linked_record_id": linked_record_id})
+            self.tasks.setdefault(linked_record_id, []).append(
+                {"id": {"task_id": tid}, "content": content, "is_completed": is_completed})
+            return tid
+
+        def delete_task(self, task_id):
+            self.deleted.append(task_id)
+            return True
+
+    def make(**cfg) -> tuple:
+        cfg_obj = Config(bucket="b", prefix="dev/", channel="C-TEST", slack_token="xoxb-cp",
+                         smartlead_key="sl-cp", openrouter_key="or-cp", autosend=True,
+                         send_delay_seconds=180, max_auto_sends=2, assets={}, dev_fixtures=True,
+                         context_dir=context_dir(), reply_cc="luka-cc@naironai.com", call_prep=True, **cfg)
+        fakes, store = _Fakes(), MemoryStore()
+        agent = Agent(cfg_obj, store, opener=fakes.opener, now=lambda: now, sleep=lambda s: None,
+                      log=logs.append)
+        attio = _FakeCallPrepAttio(people={"p-1": {"id": {"record_id": "p-1"}, "values": {
+            "phone_numbers": [{"normalized_phone_number": "+15551234567"}]}}})
+        agent.call_prep_attio = attio
+        return agent, fakes, store, attio
+
+    def event(mid: str, text: str = words, campaign_id: str = "4102459", person_id: str = "p-1") -> dict:
+        return {"lead_email": "pat@slowlisting.com", "lead_name": "Pat Testcase", "person_id": person_id,
+                "campaign_id": campaign_id, "company_name": "Slow Listing LLC", "reply_text": text,
+                "reply_raw": f"<p>{text}</p>", "reply_time": _iso(reply_at),
+                "reply_class": {"type": "interested", "confidence": 0.9},
+                "smartlead": {"stats_id": "st-1", "message_id": mid, "lead_id": "4713616230",
+                              "app_url": "https://app.smartlead.ai/app/master-inbox?x=1"},
+                "is_positive": True, "is_auto_reply": False, "needs_reply": True}
+
+    def history(mid: str, text: str = words) -> list[dict]:
+        return [{"type": "SENT", "time": "2026-10-08T07:33:36.027Z", "stats_id": "st-1",
+                 "message_id": "<s1@naironscale.com>", "subject": "quick one about the listing",
+                 "email_body": "<p>Hi Pat...</p>"},
+                {"type": "REPLY", "time": _iso(reply_at), "stats_id": "st-1", "message_id": mid,
+                 "subject": "Re: quick one about the listing", "email_body": f"<div>{text}</div>"}]
+
+    yes_out = {"intent": "yes", "auto_send_ok": True, "reason": "clear yes",
+              "reply_text": "Great, let's set it up.", "follow_up_date": None,
+              "offer_times": False, "booking": {"kind": "none"}}
+    question_out = {**yes_out, "intent": "question", "auto_send_ok": False,
+                    "reason": "asks about pricing", "reply_text": "Good question, let me check."}
+    other_out = {**yes_out, "intent": "other", "auto_send_ok": False,
+                "reason": "just acknowledging", "reply_text": "Sounds good."}
+
+    global PHONE_FIND_TRIGGER
+    prior_trigger = PHONE_FIND_TRIGGER
+    kicked: list = []
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        a1, f1, s1, at1 = make()
+        f1.history = history("<cp1@x>")
+        f1.model_outputs = [yes_out]
+        a1.handle_reply(event("<cp1@x>"))
+
+        # podcast lane: gated off, never a task write
+        a2, f2, s2, at2 = make()
+        f2.history = history("<cp2@x>")
+        f2.model_outputs = [{**yes_out, "intent": "later"}]
+        a2.handle_reply(event("<cp2@x>", campaign_id="4102456"))
+
+        # intent "other" on a sales lane: not gated-in, no write
+        a3, f3, s3, at3 = make()
+        f3.history = history("<cp3@x>", "ok thanks")
+        f3.model_outputs = [other_out]
+        a3.handle_reply(event("<cp3@x>", text="ok thanks"))
+
+        # a pre-existing _engage task: appended (one new combined task,
+        # the old one deleted), never a second live task
+        a4, f4, s4, at4 = make()
+        at4.tasks["p-1"] = [{"id": {"task_id": "task-engage-1"},
+                            "content": "reply_received: Pat Testcase — review and reply",
+                            "is_completed": False, "deadline_at": "2026-10-09T00:00:00Z"}]
+        f4.history = history("<cp4@x>")
+        f4.model_outputs = [question_out]
+        a4.handle_reply(event("<cp4@x>"))
+
+        # no phone on file: the block says so, and the trigger fires once
+        a5, f5, s5, at5 = make()
+        a5.call_prep_attio.people["p-1"] = {"id": {"record_id": "p-1"}, "values": {}}
+        PHONE_FIND_TRIGGER = lambda rid, email, li, name: kicked.append((rid, email, li, name))  # noqa: E731
+        f5.history = history("<cp5@x>")
+        f5.model_outputs = [yes_out]
+        a5.handle_reply(event("<cp5@x>"))
+    PHONE_FIND_TRIGGER = prior_trigger
+
+    print("call-prep block (call_prep.py, 2026-10-24)")
+    _check("a sales yes, no prior task: one combined task created, nothing to delete, phone on file used",
+           len(at1.created) == 1 and not at1.deleted
+           and call_prep.MARKER in at1.created[0]["content"]
+           and "+15551234567" in at1.created[0]["content"], failures)
+    _check("podcast lane: gated off, no task write at all", at2.created == [] and at2.deleted == [],
+           failures)
+    _check("intent 'other': gated off (not yes/later/question)", at3.created == [] and at3.deleted == [],
+           failures)
+    _check("an existing _engage task: one combined task created AND the old one deleted, never two live",
+           len(at4.created) == 1 and at4.deleted == ["task-engage-1"]
+           and at4.created[0]["content"].startswith("reply_received: Pat Testcase"), failures)
+    _check("no phone on file: the block says so, and the phone-find trigger fired once",
+           at5.created and "check back shortly" in at5.created[0]["content"]
+           and kicked == [("p-1", "pat@slowlisting.com", None, "Pat Testcase")], failures)
+    _check("every call-prep log line is one fastreply JSON line",
+           all(not line.startswith("fastreply call_prep") or line.startswith("fastreply {")
+               for line in logs), failures)
+    return failures
+
+
 def chase_selftest() -> list[str]:
     """The chase on the agent (chase.py holds the pure checks): drafts only,
     the live checks before a draft, the reply and Send hooks, the dry run."""
@@ -14760,7 +14974,7 @@ def main(argv: list[str] | None = None) -> int:
     ch.add_argument("--as-of", help="YYYY-MM-DD: plan as of that day (dry only)")
     args = parser.parse_args(argv)
     if args.selftest:
-        return 0 if not (selftest() + _lead_lists_selftest()) else 1
+        return 0 if not (selftest() + _lead_lists_selftest() + _call_prep_selftest()) else 1
     if args.cmd == "chase":
         return cmd_chase(args)
     if args.cmd == "objection-stats":

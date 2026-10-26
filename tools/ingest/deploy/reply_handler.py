@@ -42,6 +42,7 @@ from __future__ import annotations
 
 import json
 import os
+import uuid
 
 import boto3
 from botocore.exceptions import ClientError
@@ -57,6 +58,31 @@ except ImportError:
 
 BUCKET = os.environ.get("INGEST_BUCKET", "")
 s3 = boto3.client("s3")
+lam = boto3.client("lambda")
+
+# Call-prep's phone-find kick-off (Luka, 2026-10-24): one async invoke of
+# gtm-ingest's EXISTING phone-find job (lambda_handler.run_phone_find_job,
+# the same shape the mobile-number button's /phone/find route already
+# builds) rather than a second copy of phone_find.py's Apify/treg/Exa
+# clients in this Lambda's own code path — this Lambda's zip already ships
+# `finder`/`research` beside `ingest` (same zip as gtm-ingest), but running
+# the waterfall in-process here would add the vendor calls' own latency
+# (worst case: two Apify runs plus two treg calls, each with its own
+# timeout) to a turn that has already posted its Slack thread and Attio
+# task; invoking gtm-ingest async keeps that entirely off this turn's
+# clock. Needs `lambda:InvokeFunction` on gtm-ingest's ARN, granted to
+# `gtm-reply-agent-role` in deploy.sh.
+PHONE_FIND_FUNCTION = os.environ.get("PHONE_FIND_FUNCTION", "gtm-ingest")
+
+
+def _trigger_phone_find(record_id, email, linkedin_url, full_name) -> None:
+    lam.invoke(FunctionName=PHONE_FIND_FUNCTION, InvocationType="Event", Payload=json.dumps({
+        "job": uuid.uuid4().hex[:12], "kind": "phone_find", "record_id": record_id,
+        "email": email, "linkedin_url": linkedin_url, "full_name": full_name,
+    }).encode())
+
+
+reply_agent.PHONE_FIND_TRIGGER = _trigger_phone_find
 
 
 class S3Store(reply_agent.ConditionalStore):
