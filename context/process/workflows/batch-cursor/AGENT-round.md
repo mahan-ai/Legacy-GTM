@@ -1,4 +1,6 @@
 > **HOLD (Luka, 2026-10-25): do not run any rounds until the sales relaunch.** Sales email is being redesigned (`context/process/decisions.md`, 2026-10-25). A round now would park sales picks and mark their firms used for good. Lift this only when Luka says sales is relaunched.
+>
+> Exception: a test round Luka launches himself ("Luka launches round <label>"), quoted in the chat that runs it.
 
 # Cursor round agent: one round of 4 batches (EXPERIMENTAL)
 
