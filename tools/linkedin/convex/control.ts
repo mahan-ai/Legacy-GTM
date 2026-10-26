@@ -102,6 +102,7 @@ import { getAccount, loadConfigFromEnv } from "./unipile";
 import { validateSeat, RAMP_CAPS } from "./pacing";
 import { bodyHash, preflightNote, seatDescriptorFromDoc, TERMINAL_STATES } from "./sequence";
 import { SEAT_STOPS } from "./reasons";
+import { CLOSED_NOT_SENT_DISPOSITIONS } from "./errors";
 import type { SeatStop } from "./reasons";
 import {
   PROXY_COUNTRY,
@@ -2565,6 +2566,33 @@ export const resolveEnrollment = internalMutation({
     // test in control.test.ts checks the raw text of this function for the
     // one string that would prove otherwise).
     return { resolved: true, refused: null, state: args.terminal, laneTouched: false as const };
+  },
+});
+
+/**
+ * 2026-10-23: one-off repair for outbox rows the old `send.record` parked at
+ * `needs_human` although the send certainly never went out and the
+ * enrollment was already closed — the same rule `record` now applies when
+ * it writes the row (`CLOSED_NOT_SENT_DISPOSITIONS`). Such a row moves to
+ * `failed`, which stops its every-30-minutes `row_needs_human` alert.
+ * Dry run unless `apply: true`. Touches the outbox only, never the lane.
+ */
+export const closeNotSentOutbox = internalMutation({
+  args: { by: v.string(), apply: v.optional(v.boolean()) },
+  returns: v.object({ applied: v.boolean(), rowIds: v.array(v.id("outbox")) }),
+  handler: async (ctx, args) => {
+    requireNamedHuman(args.by, "closeNotSentOutbox");
+    const rows = await ctx.db
+      .query("outbox")
+      .withIndex("by_state_and_sendingAt", (q) => q.eq("state", "needs_human"))
+      .take(200);
+    const closable = rows.filter(
+      (r) => r.delivered === "no" && r.disposition !== undefined && CLOSED_NOT_SENT_DISPOSITIONS.has(r.disposition),
+    );
+    if (args.apply === true) {
+      for (const r of closable) await ctx.db.patch("outbox", r._id, { state: "failed" });
+    }
+    return { applied: args.apply === true, rowIds: closable.map((r) => r._id) };
   },
 });
 

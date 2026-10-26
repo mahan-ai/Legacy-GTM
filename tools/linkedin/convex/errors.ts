@@ -1676,3 +1676,9 @@ export function escalateProviderRateLimit(
   }
   return c;
 }
+
+// Failure dispositions that close the step on a certainly-not-delivered
+// send: the outbox row ends `failed`, not `needs_human` (2026-10-23).
+// halt_seat/halt_campaign/defer stay `needs_human`: the row still blocks
+// something a person has to look at.
+export const CLOSED_NOT_SENT_DISPOSITIONS: ReadonlySet<string> = new Set(["terminate", "terminate_step", "transition"]);

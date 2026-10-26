@@ -781,7 +781,9 @@ const SEAT_ALERT_TO_KIND: Partial<Record<string, AlertKind>> = {
   "alert:pending_invites_250": "pending_invites_high",
   "alert:seat_locked": "seat_locked",
 };
-const ONCE_A_DAY_KINDS: ReadonlySet<string> = new Set<string>([...Object.values(SEAT_ALERT_TO_KIND), "poll_failing"] as string[]);
+// row_needs_human joined 2026-10-23: two closed invites re-posted every
+// 30-minute pass for a day (~90 lines in #alerts) before anyone acted.
+const ONCE_A_DAY_KINDS: ReadonlySet<string> = new Set<string>([...Object.values(SEAT_ALERT_TO_KIND), "poll_failing", "row_needs_human"] as string[]);
 
 /** PURE. Evaluates the five standing conditions from already-fetched facts
  * — no ctx, no clock, no fetch (unit instruction F). */

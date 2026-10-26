@@ -72,7 +72,7 @@ import {
   type EnrollmentState,
   verifyOutcome,
 } from "./sequence";
-import { type Disposition, type UnipileErrorCode } from "./errors";
+import { CLOSED_NOT_SENT_DISPOSITIONS, type Disposition, type UnipileErrorCode } from "./errors";
 import {
   getProfile,
   isNonClassicProviderId,
@@ -1084,6 +1084,12 @@ export const record = internalMutation({
           noRetry: outbox.noRetry,
         });
       } else {
+        // 2026-10-23: a certainly-not-delivered failure whose enrollment the
+        // transition table already closes (cannot_invite_attendee ->
+        // unreachable, already_connected -> connected) ends `failed`, the
+        // schema's own "definitely not sent" state. It used to land
+        // `needs_human` like everything else, so the standing-alert sweep
+        // re-posted it to #alerts every 30 minutes with nothing to do.
         const outboxState =
           args.outcome === "sent"
             ? "sent"
@@ -1091,8 +1097,8 @@ export const record = internalMutation({
               ? "needs_human"
               : args.disposition === "retry_once"
                 ? "released"
-                : args.disposition === "halt_seat" || args.disposition === "halt_campaign"
-                  ? "needs_human"
+                : args.delivered === "no" && args.disposition !== undefined && CLOSED_NOT_SENT_DISPOSITIONS.has(args.disposition)
+                  ? "failed"
                   : "needs_human";
         await ctx.db.patch("outbox", outbox._id, {
           state: outboxState,

@@ -738,3 +738,41 @@ describe("(c) review 2026-10-09", () => {
     assertLedgerLawful(await t.run((ctx) => ctx.db.query("runs").collect()));
   }, 20_000);
 });
+
+// ===========================================================================
+// (d) 2026-10-23: a certainly-not-sent, closed failure ends the outbox row
+//     `failed`, not `needs_human` (two cannot_invite_attendee invites posted
+//     row_needs_human to #alerts every 30 minutes for a day).
+// ===========================================================================
+
+describe("(d) record() closes a certainly-not-sent failure as failed", () => {
+  test("cannot_invite_attendee: outbox failed, enrollment unreachable", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seed(t, { enrollment: { providerId: CLASSIC_ID } });
+    const r = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite" });
+
+    await t.mutation(RECORD_REF, {
+      eventId: r.eventId, attemptId: r.attemptId, fence: r.fence, outcome: "failed",
+      errorType: "invalid_target", reason: "sequence:unreachable", disposition: "terminate", delivered: "no",
+    });
+
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").collect());
+    expect(outbox.map((o) => o.state)).toEqual(["failed"]);
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.state).toBe("unreachable");
+  });
+
+  test("a halt_seat failure still parks the outbox row at needs_human", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seed(t, { enrollment: { providerId: CLASSIC_ID } });
+    const r = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite" });
+
+    await t.mutation(RECORD_REF, {
+      eventId: r.eventId, attemptId: r.attemptId, fence: r.fence, outcome: "failed",
+      errorType: "checkpoint", reason: "send:checkpoint", disposition: "halt_seat", delivered: "no",
+    });
+
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").collect());
+    expect(outbox.map((o) => o.state)).toEqual(["needs_human"]);
+  });
+});
