@@ -924,3 +924,33 @@ Context: `context/research/linkedin-bug-hunt-2026-10-19.md`. Asked with the ques
   - Always waits for Luka: activating the new Smartlead campaigns, lifting the batch HOLD, any dispatch to real prospects, anything that unsubscribes or edits a live campaign.
   - Up to 6 parallel workers, each in its own worktree. /goal budget: 80 turns.
 - Build-loop truth (Luka, 2026-10-25): a box flips only on test suites passing (pytest per tool, exit 0 shown), a fresh verifier agent re-running the check, and end-to-end evidence from real systems (Smartlead message history, the Attio record, the Slack thread, the S3 object). Copy quality of the rendered emails is parked as needs-eyes (Luka judges). A BLOCKED report contains what was tried and why each failed, the best theory, and the one thing needed; no Slack ping.
+- (Luka, 2026-10-26)
+  - Round cursor-oct23a (123 drafts waiting since 10-24, with old listing-fact sales drafts) is retired whole. Nothing from it sends, and its firms become re-pickable.
+  - The prod code that runs but is in no commit (10-24 call-prep, phone-find and related edits) gets committed as-is, as its own commit, before the loop deploys anything, so it keeps running.
+  - Luka adds TREG_TOKEN and TREG_ORG to the Cursor agent's Secrets for the H2 check in Grok rounds.
+  - The e2e tests may create permanent test people in prod Attio under the company "Nairon E2E Canary", using our own inboxes, and remove them from lists after each test.
+- (Luka, 2026-10-26) Test runs: dev with 1 batch (nothing sent), then prod on Claude Code with about 10 accounts, then prod on Grok with about 10 accounts. Full lanes each time; the sales emails wait for Luka's verdict. The loop may set a small day total (P) on the planner sheet just for the test days, and Luka sets the real totals for go-live. Inbox placement uses the free seed check only.
+- (Luka, 2026-10-26) The call offer after a magnet yes uses times on or after the magnet's delivery date. That timing rule, like all magnet reply behaviour, lives in the sheet (each magnet's Reply context) and is never hard-coded. Dispatch: "all dispatch is done by approving. same as it is now". A round dispatches all its lanes together after Luka approves; there is no separate later pass for sales.
+- (Luka, 2026-10-26) The loop may deploy both Lambdas (gtm-ingest and gtm-reply-agent ship from one zip) from a clean main commit after dev passes, with rollback zips saved first. Email 1 frame: "Hi {{first_name}}," / hook line + magnet line in one paragraph / "Best," / "Luka", with no opt-out line.
+- (Luka, 2026-10-26)
+  - The 4 old sales campaigns (4086413, 4091651, 4091654, 4091659) are PAUSED, verified (report tools/ingest/runs/2026-10-26-pause-old-sales-campaigns.json). Smartlead docs do not say whether replies to a paused campaign still fire the reply webhook. The loop must test this in dev early; if replies are lost, resume those campaigns (their leads stay paused) and fence pushes in code instead.
+  - Dev testing of sales uses NEW dev campaigns. The new prod campaigns are activated for real users.
+  - Claude creates the test rows in the sheet, flips them Live and runs the export during the build, without stopping for Luka.
+  - Test content: 2 hooks and 2 magnets.
+- (Luka, 2026-10-26)
+  - The loop may activate the 4 new prod sales campaigns itself; they stay empty until Luka approves a round's dispatch.
+  - The HOLD stays a banner only, not enforced in code.
+  - The uncommitted 10-23 LinkedIn engine fixes (Convex alerts/control/errors/send and tests, known-fixes.md) get committed as-is, in their own commit, with no Convex deploy.
+  - No extra Slack lines, not even in-thread: magnet dates ride inside existing messages (the scheduled-send notice and the day-3 draft card).
+  - Scrapping a round: Luka says "scrap round <L>"; the agent archives its batches and rejects its drafts in the same turn (PRD default Q1); nothing else.
+  - assets.json stays as is for the other lanes; magnet-lane replies take links from the sheet's Follow-up assets (PRD default Q9).
+- Slack alerts (Luka, 2026-10-26): the reply alert (the lead thread's parent card, tools/ingest/reply_agent.py parent_blocks :963 via events.slack_alert_blocks) gets a "Hook" section and a "Magnet" section naming the hook and magnet the lead got, using the sheet names (e.g. "Hook: H1 · Slow listing", "Magnet: 24 · Get your listings leased quicker"), resolved from the lead's stored hook_id/magnet_id and the exported config, so it is visible at a glance what is working. This is a change to an existing message, not a new one. Leads without a hook_id/magnet_id (old sales, podcast, advice, content) show the card as today.
+- (Luka, 2026-10-26)
+  - After phase 1 goes live, the HOLD stays until phase 2 content is final. Only the roughly 10-account test rounds run on test content.
+  - If Luka changes a magnet line in an Attio draft, he tells Claude, and the agent updates that lead's stored snapshot (magnet_id and related send_vars) so the reply agent uses the right Reply context. No automatic detection. A simple command must exist for this update.
+  - The finder's existing OpenRouter calls (persona, ICP, rank) stay as they are. No new API usage anywhere without Luka's approval.
+  - Read-back runs right after each push, comparing Smartlead to the approved Attio text. A mismatch pauses that lead before its send; the small send window is accepted.
+- (Luka, 2026-10-26)
+  - Test combinations: "test some other, more compatible combinations". Read as: across the stages the loop rotates several different TEST hook x magnet combinations, each chosen so the hook and magnet naturally fit, with all 4 levels covered. Together they exercise the listing signal, the hiring signal, a no-signal direct hook and a who-I-am hook, plus a no-work magnet and a work-promising magnet. No more than 2 test hooks and 2 test magnets are Live at any one time. They are dedicated TEST rows (H90+, 90+); Luka's rows are never edited.
+  - The dev test batch is 10 accounts, plus the pair exerciser so every Live pair runs at least once.
+  - Subject lines never use the listing name (rule 11).

@@ -1,0 +1,26 @@
+[
+ {
+  "key": "two-pass-sales-invisible-to-daily-total",
+  "severity": "major",
+  "gap": "E (executed) is the count of enrollments with enrolled_date == day, and dispatch stamps enrolled_date at push. The allocator trims each batch to Email remaining = P - E. Under two-pass dispatch, sales picks wait (days, per the ruling) with no enrollment. Any round planned while they wait sees the full Email remaining again and allocates another sales share. On the pass-2 day E jumps for that day instead. batch_log verify still passes (both sides count by enrolled_date), so nothing flags the over-allocation.",
+  "evidence": "context/process/workflows/batch/writeback.py:9-13 ('Truth is Attio campaign_enrollments with enrolled_date == day'); tools/ingest/dispatch.py:2639 'enrolled_date': date.today(); tools/planner/models.py DailyTotal.remaining = planned - executed; PRD F23 pass 2 'even days later'",
+  "fix": "Pick one and write it in the PRD. (a) A round with a pass 2 still pending counts as open under the 'one round at a time' rule: pick.py refuses a new round while a non-archived batch has per-lead picks with no -dispatch-sales report. Or (b) the planner subtracts those pending per-lead picks from Email remaining for their plan day. Volumes and capacity are Luka's call.",
+  "needs_luka": true
+ },
+ {
+  "key": "active-window-rule-vs-single-dispatch",
+  "severity": "major",
+  "gap": "F15.11's send-window refusal and same-turn READBACK were designed for a sales-only pass 2 into an ACTIVE campaign. With one dispatch per round they either block the podcast, content and LinkedIn lanes too, or they are dropped. If dropped, stage-3 per-lead leads land in ACTIVE campaigns and can send before any READBACK. Neither the rulings nor the code pick one.",
+  "evidence": "PRD F15.11 and A59 (pass 2 only, DISPATCH_IN_WINDOW / --in-window). Ruling 2026-10-26: \"same as it is now\". Today dispatch.sh has no window rule.",
+  "fix": "Ask Luka. Default (a): dispatch.sh and round.py refuse a batch dispatch that has per-lead picks into an ACTIVE magnet campaign while inside that campaign's window, and the whole batch waits until after the window. READBACK runs before the window opens, and the in-window flag needs his quoted word. Option (b): drop the rule, run READBACK right after dispatch, and accept that a mismatched lead may send once before `unpush --active-ok`.",
+  "needs_luka": true
+ },
+ {
+  "key": "test-content-live-after-go-live",
+  "severity": "major",
+  "gap": "At go-live the PRD removes the HOLD, Luka sets real P totals, and Share % has already been copied from the legacy rows (about 50/90/70/70). It never says what happens to the Live test hooks and magnets. Production rounds would then send Claude-drafted test content at full volume until phase 2, including the work-promising test magnet: every yes commits Luka to a custom demo within 5 days. The rulings leave the final Live set to 'more brainstorming' and phase 2.",
+  "evidence": "PRD \u00a75 Go-live Work (HOLD, status line, decisions entry, Grok, P) has no Live-set step. Rulings 10-25: 'Which 3 magnets go Live: decided after more brainstorming'; phase 2 = 'finalize which hooks and magnets exist' after Luka is happy in production. PRD F2: 'Whether such magnets ever go Live is a phase-2 content call.'",
+  "fix": "Add a go-live step before the HOLD is removed. Luka states which test rows stay Live, and especially whether the work-promising test magnet stays Live. Then he re-exports, with the dry export's pair and coverage lines pasted in the same turn. Default until he answers: only the always-fit pairs he names stay Live, and the work-promising magnet goes back to Idea.",
+  "needs_luka": true
+ }
+]
