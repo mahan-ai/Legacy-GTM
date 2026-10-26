@@ -1,5 +1,8 @@
 # Batch runbook: N batches from fresh accounts to sequenced
 
+> **HOLD (Luka, 2026-10-25): do not run any batches, on either system (Claude Code or Cursor), until the sales relaunch.**
+> Sales email is being redesigned as a hook x lead-magnet system (`context/process/decisions.md`, 2026-10-25). Running a batch now would park sales picks and mark their firms used, so they could never get the new email. Podcast, advice and LinkedIn picks pause too, by Luka's choice. Lift this only when Luka says sales is relaunched.
+
 How to run a round of outbound batches (usually 4 × 25 accounts), the way
 loop-oct09 b17–b20 ran on 2026-10-09, from a cold session. Every command is
 run from the repo root. Scripts live in `context/process/workflows/batch/`.

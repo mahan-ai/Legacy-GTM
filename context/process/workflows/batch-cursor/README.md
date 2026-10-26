@@ -1,3 +1,5 @@
+> **HOLD (Luka, 2026-10-25): do not run any rounds until the sales relaunch.** Sales email is being redesigned (`context/process/decisions.md`, 2026-10-25). A round now would park sales picks and mark their firms used for good. Lift this only when Luka says sales is relaunched.
+
 ## Current state (2026-10-16) — read this first if you're running a round
 
 **State.**
