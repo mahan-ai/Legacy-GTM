@@ -7,7 +7,7 @@
 ## Reading order (about 1.5 hours)
 
 1. `PRD.md` (50k chars). Problem, scope, journeys, features F1-F26 with acceptance criteria, rollout, doors, risks.
-2. `LOOP.md` + `GOAL.txt`. The loop's finish line (10 done-statements), parallelism, evidence rules, boundaries.
+2. `LOOP.md` + `GOAL.txt` + `WAVES.md`. The loop's finish line (10 done-statements), evidence rules and boundaries. The main session only orchestrates: every build wave runs as a dynamic Workflow (one worker per item in its own worktree, a fresh adversarial verifier per item, one fix retry), and the orchestrator alone merges and touches live systems.
 3. `spec/done-statements.md`. The exact check and pasted evidence for each statement, build waves, and Luka's stop points.
 4. `CONTEXT.md` (the loop's briefing). Canonical contracts (§3), module map with file:line anchors (§4), environments and deploy rules (§5), file ownership (§7), known traps (§8).
 5. For detail:

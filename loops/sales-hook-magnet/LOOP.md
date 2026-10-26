@@ -18,9 +18,18 @@ Done when ALL of these are true. Only a passing check flips a box, never your ju
 NOT your job (Luka reviews by eye): the wording and quality of the TEST copy and the rendered email 1s.
 
 ## PARALLELISM
-- You are the coordinator. Implement items yourself, or fan independent build items out to parallel workers or a dynamic workflow: max 6 at once, one item per worker, each in its own worktree. Hand each worker only its item, this file's EVIDENCE and BOUNDARIES, and the file-ownership table in CONTEXT.md §7. No file is shared inside a wave.
-- Workers implement. They never flip boxes, never write the ledger, never merge. Verify each result with the item's check, run by a fresh verifier agent that didn't write the code. Merge accepted work one item at a time, in the CONTEXT.md §7 merge order, rebased on origin/main, and paste the verifying output.
-- Ordered items wait until their dependencies are VERIFIED. A failed worker result goes back to the pool with a note and doesn't block the wave. A merge conflict resolves toward the already-verified item.
+- **You are the ORCHESTRATOR; you never write feature code yourself.** Every build item runs inside a dynamic Workflow, one per wave, exactly as `WAVES.md` describes. Load the `workflow-authoring` skill at kickoff. Wave plan and file ownership: CONTEXT.md §7.2 and §7.4. Up to 6 workers per wave, each in its own worktree and branch, and no file shared inside a wave.
+- **Inside each wave workflow:**
+  - a worker builds the item;
+  - a FRESH verifier agent that did not write the code re-runs the checks and tries to refute them;
+  - a failed item gets one fix retry and is verified again by another fresh agent.
+- **Workers and verifiers never flip boxes, never write the ledger, never merge, and never touch a live system.**
+- **You own merges and live work:**
+  - merge only items that passed, one at a time in CONTEXT.md §7.3 order, with `test_all --fast` after each merge, pasted;
+  - every live-system step and one-way door (BOUNDARIES);
+  - the e2e stages, which you run in order yourself (you may fan out read-only verification of many independent checks with a small workflow);
+  - every pasted proof.
+- **Ordered items wait until their dependencies are VERIFIED done.** A failed item goes back to the pool with its notes and doesn't block the wave. A merge conflict resolves toward the already-verified item.
 
 ## EVIDENCE
 Every progress claim needs the exact command, its trimmed output and the VERIFY block, pasted into the conversation. Add one line to `LEDGER.md`: item, outcome, evidence ref, and for a failure, WHY. Keep copies under `evidence/<item>/`, but the conversation is the record: the evaluator cannot read files or follow links. Every turn ends with `bash loops/sales-hook-magnet/digest.sh` pasted once it exists. A claim without an artifact is a broken loop.

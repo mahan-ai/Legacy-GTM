@@ -1191,7 +1191,7 @@ Rollback map: soft `MAGNET_REPLY=off ./tools/ingest/deploy/deploy-clean.sh <sha>
 
 ## 7. Work breakdown: waves, deliverables, file ownership, merge order
 
-This follows the revised 3-wave plan in `spec/done-statements-draft.md` (it applies the A44/A127 ownership moves), with the engineering-spec deliverable ids. Up to 6 workers in parallel (2026-10-25 leash). W4 and W6 (send-path risk) run on Opus; the others may run on Sonnet. The coordinator runs each wave as one Workflow script (load the `workflow-authoring` skill first).
+This follows the revised 3-wave plan in `spec/done-statements-draft.md` (it applies the A44/A127 ownership moves), with the engineering-spec deliverable ids. Up to 6 workers in parallel (2026-10-25 leash). W4 and W6 (send-path risk) run on Opus; the others may run on Sonnet. The orchestrator runs each wave as one Workflow script exactly as `WAVES.md` defines (load the `workflow-authoring` skill first); the orchestrator alone merges, in §7.3 order.
 
 ### 7.1 Step 0 · W0 alone (before any worker starts)
 
@@ -1222,7 +1222,7 @@ Then: the `pre-loop-prod` branch and `prod-0-sha.txt` (F1.10); the rollback zips
 | W1 | ORC-CUR (batch-cursor/*, `.cursor/agents/*`, round_dispatch and its test) | F1.8b, F5.4, F6.9, F9.5, F9.6, F10.6, F11.5, F11.10, F12.2, F23.3, F23.9 |
 | W2 | ORC-CC (v5, batch_log, email1_tables and tests) | F8.8, F9.5, F11.10, F12.1, F12.4 |
 | W3 | WV-1 → WV-2, plus facts.py and listings.py | F8.8, F9.4, F9.5, F10.8 (facts side), F11, F13.11, F22.12 |
-| W4 | merges wave 1 into `sales-magnet` (§7.3), fixes only its own files | |
+| W4 | fixes only its own files after the orchestrator's wave-1 merges (the ORCHESTRATOR merges, see WAVES.md) | |
 | W5 | the rest of `sales_campaigns.py` (canary, canary-clean, exercise-plan, set-magnet, activate guards, readback counts), then TEST-1 | F13.12, F14.4, F15.10, F15.15, F22.7, F22.9, F22.10, F22.13 (selftest) |
 | W6 | RA-4b (magnet-draft, supersede, `delivery_refusal`, reconcile, digest listing, magnet-check, chase CLIs) | F18, F19.5, F21.9 (supersede) |
 
@@ -1233,7 +1233,7 @@ Then: the `pre-loop-prod` branch and `prod-0-sha.txt` (F1.10); the rollback zips
 | W3 | SIG-H2 (`hiring.py`, `test_hiring.py`, `docs/hiring.md`, the hiring fact set in facts.py) (F10) |
 | W5 | DOCS (runbook, box prompt, AGENTS.md, the 3 tool CLAUDE.md files) |
 | W7 | RA-5 (`docs/fast-reply.md`) (F21.6, F16.19 doc line) |
-| W4 | merges, then `sales-magnet` → main sha C |
+| (orchestrator) | merges wave 3, then `sales-magnet` → main sha C (WAVES.md step 4) |
 
 Then W0 runs the Step-1 live setup alone (§10).
 
