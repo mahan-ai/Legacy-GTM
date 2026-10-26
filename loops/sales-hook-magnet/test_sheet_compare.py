@@ -309,6 +309,151 @@ def test_test_numbered_row_without_prefix_is_error():
     check_true('bad TEST name: error names the row', lines[0].startswith('ERROR:') and 'H90' in lines[0], lines[0])
 
 
+def test_unheaded_column_write_on_luka_row_is_caught():
+    """F2.7 contract bug repro: a value written into a column that has no
+    header in either snapshot (an off-by-one on an appended header, say,
+    where Signal lands one column later than its header) must still be
+    caught as a Luka-row violation — never silently invisible just
+    because header_columns() has nothing to key it by."""
+    live = load_live()
+    after = copy.deepcopy(live)
+    hooks = after['Hooks']
+    hb = sc.find_header_idx(hooks)
+    h1 = hooks[hb + 2]
+    check_true('fixture sanity: row is H1', h1[0] == 'H1', h1)
+    while len(h1) < 14:
+        h1.append('')
+    h1[13] = 'none'  # column N: no header there in before or after
+    after['Hooks'] = hooks
+
+    matrix = after[sc.MATRIX_TAB]
+    h1row = matrix[3]
+    check_true('fixture sanity: matrix row is H1', h1row[0] == 'H1', h1row)
+    while len(h1row) < 15:
+        h1row.append('')
+    h1row[14] = 'TRUE'  # column O: no magnet header there either
+    after[sc.MATRIX_TAB] = matrix
+
+    lines, code = run_compare(live, after)
+    check('unheaded column write: changed count', first_line(lines).split(' · ')[0], "Luka's cells changed: 2")
+    check('unheaded column write: exit code', code, 1)
+    check_true(
+        'unheaded column write: Hooks col13 flagged LUKA',
+        any(ln.startswith('Hooks · H1 · col13 ·') and ln.endswith('· LUKA') for ln in lines[1:-1]),
+        lines,
+    )
+    check_true(
+        'unheaded column write: matrix col14 flagged LUKA',
+        any(ln.startswith(f'{sc.MATRIX_TAB} · H1 · col14 ·') and ln.endswith('· LUKA') for ln in lines[1:-1]),
+        lines,
+    )
+
+
+def test_unheaded_column_write_on_test_row_is_allowed():
+    """The same unheaded-column write, but on a TEST row / under a TEST
+    matrix column, must stay allowed (0 Luka cells changed) — the new
+    positional diffing must not turn every TEST row into a false
+    positive."""
+    live = load_live()
+    after = build_full_test_after(live)
+
+    hooks = after['Hooks']
+    h90 = next(r for r in hooks if r and r[0] == 'H90')
+    while len(h90) < 20:
+        h90.append('')
+    h90[19] = 'whatever'  # an unheaded column, well past the real header
+
+    lines, code = run_compare(live, after)
+    check('unheaded column on TEST row: exit code', code, 0)
+    check_true(
+        'unheaded column on TEST row: 0 Luka cells changed',
+        first_line(lines).startswith("Luka's cells changed: 0 "),
+        first_line(lines),
+    )
+    check('unheaded column on TEST row: last line is PASS', lines[-1], "PASS: Luka's cells unchanged")
+
+
+def test_new_section_row_with_extra_cell_is_luka():
+    """M5 guard, now locked in by a test: a brand new section row is only
+    allowed to carry its column A (blank) and column B (the label) — any
+    other nonempty cell on that same new row is a Luka-cell violation,
+    not a free pass just because the row itself is new."""
+    live = load_live()
+    after = copy.deepcopy(live)
+    hooks = after['Hooks']
+    after['Hooks'] = hooks + [['', 'SALES', '', '', '', '', '', '', '', 'unexpected']]
+    lines, code = run_compare(live, after)
+    check('new section row extra cell: exit code', code, 1)
+    check_true(
+        'new section row extra cell: changed count is 1',
+        first_line(lines).startswith("Luka's cells changed: 1 "),
+        first_line(lines),
+    )
+    check_true(
+        'new section row extra cell: the extra cell is LUKA',
+        any("'unexpected'" in ln and ln.endswith('· LUKA') for ln in lines[1:-1]),
+        lines,
+    )
+    check_true(
+        'new section row extra cell: the label cell (SALES) is still allowed',
+        any("'' -> 'SALES'" in ln and ln.endswith('· new section row') for ln in lines[1:-1]),
+        lines,
+    )
+
+
+def test_pre_header_row_edit_is_caught():
+    """M7 guard, now locked in by a test: a cell in a row ABOVE the header
+    (keyed `pre:<i>`, diffed positionally since there's no header yet to
+    key it by name) is still compared — removing that pass entirely would
+    let a change above the header through silently."""
+    live = load_live()
+    before = copy.deepcopy(live)
+    hooks = before['Hooks']
+    hooks.insert(0, ['', 'guidance: do not edit this sheet directly'])
+    before['Hooks'] = hooks
+    after = copy.deepcopy(before)
+    after['Hooks'][0] = ['', 'guidance: EDITED']
+
+    lines, code = run_compare(before, after)
+    check('pre-header edit: changed count', first_line(lines), "Luka's cells changed: 1 · new TEST rows: 0 · new section rows: 0 · new header cells: 0 () · new matrix cells: 0")
+    check('pre-header edit: exit code', code, 1)
+    check_true(
+        'pre-header edit: detail line names pre:0, class LUKA',
+        any(ln.startswith('Hooks · pre:0 · col1 ·') and ln.endswith('· LUKA') for ln in lines[1:-1]),
+        lines,
+    )
+
+
+def test_norm_header_drops_parens_and_collapses_separators():
+    # the whole parenthetical drops, interior words included
+    check('norm_header: drops a trailing paren group entirely',
+          sc.norm_header('  Subject (set later)  '), 'subject')
+    check('norm_header: drops every paren group, not only a trailing one',
+          sc.norm_header('Criteria (set later) notes (internal)'), 'criteria notes')
+    # with no parens, underscores/hyphens/spaces all collapse the same way
+    check('norm_header: underscore and hyphen collapse like a space',
+          sc.norm_header('Subject_Per-Hook'), 'subject per hook')
+    check('norm_header: an underscore spelling matches a spaced one',
+          sc.norm_header('Employee_range'), sc.norm_header('employee range'))
+
+
+def test_duplicate_header_is_error():
+    live = load_live()
+    after = copy.deepcopy(live)
+    hooks = after['Hooks']
+    hb = sc.find_header_idx(hooks)
+    hooks[hb] = hooks[hb] + ['Example']  # 'Example' already exists in this header
+    after['Hooks'] = hooks
+    lines, code = run_compare(live, after)
+    check('duplicate header: exit code', code, 2)
+    check('duplicate header: line count', len(lines), 1)
+    check_true(
+        'duplicate header: error names the tab and the repeated header',
+        lines[0].startswith('ERROR:') and 'Hooks' in lines[0] and 'Example' in lines[0],
+        lines[0],
+    )
+
+
 def test_missing_tab_file_is_error():
     live = load_live()
     before_dir = write_dir(live)
@@ -328,6 +473,12 @@ TESTS = (
     test_nonempty_signal_on_h1_is_luka,
     test_tick_change_in_luka_matrix_cell_is_luka,
     test_deleting_a_luka_row_is_luka,
+    test_unheaded_column_write_on_luka_row_is_caught,
+    test_unheaded_column_write_on_test_row_is_allowed,
+    test_new_section_row_with_extra_cell_is_luka,
+    test_pre_header_row_edit_is_caught,
+    test_norm_header_drops_parens_and_collapses_separators,
+    test_duplicate_header_is_error,
     test_test_numbered_row_without_prefix_is_error,
     test_missing_tab_file_is_error,
 )

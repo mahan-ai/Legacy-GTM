@@ -21,14 +21,21 @@ tool, so rows are ragged (a missing cell reads as '').
 Keying (never by position — see CONTEXT.md §2.4, §3.2, §9.2):
   - Hooks, Lead magnets, Follow-up assets: the header row is the first row
     whose column A is '#'. Columns are keyed by normalised header name
-    (strip, lowercase, drop one trailing '(...)' group). Rows are keyed by
-    column A (the id). A row with a blank column A is a section row, keyed
+    (lowercase, drop every '(...)' group, collapse spaces/'_'/'-', strip —
+    the same rule as tools/planner/sheet.py's `_norm_header` plus the
+    paren-drop). A header that appears twice (same normalised name) is a
+    hard error (exit 2), never a silent shadow. Rows are keyed by column A
+    (the id). A row with a blank column A is a section row, keyed
     `section:<column B>#<k>` (the k-th row with that exact B text in the
     tab). A row above the header is keyed `pre:<i>`.
   - Hook x magnet: row 1 is the section-label row, keyed `matrix-sections`.
     Row 2 is the header ('#', 'Hook', then one column per magnet labelled
     '<id> · <name>'). A magnet column is keyed by its id (the text before
     ' · '). Rows below row 2 are keyed by column A as above.
+  - A column index that has no header at all in EITHER snapshot (an
+    off-by-one write: the header lands in column N, the row's value lands
+    in column O) is still diffed, keyed positionally as `col<idx>` — never
+    silently skipped just because it has no name to key by.
 
 A TEST row/column is one whose id is >= 90 (hooks 'H90'.., magnets and
 assets '90'..). Every TEST row's name cell (column B) must start
@@ -36,12 +43,14 @@ assets '90'..). Every TEST row's name cell (column B) must start
 
 Every cell of every non-TEST row counts as Luka's (including his cells in
 a newly appended column, such as Signal on Hooks or Link on Follow-up
-assets — such a cell is a violation only if it is non-empty after). In the
-matrix, a cell counts as Luka's only if both its row and its column are
-non-TEST. A missing cell reads as ''. A row present before but gone after
-is a violation on every one of its non-empty cells; a brand new row that
-is not a TEST row and not a well-formed new section row is a violation on
-every one of its non-empty cells.
+assets, and his cells in a column with no header at all — such a cell is
+a violation only if it is non-empty after). In the matrix, a cell counts
+as Luka's only if both its row and its column are non-TEST (an unheaded
+matrix column is always treated as non-TEST: there is no id to prove
+otherwise). A missing cell reads as ''. A row present before but gone
+after is a violation on every one of its non-empty cells; a brand new row
+that is not a TEST row and not a well-formed new section row is a
+violation on every one of its non-empty cells.
 
 Allowed, never counted as Luka's: cells in a TEST row, a TEST matrix row
 or a TEST matrix column (including that column's own header cell); a new
@@ -88,10 +97,16 @@ class TestNameError(RuntimeError):
 
 
 def norm_header(text) -> str:
-    """strip, lowercase, drop one trailing '(...)' group."""
-    t = str(text or '').strip()
-    t = re.sub(r'\s*\([^)]*\)\s*$', '', t).strip()
-    return t.lower()
+    """lowercase; drop every '(...)' group, anywhere in the text, not only
+    a trailing one; collapse runs of whitespace, '_' and '-' into a single
+    space; strip. CONTEXT.md §3.2: 'the same rule as tools/planner/sheet.py
+    (_norm_header, :419)' plus the paren-drop it calls for in the same
+    bullet — sheet.py's own `_norm_header` only does the space/underscore/
+    hyphen collapse, so both passes are applied here."""
+    t = str(text or '').strip().lower()
+    t = re.sub(r'\([^)]*\)', '', t)
+    t = re.sub(r'[\s_\-]+', ' ', t)
+    return t.strip()
 
 
 def _cell(row, idx) -> str:
@@ -163,16 +178,50 @@ def find_header_idx(rows: list):
     return None
 
 
-def header_columns(header_row: list) -> dict:
+def header_columns(header_row: list, tab: str, which: str) -> dict:
     """{normalised_key: (idx, raw_text)} for idx >= 1 (column A, the id
-    column, is never a comparable column — it's the row key)."""
-    cols = {}
+    column, is never a comparable column — it's the row key). CONTEXT.md
+    §3.2: 'a header that appears twice is an error' — raises
+    SheetCompareError rather than silently letting the later column shadow
+    the earlier one in the dict. `which` is 'before' or 'after', for the
+    error message."""
+    cols: dict = {}
     for idx in range(1, len(header_row)):
         raw = header_row[idx]
         if str(raw).strip() == '':
             continue
-        cols[norm_header(raw)] = (idx, str(raw))
+        key = norm_header(raw)
+        if key in cols:
+            raise SheetCompareError(
+                f"{tab} ({which} dir): header '{raw}' repeats '{cols[key][1]}' "
+                f"(both normalise to '{key}')"
+            )
+        cols[key] = (idx, str(raw))
     return cols
+
+
+def add_positional_columns(before_cols, after_cols, before_header_row, after_header_row,
+                            before_rows, after_rows, start_idx) -> None:
+    """Mutate `before_cols`/`after_cols` in place, adding a `col<idx>` entry
+    (same literal index both sides) for every column index >= `start_idx`
+    that has no header in EITHER snapshot. Without this, a value written
+    into a column with no header — an off-by-one on an appended header,
+    say, header lands in N but the row is written in O — would never be
+    compared at all, and a Luka-row edit there would go undetected. F2.7:
+    'every cell of a non-TEST row counts as Luka's', headed or not, so
+    these columns are diffed too, just keyed by position instead of name;
+    the existing row/column classification (TEST row, TEST matrix column,
+    new section row, LUKA) then applies to them exactly as it does to any
+    other column."""
+    headed = {v[0] for v in before_cols.values() if v[0] is not None}
+    headed |= {v[0] for v in after_cols.values() if v[0] is not None}
+    max_len = max([len(r) for r in before_rows] + [len(r) for r in after_rows] + [0])
+    for idx in range(start_idx, max_len):
+        if idx in headed:
+            continue
+        key = f'col{idx}'
+        before_cols[key] = (idx, _cell(before_header_row, idx))
+        after_cols[key] = (idx, _cell(after_header_row, idx))
 
 
 def scan_rows(rows: list, start: int, label: str, check_names: bool):
@@ -258,12 +307,16 @@ def diff_row_tab(tab: str, before_rows: list, after_rows: list, lines_out: list,
 
     diff_pre_rows(tab, before_rows, hb, after_rows, ha, lines_out, counts)
 
-    before_cols = header_columns(before_rows[hb])
-    after_cols = header_columns(after_rows[ha])
-    cols = col_order(before_cols, after_cols)
+    before_cols = header_columns(before_rows[hb], tab, 'before')
+    after_cols = header_columns(after_rows[ha], tab, 'after')
     label_key = next((k for k, (idx, _r) in after_cols.items() if idx == 1), None)
     if label_key is None:
         label_key = next((k for k, (idx, _r) in before_cols.items() if idx == 1), None)
+
+    # column A (idx 0) is the row key, never a diffed column
+    add_positional_columns(before_cols, after_cols, before_rows[hb], after_rows[ha],
+                            before_rows, after_rows, 1)
+    cols = col_order(before_cols, after_cols)
 
     # --- the header row itself ---
     for k in cols:
@@ -343,6 +396,11 @@ def diff_matrix_tab(before_rows: list, after_rows: list, lines_out: list, counts
     after_cols = magnet_cols(after_header)
     before_cols[hook_key] = (1 if len(before_header) > 1 else None, _cell(before_header, 1))
     after_cols[hook_key] = (1 if len(after_header) > 1 else None, _cell(after_header, 1))
+
+    # idx 0 is the hook id (the row key), idx 1 is hook_key (already added
+    # above): magnet columns proper start at idx 2
+    add_positional_columns(before_cols, after_cols, before_header, after_header,
+                            before_rows, after_rows, 2)
     cols = col_order(before_cols, after_cols)
 
     def is_test_col(k):
