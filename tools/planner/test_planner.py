@@ -34,6 +34,7 @@ import os
 import sys
 import tempfile
 from datetime import date
+from types import SimpleNamespace
 
 from tools.ingest.ledger import LedgerError
 
@@ -171,8 +172,89 @@ def test_canonical_fixtures_reach_route_and_research() -> None:
     check_in('canonical: p-hook-blank gets a hook_status stamp', 'p-hook-blank', stamped)
 
 
+# ------------------------------------------- sales hook x magnet (run.py glue)
+# `tools.ingest.outreach_copy` (W1, CONTEXT.md §3.4) is not on this branch
+# yet, so these exercise run.py's own three functions directly with a tiny
+# duck-typed fake config (the same shape `tools.planner.test_pairs.FakeCfg`
+# stands in for `OutreachCopy`), never a real import.
+
+
+class _FakeMagnetCfg:
+    def __init__(self, *, signals=('none',), pairs_=()):
+        self._signals = frozenset(signals)
+        self._pairs = list(pairs_)
+        self._hooks = {}
+        self._magnets = {}
+        for p in self._pairs:
+            self._hooks.setdefault(p.hook_id, SimpleNamespace(id=p.hook_id, signal='none', criteria={}))
+            self._magnets.setdefault(p.magnet_id, SimpleNamespace(
+                id=p.magnet_id, placeholders=('first_name', 'company'), criteria={}))
+
+    def live_signals(self):
+        return self._signals
+
+    def live_pairs(self, level=None):
+        return [p for p in self._pairs if level is None or level in p.levels]
+
+    def hook(self, hid):
+        return self._hooks.get(hid)
+
+    def magnet(self, mid):
+        return self._magnets.get(mid)
+
+
+_FakePair = SimpleNamespace  # a plain namespace stands in for outreach_copy.Pair
+
+
+def test_magnet_config_wiring_in_plan() -> None:
+    """run.py's sales hook x magnet glue (CONTEXT.md §3.6/§3.7, F8/F9.1):
+    `_magnet_config` never raises on a missing/broken config and names the
+    error for the WARNING line; `_magnet_fact_names` widens to
+    `ACCOUNT_FACT_NAMES` exactly when a Live signal is `listing` or a Live
+    pair's magnet needs `listing_name`, never otherwise; `_magnet_fit_fn`
+    reads `pairs.fit` through the facts index and the candidate's own
+    `tried_magnets`."""
+    saved_import = run.importlib.import_module
+
+    def boom(name):
+        raise ImportError(f'no module named {name}')
+    run.importlib.import_module = boom
+    try:
+        cfg, err = run._magnet_config()
+        check('missing outreach_copy: cfg is None', cfg, None)
+        check('missing outreach_copy: error names the exception type', 'ImportError' in err, True)
+    finally:
+        run.importlib.import_module = saved_import
+
+    no_signal_cfg = _FakeMagnetCfg(signals=('none',),
+                                   pairs_=[_FakePair(hook_id='H90', magnet_id='90', levels=('L4', 'L3', 'L2', 'L1'))])
+    check('no listing signal, no listing_name magnet -> no extra facts asked',
+          run._magnet_fact_names(no_signal_cfg), ())
+
+    listing_signal_cfg = _FakeMagnetCfg(signals=('none', 'listing'), pairs_=[])
+    check('a Live listing signal -> ACCOUNT_FACT_NAMES',
+          run._magnet_fact_names(listing_signal_cfg), run.models.ACCOUNT_FACT_NAMES)
+
+    listing_magnet_cfg = _FakeMagnetCfg(signals=('none',),
+                                        pairs_=[_FakePair(hook_id='H90', magnet_id='91', levels=('L4',))])
+    listing_magnet_cfg._magnets['91'] = SimpleNamespace(id='91', placeholders=('first_name', 'listing_name'),
+                                                        criteria={})
+    check("no listing signal, but a Live magnet needs listing_name -> ACCOUNT_FACT_NAMES",
+          run._magnet_fact_names(listing_magnet_cfg), run.models.ACCOUNT_FACT_NAMES)
+
+    fit_cfg = _FakeMagnetCfg(signals=('none',), pairs_=[_FakePair(hook_id='H90', magnet_id='90', levels=('L4',))])
+    magnet_fit = run._magnet_fit_fn(fit_cfg, None, date(2026, 10, 26))
+    cand_l4 = SimpleNamespace(level='L4', account_id='a1', tried_magnets=frozenset())
+    cand_l1 = SimpleNamespace(level='L1', account_id='a1', tried_magnets=frozenset())
+    cand_tried = SimpleNamespace(level='L4', account_id='a1', tried_magnets=frozenset({'90'}))
+    check('magnet_fit: a live pair at this level, nothing tried yet -> True', magnet_fit(cand_l4), True)
+    check('magnet_fit: no pair reaches this level -> False', magnet_fit(cand_l1), False)
+    check('magnet_fit: the only fitting magnet was already tried -> False', magnet_fit(cand_tried), False)
+
+
 TESTS = [
     test_canonical_fixtures_reach_route_and_research,
+    test_magnet_config_wiring_in_plan,
 ]
 
 
