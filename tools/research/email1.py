@@ -686,6 +686,8 @@ def writer_row_error(row) -> str | None:
 def _stopped(person: dict, stage: str, reason: str, detail: str) -> None:
     person['status'] = 'stopped'
     person['stop'] = {'stage': stage, 'reason': reason, 'detail': detail}
+    if stage == STAGE:  # stopped at the writer: never sent to the verifier
+        person['writer_line'] = ''
 
 
 def ingest(run, responses: list[str], *, root: str | None = None) -> dict:
@@ -750,7 +752,7 @@ def ingest(run, responses: list[str], *, root: str | None = None) -> dict:
                     stage.flag(rid, code, detail)
                 person.update({
                     'status': 'written', 'stop': None, 'writer_line': row['hook_line'].strip(),
-                    'hook_line': line, 'facts_used': row.get('facts_used', []),
+                    'written_line': line, 'hook_line': line, 'facts_used': row.get('facts_used', []),
                     'email_1': assemble(person, line),
                     'required_fixes': [{'code': c, 'detail': d} for c, d in findings],
                 })
