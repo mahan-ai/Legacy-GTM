@@ -131,6 +131,33 @@ def test_synthetic():
               if put(root, 'ev.json', events) is None else None, 0)
 
 
+def test_email1_verify1_phases():
+    """ORC-CUR: email1 and verify1 are their own phases (ESTIMATE weights
+    until a real round reruns the fit): a single-kind verify1 wave is billed
+    to verify1 exactly, a mixed email1 + identify wave splits by the
+    weights, and both carry their subagent names."""
+    cc = load(None)
+    A = 'bc-cccc3333'
+    ev = lambda t, usd: [ms(t), 'grok-4.7', 'INCLUDED', 1_000_000, 900_000, 10_000, usd * 100, A, 1]
+    job = lambda n, kind: {'n': n, 'subagent': f'batch-{kind}', 'kind': kind, 'prompts': ['p.md']}
+    rs = {'waves': [{'at': '2026-10-26T10:00:00Z', 'jobs': [job(1, 'email1'), job(2, 'identify')]},
+                    {'at': '2026-10-26T11:00:00Z', 'jobs': [job(1, 'verify1')]}]}
+    events = [ev('2026-10-26T09:59:00Z', 1.0), ev('2026-10-26T10:00:10Z', 3.0), ev('2026-10-26T10:00:11Z', 2.0),
+              ev('2026-10-26T11:00:10Z', 2.5)]
+    c = cc.cost(events, rs, A)
+    w = cc.KIND_WEIGHT
+    check('email1 and verify1 are phases', ('email1' in cc.PHASES, 'verify1' in cc.PHASES), (True, True))
+    check('a mixed email1 + identify wave splits by the weights',
+          (round(c['phase']['email1'], 4), round(c['phase']['identify'], 4)),
+          (round(5.0 * w['email1'] / (w['email1'] + w['identify']), 4),
+           round(5.0 * w['identify'] / (w['email1'] + w['identify']), 4)))
+    check('a verify1 wave is billed to verify1 exactly', round(c['phase']['verify1'], 2), 2.5)
+    check('the round agent keeps the rest', round(c['phase']['agent'], 2), 1.0)
+    check('named by their subagents', (cc.PHASE_NAME['email1'], cc.PHASE_NAME['verify1']),
+          ('email1-writer', 'email1-verifier'))
+    check('openers stay only as a retired phase', cc.PHASE_NAME['openers'], 'openers (retired 2026-10-26)')
+
+
 def test_real_oct19a():
     """The research doc's oct19a row: bc-e3ab64fb, $100.0, 28 jobs, 142 pushed, $0.70."""
     ev_path = os.environ.get('CURSOR_EVENTS')
@@ -148,7 +175,7 @@ def test_real_oct19a():
 
 
 def main() -> int:
-    for t in (test_synthetic, test_real_oct19a):
+    for t in (test_synthetic, test_email1_verify1_phases, test_real_oct19a):
         t()
     if FAILURES:
         print(f'{len(FAILURES)} FAILED')

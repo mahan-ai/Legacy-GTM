@@ -204,9 +204,10 @@ def cmd_run(stage):
 def main(argv):
     if argv[0] == 'check':
         call_log('check ' + ' '.join(argv[1:]))
-        if '--out' in argv:          # the preflight findings round_report reads
+        if '--out' in argv:          # the preflight findings round_report (and step_hiring) read
             with open(os.path.join(ROOT, argv[argv.index('--out') + 1]), 'w') as f:
                 json.dump({'vendor_health': {'flags': scenario().get('vendor_flags', [])},
+                           'outreach_copy': {'live_hooks': scenario().get('live_hooks', [])},
                            'ready': not scenario().get('check_exit')}, f)
         return int(scenario().get('check_exit', 0))
     if argv[0] == 'init':
@@ -236,6 +237,7 @@ FAKE_PICK = COMMON + r'''
 import argparse
 ap = argparse.ArgumentParser()
 ap.add_argument('--label'); ap.add_argument('--batches'); ap.add_argument('--plan-date'); ap.add_argument('--apply', action='store_true')
+ap.add_argument('--today'); ap.add_argument('--accounts', type=int)
 a = ap.parse_args()
 log('pick')
 if SC.get('pick_exit'):
@@ -286,6 +288,18 @@ json.dump({}, open(os.path.join(ROOT, f'tools/ingest/runs/{DAY}-{label}-bank.jso
 
 FAKE_SWEEP = COMMON + "log('sweep')\n"
 
+FAKE_HIRING = COMMON + r'''
+args = sys.argv[1:]
+assert args and args[0] == 'hiring', args
+label = args[args.index('--label') + 1]
+log('hiring ' + ' '.join(args[1:]))
+if SC.get('hiring_vendor_failed'):
+    print('!!! VENDOR FAILED: indeed timed out on 3 of 5 accounts')
+if SC.get('hiring_exit'):
+    sys.exit(SC['hiring_exit'])
+json.dump({'facts': []}, open(os.path.join(ROOT, f'tools/research/runs/{DAY}-{label}-facts.json'), 'w'))
+'''
+
 FAKE_BATCH_LOG = COMMON + r'''
 log('batch_log ' + ' '.join(sys.argv[1:]))
 sys.exit(SC.get('batch_log_exit', 0))
@@ -299,7 +313,8 @@ def make_root(scenario: dict | None = None) -> str:
         os.makedirs(os.path.join(root, d), exist_ok=True)
     files = {'fake_batch.py': FAKE_BATCH, 'tools/__init__.py': '', 'tools/ingest/__init__.py': '',
              'tools/ingest/sweep_completed.py': FAKE_SWEEP, 'tools/finder/__init__.py': '',
-             'tools/finder/__main__.py': FAKE_FINDER, 'context/process/workflows/batch/pick.py': FAKE_PICK,
+             'tools/finder/__main__.py': FAKE_FINDER, 'tools/research/__init__.py': '',
+             'tools/research/__main__.py': FAKE_HIRING, 'context/process/workflows/batch/pick.py': FAKE_PICK,
              'context/process/workflows/batch/bank.py': FAKE_BANK, 'fake_find.py': FAKE_FIND,
              'context/process/workflows/batch/batch_log.py': FAKE_BATCH_LOG,
              'context/process/workflows/batch/find.sh': f'#!/bin/bash\nexec "{sys.executable}" "{root}/fake_find.py" "$@"\n',
@@ -331,8 +346,8 @@ class FakeDispatch:
     calls: list = []
 
     @staticmethod
-    def dispatch(rs, save, batches, apply, approval, root):
-        FakeDispatch.calls.append(('dispatch', list(batches), apply, approval))
+    def dispatch(rs, save, batches, apply, approval, root, rerun=False):
+        FakeDispatch.calls.append(('dispatch', list(batches), apply, approval, rerun))
         rs['approval'] = {'text': approval, 'at': now(), 'batches': list(batches)}
         rs['dispatch'] = {b: {'status': 'dry' if not apply else 'done'} for b in batches}
         save()
@@ -362,7 +377,11 @@ def load_round(root):
     global _n
     _n += 1
     os.environ.update(ROUND_ROOT=root, ROUND_BATCH_PY=os.path.join(root, 'fake_batch.py'),
-                      GIT_LOCK_PATH=os.path.join(root, 'git.flock'), PLAN_LOCK_PATH=os.path.join(root, 'plan.flock'))
+                      GIT_LOCK_PATH=os.path.join(root, 'git.flock'), PLAN_LOCK_PATH=os.path.join(root, 'plan.flock'),
+                      # Every test but the one that targets this directly acts as the re-exec'd
+                      # process already: cmd_dispatch's F1.8b pull-then-reexec is real os.execv in
+                      # production and must never fire against the test runner's own process.
+                      ROUND_DISPATCH_REEXECED='1')
     os.environ.pop('ROUND_POINTER', None)
     spec = importlib.util.spec_from_file_location(f'round_under_test_{_n}', ROUND_PY)
     rp = importlib.util.module_from_spec(spec)
@@ -457,25 +476,25 @@ def test_group_jobs():
     with repo() as (root, rp):
         g = lambda *a, **k: rp.group_jobs(*a, **dict({'listings_firms': 0}, **k))   # the rules before 2026-10-24
         ps = lambda tag, n: [f'{tag}-{i:02d}' for i in range(1, n + 1)]
-        jobs = g([('b1', 'listings', ps('b1L', 13)), ('b2', 'listings', ps('b2L', 2)), ('b1', 'openers', ps('b1O', 5)),
+        jobs = g([('b1', 'listings', ps('b1L', 13)), ('b2', 'listings', ps('b2L', 2)), ('b1', 'email1', ps('b1E', 5)),
                   ('b2', 'identify', ps('b2I', 9))], ['b1', 'b2'], 6)
         check('six jobs, no split needed', [(j['b'], j['kind'], len(j['prompts'])) for j in jobs],
               [('b1', 'listings', 13), ('b2', 'listings', 2), ('b2', 'identify', 3), ('b2', 'identify', 3),
-               ('b2', 'identify', 3), ('b1', 'openers', 5)])
-        jobs = g([('b1', 'listings', ps('b1L', 13)), ('b1', 'openers', ps('b1O', 5))], ['b1'], 4)
+               ('b2', 'identify', 3), ('b1', 'email1', 5)])
+        jobs = g([('b1', 'listings', ps('b1L', 13)), ('b1', 'email1', ps('b1E', 5))], ['b1'], 4)
         check('spare slots split the biggest listings job', [len(j['prompts']) for j in jobs if j['kind'] == 'listings'],
               [4, 3, 6])
         check('every prompt once, in order', [p for j in jobs if j['kind'] == 'listings' for p in j['prompts']],
               ps('b1L', 13))
-        check('openers never split', [len(j['prompts']) for j in jobs if j['kind'] == 'openers'], [5])
-        jobs = g([('b1', 'openers', ps('o', 5)), ('b1', 'write', ps('w', 4)), ('b1', 'judge', ps('j', 4))], ['b1'], 6)
-        check('openers/write/judge one job each even with free slots', len(jobs), 3)
-        pend = [(b, k, ps(f'{b}{k}', 1)) for b in ('b1', 'b2', 'b3', 'b4') for k in ('judge', 'write', 'openers', 'listings')]
+        check('email1 never split', [len(j['prompts']) for j in jobs if j['kind'] == 'email1'], [5])
+        jobs = g([('b1', 'email1', ps('e', 5)), ('b1', 'write', ps('w', 4)), ('b1', 'judge', ps('j', 4))], ['b1'], 6)
+        check('email1/write/judge one job each even with free slots', len(jobs), 3)
+        pend = [(b, k, ps(f'{b}{k}', 1)) for b in ('b1', 'b2', 'b3', 'b4') for k in ('judge', 'write', 'email1', 'listings')]
         jobs = g(pend, ['b1', 'b2', 'b3', 'b4'], 6)
-        check('over the cap: listings first, then openers, batch order',
+        check('over the cap: listings first, then email1, batch order',
               [(j['b'], j['kind']) for j in jobs],
-              [('b1', 'listings'), ('b2', 'listings'), ('b3', 'listings'), ('b4', 'listings'), ('b1', 'openers'),
-               ('b2', 'openers')])
+              [('b1', 'listings'), ('b2', 'listings'), ('b3', 'listings'), ('b4', 'listings'), ('b1', 'email1'),
+               ('b2', 'email1')])
         jobs = g([('b1', 'identify', ps('i', 9))], ['b1'], 3)
         check('identify in even chunks of 4 at most', [len(j['prompts']) for j in jobs], [3, 3, 3])
         jobs = g([('b1', 'identify', ps('i', 13))], ['b1'], 1)
@@ -489,9 +508,9 @@ def test_group_jobs():
         g = rp.group_jobs
         check('listings: 5 firms per job, up to 12 jobs, by default',
               (rp.LISTINGS_FIRMS_PER_JOB, rp.LISTINGS_MAX_JOBS), (5, 12))
-        jobs = g([('b1', 'listings', ps('b1L', 4)), ('b2', 'listings', ps('b2L', 3)), ('b1', 'openers', ps('o', 1))],
+        jobs = g([('b1', 'listings', ps('b1L', 4)), ('b2', 'listings', ps('b2L', 3)), ('b1', 'email1', ps('e', 1))],
                  ['b1', 'b2'], 6)
-        check('on: one listings prompt per job, the wave widens to 7 for them; openers wait',
+        check('on: one listings prompt per job, the wave widens to 7 for them; email1 wait',
               [(j['b'], j['kind'], j['prompts']) for j in jobs],
               [('b1', 'listings', ['b1L-01']), ('b1', 'listings', ['b1L-02']), ('b1', 'listings', ['b1L-03']),
                ('b1', 'listings', ['b1L-04']), ('b2', 'listings', ['b2L-01']), ('b2', 'listings', ['b2L-02']),
@@ -504,9 +523,9 @@ def test_group_jobs():
         check('a small listings wave keeps --max-jobs and still splits identify into spare slots',
               sorted((j['kind'], len(j['prompts'])) for j in jobs),
               [('identify', 1), ('identify', 1), ('identify', 1), ('identify', 1), ('listings', 1), ('listings', 1)])
-        jobs = g([('b1', 'listings', ps('L', 4)), ('b1', 'openers', ps('o', 1))], ['b1'], 2, listings_firms=0)
+        jobs = g([('b1', 'listings', ps('L', 4)), ('b1', 'email1', ps('e', 1))], ['b1'], 2, listings_firms=0)
         check('off (LISTINGS_FIRMS_PER_JOB=0): one listings job per batch at --max-jobs',
-              [(j['kind'], len(j['prompts'])) for j in jobs], [('listings', 4), ('openers', 1)])
+              [(j['kind'], len(j['prompts'])) for j in jobs], [('listings', 4), ('email1', 1)])
         jobs = g([('b1', 'listings', ps('L', 5))], ['b1'], 6, listings_firms=10)
         check('10 firms: chunks of 2 prompts, spare slots still split', sorted(len(j['prompts']) for j in jobs),
               [1, 1, 1, 1, 1])
@@ -612,7 +631,7 @@ def test_full_round():
               (1, True, []))
         code, out = call(rp, 'dispatch', '--approval', line, '--batches', f'{L}-b1,b2,b4')
         check('dispatch dry run routed with exactly the named batches (both name forms)', (code, FakeDispatch.calls),
-              (0, [('dispatch', ['b1', 'b2', 'b4'], False, line)]))
+              (0, [('dispatch', ['b1', 'b2', 'b4'], False, line, False)]))
         check('dispatch result saved through save()', sorted(rstate(root)['dispatch']), ['b1', 'b2', 'b4'])
         code, out = call(rp, 'next', '--max-seconds', '2')
         check('approved but not dispatched: next says run dispatch again',
@@ -805,6 +824,127 @@ def test_prepare_skips_what_exists():
               [])
         check('rerun done', json.load(open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json')))['status'], 'done')
         del rs
+
+
+def test_pick_gets_today_and_accounts_check_pulls_first():
+    """ORC-CUR, F1.8b: step_pick passes --today (PLN-3's real-day ranking)
+    and --accounts when the round asked for one; step_check's own return
+    records a pull attempt (it pulls before anything is paid, same as
+    step_pick already did)."""
+    with repo() as (root, rp):
+        init(rp, 'b1,b2', '--accounts', '10')
+        day = time.strftime('%Y-%m-%d', time.gmtime())
+        for b in ('b1', 'b2'):
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc0-com.json'), 'w'))
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc1-com.json'), 'w'))
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc2-com.json'), 'w'))
+        call(rp, 'next', '--max-seconds', '6', '--settle', '0.2')
+        log_text = open(os.path.join(root, RUNS, f'{D}-{L}-round.log')).read()
+        pick_line = next(x for x in log_text.splitlines() if x.startswith('$') and 'pick.py' in x)
+        check('pick.py got --today', f'--today {T}' in pick_line, True)
+        check('pick.py got --accounts 10', '--accounts 10' in pick_line, True)
+        pf = json.load(open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json')))
+        # step_check runs in a real subprocess (_prepare), so a monkeypatched
+        # git_pull in this process can't be observed there (M6: step_check
+        # never calling git_pull must still fail this test). This fixture's
+        # root has no .git, so a real call to batch.merge_upstream's own
+        # git_pull deterministically returns exactly this string; a mutant
+        # that drops the call would need to hardcode this same value to
+        # survive, which 'pull' in d (the old, trivially-true check) let
+        # through.
+        check("check's own step carries git_pull's real result, not just the key",
+              pf['steps']['check'].get('pull'), 'no git checkout here')
+
+
+def test_hiring_step_runs_only_when_h2_is_live():
+    """ORC-CUR: step_hiring is skipped ($0) with no Live hiring hook, runs
+    once per round and commits right after (like pick/find/bank) when one
+    is Live, is skipped again on a resume (the facts file is its own
+    lock), and a vendor failure is a red flag on the result, never a
+    PrepError."""
+    with repo({'live_hooks': [{'id': 'H1', 'signal': 'listing'}]}) as (root, rp):
+        init(rp, 'b1,b2')
+        day = time.strftime('%Y-%m-%d', time.gmtime())
+        for b in ('b1', 'b2'):
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc0-com.json'), 'w'))
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc1-com.json'), 'w'))
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc2-com.json'), 'w'))
+        call(rp, 'next', '--max-seconds', '6', '--settle', '0.2')
+        pf = json.load(open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json')))
+        check('H1 (listing) is not H2: hiring skipped', pf['steps']['hiring'].get('skipped') is not None, True)
+        check('hiring.py never ran', [x for x in calls(root) if x.startswith('hiring')], [])
+    with repo({'live_hooks': [{'id': 'H2', 'signal': 'hiring'}]}) as (root, rp):
+        init(rp, 'b1,b2')
+        day = time.strftime('%Y-%m-%d', time.gmtime())
+        for b in ('b1', 'b2'):
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc0-com.json'), 'w'))
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc1-com.json'), 'w'))
+            json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-{b}-find-{b}-acc2-com.json'), 'w'))
+        call(rp, 'next', '--max-seconds', '6', '--settle', '0.2')
+        pf = json.load(open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json')))
+        check('H2 (hiring) is Live: hiring ran', pf['steps']['hiring'].get('skipped'), None)
+        check('hiring ran once, cohort per batch, capped and labelled',
+              [x for x in calls(root) if x.startswith('hiring')],
+              [f'hiring --cohort {RUNS}/{D}-{L}-b1-cohort.txt --cohort {RUNS}/{D}-{L}-b2-cohort.txt '
+               f'--label {L}-hiring --cap-usd 0.1 --apply'])
+        check('hiring facts file written', os.path.exists(os.path.join(root, 'tools/research/runs',
+                                                                        f'{day}-{L}-hiring-facts.json')), True)
+        check('committed right after, like pick/find/bank',
+              'hiring done' in open(os.path.join(root, RUNS, f'{D}-{L}-round.log')).read(), True)
+        # a resume: the facts file is its own lock, hiring.py never runs again
+        before = len(calls(root))
+        pf['status'] = 'retry'
+        json.dump(pf, open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json'), 'w'))
+        with contextlib.redirect_stdout(io.StringIO()):
+            rp.cmd_prepare_bg(type('A', (), {'state': f'{RUNS}/{D}-{L}-round-state.json'}))
+        check('no second hiring run', [x for x in calls(root)[before:] if x.startswith('hiring')], [])
+
+
+def test_hiring_vendor_failure_is_a_red_flag_never_a_prep_error():
+    with repo({'live_hooks': [{'id': 'H2', 'signal': 'hiring'}], 'hiring_vendor_failed': True}) as (root, rp):
+        init(rp, 'b1')
+        day = time.strftime('%Y-%m-%d', time.gmtime())
+        json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-b1-find-b1-acc0-com.json'), 'w'))
+        json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-b1-find-b1-acc1-com.json'), 'w'))
+        json.dump({}, open(os.path.join(root, 'tools/finder/runs', f'{day}-{L}-b1-find-b1-acc2-com.json'), 'w'))
+        code, out = call(rp, 'next', '--max-seconds', '6', '--settle', '0.2')
+        pf = json.load(open(os.path.join(root, RUNS, f'{D}-{L}-round-prepare.json')))
+        check('prepare still finishes (not failed)', pf['status'], 'done')
+        check('the vendor failure is on the step as a red flag',
+              any('VENDOR FAILED' in f for f in pf['steps']['hiring'].get('red_flags') or []), True)
+
+
+def test_dispatch_pulls_then_reexecs_before_loading_round_dispatch():
+    """F1.8b: a stale VM's cmd_dispatch must see a just-merged archive
+    refusal, so it pulls and replaces itself with a fresh process before
+    round_dispatch.py is ever loaded, never dispatching in the same
+    process that was already running when the merge landed."""
+    with repo() as (root, rp):
+        init(rp, 'b1,b2')
+        FakeDispatch.calls = []
+        before_commits = len(commits(root))
+        reexeced = []
+        rp.reexec_self = lambda argv: reexeced.append(argv)
+        pulled = []
+        rp.git_pull = lambda: (pulled.append(1), 'pulled')[1]
+        os.environ.pop('ROUND_DISPATCH_REEXECED', None)
+        try:
+            line = f'Luka approved round {L}, batches b1: "go"'
+            code, out = call(rp, 'dispatch', '--approval', line, '--batches', 'b1')
+            check('pulled before anything else', pulled, [1])
+            check('reexec_self got this exact dispatch call back', reexeced,
+                  [['dispatch', '--batches', 'b1', '--approval', line]])
+            check('round_dispatch never loaded (the fake exec never returns there)', FakeDispatch.calls, [])
+            check('nothing committed in this process either', len(commits(root)), before_commits)
+            check('cmd_dispatch returns 1 here only because our fake reexec_self returned '
+                  '(prod os.execv never does)', code, 1)
+        finally:
+            os.environ['ROUND_DISPATCH_REEXECED'] = '1'
+        # the "child" process (env var now set, same as every other test's default): runs for real
+        FakeDispatch.calls = []
+        code, out = call(rp, 'dispatch', '--approval', line, '--batches', 'b1')
+        check('the re-exec\'d process dispatches normally', (code, FakeDispatch.calls),
+              (0, [('dispatch', ['b1'], False, line, False)]))
 
 
 def test_source_failed_counts_as_a_failed_search():
@@ -1166,7 +1306,10 @@ def test_contract_note():
 
 TESTS = (test_group_jobs, test_paths_and_responses, test_full_round, test_settle_merges_close_finishers,
          test_wave_holders, test_lookups_never_hold_a_wave, test_reissue_then_give_up, test_lost_process_relaunched, test_failed_stage_retry_once_then_failed,
-         test_init_resume_regenerates_pointers, test_prepare_skips_what_exists, test_source_failed_counts_as_a_failed_search,
+         test_init_resume_regenerates_pointers, test_prepare_skips_what_exists,
+         test_pick_gets_today_and_accounts_check_pulls_first, test_hiring_step_runs_only_when_h2_is_live,
+         test_hiring_vendor_failure_is_a_red_flag_never_a_prep_error,
+         test_dispatch_pulls_then_reexecs_before_loading_round_dispatch, test_source_failed_counts_as_a_failed_search,
          test_find_retry_and_prepare_failure,
          test_label_reuse_refused, test_second_next_waits_for_the_first, test_live_stage_never_launched_twice,
          test_quick_recall_does_not_burn_issues, test_takeover_guard, test_batches_tab_synced,

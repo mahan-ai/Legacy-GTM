@@ -36,7 +36,9 @@ through the subagents in `.cursor/agents/batch-*.md`, and you write the final re
 5. Keep your turn alive while anything runs. Long waits only through `batch.py wait`.
 6. Every subagent you start uses the model its file pins (`model: grok-4.7[fast=false]`,
    standard-tier Grok). Never pick another model for any subagent, and never use the built-in subagents (explore, browser) for
-   batch work: other models bill outside the plan's Grok pool.
+   batch work: other models bill outside the plan's Grok pool. `batch-openers` is retired
+   (2026-10-26): never launch it. Sales email 1 now comes from `batch-email1-writer` /
+   `batch-email1-verifier`.
 
 ## The loop
 
@@ -61,7 +63,7 @@ failed (rule 4). Then:
 3. Repeat until `next stage: None` and `TASK report`.
 
 Stage order: `prepare` → TASK listings → `contact` → (TASK listings again → `contact2`) →
-TASK openers + identify (in parallel) → `hooks-write` → TASK write → `hooks-judge` →
+TASK email1 + identify (in parallel) → `hooks-write` → TASK write + verify1 → `hooks-judge` →
 TASK judge → `finish` → TASK report. A stage with nothing to do moves straight on;
 always follow what `status` says is next.
 
@@ -74,16 +76,18 @@ names the exact response path to write; every response must be valid JSON.
 | TASK | Subagent | How |
 |---|---|---|
 | listings | `batch-listings` | split the prompt files into up to 3 groups, one subagent per group, all at once |
-| openers | `batch-openers` | one subagent, every opener prompt (keeps sentence shapes distinct across the batch) |
-| identify | `batch-identify` | one subagent per 3–4 prompt files, all at once, in parallel with openers |
+| email1 | `batch-email1-writer` | one subagent, every email1 prompt (keeps sentence shapes distinct across the batch) |
+| identify | `batch-identify` | one subagent per 3 to 4 prompt files, all at once, in parallel with email1 |
 | write | `batch-hook-writer` | one subagent, every write prompt |
+| verify1 | `batch-email1-verifier` | one subagent, every verify1 prompt (the one check on email1) |
 | judge | `batch-hook-judge` | one subagent, every judge prompt (the one verifier) |
 | report | you | below |
 
 Web research in subagents: the Exa MCP tools when they are available, otherwise the
 terminal: `python3 $X/exa_cli.py search "<query>" --job <job>` (5 results by default) and
 `python3 $X/exa_cli.py fetch <url> --job <job>`, where `<job>` is the subagent's job: listings,
-identify, openers or judge. It's logged so a round's Exa spend splits by job
+identify or judge (the email1 writer and verifier never search: they use only the facts in
+their prompt). It's logged so a round's Exa spend splits by job
 (context/process/19-exa-cost-trim.md).
 A prompt that says to load `mcp__exa__web_search_exa` / `web_fetch_exa` through ToolSearch
 means these.
@@ -100,13 +104,15 @@ and the run reports (re-verify numbers from the files, never from subagent notes
    11–50); target-role people banked ≥ 190; picks in the final plan ≥ 48; email picks with a
    verified email ≥ 38; personalised emails rendered ≥ 20; vendor spend ≤ $4.50.
 3. Minutes per stage (from the state file's started/ended) and the wall clock.
-4. Output checks: no greeting name that is one letter or an initial; every pick whose email
-   domain differs from the account's domain (table: person, email domain, account domain;
-   "Luka decides"); review rows without an email (0 expected); out-of-ICP or borderline
-   accounts with evidence ("Luka decides"; never change icp_status); copy rules (no em or en
-   dashes, no "came across / saw / noticed", no explaining their business to them).
+4. Output checks (1-7): no greeting name that is one letter or an initial; every pick whose
+   email domain differs from the account's domain (table: person, email domain, account
+   domain; "Luka decides"); review rows without an email (0 expected); out-of-ICP or
+   borderline accounts with evidence ("Luka decides"; never change icp_status); copy rules
+   (no em or en dashes, no "came across / saw / noticed", no explaining their business to
+   them); full company names; email 1 rules (the magnet line not sent word for word, or a
+   subject that does not match the hook's own filled subject).
 5. Table "Group | Accounts": 1 · Listing with days / 2 · Listing, no days / 3 · No listing of
-   their own (goes to content) / Not researched.
+   their own / Not researched.
 6. Table "Level | Lane | Use case | People" (the plan by campaign) and the lane totals.
 7. Spend: finder, email lookups (rounds, $), Exa.
 8. Anything that went wrong and how it was recovered.
@@ -130,3 +136,8 @@ Only when the message says Luka approved this batch:
 4. `python3 $X/batch.py commit --message "dispatched"`, then report pushed / held counts.
 5. Do **not** run `writeback.py`: it writes the planner sheet, which this machine can't. Say
    in your reply that writeback for `<TODAY>` is still to do where the sheet login exists.
+
+Two commands you never run yourself, the coordinator's: `sales_campaigns set-magnet`
+swaps one person's magnet or hook before their email sends; `sales_campaigns activate`
+puts the 4 magnet campaigns live, once per go-live. If Luka asks for either, relay the
+ask verbatim.

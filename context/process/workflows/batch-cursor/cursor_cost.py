@@ -44,12 +44,16 @@ RUNS = 'tools/planner/runs'
 RESEARCH = 'tools/research/runs'
 BASELINE = ('oct19a', 'oct21c', 'oct22a', 'oct22b')
 WAVE_WINDOW_S = 15 * 60
-PHASES = ('listings', 'openers', 'identify', 'write', 'judge')
-PHASE_NAME = {'listings': 'listings', 'openers': 'openers', 'identify': 'identify', 'write': 'hook-writer',
+PHASES = ('listings', 'openers', 'identify', 'email1', 'write', 'verify1', 'judge')
+PHASE_NAME = {'listings': 'listings', 'openers': 'openers (retired 2026-10-26)', 'identify': 'identify',
+              'email1': 'email1-writer', 'write': 'hook-writer', 'verify1': 'email1-verifier',
               'judge': 'hook-judge', 'agent': 'round agent'}
-# Typical $ per job (cursor-cost-research-2026-10-24 §2, least-squares over 78 waves):
-# only the split of a mixed wave uses them.
-KIND_WEIGHT = {'listings': 3.1, 'identify': 2.5, 'judge': 2.5, 'write': 2.1, 'openers': 1.5}
+# Typical $ per job (cursor-cost-research-2026-10-24 §2, least-squares over 78 waves,
+# all from before ORC-CUR): only the split of a mixed wave uses them. email1 and verify1
+# have no measured waves yet (ORC-CUR, 2026-10-26) -- ESTIMATE, carried over from the
+# kinds they replace (openers and the old judge pass) until a real round reruns the fit.
+KIND_WEIGHT = {'listings': 3.1, 'identify': 2.5, 'judge': 2.5, 'write': 2.1, 'openers': 1.5,
+               'email1': 1.5, 'verify1': 2.5}   # ESTIMATE
 SPEED_BAR = 1.15
 
 

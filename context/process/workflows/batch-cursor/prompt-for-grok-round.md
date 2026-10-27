@@ -65,6 +65,14 @@ messages and from files on `main` — never from memory.
 Through Cursor's built-in integration (subscription, not the API): repo `gtm-hub`,
 branch `main`, model Grok 4.7.
 
+**Rounds on demand, never on a schedule, while the HOLD banner stands.** The only rounds
+that launch are the ones Luka asks for himself, in his own words, right before you launch
+("Luka launches round `<label>`"). Put that exact line at the top of the agent's launch
+prompt, above the `Follow context/process/workflows/batch-cursor/AGENT-round.md` line
+below, and tell this conversation he launched it (the banner's exception clause,
+`AGENT-round.md`). Never launch on a timer, a recurring cadence, or because "it's been a
+while": only his own words, each time.
+
 Launch text (fill in the label, batches, and dates):
 
 > Follow `context/process/workflows/batch-cursor/AGENT-round.md`. Round label `<L>`,
@@ -112,8 +120,9 @@ Send Luka, from the agent's reply, in this order, word for word (never summarise
    rejected in Attio by the round's code (it says which, and any it could not reject); the
    research flags and output-check hits it lists are for Luka to hold before he approves
 3. the headline and the bars table
-4. the **Listing groups (round)** and **Plan by campaign (round)** tables: every batch
-   report ends with these two, on both systems
+4. the **Hook x magnet (round)** table (the Config line, the H2 row, and check 7's rule
+   hits), then the **Listing groups (round)** and **Plan by campaign (round)** tables:
+   every batch report ends with these three, on both systems
 5. the report path, and a link to the Attio "To approve" view
 
 If the agent's reply is missing one of these, take it from the round report on `main`
@@ -138,6 +147,12 @@ verbatim:
   rule-breakers are not all rejected", tell Luka verbatim; it re-runs once Attio is
   reachable. If the agent ends with
   `STOPPED` after such a refusal, ask Luka for a clean approval and relay that.
+- Luka may edit a draft himself in Attio (the subject, the hook line, the body) before he
+  approves it: that is expected, not a bug, and his edit is what goes out, word for word.
+  Never read his edits back to him or ask him to confirm them.
+- There is no deadline on his approval. A round can sit at `WAITING FOR APPROVAL`
+  overnight or longer with nothing wrong; approving late costs nothing, and you never
+  chase him for it (§0: only message when a decision or a step outcome needs relaying).
 
 ## 6. On `DISPATCHED`
 
@@ -148,7 +163,12 @@ Report to Luka in 3 lines (§0), read from the agent's reply:
    else "nothing waiting on you". This always includes a `Draft campaigns: ... Tell Luka
    they need his go to activate: ...` line from the dispatch gate (those leads wait in a
    Draft campaign and are never sent until Luka activates it; dispatch never activates;
-   the Claude Code side asks the same), and a writeback that was REFUSED.
+   the Claude Code side asks the same), a sales email the gate held for Luka, and a
+   writeback that was REFUSED. A held sales email is one of two kinds: `per_lead_invalid`
+   (his edit broke its Subject line): once he fixes it in Attio and says send it, relay
+   the §5 line naming that batch and the agent re-sends only that person; or
+   `readback_paused` (Smartlead held other text, so that lead is paused): the coordinator
+   fixes it with `unpush --fix --resume` on his word, never a new approval line.
 
 The other `[agent]` gate lines and the writeback result go to Luka only when he asks.
 With the `GSHEETS_*` secrets below, the agent writes the planner sheet itself. Only if it
@@ -171,6 +191,12 @@ A spend-guard stop (`SPEND GUARD REFUSES: Apify has $... left of this cycle's ca
 raise the Apify cap at console.apify.com, or wait for the reset date the line names. Once
 he says it is done, send the same agent his words verbatim, followed by:
 `Run round.py retry prepare, then round.py next and follow its NEXT line.`
+
+A stale outreach copy stop (`outreach copy: STALE ...` or `outreach copy: ERROR ...`)
+means the committed sales copy no longer matches the live Outreach Copy sheet, or
+couldn't be read. Nothing was paid. The fix is Luka's (or whoever edited the sheet):
+`python3 -m tools.ingest.outreach_copy export --apply` on the laptop, never yours or the
+agent's. Once he says it is done, the same retry line as above picks the round back up.
 
 ## Status, any time Luka asks
 
@@ -208,6 +234,8 @@ In the Cursor agent's Secrets, as environment variables:
 - `GSHEETS_REFRESH_TOKEN`
 - `ENGINE_URL`
 - `ENGINE_FACADE_KEY`
+- `TREG_TOKEN` (only when a Live sales hook's signal is hiring, H2. `check` prints
+  `treg: not needed (H2 not Live)` when it isn't set up and no Live hook needs it.)
 
 (`SENDING_PROVIDER` and `OPENROUTER_MODEL` are settings, not secrets — `batch.py`
 defaults them; no need to set them as Secrets.)

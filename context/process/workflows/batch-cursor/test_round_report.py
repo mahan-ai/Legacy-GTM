@@ -218,7 +218,7 @@ def test_report_fake_round():
         has('holds: judge', text, '| Gus Hale | judge:hold | firm outside the ICP')
         has('holds: planner account stop', text, '| Acct 2 b1 | accounts:out_of_icp | icp_status Out - Not PM |')
         has('group table', text, '| 1 · Listing with days | 1: Acct 0 b1 |')
-        has('group none', text, '| 3 · No listing of their own (goes to content) | 1: Acct 1 b1 |')
+        has('group none', text, '| 3 · No listing of their own | 1: Acct 1 b1 |')
         has('not researched', text, '| Not researched | 1: Acct 2 b1 |')
         has('plan table', text, '| L4 | sales | slow-listing | 1 |')
         has('linkedin row', text, '| L4 | podcast (LinkedIn) | guest-invite | 1 |')
@@ -242,6 +242,257 @@ def test_report_fake_round():
         has('no exa log: per-batch sentence says not logged', text,
             f'Listing research Exa calls from subagents: not logged (exa_cli.py logging started '
             f'{rr.EXA_LOGGING_STARTED}).')
+        has('hook x magnet section before listing groups', text, '### Hook x magnet (round)')
+        check('hook x magnet comes before listing groups', text.index('### Hook x magnet (round)')
+              < text.index('### Listing groups (round)'), True)
+        has('config line, no preflight read this fixture', text, 'Config: outreach copy unknown version (not checked)')
+        has('H2 not Live with no preflight', text, 'H2 (hiring): not Live.')
+        if rr.email1_tables_mod() is None:
+            has('check 7 degrades gracefully with no email1_tables.py yet', text,
+                'email1_tables.py is not built yet')
+        else:
+            has('no email1 run in this fixture: said so, never a crash', text,
+                'No email1 run for any batch this round.')
+
+
+FRAME = 'Hi {{first_name}},\n\n{{hook}} I can send you a one-page plan to lease it faster.\n\nBest,\nLuka'
+MAGNET_LINE = 'I can send you a one-page plan to lease it faster.'
+
+
+def e1_row(rid, hook, magnet, level, line, *, stop=None, subject='leasing at Acme', company='Acme',
+           listing_days=None, found_at='2026-10-13', listing_name='The Lenox', account_id='b1-a0',
+           window=(30, 90), detail=''):
+    """One email1 state.json person row (CONTEXT SS3.8), as W3's prepare and
+    verify-ingest leave it. `stop` (a reason code): held before review;
+    `window`: the hook criteria prepare copied into the row."""
+    status = 'stopped' if stop else 'verified'
+    facts = {}
+    if listing_days is not None:
+        facts = {'listing_category': {'name': 'listing_category', 'value': 'with_days', 'found_at': found_at},
+                 'listing_name': {'name': 'listing_name', 'value': listing_name, 'found_at': found_at},
+                 'listing_days': {'name': 'listing_days', 'value': str(listing_days), 'found_at': found_at}}
+    return {'record_id': rid, 'account_id': account_id, 'level': level, 'hook_id': hook, 'magnet_id': magnet,
+            'status': status, 'subject_1': subject, 'company_short': company, 'frame': FRAME,
+            'magnet_line': MAGNET_LINE, 'email_1': FRAME.replace('{{hook}}', line), 'listing_name': listing_name,
+            'hook': {'name': hook, 'signal': 'listing' if listing_days is not None else 'none',
+                     'criteria': {'listing_days': list(window)} if listing_days is not None else {}},
+            'facts': facts, 'stop': {'reason': stop, 'detail': detail} if stop else None}
+
+
+def email1_state(root, B, people, T_=None):
+    return w(root, f'tools/research/runs/{T_ or T}-{B}-email1/state.json', {'batch': B, 'people': people})
+
+
+class FakeET:
+    """email1_tables.py's settled API (origin/sm/W2-w2), signature for
+    signature: load_rows(root, batch) -> (run_id, people), rule_hits(people)
+    -> dict, pair_table(people) -> str, person_table(people) -> str. Reads
+    the same state.json files the real module does."""
+    seen_roots: list = []
+
+    @staticmethod
+    def load_rows(root, batch):
+        FakeET.seen_roots.append(root)
+        names = sorted(n for n in os.listdir(root) if n.endswith(f'-{batch}-email1'))
+        if not names:
+            return None, {}
+        return names[-1], json.load(open(os.path.join(root, names[-1], 'state.json')))['people']
+
+    @staticmethod
+    def rule_hits(people):
+        v = [r for r in people.values() if r.get('status') == 'verified']
+        return {'people': len(v), 'stopped': len(people) - len(v), 'findings': {'em_dash': 1},
+                'flags': {'email1:same_shape': 2}, 'magnet_altered': 1, 'subject_mismatch': 1}
+
+    @staticmethod
+    def pair_table(people):
+        return '| Hook | Magnet | L4 | L3 | L2 | L1 | Total |\n|---|---|---|---|---|---|---|\n' + \
+               f'| H1 | 24 | {len(people)} | 0 | 0 | 0 | {len(people)} |\n\nHeld before review: 0 (none)'
+
+    @staticmethod
+    def person_table(people):
+        return '| Record | Campaign | Pair | Subject |\n|---|---|---|---|\n' + \
+               '\n'.join(f'| {rid} |  |  | {r.get("subject_1")} |' for rid, r in sorted(people.items()))
+
+
+def hook_magnet_round(root):
+    rs = make_round(root)
+    L_ = rs['label']
+    w(root, f'{RUNS}/{rs["plan_date"]}-{L_}-preflight.json',
+      {'at': '2026-10-26T12:00:00Z',
+       'outreach_copy': {'status': 'fresh', 'version': 'oc-test-9', 'live_hooks': [
+           {'id': 'H1', 'signal': 'listing'}, {'id': 'H2', 'signal': 'hiring'}]}})
+    w(root, f'tools/research/runs/2026-10-13-{L_}-hiring-facts.json', {'facts': []})
+    for b in ('b1', 'b2'):
+        email1_state(root, f'{L_}-{b}', {
+            f'{b}-p1': e1_row(f'{b}-p1', 'H1', '24', 'L4', 'The Lenox has been listed 40 days.', listing_days=40),
+            f'{b}-p2': e1_row(f'{b}-p2', 'H1', '24', 'L3', 'The Lenox has been listed 40 days.', listing_days=40,
+                              stop='verify1:hold')})
+    return rs
+
+
+def test_hook_magnet_section_with_live_h2_and_a_fake_email1_tables():
+    """ORC-CUR check 7 / Config line / H2 row through a fake that mirrors
+    W2's email1_tables API exactly (load_rows(root, batch) -> (run_id,
+    people) and the rest take the people dict), so a signature drift fails
+    here instead of hiding behind 'No email1 run'."""
+    with tempfile.TemporaryDirectory() as root:
+        rs = hook_magnet_round(root)
+        real = rr.email1_tables_mod
+        rr.email1_tables_mod = lambda: FakeET()
+        FakeET.seen_roots = []
+        try:
+            text = open(os.path.join(root, rr.draft(rs, root))).read()
+        finally:
+            rr.email1_tables_mod = real
+        has('config line shows the real version and status', text, 'Config: outreach copy oc-test-9 (fresh), '
+            '2 live hook(s).')
+        has('H2 row says Live and that hiring.py ran', text, 'H2 (hiring): Live, hiring.py ran this round.')
+        check('load_rows got the runs dir under the round root, once per batch', FakeET.seen_roots,
+              [os.path.join(root, 'tools/research/runs')] * 2)
+        has('both batches\' runs named', text, f'{L}-b2 `{T}-{L}-b2-email1` (2 people)')
+        check('never the no-run line', 'No email1 run' in text, False)
+        has('the pair table header (F12.4)', text, '| Hook | Magnet | L4 | L3 | L2 | L1 | Total |')
+        has('one people dict across the round', text, '| H1 | 24 | 4 | 0 | 0 | 0 | 4 |')
+        has('the person table', text, '| b2-p2 |  |  | leasing at Acme |')
+        has('check 7 from rule_hits', text, 'Email 1 rules: 5 hits (check 7 = 5; 2 verified email(s), 2 held before '
+            'review); findings em_dash 1; flags email1:same_shape 2; magnet_altered 1; subject_mismatch 1')
+        check('the section sits before the listing groups', text.index('Email 1 rules:')
+              < text.index('### Listing groups (round)'), True)
+
+
+def test_hook_magnet_section_with_the_real_email1_tables_when_present():
+    """W2's real email1_tables.py, once it sits beside batch-cursor (after
+    the merge; before it, nothing to test): its check_email1 import is
+    replaced by a clean fake (W2's own test does the same), so the report
+    must show the real pair table and 'Email 1 rules: 0 hits'."""
+    et = rr.email1_tables_mod()
+    if et is None:
+        return
+    if hasattr(et, '_check_email1'):
+        et._check_email1 = lambda: (lambda line, row: (line, [], []))
+    with tempfile.TemporaryDirectory() as root:
+        rs = hook_magnet_round(root)
+        real = rr.email1_tables_mod
+        rr.email1_tables_mod = lambda: et
+        try:
+            text = open(os.path.join(root, rr.draft(rs, root))).read()
+        finally:
+            rr.email1_tables_mod = real
+        check('real module: never the no-run line', 'No email1 run' in text, False)
+        has('real module: pair table', text, '| H1 | 24 | 2 | 0 | 0 | 0 | 2 |')
+        has('real module: held before review', text, 'Held before review: 2 (verify1:hold 2)')
+        has('real module: check 7 clean', text, 'Email 1 rules: 0 hits (check 7 = 0; 2 verified email(s)')
+
+
+# ------------------------------------------------------------------ F9.6: auto-reject follows the pair
+
+def write_config(root, h91='listing_days: 30-90', m90=''):
+    """A real exported config (tools.ingest.outreach_copy.dumps of the
+    builder's phase-1 TEST sheet) at the round root, with H91's (and
+    optionally magnet 90's) listing_days window set."""
+    if REPO not in sys.path:
+        sys.path.insert(0, REPO)
+    from tools.ingest import outreach_copy as oc
+    from tools.ingest.fixtures.outreach_copy import builder
+    sb = builder.test_set_stage_1_2()
+    for e in sb._hooks:
+        if e[0] == 'row' and e[2][0] == 'H91':
+            e[2][7] = h91
+    for e in sb._magnets:
+        if e[0] == 'row' and e[2][0] == '90':
+            e[2][10] = m90
+    cfg, problems = oc.build(sb.raw(), '2026-10-26T00:00:00Z')
+    if cfg is None:
+        raise AssertionError(f'fixture config did not build: {[p.code for p in problems]}')
+    return w(root, rr.OUTREACH_COPY_YAML, oc.dumps(cfg))
+
+
+def f96_round(root, days, *, cat='with_days', gone_later=False, row_window=(30, 90), config=True, m90='',
+              extra_e1=None):
+    """b1: p1 (account b1-a0) has a verified H91 x 90 listing-hook email 1,
+    rendered into review; b1-a0's listing research says `days` (found on
+    AS_OF). p3 (account b1-a1, listing 75 days) has an opener only, with no
+    listing-hook email. The batch's old openers stamp is replaced by p3's."""
+    rs = make_round(root)
+    B1 = f'{L}-b1'
+    facts = [{'account_id': 'b1-a0', 'name': 'listing_category', 'value': cat, 'found_at': '2026-10-13'},
+             {'account_id': 'b1-a0', 'name': 'listing_name', 'value': 'The Lenox', 'found_at': '2026-10-13'},
+             {'account_id': 'b1-a0', 'name': 'listing_days', 'value': str(days), 'found_at': '2026-10-13'},
+             {'account_id': 'b1-a1', 'name': 'listing_category', 'value': 'with_days', 'found_at': '2026-10-13'},
+             {'account_id': 'b1-a1', 'name': 'listing_days', 'value': '75', 'found_at': '2026-10-13'}]
+    if gone_later:
+        facts.append({'account_id': 'b1-a0', 'name': 'listing_category', 'value': 'none', 'found_at': '2026-10-13'})
+    w(root, f'tools/research/runs/{T}-{B1}-listings-facts.json', {'facts': facts})
+    w(root, f'tools/research/runs/{T}-{B1}-openers-openers-stamp.json',
+      {'report': {'writes': [{'record_id': pid('b1', 3), 'outreach_hook': 'The Elm unit is up for rent.'}]}})
+    people = {pid('b1', 1): e1_row(pid('b1', 1), 'H91', '90', 'L4', 'The Lenox has been up a while.',
+                                   listing_days=days, window=row_window)}
+    people.update(extra_e1 or {})
+    email1_state(root, B1, people)
+    if config:
+        write_config(root, m90=m90)
+    return rs
+
+
+def listing_hits(rs, root):
+    return sorted((h['record_id'], h['rule'], h['draft']) for h in rr.rule_breakers(rs, root, AS_OF)
+                  if h['rule'] in ('listing_window', 'listing_gone', 'listing_70'))
+
+
+def test_f96_listing_hook_follows_its_pairs_window():
+    p1, p3 = pid('b1', 1), pid('b1', 3)
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 75)
+        check('75 days under a 30-90 window: not a hit; the opener at 75 still is, at 70',
+              listing_hits(rs, root), [(p3, 'listing_70', True)])
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 95)
+        check('95 days under a 30-90 window: a hit on the draft', listing_hits(rs, root),
+              [(p1, 'listing_window', True), (p3, 'listing_70', True)])
+        top = rr.text(rs, root, AS_OF).split('## Headline')[0]
+        has('the hold block names the pair, the window and the age', top,
+            "listing past its pair's listing_days max | listing facts: H91 x 90 window 30-90: listing_days 95 on "
+            "2026-10-13, so 95 days by 2026-10-13")
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 60, gone_later=True)
+        check('the listing is gone (the newest research says none): a hit', listing_hits(rs, root),
+              [(p1, 'listing_gone', True), (p3, 'listing_70', True)])
+
+
+def test_f96_window_comes_from_the_sheet_config():
+    p1, p3 = pid('b1', 1), pid('b1', 3)
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 75, row_window=(30, 60))
+        check('the config says 30-90, the row\'s prepare-time copy 30-60: the config wins, no hit',
+              listing_hits(rs, root), [(p3, 'listing_70', True)])
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 75, row_window=(30, 60), config=False)
+        check('no exported config: the row\'s own criteria stand in (75 > 60)', listing_hits(rs, root),
+              [(p1, 'listing_window', True), (p3, 'listing_70', True)])
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 85, m90='listing_days: 30-80')
+        check('the magnet narrows the pair: H91 30-90 x magnet 90 30-80, 85 is a hit', listing_hits(rs, root),
+              [(p1, 'listing_window', True), (p3, 'listing_70', True)])
+        has('the narrowed window is named', rr.text(rs, root, AS_OF), 'H91 x 90 window 30-80')
+
+
+def test_f96_email1_holds_are_read_and_never_the_70_day_rule():
+    p2 = pid('b1', 2)
+    held = {p2: e1_row(p2, 'H91', '90', 'L3', '', listing_days=40, stop='email1:held_by_writer',
+                       detail='listing gone: the Lenox is off their site')}
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 40, extra_e1=held)
+        hits = sorted((h['record_id'], h['rule'], h['draft']) for h in rr.rule_breakers(rs, root, AS_OF)
+                      if h['record_id'] == p2)
+        check('an email1 writer hold naming a gone listing is a listing_gone hit for that person', hits,
+              [(p2, 'listing_gone', True)])
+    held = {p2: e1_row(p2, 'H91', '90', 'L3', '', listing_days=40, stop='verify1:hold',
+                       detail='listing up 80 days: reads stale')}
+    with tempfile.TemporaryDirectory() as root:
+        rs = f96_round(root, 40, extra_e1=held)
+        check('a verifier hold that mentions 80 days is never the 70-day opener rule',
+              [h for h in rr.rule_breakers(rs, root, AS_OF) if h['record_id'] == p2], [])
 
 
 def test_subagent_exa_spend():
@@ -442,7 +693,11 @@ class FakeScripts:
         self.n += 1
         suffix = '-dispatch-dry-check' if dry else '-dispatch'
         path = f'tools/ingest/runs/{T}-{B}{suffix}' + (f'-{self.n}' if self.n > 1 else '') + '.json'
-        w(self.root, path, {'applied': applied, 'balanced': True, 'ended': f'{T}T15:00:00Z', 'stages': [
+        # 'started' matters now: report.newest/all (round_dispatch's lookup,
+        # replacing glob+mtime) filter by it whenever a caller passes
+        # `since`, exactly like a real report.build_report always sets.
+        w(self.root, path, {'applied': applied, 'balanced': True, 'started': rd.now(), 'ended': f'{T}T15:00:00Z',
+                            'stages': [
             {'name': 'dispatch', 'stopped': stopped}, {'name': 'preflight', 'stopped': pre},
             {'name': 'push', 'passed': passed, 'stopped': push}],
             'report': {'provider': 'smartlead', 'pushed': passed if applied else 0, 'routed': passed,
@@ -548,8 +803,11 @@ def quiet(fn, *a):
     return rc, buf.getvalue()
 
 
-def gate_case(root, b='b1', approved=3, before=False, **mut):
-    """The gate on one fake dry-run report, with one field changed."""
+def gate_case(root, b='b1', approved=3, before=False, review_problem=None, prior=None, **mut):
+    """The gate on one fake dry-run report, with one field changed.
+    `review_problem`/`prior` pass straight through to rd.gate (ORC-CUR rev 5:
+    the review-report-complete check and the earlier runs' pushes by id);
+    test_round_dispatch.py covers those cases end to end."""
     B = f'{L}-{b}'
     scripts = FakeScripts(root)
     if not before:
@@ -589,7 +847,8 @@ def gate_case(root, b='b1', approved=3, before=False, **mut):
             leads.setdefault('failures', []).append(
                 {'record_id': pid(b, v[0]), 'code': 'hook_not_approved', 'reason': v[1]})
     g = rd.gate(rep, plan=plan, routing=routing, review=review, approved=approved,
-                before_approval=before, provider_env=provider_env)
+                before_approval=before, provider_env=provider_env, review_problem=review_problem,
+                prior=prior)
     return g['ok'], [c['check'] for c in g['checks'] if not c['ok']]
 
 
@@ -1262,7 +1521,11 @@ def test_reject_rule_breakers():
             rd.attio_client = real
 
 
-TESTS = [test_report_fake_round, test_subagent_exa_spend, test_subagent_exa_per_round_file_and_jobs, test_exa_window_ends_with_the_round,
+TESTS = [test_report_fake_round, test_hook_magnet_section_with_live_h2_and_a_fake_email1_tables,
+         test_hook_magnet_section_with_the_real_email1_tables_when_present,
+         test_f96_listing_hook_follows_its_pairs_window, test_f96_window_comes_from_the_sheet_config,
+         test_f96_email1_holds_are_read_and_never_the_70_day_rule,
+        test_subagent_exa_spend, test_subagent_exa_per_round_file_and_jobs, test_exa_window_ends_with_the_round,
          test_prepull_bill_counted_once_at_round_level, test_exa_log_dates_no_created_is_empty,
          test_prepare_rerun_minutes, test_bank_rows_not_attributable, test_real_b1_read_only, test_gate_checks_one_at_a_time,
          test_approval_refusals, test_not_in_review_refusal, test_gate_stop_holds_later_batches,
