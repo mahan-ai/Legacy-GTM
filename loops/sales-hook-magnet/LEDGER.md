@@ -99,3 +99,4 @@ F14.6 smoke thread | waiting | step 1 SENT 18:19:34Z; step 2 not scheduled by Sm
 - Runs next on his words: D8 command + rows read-back, then the stage-1 pick (pick.py --apply --accounts 10).
 F14.6 smoke step 2 SENT 20:02:37Z (103 min after step 1); WAITING moved to 22:00Z for step 3 | dev_hist.py | Smartlead's follow-up scheduling on delay-0 steps is 35-105 min
 DS4 | CHECKED OFF | evidence/DS4/verify.txt (2 fresh verifiers PASS; F14.6 3 steps threaded 18:19/20:02/20:38Z) | WAITING cleared
+Stage-1 readiness (dry, no writes) | D8 dry: 9 cells (rows 2,3,7,9,11 -> Archived; 69-72 -> Live); pick.py --label sm-s1 --batches b1 --accounts 10 dry: outreach copy FRESH oc-2468ec81e7, held back 0, b1 10 accounts (5/5), pre-check 16/16 $0.00 | scratchpad/pick-dry-s1.log | only Luka's D8/D9/F1.8a lines remain
