@@ -4,8 +4,15 @@ No network: Slack, Smartlead, OpenRouter and Cal.com are `reply_agent._Fakes`;
 S3 and Attio are fakes; the lead magnet modules built in parallel
 (magnet_context, magnet_list, chase.magnet_dates, sales_send) are fakes of
 their CONTEXT §3.14 contracts, installed through `reply_agent.MAGNET_MODULES`.
-Byte-identity checks compare with the BASE-0 reply_agent read from git
-(`git show <base sha>:tools/ingest/reply_agent.py`).
+Byte-identity checks (F16.8, F16.16, F18.9, F20.1) compare with the
+loop-reverted reference: this tree's HEAD reply_agent.py with the loop's own
+commits reverted (every non-merge commit since the BASE-0 sha that touched
+reply_agent.py and carries the trailer `Loop: sales-hook-magnet`, reverted
+newest first with `git revert --no-commit` in a temporary detached worktree
+of HEAD, removed afterwards). Other sessions' changes to reply_agent.py stay
+in the reference; uncommitted edits to reply_agent.py are what gets tested.
+If the reference can't be built, the named check `loop-reverted reference`
+fails and every byte-identity check fails with it (no weaker fallback).
 
     python3 -m tools.ingest.test_magnet_reply
 """
@@ -17,8 +24,10 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import types
 import urllib.parse
 import urllib.request
@@ -271,31 +280,117 @@ class Mods:
 
 
 _BASE: list = []
+RA_PATH = "tools/ingest/reply_agent.py"
+BASE_SHA_FILE = os.path.join(ROOT, "loops", "sales-hook-magnet", "evidence", "BASE-0", "base-sha.txt")
+LOOP_TRAILER = "sales-hook-magnet"           # the trailer line `Loop: sales-hook-magnet`
+LOOP_CODE_RE = re.compile(r"MAGNET_|magnet_|delivery_refusal")   # the loop's identifiers; BASE-0 has none
+REFERENCE_CHECK = ("loop-reverted reference: HEAD's reply_agent.py with the loop's own commits "
+                   "reverted (git revert --no-commit, temp worktree)")
+
+
+class ReferenceBuildError(RuntimeError):
+    pass
+
+
+def _git(*args: str, cwd: str = ROOT, check: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True, timeout=45, check=check)
+
+
+def loop_commits(base: str) -> list[str]:
+    """Every non-merge commit in base..HEAD that touched reply_agent.py and
+    carries the trailer `Loop: sales-hook-magnet`, newest first (a child
+    always before its parent)."""
+    out = _git("log", "--no-merges", "--full-history", "--topo-order",
+               "--format=%H%x00%(trailers:key=Loop,valueonly,separator=%x2C)%x1e",
+               f"{base}..HEAD", "--", RA_PATH).stdout
+    found = []
+    for rec in out.split("\x1e"):
+        sha, _, values = rec.strip().partition("\x00")
+        if sha and LOOP_TRAILER in [v.strip() for v in values.split(",")]:
+            found.append(sha)
+    return found
+
+
+def _reset_to_head(wt: str, path: str) -> None:
+    """A path the reference never reads, conflicted by a whole-commit revert
+    (the loop's own test files): back to HEAD so the next revert can run."""
+    if _git("cat-file", "-e", f"HEAD:{path}", cwd=wt, check=False).returncode == 0:
+        _git("checkout", "HEAD", "--", path, cwd=wt)
+    else:
+        _git("rm", "-q", "-f", "--", path, cwd=wt)
+
+
+def loop_reverted_source() -> tuple[str, list[str], list[str]]:
+    """(reply_agent.py source, reverted shas, other paths reset to HEAD).
+    In a temporary detached worktree of HEAD, `git revert --no-commit` each
+    loop commit newest first, then read reply_agent.py. Raises
+    ReferenceBuildError when a revert doesn't apply cleanly to reply_agent.py
+    or loop code survives. The worktree is removed on every path."""
+    try:
+        with open(BASE_SHA_FILE) as f:
+            base = f.read().strip()
+    except OSError as e:
+        raise ReferenceBuildError(f"no BASE-0 sha: {e}") from e
+    if not base:
+        raise ReferenceBuildError(f"empty BASE-0 sha file {BASE_SHA_FILE}")
+    commits = loop_commits(base)
+    if not commits:
+        raise ReferenceBuildError(f"no `Loop: {LOOP_TRAILER}` commit touched {RA_PATH} since {base[:8]}")
+    tmp = os.path.realpath(tempfile.mkdtemp(prefix="w6-ref-"))
+    wt, reset = os.path.join(tmp, "wt"), []
+    try:
+        _git("worktree", "add", "--detach", "-q", wt, "HEAD")
+        for sha in commits:
+            r = _git("revert", "--no-commit", sha, cwd=wt, check=False)
+            if r.returncode == 0:
+                continue
+            unmerged = _git("diff", "--name-only", "--diff-filter=U", cwd=wt).stdout.splitlines()
+            if not unmerged or RA_PATH in unmerged:
+                raise ReferenceBuildError(
+                    f"git revert --no-commit {sha[:8]} did not apply cleanly to {RA_PATH}: "
+                    + " ".join(x.strip() for x in (r.stderr or r.stdout).splitlines()
+                               if x.strip() and not x.startswith("hint:"))[-300:])
+            for path in unmerged:
+                _reset_to_head(wt, path)
+            reset += [p for p in unmerged if p not in reset]
+        with open(os.path.join(wt, RA_PATH)) as f:
+            src = f.read()
+    finally:
+        if _git("worktree", "remove", "--force", wt, check=False).returncode != 0:
+            shutil.rmtree(wt, ignore_errors=True)
+            if wt in _git("worktree", "list", "--porcelain", check=False).stdout:
+                _git("worktree", "prune", check=False)
+        shutil.rmtree(tmp, ignore_errors=True)
+    leaked = LOOP_CODE_RE.search(src)
+    if leaked:
+        line = src.count("\n", 0, leaked.start()) + 1
+        raise ReferenceBuildError(f"loop code survives the reverts ({leaked.group(0)!r} at line {line}): "
+                                  "a loop change to reply_agent.py outside a trailered commit")
+    return src, commits, reset
 
 
 def base_module():
-    """The BASE-0 reply_agent (git), loaded beside this tree's modules so
-    its relative imports resolve here. None when git can't give it."""
+    """The loop-reverted reference reply_agent (built once), loaded beside
+    this tree's modules so its relative imports resolve here. When it can't
+    be built, REFERENCE_CHECK fails loudly and this returns None, so every
+    byte-identity check fails too (never a weaker comparison)."""
     if _BASE:
         return _BASE[0]
-    mod = None
+    mod, name = None, "tools.ingest._reply_agent_base"
     try:
-        with open(os.path.join(ROOT, "loops", "sales-hook-magnet", "evidence", "BASE-0", "base-sha.txt")) as f:
-            ref = f.read().strip() or "origin/main"
-    except OSError:
-        ref = "origin/main"
-    try:
-        src = subprocess.run(["git", "-C", ROOT, "show", f"{ref}:tools/ingest/reply_agent.py"],
-                             capture_output=True, text=True, timeout=30, check=True).stdout
-        name = "tools.ingest._reply_agent_base"
+        src, commits, reset = loop_reverted_source()
         mod = types.ModuleType(name)
         mod.__package__ = "tools.ingest"
         mod.__file__ = ra.__file__
         sys.modules[name] = mod
-        exec(compile(src, f"<{ref}:tools/ingest/reply_agent.py>", "exec"), mod.__dict__)
+        exec(compile(src, f"<HEAD minus {len(commits)} loop commits:{RA_PATH}>", "exec"), mod.__dict__)
+        print(f"  (reference: HEAD's {RA_PATH} minus {len(commits)} `Loop: {LOOP_TRAILER}` commits "
+              f"{' '.join(c[:8] for c in commits)}; temp worktree removed"
+              + (f"; unread paths reset to HEAD: {', '.join(reset)}" if reset else "") + ")")
     except Exception as e:
-        print(f"  (base reply_agent unavailable: {type(e).__name__}; byte checks compare MAGNET_REPLY=off)")
+        sys.modules.pop(name, None)
         mod = None
+        check(f"{REFERENCE_CHECK}: built ({type(e).__name__}: {e})", False)
     _BASE.append(mod)
     return mod
 
@@ -581,8 +676,9 @@ def signature(t: NS, r: dict) -> dict:
 
 def same_as_base(label: str, email: str, cid: str, outs, *, text: str = "Yes please, send it over.",
                  mods: Mods | None = None) -> dict:
-    """The turn on this tree with MAGNET_REPLY on and off, and on the BASE-0
-    module: byte-identical model request, card, sends and decision."""
+    """The turn on this tree with MAGNET_REPLY on and off, and on the
+    loop-reverted reference: byte-identical model request, card, sends and
+    decision. No reference = the check fails (never compared with off)."""
     sigs = {}
     for name, mod, extra in (("on", ra, {"magnet_reply": True}), ("off", ra, {"magnet_reply": False}),
                              ("base", base_module(), {})):
@@ -591,10 +687,10 @@ def same_as_base(label: str, email: str, cid: str, outs, *, text: str = "Yes ple
         t = make(mod, mods=mods, **extra)
         r = run(t, email, cid, [dict(o) for o in (outs if isinstance(outs, list) else [outs])], text=text)
         sigs[name] = signature(t, r)
-    ref = sigs.get("base") or sigs["off"]
-    check(f"{label}: MAGNET_REPLY on and off byte-identical to the BASE-0 module "
-          f"({'base' if 'base' in sigs else 'off'}): model request, card, sends, decision",
-          bool(ref["messages"]) and bool(ref["parent"])
+    ref = sigs.get("base")
+    check(f"{label}: MAGNET_REPLY on and off byte-identical to the loop-reverted reference: "
+          "model request, card, sends, decision",
+          ref is not None and bool(ref["messages"]) and bool(ref["parent"])
           and json.dumps(sigs["on"], sort_keys=True) == json.dumps(ref, sort_keys=True)
           and json.dumps(sigs["off"], sort_keys=True) == json.dumps(ref, sort_keys=True))
     return sigs
@@ -1006,16 +1102,17 @@ def test_f16_16_card() -> None:
     check("a replay (no enrollment id): the person's enrollment in this campaign is found",
           (out4.get("magnet_ref") or {}).get("magnet_id") == "91" and out4["magnet_ref"]["source"] == "enrollment")
     base = base_module()
-    if base is not None:
-        same = True
-        for email, cid in ((SAM, OLD_CID), (DANA, POD_CID), (MORGAN, ADV_CID), (DANA, CON_CID)):
-            e = event(email, cid)
-            lead_x = ra.fixture_crm(e)
-            same = same and json.dumps(ra.parent_blocks(e, lead_x, "Sounds good."), sort_keys=True) == \
-                json.dumps(base.parent_blocks(e, lead_x, "Sounds good."), sort_keys=True) and \
-                json.dumps(ra.parent_blocks(e, lead_x, "Sounds good.", magnet_pair=None), sort_keys=True) == \
-                json.dumps(base.parent_blocks(e, lead_x, "Sounds good."), sort_keys=True)
-        check("old sales, podcast, advice, content: parent_blocks byte-identical to BASE-0", same)
+    same = base is not None
+    for email, cid in ((SAM, OLD_CID), (DANA, POD_CID), (MORGAN, ADV_CID), (DANA, CON_CID)):
+        if not same:
+            break
+        e = event(email, cid)
+        lead_x = ra.fixture_crm(e)
+        want = json.dumps(base.parent_blocks(e, lead_x, "Sounds good."), sort_keys=True)
+        same = json.dumps(ra.parent_blocks(e, lead_x, "Sounds good."), sort_keys=True) == want and \
+            json.dumps(ra.parent_blocks(e, lead_x, "Sounds good.", magnet_pair=None), sort_keys=True) == want
+    check("old sales, podcast, advice, content (no ids): parent_blocks byte-identical to the loop-reverted reference",
+          same)
 
 
 def test_f16_17_stores() -> None:
@@ -1639,7 +1736,7 @@ def test_f18_8_edges() -> None:
 
 
 def test_f18_9_plans_unchanged() -> None:
-    print("F18.9 · threads without a magnet: the chase listing is byte-identical to the BASE-0 module")
+    print("F18.9 · threads without a magnet: the chase listing is byte-identical to the loop-reverted reference")
     days = (DUE_RUN, datetime(2026, 10, 12, 13, 0, tzinfo=timezone.utc), datetime(2026, 10, 20, 13, 0, tzinfo=timezone.utc))
     outs: dict = {}
     for name, mod in (("this", ra), ("base", base_module())):
@@ -1657,8 +1754,8 @@ def test_f18_9_plans_unchanged() -> None:
     this = outs.get("this") or []
     check("two threads listed on each day, no magnet line for them",
           all(x.count("\n- ") + x.startswith("- ") >= 2 for x in this) and not any("magnet:" in x for x in this))
-    if "base" in outs:
-        check("the dry chase listing equals the BASE-0 module's, day for day", this == outs["base"])
+    check("the dry chase listing equals the loop-reverted reference's, day for day",
+          "base" in outs and this == outs["base"])
 
 
 def test_f21_9_rollback_supersede() -> None:
@@ -1678,8 +1775,8 @@ def test_f21_9_rollback_supersede() -> None:
     check("its Send now hits the existing `superseded` refusal; nothing sent",
           r.get("status") == "superseded" and len(send_bodies(t)) == 1)
     base = base_module()
-    if base is not None:
-        check("the pre-loop send_refusal refuses it too", base.send_refusal(d, did, st) == "superseded")
+    check("the pre-loop send_refusal (loop-reverted reference) refuses it too",
+          base is not None and base.send_refusal(d, did, st) == "superseded")
     reopened = chase_run(t, DUE_RUN + timedelta(days=3), apply=False)
     check("a rolled-back draft never re-opens the magnet", "re-opened" not in str(item_for(reopened, L4).get("magnet")))
     calls: list = []
