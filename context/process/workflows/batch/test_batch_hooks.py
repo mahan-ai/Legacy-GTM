@@ -353,15 +353,22 @@ a = sys.argv[1:]
 sys.exit(3 if a[a.index('--account') + 1].startswith('bad') else 0)
 '''
 FAKE_DISPATCH = '''import json, sys
+from datetime import datetime, timezone
 a = sys.argv[1:]
 label = a[a.index('--label') + 1]
 with open(f'tools/ingest/runs/2026-10-15-{label}.json', 'w') as f:
-    json.dump({'applied': '--apply' in a, 'balanced': True, 'report': {'pushed': 2}}, f)
+    json.dump({'applied': '--apply' in a, 'balanced': True,
+               'started': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+               'report': {'pushed': 2}}, f)
 '''
 
 
 class Repo:
-    """A throwaway git repo with the real script, a fake batch_log.py and fake tools modules."""
+    """A throwaway git repo with the real script, a fake batch_log.py and fake
+    tools modules. dispatch.sh (F15.11, F23.8, F23.11, F24.1, 2026-10-26) also
+    runs `tools.ingest.sales_send gate` for real before any dry run, so this
+    carries the REAL tools/ingest/{sales_send,report,ledger,attio}.py and
+    tools/observe.py too (test_dispatch_sh.py's own Repo does the same)."""
 
     def __init__(self, script):
         self.script = script
@@ -371,8 +378,14 @@ class Repo:
         w = os.path.join(self.dir, 'context/process/workflows/batch')
         os.makedirs(w)
         shutil.copy(os.path.join(HERE, self.script), w)
+        shutil.copy(os.path.join(HERE, 'linkedin_guard.py'), w)
         with open(os.path.join(w, 'batch_log.py'), 'w') as f:
             f.write(FAKE_BATCH_LOG)
+        root = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
+        os.makedirs(os.path.join(self.dir, 'tools/ingest'), exist_ok=True)
+        for rel in ('tools/ingest/sales_send.py', 'tools/ingest/report.py', 'tools/ingest/ledger.py',
+                    'tools/ingest/attio.py', 'tools/observe.py'):
+            shutil.copy(os.path.join(root, rel), os.path.join(self.dir, rel))
         for rel, body in (('tools/__init__.py', ''), ('tools/finder/__init__.py', ''),
                           ('tools/finder/__main__.py', FAKE_FINDER), ('tools/ingest/__init__.py', ''),
                           ('tools/ingest/dispatch.py', FAKE_DISPATCH), ('.env', '')):
@@ -473,9 +486,10 @@ const CONTACT = { contact_spend_usd: 0.5, rounds: 3, emails_found: 10, emails_fa
 const base = { repo: '/r', plan_date: '2026-10-06', today: '2026-10-15', plan_today: '2026-10-12', batch: 'loop-x-b1',
   cohort: 'tools/planner/runs/2026-10-06-loop-x-b1-cohort.txt', planlock: '/r/planlock.sh', skip_sweep: true }
 const run = async (args, answers) => {
-  const labels = [], logs = []
+  const labels = [], logs = [], calls = []
   const agent = async (prompt, o) => {
     labels.push(o.label)
+    calls.push({ label: o.label, prompt })
     const k = Object.keys(answers).find(a => o.label === a || o.label.startsWith(a + '-'))
     if (k === undefined) throw new Error('unexpected agent ' + o.label)
     return answers[k]
@@ -484,7 +498,7 @@ const run = async (args, answers) => {
   try {
     result = await wf(args, agent, (fs) => Promise.all(fs.map(f => f())), () => {}, (m) => logs.push(m))
   } catch (e) { error = String(e) }
-  return { result, error, labels, logs }
+  return { result, error, labels, logs, calls }
 }
 ;(async () => {
   // the contact agent comes back empty twice: the stop carries what the relaunch needs
@@ -497,13 +511,27 @@ const run = async (args, answers) => {
   const c = await run(base, { 'find+bank+plan': FIND, 'listings-r1': { written: true, notes: '' },
     'listings-ingest': { facts_path: 'tools/research/runs/f-facts.json', notes: '' }, 'contact+final': null,
     'contact+final-continue': null })
+  // the full v5 happy path (ORC-CC, F11.10, F12.1, F12.4): email1 replaces
+  // openers, and the two agent labels are 'email1-write'/'email1-verify'.
+  const d = await run(base, { 'find+bank+plan': FIND, 'listings-r1': { written: true, notes: '' },
+    'listings-ingest': { facts_path: 'tools/research/runs/f-facts.json', notes: '' },
+    'contact+final': CONTACT,
+    'prep-writes': { email1_run_id: '2026-10-15-loop-x-b1-email1', email1_prompts: ['/r/e1-01.md'],
+      hooks_run_id: '2026-10-15-loop-x-b1-hooks', identify_prompts: ['/r/id-01.md'], notes: '' },
+    'email1-write': { ok: true, judge_prompts: ['/r/verify1-01.md'], notes: '' },
+    'email1-verify': { ok: true, notes: '' },
+    'hooks-identify': { written: true, notes: '' },
+    'hooks-write': { ok: true, judge_prompts: ['/r/judge-01.md'], notes: '' },
+    'hooks-judge': { ok: true, notes: '' },
+    'stamp+render+report': { report_markdown: '# report', review_rows_written: 5, spend_usd: 1.5,
+      index_appended: true, notes: '' } })
   // the relaunch with presence_ok, facts_path from the stop, the driver's json, and a find without
   // listing_prompts (one built by hand): it must not crash on the find log line
   const r = a.result || {}
   const find = Object.assign({}, FIND); delete find.listing_prompts
   const b = await run(Object.assign({}, base, { resume_from: 'contact', find, presence_ok: r.presence_ok,
     facts_path: r.facts_path, contact: CONTACT }), { 'prep-writes': null })
-  console.log(JSON.stringify({ a, b, c, FIND }))
+  console.log(JSON.stringify({ a, b, c, d, FIND }))
 })()
 """
 
@@ -539,6 +567,23 @@ def test_v5_contact_stop_and_resume():
               'presence' in c['labels'], False)
         check('v5: linkedin left out -> presence_ok false in the stop', (c.get('result') or {}).get('presence_ok'), False)
         check('v5: linkedin: true -> the presence agent runs', 'presence' in a['labels'], True)
+        dd = out['d']
+        check('v5 full run: no crash', dd['error'], None)
+        check('v5 full run: reaches the report (the happy path)', (dd.get('result') or {}).get('final'),
+              {'report_markdown': '# report', 'review_rows_written': 5, 'spend_usd': 1.5,
+               'index_appended': True, 'notes': ''})
+        want_labels = {'prep-writes', 'email1-write', 'email1-verify', 'hooks-identify', 'hooks-write',
+                      'hooks-judge', 'stamp+render+report'}
+        check('v5 full run: email1-write and email1-verify run, in parallel with the hooks pipeline; no openers',
+              (want_labels <= set(dd['labels']), 'openers' in dd['labels']), (True, False))
+        prompts = {c['label']: c['prompt'] for c in dd['calls']}
+        check('v5 full run: email1 prepare carries --batch B (F11.10)',
+              'email1 prepare' in prompts['prep-writes'] and '--batch loop-x-b1' in prompts['prep-writes'], True)
+        check('v5 full run: review render carries --vars <verified file>',
+              '--vars tools/research/runs/2026-10-15-loop-x-b1-email1-email1-verified.json'
+              in prompts['stamp+render+report'], True)
+        check('v5 full run: no agent prompt hard-codes the listing window (F9.5)',
+              any('UNDER 70' in p or '70+' in p or '30-69' in p for p in prompts.values()), False)
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
