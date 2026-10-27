@@ -1,0 +1,29 @@
+VERIFY F1.11 · verifier verify-ds1-git (not worker W0) · at 2026-10-27T08:33:21Z
+cmd: cd /Users/lukaeric/.superset/projects/gtm-hub-live && git fetch -q origin; git show origin/main:loops/sales-hook-magnet/evidence/BASE-0/base-sha.txt; git ls-tree --name-only origin/main loops/sales-hook-magnet/ ; git log -1 --format=%h origin/main -- tools/ingest/runs/2026-10-26-pause-old-sales-campaigns.json
+exit: 0
+output:
+a558717df5e2585431bb70237d4e0e11b777457d
+loops/sales-hook-magnet/.gitignore
+loops/sales-hook-magnet/ARCHITECT-REVIEW.md
+loops/sales-hook-magnet/CONTEXT.md
+loops/sales-hook-magnet/GOAL.txt
+loops/sales-hook-magnet/LEDGER.md
+loops/sales-hook-magnet/LOOP.md
+loops/sales-hook-magnet/PRD.md
+loops/sales-hook-magnet/WAVES.md
+loops/sales-hook-magnet/evidence
+loops/sales-hook-magnet/fixtures
+loops/sales-hook-magnet/sheet_compare.py
+loops/sales-hook-magnet/spec
+loops/sales-hook-magnet/test_sheet_compare.py
+d03cba27
+
+cmd (supporting): git show origin/main:loops/sales-hook-magnet/.gitignore; git log -1 --format='%h %s' origin/main -- tools/ingest/runs/2026-10-25-pause-old-sales.json; git show -s --format='%(trailers:key=Loop)' d03cba27; git ls-tree -r --name-only origin/main loops/sales-hook-magnet | grep -c '\.zip$'
+exit: 0
+output:
+*.zip
+d03cba27 sales-hook-magnet Step 0: base sha, prod-0 sha, banners, cursor-oct23a archived
+Loop: sales-hook-magnet
+0
+
+note: The Evidence line shows: the base sha (a558717d…), the folder listing, and commit d03cba27, which carries the Loop trailer and adds both pause reports plus .gitignore '*.zip'. spec/ holds rulings-2026-10-24-26.md, and there are 0 zips in the tree. Gaps, informational only: (1) loops/sales-hook-magnet/digest.sh is not on origin/main yet, though the F1.11 prose lists it (F26.1 builds it later). (2) The folder's first commit, 13bfd3dd (spec, GOAL, CONTEXT, rulings), has no Loop trailer. It sits below base, so LOOPDIFF ignores it. (3) Two post-base commits on the loop folder lack the 'Loop: sales-hook-magnet' trailer: fb68e1fb (WAVES.md) and 8c4a82b5 (GOAL.txt). LOOPDIFF would list them as 'other sessions, not ours'.

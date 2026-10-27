@@ -1,0 +1,7 @@
+VERIFY F1.4 · verifier verify-ds1-state (not worker W0) · at 2026-10-27T08:32:39Z
+cmd: git fetch -q origin && git show origin/main:context/process/workflows/batch/archived-batches.json | python3 -c "import json,sys;d=json.load(sys.stdin);print(sorted(k for k in d if k.startswith('cursor-oct23a')))"
+exit: 0
+output:
+['cursor-oct23a-b1', 'cursor-oct23a-b2', 'cursor-oct23a-b3', 'cursor-oct23a-b4']
+
+note: Matches the Evidence line exactly.
