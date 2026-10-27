@@ -240,6 +240,36 @@ DESIRED: dict[str, list[dict]] = {
             "options": ["instantly", "smartlead", "unipile"],  # lowercase on purpose, per the design doc
             "description": "Which sending provider this enrollment lives on, written by dispatch.",
         },
+        # DS-2 (sales hook x magnet phase 1, CONTEXT.md §3.10, F13): three
+        # create-only text attributes for the per-lead sales path. Written
+        # once, at push time (`sales_send.enrollment_values`, W4), and never
+        # updated after — not even by `set-magnet` (CONTEXT.md §3.14), which
+        # rewrites a person's send_vars but leaves an already-created
+        # enrollment's ids alone except through its own documented "after
+        # dispatch" branch. A referral enrollment banked out of a magnet
+        # thread carries X's copy of these three (`referrals.bank_referral`,
+        # F16.10).
+        {
+            "api_slug": "hook_id",
+            "title": "Hook id",
+            "type": "text",
+            "options": [],
+            "description": "Outreach Copy hook id of the per-lead sales email this enrollment sent.",
+        },
+        {
+            "api_slug": "magnet_id",
+            "title": "Magnet id",
+            "type": "text",
+            "options": [],
+            "description": "Lead magnet id this enrollment offered; never sent twice to a person.",
+        },
+        {
+            "api_slug": "config_version",
+            "title": "Config version",
+            "type": "text",
+            "options": [],
+            "description": "Outreach Copy YAML version the email was written from.",
+        },
     ],
     # One create-only attribute for the LinkedIn engine (D6/D7,
     # decisions.md 2026-09-17): the mirror's durable receipt key for exact

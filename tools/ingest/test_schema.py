@@ -700,11 +700,17 @@ def test_apply_creates_everything_when_all_missing() -> None:
 # exercise (so the shared totals `_TOTAL_ATTRS`/`_TOTAL_OPTS` above already
 # grew to include them) — the tests below assert the new object's own shape
 # and behaviour explicitly, on top of that generic coverage.
+#
+# DS-2 (sales hook x magnet phase 1, 2026-10-26) adds three more, same
+# create-only posture: `hook_id`, `magnet_id`, `config_version` (text, no
+# options) — CONTEXT.md §3.10.
 
 def test_campaign_enrollments_desired_shape() -> None:
     fields = {f["api_slug"]: f for f in schema.DESIRED["campaign_enrollments"]}
-    check("campaign_enrollments has the three WP11 attributes plus outcome (Never sent, 2026-09-16)",
-          set(fields), {"smartlead_campaign_id", "smartlead_lead_id", "provider", "outcome"})
+    check("campaign_enrollments has the three WP11 attributes, outcome (Never sent, "
+          "2026-09-16) and the three DS-2 sales hook x magnet id fields",
+          set(fields), {"smartlead_campaign_id", "smartlead_lead_id", "provider", "outcome",
+                       "hook_id", "magnet_id", "config_version"})
     check("outcome is a select that carries Never sent last, after the eight existing values",
           (fields["outcome"]["type"], fields["outcome"]["options"][-1], len(fields["outcome"]["options"])),
           ("select", "Never sent", 9))
@@ -718,6 +724,12 @@ def test_campaign_enrollments_desired_shape() -> None:
           "(unipile = the LinkedIn engine, 2026-09-24)",
           (fields["provider"]["type"], fields["provider"]["options"]),
           ("select", ["instantly", "smartlead", "unipile"]))
+    check("hook_id is text with no options",
+          (fields["hook_id"]["type"], fields["hook_id"]["options"]), ("text", []))
+    check("magnet_id is text with no options",
+          (fields["magnet_id"]["type"], fields["magnet_id"]["options"]), ("text", []))
+    check("config_version is text with no options",
+          (fields["config_version"]["type"], fields["config_version"]["options"]), ("text", []))
     # instantly_campaign_id / instantly_lead_id are pre-existing attributes on
     # campaign_enrollments this module has never created — WP11 adds new
     # fields beside them and must never rename or adopt them into DESIRED.
@@ -727,15 +739,17 @@ def test_campaign_enrollments_desired_shape() -> None:
           "instantly_lead_id" in fields, False)
 
 
+_CE_TEXT_ATTRS = {"smartlead_campaign_id", "smartlead_lead_id", "hook_id", "magnet_id",
+                  "config_version"}
+
+
 def test_campaign_enrollments_check_reports_all_three_missing() -> None:
     fake = _bare_fake()
     report = schema.check(fake)
     missing_attrs = {k for k in report["items"]["attributes"] if k.startswith("campaign_enrollments.")}
-    check("check reports all four campaign_enrollments attributes missing on a bare workspace",
-          missing_attrs, {"campaign_enrollments.smartlead_campaign_id",
-                          "campaign_enrollments.smartlead_lead_id",
-                          "campaign_enrollments.provider",
-                          "campaign_enrollments.outcome"})
+    check("check reports all seven campaign_enrollments attributes missing on a bare "
+          "workspace (the original four plus DS-2's hook_id/magnet_id/config_version)",
+          missing_attrs, {f"campaign_enrollments.{a}" for a in _CE_TEXT_ATTRS | {"provider", "outcome"}})
     missing_opts = {k for k in report["items"]["options"] if k.startswith("campaign_enrollments.provider:")}
     check("check reports all three provider options missing",
           missing_opts, {"campaign_enrollments.provider:instantly",
@@ -748,8 +762,8 @@ def test_campaign_enrollments_apply_creates_attributes_then_options() -> None:
     fake = _bare_fake(dry_run=False)
     report = schema.apply_schema(fake, apply=True)
     created_attrs = {c[2] for c in fake.log if c[0] == "create_attribute" and c[1] == "campaign_enrollments"}
-    check("apply creates all four campaign_enrollments attributes on a bare workspace",
-          created_attrs, {"smartlead_campaign_id", "smartlead_lead_id", "provider", "outcome"})
+    check("apply creates all seven campaign_enrollments attributes on a bare workspace",
+          created_attrs, _CE_TEXT_ATTRS | {"provider", "outcome"})
     created_opts = {c[3] for c in fake.log
                     if c[0] == "create_option" and c[1:3] == ("campaign_enrollments", "provider")}
     check("apply creates all three provider options",
@@ -764,11 +778,9 @@ def test_campaign_enrollments_apply_is_idempotent() -> None:
     report = schema.apply_schema(fake, apply=True)
     ce_stops = {s["id"]: s["reason"] for s in report["stages"][0]["stopped"]
                 if s["id"].startswith("campaign_enrollments.")}
-    check("a second apply stops all four attributes as already_exists",
-          ce_stops, {"campaign_enrollments.smartlead_campaign_id": "schema:already_exists",
-                    "campaign_enrollments.smartlead_lead_id": "schema:already_exists",
-                    "campaign_enrollments.provider": "schema:already_exists",
-                    "campaign_enrollments.outcome": "schema:already_exists"})
+    check("a second apply stops all seven attributes as already_exists",
+          ce_stops, {f"campaign_enrollments.{a}": "schema:already_exists"
+                    for a in _CE_TEXT_ATTRS | {"provider", "outcome"}})
     ce_opt_stops = {s["id"]: s["reason"] for s in report["stages"][1]["stopped"]
                     if s["id"].startswith("campaign_enrollments.provider:")}
     check("a second apply stops all three provider options as already_exists",
