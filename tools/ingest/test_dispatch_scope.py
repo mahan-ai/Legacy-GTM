@@ -319,7 +319,146 @@ def test_throttle_facts_reach_the_report() -> None:
           (rep["throttled"], rep["ratelimit_min_remaining"]), ({}, {}))
 
 
+# ------------------------------------- batch identity (F15.13, F15.14, F24.1)
+
+def test_batch_flag_and_archive_refusals_before_attio() -> None:
+    """F15.13 / F24.1: `dispatch execute` refuses, before Attio is built
+    or Smartlead is read: an archived `--batch` (any routing), a routing
+    with per-lead picks and no `--batch`, and a per-lead routing whose batch
+    has no complete applied review report (F23.11)."""
+    from . import report as report_mod
+    from . import sales_send as ss
+    from .attio import Attio
+
+    built: list[str] = []
+    seen: list[dict] = []
+
+    class RecordingAttio:
+        record_id = staticmethod(Attio.record_id)
+        value = staticmethod(Attio.value)
+        options = staticmethod(Attio.options)
+
+        def __new__(cls, *a, **k):
+            built.append("Attio")
+            return _FakeAttio([], [], dry_run=True)
+
+    def provider(*a, **k):
+        built.append("provider")
+        return _FakeInstantly({}, dry_run=True)
+
+    class Spy:
+        def __init__(self, attio, provider_, *a, **k):
+            self.attio, self.instantly = attio, provider_
+
+        def execute(self, routing, progress=None, **kw):
+            seen.append(kw)
+            return {"balanced": True, "unbalanced": [], "preflight": {}, "routed": 0, "pushed": 0}
+
+    per_lead = {"k-mag": {"campaigns": ["c-mag"], "require": [],
+                          "require_by_campaign": {"c-mag": list(ss.PER_LEAD_VARS)}},
+                PEOPLE_KEY: ["pa"]}
+    plain = {"k-pod": {"campaigns": ["c-pod"], "require": ["firstName", "outreach_hook"]},
+             PEOPLE_KEY: ["pb"]}
+    arch_b, fresh_b, partial_b, missing_b = "cursor-oct23a-b1", "loop-oct27-b1", "loop-oct27-b2", "loop-oct27-b3"
+    with tempfile.TemporaryDirectory() as tmp:
+        arch = os.path.join(tmp, "archived-batches.json")
+        with open(arch, "w") as f:
+            json.dump({arch_b: "retired 2026-10-26"}, f)
+        runs = os.path.join(tmp, "ingest")
+        os.makedirs(runs)
+        for b, partial in ((fresh_b, False), (partial_b, True)):
+            with open(os.path.join(runs, f"2026-10-27-{b}-review.json"), "w") as f:
+                json.dump({"applied": True, "started": "2026-10-27T09:00:00Z", "partial": partial,
+                           "report": {"review": {"renders": [{"record_id": "pa"}]}}}, f)
+
+        def run(routing, argv):
+            built.clear()
+            seen.clear()
+            out = io.StringIO()
+            with _env_without("SENDING_PROVIDER", "DISPATCH_SCOPE"), _json_file(routing) as path, \
+                    _swap(ss, ARCHIVE_PATH=arch), _swap(report_mod, RUNS_DIR=tmp), \
+                    _swap(dispatch, Attio=RecordingAttio, Instantly=provider, Dispatcher=Spy), \
+                    contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                code = dispatch.main(["execute", path] + argv)
+            return code, out.getvalue()
+
+        code, out = run(per_lead, [])
+        check("F15.13: per-lead picks and no --batch: REFUSED, exit 2, before Attio is built",
+              (code, out.strip(), built), (2, "REFUSED: routing has per-lead picks: pass --batch", []))
+        code, out = run(per_lead, ["--batch", arch_b])
+        check("F24.1: archived batch refused before Attio is built",
+              (code, out.strip(), built),
+              (2, f"REFUSED: {arch_b} is archived (retired 2026-10-26); nothing read or sent", []))
+        code, out = run(plain, ["--batch", arch_b, "--apply"])
+        check("F24.1: an archived batch is refused whatever its routing (content picks too)",
+              (code, out.strip().startswith(f"REFUSED: {arch_b} is archived"), built, seen), (2, True, [], []))
+        for b, why in ((missing_b, "missing"), (partial_b, "partial")):
+            code, out = run(per_lead, ["--batch", b])
+            check(f"F23.11: per-lead picks and a {why} review report: REFUSED, exit 2, before Attio",
+                  (code, out.strip(), built), (2, ss.REVIEW_REFUSAL.format(batch=b), []))
+        code, out = run(per_lead, ["--batch", fresh_b, "--label", f"{fresh_b}-dispatch"])
+        check("a complete review report: dispatch runs and execute gets the batch",
+              (code, [kw.get("batch") for kw in seen], [kw.get("label") for kw in seen]),
+              (0, [fresh_b], [f"{fresh_b}-dispatch"]))
+        code, out = run(plain, [])
+        check("no per-lead picks and no --batch: runs as today (no batch kwarg)",
+              (code, seen, "REFUSED" in out), (0, [{"label": "dispatch"}], False))
+
+    # per_lead_hold with batch != send_vars _batch -> push:per_lead_stale.
+    person = _person("pa", "Pat", "A", "pa@x.example", company="co-pa", hook=None,
+                     hook_status="approved")
+    sv = {"_campaign": "sales/Leasing/L4/C-suite/11-250/magnet", "_hook_id": "H90",
+          "_magnet_id": "90", "_config_version": "oc-1", "_batch": "loop-oct20-b1",
+          "subject_1": "s", "email_1": "b", "email_2": "two is fine here.", "email_3": "three too."}
+    hold = ss.per_lead_hold(person, sv, sv["_campaign"], batch=fresh_b, rendered_ids={"pa"})
+    check("F15.13: per_lead_hold with batch != send_vars _batch gives push:per_lead_stale",
+          hold[0] if hold else None, "push:per_lead_stale")
+
+
+def test_never_sent_enrollment_never_blocks_a_repush() -> None:
+    """F15.14: a person whose only enrollment in campaign C is `Never sent`
+    is pushed into C again (never dequeued as already_enrolled); a `Sent`
+    (live) enrollment in C still holds push:already_enrolled; a Never sent
+    row adds no use-case token."""
+    people = [_person("p-ns", "Pat", "Ns", "ns@x.example", company="co-ns"),
+              _person("p-live", "Pat", "Live", "live@x.example", company="co-live")]
+    companies = [_company("co-ns"), _company("co-live")]
+    camps = {"cid-a": _campaign(id="cid-a", name="Sales/l4/owner/11-250/uc-one")}
+
+    def enr(pid, outcome, name="Sales/l4/owner/11-250/uc-one"):
+        # The live row carries the campaign's earlier name (a rename), so the
+        # use-case rule does not stop it first and the id rule shows.
+        return {"id": {"record_id": f"enr-{pid}"}, "values": {
+            "person": [{"target_record_id": pid}],
+            "campaign_name": [{"value": name}],
+            "instantly_campaign_id": [{"value": "cid-a"}],
+            "outcome": [{"option": {"title": outcome}}]}}
+
+    attio = _FakeAttio(people, companies, [enr("p-ns", "Never sent"), enr("p-live", "Active", "Sales/l4/owner/11-250/uc-renamed")],
+                       dry_run=False)
+    email = _FakeInstantly(camps, dry_run=False)
+    key = segment_key(people[0], companies[0])[0]
+    routing = {key: ["cid-a"], PEOPLE_KEY: ["p-ns", "p-live"],
+               PERSON_CAMPAIGN_KEY: {"p-ns": "cid-a", "p-live": "cid-a"}}
+    d = Dispatcher(attio, email, icp=_ICP)
+    h = d._history({"p-ns", "p-live"})
+    check("F15.14: a Never sent row adds no campaign id and no use-case token",
+          (h["p-ns"]["campaign_ids"], h["p-ns"]["tokens"]), (set(), set()))
+    check("F15.14: a live row still counts", (h["p-live"]["campaign_ids"], h["p-live"]["tokens"]),
+          ({"cid-a"}, {"uc-renamed"}))
+    report = d.execute(routing, write_run_report=False)
+    stops = {r["id"]: r["reason"] for st in report["ledger"] for r in st.get("stopped") or []}
+    pushed = sorted(e for k, e in email.log if k == "add_lead")
+    check("F15.14: the Never sent person is pushed into C again; the live one is already_enrolled",
+          (pushed, stops.get("p-ns"), stops.get("p-live")),
+          (["ns@x.example"], None, "push:already_enrolled"))
+    check("F15.14: the Never sent person was enrolled anew, not dequeued as already enrolled",
+          ("p-ns" in attio.created, report["already_enrolled"]), (True, 1))
+
+
 TESTS = (
+    test_batch_flag_and_archive_refusals_before_attio,
+    test_never_sent_enrollment_never_blocks_a_repush,
     test_batch_scope_routes_exactly_like_the_full_read,
     test_scope_needs_a_batch_and_a_known_value,
     test_cli_scope_flag,
