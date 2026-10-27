@@ -37,6 +37,13 @@ if REPO not in sys.path:
 RUNS_DIR = os.path.join(REPO, 'tools', 'research', 'runs')
 LEVELS = ('L4', 'L3', 'L2', 'L1')
 
+# tools.ingest.outreach_copy is the stable base config module (stdlib only,
+# already built, never W3's parallel-built tools.research.email1): safe to
+# import at module load, and binding it here means a later test that shadows
+# sys.modules['tools'] (install_fake_email1, the lazy-import test) can never
+# break _subject_exact's own import underneath it.
+from tools.ingest import outreach_copy as oc
+
 
 def _check_email1():
     """Lazy import of W3's module, built in parallel with this one."""
@@ -175,14 +182,46 @@ def _magnet_altered(row: dict) -> bool:
     return magnet_line not in (row.get('email_1') or '')
 
 
+def _subject_exact(row: dict) -> bool | None:
+    """The canonical check (ORC-CC, F11.3: "subject != the hook subject
+    filled"): `subject_1` must equal `hook.subject` (the Outreach Copy
+    template) run through `outreach_copy.fill` with this person's own
+    `company` (company_short) and `listing_name` when they have one,
+    `{{first_name}}` kept literal exactly as prepare keeps it (CONTEXT.md
+    3.8's fill split: "fills {{company}} and {{listing_name}} ... keeps
+    every {{first_name}}"). Returns True on a mismatch, False on a match,
+    and None -- "can't tell" -- when the row carries no usable
+    `hook.subject` (an older/fixture row) or `fill` can't reproduce the
+    template from what this row has (e.g. it needs `{{listing_name}}` and
+    this person has none): the caller falls back to the peer-majority
+    heuristic rather than reporting a false clean bill on a row this
+    check simply can't evaluate."""
+    hook = row.get('hook')
+    subject_tpl = hook.get('subject') if isinstance(hook, dict) else None
+    if not subject_tpl:
+        return None
+    values = {'first_name': '{{first_name}}', 'company': row.get('company_short') or ''}
+    listing_name = (row.get('values') or {}).get('listing_name') or row.get('listing_name')
+    if listing_name:
+        values['listing_name'] = listing_name
+    try:
+        want = oc.fill(subject_tpl, values)
+    except oc.ConfigError:
+        return None
+    return want != (row.get('subject_1') or '')
+
+
 def _subject_mismatch(people: dict) -> set:
-    """record_ids whose `subject_1` doesn't match its hook_id peers': the
+    """Fallback only (`_subject_exact` is the canonical check, F11.3):
+    record_ids whose `subject_1` doesn't match its hook_id peers', for
+    rows with no usable `hook.subject` to check exactly against. The
     subject is fixed by the hook and filled only with company/listing
     (F13.11), so every person sharing a hook_id should read the same once
     their own company name is removed. An outlier (hand-edited, or paired
     to the wrong hook) stands out against its own hook_id's majority. A
     hook_id with fewer than 2 verified people is never flagged (no peer to
-    compare against)."""
+    compare against) -- this is exactly the blind spot `_subject_exact`
+    does not have, so callers should prefer it whenever it can tell."""
     by_hook: dict[str, dict[str, list]] = {}
     for rid, row in people.items():
         if not isinstance(row, dict) or row.get('status') != 'verified':
@@ -207,8 +246,10 @@ def rule_hits(people: dict) -> dict:
     """check_email1 findings/flags across every verified person's current
     hook line (re-derived from `frame`/`email_1`, never a copied regex,
     A80), plus the two checks that are this module's own (F11.3): the
-    magnet line not verbatim in `email_1`, and `subject_1` not matching its
-    hook_id peers. A person with `status != 'verified'` (held/stopped,
+    magnet line not verbatim in `email_1`, and `subject_1` != the hook
+    subject filled -- `_subject_exact` wherever a row carries a usable
+    `hook.subject`, `_subject_mismatch`'s peer heuristic only for the rows
+    it can't evaluate. A person with `status != 'verified'` (held/stopped,
     never sent to review) is skipped and counted in 'stopped'.
 
     {'people': N, 'stopped': M, 'findings': {code: n}, 'flags': {code: n},
@@ -217,7 +258,10 @@ def rule_hits(people: dict) -> dict:
     findings: dict[str, int] = {}
     flags: dict[str, int] = {}
     n = stopped = magnet_altered = 0
-    mismatched = _subject_mismatch(people)
+    exact = {rid: _subject_exact(row) for rid, row in people.items()
+             if isinstance(row, dict) and row.get('status') == 'verified'}
+    no_exact = {rid: people[rid] for rid, v in exact.items() if v is None}
+    mismatched = {rid for rid, v in exact.items() if v} | _subject_mismatch(no_exact)
     for rid, row in people.items():
         if not isinstance(row, dict):
             continue

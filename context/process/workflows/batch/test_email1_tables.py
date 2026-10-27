@@ -222,6 +222,70 @@ def test_subject_mismatch():
           et._subject_mismatch({'p1': PERSON_A}), set())
 
 
+def test_subject_exact():
+    """_subject_exact (ORC-CC, F11.3's canonical check: subject_1 != the
+    hook subject filled), the check the peer-majority heuristic can't do:
+    a lone verified person on a hook, or a whole hook_id wrong the same
+    way, both of which _subject_mismatch lets through as 0 (verifier
+    finding, 2026-10-27)."""
+    et = load()
+    p1_tpl = dict(PERSON_A, hook={'subject': 'leasing at {{company}}'})
+    check('matches its hook.subject filled with this person\'s own company: no mismatch',
+          et._subject_exact(p1_tpl), False)
+    p1_bad = dict(p1_tpl, subject_1='something totally different')
+    check('one verified person, subject wrong (the H91 single-person case): IS flagged '
+          '(no peer needed)', et._subject_exact(p1_bad), True)
+    check('no hook dict at all on the row: can\'t tell -> None (fall back)',
+          et._subject_exact(PERSON_A), None)
+    check('hook dict present but no subject template: can\'t tell -> None',
+          et._subject_exact(dict(PERSON_A, hook={'name': 'Slow listing'})), None)
+    needs_listing = dict(PERSON_A, hook={'subject': 'leasing at {{company}}, {{listing_name}}'})
+    check('hook.subject needs {{listing_name}} and this person has none: fill raises -> '
+          'can\'t tell -> None (fall back), never a false mismatch',
+          et._subject_exact(needs_listing), None)
+    with_listing = dict(needs_listing, values={'listing_name': '234 Happy Day Rd'},
+                         subject_1='leasing at Atrium, 234 Happy Day Rd')
+    check('hook.subject needing {{listing_name}} IS checked once the person has one',
+          et._subject_exact(with_listing), False)
+
+
+def test_rule_hits_prefers_subject_exact_over_the_peer_heuristic():
+    """The verifier's exact failure scenario (2026-10-27): a hook wrong the
+    same way for every person on it, or wrong with only one verified
+    person on it, both of which the peer-majority heuristic alone reports
+    as 0 hits. rule_hits must use _subject_exact first and only fall back
+    to the heuristic for rows it can't evaluate."""
+    et = load()
+    install_fake_email1()
+    try:
+        tpl = {'subject': 'leasing at {{company}}'}
+        single = {'h91': dict(PERSON_A, record_id='h91', hook_id='H91', hook=tpl,
+                              subject_1='something totally different')}
+        check('H91, one verified person, wrong subject: rule_hits catches it (was 0 before the fix)',
+              et.rule_hits(single)['subject_mismatch'], 1)
+        same_wrong_way = {
+            'h91a': dict(PERSON_A, record_id='h91a', hook_id='H91', hook=tpl,
+                         subject_1='something totally different'),
+            'h91b': dict(PERSON_B, record_id='h91b', hook_id='H91', hook=tpl,
+                         subject_1='something totally different'),
+        }
+        check('H91, two verified people, both wrong the SAME way (the peer heuristic\'s blind '
+              'spot: no peer disagrees): rule_hits catches both (was 0 before the fix)',
+              et.rule_hits(same_wrong_way)['subject_mismatch'], 2)
+        clean = {'h91a': dict(PERSON_A, record_id='h91a', hook_id='H91', hook=tpl),
+                 'h91b': dict(PERSON_B, record_id='h91b', hook_id='H91', hook=tpl)}
+        check('H91, two verified people, both correctly filled: 0 mismatch',
+              et.rule_hits(clean)['subject_mismatch'], 0)
+        # mixed: one row carries hook.subject (checked exactly), one doesn't (falls back to the
+        # heuristic within its own subset) -- the exact check never starves the fallback of rows
+        # it still needs to compare against, and vice versa.
+        mixed = {'p1': dict(PERSON_A, hook=tpl), 'p2': PERSON_B}
+        check('mixed rows (one with hook.subject, one without): no crash, exact row still clean',
+              et.rule_hits(mixed)['subject_mismatch'], 0)
+    finally:
+        uninstall_fake_email1()
+
+
 def test_rule_hits_calls_check_email1_and_skips_held():
     et = load()
     install_fake_email1()
@@ -342,11 +406,16 @@ def test_cli_matches_subprocess_run():
         os.makedirs(runs_dir)
         write_run(runs_dir, 'loop-oct26-b1', {'p1': dict(PERSON_A)}, date='2026-10-26')
         tr_dir = os.path.join(fake_repo, 'tools', 'research')
-        for pkg_dir in (os.path.join(fake_repo, 'tools'), tr_dir):
+        ing_dir = os.path.join(fake_repo, 'tools', 'ingest')
+        os.makedirs(ing_dir)
+        for pkg_dir in (os.path.join(fake_repo, 'tools'), tr_dir, ing_dir):
             with open(os.path.join(pkg_dir, '__init__.py'), 'w'):
                 pass
         with open(os.path.join(tr_dir, 'email1.py'), 'w') as f:
             f.write('def check_email1(hook_line, person):\n    return hook_line, [], []\n')
+        # email1_tables imports tools.ingest.outreach_copy at module load (it's stable, already
+        # built, never W3's parallel module): the fake repo needs the real file too.
+        shutil.copy(os.path.join(REPO, 'tools', 'ingest', 'outreach_copy.py'), os.path.join(ing_dir, 'outreach_copy.py'))
         script = os.path.join(batch_dir, 'email1_tables.py')
         env = dict(os.environ, PYTHONPATH='.')
         p = subprocess.run([sys.executable, script, '--batch', 'loop-oct26-b1'], cwd=fake_repo, env=env,
@@ -364,8 +433,9 @@ def test_cli_matches_subprocess_run():
 
 TESTS = [test_load_rows_finds_newest_matching_run, test_load_rows_skips_unreadable_and_non_dict,
          test_pair_table, test_config_line, test_person_table, test_hook_line_extraction_from_frame,
-         test_magnet_altered, test_subject_mismatch,
-         test_rule_hits_calls_check_email1_and_skips_held, test_rule_line_zero_and_nonzero,
+         test_magnet_altered, test_subject_mismatch, test_subject_exact,
+         test_rule_hits_calls_check_email1_and_skips_held,
+         test_rule_hits_prefers_subject_exact_over_the_peer_heuristic, test_rule_line_zero_and_nonzero,
          test_rule_hits_is_lazy_about_email1_module,
          test_cli_exit_1_when_no_run, test_cli_prints_config_tables_and_rule_line,
          test_cli_matches_subprocess_run]
