@@ -2544,9 +2544,7 @@ def _canary_verified_glob(pattern: str) -> list[str]:
     may not actually produce, so this stays a glob; `[]`, never a
     crash, when nothing matches (the donor lookup then simply finds
     nothing and `canary_guard` refuses with 'no donor row found')."""
-    research_runs = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                 "research", "runs")
-    return sorted(glob.glob(os.path.join(research_runs, pattern)))
+    return sorted(glob.glob(os.path.join(_research_runs_dir(), pattern)))
 
 
 def _load_verified_rows(path: str | None) -> list[dict]:
@@ -3631,7 +3629,52 @@ def _fake_sales_send_module():
     return m
 
 
+#: Every live seam in this module: `selftest()` replaces each one for the
+# whole run (a stand-in returning nothing, or raising), so a check that
+# forgets to install its own fake fails loudly instead of reaching a
+# sheet, Attio, Smartlead, S3, the repo's run directories or a process.
+_SELFTEST_RAISING_SEAMS = ("_sheet_client", "_attio_client", "_provider", "_s3_get_json",
+                           "_s3_put_json", "_run_dispatch", "_run_email1_prepare",
+                           "_magnet_needed_entry", "_magnet_needed_sync")
+
+
+#: The real seam functions while `selftest()` runs, for the few checks
+# that test a seam's own (offline) logic, e.g. `_campaign_ids('dev')`.
+_SELFTEST_REAL: dict = {}
+
+
 def selftest() -> list[str]:
+    """Fully offline (CONTEXT.md §6.1 "No network in unit tests"): no
+    sheet, Attio, Smartlead or S3 call, no subprocess, and never a read of
+    the real `runs/` directories, whatever the environment holds."""
+    import shutil
+    import subprocess
+    import tempfile
+
+    def _offline(name):
+        def _refuse(*a, **k):
+            raise RuntimeError(f"sales_campaigns selftest is offline: {name} was not faked")
+        return _refuse
+    empty = tempfile.mkdtemp(prefix="sales-campaigns-selftest-")
+    seams = {name: _offline(name) for name in _SELFTEST_RAISING_SEAMS}
+    seams.update({"_campaign_ids": lambda env: {}, "_campaign_sheet_rows": lambda: {},
+                  "_runs_dir": lambda: empty, "_planner_runs_dir": lambda: empty,
+                  "_research_runs_dir": lambda: empty})
+    saved = {name: globals()[name] for name in seams}
+    saved_sp = (subprocess.run, subprocess.Popen)
+    globals().update(seams)
+    _SELFTEST_REAL.update(saved)
+    subprocess.run, subprocess.Popen = _offline("subprocess.run"), _offline("subprocess.Popen")
+    try:
+        return _selftest_checks()
+    finally:
+        globals().update(saved)
+        _SELFTEST_REAL.clear()
+        subprocess.run, subprocess.Popen = saved_sp
+        shutil.rmtree(empty, ignore_errors=True)
+
+
+def _selftest_checks() -> list[str]:
     failures: list[str] = []
 
     def check(label: str, got, want) -> None:
@@ -3764,12 +3807,13 @@ def selftest() -> list[str]:
     old_env = dict(os.environ)
     try:
         os.environ.pop("SALES_DEV_CAMPAIGNS_JSON", None)
+        _real_campaign_ids_dev = _SELFTEST_REAL.get("_campaign_ids", _campaign_ids)
         check("_campaign_ids('dev') with no env var exported: empty, never a sheet read",
-              _campaign_ids("dev"), {})
+              _real_campaign_ids_dev("dev"), {})
         os.environ["SALES_DEV_CAMPAIGNS_JSON"] = json.dumps(
             {DEV_MAGNET_CAMPAIGN: "9100001", DEV_READBACK_CHECK_CAMPAIGN: "9100002"})
         check("_campaign_ids('dev') reads SALES_DEV_CAMPAIGNS_JSON, never the prod sheet",
-              _campaign_ids("dev"),
+              _real_campaign_ids_dev("dev"),
               {DEV_MAGNET_CAMPAIGN: "9100001", DEV_READBACK_CHECK_CAMPAIGN: "9100002"})
         os.environ["SALES_DEV_CAMPAIGNS_JSON"] = "not json"
         check("_campaign_ids('dev') with unparseable JSON in the env var: empty, never a crash",
