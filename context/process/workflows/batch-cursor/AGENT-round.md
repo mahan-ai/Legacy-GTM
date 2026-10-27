@@ -95,17 +95,19 @@ The `NEXT:` lines:
   1. any vendor-health red lines the report opens with (a paid vendor with zero finds,
      refusals or errors) at the very top, with any `Spend guard:` note listed under them
      (for example Findymail with no capacity: the waterfall skips it this round)
-  2. the report's **Hold these before approving** block. The four hard rule-breakers (a
-     listing gone or not theirs, a listing over 70 days, senior or nonprofit housing, a
-     person who left the firm) are already rejected in Attio by the round's code
+  2. the report's **Hold these before approving** block. The hard rule-breakers (a
+     listing gone or not theirs, a listing-hook sales email whose listing is past its
+     pair's `listing_days` max from the sheet, an opener's listing over 70 days, senior or
+     nonprofit housing, a person who left the firm) are already rejected in Attio by the round's code
      (`round_dispatch.reject_rule_breakers`, the same rule the Claude Code side applies
      before approval); the block lists them as rejected, and any it could not reject. You
      never edit Attio yourself. Luka holds the rest himself before he says approved, so list
      each with batch, person and reason:
      - every output-check hit from checks 1-7: a one-letter or initial greeting, a
        different email domain, a review row without an email, an out-of-ICP account,
-       a copy-rule break, a full company name, an email 1 rule break (the magnet line
-       not sent word for word, or a subject that repeats the hook's own filled subject)
+       a copy-rule break, a full company name, an email 1 rule break (check 7, the
+       report's `Email 1 rules` line: a check_email1 finding or flag, the magnet line not
+       sent word for word, or a subject that does not match the hook's subject)
      - every hold the report lists per batch, and every hold or flag a subagent returned
        to you this round (a wrong-person or left-the-firm note, say), with its file
      With nothing to list, write `Hold these before approving: none`.
@@ -169,7 +171,8 @@ first). When they are not, use the terminal instead:
 python3 X/exa_cli.py search "<query>" --job <job>
 python3 X/exa_cli.py fetch <url> --job <job>
 ```
-`<job>` is the subagent's job (listings, identify, email1, verify1, judge). Exa bills a flat $0.007
+`<job>` is the subagent's job (listings, identify, judge). The email1 writer and verifier
+never search: they use only the facts in their prompt. Exa bills a flat $0.007
 per search, so what costs money is the number of calls, not results (context/process/19-exa-cost-trim.md).
 A prompt file that asks you to load `mcp__exa__web_search_exa` / `web_fetch_exa` through
 ToolSearch means these two tools, by either route.
@@ -226,6 +229,20 @@ sends twice, and skips every batch already dispatched.
    The `throttled` and `ratelimit_min_remaining` lines in dispatch's output are run facts
    (429s that were retried and got through, Smartlead's lowest remaining calls), not
    failures. End your reply with exactly: `DISPATCHED`
+
+**Held for Luka (the gate still passes).** The gate lists two kinds of sales email under
+`[agent] N held for Luka`; put each in your step 4 reply with its person:
+- `push:per_lead_invalid`: Luka's edit broke an approved email's Subject line. It is a
+  straggler: once he fixes it in Attio, his word to send it comes back through Grok Bot as
+  a new approval line (the same form) naming that batch. Without `--rerun` a dispatched
+  batch is skipped (`already dispatched, skipped`), so run the same two steps with
+  `--rerun` (dry run first, then `--apply`):
+  `python3 X/round.py dispatch --approval '<the new line>' --batches b2 --rerun --apply`.
+  Only the fixed person goes out: everyone the first run sent reads as already sent and is
+  counted once.
+- `push:readback_paused`: Smartlead held other text than he approved, so that one lead is
+  paused. Never a rerun: the fix is `sales_campaigns unpush --fix --resume`, the
+  coordinator's command, on Luka's word. Relay it.
 
 The round updates the planner sheet's Batches tab itself (every stage start and end, each
 email round, the report, the approval, each dispatch step and the writeback, always after

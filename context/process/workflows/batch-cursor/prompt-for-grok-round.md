@@ -163,7 +163,12 @@ Report to Luka in 3 lines (§0), read from the agent's reply:
    else "nothing waiting on you". This always includes a `Draft campaigns: ... Tell Luka
    they need his go to activate: ...` line from the dispatch gate (those leads wait in a
    Draft campaign and are never sent until Luka activates it; dispatch never activates;
-   the Claude Code side asks the same), and a writeback that was REFUSED.
+   the Claude Code side asks the same), a sales email the gate held for Luka, and a
+   writeback that was REFUSED. A held sales email is one of two kinds: `per_lead_invalid`
+   (his edit broke its Subject line): once he fixes it in Attio and says send it, relay
+   the §5 line naming that batch and the agent re-sends only that person; or
+   `readback_paused` (Smartlead held other text, so that lead is paused): the coordinator
+   fixes it with `unpush --fix --resume` on his word, never a new approval line.
 
 The other `[agent]` gate lines and the writeback result go to Luka only when he asks.
 With the `GSHEETS_*` secrets below, the agent writes the planner sheet itself. Only if it

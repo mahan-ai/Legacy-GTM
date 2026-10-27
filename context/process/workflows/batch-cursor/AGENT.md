@@ -86,7 +86,8 @@ names the exact response path to write; every response must be valid JSON.
 Web research in subagents: the Exa MCP tools when they are available, otherwise the
 terminal: `python3 $X/exa_cli.py search "<query>" --job <job>` (5 results by default) and
 `python3 $X/exa_cli.py fetch <url> --job <job>`, where `<job>` is the subagent's job: listings,
-identify, email1, verify1 or judge. It's logged so a round's Exa spend splits by job
+identify or judge (the email1 writer and verifier never search: they use only the facts in
+their prompt). It's logged so a round's Exa spend splits by job
 (context/process/19-exa-cost-trim.md).
 A prompt that says to load `mcp__exa__web_search_exa` / `web_fetch_exa` through ToolSearch
 means these.
