@@ -20,6 +20,8 @@ Research CLI.
     python3 -m tools.research openers prepare --facts FACTS.json --people FILE --label L [--copy FILE]
     python3 -m tools.research openers ingest RESPONSES... --run RUN_ID         # sales openers, openers.py
     python3 -m tools.research openers stamp --run RUN_ID [--apply]
+    python3 -m tools.research hiring --cohort F [--cohort F ...] --label <L>-hiring [--cap-usd 0.05] [--apply]
+                                                                               # hiring signal, hiring.py (treg, PAYG)
 
 `prepare` is the only command that can start a fresh run (`--from`, no
 `--run`): it runs intake then discover over the source file, then calls the
@@ -495,6 +497,15 @@ def cmd_email1(args) -> int:
     return code
 
 
+def cmd_hiring(args) -> int:
+    """`hiring` (hiring.py, SIG-H2): the hiring signal through treg. Dry by
+    default (the estimate line, nothing spent); `--apply` spends up to
+    `--cap-usd`. The module writes its own facts file and report."""
+    from . import hiring
+
+    return hiring.cmd(args)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog='python3 -m tools.research')
     sub = p.add_subparsers(dest='command', required=True)
@@ -593,6 +604,20 @@ def build_parser() -> argparse.ArgumentParser:
     evi.add_argument('responses', nargs='+')
     evi.add_argument('--run', required=True)
     pe.set_defaults(func=cmd_email1)
+
+    # inline like the others, so only `hiring` itself imports hiring.py (and treg)
+    ph = sub.add_parser('hiring', help='hiring signal facts through treg (dry unless --apply)')
+    ph.add_argument('--cohort', action='append', required=True,
+                    help="pick's cohort file(s): <record_id>\\t<domain>... per line (repeatable)")
+    ph.add_argument('--label', required=True, help='run label, e.g. <round label>-hiring')
+    ph.add_argument('--cap-usd', type=float, default=None, dest='cap_usd',
+                    help='hard spend cap for this run (default $0.05, the per-batch price: hiring.DEFAULT_CAP_USD)')
+    ph.add_argument('--today', default=None, help='YYYY-MM-DD (rehearsals and fixture replays)')
+    ph.add_argument('--config', default=None,
+                    help='outreach copy YAML (default: --fixtures DIR/outreach-copy.yaml, else the committed one)')
+    ph.add_argument('--fixtures', default=None, help='replay recorded treg and Attio answers: zero network')
+    ph.add_argument('--apply', action='store_true', help='spend: without it nothing is read or written')
+    ph.set_defaults(func=cmd_hiring)
 
     return p
 

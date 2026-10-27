@@ -125,14 +125,16 @@ REASONS: dict[str, frozenset[str]] = {
         'verify1:hold',             # the verifier holds the person: no email
         'verify1:fix_failed',       # the final line still breaks a rule (a pass with an open fix too)
     }),
-    # One row = one account (hiring.py, wave 3).
+    # One row = one account (hiring.py, SIG-H2). Passed = the account was
+    # checked (a hiring_category fact written), or skipped by a failed canary
+    # (flag hiring:canary_failed, no facts: its hiring pairs are not offered).
     'hiring': frozenset({
-        'hiring:bad_input',
-        'hiring:duplicate',
-        'hiring:signal_off',
-        'hiring:no_identity',
-        'hiring:cap_reached',
-        'hiring:treg_refused',
+        'hiring:bad_input',      # cohort line with no usable record id
+        'hiring:duplicate',      # same record id twice across the cohort files (first one kept)
+        'hiring:signal_off',     # no Live sales hook has signal hiring: nothing is read
+        'hiring:no_identity',    # no domain, no name and no LinkedIn page to search with
+        'hiring:cap_reached',    # the run's cap could not cover this account's worst case
+        'hiring:treg_refused',   # treg refused (balance, token) or no TREG_TOKEN: no more calls
     }),
 }
 
@@ -209,13 +211,14 @@ FLAGS: dict[str, frozenset[str]] = {
         'email1:company_shortened',  # code swapped the full firm name in the final line
     }),
     'hiring': frozenset({
-        'hiring:linkedin_differs',
-        'hiring:no_linkedin',
-        'hiring:indeed_unknown',
-        'hiring:name_dropped',
-        'hiring:stale_only',
-        'hiring:title_rejected',
-        'hiring:canary_failed',
+        'hiring:linkedin_differs',   # Attio's company page and the domain's page differ (the domain's is used)
+        'hiring:no_linkedin',        # no company page at all: LinkedIn not read
+        'hiring:linkedin_unknown',   # the LinkedIn jobs read failed: LinkedIn not read
+        'hiring:indeed_unknown',     # every Indeed search came back empty after a retry, or failed
+        'hiring:name_dropped',       # a name too short or too generic to match on Indeed
+        'hiring:stale_only',         # only posts older than the window: category none
+        'hiring:title_rejected',     # the firm's posts all failed the title rules: category none
+        'hiring:canary_failed',      # the run's canary failed: account skipped, no facts
     }),
 }
 

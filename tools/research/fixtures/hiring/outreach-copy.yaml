@@ -1,0 +1,200 @@
+# GENERATED FILE. Never edit by hand; edit the Outreach Copy sheet and re-export.
+# Contract: context/strategy/outreach-copy-contract.md
+
+schema: 1
+version: "oc-fd73d9d575"
+exported_at: "2026-10-26T00:00:00Z"
+source: {"sheet_id": "1wXhVf7yY5whP6cWdYVqyMYGA09vVfwzip6xINK9RON8", "fingerprint": "sha256:c4a82e38aef736787502e20095f88f12843487d6aa081d5b998a087e2af9ab75"}
+email_1_frame: |-
+  Hi {{first_name}},
+
+  {{hook}} {{magnet}}
+
+  Best,
+  Luka
+
+hooks:
+  - id: "H1"
+    name: "Slow listing"
+    approach: "sales"
+    status: "idea"
+    subject: ""
+    signal: "listing"
+    signal_text: "a slow listing"
+    levels: ["L4", "L3", "L2"]
+    criteria: {"listing_days": [30, 69]}
+    criteria_text: "listing_days: 30-69"
+    how_to_write: "Name the listing and how long."
+    example: "Your 2-bed has been up 5 weeks."
+    reply_notes: ""
+  - id: "H3"
+    name: "Direct: this is a cold email"
+    approach: "sales"
+    status: "idea"
+    subject: "cold email"
+    signal: "none"
+    signal_text: "None"
+    levels: ["L4", "L3", "L2", "L1"]
+    criteria: {}
+    criteria_text: ""
+    how_to_write: "Say it is a cold email."
+    example: "This is a cold email."
+    reply_notes: ""
+  - id: "H90"
+    name: "TEST · Direct"
+    approach: "sales"
+    status: "idea"
+    subject: "quick question"
+    signal: "none"
+    signal_text: "None"
+    levels: ["L4", "L3", "L2", "L1"]
+    criteria: {}
+    criteria_text: ""
+    how_to_write: "Be direct that this is a cold email."
+    example: "This is a cold email, so I will be direct."
+    reply_notes: "If they ask who this is, say Nairon."
+  - id: "H91"
+    name: "TEST · Slow listing"
+    approach: "sales"
+    status: "idea"
+    subject: "leasing calls"
+    signal: "listing"
+    signal_text: "A listing on the market 30-69 days"
+    levels: ["L4", "L3", "L2"]
+    criteria: {"listing_days": [30, 69]}
+    criteria_text: "listing_days: 30-69"
+    how_to_write: "Name the listing and how long it has been up, plainly."
+    example: "Your listing on Oak St has been up 36 days."
+    reply_notes: "If they say it is not their listing, apologize and drop it."
+  - id: "H92"
+    name: "TEST · Hiring leasing agents"
+    approach: "sales"
+    status: "live"
+    subject: "leasing agent role"
+    signal: "hiring"
+    signal_text: "An open leasing agent role posted recently"
+    levels: ["L4", "L3", "L2"]
+    criteria: {"posted_within_days": 30, "title_has": ["leasing agent", "leasing consultant"]}
+    criteria_text: |-
+      posted_within_days: 30
+      title_has: leasing agent, leasing consultant
+    how_to_write: "Name the role and where it is posted."
+    example: "You have a leasing agent role up on Indeed."
+    reply_notes: "If they ask how we found it, say we saw the job post."
+  - id: "H93"
+    name: "TEST · Who I am"
+    approach: "sales"
+    status: "live"
+    subject: "leasing calls"
+    signal: "none"
+    signal_text: "None"
+    levels: ["L4", "L3", "L2", "L1"]
+    criteria: {}
+    criteria_text: ""
+    how_to_write: "One clause on who Luka is and why he is writing."
+    example: "I run a small property management company for my family’s units, and a company that answers leasing calls and books tours for other property managers."
+    reply_notes: "If they ask who this is, say Nairon."
+
+magnets:
+  - id: "24"
+    name: "Get your listings leased quicker"
+    approach: "sales"
+    status: "idea"
+    what_they_get: "Nothing up front."
+    copy: "Would you be interested in getting your listings leased quicker?"
+    email_2: ""
+    email_3: ""
+    reply_context: ""
+    levels: []
+    criteria: {}
+    criteria_text: ""
+    placeholders: []
+    assets: []
+  - id: "90"
+    name: "TEST · Walkthrough link"
+    approach: "sales"
+    status: "live"
+    what_they_get: "A link to a live demo walkthrough."
+    copy: "I can send you a short walkthrough of how it works. Just say yes and I will send the link."
+    email_2: "{{first_name}}, still happy to send that walkthrough over whenever you want it."
+    email_3: "Last note, the walkthrough link is ready whenever you want to take a look."
+    reply_context: "Send [asset 90]. Offer call times from the deliver-by date on."
+    levels: ["L4", "L3", "L2", "L1"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["first_name"]
+    assets: ["90"]
+  - id: "91"
+    name: "TEST · Custom after-hours check"
+    approach: "sales"
+    status: "live"
+    what_they_get: "A written check of their after-hours line, delivered as a link within 5 days."
+    copy: "I can check {{company}}’s after-hours line and send you a short write-up within 5 days. Just say yes and I will send it over."
+    email_2: "{{first_name}}, I am still happy to run that after-hours check whenever you want it."
+    email_3: "Last note on this, happy to run the after-hours check whenever works for you."
+    reply_context: "Deliver as a link within 5 days, see [asset 90] for the demo. Offer call times from the deliver-by date on."
+    levels: ["L4", "L3", "L2", "L1"]
+    criteria: {}
+    criteria_text: ""
+    placeholders: ["company", "first_name"]
+    assets: ["90"]
+
+follow_up_assets:
+  - id: "1"
+    name: "Tour video"
+    approach: "sales"
+    status: "idea"
+    what: "A short video."
+    when: "On ask"
+    who: "L4, L3"
+    link: ""
+  - id: "90"
+    name: "TEST · Demo walkthrough"
+    approach: "sales"
+    status: "live"
+    what: "A recorded demo walkthrough."
+    when: "Any magnet that names it"
+    who: "Everyone"
+    link: "https://naironai.com/demo"
+
+ticks:
+  - ["H90", "90"]
+  - ["H90", "91"]
+  - ["H91", "90"]
+  - ["H91", "91"]
+  - ["H92", "90"]
+  - ["H92", "91"]
+  - ["H93", "90"]
+  - ["H93", "91"]
+
+live_pairs:
+  - key: "H92x90"
+    hook: "H92"
+    magnet: "90"
+    levels: ["L4", "L3", "L2"]
+    always: false
+  - key: "H92x91"
+    hook: "H92"
+    magnet: "91"
+    levels: ["L4", "L3", "L2"]
+    always: false
+  - key: "H93x90"
+    hook: "H93"
+    magnet: "90"
+    levels: ["L4", "L3", "L2", "L1"]
+    always: true
+  - key: "H93x91"
+    hook: "H93"
+    magnet: "91"
+    levels: ["L4", "L3", "L2", "L1"]
+    always: true
+
+coverage: {"L4": {"always": ["H93x90", "H93x91"], "with_facts": ["H92x90", "H92x91"]}, "L3": {"always": ["H93x90", "H93x91"], "with_facts": ["H92x90", "H92x91"]}, "L2": {"always": ["H93x90", "H93x91"], "with_facts": ["H92x90", "H92x91"]}, "L1": {"always": ["H93x90", "H93x91"], "with_facts": []}}
+
+warnings:
+  - "oc:subject_missing: required on a Live row"
+  - "oc:no_section: row above the first section row is guidance only and is never exported"
+  - "oc:email_missing: required on a Live row"
+  - "oc:email_missing: required on a Live row"
+  - "oc:reply_context_missing: required on a Live row"
+  - "oc:levels_bad: non-empty required on a Live row"
