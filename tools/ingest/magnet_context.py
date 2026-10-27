@@ -43,9 +43,21 @@ import time
 DEFAULT_KEY = "outreach-copy/latest.yaml"
 CACHE_TTL_S = 300
 
-# (store identity, key) -> (fetched_at, cfg). One process-wide cache: the
-# Lambda keeps it warm between invocations on the same container.
+# (store bucket, key) -> (fetched_at, cfg). One process-wide cache: the
+# Lambda keeps it warm between invocations on the same container. Keyed by
+# `store.bucket` (both `AwsCliStore` and `S3Store` carry one), never
+# `id(store)` — the Lambda builds a fresh store every invocation
+# (reply_handler._handle, CrashGuard), so an identity-keyed cache missed on
+# every call (or hit by luck when a freed id was reused) and the 5-minute
+# TTL, and the stale-fallback path, never actually ran across invocations.
+# A store with no `.bucket` (a test double) falls back to its identity so it
+# still caches within one process, just not across a fresh instance of it.
 _CACHE: dict[tuple, tuple[float, object]] = {}
+
+
+def _cache_key(store, key: str) -> tuple:
+    bucket = getattr(store, "bucket", None)
+    return (bucket, key) if bucket is not None else (id(store), key)
 
 _ASSET_TOKEN = re.compile(r"(?i)\[asset\s+(\d+)\]")
 
@@ -59,7 +71,7 @@ def load(store, key: str = DEFAULT_KEY, *, now: float | None = None, loader=None
     `outreach_copy.loads`, imported lazily (W1 builds that module; a test
     passes its own `loader` and never needs it to exist)."""
     now = time.time() if now is None else now
-    cache_key = (id(store), key)
+    cache_key = _cache_key(store, key)
     cached = _CACHE.get(cache_key)
     if cached is not None and now - cached[0] < CACHE_TTL_S:
         return cached[1], None
@@ -175,10 +187,18 @@ def _fill_asset_tokens(text: str, assets: dict | None) -> str:
 
 
 def block(ref: dict, magnet, hook, *, level: str, deliver_by: str | None, status_line: str,
-         assets: dict | None) -> str:
+         assets: dict | None, today: str | None = None) -> str:
     """The LEAD MAGNET CAMPAIGN prompt section. `magnet`/`hook` are
     `outreach_copy.Magnet`/`Hook` (or anything with the same attributes);
-    `assets` is the Outreach Copy asset map (id -> `outreach_copy.Asset`)."""
+    `assets` is the Outreach Copy asset map (id -> `outreach_copy.Asset`).
+    `today` (contract §3.14: "today's date and the deliver-by date
+    included") defaults to the real UTC date; a caller passes it explicitly
+    for a reproducible block. `build_messages` also puts its own "Today:"
+    line in the prompt (reply_agent.py), so this is belt-and-suspenders,
+    not the only place the model sees the date."""
+    if today is None:
+        import datetime
+        today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     reply_context = _fill_asset_tokens(getattr(magnet, "reply_context", "") or "", assets)
     asset_lines = []
     for asset_id in getattr(magnet, "assets", ()) or ():
@@ -194,7 +214,7 @@ def block(ref: dict, magnet, hook, *, level: str, deliver_by: str | None, status
         f"Reply context: {reply_context or '(empty: draft only)'}",
         "Follow-up assets you may offer when their reply matches: "
         + ("; ".join(asset_lines) if asset_lines else "(none)"),
-        f"Their level: {level}. Magnet status: {status_line}. "
+        f"Their level: {level}. Magnet status: {status_line}. Today: {today}. "
         f"Deliver by, if they say yes now: {deliver_by or '(not set)'}.",
     ]
     return "\n".join(lines)
@@ -317,6 +337,23 @@ def selftest() -> list[str]:
     _check("the cache expires at CACHE_TTL_S and refreshes",
            err3 is None and cfg3.version == "v2" and store.calls == ["k", "k"], failures)
 
+    print("magnet_context: the cache is keyed by bucket, not store identity "
+          "(reply_handler builds a fresh store every Lambda invocation)")
+    store_a = _FakeStore({"k2": ["v1"]})
+    store_a.bucket = "gtm-hub-ingest-123"
+    store_b = _FakeStore({"k2": ["v2-should-never-be-read"]})
+    store_b.bucket = "gtm-hub-ingest-123"  # same bucket, a fresh object (new Lambda invocation)
+    cfg_a, err_a = load(store_a, "k2", now=0, loader=loader)
+    cfg_b, err_b = load(store_b, "k2", now=1, loader=loader)
+    _check("a second store with the same .bucket hits the first's cache entry, no new read",
+           err_a is None and err_b is None and cfg_a is cfg_b and cfg_b.version == "v1"
+           and store_b.calls == [], failures)
+    store_c = _FakeStore({"k2": ["v3"]})
+    store_c.bucket = "a-different-bucket"
+    cfg_c, err_c = load(store_c, "k2", now=1, loader=loader)
+    _check("a different .bucket is a distinct cache entry",
+           err_c is None and cfg_c.version == "v3" and store_c.calls == ["k2"], failures)
+
     print("magnet_context: a failed refresh falls back to the stale copy")
     store2 = _FakeStore({"k": ["v1", RuntimeError("s3 read failed")]})
     good, _ = load(store2, "k", now=0, loader=loader)
@@ -383,24 +420,29 @@ def selftest() -> list[str]:
                              assets=("90",))
     assets = {"90": asset90}
     text = block({"config_version": "oc-abc123"}, magnet, hook, level="L2", deliver_by="2026-10-31",
-                status_line="needed", assets=assets)
+                status_line="needed", assets=assets, today="2026-10-27")
     _check("the block names the hook and magnet, fills [asset 90], and never leaks a bare token",
            "LEAD MAGNET CAMPAIGN (Outreach Copy, config oc-abc123)." in text
            and "Hook H1 · Slow listing" in text and "Lead magnet 91 · TEST" in text
            and "TEST · Demo walkthrough (https://naironai.com/demo)" in text
            and "[asset" not in text and "90 · TEST · Demo walkthrough" in text
            and "Deliver by, if they say yes now: 2026-10-31." in text and "Their level: L2." in text, failures)
+    _check("today's date is included (contract §3.14), passed explicitly or defaulted",
+           "Today: 2026-10-27." in text
+           and re.search(r"Today: \d{4}-\d{2}-\d{2}\.", block(
+               {"config_version": "v"}, magnet, hook, level="L2", deliver_by=None,
+               status_line="needed", assets=assets)) is not None, failures)
     empty_magnet = SimpleNamespace(id="90", name="TEST · Walkthrough link", what_they_get="",
                                    reply_context="", assets=())
     text_empty = block({"config_version": "oc-abc123"}, empty_magnet, hook, level="L4", deliver_by=None,
-                       status_line="needed", assets={})
+                       status_line="needed", assets={}, today="2026-10-27")
     _check("an empty reply context and no deliver_by read as '(empty...)' / '(not set)', never crash",
            "(empty: draft only)" in text_empty and "(not set)" in text_empty
            and "Follow-up assets you may offer when their reply matches: (none)" in text_empty, failures)
     _check("an asset id not in the map is dropped, never left as a bare [asset N]",
            "[asset" not in block({"config_version": "v"}, SimpleNamespace(
                id="91", name="m", what_they_get="", reply_context="See [asset 404].", assets=("404",)), hook,
-               level="L1", deliver_by=None, status_line="needed", assets={}), failures)
+               level="L1", deliver_by=None, status_line="needed", assets={}, today="2026-10-27"), failures)
 
     print("magnet_context: links (the sales calendar, then named asset links, no repeats)")
     found = links(magnet, hook, assets)
