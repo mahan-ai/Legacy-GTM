@@ -7,7 +7,7 @@ treg bodies recorded in PROBE-0 line 3 (`live-2026-10-26/`), synthetic bodies
 in the same vendor shapes for six fictional `.example` firms (`calls.json`),
 their Attio records (`attio.json`), the cohort (`cohort.txt`) and the
 stage-3 outreach copy config (`outreach-copy.yaml`, builder output, never
-hand-written: HIR-20 rebuilds it). Every treg call goes through
+hand-written: HIR-18 rebuilds it). Every treg call goes through
 `hiring.FixtureTreg`, the real `TregClient.call` with only the HTTP replaced.
 
     python3 -m tools.research.test_hiring
@@ -545,13 +545,26 @@ def test_vocabulary() -> None:
     check('HIR-22 no model call', any(x in src for x in ('anthropic', 'openrouter', 'complete_json')), False)
 
 
+def test_no_usable_account() -> None:
+    """HIR-23: a cohort with no usable line spends nothing (no canary) and
+    raises no alarm."""
+    with tempfile.TemporaryDirectory() as tmp:
+        bad = os.path.join(tmp, 'bad.txt')
+        with open(bad, 'w') as f:
+            f.write('# a comment\nnot an id\n')
+        code, rep, lines, client = replay(tmp, cohorts=[bad])
+        check('HIR-23 exit, no call', (code, client.sent), (0, []))
+        check('HIR-23 no alarm', [x for x in lines if x.startswith('!!!')], [])
+        check('HIR-23 stopped bad_input', rep['report']['counts']['stopped'], {'bad_input': 1})
+
+
 TESTS = [test_exact_name_match, test_generic_variants_dropped, test_other_company_rows_dropped,
          test_title_rules, test_stale_only, test_indeed_empty_is_unknown, test_canary_failed,
          test_cap_stops_later_accounts, test_signal_off, test_facts_load_and_stay_consistent,
          test_linkedin_cited_first, test_title_and_city_cleaning, test_existing_facts_file_exits_2,
          test_treg_refused, test_threads_keep_input_order, test_dry_run, test_cli_verify_shape,
          test_fixtures_are_what_they_say, test_pairs_follow_the_facts, test_window_union,
-         test_linkedin_flags, test_vocabulary]
+         test_linkedin_flags, test_vocabulary, test_no_usable_account]
 
 
 def main() -> int:
@@ -569,7 +582,7 @@ def main() -> int:
         for f in FAILURES:
             print(f'  - {f}')
         return 1
-    print(f'all {len(TESTS)} hiring tests passed (HIR-1..22)')
+    print(f'all {len(TESTS)} hiring tests passed (HIR-1..{len(TESTS)})')
     return 0
 
 

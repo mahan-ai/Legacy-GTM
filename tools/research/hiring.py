@@ -479,7 +479,8 @@ def run_canary(run: Run) -> dict:
             out['detail']['linkedin'] = f'domain-to-linkedin {r.status}: page {page_slug(got) or "none"}'
             continue
         r = run.linkedin_jobs(got, [CANARY['title']], (), 'canary-linkedin')
-        rows = [x for x in ((r.body or {}).get('results') or []) if isinstance(x, dict)] if r.ok else []
+        body = r.body if r.ok and isinstance(r.body, dict) else {}
+        rows = [x for x in body.get('results') or [] if isinstance(x, dict)]
         fresh = [x for x in rows if page_slug(x.get('company_linkedin_url')) == want
                  and _has(_norm_title(x.get('title')), CANARY['title'])
                  and str(x.get('date_posted') or '')[:10] >= run.since]
@@ -774,6 +775,8 @@ def run_hiring(*, cohorts: list[str], label: str, cap_usd: float = DEFAULT_CAP_U
         blocked = ('hiring:treg_refused', 'no TREG_TOKEN')
         alarms.append('!!! treg: TREG_TOKEN MISSING (a hiring hook is Live): hiring VENDOR FAILED, '
                       'no account read; add TREG_TOKEN and TREG_ORG, then re-run with a new --label')
+    elif not accounts:
+        pass                              # nobody to check: the canary would spend for nothing
     elif not run.reserve(canary_worst_usd()):
         blocked = ('hiring:cap_reached', f'cap ${cap_usd:.2f} does not cover the canary (${canary_worst_usd():.4f})')
     else:
@@ -807,7 +810,7 @@ def run_hiring(*, cohorts: list[str], label: str, cap_usd: float = DEFAULT_CAP_U
         with ThreadPoolExecutor(max_workers=max(1, n)) as pool:
             for (i, _a), res in zip(todo, pool.map(lambda t: check_account(run, t[1]), todo)):
                 results[i] = res
-    if blocked is None and not canary_ok:
+    if blocked is None and accounts and not canary_ok:
         failed = [s for s in ('indeed', 'linkedin') if canary[s] != 'ok']
         skipped = sum(1 for r in results if r['flags'] and r['flags'][0][0] == 'hiring:canary_failed')
         alarms.append(f"!!! HIRING CANARY FAILED: {', '.join(failed)} · hiring VENDOR FAILED: no hiring pair "

@@ -161,7 +161,7 @@ from that same pass. Yes/no plus the newest post, never job counts.
 
 ## Testing
 
-`python3 -m tools.research.test_hiring`: 22 cases, fixtures only, sockets
+`python3 -m tools.research.test_hiring`: 23 cases, fixtures only, sockets
 patched to raise. `fixtures/hiring/`:
 - `live-2026-10-26/`: the three real bodies PROBE-0 recorded (the canary's).
 - `calls.json`: the replay index (`endpoint` + `key` = the request's domain,
