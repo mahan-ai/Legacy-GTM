@@ -3681,6 +3681,8 @@ def selftest() -> list[str]:
 
 
 def _selftest_checks() -> list[str]:
+    import io
+    import contextlib as _ctx
     failures: list[str] = []
 
     def check(label: str, got, want) -> None:
@@ -3752,16 +3754,20 @@ def _selftest_checks() -> list[str]:
     fake_sheet = _FakeSheet(_fake_sheet_grid())
     globals()["_sheet_client"] = lambda args: fake_sheet
     try:
-        rc = cmd_rows(argparse.Namespace(apply=True))
+        buf_rows = io.StringIO()
+        with _ctx.redirect_stdout(buf_rows), _ctx.redirect_stderr(buf_rows):
+            rc = cmd_rows(argparse.Namespace(apply=True))
+            rc_again = cmd_rows(argparse.Namespace(apply=True))
         check("cmd_rows --apply exits 0 and appends+reads back 4 rows",
               (rc, len(fake_sheet.grid), len(fake_sheet.writes)), (0, 9, 1))
-        rc_again = cmd_rows(argparse.Namespace(apply=True))
-        check("cmd_rows is refused the second time (names now exist)", rc_again, 2)
+        check("cmd_rows is refused the second time (names now exist), saying so",
+              (rc_again, "REFUSED: already on the tab" in buf_rows.getvalue()), (2, True))
 
         status_sheet = _FakeSheet(_fake_sheet_grid())
         status_sheet.grid.append(["sales/Leasing/L4/C-suite/11-250/magnet", "Planning"] + [""] * 13)
         globals()["_sheet_client"] = lambda args: status_sheet
-        rc2 = cmd_status(argparse.Namespace(to="Live", archive_legacy=True, apply=True))
+        with _ctx.redirect_stdout(io.StringIO()):
+            rc2 = cmd_status(argparse.Namespace(to="Live", archive_legacy=True, apply=True))
         flipped_status_col = header_index(status_sheet.grid[0])["status"]
         check("cmd_status --apply flips the magnet row to Live and all 4 legacy rows Archived",
               (rc2, status_sheet.grid[5][flipped_status_col], status_sheet.grid[1][flipped_status_col]),
@@ -3845,7 +3851,8 @@ def _selftest_checks() -> list[str]:
                                                DEV_READBACK_CHECK_CAMPAIGN: "9000003"}
                                               if env == "dev" else {})  # render-check: no id yet, on purpose
     try:
-        rc_ad = _activate_dev(argparse.Namespace(apply=True))
+        with _ctx.redirect_stdout(io.StringIO()):
+            rc_ad = _activate_dev(argparse.Namespace(apply=True))
         check("_activate_dev: activates magnet and readback-check...",
               (dev_provider.campaign("9000001").status, dev_provider.campaign("9000003").status),
               ("active", "active"))
@@ -3877,8 +3884,6 @@ def _selftest_checks() -> list[str]:
                                        "custom_variables": {"subject_1": lead_sv["subject_1"],
                                                             "email_1": lead_sv["email_1"],
                                                             "email_2": "", "email_3": ""}})
-    import io
-    import contextlib as _ctx
     buf = io.StringIO()
     with _ctx.redirect_stdout(buf):
         _inspect_lead(lead_provider, lead_attio, "bob@acmepm.com", lead_ids_by_name)
@@ -4202,18 +4207,21 @@ def _selftest_checks() -> list[str]:
         fail_object = None
         drop_object = None
         drop_all = False
+        drop_field = None  # one attribute silently dropped from every write
 
         def merge(self, object_name, record_id, values):
             if self.drop_all or object_name == self.drop_object:
                 return None
             if object_name == self.fail_object:
                 raise RuntimeError("attio 500")
+            if self.drop_field:
+                values = {k: v for k, v in values.items() if k != self.drop_field}
             return super().merge(object_name, record_id, values)
 
     def _sm_run(person, *, magnet_id="91", hook=None, apply=False, cfg_magnets=None,
                 enrollments=(), extra_people=(), fake_provider_sm=None, companies=(sm_company,),
                 thread_state=None, magnet_needed=None, fail_object=None, drop_all=False,
-                drop_list_sync=False, drop_object=None):
+                drop_list_sync=False, drop_object=None, drop_field=None, drop_s3_put=False):
         # Deep copies: a run's merges must never leak into the shared
         # fixtures the next run starts from.
         fake_attio_sm = _BrokenMergeAttio(
@@ -4221,7 +4229,7 @@ def _selftest_checks() -> list[str]:
             enrollments=json.loads(json.dumps(list(enrollments))),
             companies=json.loads(json.dumps(list(companies))))
         fake_attio_sm.fail_object, fake_attio_sm.drop_all = fail_object, drop_all
-        fake_attio_sm.drop_object = drop_object
+        fake_attio_sm.drop_object, fake_attio_sm.drop_field = drop_object, drop_field
         fake_cfg = _FakeOutreachCopyConfig(cfg_magnets if cfg_magnets is not None
                                            else {"91": magnet_91})
         fake_provider_sm = fake_provider_sm if fake_provider_sm is not None else _FakeProvider()
@@ -4237,7 +4245,8 @@ def _selftest_checks() -> list[str]:
 
         def _s3_put(bucket, key, value):
             store["s3_puts"] += 1
-            store["threads"][key] = json.loads(json.dumps(value))
+            if not drop_s3_put:  # drop_s3_put: S3 answers OK but the object never changes
+                store["threads"][key] = json.loads(json.dumps(value))
 
         def _list_entry(attio, pid):
             e = store["list"].get(pid)
@@ -4313,6 +4322,14 @@ def _selftest_checks() -> list[str]:
     check("cmd_set_magnet --apply: a person write that never lands (a dry client, or Attio "
           "dropping it) fails the read-back and exits non-zero",
           (rc_drop, "FAILED: send_vars _magnet_id read back '90'" in out_drop), (1, True))
+    rc_rdrop, out_rdrop, _, _ = _sm_run(sm_person, magnet_id="91", apply=True,
+                                        drop_field="review_email")
+    check("cmd_set_magnet --apply: send_vars lands but the review_email write is dropped -> "
+          "the review_email read-back is FAILED and exits non-zero (send_vars all read back "
+          "equal, so only that read-back can catch it)",
+          (rc_rdrop, f"FAILED: review_email read back Pair 'H1x90', want '{sm_pair_91}'"
+           in out_rdrop, "FAILED: send_vars" in out_rdrop),
+          (1, True, False))
 
     magnet_no_fill = _OCMagnet(id="92", name="No company fill", approach="sales", status="live",
                               what_they_get="", copy="", email_2="Hi {{first_name}}.",
@@ -4372,6 +4389,22 @@ def _selftest_checks() -> list[str]:
     check("cmd_set_magnet --apply, After dispatch: an enrollment write that silently does not "
           "land fails the enrollment read-back, exit non-zero",
           (rc_edrop, "FAILED: enrollment e-sm-pushed read back" in out_edrop), (1, True))
+    rc_s3drop, out_s3drop, _, st_s3drop = _sm_run(
+        sm_person, magnet_id="91", apply=True, enrollments=[pushed_enrollment],
+        thread_state=sm_threads, magnet_needed=sm_list, drop_s3_put=True)
+    check("cmd_set_magnet --apply, After dispatch: an S3 thread put that answers OK but never "
+          "lands leaves magnet_ref cached -> the thread read-back is FAILED, exit non-zero",
+          (rc_s3drop, st_s3drop["s3_puts"],
+           "FAILED: thread state read back still holds magnet_ref" in out_s3drop),
+          (1, 1, True))
+    sm_threads_rec_only = {sm_key: {"magnet": dict(sm_threads[sm_key]["magnet"])}}
+    rc_s3rec, out_s3rec, _, _ = _sm_run(
+        sm_person, magnet_id="91", hook="H2", apply=True, enrollments=[pushed_enrollment],
+        thread_state=sm_threads_rec_only, magnet_needed=sm_list, drop_s3_put=True)
+    check("cmd_set_magnet --apply, After dispatch: a dropped S3 put on a thread with only a "
+          "magnet record (no magnet_ref) fails the magnet-record read-back, exit non-zero",
+          (rc_s3rec, "FAILED: thread magnet record read back '90'/'H1', want '91'/'H2'"
+           in out_s3rec), (1, True))
     rc_lfail, out_lfail, _, _ = _sm_run(
         sm_person, magnet_id="91", apply=True, enrollments=[pushed_enrollment],
         thread_state=sm_threads, magnet_needed=sm_list, drop_list_sync=True)
