@@ -62,7 +62,7 @@ BARS = (('accounts', f'Accounts: {BAR_ACCOUNTS} = {BAR_BIG} at 51-250 + {BAR_SMA
 
 LISTING_GROUPS = (('with_days', '1 · Listing with days'),
                   ('no_days', '2 · Listing, no days'),
-                  ('none', '3 · No listing of their own (goes to content)'))
+                  ('none', '3 · No listing of their own'))
 NOT_RESEARCHED = 'Not researched'
 LEVELS = ('L4', 'L3', 'L2', 'L1')
 LANES = ('sales', 'podcast', 'mentorship', 'content')

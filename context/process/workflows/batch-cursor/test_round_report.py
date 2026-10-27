@@ -218,7 +218,7 @@ def test_report_fake_round():
         has('holds: judge', text, '| Gus Hale | judge:hold | firm outside the ICP')
         has('holds: planner account stop', text, '| Acct 2 b1 | accounts:out_of_icp | icp_status Out - Not PM |')
         has('group table', text, '| 1 · Listing with days | 1: Acct 0 b1 |')
-        has('group none', text, '| 3 · No listing of their own (goes to content) | 1: Acct 1 b1 |')
+        has('group none', text, '| 3 · No listing of their own | 1: Acct 1 b1 |')
         has('not researched', text, '| Not researched | 1: Acct 2 b1 |')
         has('plan table', text, '| L4 | sales | slow-listing | 1 |')
         has('linkedin row', text, '| L4 | podcast (LinkedIn) | guest-invite | 1 |')
