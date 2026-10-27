@@ -84,3 +84,16 @@ DS5a F21.10 | done | MAGNET_REPLY=off deploy -> magnet off; dry 'MAGNET_REPLY of
 DS5a F21.9 | done | dev magnet yes (rb, relayed 200) -> magnet-draft c81b255f50764e62 -> 'superseded 1 delivery drafts' -> REPLY_AUTOSEND=off rollback to P0 58e180d3 (magnet off, autosend off) -> Send invoke {"ok": true, "action": "noop", "status": "superseded"} -> zip vs P0: packaging-only (bench_models.py, deploy, docs), finder/handlers/observe/reply_context equal -> restored e7915c32 magnet on, autosend on | -
 F15.11 dev leg (ACTIVE) | PASS | readback-check ACTIVE: rb2 forced mismatch PAUSED, 0 SENT through 19:40Z; control rb sent seq1 18:52, seq2 19:26, on-it 19:36 | -
 F14.6 smoke thread | waiting | step 1 SENT 18:19:34Z; step 2 not scheduled by Smartlead after 80 min (same setup sent rb's step 2 in 35 min; sender 3/10 today; no domain limits) | polling to ~20:45Z
+
+## WAITING: Smartlead until 2026-10-27T20:45Z (F14.6: steps 2-3 of the dev magnet thread to lukaeric+e2e-d1-smoke@naironapp.com)
+- Step 1 SENT 18:19:34Z (InboxKit thread 1a17e96d20aaa669, clean text). Delays are [0,0,0], 24/7; the same setup sent rb's step 2 after 35 min, so 20:45Z = step 1 + 2.5 h, generous. Resume: dev_hist.py + InboxKit get_email_thread, then the DS4 VERIFY re-check and tick DS4. If still stuck at 20:45Z: report it with PROBE-0 line 1 (3 steps threaded, same lead_body/html_field path) and rb's 2 threaded steps as the evidence, and ask Luka.
+
+## BLOCKED: waiting on Luka for D8, D9 and F1.8 (a) (stage 1 entry, DS6)
+- Done: DS1, DS2 (C c2a6e78f), DS3 checked off; DS4 all but the F14.6 thread; DS5a verified PASS (dev on e7915c32).
+- Need, in one message:
+  1. D8: "Set the 4 magnet rows Live and archive the 5 legacy rows" (runs `sales_campaigns status --to Live --archive-legacy --apply`).
+  2. D9: "Luka launches round sm-s1" (the 10-account dev Claude Code batch on the 4 TEST pairs; nothing goes to a prospect).
+  3. F1.8 (a): "The cursor-oct23a Cursor agent is stopped" (by Luka, or Grok on his word).
+- Also needed before DS5b (prod deploy, after DS6): prod gtm-ingest + gtm-reply-agent were redeployed 16:54Z by another session from the shared checkout's uncommitted edits (chase, events, jev, lead_lists, reply_agent, reply_handler). A clean deploy would revert them. Ask: "Commit the 16:54 prod edits as-is before the loop's prod deploy" (same shape as the 10-26 ruling), or have that session commit them.
+- Confirm (spirit vs letter): F11.1 the reply agent's magnet replies use the existing OpenRouter client; F17.5 added delete sites also include unpush (smartlead.delete_lead, which F15.9 specifies) and dispatch's push rollback.
+- Runs next on his words: D8 command + rows read-back, then the stage-1 pick (pick.py --apply --accounts 10).
