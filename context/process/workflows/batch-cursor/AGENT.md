@@ -135,3 +135,8 @@ Only when the message says Luka approved this batch:
 4. `python3 $X/batch.py commit --message "dispatched"`, then report pushed / held counts.
 5. Do **not** run `writeback.py`: it writes the planner sheet, which this machine can't. Say
    in your reply that writeback for `<TODAY>` is still to do where the sheet login exists.
+
+Two commands you never run yourself, the coordinator's: `sales_campaigns set-magnet`
+swaps one person's magnet or hook before their email sends; `sales_campaigns activate`
+puts the 4 magnet campaigns live, once per go-live. If Luka asks for either, relay the
+ask verbatim.

@@ -233,6 +233,12 @@ committing what it shows; a failure or a stopped dispatch reaches it at once). T
 in the background, so never wait for it; never run `batch_log.py` yourself, and a
 `batch_log:` line is not an error.
 
+Two commands you never run yourself, the coordinator's: `sales_campaigns set-magnet`
+swaps one person's magnet or hook before their email sends (if Luka asks to change what
+one person gets); `sales_campaigns activate` puts the 4 magnet campaigns live, once per
+go-live, after the first approved magnet dispatch. If Luka asks for either during a round,
+relay the ask verbatim rather than improvising a workaround with `round.py`.
+
 If any step prints `REFUSED` (an approval that is not the line above, lists other
 batches, or contains a hold or a "not"), reply with it verbatim and end with `STOPPED`.
 Never reword the approval to get past it.
