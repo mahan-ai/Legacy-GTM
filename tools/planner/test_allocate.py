@@ -427,6 +427,50 @@ def test_allocate_threads_magnet_fit_into_the_walk() -> None:
           [a.row.row for a in alloc_default.picks], [magnet_row.row])
 
 
+def test_chain_fact_names_only_the_live_head_counts() -> None:
+    """engineering-spec PLN-2: "an allotment whose HEAD row has use_case ==
+    MAGNET_USE_CASE, status Live and channel Email" — not any row of the
+    chain, and not a Planning head. A magnet row reached only as someone's
+    Fallback (never the head) and a Planning magnet head must not widen
+    facts_needed, however `any(...)` over the whole chain would fold them
+    in."""
+    magnet_fallback = _magnet_row(42)
+    direct_head = dataclasses.replace(_row(43, 'sales', 'intro', 'L4', 50), fallback=magnet_fallback.name)
+    check("a magnet row reached only as a Fallback (never the head) is not counted",
+          chain_fact_names([direct_head, magnet_fallback], ACCOUNT_FACT_NAMES), [])
+
+    planning_head = dataclasses.replace(_magnet_row(44), status=STATUS_PLANNING)
+    check("a Planning magnet head does not widen facts_needed either",
+          chain_fact_names([planning_head], ACCOUNT_FACT_NAMES), [])
+
+    live_head = _magnet_row(45)
+    check("a Live magnet head still widens it (the baseline case)",
+          chain_fact_names([live_head], ACCOUNT_FACT_NAMES), list(ACCOUNT_FACT_NAMES))
+
+
+def test_allocate_magnet_facts_needed_without_facts_pending() -> None:
+    """engineering-spec PLN-2 test 1, verbatim: "A Live magnet Email row ->
+    facts_needed lists the 3 listing names for its accounts, and its pick
+    is not facts_pending." "Nothing else changes": with no --facts at all
+    (facts=None, the pre-research p1/p2 plan), the magnet fold-in widens
+    what research is asked for but must never itself gate the walk — a
+    magnet row's own required_vars never name listing facts, so its pick
+    keeps landing on the head exactly as it did before this feature
+    existed. A content row's account stays absent from facts_needed."""
+    magnet_row = _magnet_row(60)
+    cands = [_with_rows(_cand('f1', 0), [magnet_row])]
+    alloc = allocate(cands, [magnet_row], {'Email': 5}, None, magnet_fact_names=ACCOUNT_FACT_NAMES)
+    check("the magnet pick lands (one pick, no facts file at all)", len(alloc.picks), 1)
+    check("facts_needed lists the 3 listing names for this account",
+          alloc.facts_needed.get('acct-f1'), list(ACCOUNT_FACT_NAMES))
+    check("the pick is NOT facts_pending", alloc.picks[0].facts_pending, False)
+
+    content_row = _row(61, 'content', 'advice', 'L4', 50)
+    cands2 = [_with_rows(_cand('f2', 0), [content_row])]
+    alloc2 = allocate(cands2, [content_row], {'Email': 5}, None, magnet_fact_names=ACCOUNT_FACT_NAMES)
+    check("a content row's account is absent from facts_needed", 'acct-f2' in alloc2.facts_needed, False)
+
+
 TESTS = [
     test_largest_remainder,
     test_swrr_exact_order,
@@ -450,6 +494,8 @@ TESTS = [
     test_walk_magnet_fit_only_applies_to_live_email_magnet_rows,
     test_chain_fact_names_magnet_row_asks_for_listing_facts,
     test_allocate_threads_magnet_fit_into_the_walk,
+    test_chain_fact_names_only_the_live_head_counts,
+    test_allocate_magnet_facts_needed_without_facts_pending,
 ]
 
 

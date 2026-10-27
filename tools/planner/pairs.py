@@ -47,7 +47,10 @@ from typing import Mapping, Sequence
 
 # A copy of `tools.ingest.sales_send.MAGNET_TOKEN` / `models.MAGNET_USE_CASE`
 # (CONTEXT.md §3.1): never an import, so this module never needs either
-# module to exist. A `tools.planner.test_planner` case pins all three equal.
+# module to exist. `test_pairs.py` test 10
+# (test_magnet_use_case_matches_sales_send_when_merged) pins all three equal
+# (the `sales_send` half once that module merges — it does work against
+# W4's `sales_send.py`).
 MAGNET_USE_CASE = 'magnet'
 
 # The two signal families a hook can require research for (§3.5); 'none'
@@ -269,7 +272,7 @@ def preflight_gaps(cfg, rows) -> list:
             always = (coverage.get(level) or {}).get('always') or []
             if not always:
                 gaps.append(Gap(persona=row.persona, level=level, row=row.row, name=row.name,
-                                detail='no Live hook x magnet that needs no signal for that level'))
+                                detail='no Live hook x magnet that needs no signal'))
     return gaps
 
 

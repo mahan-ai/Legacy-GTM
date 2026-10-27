@@ -109,14 +109,15 @@ def _magnet_config():
     """Sales hook x magnet (CONTEXT.md §3.6/§3.7, Rev 5, F8/A23):
     `tools.ingest.outreach_copy` (W1) is not on this branch yet, so this is
     a lazy import — `plan()` never refuses on a missing or broken config.
-    Returns `(cfg, error_detail)`; `error_detail` is `''` on success, else
-    one line for the WARNING."""
+    Returns `(cfg, code)`; `code` is `''` on success, else the bare
+    `ConfigError.code` (or the exception's type name with none) for the
+    WARNING line (CONTEXT.md §3.7: `WARNING outreach copy: <code>; ...`,
+    no detail)."""
     try:
         outreach_copy = importlib.import_module('tools.ingest.outreach_copy')
         return outreach_copy.load(), ''
     except Exception as e:  # noqa: BLE001 - a missing/broken config never stops the plan
-        code = getattr(e, 'code', type(e).__name__)
-        return None, f'{code}: {str(e)[:160]}'
+        return None, getattr(e, 'code', type(e).__name__)
 
 
 def _magnet_fact_names(cfg) -> tuple[str, ...]:
@@ -286,6 +287,7 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         if magnet_cfg is None:
             magnet_fact_names = models.ACCOUNT_FACT_NAMES
             say(f'WARNING outreach copy: {magnet_cfg_error}; listing research requested for magnet rows')
+            # CONTEXT.md §3.7: the line reads "<code>;" — no detail after the code.
         else:
             magnet_fact_names = _magnet_fact_names(magnet_cfg)
         magnet_fit = _magnet_fit_fn(magnet_cfg, facts_index, today) if magnet_cfg is not None else None

@@ -181,8 +181,10 @@ WALK_FACT_NAMES = ACCOUNT_FACT_NAMES + (L3_FIRST_NAME,)
 # MAGNET_TOKEN`, never an import (same pattern as `ACCOUNT_FACT_NAMES`
 # above): a Campaigns-tab row whose `copy-angle` is this use case is a
 # magnet row, and `pairs.preflight_gaps` / `allocate.walk`'s `magnet_fit`
-# check only apply to it. A test in `test_planner.py` pins the two strings
-# equal once `sales_send.py` merges (lazy import, skipped until then).
+# check only apply to it. `test_pairs.py` test 10
+# (test_magnet_use_case_matches_sales_send_when_merged) pins this equal to
+# `pairs.MAGNET_USE_CASE`, and to `sales_send.MAGNET_TOKEN` once that
+# module merges (lazy import, skipped until then).
 MAGNET_USE_CASE = 'magnet'
 
 # The hiring signal's account facts (R1, `tools/research/hiring.py`,

@@ -269,16 +269,22 @@ def chain_fact_names(chain: Sequence[CampaignRow],
     """The `ACCOUNT_FACT_NAMES` any row of the chain needs, in that tuple's
     order: what research must supply before the walk can choose.
 
-    `magnet_fact_names` (sales hook x magnet, §3.6/§3.7; F8, F9.1): a Live,
-    Email, `MAGNET_USE_CASE` row's own `required_vars` never names listing
-    facts (it is `subject_1, email_1, email_2, email_3`), but its fit still
-    depends on them through `magnet_fit`/`pairs.fit` whenever a Live pair's
-    hook or magnet needs the listing signal — `run.plan` passes
-    `ACCOUNT_FACT_NAMES` here exactly when that is true for this round's
-    config, so such a chain still asks research for the same facts a
-    listing-signal row would."""
+    `magnet_fact_names` (sales hook x magnet, §3.6/§3.7; F8, F9.1): engineering-
+    spec PLN-2 — "an allotment whose HEAD row has use_case == MAGNET_USE_CASE,
+    status Live and channel Email" adds `magnet_fact_names`. The head row's
+    own `required_vars` never names listing facts (it is `subject_1, email_1,
+    email_2, email_3`), but its fit still depends on them through `magnet_fit`/
+    `pairs.fit` whenever a Live pair's hook or magnet needs the listing
+    signal — `run.plan` passes `ACCOUNT_FACT_NAMES` here exactly when that is
+    true for this round's config, so such a chain still asks research for the
+    same facts a listing-signal row would. Only the HEAD (`chain[0]`) is
+    checked, and only when it is Live: a Fallback deeper in the chain that
+    happens to be a magnet row, or a magnet head that is only Planning, never
+    triggers this (it is not what the person is being sent right now)."""
     needed = {v for r in chain for v in r.required_vars}
-    if magnet_fact_names and any(r.use_case == MAGNET_USE_CASE and r.channel == EMAIL for r in chain):
+    head = chain[0] if chain else None
+    if (magnet_fact_names and head is not None and head.use_case == MAGNET_USE_CASE
+            and head.channel == EMAIL and head.status == STATUS_LIVE):
         needed |= set(magnet_fact_names)
     return [n for n in ACCOUNT_FACT_NAMES if n in needed]
 
@@ -465,7 +471,14 @@ def allocate(cands: Sequence[Candidate], rows: Sequence[CampaignRow],
         if names:
             needed.setdefault(a.candidate.account_id, set()).update(names)
         if facts is None:
-            landed.append(dataclasses.replace(a, head=a.row, facts_pending=bool(names)))
+            # PLN-2 test 1 / CONTEXT.md §3.7, "nothing else changes": the
+            # magnet fold-in widens `facts_needed` (research is asked for
+            # listing facts) but must never make a magnet pick itself
+            # facts_pending — only the chain's OWN `required_vars` (never
+            # listing names for a magnet row) decide that, exactly as
+            # before this feature existed.
+            own_names = chain_fact_names(chain)
+            landed.append(dataclasses.replace(a, head=a.row, facts_pending=bool(own_names)))
             continue
         acc_facts = facts.get(a.candidate.account_id, {})
         if LISTING_CATEGORY not in acc_facts and any(v in ACCOUNT_FACT_NAMES
