@@ -2119,6 +2119,56 @@ _SET_MAGNET_READBACK_KEYS = ("_magnet_id", "_hook_id", "_config_version", "email
                              "subject_1", "email_1", "_batch", "_campaign")
 
 
+class DispatchStateUnreadable(RuntimeError):
+    """set-magnet could not tell whether the lead is already pushed."""
+
+
+def _set_magnet_dispatch_state(attio, *, person_id: str, email: str,
+                               campaign_name: str) -> tuple[str | None, bool]:
+    """`(cid, already_dispatched)` for set-magnet. "After dispatch" = this
+    person is already PUSHED into THIS campaign (send_vars `_campaign`):
+    a live (not Never sent) enrollment on it, or Smartlead listing them as
+    a lead of it. Never a global GET /leads/?email=: a lead in some other
+    (legacy, other lane) campaign is not "pushed".
+
+    FAILS CLOSED: every read that decides the answer either succeeds or
+    raises `DispatchStateUnreadable` naming the cause. An unreadable
+    Campaigns tab, a `_campaign` with no id on it, a failed enrollment
+    query, no Smartlead key or a failed Smartlead lookup is never read as
+    "never pushed" (that would skip every after-dispatch write while the
+    reply agent keeps answering on the old magnet). Only a send_vars
+    with no `_campaign` at all, which dispatch cannot push, is
+    "not dispatched" without a read."""
+    from .attio import Attio
+    if not campaign_name:
+        return None, False
+    try:
+        ids = _campaign_ids_strict("prod")
+    except CampaignIdsUnreadable as e:
+        raise DispatchStateUnreadable(f"the {CAMPAIGNS_TAB} tab could not be read ({e})") from e
+    cid = ids.get(campaign_name)
+    if not cid:
+        raise DispatchStateUnreadable(
+            f"campaign {campaign_name!r} has no smartlead_id on the {CAMPAIGNS_TAB} tab")
+    try:
+        enrollment = _find_enrollment(attio, person_id, cid)
+    except Exception as e:
+        raise DispatchStateUnreadable(
+            f"the Attio enrollments could not be read ({type(e).__name__}: {e})") from e
+    if (enrollment is not None
+            and Attio.value(enrollment, "outcome") != account_state.NEVER_SENT_OUTCOME):
+        return cid, True
+    provider = _provider("prod", apply=False)
+    if not getattr(provider, "api_key", None):
+        raise DispatchStateUnreadable(
+            f"no Smartlead API key, so Smartlead's leads in campaign {cid} cannot be read")
+    try:
+        return cid, _in_magnet_campaigns(provider, email, {cid})
+    except Exception as e:
+        raise DispatchStateUnreadable(
+            f"the Smartlead lead lookup failed ({type(e).__name__}: {e})") from e
+
+
 def cmd_set_magnet(args) -> int:
     attio = _attio_client(apply=args.apply)
     person = attio.by_ids("people", [args.person]).get(args.person)
@@ -2128,13 +2178,27 @@ def cmd_set_magnet(args) -> int:
     from .attio import Attio
     cfg = _load_outreach_copy_config()
     magnet = cfg.magnet(args.magnet) if cfg is not None else None
-    already_sent = args.magnet in sent_magnets_for_person(attio, args.person)
+    try:
+        already_sent = args.magnet in sent_magnets_for_person(attio, args.person)
+    except Exception as e:
+        print(f"REFUSED: the magnets already sent to {args.person} could not be read "
+              f"({type(e).__name__}: {e}); nothing written", file=sys.stderr)
+        return 2
     refusal = set_magnet_refusal(magnet_id=args.magnet, magnet_known=magnet is not None,
                                  already_sent=already_sent)
     if refusal:
         print(refusal, file=sys.stderr)
         return 2
     send_vars = _send_vars_of(person)
+    person_id = Attio.record_id(person) if (person.get("id") or {}).get("record_id") else args.person
+    email = Attio.value(person, "email_addresses") or ""
+    try:
+        cid, already_dispatched = _set_magnet_dispatch_state(
+            attio, person_id=person_id, email=email, campaign_name=send_vars.get("_campaign", ""))
+    except DispatchStateUnreadable as e:
+        print(f"REFUSED: cannot tell whether {args.person} is already dispatched: {e}; "
+              f"nothing written", file=sys.stderr)
+        return 2
     review_email = Attio.value(person, "review_email") or ""
     from . import dispatch as _dispatch_mod
     first_name, _ = _dispatch_mod._names(person)
@@ -2158,18 +2222,6 @@ def cmd_set_magnet(args) -> int:
     print(f"  hook_status: {old_hook_status!r} (unchanged)")
     if unfilled:
         print(f"  unfilled tokens left in email_2/email_3: {unfilled}", file=sys.stderr)
-    person_id = Attio.record_id(person) if (person.get("id") or {}).get("record_id") else args.person
-    email = Attio.value(person, "email_addresses") or ""
-    cid = _campaign_ids("prod").get(send_vars.get("_campaign", ""))
-    # "After dispatch" = this person is already PUSHED into THIS magnet
-    # campaign: a live (not Never sent) enrollment on it, or Smartlead
-    # listing them as a lead of it. Never a global GET /leads/?email=:
-    # a lead in some other (legacy, other lane) campaign is not "pushed".
-    enrollment = _find_enrollment(attio, person_id, cid) if cid else None
-    enrolled = (enrollment is not None
-                and Attio.value(enrollment, "outcome") != account_state.NEVER_SENT_OUTCOME)
-    already_dispatched = bool(cid) and (
-        enrolled or _in_magnet_campaigns(_provider("prod", apply=False), email, {cid}))
     if not args.apply:
         if already_dispatched:
             _set_magnet_after_dispatch(attio, person_id=person_id, email=email, cid=cid,
@@ -2397,34 +2449,45 @@ def _lead_count(provider, cid) -> int:
 
 # ------------------------------------------------------------------- resolvers
 
-def _campaign_ids(env: str) -> dict[str, str]:
+class CampaignIdsUnreadable(RuntimeError):
+    """The campaign ids could not be read at all (a failed `gsheets get`,
+    expired auth, a box without the helper, a tab with no `name`/
+    `smartlead_id` header, an unparseable dev JSON). Distinct from "read
+    fine, this name has no id", which is just an absent key."""
+
+
+def _campaign_ids_strict(env: str) -> dict[str, str]:
     """`{name: smartlead_id}` for every name this module cares about, in
-    `env`. The 4 prod names (and the 5 legacy ones) live on the planner
-    Campaigns tab's own id column; the dev names never do (CONTEXT.md
-    §3.11/§3.14: "their ids are printed as SALES_DEV_CAMPAIGNS_JSON"), so
-    `env == "dev"` reads that JSON object straight off the environment
-    instead, the same env var `cmd_campaigns --env dev --apply` prints for
-    the operator to export. A missing id (never written, or the env var
-    never exported) is simply absent from the result, never a crash."""
+    `env`; RAISES `CampaignIdsUnreadable` (naming the cause) when the
+    source cannot be read. The 4 prod names (and the 5 legacy ones) live
+    on the planner Campaigns tab's own id column; the dev names never do
+    (CONTEXT.md §3.11/§3.14: "their ids are printed as
+    SALES_DEV_CAMPAIGNS_JSON"), so `env == "dev"` reads that JSON object
+    straight off the environment instead, the same env var `cmd_campaigns
+    --env dev --apply` prints for the operator to export (never exported
+    = no ids yet, `{}`, not an error). Any path whose one-way write
+    depends on "is this lead already dispatched?" (set-magnet) calls this
+    one, so an unreadable tab refuses instead of reading as "never
+    pushed"."""
     if env == "dev":
         raw = os.environ.get("SALES_DEV_CAMPAIGNS_JSON", "")
         if not raw.strip():
             return {}
         try:
             ids = json.loads(raw)
-        except json.JSONDecodeError:
-            return {}
+        except json.JSONDecodeError as e:
+            raise CampaignIdsUnreadable(f"SALES_DEV_CAMPAIGNS_JSON is not JSON ({e})") from e
         return {str(k): str(v) for k, v in (ids or {}).items() if k and v}
     try:
         client = _sheet_client(argparse.Namespace(apply=False))
         grid = client.get(f"'{CAMPAIGNS_TAB}'!A1:Z300")
-    except Exception:
-        return {}
+    except Exception as e:
+        raise CampaignIdsUnreadable(f"{type(e).__name__}: {e}") from e
     if not grid:
-        return {}
+        raise CampaignIdsUnreadable(f"the {CAMPAIGNS_TAB} tab read back empty")
     idx = header_index(grid[0])
     if "name" not in idx or "smartlead_id" not in idx:
-        return {}
+        raise CampaignIdsUnreadable(f"the {CAMPAIGNS_TAB} tab has no name/smartlead_id header")
     out = {}
     for row in grid[1:]:
         name = _cell(row, idx, "name").strip()
@@ -2432,6 +2495,19 @@ def _campaign_ids(env: str) -> dict[str, str]:
         if name and cid:
             out[name] = cid
     return out
+
+
+def _campaign_ids(env: str) -> dict[str, str]:
+    """`_campaign_ids_strict`, but an unreadable source is `{}`, never a
+    crash: for readers that already fail closed on missing ids
+    themselves (READBACK's "magnet campaign ids unreadable", activate's
+    `REFUSED: campaign <id> not found`). Never for a path that decides
+    whether a lead was already dispatched (set-magnet uses the strict
+    one)."""
+    try:
+        return _campaign_ids_strict(env)
+    except CampaignIdsUnreadable:
+        return {}
 
 
 def _sheet_client(args):
@@ -3829,7 +3905,14 @@ def _selftest_checks() -> list[str]:
               {DEV_MAGNET_CAMPAIGN: "9100001", DEV_READBACK_CHECK_CAMPAIGN: "9100002"})
         os.environ["SALES_DEV_CAMPAIGNS_JSON"] = "not json"
         check("_campaign_ids('dev') with unparseable JSON in the env var: empty, never a crash",
-              _campaign_ids("dev"), {})
+              _real_campaign_ids_dev("dev"), {})
+        try:
+            _campaign_ids_strict("dev")
+            strict_dev = "no raise"
+        except CampaignIdsUnreadable as e:
+            strict_dev = str(e).startswith("SALES_DEV_CAMPAIGNS_JSON is not JSON")
+        check("_campaign_ids_strict('dev') with unparseable JSON RAISES naming the env var",
+              strict_dev, True)
     finally:
         os.environ.clear()
         os.environ.update(old_env)
@@ -4208,6 +4291,17 @@ def _selftest_checks() -> list[str]:
         drop_object = None
         drop_all = False
         drop_field = None  # one attribute silently dropped from every write
+        # (n, exc): the n-th campaign_enrollments query (1-based) raises exc.
+        # Query 1 is the already-sent read, query 2 the dispatch-state read.
+        query_error = None
+        _enr_queries = 0
+
+        def query(self, object_name, filter=None, limit=None):
+            if object_name == "campaign_enrollments" and self.query_error is not None:
+                self._enr_queries += 1
+                if self._enr_queries == self.query_error[0]:
+                    raise self.query_error[1]
+            return super().query(object_name, filter, limit=limit)
 
         def merge(self, object_name, record_id, values):
             if self.drop_all or object_name == self.drop_object:
@@ -4221,7 +4315,8 @@ def _selftest_checks() -> list[str]:
     def _sm_run(person, *, magnet_id="91", hook=None, apply=False, cfg_magnets=None,
                 enrollments=(), extra_people=(), fake_provider_sm=None, companies=(sm_company,),
                 thread_state=None, magnet_needed=None, fail_object=None, drop_all=False,
-                drop_list_sync=False, drop_object=None, drop_field=None, drop_s3_put=False):
+                drop_list_sync=False, drop_object=None, drop_field=None, drop_s3_put=False,
+                campaign_ids=None, campaign_ids_error=None, query_error=None):
         # Deep copies: a run's merges must never leak into the shared
         # fixtures the next run starts from.
         fake_attio_sm = _BrokenMergeAttio(
@@ -4230,6 +4325,7 @@ def _selftest_checks() -> list[str]:
             companies=json.loads(json.dumps(list(companies))))
         fake_attio_sm.fail_object, fake_attio_sm.drop_all = fail_object, drop_all
         fake_attio_sm.drop_object, fake_attio_sm.drop_field = drop_object, drop_field
+        fake_attio_sm.query_error = query_error
         fake_cfg = _FakeOutreachCopyConfig(cfg_magnets if cfg_magnets is not None
                                            else {"91": magnet_91})
         fake_provider_sm = fake_provider_sm if fake_provider_sm is not None else _FakeProvider()
@@ -4255,13 +4351,24 @@ def _selftest_checks() -> list[str]:
         def _list_sync(attio, pid, values):
             if not drop_list_sync:
                 store["list"][pid] = {**store["list"].get(pid, {}), **values}
+        ids_sm = (dict(campaign_ids) if campaign_ids is not None
+                  else {"sales/Leasing/L2/Manager/11-250/magnet": "9000002"})
+
+        def _ids_strict(env):
+            if campaign_ids_error is not None:  # the Campaigns tab read itself failed
+                raise campaign_ids_error
+            return dict(ids_sm)
         real_sm = (_attio_client, _load_outreach_copy_config, _provider, _campaign_ids,
-                   _s3_get_json, _s3_put_json, _magnet_needed_entry, _magnet_needed_sync)
+                   _s3_get_json, _s3_put_json, _magnet_needed_entry, _magnet_needed_sync,
+                   _campaign_ids_strict)
         globals()["_attio_client"] = _attio_factory
         globals()["_load_outreach_copy_config"] = lambda: fake_cfg
         globals()["_provider"] = lambda env, **k: fake_provider_sm
-        globals()["_campaign_ids"] = lambda env: {
-            "sales/Leasing/L2/Manager/11-250/magnet": "9000002"}
+        globals()["_campaign_ids_strict"] = _ids_strict
+        # The lenient reader answers what the tab holds, {} on a failed
+        # read: set-magnet must never decide "already dispatched" off it.
+        globals()["_campaign_ids"] = lambda env: ({} if campaign_ids_error is not None
+                                                  else dict(ids_sm))
         globals()["_s3_get_json"], globals()["_s3_put_json"] = _s3_get, _s3_put
         globals()["_magnet_needed_entry"] = _list_entry
         globals()["_magnet_needed_sync"] = _list_sync
@@ -4278,7 +4385,7 @@ def _selftest_checks() -> list[str]:
             (globals()["_attio_client"], globals()["_load_outreach_copy_config"],
              globals()["_provider"], globals()["_campaign_ids"], globals()["_s3_get_json"],
              globals()["_s3_put_json"], globals()["_magnet_needed_entry"],
-             globals()["_magnet_needed_sync"]) = real_sm
+             globals()["_magnet_needed_sync"], globals()["_campaign_ids_strict"]) = real_sm
 
     rc_unk, out_unk, att_unk, _ = _sm_run(sm_person, magnet_id="999", apply=True)
     check("cmd_set_magnet: refuses an unknown magnet id before writing anything "
@@ -4426,6 +4533,109 @@ def _selftest_checks() -> list[str]:
     check("cmd_set_magnet: a person who is a Smartlead lead only in a LEGACY campaign is not "
           "'already dispatched' (never a global GET /leads/?email=)",
           (rc_leg, "Smartlead's email_2/email_3 still hold" in out_leg), (0, False))
+
+    # ---- set-magnet FAILS CLOSED when a read that decides "already
+    # dispatched?" fails (verifier W5-w2b MEDIUM): an unreadable Campaigns
+    # tab used to read as {} -> "never pushed" -> rc 0 with the enrollment,
+    # thread magnet_ref and Magnet needed entry all left on the old magnet.
+    sheet_down = CampaignIdsUnreadable("SheetError: gsheets get failed: invalid_grant")
+    for apply_flag in (True, False):
+        rc_tab, out_tab, att_tab, st_tab = _sm_run(
+            sm_person, magnet_id="91", hook="H2", apply=apply_flag,
+            enrollments=[pushed_enrollment], thread_state=sm_threads, magnet_needed=sm_list,
+            campaign_ids_error=sheet_down)
+        mode = "--apply" if apply_flag else "dry"
+        check(f"cmd_set_magnet {mode}: a Campaigns tab that cannot be read on a PUSHED lead is "
+              f"REFUSED (exit 2) naming the cause, before any write: no person/enrollment merge, "
+              f"no S3 put, thread magnet_ref and Magnet needed entry untouched (F26.4 "
+              f"mutation-check target)",
+              (rc_tab, "REFUSED: cannot tell whether p-sm is already dispatched: the Campaigns "
+                       "tab could not be read (SheetError: gsheets get failed: invalid_grant)"
+               in out_tab, att_tab.merges, st_tab["s3_puts"],
+               st_tab["threads"][sm_key].get("magnet_ref"), st_tab["list"]["p-sm"]["magnet"],
+               "would rewrite" in out_tab or "rewriting" in out_tab),
+              (2, True, [], 0, {"hook_id": "H1", "magnet_id": "90"}, "90 · Old magnet", False))
+    rc_noid, out_noid, att_noid, _ = _sm_run(
+        sm_person, magnet_id="91", apply=True, enrollments=[pushed_enrollment],
+        thread_state=sm_threads, magnet_needed=sm_list, campaign_ids={})
+    check("cmd_set_magnet --apply: a Campaigns tab that reads fine but holds no smartlead_id for "
+          "the person's _campaign is REFUSED (exit 2), never read as 'not dispatched'",
+          (rc_noid, "has no smartlead_id on the Campaigns tab" in out_noid, att_noid.merges),
+          (2, True, []))
+    rc_eq, out_eq, att_eq, _ = _sm_run(
+        sm_person, magnet_id="91", apply=True, enrollments=[pushed_enrollment],
+        thread_state=sm_threads, magnet_needed=sm_list,
+        query_error=(2, RuntimeError("attio 503")))
+    check("cmd_set_magnet --apply: a failed enrollment read (the dispatch-state query) is "
+          "REFUSED (exit 2) naming the cause, nothing written",
+          (rc_eq, "the Attio enrollments could not be read (RuntimeError: attio 503)" in out_eq,
+           att_eq.merges), (2, True, []))
+    rc_sq, out_sq, att_sq, _ = _sm_run(
+        sm_person, magnet_id="91", apply=True, enrollments=[pushed_enrollment],
+        query_error=(1, RuntimeError("attio 503")))
+    check("cmd_set_magnet --apply: a failed already-sent read is REFUSED (exit 2) naming the "
+          "cause, nothing written",
+          (rc_sq, "the magnets already sent to p-sm could not be read (RuntimeError: attio 503)"
+           in out_sq, att_sq.merges), (2, True, []))
+    keyless_provider = _FakeProvider()
+    keyless_provider.api_key = ""
+    keyless_provider.add_lead("9000002", {"email": "alex@atrium.example", "custom_variables": {}})
+    rc_nokey, out_nokey, att_nokey, _ = _sm_run(sm_person, magnet_id="91", apply=True,
+                                                fake_provider_sm=keyless_provider)
+    check("cmd_set_magnet --apply: no enrollment and no Smartlead key (campaigns_holding would "
+          "answer {}) is REFUSED (exit 2), never read as 'not in Smartlead'",
+          (rc_nokey, "no Smartlead API key" in out_nokey, att_nokey.merges), (2, True, []))
+
+    class _LookupDownProvider(_FakeProvider):
+        def campaigns_holding(self, emails):
+            raise RuntimeError("smartlead 502")
+    rc_sl, out_sl, att_sl, _ = _sm_run(sm_person, magnet_id="91", apply=True,
+                                       fake_provider_sm=_LookupDownProvider())
+    check("cmd_set_magnet --apply: a failed Smartlead lead lookup is REFUSED (exit 2) naming "
+          "the cause, nothing written",
+          (rc_sl, "the Smartlead lead lookup failed (RuntimeError: smartlead 502)" in out_sl,
+           att_sl.merges), (2, True, []))
+
+    # The strict reader itself: a failed sheet read, an empty tab or a
+    # missing header RAISES (naming the cause); the lenient wrapper other
+    # readers use still answers {}. `_sheet_client` is the selftest's
+    # raising offline seam here, so the first case is a genuine failed read.
+    def _strict_error(fn, env="prod"):
+        try:
+            fn(env)
+        except CampaignIdsUnreadable as e:
+            return str(e)
+        return None
+    check("_campaign_ids_strict: a failed Campaigns tab read RAISES CampaignIdsUnreadable "
+          "naming the cause (never {})",
+          "RuntimeError: sales_campaigns selftest is offline: _sheet_client was not faked"
+          == _strict_error(_campaign_ids_strict), True)
+    check("_campaign_ids (lenient, for readers that fail closed on missing ids themselves): "
+          "the same failed read is {}",
+          _SELFTEST_REAL.get("_campaign_ids", _campaign_ids)("prod"), {})
+
+    class _GridClient:
+        def __init__(self, grid):
+            self.grid = grid
+
+        def get(self, rng):
+            return self.grid
+    real_sheet_client_sm = _sheet_client
+    try:
+        for label, grid, want in (
+                ("an empty tab", [], "the Campaigns tab read back empty"),
+                ("a tab with no smartlead_id header", [["name", "status"], ["x", "Live"]],
+                 "the Campaigns tab has no name/smartlead_id header")):
+            globals()["_sheet_client"] = lambda args, _g=grid: _GridClient(_g)
+            check(f"_campaign_ids_strict: {label} RAISES naming the cause",
+                  _strict_error(_campaign_ids_strict), want)
+        globals()["_sheet_client"] = lambda args: _GridClient(
+            [["name", "smartlead_id"], ["sales/Leasing/L2/Manager/11-250/magnet", "9000002"],
+             ["no-id-yet", ""]])
+        check("_campaign_ids_strict: a readable tab maps name -> id, a row with no id is absent",
+              _campaign_ids_strict("prod"), {"sales/Leasing/L2/Manager/11-250/magnet": "9000002"})
+    finally:
+        globals()["_sheet_client"] = real_sheet_client_sm
     real_s3_get, real_s3_put = _s3_get_json, _s3_put_json
     thread_store: dict[str, dict] = {}
 
