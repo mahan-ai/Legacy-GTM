@@ -1,6 +1,6 @@
 ---
 name: batch-openers
-description: Sales opener writer for a Nairon outbound batch (EXPERIMENTAL, context/process/workflows/batch-cursor). Given openers-NN.md prompt files, writes one opener per person into the JSON response each prompt names. Use only when the batch agent assigns opener prompts.
+description: RETIRED 2026-10-26: never launch. Sales email 1 now comes from the hook/magnet pairing and email1-write/email1-verify (ORC-CUR), not a standalone opener. Kept only so an old round's history still resolves; batch.py and round.py no longer assign it any prompts.
 model: grok-4.7[fast=false]
 ---
 
