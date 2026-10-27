@@ -235,6 +235,19 @@ def test_note() -> None:
     check('F11.8 at most 200 characters', len(note) <= 200, True)
     check('F11.8 a pass with no reasons is the verdict', email1_verify.verifier_note('pass', []), 'pass')
     check('verify1 flags registered', {'verify1:fixed', 'email1:long_email'} <= FLAGS['verify1'], True)
+    # The PRD check's shape: 3 reasons, one holding a newline, through verify-ingest.
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        run, _vp = written_run(tmp)
+        rows = verify_rows()
+        blue = next(r for r in rows if r['record_id'] == 'p-blue-l2')
+        blue['reasons'] = ['plain and honest', 'reads as one email\nwith the offer', 'y' * 300]
+        out = email1_verify.verify_ingest(run, [write_verify(tmp, rows)], root=tmp)
+        with open(out['verified_path']) as f:
+            note = json.load(f)['people']['p-blue-l2']['verifier_note']
+        check('F11.8 verify-ingest: one line', '\n' in note, False)
+        check('F11.8 verify-ingest: verdict, then the reasons "; " joined',
+              note.startswith('pass: plain and honest; reads as one email with the offer; yyy'), True)
+        check('F11.8 verify-ingest: at most 200 characters', len(note) <= 200, True)
 
 
 def test_cli() -> None:

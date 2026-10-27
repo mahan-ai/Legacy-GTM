@@ -862,6 +862,13 @@ def test_window_from_config() -> None:
                                 config_path=os.path.join(tmp, 'absent.yaml'))
         check('LST-14 no Live listing hook: prompt byte for byte the default one',
               _prompt(res3), _prompt(res4))
+        check('LST-14 the CLI prints the sheet window', listings.render(res, 'prepare')[0].split('\n')[1],
+              f"window 14 to 120 days ({res['window']['source']})")
+        check('LST-14 no Live listing hook: printed, no warning',
+              'WARNING' in listings.render(res3, 'prepare')[0], False)
+        check('LST-14 unreadable config: the CLI warns it fell back to 30/70',
+              listings.render(res4, 'prepare')[0].split('\n')[1].startswith(
+                  'WARNING: outreach copy config not readable, default window 30 to 69 days (default ('), True)
         check('LST-14 default prompt keeps the old window words',
               all(w in _prompt(res3) for w in ('UNDER 70 days', '70+ days', '30 to 69 days')), True)
         old_out = listings.ingest(res3['run'], [path], root=tmp)

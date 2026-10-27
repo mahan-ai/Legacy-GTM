@@ -357,7 +357,18 @@ def prepare(accounts, label: str | None = None, today: str | None = None, *,
         directory=os.path.dirname(run.root),
     )
     return {'run': run, 'prompts': prompts, 'report_path': report_path,
-            'report': report, 'ledger': lg}
+            'report': report, 'ledger': lg, 'window': state['window']}
+
+
+def window_line(win: dict) -> str:
+    """The days window as the CLI prints it. A default that came from an
+    unreadable (missing, stale, tampered) config is a WARNING, so nobody
+    researches the wrong window without seeing it."""
+    src = str(win.get('source', ''))
+    line = f"window {win.get('min_days')} to {int(win.get('max_days', 0)) - 1} days ({src})"
+    if src.startswith('default (') and not src.startswith('default (no Live listing hook'):
+        line = 'WARNING: outreach copy config not readable, default ' + line
+    return line
 
 
 # ------------------------------------------------------------------ rules
@@ -683,6 +694,8 @@ def render(result: dict, action: str) -> tuple[str, int]:
     run, report = result['run'], result['report']
     if action == 'prepare':
         lines.append(f'run {run.run_id}')
+        if result.get('window'):
+            lines.append(window_line(result['window']))
         lines += result['prompts'] or ['0 prompts written: every account stopped (see ledger)']
     else:
         if result.get('error'):
