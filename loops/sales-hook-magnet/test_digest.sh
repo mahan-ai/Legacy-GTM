@@ -90,6 +90,31 @@ else
   echo "F1.10: recheck has no live zip-diff component (only fixed-sha comparisons) -- 'repeat' is safe"
 fi
 
+# ---------------------------------------------------------------------------
+# F1.2c point-in-time guard (on the REAL digest_checks.tsv, not a fixture).
+# F1.2c's check ("git diff --name-only main origin/main -- tools/ingest
+# tools/observe.py tools/finder context/reply-agent") records which WIP
+# files the prod Lambda carried that were NOT yet on origin/main at DS1
+# verify time (evidence/F1.2c.txt holds the VERIFY at 2026-10-27T08:32:54Z).
+# Commit 41fbe892 then committed that WIP to main, and 633f842b merged
+# origin/main into the shared checkout's local main, so a live 'repeat'
+# recheck of the same diff now legitimately returns a different file list
+# and fails forever -- the exact F1.2a bug 5cd908a2 fixed, on the same
+# command shape. Tag it 'recorded' with recheck/expect at '-', exactly
+# like F1.2a/F1.2b, so F26.1 prints RECORDED <VERIFY time> and never
+# re-runs it.
+# ---------------------------------------------------------------------------
+echo "== F1.2c point-in-time guard (digest_checks.tsv) =="
+F12C_ROW="$(awk -F'\t' '$1=="F1.2c"' "$REAL_TSV")"
+[ -n "$F12C_ROW" ] || fail "F1.2c row missing from $REAL_TSV"
+F12C_TAG="$(echo "$F12C_ROW" | cut -f3)"
+[ "$F12C_TAG" = "recorded" ] \
+  || fail "F1.2c tag is '$F12C_TAG', must be 'recorded' (origin/main moved past F1.2c's DS1 snapshot once 41fbe892 landed that WIP and 633f842b merged origin/main into main, so a live repeat recheck of the same git diff now returns a different list and fails forever)"
+F12C_RECHECK="$(echo "$F12C_ROW" | cut -f5)"
+[ "$F12C_RECHECK" = "-" ] \
+  || fail "F1.2c recheck is '$F12C_RECHECK', expected '-' (recorded rows are never re-run)"
+echo "F1.2c: tagged recorded, recheck '-'"
+
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -514,6 +539,55 @@ n=$(echo "$OUT" | grep -c -E -- "$P" || true)
 [ "$n" = "0" ] || fail "digest.py's own output carries a forbidden string"
 
 echo "criteria fixture: all checks passed"
+
+# ---------------------------------------------------------------------------
+# F1.2c RECORDED-from-evidence proof (pattern of 5cd908a2's F1.2a guard,
+# extended with an actual digest.py run against the REAL tracked evidence
+# file). The static tag/recheck checks above only prove the real row's
+# shape; this proves two things they cannot:
+#
+#   1. digest.py actually reports "RECORDED F1.2c <time>", with <time>
+#      read from the real evidence/F1.2c.txt VERIFY line by digest.py's
+#      own find_verify regex (not a hand-copied timestamp in this test).
+#   2. even a POISONED recheck command -- a copy of F1.2c's original
+#      git-diff command, plus a marker-file write bolted on front -- is
+#      never executed for a 'recorded' row. status_for_row returns
+#      RECORDED as soon as it sees the tag, before it ever reads the
+#      recheck field, so no edit that left a stray command in that
+#      column could make F1.2c's dead git diff run again.
+#
+# Uses the shared git fixture + fake-aws PATH (run_digest, defined above)
+# so this never touches the real repo's origin or a live AWS account.
+# ---------------------------------------------------------------------------
+echo "== F1.2c RECORDED-from-evidence proof (real evidence, poisoned recheck never runs) =="
+F12C_FIX="$TMP/f12c-fixture"
+mkdir -p "$F12C_FIX/evidence"
+POISON_MARK="$TMP/f12c-poison-fired"
+cat > "$F12C_FIX/digest_checks.tsv" <<EOF
+criterion	ds	tag	door	recheck	expect
+F1.2c	DS1	recorded	-	touch "$POISON_MARK"; git diff --name-only main origin/main -- tools/ingest tools/observe.py tools/finder context/reply-agent	NEVER_MATCHED_XYZ
+EOF
+cp "$REPO_ROOT/loops/sales-hook-magnet/evidence/F1.2c.txt" "$F12C_FIX/evidence/F1.2c.txt"
+echo "$MAIN_SHA  deploy to prod" > "$F12C_FIX/evidence/deploys.txt"
+
+F12C_VERIFY_TIME="$(python3 -c '
+import re
+text = open("'"$REPO_ROOT"'/loops/sales-hook-magnet/evidence/F1.2c.txt", errors="replace").read()
+m = re.search(r"^VERIFY F1\.2c\b.*$", text, re.MULTILINE)
+line = m.group(0)
+t = re.search(r"·\s*at\s+(\S.*)$", line)
+print(t.group(1).strip())
+')"
+[ -n "$F12C_VERIFY_TIME" ] || fail "could not extract F1.2c'\''s VERIFY time from its real (tracked) evidence file"
+
+export FAKE_INGEST_COMMIT="$MAIN_SHA"
+export FAKE_REPLY_COMMIT="$MAIN_SHA"
+F12C_OUT="$(run_digest "$F12C_FIX")"
+echo "$F12C_OUT" | grep -qF "RECORDED F1.2c $F12C_VERIFY_TIME" \
+  || fail "F1.2c fixture (real evidence file, tag recorded) did not read 'RECORDED F1.2c $F12C_VERIFY_TIME' (got: $F12C_OUT)"
+[ -f "$POISON_MARK" ] \
+  && fail "F1.2c's recheck command ran even though its tag is 'recorded' -- a recorded row must never re-run its recheck (this is the exact point-in-time bug: the git diff now returns a different list since 41fbe892 + 633f842b)"
+echo "F1.2c: reads RECORDED $F12C_VERIFY_TIME from its real evidence file; poisoned git-diff recheck never executed"
 
 # ---------------------------------------------------------------------------
 # Part C: deploy-drift FAIL-path and rollback cases (each its own minimal
