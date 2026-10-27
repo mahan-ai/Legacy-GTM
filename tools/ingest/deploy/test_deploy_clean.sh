@@ -717,6 +717,138 @@ check "the stale legacy-path zip itself is untouched" \
 check "a failed deploy leaves no zip behind (the EXIT trap): the private zip is gone once the process exits" \
   $([ -n "$UPLOADED_PATH" ] && [ ! -e "$UPLOADED_PATH" ] && echo 0 || echo 1)
 
+# ════════════════════════════════════════════════════════════════════════
+echo "deploy-clean: the import smoke stubs only what the Lambda runtime provides (F21.8; DS5a step 1, 2026-10-27)"
+# Live: a laptop python3 with no boto3 refused a sound tree. Each case below
+# is a child commit of NEW_SHA on its own pushed branch (the dev gate needs a
+# remote branch), built in a throwaway worktree so $REPO's checkout never
+# moves. Their handlers mirror the real ones' import-time use: `import
+# boto3`, `from botocore.exceptions import ClientError`, boto3.client(...) and
+# os.environ["INGEST_BUCKET"/"APP_PASSWORD"] at module level.
+make_variant() {  # branch overlay_dir -> prints the new commit's sha
+  local branch="$1" overlay="$2" vwt="$WORK/variant-$1"
+  git -C "$REPO" worktree add -q --detach "$vwt" "$NEW_SHA" >/dev/null 2>&1 || return 1
+  cp -R "$overlay/." "$vwt/"
+  git -C "$vwt" add -A >/dev/null
+  git -C "$vwt" commit -q -m "variant: $branch" >/dev/null
+  git -C "$vwt" rev-parse HEAD
+  git -C "$vwt" push -q origin "HEAD:refs/heads/$branch" >/dev/null 2>&1
+  git -C "$REPO" worktree remove --force "$vwt" >/dev/null 2>&1 || true
+}
+OV_BOTO="$WORK/ov-boto/tools/ingest/deploy"
+mkdir -p "$OV_BOTO"
+cat > "$OV_BOTO/lambda_handler.py" <<'EOF'
+import os
+
+import boto3
+from botocore.exceptions import ClientError
+
+BUCKET = os.environ["INGEST_BUCKET"]
+PASSWORD = os.environ["APP_PASSWORD"]
+s3 = boto3.client("s3")
+lam = boto3.client("lambda")
+
+
+def handler(event, context):
+    return {"ok": True}
+EOF
+cat > "$OV_BOTO/reply_handler.py" <<'EOF'
+import os
+
+import boto3
+from botocore.exceptions import ClientError
+
+BUCKET = os.environ.get("INGEST_BUCKET", "")
+s3 = boto3.client("s3")
+lam = boto3.client("lambda")
+
+
+def handler(event, context):
+    return {"ok": True}
+EOF
+# (2): the same handlers, plus one import of a module that is NOT
+# runtime-provided and NOT packaged.
+mkdir -p "$WORK/ov-missing/tools/ingest/deploy"
+cp "$OV_BOTO/reply_handler.py" "$WORK/ov-missing/tools/ingest/deploy/"
+awk '{ print } /^from botocore.exceptions import ClientError$/ { print "import requests_nonexistent" }' \
+  "$OV_BOTO/lambda_handler.py" > "$WORK/ov-missing/tools/ingest/deploy/lambda_handler.py"
+# (3): the same handlers, plus a syntax error in a shipped ingest module.
+mkdir -p "$WORK/ov-syntax/tools/ingest"
+cp -R "$WORK/ov-boto/." "$WORK/ov-syntax/"
+printf 'def broken(:\n    pass\n' > "$WORK/ov-syntax/tools/ingest/events.py"
+SMOKE_BOTO_SHA="$(make_variant smoke-boto "$WORK/ov-boto")"
+SMOKE_MISSING_SHA="$(make_variant smoke-missing "$WORK/ov-missing")"
+SMOKE_SYNTAX_SHA="$(make_variant smoke-syntax "$WORK/ov-syntax")"
+check "fixture: three variant commits built and pushed" \
+  $([ -n "$SMOKE_BOTO_SHA" ] && [ -n "$SMOKE_MISSING_SHA" ] && [ -n "$SMOKE_SYNTAX_SHA" ] \
+    && grep -q 'import requests_nonexistent' "$WORK/ov-missing/tools/ingest/deploy/lambda_handler.py" \
+    && git -C "$REPO" branch -r --contains "$SMOKE_BOTO_SHA" | grep -q . \
+    && git -C "$REPO" branch -r --contains "$SMOKE_MISSING_SHA" | grep -q . \
+    && git -C "$REPO" branch -r --contains "$SMOKE_SYNTAX_SHA" | grep -q . && echo 0 || echo 1)
+# "A python without boto3", the same on every machine: a boto3/botocore on
+# PYTHONPATH that raises exactly what a missing one does. deploy-clean.sh
+# puts its stub BEFORE the caller's PYTHONPATH, so the stub still wins.
+NOBOTO="$WORK/noboto"
+mkdir -p "$NOBOTO/boto3" "$NOBOTO/botocore"
+echo 'raise ModuleNotFoundError("No module named '"'boto3'"'", name="boto3")' > "$NOBOTO/boto3/__init__.py"
+echo 'raise ModuleNotFoundError("No module named '"'botocore'"'", name="botocore")' > "$NOBOTO/botocore/__init__.py"
+# ...and "a python WITH boto3": a stand-in for the real one, so the stub
+# must NOT be used.
+WITHBOTO="$WORK/withboto"
+mkdir -p "$WITHBOTO/boto3" "$WITHBOTO/botocore"
+printf 'def client(*a, **k):\n    return object()\n' > "$WITHBOTO/boto3/__init__.py"
+: > "$WITHBOTO/botocore/__init__.py"
+printf 'class ClientError(Exception):\n    pass\n' > "$WITHBOTO/botocore/exceptions.py"
+
+smoke_run() {  # out state pythonpath sha
+  local out="$1" state="$2" pp="$3" sha="$4"
+  ( cd "$REPO" && unset INGEST_BUCKET APP_PASSWORD MAGNET_REPLY REPLY_AUTOSEND
+    export PYTHONPATH="$pp"
+    run "$out" "$state" bash "$DEPLOY_CLEAN" "$sha" dev )
+}
+
+echo "...(1) a python without boto3: the smoke passes on the stub, says so, and the deploy goes ahead"
+STATE="$(mktemp)"; OUT="$(mktemp)"
+smoke_run "$OUT" "$STATE" "$NOBOTO" "$SMOKE_BOTO_SHA"
+RC=$?
+check "exits 0" $([ $RC -eq 0 ] && echo 0 || echo 1)
+check "prints 'import smoke: boto3 stubbed (runtime-provided)' once, then 'import smoke: ok'" \
+  $([ "$(grep -cx 'import smoke: boto3 stubbed (runtime-provided)' "$OUT")" = 1 ] \
+    && grep -qx 'import smoke: ok' "$OUT" && echo 0 || echo 1)
+check "names the placeholder env (INGEST_BUCKET, APP_PASSWORD: deploy.sh sets them on the Lambda)" \
+  $(grep -q 'import smoke: placeholder env for INGEST_BUCKET APP_PASSWORD' "$OUT" && echo 0 || echo 1)
+check "the deploy itself ran after the smoke (update-function-code logged)" \
+  $(grep -q 'update-function-code' "$STATE.log" && ! grep -q 'REFUSED' "$OUT" && echo 0 || echo 1)
+
+echo "...(1b) a python WITH boto3: no stub, the smoke still passes"
+STATE="$(mktemp)"; OUT="$(mktemp)"
+smoke_run "$OUT" "$STATE" "$WITHBOTO" "$SMOKE_BOTO_SHA"
+RC=$?
+check "exits 0, smoke ok, and never prints the stub line" \
+  $([ $RC -eq 0 ] && grep -qx 'import smoke: ok' "$OUT" && ! grep -q 'boto3 stubbed' "$OUT" && echo 0 || echo 1)
+
+echo "...(2) the stub never masks a missing NON-runtime module"
+STATE="$(mktemp)"; OUT="$(mktemp)"
+smoke_run "$OUT" "$STATE" "$NOBOTO" "$SMOKE_MISSING_SHA"
+RC=$?
+check "refused, non-zero, with the stub active" \
+  $([ $RC -ne 0 ] && grep -q "REFUSED: the zip's import smoke failed" "$OUT" \
+    && grep -q 'boto3 stubbed (runtime-provided)' "$OUT" && echo 0 || echo 1)
+check "the reason is the missing module itself" \
+  $(grep -q "No module named 'requests_nonexistent'" "$OUT" && echo 0 || echo 1)
+check "no AWS write: the deploy never ran (no update-function-code logged)" \
+  $(! grep -q 'update-function-code' "$STATE.log" && echo 0 || echo 1)
+
+echo "...(3) a syntax error in a shipped module is refused"
+STATE="$(mktemp)"; OUT="$(mktemp)"
+smoke_run "$OUT" "$STATE" "$NOBOTO" "$SMOKE_SYNTAX_SHA"
+RC=$?
+check "refused, non-zero, naming a SyntaxError" \
+  $([ $RC -ne 0 ] && grep -q "REFUSED: the zip's import smoke failed" "$OUT" \
+    && grep -q 'SyntaxError' "$OUT" && echo 0 || echo 1)
+check "no AWS write: the deploy never ran (no update-function-code logged)" \
+  $(! grep -q 'update-function-code' "$STATE.log" && echo 0 || echo 1)
+
 echo
 if [ "$FAILURES" = 0 ]; then
   echo "deploy-clean: all checks passed"
