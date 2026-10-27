@@ -208,6 +208,8 @@ In the Cursor agent's Secrets, as environment variables:
 - `GSHEETS_REFRESH_TOKEN`
 - `ENGINE_URL`
 - `ENGINE_FACADE_KEY`
+- `TREG_TOKEN` (only when a Live sales hook's signal is hiring — H2. `check` prints
+  `treg: not needed (H2 not Live)` when it isn't set up and no Live hook needs it.)
 
 (`SENDING_PROVIDER` and `OPENROUTER_MODEL` are settings, not secrets — `batch.py`
 defaults them; no need to set them as Secrets.)

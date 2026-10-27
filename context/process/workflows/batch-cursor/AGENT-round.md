@@ -35,10 +35,12 @@ report at the end.** You do not decide what runs next, ever.
 6. Every subagent runs on the model its file pins: `model: grok-4.7[fast=false]`, standard
    (non-Fast) Grok 4.7, half the Fast rate (Fast is the default tier on our plan, so
    `inherit` billed every subagent at 2x; 2026-10-24 cost research). Never name another
-   model when you launch one. Only launch the five `batch-*` subagents this file names
-   (`batch-listings`, `batch-openers`, `batch-identify`, `batch-hook-writer`,
-   `batch-hook-judge`). Never the built-in subagents (explore, browser) for batch work —
-   another model bills outside the plan's Grok pool.
+   model when you launch one. Only launch the six `batch-*` subagents this file names
+   (`batch-listings`, `batch-identify`, `batch-email1-writer`, `batch-email1-verifier`,
+   `batch-hook-writer`, `batch-hook-judge`). `batch-openers` is retired (2026-10-26: sales
+   email 1 now comes from email1-writer/email1-verifier) — never launch it. Never the
+   built-in subagents (explore, browser) for batch work — another model bills outside the
+   plan's Grok pool.
 
 ## The loop
 
@@ -100,9 +102,10 @@ The `NEXT:` lines:
      before approval); the block lists them as rejected, and any it could not reject. You
      never edit Attio yourself. Luka holds the rest himself before he says approved, so list
      each with batch, person and reason:
-     - every output-check hit from checks 1-6: a one-letter or initial greeting, a
+     - every output-check hit from checks 1-7: a one-letter or initial greeting, a
        different email domain, a review row without an email, an out-of-ICP account,
-       a copy-rule break, a full company name
+       a copy-rule break, a full company name, an email 1 rule break (the magnet line
+       not sent word for word, or a subject that repeats the hook's own filled subject)
      - every hold the report lists per batch, and every hold or flag a subagent returned
        to you this round (a wrong-person or left-the-firm note, say), with its file
      With nothing to list, write `Hold these before approving: none`.
@@ -121,6 +124,15 @@ The `NEXT:` lines:
     `python3 X/round.py retry prepare`, then `round.py next`, only when a follow-up message
     says Luka has done it. The retry runs only the prepare steps not yet done: a pick
     already made is kept.
+  - `outreach copy: STALE ...` or `outreach copy: ERROR ...` — the committed Outreach Copy
+    export no longer matches the live sheet (or can't be read). Luka's fix is
+    `python3 -m tools.ingest.outreach_copy export --apply` on the laptop, never yours.
+    Run `python3 X/round.py retry prepare`, then `round.py next`, only after a follow-up
+    message says he's done it.
+  - `treg: TREG_TOKEN MISSING (H2 is Live)` — a Live hook's signal is hiring, but this VM
+    has no `TREG_TOKEN` secret. Reply that Luka (or whoever set up this VM's Cursor
+    Secrets) needs to add it; never guess a value, never skip the hiring step yourself.
+    `python3 X/round.py retry prepare`, then `round.py next`, once it's set.
 - **`NEXT: wait for Luka's approval`** — the report is written and nothing else can run.
   Stop here; do not call `next` again until a follow-up carries the approval line. End
   your reply with exactly: `WAITING FOR APPROVAL`
@@ -157,7 +169,7 @@ first). When they are not, use the terminal instead:
 python3 X/exa_cli.py search "<query>" --job <job>
 python3 X/exa_cli.py fetch <url> --job <job>
 ```
-`<job>` is the subagent's job (listings, identify, openers, judge). Exa bills a flat $0.007
+`<job>` is the subagent's job (listings, identify, email1, verify1, judge). Exa bills a flat $0.007
 per search, so what costs money is the number of calls, not results (context/process/19-exa-cost-trim.md).
 A prompt file that asks you to load `mcp__exa__web_search_exa` / `web_fetch_exa` through
 ToolSearch means these two tools, by either route.

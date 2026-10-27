@@ -104,12 +104,16 @@ Each stage is idempotent, records its state, and **commits and pushes this batch
 files** when it ends. That gives a log on GitHub, and a lost VM loses nothing that was pushed.
 
 The cloud agent (`AGENT.md`) loops `go <stage>` → `wait`. Between stages it does the
-judgment tasks through the five subagents in `.cursor/agents/batch-*.md`:
+judgment tasks through the six subagents in `.cursor/agents/batch-*.md`:
 - listings research
-- openers
+- sales email 1 (email1-writer)
 - hook research (identify)
 - hook writing
+- sales email 1's own check (email1-verifier)
 - the judge
+
+`batch-openers` is retired (2026-10-26): sales email 1 now comes from the hook/magnet
+pairing and email1-write/email1-verify, never a standalone opener.
 
 It also writes the report. The subagents' rules are copied from `batch-to-review-v5.js`.
 
@@ -128,7 +132,7 @@ What this fixes:
 | `gsheets_replay.py` | A read-only stand-in for `~/bin/gsheets`. It serves a sheet snapshot (the 3 ranges the planner reads), so the cloud VM needs no crm@ Google login, and it refuses writes |
 | `exa_cli.py` | Exa search / fetch from the terminal, for when the Exa MCP isn't configured |
 | `AGENT.md` | The cloud agent's procedure, rules, tasks, report format and the approved-dispatch steps |
-| `.cursor/agents/batch-*.md` | The 5 judgment subagents, pinned to `model: grok-4.7[fast=false]` (standard-tier Grok, not Fast) |
+| `.cursor/agents/batch-*.md` | The 6 judgment subagents, pinned to `model: grok-4.7[fast=false]` (standard-tier Grok, not Fast); `batch-openers` kept only as a retired, never-launched file |
 | `cursor_cost.py` | A round's scorecard: Cursor $ (total, per phase, per person sent, model/price per event class), speed (wall time, waves, dispatch) and output (sent, listing day counts, judge verdicts, holds, emails per account). `--baseline` puts oct19a, oct21c, oct22a, oct22b side by side and checks Luka's bar |
 
 ## Measuring a round's Cursor cost (2026-10-24)
