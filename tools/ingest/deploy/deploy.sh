@@ -55,7 +55,43 @@
 # (from .env) powers the referral title lookup; never printed.
 # Must be a switch in this script, not a hand edit: the whole-environment
 # REPLACE below would silently undo a hand-removed REPLY_AGENT_FUNCTION.
+#
+# ── the deploy.sh guard (RA-6, F21.11) ───────────────────────────────────────
+# This script ships whatever tree it is run from. Run from the shared,
+# 690-behind, 56-dirty-path checkout, it would ship other sessions'
+# uncommitted edits. So it refuses to run except from deploy-clean.sh, which
+# sets GTM_COMMIT and runs from a fresh detached worktree of that exact sha:
+# GTM_COMMIT must be set, must equal this tree's HEAD, and the shipped paths
+# (tools/ingest, tools/observe.py, tools/finder, context/reply-agent) must be
+# clean. `--unsafe-tree` is the one loud escape (a banner, no checks): never
+# pass it against the shared checkout.
 set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+SHIPPED_PATHS="tools/ingest tools/observe.py tools/finder context/reply-agent"
+UNSAFE_TREE=0
+for _arg in "$@"; do
+  [ "$_arg" = "--unsafe-tree" ] && UNSAFE_TREE=1
+done
+if [ "$UNSAFE_TREE" = 1 ]; then
+  echo "!!! --unsafe-tree: the deploy.sh guard (GTM_COMMIT, clean shipped tree) is SKIPPED. Never pass this "
+  echo "!!! against the shared checkout (gtm-hub) — it ships whatever is on disk, other sessions' edits included."
+else
+  if [ -z "${GTM_COMMIT:-}" ]; then
+    echo "REFUSED: deploy.sh runs only from deploy-clean.sh (GTM_COMMIT is not set)" >&2
+    exit 1
+  fi
+  HEAD_SHA="$(git -C "$ROOT" rev-parse HEAD)"
+  if [ "$GTM_COMMIT" != "$HEAD_SHA" ]; then
+    echo "REFUSED: deploy.sh runs only from deploy-clean.sh (GTM_COMMIT=$GTM_COMMIT, HEAD=$HEAD_SHA)" >&2
+    exit 1
+  fi
+  # shellcheck disable=SC2086
+  if [ -n "$(git -C "$ROOT" status --porcelain -- $SHIPPED_PATHS)" ]; then
+    echo "REFUSED: deploy.sh runs only from deploy-clean.sh (the shipped tree is dirty: $SHIPPED_PATHS)" >&2
+    exit 1
+  fi
+fi
 
 REGION="${AWS_REGION:-us-east-1}"
 FUNCTION="gtm-ingest"
@@ -68,7 +104,6 @@ REPLY_ROLE="gtm-reply-agent-role"
 REPLY_STATE_PREFIX="prod/"
 REPLY_SHEET_ID="1lmqrTyC8lY5zuK_Le3rF7MsioZdEZ6jtYEtHe_fH8fU"
 REPLY_SHEET_TAB="Replies"
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 
 cd "$ROOT"
 set -a; . ./.env; set +a
@@ -76,6 +111,10 @@ set -a; . ./.env; set +a
 : "${APP_PASSWORD:?missing in .env}"
 FAST_REPLY="${FAST_REPLY:-on}"
 REPLY_AUTOSEND="${REPLY_AUTOSEND:-on}"
+# Lead magnets (Luka, 2026-10-25/26): the kill switch for the reply agent's
+# magnet-aware content. Default on; `deploy-clean.sh` reads the live value
+# first and keeps it unless the caller sets this explicitly (F21.10).
+MAGNET_REPLY="${MAGNET_REPLY:-on}"
 if [ "$FAST_REPLY" = on ]; then
   # Without these the agent could not post or answer, and gtm-ingest would
   # skip its own alert for every reply it hands off.
@@ -135,6 +174,26 @@ aws iam put-role-policy --role-name "$ROLE" --policy-name gtm-ingest-inline \
                    \"arn:aws:lambda:$REGION:$ACCOUNT:function:$REPLY_FUNCTION\"]}]}" >/dev/null
 
 # ── package ──────────────────────────────────────────────────────────────────
+# Each deploy builds its own private zip (F21.13): the old fixed
+# /tmp/gtm-ingest.zip was `zip -qr`'d onto whatever was already there and
+# deleted only on success, so a failed deploy left a stale archive another
+# session's deploy could build on top of. `GTM_ZIP` is removed first, built
+# fresh, and always removed on exit (success or failure) by the trap below;
+# `deploy-clean.sh` hashes this exact file for its CodeSha256 check.
+# deploy-clean.sh pre-sets GTM_ZIP (exported) so it can hash the exact zip
+# this script ships and save it to the rollback archive; standalone, this
+# script makes and owns its own, and only then cleans it up on exit.
+if [ -z "${GTM_ZIP:-}" ]; then
+  GTM_ZIP="$(mktemp -d)/gtm-ingest.zip"
+  export GTM_ZIP
+  OWN_GTM_ZIP=1
+else
+  OWN_GTM_ZIP=0
+fi
+rm -f "$GTM_ZIP"
+if [ "$OWN_GTM_ZIP" = 1 ]; then
+  trap 'rm -f "$GTM_ZIP"' EXIT
+fi
 BUILD=$(mktemp -d)
 # The zip keeps the package named `ingest` at its root, so lambda_handler's
 # imports don't depend on where the tool lives in the repo.
@@ -162,8 +221,8 @@ rm -rf "$BUILD/ingest/docs" "$BUILD/ingest/deploy" "$BUILD/ingest/runs" \
        "$BUILD/ingest/fleet_credentials.csv"
 find "$BUILD" -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
 find "$BUILD" -name 'bench_models.py' -delete 2>/dev/null || true
-(cd "$BUILD" && zip -qr /tmp/gtm-ingest.zip .)
-echo "package $(du -h /tmp/gtm-ingest.zip | cut -f1)"
+(cd "$BUILD" && zip -qr "$GTM_ZIP" .)
+echo "package $(du -h "$GTM_ZIP" | cut -f1)"
 
 # The `Variables={...}` shorthand parser breaks on any value containing `=`
 # — this bit live 2026-09-16 when the Instantly key's base64 padding broke
@@ -172,7 +231,7 @@ echo "package $(du -h /tmp/gtm-ingest.zip | cut -f1)"
 # value is written through a tiny stdlib json.dumps rather than hand-quoted
 # into a string — never sed a secret into JSON.
 ENVFILE=$(mktemp -t gtm-ingest-env)
-trap 'rm -f "$ENVFILE"' EXIT
+trap 'rm -f "$ENVFILE" "$GTM_ZIP"' EXIT
 # The KEY="value" lines below must sit BEFORE `python3 -c`, not after it —
 # a `command \` continuation followed by `KEY=val \` lines makes those lines
 # ARGV to the command that precedes them, not environment assignments, the
@@ -203,6 +262,8 @@ APIFY_TOKEN="${APIFY_TOKEN:-}" \
 TREG_TOKEN="${TREG_TOKEN:-}" \
 TREG_ORG="${TREG_ORG:-}" \
 EXA_API_KEY="${EXA_API_KEY:-}" \
+GTM_COMMIT="${GTM_COMMIT:-}" \
+MAGNET_REPLY="$MAGNET_REPLY" \
 python3 -c '
 import json, os, sys
 keys = ["BETTERSTACK_DSN_PY", "INGEST_BUCKET", "APP_PASSWORD", "ATTIO_API_KEY", "OPENROUTER_API_KEY",
@@ -210,7 +271,8 @@ keys = ["BETTERSTACK_DSN_PY", "INGEST_BUCKET", "APP_PASSWORD", "ATTIO_API_KEY", 
         "SMARTLEAD_API_KEY", "SMARTLEAD_WEBHOOK_SECRET", "SLACK_WEBHOOK_URL",
         "SLACK_BOT_TOKEN", "SLACK_ALERTS_CHANNEL", "TYPESAFE_API_KEY", "SENDING_PROVIDER",
         "REPLY_AGENT_FUNCTION", "REFERRAL_CAMPAIGNS_JSON", "INBOXKIT_API_KEY",
-        "INBOX_CHECK_PREFIX", "APIFY_TOKEN", "TREG_TOKEN", "TREG_ORG", "EXA_API_KEY"]
+        "INBOX_CHECK_PREFIX", "APIFY_TOKEN", "TREG_TOKEN", "TREG_ORG", "EXA_API_KEY",
+        "GTM_COMMIT", "MAGNET_REPLY"]
 out = {k: os.environ.get(k, "") for k in keys}
 json.dump({"Variables": out}, sys.stdout)
 ' > "$ENVFILE"
@@ -240,19 +302,22 @@ if [ "$FAST_REPLY" = on ]; then
                      \"arn:aws:s3:::$BUCKET/${REPLY_STATE_PREFIX}reply-categories/*\",
                      \"arn:aws:s3:::$BUCKET/${REPLY_STATE_PREFIX}reply-edits/*\",
                      \"arn:aws:s3:::$BUCKET/${REPLY_STATE_PREFIX}reply-digest/*\"]},
+      {\"Effect\":\"Allow\",\"Action\":\"s3:GetObject\",
+       \"Resource\":\"arn:aws:s3:::$BUCKET/${REPLY_STATE_PREFIX}outreach-copy/*\"},
       {\"Effect\":\"Allow\",\"Action\":\"s3:ListBucket\",\"Resource\":\"arn:aws:s3:::$BUCKET\",
        \"Condition\":{\"StringLike\":{\"s3:prefix\":[\"${REPLY_STATE_PREFIX}reply-threads/*\",
                                                  \"${REPLY_STATE_PREFIX}reply-drafts/*\",
                                                  \"${REPLY_STATE_PREFIX}referrals/*\",
                                                  \"${REPLY_STATE_PREFIX}reply-categories/*\",
-                                                 \"${REPLY_STATE_PREFIX}reply-edits/*\"]}}},
+                                                 \"${REPLY_STATE_PREFIX}reply-edits/*\",
+                                                 \"${REPLY_STATE_PREFIX}outreach-copy/*\"]}}},
       {\"Effect\":\"Allow\",\"Action\":\"logs:FilterLogEvents\",
        \"Resource\":\"arn:aws:logs:$REGION:$ACCOUNT:log-group:/aws/lambda/$REPLY_FUNCTION:*\"},
       {\"Effect\":\"Allow\",\"Action\":\"lambda:InvokeFunction\",
        \"Resource\":\"arn:aws:lambda:$REGION:$ACCOUNT:function:$FUNCTION\"}]}" >/dev/null
 
   REPLY_ENVFILE=$(mktemp -t gtm-reply-agent-env)
-  trap 'rm -f "$ENVFILE" "$REPLY_ENVFILE"' EXIT
+  trap 'rm -f "$ENVFILE" "$REPLY_ENVFILE" "$GTM_ZIP"' EXIT
   # The reply sheet's OAuth client and crm@naironai.com's refresh token are
   # read from these two local files here, never printed and never in the
   # repo. Missing files leave the sheet off; replies are unaffected.
@@ -275,6 +340,8 @@ if [ "$FAST_REPLY" = on ]; then
   REPLY_POINTER="${REPLY_POINTER:-on}" \
   SMARTLEAD_CATEGORY_WRITES="${SMARTLEAD_CATEGORY_WRITES:-on}" \
   CALL_PREP="${CALL_PREP:-on}" \
+  GTM_COMMIT="${GTM_COMMIT:-}" \
+  MAGNET_REPLY="$MAGNET_REPLY" \
   GSHEETS_CLIENT_FILE="$HOME/.config/gsheets-oauth.json" \
   GSHEETS_TOKEN_FILE="$HOME/.config/gcp/crm-bot-token.json" \
   python3 -c '
@@ -284,7 +351,8 @@ keys = ["BETTERSTACK_DSN_PY", "INGEST_BUCKET", "ATTIO_API_KEY", "SMARTLEAD_API_K
         "REPLY_SEND_DELAY_SECONDS", "REPLY_MAX_AUTO_SENDS", "REPLY_AGENT_MODEL",
         "REPLY_SHEET_ID", "REPLY_SHEET_TAB", "REFERRAL_CAMPAIGNS_JSON", "REFERRAL_FIELD_FORMAT",
         "REFERRAL_ATTIO_WRITES", "REFERRAL_LANES", "EXA_API_KEY", "REPLY_AUTOBOOK",
-        "SMARTLEAD_CATEGORY_WRITES", "APIFY_TOKEN", "REPLY_CC", "REPLY_POINTER", "CALL_PREP"]
+        "SMARTLEAD_CATEGORY_WRITES", "APIFY_TOKEN", "REPLY_CC", "REPLY_POINTER", "CALL_PREP",
+        "GTM_COMMIT", "MAGNET_REPLY"]
 env = {k: os.environ.get(k, "") for k in keys}
 # Cal.com bookings of the lead (read-only GET /v2/bookings, Bearer CAL_API_KEY):
 # booking fixes check them before any auto-booking, the chase before any touch
@@ -310,7 +378,7 @@ json.dump({"Variables": env}, sys.stdout)
   if aws lambda get-function --function-name "$REPLY_FUNCTION" --region "$REGION" >/dev/null 2>&1; then
     echo "updating function $REPLY_FUNCTION"
     aws lambda update-function-code --function-name "$REPLY_FUNCTION" --region "$REGION" \
-      --zip-file fileb:///tmp/gtm-ingest.zip >/dev/null
+      --zip-file "fileb://$GTM_ZIP" >/dev/null
     aws lambda wait function-updated --function-name "$REPLY_FUNCTION" --region "$REGION"
     aws lambda update-function-configuration --function-name "$REPLY_FUNCTION" --region "$REGION" \
       --handler reply_handler.handler --timeout 300 --memory-size 512 \
@@ -322,7 +390,7 @@ json.dump({"Variables": env}, sys.stdout)
       aws lambda create-function --function-name "$REPLY_FUNCTION" --region "$REGION" \
         --runtime python3.12 --handler reply_handler.handler \
         --role "arn:aws:iam::$ACCOUNT:role/$REPLY_ROLE" --timeout 300 --memory-size 512 \
-        --zip-file fileb:///tmp/gtm-ingest.zip --environment "file://$REPLY_ENVFILE" \
+        --zip-file "fileb://$GTM_ZIP" --environment "file://$REPLY_ENVFILE" \
         >/dev/null && break
       [ "$attempt" = 6 ] && exit 1
       sleep 5
@@ -390,7 +458,7 @@ fi
 if aws lambda get-function --function-name "$FUNCTION" --region "$REGION" >/dev/null 2>&1; then
   echo "updating function"
   aws lambda update-function-code --function-name "$FUNCTION" --region "$REGION" \
-    --zip-file fileb:///tmp/gtm-ingest.zip >/dev/null
+    --zip-file "fileb://$GTM_ZIP" >/dev/null
   aws lambda wait function-updated --function-name "$FUNCTION" --region "$REGION"
   aws lambda update-function-configuration --function-name "$FUNCTION" --region "$REGION" \
     --timeout 900 --memory-size 2048 --environment "file://$ENVFILE" >/dev/null
@@ -402,7 +470,7 @@ else
     --runtime python3.12 --handler lambda_handler.handler \
     --role "arn:aws:iam::$ACCOUNT:role/$ROLE" \
     --timeout 900 --memory-size 2048 \
-    --zip-file fileb:///tmp/gtm-ingest.zip --environment "file://$ENVFILE" >/dev/null
+    --zip-file "fileb://$GTM_ZIP" --environment "file://$ENVFILE" >/dev/null
 fi
 aws lambda wait function-updated --function-name "$FUNCTION" --region "$REGION"
 
@@ -445,7 +513,7 @@ aws events put-targets --rule "$INBOX_RULE" --region "$REGION" \
 rm -f "$INBOX_TARGETS"
 echo "inbox check: $INBOX_RULE every 2 minutes ($INBOX_CHECK)"
 
-rm -rf "$BUILD" /tmp/gtm-ingest.zip
+rm -rf "$BUILD"
 echo
 echo "deployed: $URL"
 echo "set NEXT_PUBLIC_API_URL / VITE_API_URL to that in the frontend."
