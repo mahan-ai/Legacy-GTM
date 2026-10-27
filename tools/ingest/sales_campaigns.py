@@ -1830,6 +1830,16 @@ def rewrite_pair_line(review_email_text: str, new_pair_label: str) -> str:
     return _PAIR_LINE_RE.sub(lambda _m: f"Pair: {new_pair_label}", text, count=1)
 
 
+def set_magnet_pair_label(cfg, hook_id: str, magnet) -> str:
+    """The frozen `pair_label` text (CONTEXT.md §3.6, `tools/planner/
+    pairs.pair_label`, copied: this package never imports tools.planner):
+    `'H1 Slow listing x 24 Get your listings leased quicker'`. A hook the
+    config can't name falls back to its bare id."""
+    hook = cfg.hook(hook_id) if cfg is not None and hasattr(cfg, "hook") else None
+    hook_part = f"{hook.id} {hook.name}" if hook is not None else str(hook_id or "")
+    return f"{hook_part} x {magnet.id} {magnet.name}"
+
+
 def pair_line_of(review_email_text: str) -> str | None:
     """The current `Pair: ...` line's value, or `None` when there isn't
     one. Used only for the before/after print and selftest assertions."""
@@ -1937,7 +1947,8 @@ def _thread_state_key(email: str) -> str:
     return f"prod/reply-threads/{urllib.parse.quote(email.lower(), safe='')}.json"
 
 
-def _update_thread_for_magnet_change(email: str, *, magnet, hook_id: str, apply: bool) -> list[str]:
+def _update_thread_for_magnet_change(email: str, *, magnet, hook_id: str, apply: bool,
+                                     hook_name: str = "") -> list[str]:
     """Best-effort: both thread-state updates CONTEXT.md §3.14 "set-magnet"
     names together (same S3 object, one read and one write): clears the
     cached `magnet_ref` (reply_agent re-derives it from the enrollment on
@@ -1978,6 +1989,8 @@ def _update_thread_for_magnet_change(email: str, *, magnet, hook_id: str, apply:
             new_rec["id"], new_rec["name"] = magnet.id, magnet.name
             if hook_id:
                 new_rec["hook_id"] = hook_id
+            if hook_name:
+                new_rec["hook_name"] = hook_name
             new_state["magnet"] = new_rec
             changed = True
     else:
@@ -1991,56 +2004,123 @@ def _update_thread_for_magnet_change(email: str, *, magnet, hook_id: str, apply:
     return lines
 
 
-def _set_magnet_after_dispatch(attio, *, person: dict, person_id: str, email: str, cid: str,
-                               magnet, hook_id: str, config_version: str, apply: bool) -> None:
+def _magnet_needed_entry(attio, person_id: str) -> dict | None:
+    """This person's Magnet needed entry (`magnet_list.show`), or None."""
+    from . import magnet_list
+    return next((e for e in magnet_list.show(attio) if e.get("person_id") == person_id), None)
+
+
+def _magnet_needed_sync(attio, person_id: str, values: dict) -> None:
+    from . import magnet_list
+    magnet_list.sync(attio, person_id=person_id, values=values)
+
+
+def _set_magnet_after_dispatch(attio, *, person_id: str, email: str, cid: str, magnet,
+                               hook_id: str, hook_name: str, config_version: str,
+                               apply: bool) -> list[str]:
     """CONTEXT.md §3.14 "set-magnet" ("After dispatch"): updates the
     enrollment's magnet_id/hook_id, clears the thread's cached
-    `magnet_ref`, updates any Magnet needed entry, and prints that
-    Smartlead's email_2/email_3 still hold the old text (fixed separately
-    through `unpush --fix`, D18 for a real prospect). Every step here is
-    best-effort and independently guarded: a failure in one (a cross-
-    owner integration this module doesn't own) is printed and skipped,
-    never a crash of the write that already landed."""
+    `magnet_ref` and updates any thread `magnet` record, updates any
+    Magnet needed entry, and prints that Smartlead's email_2/email_3 still
+    hold the old text (fixed with `unpush --fix`, D18 for a real
+    prospect). With `apply`, every write is READ BACK; returns the list of
+    problems (a failed write or a read-back that disagrees), empty when
+    every write landed. Dry: prints what it would do, writes nothing."""
+    from .attio import Attio
+    problems: list[str] = []
+    want_enr = {"magnet_id": magnet.id, "hook_id": hook_id, "config_version": config_version}
     try:
         enrollment = _find_enrollment(attio, person_id, cid)
-        if enrollment is not None:
-            eid = (enrollment.get("id") or {}).get("record_id")
-            print(f"  {'would update' if not apply else 'updating'} the enrollment's "
-                 f"magnet_id/hook_id ({eid})")
-            if apply and eid:
+    except Exception as e:
+        enrollment = None
+        problems.append(f"enrollment read failed: {type(e).__name__}: {e}")
+    if enrollment is not None:
+        eid = Attio.record_id(enrollment)
+        print(f"  {'would update' if not apply else 'updating'} the enrollment's "
+              f"magnet_id/hook_id/config_version ({eid}): "
+              f"{Attio.value(enrollment, 'magnet_id')!r} -> {magnet.id!r}")
+        if apply:
+            try:
                 from . import dispatch as _dispatch_mod
-                attio.merge(_dispatch_mod.ENROLLMENTS, eid,
-                           {"magnet_id": magnet.id, "hook_id": hook_id,
-                            "config_version": config_version})
-        else:
-            print("  (no matching enrollment found on this campaign; nothing to update there)")
-    except Exception as e:
-        print(f"  (enrollment update skipped: {type(e).__name__}: {e})", file=sys.stderr)
-    for line in _update_thread_for_magnet_change(email, magnet=magnet, hook_id=hook_id, apply=apply):
+                attio.merge(_dispatch_mod.ENROLLMENTS, eid, want_enr)
+                back = _find_enrollment(attio, person_id, cid)
+                got = {k: str(Attio.value(back, k) or "") for k in want_enr} if back else {}
+                if got != want_enr:
+                    problems.append(f"enrollment {eid} read back {got}, want {want_enr}")
+                else:
+                    print(f"  enrollment {eid} read back: magnet_id {magnet.id!r} · "
+                          f"hook_id {hook_id!r} · config_version {config_version!r}")
+            except Exception as e:
+                problems.append(f"enrollment update failed: {type(e).__name__}: {e}")
+    elif not problems:
+        print("  (no enrollment on this campaign; nothing to update there)")
+    for line in _update_thread_for_magnet_change(email, magnet=magnet, hook_id=hook_id,
+                                                 hook_name=hook_name, apply=apply):
         print(f"  {line}")
+        if apply and ("failed" in line or "could not read" in line):
+            problems.append(f"thread state: {line}")
+    if apply:
+        try:
+            state = _s3_get_json(_dev_bucket(), _thread_state_key(email))
+        except Exception as e:
+            state = None
+            problems.append(f"thread state read-back failed: {type(e).__name__}: {e}")
+        if state:
+            rec = state.get("magnet") if isinstance(state.get("magnet"), dict) else None
+            if "magnet_ref" in state:
+                problems.append("thread state read back still holds magnet_ref")
+            elif rec is not None and (rec.get("id") != magnet.id
+                                      or (hook_id and rec.get("hook_id") != hook_id)):
+                problems.append(f"thread magnet record read back {rec.get('id')!r}/"
+                                f"{rec.get('hook_id')!r}, want {magnet.id!r}/{hook_id!r}")
+            else:
+                print("  thread state read back: no magnet_ref cached"
+                      + (f" · magnet record {rec.get('id')!r}" if rec is not None else ""))
+    want_list = {"magnet": f"{magnet.id} · {magnet.name}",
+                 "hook": f"{hook_id} · {hook_name}" if hook_name else hook_id}
     try:
-        from . import magnet_list
-        entries = magnet_list.show(attio)
-        entry = next((e for e in entries if e.get("person_id") == person_id), None)
-        if entry is not None:
-            print(f"  {'would update' if not apply else 'updating'} the Magnet needed entry")
-            if apply:
-                # The entry's OWN stored hook is stale once --hook changed
-                # it here; carry the new hook_id through rather than
-                # re-writing the same old value back onto the list.
-                magnet_list.sync(attio, person_id=person_id,
-                                 values={"magnet": f"{magnet.id} · {magnet.name}",
-                                        "hook": hook_id or entry.get("hook", "")})
-        else:
-            print("  (no Magnet needed entry for this person; nothing to update there)")
+        entry = _magnet_needed_entry(attio, person_id)
     except Exception as e:
-        print(f"  (Magnet needed entry update skipped: {type(e).__name__}: {e})", file=sys.stderr)
+        entry = None
+        problems.append(f"Magnet needed read failed: {type(e).__name__}: {e}")
+    if entry is not None:
+        print(f"  {'would update' if not apply else 'updating'} the Magnet needed entry: "
+              f"{entry.get('magnet')!r} -> {want_list['magnet']!r}")
+        if apply:
+            try:
+                _magnet_needed_sync(attio, person_id, want_list)
+                back = _magnet_needed_entry(attio, person_id) or {}
+                got = {k: back.get(k) for k in want_list}
+                if got != want_list:
+                    problems.append(f"Magnet needed entry read back {got}, want {want_list}")
+                else:
+                    print(f"  Magnet needed entry read back: {want_list['magnet']!r} · "
+                          f"{want_list['hook']!r}")
+            except Exception as e:
+                problems.append(f"Magnet needed update failed: {type(e).__name__}: {e}")
+    elif not any(p.startswith("Magnet needed") for p in problems):
+        print("  (no Magnet needed entry for this person; nothing to update there)")
     print("  Smartlead's email_2/email_3 still hold the OLD text for this lead "
-         "(fixed with 'unpush --fix', D18 for a real prospect)")
+          "(fixed with 'unpush --fix', D18 for a real prospect)")
+    return problems
+
+
+def _send_vars_of(person: dict) -> dict:
+    from .attio import Attio
+    raw = Attio.value(person, "send_vars") or "{}"
+    try:
+        return json.loads(raw) if isinstance(raw, str) else dict(raw or {})
+    except (TypeError, ValueError):
+        return {}
+
+
+#: Every send_vars key set-magnet writes or pins, checked on read-back.
+_SET_MAGNET_READBACK_KEYS = ("_magnet_id", "_hook_id", "_config_version", "email_2", "email_3",
+                             "subject_1", "email_1", "_batch", "_campaign")
 
 
 def cmd_set_magnet(args) -> int:
-    attio = _attio_client(apply=False)
+    attio = _attio_client(apply=args.apply)
     person = attio.by_ids("people", [args.person]).get(args.person)
     if person is None:
         print(f"REFUSED: {args.person} is not an Attio person", file=sys.stderr)
@@ -2054,8 +2134,7 @@ def cmd_set_magnet(args) -> int:
     if refusal:
         print(refusal, file=sys.stderr)
         return 2
-    send_vars_raw = Attio.value(person, "send_vars") or "{}"
-    send_vars = json.loads(send_vars_raw) if isinstance(send_vars_raw, str) else (send_vars_raw or {})
+    send_vars = _send_vars_of(person)
     review_email = Attio.value(person, "review_email") or ""
     from . import dispatch as _dispatch_mod
     first_name, _ = _dispatch_mod._names(person)
@@ -2063,61 +2142,75 @@ def cmd_set_magnet(args) -> int:
     from .reply_text import short_company_name
     values = {"first_name": first_name, "company": short_company_name(company_name)}
     hook_id = args.hook or send_vars.get("_hook_id", "")
+    hook = cfg.hook(hook_id) if cfg is not None and hasattr(cfg, "hook") and hook_id else None
+    hook_name = hook.name if hook is not None else ""
     config_version = cfg.version if cfg is not None else send_vars.get("_config_version", "")
     old_magnet_id = send_vars.get("_magnet_id", "")
     old_hook_status = Attio.value(person, "hook_status")
     new_send_vars, unfilled = rewrite_send_vars_for_magnet(
         send_vars, magnet=magnet, hook_id=hook_id, config_version=config_version, values=values)
-    new_pair_label = f"{hook_id}x{magnet.id}"
-    new_review_email = rewrite_pair_line(review_email, new_pair_label)
+    new_review_email = rewrite_pair_line(review_email, set_magnet_pair_label(cfg, hook_id, magnet))
     print(f"{'would rewrite' if not args.apply else 'rewriting'} {args.person}: "
-         f"magnet {old_magnet_id!r} -> {magnet.id!r}")
+          f"magnet {old_magnet_id!r} -> {magnet.id!r}")
     for key in ("_magnet_id", "_hook_id", "_config_version", "email_2", "email_3"):
         print(f"  {key}: {send_vars.get(key, '')!r} -> {new_send_vars.get(key, '')!r}")
     print(f"  Pair: {pair_line_of(review_email)!r} -> {pair_line_of(new_review_email)!r}")
     print(f"  hook_status: {old_hook_status!r} (unchanged)")
     if unfilled:
         print(f"  unfilled tokens left in email_2/email_3: {unfilled}", file=sys.stderr)
+    person_id = Attio.record_id(person) if (person.get("id") or {}).get("record_id") else args.person
+    email = Attio.value(person, "email_addresses") or ""
+    cid = _campaign_ids("prod").get(send_vars.get("_campaign", ""))
+    # "After dispatch" = this person is already PUSHED into THIS magnet
+    # campaign: a live (not Never sent) enrollment on it, or Smartlead
+    # listing them as a lead of it. Never a global GET /leads/?email=:
+    # a lead in some other (legacy, other lane) campaign is not "pushed".
+    enrollment = _find_enrollment(attio, person_id, cid) if cid else None
+    enrolled = (enrollment is not None
+                and Attio.value(enrollment, "outcome") != account_state.NEVER_SENT_OUTCOME)
+    already_dispatched = bool(cid) and (
+        enrolled or _in_magnet_campaigns(_provider("prod", apply=False), email, {cid}))
     if not args.apply:
+        if already_dispatched:
+            _set_magnet_after_dispatch(attio, person_id=person_id, email=email, cid=cid,
+                                       magnet=magnet, hook_id=hook_id, hook_name=hook_name,
+                                       config_version=config_version, apply=False)
         return 0
     if unfilled:
-        # A dry run only warned; --apply used to write the broken text
-        # anyway (render treats the identical case as review:missing_
-        # variable, a stop -- a prospect could otherwise get literal
-        # {{ }} braces, CONTEXT.md §3.14 "set-magnet").
+        # A prospect could otherwise get literal {{ }} braces (render
+        # treats the identical case as review:missing_variable, a stop).
         print(f"REFUSED: unfilled tokens left in email_2/email_3: {unfilled}; fix the magnet's "
-             f"templates or the person's values before --apply", file=sys.stderr)
+              f"templates or the person's values before --apply", file=sys.stderr)
         return 2
-    person_id = (person.get("id") or {}).get("record_id") or args.person
-    attio.merge(_dispatch_mod.PEOPLE, person_id,
-               {"send_vars": json.dumps(new_send_vars), "review_email": new_review_email})
-    email = Attio.value(person, "email_addresses") or ""
-    provider = _provider("prod", apply=True)
-    ids_by_name = _campaign_ids("prod")
-    cid = ids_by_name.get(send_vars.get("_campaign", ""))
-    lead_id = provider._resolve_lead_id(email) if (cid and email) else None
-    enrollment = _find_enrollment(attio, person_id, cid) if cid else None
-    # "After dispatch" means the lead has already been PUSHED (CONTEXT.md
-    # §3.14 "set-magnet"), not that a step has already SENT. Gating on
-    # `_has_sent_row` broke the stage-2a leg: those campaigns are still
-    # DRAFTED right after dispatch, so nothing has sent yet, but the lead
-    # is on Smartlead (`lead_id` resolves) with an Active enrollment --
-    # exactly the case this branch exists for. `_has_sent_row` alone
-    # would miss it; the enrollment or the Smartlead lead existing is
-    # what "already dispatched" actually means.
-    already_dispatched = bool(cid) and (lead_id is not None or enrollment is not None)
-    if already_dispatched:
-        _set_magnet_after_dispatch(attio, person=person, person_id=person_id, email=email, cid=cid,
-                                   magnet=magnet, hook_id=hook_id, config_version=config_version,
-                                   apply=args.apply)
-    refreshed = attio.by_ids("people", [person_id]).get(person_id) or person
-    refreshed_sv_raw = Attio.value(refreshed, "send_vars") or "{}"
-    refreshed_sv = json.loads(refreshed_sv_raw) if isinstance(refreshed_sv_raw, str) else {}
+    problems: list[str] = []
+    try:
+        attio.merge(_dispatch_mod.PEOPLE, person_id,
+                    {"send_vars": json.dumps(new_send_vars), "review_email": new_review_email})
+    except Exception as e:
+        print(f"FAILED: the person write did not land ({type(e).__name__}: {e}); nothing else "
+              f"was changed", file=sys.stderr)
+        return 1
+    refreshed = attio.by_ids("people", [person_id]).get(person_id) or {}
+    refreshed_sv = _send_vars_of(refreshed)
+    for key in _SET_MAGNET_READBACK_KEYS:
+        if str(refreshed_sv.get(key, "")) != str(new_send_vars.get(key, "")):
+            problems.append(f"send_vars {key} read back {refreshed_sv.get(key, '')!r}, want "
+                            f"{new_send_vars.get(key, '')!r}")
+    if (Attio.value(refreshed, "review_email") or "") != new_review_email:
+        problems.append(f"review_email read back Pair "
+                        f"{pair_line_of(Attio.value(refreshed, 'review_email'))!r}, want "
+                        f"{pair_line_of(new_review_email)!r}")
     print(f"{args.person} · read back: _magnet_id {refreshed_sv.get('_magnet_id', '')!r} · "
-         f"_hook_id {refreshed_sv.get('_hook_id', '')!r} · "
-         f"_config_version {refreshed_sv.get('_config_version', '')!r} · "
-         f"Pair {pair_line_of(Attio.value(refreshed, 'review_email'))!r}")
-    return 0
+          f"_hook_id {refreshed_sv.get('_hook_id', '')!r} · "
+          f"_config_version {refreshed_sv.get('_config_version', '')!r} · "
+          f"Pair {pair_line_of(Attio.value(refreshed, 'review_email'))!r}")
+    if already_dispatched and not problems:
+        problems += _set_magnet_after_dispatch(
+            attio, person_id=person_id, email=email, cid=cid, magnet=magnet, hook_id=hook_id,
+            hook_name=hook_name, config_version=config_version, apply=True)
+    for problem in problems:
+        print(f"FAILED: {problem}", file=sys.stderr)
+    return 1 if problems else 0
 
 
 # ---------------------------------------------------------------------- activate
@@ -4029,87 +4122,152 @@ def selftest() -> list[str]:
     finally:
         del sys.modules["tools.ingest.sales_send"]
 
+    class _FakeHookSM:
+        def __init__(self, hid, name):
+            self.id, self.name = hid, name
+
     class _FakeOutreachCopyConfig:
         def __init__(self, magnets, version="v9"):
             self._magnets, self.version = magnets, version
+            self._hooks = {"H1": _FakeHookSM("H1", "Slow listing"),
+                           "H2": _FakeHookSM("H2", "Who I am")}
 
         def magnet(self, mid):
             return self._magnets.get(mid)
 
+        def hook(self, hid):
+            return self._hooks.get(hid)
+
     sm_person = _fixture_person("p-sm", "alex@atrium.example", send_vars=base_sv,
-                                review_email=pair_review.replace("Pair: H1x90", "Pair: H1x90"),
+                                review_email=pair_review,
                                 job_title="Leasing Manager", target_level="L2",
                                 hook_status="approved", first_name="Alex", last_name="Render",
                                 company_id="co-sm")
     sm_company = {"id": {"record_id": "co-sm"}, "values": {"name": [{"value": "Atrium"}]}}
+    sm_pair_91 = "H1 Slow listing x 91 Free listing help"
+
+    class _BrokenMergeAttio(_FakeAttio):
+        """merge raises for one object, or silently drops every write (the
+        old bug: a dry client under --apply)."""
+        fail_object = None
+        drop_all = False
+
+        def merge(self, object_name, record_id, values):
+            if self.drop_all:
+                return None
+            if object_name == self.fail_object:
+                raise RuntimeError("attio 500")
+            return super().merge(object_name, record_id, values)
 
     def _sm_run(person, *, magnet_id="91", hook=None, apply=False, cfg_magnets=None,
-               enrollments=(), extra_people=(), fake_provider_sm=None, companies=(sm_company,)):
-        fake_attio_sm = _FakeAttio(people=[person, *extra_people], enrollments=list(enrollments),
-                                   companies=list(companies))
+                enrollments=(), extra_people=(), fake_provider_sm=None, companies=(sm_company,),
+                thread_state=None, magnet_needed=None, fail_object=None, drop_all=False,
+                drop_list_sync=False):
+        # Deep copies: a run's merges must never leak into the shared
+        # fixtures the next run starts from.
+        fake_attio_sm = _BrokenMergeAttio(
+            people=json.loads(json.dumps([person, *extra_people])),
+            enrollments=json.loads(json.dumps(list(enrollments))),
+            companies=json.loads(json.dumps(list(companies))))
+        fake_attio_sm.fail_object, fake_attio_sm.drop_all = fail_object, drop_all
         fake_cfg = _FakeOutreachCopyConfig(cfg_magnets if cfg_magnets is not None
-                                          else {"91": magnet_91})
+                                           else {"91": magnet_91})
         fake_provider_sm = fake_provider_sm if fake_provider_sm is not None else _FakeProvider()
-        (real_attio_client_sm, real_load_cfg_sm, real_provider_sm, real_campaign_ids_sm) = (
-            _attio_client, _load_outreach_copy_config, _provider, _campaign_ids)
-        globals()["_attio_client"] = lambda **k: fake_attio_sm
+        store = {"threads": dict(thread_state or {}), "list": dict(magnet_needed or {}),
+                 "attio_apply": [], "s3_puts": 0}
+
+        def _attio_factory(*, apply):
+            store["attio_apply"].append(apply)
+            return fake_attio_sm
+
+        def _s3_get(bucket, key):
+            return json.loads(json.dumps(store["threads"].get(key))) if key in store["threads"] else None
+
+        def _s3_put(bucket, key, value):
+            store["s3_puts"] += 1
+            store["threads"][key] = json.loads(json.dumps(value))
+
+        def _list_entry(attio, pid):
+            e = store["list"].get(pid)
+            return dict(e, person_id=pid) if e is not None else None
+
+        def _list_sync(attio, pid, values):
+            if not drop_list_sync:
+                store["list"][pid] = {**store["list"].get(pid, {}), **values}
+        real_sm = (_attio_client, _load_outreach_copy_config, _provider, _campaign_ids,
+                   _s3_get_json, _s3_put_json, _magnet_needed_entry, _magnet_needed_sync)
+        globals()["_attio_client"] = _attio_factory
         globals()["_load_outreach_copy_config"] = lambda: fake_cfg
         globals()["_provider"] = lambda env, **k: fake_provider_sm
         globals()["_campaign_ids"] = lambda env: {
             "sales/Leasing/L2/Manager/11-250/magnet": "9000002"}
+        globals()["_s3_get_json"], globals()["_s3_put_json"] = _s3_get, _s3_put
+        globals()["_magnet_needed_entry"] = _list_entry
+        globals()["_magnet_needed_sync"] = _list_sync
         try:
             buf = io.StringIO()
             with _ctx.redirect_stdout(buf), _ctx.redirect_stderr(buf):
-                rc = cmd_set_magnet(argparse.Namespace(
-                    person="p-sm", magnet=magnet_id, hook=hook, apply=apply))
-            return rc, buf.getvalue(), fake_attio_sm
+                try:
+                    rc = cmd_set_magnet(argparse.Namespace(
+                        person="p-sm", magnet=magnet_id, hook=hook, apply=apply))
+                except Exception as e:  # a disabled guard must fail its NAMED check, not crash
+                    rc = f"crash: {type(e).__name__}"
+            return rc, buf.getvalue(), fake_attio_sm, store
         finally:
-            globals()["_attio_client"] = real_attio_client_sm
-            globals()["_load_outreach_copy_config"] = real_load_cfg_sm
-            globals()["_provider"] = real_provider_sm
-            globals()["_campaign_ids"] = real_campaign_ids_sm
+            (globals()["_attio_client"], globals()["_load_outreach_copy_config"],
+             globals()["_provider"], globals()["_campaign_ids"], globals()["_s3_get_json"],
+             globals()["_s3_put_json"], globals()["_magnet_needed_entry"],
+             globals()["_magnet_needed_sync"]) = real_sm
 
-    rc_unk, out_unk, _ = _sm_run(sm_person, magnet_id="999")
+    rc_unk, out_unk, att_unk, _ = _sm_run(sm_person, magnet_id="999", apply=True)
     check("cmd_set_magnet: refuses an unknown magnet id before writing anything "
          "(F26.4 mutation-check target)",
-          (rc_unk, "REFUSED" in out_unk, "unknown" in out_unk), (2, True, True))
+          (rc_unk, "REFUSED" in out_unk, "unknown" in out_unk, att_unk.merges), (2, True, True, []))
     already_sent_enrollment = _fixture_enrollment(
         "e-sm-1", "p-sm", smartlead_campaign_id="9000002", outcome="Active")
     already_sent_enrollment["values"]["magnet_id"] = [{"value": "91"}]
-    rc_sent, out_sent, _ = _sm_run(sm_person, magnet_id="91", enrollments=[already_sent_enrollment])
+    rc_sent, out_sent, att_sent, _ = _sm_run(sm_person, magnet_id="91", apply=True,
+                                             enrollments=[already_sent_enrollment])
     check("cmd_set_magnet: refuses a magnet already sent to this person (F26.4 mutation-check "
-         "target)", (rc_sent, "REFUSED" in out_sent, "already sent" in out_sent), (2, True, True))
-    rc_dry, out_dry, fake_attio_dry = _sm_run(sm_person, magnet_id="91", apply=False)
-    check("cmd_set_magnet dry: exits 0, writes nothing (no merge call recorded)",
-          (rc_dry, fake_attio_dry.merges), (0, []))
+         "target)", (rc_sent, "REFUSED" in out_sent, "already sent" in out_sent, att_sent.merges),
+          (2, True, True, []))
+    rc_dry, out_dry, fake_attio_dry, st_dry = _sm_run(sm_person, magnet_id="91", apply=False)
+    check("cmd_set_magnet dry: a DRY Attio client, exits 0, writes nothing (no merge recorded)",
+          (rc_dry, st_dry["attio_apply"], fake_attio_dry.merges), (0, [False], []))
     check("cmd_set_magnet dry: prints the _magnet_id/email_2/email_3/Pair before -> after "
-         "and leaves hook_status unchanged (F26.4 mutation-check target)",
-          ("_magnet_id: '90' -> '91'" in out_dry, "Pair: 'H1x90' -> 'H1x91'" in out_dry,
+         "(the frozen pair_label text) and leaves hook_status unchanged (F26.4 mutation-check "
+         "target)",
+          ("_magnet_id: '90' -> '91'" in out_dry, f"Pair: 'H1x90' -> '{sm_pair_91}'" in out_dry,
            "hook_status: 'approved' (unchanged)" in out_dry),
           (True, True, True))
-    rc_ap, out_ap, fake_attio_ap = _sm_run(sm_person, magnet_id="91", apply=True)
-    check("cmd_set_magnet --apply: writes send_vars/review_email once, never touches hook_status",
-          (rc_ap, len(fake_attio_ap.merges), fake_attio_ap.merges[0][0], "hook_status" in
-           fake_attio_ap.merges[0][2]),
-          (0, 1, "people", False))
+    rc_ap, out_ap, fake_attio_ap, st_ap = _sm_run(sm_person, magnet_id="91", apply=True)
+    check("cmd_set_magnet --apply: a LIVE Attio client writes send_vars/review_email once, "
+          "never touches hook_status, and reads back clean (exit 0)",
+          (rc_ap, st_ap["attio_apply"], len(fake_attio_ap.merges), fake_attio_ap.merges[0][0],
+           "hook_status" in fake_attio_ap.merges[0][2], "FAILED" in out_ap),
+          (0, [True], 1, "people", False, False))
     merged_sv = json.loads(fake_attio_ap.merges[0][2]["send_vars"])
     check("cmd_set_magnet --apply: the written send_vars really carries the new magnet/hook/config",
           (merged_sv["_magnet_id"], merged_sv["_hook_id"], merged_sv["_config_version"]),
           ("91", "H1", "v9"))
-    check("cmd_set_magnet --apply: the written review_email's Pair line names the new pair",
-          pair_line_of(fake_attio_ap.merges[0][2]["review_email"]), "H1x91")
-    rc_hook, _, _ = _sm_run(sm_person, magnet_id="91", hook="H2", apply=True)
+    check("cmd_set_magnet --apply: the written review_email's Pair line is the frozen "
+          "pair_label text for the new pair",
+          pair_line_of(fake_attio_ap.merges[0][2]["review_email"]), sm_pair_91)
     merged_sv_hook = json.loads(_sm_run(sm_person, magnet_id="91", hook="H2", apply=True)[2]
                                 .merges[0][2]["send_vars"])
-    check("cmd_set_magnet --apply --hook: the explicit new hook id lands in send_vars and the "
-         "Pair line", merged_sv_hook["_hook_id"], "H2")
+    check("cmd_set_magnet --apply --hook: the explicit new hook id lands in send_vars",
+          merged_sv_hook["_hook_id"], "H2")
+    rc_drop, out_drop, _, _ = _sm_run(sm_person, magnet_id="91", apply=True, drop_all=True)
+    check("cmd_set_magnet --apply: a person write that never lands (a dry client, or Attio "
+          "dropping it) fails the read-back and exits non-zero",
+          (rc_drop, "FAILED: send_vars _magnet_id read back '90'" in out_drop), (1, True))
 
     magnet_no_fill = _OCMagnet(id="92", name="No company fill", approach="sales", status="live",
                               what_they_get="", copy="", email_2="Hi {{first_name}}.",
                               email_3="Last note for {{listing_name}}.", reply_context="",
                               levels=("L1", "L2", "L3", "L4"), criteria={}, criteria_text="",
                               placeholders=("first_name", "listing_name"))
-    rc_unfilled, out_unfilled, fake_attio_unfilled = _sm_run(
+    rc_unfilled, out_unfilled, fake_attio_unfilled, _ = _sm_run(
         sm_person, magnet_id="92", apply=True, cfg_magnets={"92": magnet_no_fill})
     check("cmd_set_magnet --apply: REFUSES rather than writing when a token set-magnet never "
          "fills ({{listing_name}}) is left in email_2/email_3 (F13.12, F26.4 mutation-check "
@@ -4117,17 +4275,67 @@ def selftest() -> list[str]:
           (rc_unfilled, "REFUSED" in out_unfilled, fake_attio_unfilled.merges),
           (2, True, []))
 
-    # ---- set-magnet "After dispatch" (F13.12 "After dispatch"): a lead
-    # already PUSHED (an Active enrollment, a Smartlead lead id resolves)
-    # but not yet SENT a single step -- exactly the stage-2a leg (campaigns
-    # still DRAFTED right after dispatch). `_has_sent_row` alone would
-    # have missed this; `already_dispatched` must not. The S3 seam is
-    # mocked here too: this is the first test ever to reach this branch
-    # (CONTEXT.md/the verifier: "No selftest exercises any of the
-    # after-dispatch code"), so without the mock it would shell out to
-    # the real `aws` CLI.
+    # ---- set-magnet "After dispatch" (F13.12): a lead already PUSHED into
+    # THIS magnet campaign (an Active enrollment) but not yet SENT a step.
+    # Every write is read back; any failed write exits non-zero.
     class _FakeMagnetForThread:
         id, name = "91", "Free listing help"
+    pushed_enrollment = _fixture_enrollment("e-sm-pushed", "p-sm",
+                                            smartlead_campaign_id="9000002", outcome="Active")
+    pushed_enrollment["values"]["magnet_id"] = [{"value": "90"}]
+    sm_key = _thread_state_key("alex@atrium.example")
+    sm_threads = {sm_key: {"magnet_ref": {"hook_id": "H1", "magnet_id": "90"},
+                           "magnet": {"id": "90", "name": "Old magnet", "hook_id": "H1",
+                                      "hook_name": "Slow listing", "status": "needed"}}}
+    sm_list = {"p-sm": {"magnet": "90 · Old magnet", "hook": "H1 · Slow listing"}}
+    rc_pushed, out_pushed, fake_attio_pushed, st_pushed = _sm_run(
+        sm_person, magnet_id="91", hook="H2", apply=True, enrollments=[pushed_enrollment],
+        thread_state=sm_threads, magnet_needed=sm_list)
+    check("cmd_set_magnet --apply, After dispatch: enrollment, thread state and Magnet needed "
+          "all updated and read back, exit 0 (F13.12, F26.4 mutation-check target)",
+          (rc_pushed, "enrollment e-sm-pushed read back: magnet_id '91'" in out_pushed,
+           "Smartlead's email_2/email_3 still hold the OLD text" in out_pushed,
+           "FAILED" in out_pushed),
+          (0, True, True, False))
+    check("cmd_set_magnet --apply, After dispatch: the thread magnet record carries the new "
+          "id/name/hook_id/hook_name and magnet_ref is cleared",
+          ("magnet_ref" in st_pushed["threads"][sm_key],
+           {k: st_pushed["threads"][sm_key]["magnet"][k] for k in ("id", "name", "hook_id",
+                                                                   "hook_name")}),
+          (False, {"id": "91", "name": "Free listing help", "hook_id": "H2",
+                   "hook_name": "Who I am"}))
+    check("cmd_set_magnet --apply, After dispatch: the Magnet needed entry holds "
+          "'<id> · <name>' for both magnet and hook (magnet_list.entry_values' format)",
+          {k: st_pushed["list"]["p-sm"][k] for k in ("magnet", "hook")},
+          {"magnet": "91 · Free listing help", "hook": "H2 · Who I am"})
+    rc_enrfail, out_enrfail, _, _ = _sm_run(
+        sm_person, magnet_id="91", apply=True, enrollments=[pushed_enrollment],
+        thread_state=sm_threads, magnet_needed=sm_list, fail_object="campaign_enrollments")
+    check("cmd_set_magnet --apply, After dispatch: a failed enrollment write is FAILED and "
+          "exits non-zero (the reply agent reads the enrollment ids first)",
+          (rc_enrfail, "FAILED: enrollment update failed" in out_enrfail), (1, True))
+    rc_lfail, out_lfail, _, _ = _sm_run(
+        sm_person, magnet_id="91", apply=True, enrollments=[pushed_enrollment],
+        thread_state=sm_threads, magnet_needed=sm_list, drop_list_sync=True)
+    check("cmd_set_magnet --apply, After dispatch: a Magnet needed write that does not read "
+          "back is FAILED, exit non-zero",
+          (rc_lfail, "FAILED: Magnet needed entry read back" in out_lfail), (1, True))
+    rc_pdry, out_pdry, att_pdry, st_pdry = _sm_run(
+        sm_person, magnet_id="91", apply=False, enrollments=[pushed_enrollment],
+        thread_state=sm_threads, magnet_needed=sm_list)
+    check("cmd_set_magnet dry, After dispatch: prints what it would update, writes nothing "
+          "(no Attio merge, no S3 put)",
+          (rc_pdry, "would update the enrollment" in out_pdry, att_pdry.merges,
+           st_pdry["s3_puts"]),
+          (0, True, [], 0))
+    legacy_provider = _FakeProvider()
+    legacy_provider.add_lead("4086413", {"email": "alex@atrium.example", "custom_variables": {}})
+    rc_leg, out_leg, _, _ = _sm_run(sm_person, magnet_id="91", apply=True,
+                                    fake_provider_sm=legacy_provider)
+    check("cmd_set_magnet: a person who is a Smartlead lead only in a LEGACY campaign is not "
+          "'already dispatched' (never a global GET /leads/?email=)",
+          (rc_leg, "Smartlead's email_2/email_3 still hold" in out_leg), (0, False))
+    real_s3_get, real_s3_put = _s3_get_json, _s3_put_json
     thread_store: dict[str, dict] = {}
 
     def _fake_s3_get(bucket, key):
@@ -4135,30 +4343,6 @@ def selftest() -> list[str]:
 
     def _fake_s3_put(bucket, key, value):
         thread_store[key] = json.loads(json.dumps(value))
-    real_s3_get, real_s3_put = _s3_get_json, _s3_put_json
-    globals()["_s3_get_json"], globals()["_s3_put_json"] = _fake_s3_get, _fake_s3_put
-    try:
-        pushed_enrollment = _fixture_enrollment("e-sm-pushed", "p-sm",
-                                                smartlead_campaign_id="9000002", outcome="Active")
-        fake_provider_pushed = _FakeProvider()
-        fake_provider_pushed.add_lead("9000002", {"email": "alex@atrium.example",
-                                                  "custom_variables": {}})
-        rc_pushed, out_pushed, fake_attio_pushed = _sm_run(
-            sm_person, magnet_id="91", apply=True, enrollments=[pushed_enrollment],
-            fake_provider_sm=fake_provider_pushed)
-        check("cmd_set_magnet --apply: runs the 'After dispatch' branch for a PUSHED-but-never-"
-             "SENT lead (Active enrollment, no message-history SENT row) -- the stage-2a gap "
-             "(F13.12, F26.4 mutation-check target)",
-              (rc_pushed, "updating the enrollment's magnet_id/hook_id" in out_pushed,
-               "Smartlead's email_2/email_3 still hold the OLD text" in out_pushed),
-              (0, True, True))
-        check("cmd_set_magnet --apply, After dispatch: the enrollment itself is merged with the "
-             "new magnet_id/hook_id",
-              any(m[0] == "campaign_enrollments" and m[2].get("magnet_id") == "91"
-                 for m in fake_attio_pushed.merges),
-              True)
-    finally:
-        globals()["_s3_get_json"], globals()["_s3_put_json"] = real_s3_get, real_s3_put
 
     # ---- _update_thread_for_magnet_change (F13.12 "After dispatch": "clears the S3 thread
     # magnet_ref cache, updates any thread magnet record" -- CONTEXT.md §3.14; previously
