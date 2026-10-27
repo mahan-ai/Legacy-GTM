@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sales Magnet Plumbing Review</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#F5F7F5; --surface:#FFFFFF; --ink:#18212B; --muted:#5B6670; --rule:#D8DED9;
+  --accent:#1E6B74; --accent-soft:#E2EFEF; --door:#A86A12; --door-soft:#F6ECDB; --ok:#2F7A4A;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#11161B; --surface:#171E24; --ink:#E3E8E5; --muted:#9AA6AE; --rule:#2A333B;
+    --accent:#62B4BD; --accent-soft:#1B2D31; --door:#E1A74E; --door-soft:#2E2617; --ok:#6CC08A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#11161B; --surface:#171E24; --ink:#E3E8E5; --muted:#9AA6AE; --rule:#2A333B;
+  --accent:#62B4BD; --accent-soft:#1B2D31; --door:#E1A74E; --door-soft:#2E2617; --ok:#6CC08A;
+  color-scheme:dark;
+}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding-inline:20px;padding-block:40px 72px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2.05rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.3rem;font-weight:650}
+h3{font-size:1rem;font-weight:600}
+p{margin:0;max-width:66ch}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--muted);font-size:1.05rem}
+section{display:flex;flex-direction:column;gap:14px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+code,.mono{font-family:var(--mono);font-size:.86em}
+.frame{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:16px 18px;font-family:var(--mono);font-size:.86rem;line-height:1.7;white-space:pre-wrap}
+.frame .slot{color:var(--accent);font-weight:500}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.92rem;color:var(--muted)}
+.facts b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:650}
+ol.read{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
+ol.read li::marker{font-family:var(--mono);color:var(--muted)}
+ol.read .why{display:block;color:var(--muted);font-size:.93rem}
+ul.plain{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.76rem;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.id{font-family:var(--mono);white-space:nowrap;color:var(--accent);font-weight:500}
+td.dep{font-family:var(--mono);color:var(--muted);white-space:nowrap;font-size:.84rem}
+.door{display:inline-block;font-family:var(--mono);font-size:.74rem;padding:1px 7px;border-radius:999px;background:var(--door-soft);color:var(--door);white-space:nowrap}
+.note{border-left:3px solid var(--door);background:var(--door-soft);padding:12px 14px;border-radius:0 6px 6px 0;font-size:.94rem}
+.diagram{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px}
+footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--rule);padding-top:18px}
+@media (max-width:520px){h1{font-size:1.65rem}.wrap{padding-block:28px 56px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;counter-reset:st}
+.flow li{counter-increment:st;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:.88rem}
+.flow li b::before{content:counter(st, decimal-leading-zero) "  ";font-family:var(--mono);font-weight:500;color:var(--accent);font-size:.78rem}
+.flow li span{color:var(--muted);line-height:1.4}
+</style>
+</head>
+<body class="auto">
+
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:12px">
+    <span class="eyebrow">gtm-hub · loops/sales-hook-magnet · for architect review</span>
+    <h1>Sales hook × lead-magnet system, phase 1 plumbing</h1>
+    <p class="lede">The plan for Nairon's biggest outbound upgrade. It replaces a failed sales email (2,509 sent, 1 interested) with a config-driven email built from a <em>hook</em> (“why are you writing to me?”) and a <em>lead magnet</em> (“why would I reply?”). An autonomous build loop builds it, and it's proven in three test stages before go-live. Please critique it before the loop runs.</p>
+    <div class="facts">
+      <span><b>26</b> features</span><span><b>219</b> acceptance criteria</span><span><b>10</b> done-statements</span>
+      <span><b>155</b> gaps found and fixed in 4 critic rounds</span><span><b>6</b> parallel workers max</span><span><b>80</b> turns per /goal</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Every sales email 1 has this shape</h2>
+    <div class="frame">Subject: <span class="slot">{{subject from the hook}}</span>
+
+Hi <span class="slot">{{first_name}}</span>,
+
+<span class="slot">{{hook line, written by an agent}}</span> <span class="slot">{{magnet line, word for word from the sheet}}</span>
+
+Best,
+Luka</div>
+    <p class="lede" style="font-size:.95rem">Emails 2 and 3 are pre-written for each magnet and filled by code. All three go to Smartlead as per-lead variables in 4 new campaigns, one per level (L4 owner to L1 leasing agent).</p>
+  </section>
+
+  <section>
+    <h2>Reading order</h2>
+    <ol class="read">
+      <li><a href="https://github.com/Nairon-AI/gtm-hub/blob/main/loops/sales-hook-magnet/ARCHITECT-REVIEW.md">ARCHITECT-REVIEW.md</a><span class="why">This page as a file: scope, the decisions most worth challenging, code anchors.</span></li>
+      <li><a href="https://github.com/Nairon-AI/gtm-hub/blob/main/loops/sales-hook-magnet/PRD.md">PRD.md</a> <span class="mono" style="color:var(--muted)">· 50k chars</span><span class="why">Problem, scope, journeys, F1 to F26 with acceptance criteria, rollout, doors, risks.</span></li>
+      <li><a href="https://github.com/Nairon-AI/gtm-hub/blob/main/loops/sales-hook-magnet/LOOP.md">LOOP.md</a> + <a href="https://github.com/Nairon-AI/gtm-hub/blob/main/loops/sales-hook-magnet/GOAL.txt">GOAL.txt</a><span class="why">The loop's finish line, parallel model, evidence rules and boundaries.</span></li>
+      <li><a href="https://github.com/Nairon-AI/gtm-hub/blob/main/loops/sales-hook-magnet/spec/done-statements.md">spec/done-statements.md</a><span class="why">The exact check and pasted evidence for each statement, build waves, and Luka's stop points.</span></li>
+      <li><a href="https://github.com/Nairon-AI/gtm-hub/blob/main/loops/sales-hook-magnet/CONTEXT.md">CONTEXT.md</a><span class="why">The loop's briefing. Canonical contracts (§3), module map with file:line anchors (§4), environments and deploy rules (§5), file ownership (§7), known traps (§8).</span></li>
+      <li>Detail when needed: <a href="https://github.com/Nairon-AI/gtm-hub/blob/main/loops/sales-hook-magnet/spec/prd-full.md">prd-full.md</a> (wins on detail), <a href="https://github.com/Nairon-AI/gtm-hub/blob/main/loops/sales-hook-magnet/spec/engineering-spec.md">engineering-spec.md</a>, <a href="https://github.com/Nairon-AI/gtm-hub/blob/main/loops/sales-hook-magnet/spec/rulings-2026-10-24-26.md">Luka's rulings</a> (later ones win), <a href="https://github.com/Nairon-AI/gtm-hub/blob/main/loops/sales-hook-magnet/spec/gap-log.json">gap-log.json</a>.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>How it flows</h2>
+    <ol class="flow">
+      <li><b>Sheet</b><span>Luka edits Outreach Copy</span></li>
+      <li><b>Export</b><span>validated YAML in git + S3</span></li>
+      <li><b>Lane</b><span>planner Share %, unchanged</span></li>
+      <li><b>Pair</b><span>hook by signal fit, magnet by tick + level</span></li>
+      <li><b>Write</b><span>agent writes the hook line</span></li>
+      <li><b>Verify</b><span>agent reads as recipient, fixes</span></li>
+      <li><b>Approve</b><span>Luka edits in Attio</span></li>
+      <li><b>Dispatch</b><span>one per round, read-back after push</span></li>
+      <li><b>Reply</b><span>Lambda reads magnet context, sends "on it"</span></li>
+      <li><b>Deliver</b><span>Magnet needed list, day-3 draft, sent by day 5</span></li>
+    </ol>
+    <ul class="plain">
+      <li><b>Two batch systems, one prompt set.</b> Claude Code subagents in dev, Grok in Cursor for most prod rounds. No API models in prospecting.</li>
+      <li><b>Podcast, advice, content and LinkedIn are untouched.</b> Only the sales lane moves.</li>
+      <li><b>The test content is dedicated TEST rows</b> (hooks H90 to H93, magnets 90 and 91), rotated so the listing, hiring, direct and who-I-am hooks and the no-work and work-promising magnets are all exercised, with 2 hooks × 2 magnets Live at a time.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Decisions most worth challenging</h2>
+    <ul class="plain">
+      <li><b>Quality parity between Claude and Grok writers</b> rests on one shared prompt set. It's proven only by the stage-3 end-to-end test.</li>
+      <li><b>A hand-rolled strict YAML subset</b> (the Lambda and the Cursor VM are stdlib-only). Three hashes: content version, file integrity, sheet fingerprint.</li>
+      <li><b>Smartlead stores email variables as HTML while Attio holds plain text.</b> Read-back compares them after normalising. A mismatch pauses that lead; the small send window is accepted.</li>
+      <li><b>Deploys come from clean origin/main only,</b> while prod today runs a stale checkout plus uncommitted work. Step 0 commits that work as-is, and the first clean deploy ships about 689 commits prod has never run.</li>
+      <li><b>The paused legacy campaigns</b> may not fire the reply webhook. A hand probe runs first; if replies are lost, the campaigns are resumed (leads stay paused) and fenced in code.</li>
+      <li><b>The /goal evaluator only sees the transcript,</b> so every check pastes command output plus a VERIFY block from an agent that didn't write the code.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Done-statements</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>True when phase 1 is done</th><th>After</th></tr></thead>
+      <tbody>
+        <tr><td class="id">DS1</td><td>Safe base on origin/main: uncommitted prod work committed, rollback zips, suite pin, HOLD banners, 5 hand probes</td><td class="dep">root</td></tr>
+        <tr><td class="id">DS2</td><td>All code on main, 0 new test failures against the pin, guard mutants fail, no new API calls</td><td class="dep">DS1</td></tr>
+        <tr><td class="id">DS3</td><td>Config FRESH on TEST rows only; Luka's cells unchanged; S3 matches; every level covered</td><td class="dep">DS2</td></tr>
+        <tr><td class="id">DS4</td><td>4 new campaigns drafted, dev legs pass, the old round cleared</td><td class="dep">DS2</td></tr>
+        <tr><td class="id">DS5</td><td>Deploys rehearsed in dev; both prod Lambdas on the dev-run sha</td><td class="dep">DS2, DS4</td></tr>
+        <tr><td class="id">DS6</td><td>Stage 1: dev Claude Code batch of 10, every Live pair exercised, nothing sent to prospects <span class="door">Luka stop</span></td><td class="dep">DS3–5</td></tr>
+        <tr><td class="id">DS7</td><td>Stage 2a: prod Claude Code round of 10, one dispatch after approval, read-back equal, campaigns active <span class="door">Luka stop</span></td><td class="dep">DS6</td></tr>
+        <tr><td class="id">DS8</td><td>Stage 2b: test reply gets “on it”, alert card shows Hook and Magnet, Magnet needed list, delivery draft</td><td class="dep">DS7</td></tr>
+        <tr><td class="id">DS9</td><td>Hook swap; prod Grok round of 10, same chain, hiring check under $0.05 <span class="door">Luka stop</span></td><td class="dep">DS8</td></tr>
+        <tr><td class="id">DS10</td><td>Go-live: Luka's final OK, “Phase 1 live” recorded, HOLD kept until phase 2 <span class="door">Luka stop</span></td><td class="dep">DS9</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>What only Luka does</h2>
+    <p>Six planned stops: switching the new sales rows Live, his launch line for each test round, each dispatch approval, his quality read of the test emails, the Cursor secrets for the Grok round, and the final go-live OK. The loop does everything else on its own, prod deploys from a clean commit after dev passes included.</p>
+    <div class="note">Phase 2, the real hooks, magnets and the matrix that covers every persona, starts only after Luka is happy with phase 1 in production. Until then the batch HOLD stays up and only small test rounds run.</div>
+  </section>
+
+  <footer>
+    Built 2026-10-26 from Luka's rulings, a code-level system map, an 8-part engineering spec with 3 critics, and a 4-round gap hunt (5 critics per round). Repo: <a href="https://github.com/Nairon-AI/gtm-hub/tree/main/loops/sales-hook-magnet">Nairon-AI/gtm-hub · loops/sales-hook-magnet</a>.
+  </footer>
+</div>
+
+</body>
+</html>

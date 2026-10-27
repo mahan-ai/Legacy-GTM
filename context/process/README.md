@@ -26,6 +26,7 @@ should become), because the two are easy to confuse and the gap is the work.
 | 10 | Smartlead migration | `10-smartlead-migration.md` | provider layer, the six packages WP10–WP15, cutover checklist; sending runs on Smartlead from 2026-09-16 |
 | — | **Running batches today** | `batch-runbook.md` | the current way: pick → find → bank → v5 workflows in parallel → LinkedIn queue → approve → sequential dispatch → E write-back; scripts in `workflows/batch/` (2026-10-10) |
 | 9 | Operating the loop as an agent (superseded by `batch-runbook.md`) | `09-agent-operator.md` | the 2026-09 design: `workflows/daily-loop.js`, which nobody runs anymore |
+| 19 | Firm-level reply rule | `19-firm-reply-rule.md` | designed 2026-10-25, deferred by Luka: what one person's reply does to colleagues in every lane (options A/B/C) |
 | 7 | Post-reply system | later | replies to humans, bounces, unsubscribes, deals |
 | 8 | 3-week account sweep | later | state machine and refill |
 | 9 | Find accounts system | later | TAM pulls, classification, import |

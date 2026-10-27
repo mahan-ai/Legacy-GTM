@@ -5,6 +5,21 @@ m-step-delay-direction bugfix write-ups, and the WPU11 review-fix passes (2026-0
 Moved verbatim from tools/linkedin/CLAUDE.md on 2026-10-10; the rules an
 agent needs every turn stay in that file.
 
+## Closed failures parked at `needs_human`, 2026-10-23
+
+- **Symptom:** two invites LinkedIn refused (`errors/cannot_invite_attendee`, `invalid_target`) posted
+  `row_needs_human` to #alerts every 30-minute poll pass for a day (64 posts, deleted).
+- **Root cause:** `send.record`'s outbox-state ternary ended every non-retry failure at `needs_human`, even a
+  certainly-not-delivered `terminate`. The schema's `failed` state was never written. The enrollment was
+  already `unreachable`; only the outbox row was left "open". Side effect: the poll's invite classifier
+  read the row as an in-flight attempt.
+- **Fix:** `CLOSED_NOT_SENT_DISPOSITIONS` (`errors.ts`: terminate, terminate_step, transition) with
+  `delivered: "no"` ends `failed`. halt_seat/halt_campaign/defer/indeterminate still go to `needs_human`.
+  `row_needs_human` joined `ONCE_A_DAY_KINDS` (one post per row per 24h). Repair verb
+  `control:closeNotSentOutbox {by, apply?}` moved the two rows. Tests: `livefix.test.ts` (d), `alerts.test.ts`.
+- **Why Better Stack saw nothing:** nothing threw, and the Convex engine is not wired to Better Stack (app
+  `linkedin-engine` exists, unwired).
+
 ## LinkedIn bug hunt fixes, 2026-10-19 (plan: context/research/linkedin-bug-hunt-2026-10-19.md)
 
 - **S1 invite poll died on a null id.** Unipile returns some sent invitations with

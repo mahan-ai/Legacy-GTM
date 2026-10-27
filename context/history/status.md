@@ -1,5 +1,8 @@
 # Where we are, verified 2026-10-16
 
+> **HOLD (Luka, 2026-10-25): do not run any batches, on either system (Claude Code or Cursor), until the sales relaunch.**
+> Sales email is being redesigned as a hook x lead-magnet system (`context/process/decisions.md`, 2026-10-25). Running a batch now would park sales picks and mark their firms used, so they could never get the new email. Podcast, advice and LinkedIn picks pause too, by Luka's choice. Lift this only when Luka says sales is relaunched.
+
 The doc to open after a gap. Sections 1–5 are the state on 2026-10-16. Every claim traces to a
 commit, a run report, `decisions.md` or a live read named next to it. The 2026-09-16 snapshot
 below them is history: where the two disagree, this one wins.

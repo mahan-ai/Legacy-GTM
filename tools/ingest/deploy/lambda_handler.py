@@ -39,6 +39,8 @@ from ingest import events as events_mod
 from ingest import jev
 from ingest import dev_fixtures
 from ingest.pipeline import run_pipeline
+from ingest.phone_find import find_and_write as find_phone
+from ingest.linkedin_find import find_and_write as find_linkedin
 
 # Code failures -> Better Stack (2026-10-19). observe.py sits at the zip root;
 # a local import of this file finds it under tools/.
@@ -397,6 +399,56 @@ def run_dispatch_job(job: str, kind: str, routing: dict, apply: bool) -> None:
         observe.report(e, tool="gtm-ingest.dispatch", job=job, kind=kind, applied=apply)
 
 
+def run_phone_find_job(job: str, record_id: str, email: str | None,
+                       linkedin_url: str | None, full_name: str | None) -> None:
+    """The mobile-number button's job (Luka, 2026-10-21): async because the
+    four-step waterfall's worst case (two Apify runs plus two treg calls,
+    each with its own retry backoff) can run past a synchronous HTTP
+    block's timeout. Writes straight to the person's Attio record
+    (`phone_find.find_and_write`); the Attio workflow that fired this never
+    gets a result back, only the 202 — the record itself is the answer."""
+    started = time.time()
+    try:
+        result = find_phone(record_id=record_id, email=email,
+                            linkedin_url=linkedin_url, full_name=full_name,
+                            attio=Attio(dry_run=False))
+        put_status(job, {"state": "done", "kind": "phone_find",
+                         "seconds": round(time.time() - started),
+                         "result": {"found": result.found, "phone": result.phone,
+                                    "provider": result.provider,
+                                    "cost_usd": result.cost_usd,
+                                    "steps": result.steps, "write": result.write,
+                                    "error": result.error}})
+    except Exception as e:
+        put_status(job, {"state": "error", "kind": "phone_find",
+                         "seconds": round(time.time() - started),
+                         "error": str(e)[:500],
+                         "trace": traceback.format_exc()[-2000:]})
+        observe.report(e, tool="gtm-ingest.phone_find", job=job, record_id=record_id)
+
+
+def run_linkedin_find_job(job: str, record_id: str, email: str | None) -> None:
+    """The LinkedIn-URL button's job (Luka, 2026-10-22): same async-job
+    shape as `run_phone_find_job` and for the same reason — a treg call
+    can run past a synchronous HTTP block's timeout. Writes straight to
+    the person's Attio record (`linkedin_find.find_and_write`)."""
+    started = time.time()
+    try:
+        result = find_linkedin(record_id=record_id, email=email, attio=Attio(dry_run=False))
+        put_status(job, {"state": "done", "kind": "linkedin_find",
+                         "seconds": round(time.time() - started),
+                         "result": {"found": result.found, "linkedin_url": result.linkedin_url,
+                                    "provider": result.provider, "cost_usd": result.cost_usd,
+                                    "steps": result.steps, "write": result.write,
+                                    "error": result.error}})
+    except Exception as e:
+        put_status(job, {"state": "error", "kind": "linkedin_find",
+                         "seconds": round(time.time() - started),
+                         "error": str(e)[:500],
+                         "trace": traceback.format_exc()[-2000:]})
+        observe.report(e, tool="gtm-ingest.linkedin_find", job=job, record_id=record_id)
+
+
 # ───────────────────────────────────────────────────────────────── http mode
 
 def http(event: dict) -> dict:
@@ -585,6 +637,40 @@ def http(event: dict) -> dict:
                                        "routing": routing, "apply": apply}).encode())
         return reply(202, {"job": job, "state": "queued", "applied": apply})
 
+    # The mobile-number button (Luka, 2026-10-21): an Attio Record action
+    # workflow's HTTP Request block calls this with the person it's
+    # running on. Async, same reasoning as /run — see run_phone_find_job.
+    if path == "/phone/find" and method == "POST":
+        record_id = str(body.get("record_id") or "")
+        email = (body.get("email") or "").strip() or None
+        linkedin_url = (body.get("linkedin_url") or "").strip() or None
+        full_name = (body.get("full_name") or "").strip() or None
+        if not record_id or not (email or linkedin_url):
+            return reply(400, {"error": "record_id and (email or linkedin_url) required"})
+        job = uuid.uuid4().hex[:12]
+        put_status(job, {"state": "queued", "kind": "phone_find", "record_id": record_id})
+        lam.invoke(FunctionName=FUNCTION, InvocationType="Event",
+                   Payload=json.dumps({"job": job, "kind": "phone_find",
+                                       "record_id": record_id, "email": email,
+                                       "linkedin_url": linkedin_url,
+                                       "full_name": full_name}).encode())
+        return reply(202, {"job": job, "state": "queued"})
+
+    # The LinkedIn-URL button (Luka, 2026-10-22): backfills `linkedin` so
+    # the phone waterfall's `parvenu` step has something to work with.
+    # Same shape as /phone/find.
+    if path == "/linkedin/find" and method == "POST":
+        record_id = str(body.get("record_id") or "")
+        email = (body.get("email") or "").strip() or None
+        if not record_id or not email:
+            return reply(400, {"error": "record_id and email required"})
+        job = uuid.uuid4().hex[:12]
+        put_status(job, {"state": "queued", "kind": "linkedin_find", "record_id": record_id})
+        lam.invoke(FunctionName=FUNCTION, InvocationType="Event",
+                   Payload=json.dumps({"job": job, "kind": "linkedin_find",
+                                       "record_id": record_id, "email": email}).encode())
+        return reply(202, {"job": job, "state": "queued"})
+
     # 3 — poll.
     if path.startswith("/status") and method == "GET":
         job = (event.get("queryStringParameters") or {}).get("job") \
@@ -649,6 +735,11 @@ def handler(event: dict, context) -> dict | None:
         if kind in ("dispatch_prepare", "dispatch_execute"):
             run_dispatch_job(event["job"], kind,
                              event.get("routing") or {}, bool(event.get("apply")))
+        elif kind == "phone_find":
+            run_phone_find_job(event["job"], event["record_id"], event.get("email"),
+                               event.get("linkedin_url"), event.get("full_name"))
+        elif kind == "linkedin_find":
+            run_linkedin_find_job(event["job"], event["record_id"], event.get("email"))
         else:
             run_job(event["job"], bool(event.get("apply")),
                     event.get("filename", "upload.csv"))

@@ -847,6 +847,19 @@ describe("standingAlerts", () => {
     ]);
   });
 
+  test("a needs_human row already alerted in the last day stays quiet (2026-10-23)", () => {
+    const out = standingAlerts(
+      baseFacts({
+        needsHumanRows: [
+          { id: "outbox-1", table: "outbox" },
+          { id: "enr-1", table: "enrollments" },
+        ],
+        recentAlertKeys: ["row_needs_human:outbox-1"],
+      }),
+    );
+    expect(out).toEqual([{ kind: "row_needs_human", rowId: "enr-1", detail: "table=enrollments" }]);
+  });
+
   test("MID_AFTERNOON_HOUR is 15, and a day cap hit before it raises day_cap_early", () => {
     expect(MID_AFTERNOON_HOUR).toBe(15);
     // 2026-09-19T13:00:00 in America/New_York (UTC-4 in September) is

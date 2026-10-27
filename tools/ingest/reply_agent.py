@@ -129,10 +129,14 @@ BOOK_ACTION_ID = "fastreply_book"
 # Booking kinds the model reads off their reply (REPLY_AUTOBOOK decides what
 # code does with them; off, any named time is a draft for Luka).
 BOOKING_KINDS = ("none", "offered_range_time", "offered_day_no_time", "new_time_with_tz",
-                 "new_time_no_tz", "their_calendar_link", "cancel_or_reschedule")
+                 "new_time_no_tz", "day_window", "their_calendar_link", "cancel_or_reschedule")
 SIGN_OFF = "Best,\nLuka"
 AUTOBOOK_KINDS = frozenset({"offered_range_time", "offered_day_no_time", "new_time_with_tz",
-                            "new_time_no_tz"})
+                            "new_time_no_tz", "day_window"})
+# A day and a window, no exact time (Luka 2026-10-27, Brandy: "Friday
+# morning?? ... anything before 1PM"): the first open time in it books; none
+# open, a Book it draft proposes one inside it, outside Luka's open hours.
+WINDOW_KIND = "day_window"
 # The kinds that name a specific time (a Book it draft can book them).
 TIMED_BOOKING_KINDS = frozenset({"offered_range_time", "new_time_with_tz", "new_time_no_tz"})
 USER_AGENT = "gtm-hub-reply-agent/1.0"
@@ -159,6 +163,27 @@ JEV_CATEGORY = {"interested": 1, "meeting_request": 2, "question": 5,
 LANES = ("sales", "podcast", "mentorship", "content")
 INTENTS = ("yes", "later", "question", "objection", "other")
 AUTO_INTENTS = frozenset({"yes", "later"})
+
+# Call-prep's phone-find kick-off (Luka, 2026-10-24): a callable
+# `(record_id, email, linkedin_url, full_name) -> None` the Lambda installs
+# at import time (reply_handler.py — same pattern as events.SLACK_NOTIFIER),
+# one async cross-Lambda invoke of gtm-ingest's existing phone-find job
+# (lambda_handler.run_phone_find_job) rather than a second copy of
+# phone_find.py's Apify/treg/Exa clients in this Lambda. None here (CLI,
+# tests, dev) means "no trigger installed": the call-prep block just says
+# the number is being looked up, nothing fires.
+PHONE_FIND_TRIGGER = None
+
+
+def trigger_phone_find(record_id: str, email: str | None, linkedin_url: str | None,
+                       full_name: str | None) -> bool:
+    if PHONE_FIND_TRIGGER is None:
+        return False
+    try:
+        PHONE_FIND_TRIGGER(record_id, email, linkedin_url, full_name)
+        return True
+    except Exception:
+        return False
 # Each lane's fixed next step: a call on its own Cal.com calendar
 # (`assets.json` -> `calendars`), and for sales also the tour video.
 SEND_ACTION_ID = "fastreply_send"
@@ -198,8 +223,10 @@ OUTPUT_SCHEMA = {
                 "start_local": {"anyOf": [{"type": "string"}, {"type": "null"}]},
                 "tz": {"anyOf": [{"type": "string"}, {"type": "null"}]},
                 "day": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+                "window_start": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+                "window_end": {"anyOf": [{"type": "string"}, {"type": "null"}]},
             },
-            "required": ["kind", "start_local", "tz", "day"]},
+            "required": ["kind", "start_local", "tz", "day", "window_start", "window_end"]},
     },
     "required": ["intent", "auto_send_ok", "reason", "reply_text", "follow_up_date",
                  "offer_times", "booking"],
@@ -232,10 +259,11 @@ booking: what their latest reply says about a call time.
 - "offered_day_no_time": they pick one of our offered days without a time.
 - "new_time_with_tz": they propose their own specific time and say (or clearly imply) the timezone.
 - "new_time_no_tz": they propose a specific time with no timezone.
+- "day_window": they name a day and a part of it or a window, but no exact time ("Friday morning", "Tuesday after 2pm Central", "Thursday, anything before 1PM"). Not one of our offered days without a time (that is offered_day_no_time). Code books a time inside their window and writes the confirmation with it, exactly like a named time: thank them in one line, never ask for, promise or confirm a time yourself, and a plain yes with a window is auto_send_ok true like a named time.
 - "their_calendar_link": they send their own scheduling link.
 - "cancel_or_reschedule": they want to cancel or move a call already booked.
 - "none": no specific time (a vague "next week" is none).
-start_local: the time as YYYY-MM-DDTHH:MM in tz (resolve weekdays from today's date and the thread), else null. tz: an IANA zone (our offers are America/New_York; "Central" is America/Chicago), else null. day: YYYY-MM-DD for offered_day_no_time, else null.
+start_local: the time as YYYY-MM-DDTHH:MM in tz (resolve weekdays from today's date and the thread), else null. tz: an IANA zone (our offers are America/New_York; "Central" is America/Chicago), else null. day: YYYY-MM-DD for offered_day_no_time and day_window, else null. window_start / window_end: for day_window only, the window's edges as HH:MM in tz ("morning" is 08:00-12:00, "afternoon" 12:00-17:00, "before 1PM" ends 13:00 and starts null unless they say), else null.
 
 Return only the JSON object."""
 
@@ -354,6 +382,9 @@ class Config:
     cal_api_key: str = ""
     # The named pointer ask (Luka, 2026-10-12, pointer.py): REPLY_POINTER=off disables.
     pointer: bool = True
+    # The call-prep block (Luka, 2026-10-24, call_prep.py). Same gate as
+    # lead_lists: needs a live Attio, never on with DEV_FIXTURES.
+    call_prep: bool = False
 
     @classmethod
     def from_env(cls, env: dict | None = None) -> "Config":
@@ -401,6 +432,9 @@ class Config:
             category_writes=str(env.get("SMARTLEAD_CATEGORY_WRITES", "off")).strip().lower() == "on",
             cal_api_key=env.get("CAL_API_KEY", ""),
             pointer=str(env.get("REPLY_POINTER", "on")).strip().lower() != "off",
+            call_prep=(str(env.get("CALL_PREP", "on")).strip().lower() != "off"
+                      and bool(env.get("ATTIO_API_KEY"))
+                      and str(env.get("DEV_FIXTURES", "")).strip() != "1"),
         )
 
 
@@ -2236,7 +2270,8 @@ def _booking(raw) -> dict:
     raw = raw if isinstance(raw, dict) else {}
     kind = raw.get("kind") if raw.get("kind") in BOOKING_KINDS else "none"
     return {"kind": kind, **{k: (str(raw[k]).strip() if isinstance(raw.get(k), str) and raw[k].strip()
-                                 else None) for k in ("start_local", "tz", "day")}}
+                                 else None) for k in ("start_local", "tz", "day", "window_start",
+                                                      "window_end")}}
 
 
 # ─────────────────────────────────────────────────────────────── calendar
@@ -2679,6 +2714,7 @@ class Agent:
         # The chase (2026-10-09): any human reply resets it to touch 0.
         self._chase_on_reply(ev, email, result)
         self._lead_lists_reply(ev, email, result)
+        self._call_prep(ev, email, result)
         self.log(kind="reply", lead=email, person=ev.get("person_id"),
                  campaign=ev.get("campaign_id"), positive=ev.get("is_positive"),
                  auto_reply=ev.get("is_auto_reply"),
@@ -3004,6 +3040,50 @@ class Agent:
         if intent:
             extra["intent"] = intent
         self._lead_lists(state, email, **extra)
+
+    # call-prep (Luka, 2026-10-24) -------------------------------------------
+
+    def _call_prep(self, ev: dict, email: str, result: dict) -> None:
+        """A sales-lane reply whose final intent is yes / later / question
+        (`lead_lists.intent_for`, the same read `interested_leads` uses)
+        gets a call-prep block appended to the Attio task `_engage` already
+        made at webhook time (events.py) — never a second task (call_prep.py
+        finds and replaces it; Attio's task API has no content-update route).
+        Never raises, never blocks a reply or a Send."""
+        if not self.config.call_prep or not email or ev.get("is_auto_reply") or is_empty_reply(ev):
+            return
+        person_id = ev.get("person_id")
+        if not person_id:
+            return
+        from . import lead_lists
+        intent = lead_lists.intent_for(result, ev)
+        if intent not in ("yes", "later", "question"):
+            return
+        try:
+            state = self.store.get(self.thread_key(email))
+        except Exception:
+            state = None
+        lane = self._row.get("lane") or lane_of((state or {}).get("campaign_name")) \
+            or lane_of(ev.get("campaign_name"))
+        if lane != "sales":
+            return
+        from . import call_prep as call_prep_mod
+        from .attio import Attio
+        attio = getattr(self, "call_prep_attio", None) or Attio(dry_run=False)
+        try:
+            person = attio.by_ids("people", [person_id]).get(person_id)
+        except Exception:
+            person = None
+        linkedin_url = Attio.value(person, "linkedin") if person else None
+        name = ev.get("lead_name")
+        kick = lambda: trigger_phone_find(person_id, email, linkedin_url, name)  # noqa: E731
+        try:
+            out = call_prep_mod.append_call_prep(
+                attio=attio, person_id=person_id, person=person, intent=intent,
+                lane=lane, name=name, kick_off_phone_find=kick)
+        except Exception as e:
+            out = {"applied": False, "reason": f"unexpected {type(e).__name__}"}
+        self.log(kind="call_prep", lead=email, person=person_id, intent=intent, **out)
 
     # objections (Luka, 2026-10-08) ----------------------------------------
 
@@ -5485,6 +5565,11 @@ class Agent:
             return self._booking_turn(ev, state, ctx, out, avail, base, first, name)
         if out["booking"]["kind"] in TIMED_BOOKING_KINDS:
             return self._book_it_draft(ev, state, ctx, out, avail, base, first, name, hold)
+        if out["booking"]["kind"] == WINDOW_KIND:
+            picked = self._window_times(out["booking"], avail, ctx)
+            if picked and (picked[0] or picked[1]):
+                return self._book_it_draft(ev, state, ctx, out, avail, base, first, name, hold,
+                                           start=picked[0] or picked[1], override=not picked[0])
         return None
 
     def _existing_bookings(self, email: str) -> tuple[list[dict], str]:
@@ -5517,13 +5602,16 @@ class Agent:
                              base={**base, "already_booked": label, "existing_uid": booking.get("uid")},
                              first=first, name=name, row_notes=why)
 
-    def _book_it_draft(self, ev, state, ctx, out, avail, base, first, name, hold: str) -> dict | None:
+    def _book_it_draft(self, ev, state, ctx, out, avail, base, first, name, hold: str,
+                       start: datetime | None = None, override: bool = False) -> dict | None:
         """A named time on a turn that may not book on its own: a draft with
         Book it (books first, then sends their answer + the confirmation).
-        None when the time can't be read (the normal draft)."""
+        None when the time can't be read (the normal draft). `start`: a time
+        picked from their window; `override`: it is outside Luka's open
+        hours, so Book it books it anyway (2026-10-27)."""
         b = out["booking"]
-        tz = b.get("tz") or cal_mod.TZ
-        start = cal_mod.to_utc(b.get("start_local"), tz)
+        tz = b.get("tz") or (ctx.get("lead_tz") if b["kind"] == WINDOW_KIND else None) or cal_mod.TZ
+        start = start or cal_mod.to_utc(b.get("start_local"), tz)
         if start is None:
             return None
         label = booking_label(start, tz)
@@ -5537,6 +5625,11 @@ class Agent:
                        f"Booked, the invite is on its way for {label}.")
         book = {"start": _iso(start), "tz": tz, "label": label, "cal": avail["cal"]}
         reasons = [hold, f"they named {label}: tap Book it"]
+        if b["kind"] == WINDOW_KIND:
+            reasons[1] = (f"{label} is outside your open hours, inside their window: tap Book it to "
+                          "book it anyway" if override else f"{label} is open, inside their window: tap Book it")
+            if override:
+                book["override"] = True
         writer = ctx.get("writer") or {}
         if writer.get("other") and writer.get("email"):
             # A colleague named the time (2026-10-09): they get the invite as
@@ -5582,6 +5675,8 @@ class Agent:
         b = out["booking"]
         if b["kind"] == "offered_day_no_time":
             return self._ask_time_turn(ev, state, ctx, out, avail, base, first, name)
+        if b["kind"] == WINDOW_KIND:
+            return self._window_turn(ev, state, ctx, out, avail, base, first, name)
         tz = b.get("tz") or cal_mod.TZ
         start = cal_mod.to_utc(b.get("start_local"), tz)
         if start is None:
@@ -5601,6 +5696,47 @@ class Agent:
                                  reason=f"book {label}? no time zone given, read as ET",
                                  reasons=[f"they named {label} without a time zone: tap Book it"],
                                  base=base, first=first, name=name, book=book)
+        return self._book_start(ev, state, ctx, out, avail, base, first, name, start, tz)
+
+    def _window_times(self, b: dict, avail: dict, ctx: dict):
+        """(first open time in their window, the time to propose), or None
+        when the day or the calendar can't be read (`cal.window_pick`)."""
+        tz = b.get("tz") or ctx.get("lead_tz") or cal_mod.TZ
+        try:
+            day = date.fromisoformat(str(b.get("day") or ""))
+            noon = cal_mod.to_utc(f"{day.isoformat()}T12:00", tz)
+            ranges = cal_mod.Cal(self.http).day_ranges(avail["cal"], noon)
+        except Exception:
+            return None
+        return cal_mod.window_pick(ranges, day, tz=tz, start=b.get("window_start"),
+                                   end=b.get("window_end"), now=self.now())
+
+    def _window_turn(self, ev, state, ctx, out, avail, base, first, name) -> dict:
+        """A day and a window (2026-10-27): an open time in it books now,
+        exactly like a named time; none open, a Book it draft proposes one
+        inside it ("before 1pm" -> 11am) that Luka approves outside his open
+        hours; an unreadable window or one already gone, the normal draft."""
+        b = out["booking"]
+        tz = b.get("tz") or ctx.get("lead_tz") or cal_mod.TZ
+        picked = self._window_times(b, avail, ctx)
+        if picked and picked[0]:
+            return self._book_start(ev, state, ctx, out, avail, base, first, name, picked[0], tz)
+        if picked and picked[1]:
+            hold = "nothing open in their window: needs your call"
+            return self._book_it_draft(ev, state, ctx, out, avail, base, first, name, hold,
+                                       start=picked[1], override=True)
+        text = compose(out["reply_text"], avail["block"])
+        return self._deliver(ev, state, ctx, text=text, intent=out["intent"], reason=out["reason"],
+                             reasons=["couldn't place their window on the calendar: needs Luka"],
+                             base=base, first=first, name=name, offered=avail["offered"])
+
+    def _book_start(self, ev, state, ctx, out, avail, base, first, name, start: datetime,
+                    tz: str) -> dict:
+        """Book `start` on the lane calendar and confirm (a named time, or
+        the first open time in their window)."""
+        label = booking_label(start, tz)
+        opening = strip_signoff(out["reply_text"]) or f"{thanks_line(name)}."
+        confirmation = compose(f"{opening}\nBooked, the invite is on its way for {label}.")
         client = cal_mod.Cal(self.http)
         try:
             ranges = client.day_ranges(avail["cal"], start)
@@ -6900,8 +7036,8 @@ class Agent:
                                         email=attendee["email"], tz=book.get("tz") or cal_mod.TZ,
                                         metadata={"source": "fast-reply", "lead": draft["lead_email"],
                                                   "booked_by": user},
-                                        guests=book.get("guests"))
-            accepted, data, status = cal_mod.Cal(self.http).book(body)
+                                        guests=book.get("guests"), override=bool(book.get("override")))
+            accepted, data, status = cal_mod.Cal(self.http, key=self.config.cal_key).book(body)
         except Exception as e:
             accepted, data, status = False, {}, f"error {type(e).__name__}"
         if not accepted:
@@ -9430,6 +9566,29 @@ def selftest() -> list[str]:
                                        mail="luka.eric@naironapp.com", cid="4102459")
         fB13 = _Fakes()
         cancelled = cal_mod.Cal(Http(fB13.opener)).cancel("uid-1", "selftest")
+        # ---- a day and a window, no exact time (Luka 2026-10-27, Brandy)
+        def window_out(day, start, end, tz):
+            return dict(yes_out, reply_text="Perfect.", booking={
+                "kind": WINDOW_KIND, "start_local": None, "tz": tz, "day": day,
+                "window_start": start, "window_end": end})
+        # Mon Oct 12 is open 8:30-10am ET; "before 1pm CT" books 9am ET (8am CT, never earlier)
+        aW1, fW1, _, rW1 = book_run(window_out("2026-10-12", None, "13:00", "America/Chicago"),
+                                    text="Monday morning? I'm central, anything before 1PM works.")
+        # Wed Oct 14 has nothing open: Brandy's case, 11am CT proposed as a Book it draft
+        aW2, fW2, sW2, rW2 = book_run(window_out("2026-10-14", None, "13:00", "America/Chicago"),
+                                      text="Wednesday morning? I'm central, anything before 1PM works.")
+        draftW2 = sW2.data.get(aW2.draft_key(rW2.get("draft_id") or "x")) or {}
+        booked_before_W2 = len(fW2.bookings)
+        clickW2 = aW2.handle_action({"type": "block_actions", "user": {"name": "luka"},
+                                     "actions": [{"action_id": BOOK_ACTION_ID, "value": rW2.get("draft_id")}]})
+        # a window already gone (Thu Oct 8 before 8am ET, it is 3:40am ET): the normal draft
+        aW3, fW3, _, rW3 = book_run(window_out("2026-10-08", None, "08:00", "America/New_York"),
+                                    text="Today before 8 works.")
+        # a question with a window: never booked on its own, a Book it draft for an open time
+        aW4, fW4, sW4, rW4 = book_run(dict(window_out("2026-10-12", "08:00", "12:00", "America/New_York"),
+                                           intent="question", auto_send_ok=False),
+                                      text="Monday morning? Does it work with Yardi?")
+        draftW4 = sW4.data.get(aW4.draft_key(rW4.get("draft_id") or "x")) or {}
 
         # ---- booking fixes (2026-10-09)
         def fix_run(out, text, *, cfg=None, existing=None, **extra):
@@ -10849,6 +11008,26 @@ def selftest() -> list[str]:
            and (fB7.bookings or [{}])[0].get("start") == "2026-10-12T13:30:00Z"
            and ((fB7.bookings or [{}])[0].get("attendee") or {}).get("timeZone") == "America/Chicago",
            failures)
+    _check("a day + window with an open time (before 1pm CT): the first open time booked, 8am CT floor",
+           rW1.get("booked") == "Mon Oct 12, 9am ET (8am CT)"
+           and (fW1.bookings or [{}])[0].get("start") == "2026-10-12T13:00:00Z"
+           and "allowConflicts" not in (fW1.bookings or [{}])[0], failures)
+    _check("a day + window, nothing open: a Book it draft proposing 11am CT, nothing booked until the tap",
+           rW2.get("decision") == "draft" and booked_before_W2 == 0
+           and (draftW2.get("book") or {}).get("start") == "2026-10-14T16:00:00.000Z"
+           and (draftW2.get("book") or {}).get("override") is True
+           and any("outside your open hours" in g for g in rW2.get("gate", [])), failures)
+    _check("Book it on a proposed time: booked as the owner, past the open hours (allowConflicts)",
+           clickW2.get("action") == "sent" and len(fW2.bookings) == 1
+           and fW2.bookings[0].get("allowConflicts") is True
+           and fW2.bookings[0].get("allowBookingOutOfBounds") is True
+           and fW2.bookings[0].get("_version") == cal_mod.OVERRIDE_VERSION, failures)
+    _check("a day + window already gone: the normal draft, nothing booked",
+           rW3.get("decision") == "draft" and fW3.bookings == [] and not (rW3.get("book") or {}), failures)
+    _check("a question with a window: a Book it draft for the open time, never booked on its own",
+           rW4.get("decision") == "draft" and fW4.bookings == []
+           and (draftW4.get("book") or {}).get("start") == "2026-10-12T12:30:00.000Z"
+           and not (draftW4.get("book") or {}).get("override"), failures)
     _check("a new time, no zone: a draft with Book it (read as ET), nothing booked yet",
            rB8.get("decision") == "draft" and booked_before_B8 == 0 and BOOK_ACTION_ID in buttonsB8
            and (draftB8.get("book") or {}).get("start") == "2026-10-12T13:30:00.000Z", failures)
@@ -13890,6 +14069,148 @@ def _lead_lists_selftest() -> list[str]:
     return failures
 
 
+def _call_prep_selftest() -> list[str]:
+    """The call-prep block (call_prep.py, 2026-10-24): a sales-lane yes /
+    later / question reply appends to the task `_engage` already made,
+    never a second task; every other lane or intent is a no-op."""
+    import contextlib
+    import io
+
+    from . import call_prep
+
+    failures: list[str] = []
+    now = datetime(2026, 10, 8, 7, 40, 0, tzinfo=timezone.utc)
+    reply_at = now - timedelta(seconds=40)
+    words = "Yes, I'm interested, let's talk."
+    logs: list[str] = []
+
+    class _FakeCallPrepAttio:
+        def __init__(self, people: dict | None = None, tasks: dict | None = None) -> None:
+            self.people = people or {}
+            self.tasks = tasks or {}
+            self.dry_run = False
+            self.created: list[dict] = []
+            self.deleted: list[str] = []
+            self._next = 1
+
+        def by_ids(self, obj, ids):
+            return {i: self.people[i] for i in ids if i in self.people}
+
+        def tasks_for(self, obj, record_id):
+            return list(self.tasks.get(record_id, []))
+
+        def create_task(self, content, *, linked_object, linked_record_id,
+                        deadline_at=None, is_completed=False, assignees=None):
+            tid = f"task-{self._next}"
+            self._next += 1
+            self.created.append({"content": content, "linked_record_id": linked_record_id})
+            self.tasks.setdefault(linked_record_id, []).append(
+                {"id": {"task_id": tid}, "content": content, "is_completed": is_completed})
+            return tid
+
+        def delete_task(self, task_id):
+            self.deleted.append(task_id)
+            return True
+
+    def make(**cfg) -> tuple:
+        cfg_obj = Config(bucket="b", prefix="dev/", channel="C-TEST", slack_token="xoxb-cp",
+                         smartlead_key="sl-cp", openrouter_key="or-cp", autosend=True,
+                         send_delay_seconds=180, max_auto_sends=2, assets={}, dev_fixtures=True,
+                         context_dir=context_dir(), reply_cc="luka-cc@naironai.com", call_prep=True, **cfg)
+        fakes, store = _Fakes(), MemoryStore()
+        agent = Agent(cfg_obj, store, opener=fakes.opener, now=lambda: now, sleep=lambda s: None,
+                      log=logs.append)
+        attio = _FakeCallPrepAttio(people={"p-1": {"id": {"record_id": "p-1"}, "values": {
+            "phone_numbers": [{"normalized_phone_number": "+15551234567"}]}}})
+        agent.call_prep_attio = attio
+        return agent, fakes, store, attio
+
+    def event(mid: str, text: str = words, campaign_id: str = "4102459", person_id: str = "p-1") -> dict:
+        return {"lead_email": "pat@slowlisting.com", "lead_name": "Pat Testcase", "person_id": person_id,
+                "campaign_id": campaign_id, "company_name": "Slow Listing LLC", "reply_text": text,
+                "reply_raw": f"<p>{text}</p>", "reply_time": _iso(reply_at),
+                "reply_class": {"type": "interested", "confidence": 0.9},
+                "smartlead": {"stats_id": "st-1", "message_id": mid, "lead_id": "4713616230",
+                              "app_url": "https://app.smartlead.ai/app/master-inbox?x=1"},
+                "is_positive": True, "is_auto_reply": False, "needs_reply": True}
+
+    def history(mid: str, text: str = words) -> list[dict]:
+        return [{"type": "SENT", "time": "2026-10-08T07:33:36.027Z", "stats_id": "st-1",
+                 "message_id": "<s1@naironscale.com>", "subject": "quick one about the listing",
+                 "email_body": "<p>Hi Pat...</p>"},
+                {"type": "REPLY", "time": _iso(reply_at), "stats_id": "st-1", "message_id": mid,
+                 "subject": "Re: quick one about the listing", "email_body": f"<div>{text}</div>"}]
+
+    yes_out = {"intent": "yes", "auto_send_ok": True, "reason": "clear yes",
+              "reply_text": "Great, let's set it up.", "follow_up_date": None,
+              "offer_times": False, "booking": {"kind": "none"}}
+    question_out = {**yes_out, "intent": "question", "auto_send_ok": False,
+                    "reason": "asks about pricing", "reply_text": "Good question, let me check."}
+    other_out = {**yes_out, "intent": "other", "auto_send_ok": False,
+                "reason": "just acknowledging", "reply_text": "Sounds good."}
+
+    global PHONE_FIND_TRIGGER
+    prior_trigger = PHONE_FIND_TRIGGER
+    kicked: list = []
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        a1, f1, s1, at1 = make()
+        f1.history = history("<cp1@x>")
+        f1.model_outputs = [yes_out]
+        a1.handle_reply(event("<cp1@x>"))
+
+        # podcast lane: gated off, never a task write
+        a2, f2, s2, at2 = make()
+        f2.history = history("<cp2@x>")
+        f2.model_outputs = [{**yes_out, "intent": "later"}]
+        a2.handle_reply(event("<cp2@x>", campaign_id="4102456"))
+
+        # intent "other" on a sales lane: not gated-in, no write
+        a3, f3, s3, at3 = make()
+        f3.history = history("<cp3@x>", "ok thanks")
+        f3.model_outputs = [other_out]
+        a3.handle_reply(event("<cp3@x>", text="ok thanks"))
+
+        # a pre-existing _engage task: appended (one new combined task,
+        # the old one deleted), never a second live task
+        a4, f4, s4, at4 = make()
+        at4.tasks["p-1"] = [{"id": {"task_id": "task-engage-1"},
+                            "content": "reply_received: Pat Testcase — review and reply",
+                            "is_completed": False, "deadline_at": "2026-10-09T00:00:00Z"}]
+        f4.history = history("<cp4@x>")
+        f4.model_outputs = [question_out]
+        a4.handle_reply(event("<cp4@x>"))
+
+        # no phone on file: the block says so, and the trigger fires once
+        a5, f5, s5, at5 = make()
+        a5.call_prep_attio.people["p-1"] = {"id": {"record_id": "p-1"}, "values": {}}
+        PHONE_FIND_TRIGGER = lambda rid, email, li, name: kicked.append((rid, email, li, name))  # noqa: E731
+        f5.history = history("<cp5@x>")
+        f5.model_outputs = [yes_out]
+        a5.handle_reply(event("<cp5@x>"))
+    PHONE_FIND_TRIGGER = prior_trigger
+
+    print("call-prep block (call_prep.py, 2026-10-24)")
+    _check("a sales yes, no prior task: one combined task created, nothing to delete, phone on file used",
+           len(at1.created) == 1 and not at1.deleted
+           and call_prep.MARKER in at1.created[0]["content"]
+           and "+15551234567" in at1.created[0]["content"], failures)
+    _check("podcast lane: gated off, no task write at all", at2.created == [] and at2.deleted == [],
+           failures)
+    _check("intent 'other': gated off (not yes/later/question)", at3.created == [] and at3.deleted == [],
+           failures)
+    _check("an existing _engage task: one combined task created AND the old one deleted, never two live",
+           len(at4.created) == 1 and at4.deleted == ["task-engage-1"]
+           and at4.created[0]["content"].startswith("reply_received: Pat Testcase"), failures)
+    _check("no phone on file: the block says so, and the phone-find trigger fired once",
+           at5.created and "check back shortly" in at5.created[0]["content"]
+           and kicked == [("p-1", "pat@slowlisting.com", None, "Pat Testcase")], failures)
+    _check("every call-prep log line is one fastreply JSON line",
+           all(not line.startswith("fastreply call_prep") or line.startswith("fastreply {")
+               for line in logs), failures)
+    return failures
+
+
 def chase_selftest() -> list[str]:
     """The chase on the agent (chase.py holds the pure checks): drafts only,
     the live checks before a draft, the reply and Send hooks, the dry run."""
@@ -14760,7 +15081,7 @@ def main(argv: list[str] | None = None) -> int:
     ch.add_argument("--as-of", help="YYYY-MM-DD: plan as of that day (dry only)")
     args = parser.parse_args(argv)
     if args.selftest:
-        return 0 if not (selftest() + _lead_lists_selftest()) else 1
+        return 0 if not (selftest() + _lead_lists_selftest() + _call_prep_selftest()) else 1
     if args.cmd == "chase":
         return cmd_chase(args)
     if args.cmd == "objection-stats":

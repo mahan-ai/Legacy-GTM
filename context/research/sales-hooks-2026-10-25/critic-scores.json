@@ -1,0 +1,695 @@
+[
+ {
+  "scores": [
+   {
+    "name": "New in the seat (head of leasing or ops started in the last 4 months)",
+    "score": 7,
+    "keep": true,
+    "reason": "Best structured trigger on the list. I re-ran the roster pulls (615 accounts): 20 to 21 had an L3 leasing or ops leader who started 3 months ago or less (3.3%), and 39 within 6 months (6.3%), which matches the claim. Caveats: 7 of the 20 were internal promotions. About 6 titles were off target (retail leasing, HR operations, vendor operations, commercial EVP), so the clean rate is about 2%. 2,407 of 9,035 positions have no startedOn. tenureAtPosition rounds up (a Nov 2024 start shows as '2 years'), so work it out from startedOn only. The cost is $0, but the pulls cache expires after 3 days, so keeping this data needs a code change (Luka's go). Make this the one new-in-seat row.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Spoke on a panel, session or podcast",
+    "score": 5,
+    "keep": true,
+    "reason": "Speaker pages are public and cheap to fetch ($0.007 to $0.014). Coverage is a guess (3 to 5%). Vendor speakers and sponsor slots have to be filtered out, and the session topic often has no link to leasing calls. Same artifact type and research query as 'Their talk or podcast episode', so merge it in as one rung.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their LinkedIn post on staffing, leasing or renters",
+    "score": 6,
+    "keep": true,
+    "reason": "Cheap and reliable. I checked treg: fetchinio is $0.0015 a call with a 99.97% ok rate over 300k calls. Wrong-fact risk is low because it's their own post. Coverage of on-topic posts is about 4% (estimate). Our own data is weak: 0 of 11 podcast L4 hooks built on a LinkedIn post got an engaged reply. The example adds 'while you're hiring', which may not be true, and 'got me thinking' is a stock phrase.",
+    "fixed_example": "Your linkedin post about how hard it's been to keep good leasing agents is the reason I'm writing."
+   },
+   {
+    "name": "Quoted in local news on the rental market",
+    "score": 6,
+    "keep": true,
+    "reason": "Exa news search is $0.007 to $0.014 a person, and the 12-month window is reasonable. On-topic quotes are rare at 11-50 firms. Business journals (bizjournals) are paywalled, so checking the exact quote is hard. Same-name people can get mixed up. Near-duplicate of 'Their quote in local news' and 'Quoted in the local paper'.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Weekend, part-time or after-hours leasing role posted",
+    "score": 5,
+    "keep": true,
+    "reason": "Very cheap on Indeed via treg ($0.00015 a call), but matching job-board employer names to our accounts is noisy (staffing agencies, aggregator reposts). Posts go stale, so re-check within 48h. I verified Carroway: job-post lists ran 0.4x and 0.6x baseline in both periods. Keep it as the sharper version of Luka's H2 hiring hook, not as its own row.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Took over management of a community",
+    "score": 6,
+    "keep": true,
+    "reason": "I spot-checked the Heather Glen release and it's real: Aug 18 2026, 81 units, Madison McCarron quoted, Avery LeMasters named as leasing lead. Wrong-fact risk from a press release is low. This only covers third-party multifamily firms that announce takeovers. The community page carries an 'Under New Management, 1 month free' special, which must never reach the line. The example says 'Your August post', which credits the person with a company release.",
+    "fixed_example": "Pure's August release on taking over Heather Glen in West Chester is the reason I'm writing."
+   },
+   {
+    "name": "Lease-up or pre-leasing a new community",
+    "score": 5,
+    "keep": true,
+    "reason": "Free from listings evidence (claimed 3% of accounts, not re-measured), or $0.007 for one search. Real risk that the leasing is run by the developer or a lease-up agency, not this firm. A line about a property reads close to a renter inquiry. The example's 'pre-leasing open ahead of August move-ins' reads like a listing ad. Merge into Growth news.",
+    "fixed_example": "The Lofts North lease-up is why I'm writing."
+   },
+   {
+    "name": "Opened a new office or entered a new market",
+    "score": 4,
+    "keep": true,
+    "reason": "Cheap, but coverage is tiny (2 to 4% a year, estimate). Franchise offices (Keyrenter, RPM) are often separate businesses with fewer than 11 staff, which puts them outside the ICP. 'Congrats on...' is the templated trigger opener. Keep only as a sub-type of Growth news.",
+    "fixed_example": "The Charlotte office you opened in June is the reason for this email."
+   },
+   {
+    "name": "Office closed on weekends (Google hours)",
+    "score": 4,
+    "keep": false,
+    "reason": "I checked the price: $0.00175 a call on treg. But that endpoint's measured hit rate is 76%, and 25% of reviewer samples say it returned a different business on a fuzzy match. So the wrong-firm risk is real. Hours on Google are often stale or belong to a sales office, and an answering service may already cover weekends. It also reads their own fact back to them. Use it only to pick who gets 'Voicemail or cell?', not as a hook.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Renter review about not hearing back",
+    "score": 4,
+    "keep": false,
+    "reason": "Cheap, but it needs a new paid source (Luka's call). Many 11-50 single-family firms have few reviews. A model has to judge whether the reviewer was a prospect or a resident, and whether the review is about the firm or one of its communities, which makes wrong facts likely. It reads as a jab or as reputation-management spam, which PM owners get constantly. Park until Luka rules on review-based hooks.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Student housing pre-lease season",
+    "score": 4,
+    "keep": false,
+    "reason": "Free, and the timing is real right now. But it covers about 2% of the TAM, and big student operators fall outside the 11-250 band. My NCFAA check showed Core Spaces and Asset Living winning the student awards. Too small to earn its own Live row. Handle student accounts inside Growth news or the speed-test magnet.",
+    "fixed_example": ""
+   },
+   {
+    "name": "New leasing agents on the team",
+    "score": 3,
+    "keep": false,
+    "reason": "The data is free and common. I measured 46 of 615 accounts (7.5%) with 2 or more leasing agents starting in the last 6 months, and 103 (16.7%) with at least one. But the line reads as watching their hires, it can't tell growth from turnover, and hiring signals ran below baseline (Carroway). Use it only to pick recipients for Luka's H2.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Researched insight (sales): personal first, company second",
+    "score": 9,
+    "keep": true,
+    "reason": "This matches Luka's 10-25 ruling: one researched hook, person and company, personal preferred, same as podcast and advice. It runs on the existing discover pipeline at about $0.05 a person, under the $0.20 cap, and it's the only construction with lane results behind it (7 interested of 205). Make it ONE Live row, with the artifact-type hooks below as its rungs, or the even split double counts people. Take 'new role' out of its rungs, because New in the seat is its own row. Before go-live, fix the magnet lines that still say 'our ai'.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their post on leasing (LinkedIn first, bylined blog second)",
+    "score": 6,
+    "keep": true,
+    "reason": "Same signal as the staffing/renters post hook, at $0.007 an Exa search or $0.0015 through fetchinio. The bylined-blog fallback adds little, since most PM blogs are unsigned SEO posts. You have to confirm the author works at an ICP firm, not a vendor. The example's 'Found your linkedin post' is a generic discovery verb.",
+    "fixed_example": "Your linkedin post about calling every tour back the same day is why I'm writing."
+   },
+   {
+    "name": "Their talk or podcast episode",
+    "score": 7,
+    "keep": true,
+    "reason": "The strongest artifact type in our data: 3 engaged of 27 podcast L4 sends, and all 3 yeses. It costs $0.007 a search. Coverage is low (5 to 8% of L4, about 1 to 2% of L3), and episode dates are often missing. The quoted point has to be checked against the transcript, and the podcast lane may already have used the same episode on that person (check outreach_evidence). Use this name for the merged talk rung.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their quote in local news",
+    "score": 6,
+    "keep": true,
+    "reason": "Same as the other two news-quote hooks. 'Last month' becomes false as the send date slips, so use the month name. Quotes about deals and financing don't count, which removes most news artifacts at L4.",
+    "fixed_example": "In the tampa bay business journal in September you said renters are touring four or five places before they sign."
+   },
+   {
+    "name": "An award they or their leasing team won",
+    "score": 5,
+    "keep": true,
+    "reason": "I spot-checked NCFAA 2025 ACE: the list is real and names person plus firm. But many winners are outside the band (Greystar, Asset Living, Willow Bridge, Core Spaces). Awards nights are often in December, so by October the award is about 10 months old. Measured coverage is about 4%, mostly multifamily. Merge with Leasing award winner.",
+    "fixed_example": ""
+   },
+   {
+    "name": "New in the seat [personal insight (trigger)]",
+    "score": 5,
+    "keep": true,
+    "reason": "Duplicate of the first New in the seat. Its sources are weaker: Icypeas has been out of the finder since 10-16, and Exa people search start dates are unreliable. Use the Harvest roster startedOn instead. Merge.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their own show or newsletter",
+    "score": 5,
+    "keep": true,
+    "reason": "Cheap (homepage plus Exa). It's real at this size (2 of 18 sampled homepages, and Greg said yes through his own show). Many firm shows are community interviews with no leasing episode, so no bridge. Fold it into the talk/podcast rung as the host case.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their own hiring post (personal layer on H2)",
+    "score": 4,
+    "keep": true,
+    "reason": "Coverage is 1 to 3%. Exa's LinkedIn post index lags, so the 30-day freshness test is hard to meet, and 'last week' is a wrong-date trap. Keep it only as the personal version inside Luka's H2, never as a separate row.",
+    "fixed_example": "Your linkedin post about hiring a central leasing manager to chase follow-ups is the reason for this email."
+   },
+   {
+    "name": "How they describe their leasing on their site",
+    "score": 6,
+    "keep": true,
+    "reason": "Free or under $0.007 from the finder crawl, with 11 to 17% coverage on a small homepage sample. Site copy is static, so there's no why-now. I spot-checked Prosperity: its '24 hours' promise sits under the email address, not calls, which shows how easily the claim gets misread. It's the main company rung inside the researched hook.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Why they started the firm",
+    "score": 4,
+    "keep": true,
+    "reason": "About pages are everywhere, but a founding reason about missed calls is rare (5 to 10%, estimate). At small PM firms the usual origin story is family, which Luka's business-only rule bans. Only 1 engaged of 32 about-page hooks. A low-priority company rung.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Growth news: new community, lease-up, new market",
+    "score": 6,
+    "keep": true,
+    "reason": "$0.007 an Exa search plus the firm's news page. Takeover releases are real (I verified Heather Glen), and wrong-fact risk from a release is low. Coverage is about 5 to 10% of 51-250 multifamily firms in a quarter, rare at 11-50. Use this name for the merged company-trigger rung. When the person is quoted in the release, write it as a personal insight.",
+    "fixed_example": "The Maple Ridge release had you planning a fresh leasing push from day one."
+   },
+   {
+    "name": "Still true? (their own words, asked back)",
+    "score": 6,
+    "keep": true,
+    "reason": "It uses the same research as the umbrella, so there's no new cost. The question form actually lowers the risk of using an older artifact. Only artifacts about a current practice fit, roughly 15 to 20% of L4 and 5% of L3 (estimate). Put two asks in a row and it can feel forced. Treat it as a way of writing the umbrella's rungs, not a separate row.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Cold email, here's why it's you",
+    "score": 6,
+    "keep": true,
+    "reason": "This is Luka's H3 direct opener carrying the researched insight, so its coverage and cost are the umbrella's. The 73%/35% coverage claim includes off-topic about pages and news. 'This is a cold email' is now in template libraries, so it only works when the insight follows. Merge into H3 as its with-insight version.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Operator and vendor, both said plainly",
+    "score": 6,
+    "keep": true,
+    "reason": "Free, works for 100% of firms, and nothing about the prospect can be wrong. The only fact at risk is Luka's own: the family-units line has to stay true (it was used in podcast V2). It's long for line 1, and 'answers leasing calls and books tours' comes close to naming the product. Needs Luka's OK on the wording.",
+    "fixed_example": ""
+   },
+   {
+    "name": "How much of that job is the phones?",
+    "score": 5,
+    "keep": true,
+    "reason": "The question form of Luka's H2 hook. The job search is cheap PAYG, but how many firms have an open role has never been measured (a 50-firm sample would cost under $0.50). Stale postings and the 'replace your hire' reading are the risks. Make it an H2 variant so one firm never gets both.",
+    "fixed_example": ""
+   },
+   {
+    "name": "I called my own line first",
+    "score": 2,
+    "keep": false,
+    "reason": "No research needed, but it rests entirely on a story nobody has confirmed. If Luka didn't actually make that call it's fabricated, and it must not go out. It can also read as a small landlord shopping for a manager. Park until Luka confirms it happened.",
+    "fixed_example": ""
+   },
+   {
+    "name": "You're one of a few in Columbus",
+    "score": 4,
+    "keep": false,
+    "reason": "Free, but only true if batches are built by city, which is a new process (Luka opts in). Attio's HQ city often differs from where the listings are (the Trilogy case), and only 11 of 298 HQ cities had 10+ recipient firms. So the line is often false or thin.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Voicemail or cell?",
+    "score": 4,
+    "keep": false,
+    "reason": "Free and universal, so it's easy to run. But our own close cousins of this question went to 450 people and got 0 engaged replies, 6 stops and 5 misreads. After-hours is every competitor's pitch. Only worth a test paired with an identity line, not as a Live hook now.",
+    "fixed_example": ""
+   },
+   {
+    "name": "For a piece I'm making",
+    "score": 3,
+    "keep": false,
+    "reason": "Free, but it's only honest if the content piece really exists, and that's lead-magnet work Luka has pushed to later. Otherwise it's a pretext. Revisit when the metro speed report is real.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Upfront about the sale",
+    "score": 5,
+    "keep": true,
+    "reason": "Free and nothing to get wrong, but no why-them. It's a near-duplicate of Luka's own H3 ('This is a cold email, so I'll be direct'). Keep it as one wording of H3, not a separate row.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Just a yes or no",
+    "score": 3,
+    "keep": false,
+    "reason": "Free, but no why-them and no why-now. It repeats the 'just say yes' close, which is the 'forcing two lines' Luka objected to on 10-24. H3 already covers the catch-all.",
+    "fixed_example": ""
+   },
+   {
+    "name": "What owners tell me on the podcast",
+    "score": 3,
+    "keep": false,
+    "reason": "Free, but it puts the podcast lane, our one working lane, at risk. Dispatch can already double-enroll people across lanes (the known cross-lane gap), and 91 firms already got both. Not safe until a firm-wide one-lane rule is in code.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Personal note in the P.S.",
+    "score": 4,
+    "keep": false,
+    "reason": "Same research cost as the umbrella. It's not a line-1 hook, it changes Luka's 3-part email shape, and the support is one vendor's observational data (Sales.co). Park as a later structure test.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Leasing award winner",
+    "score": 5,
+    "keep": true,
+    "reason": "I verified the NCFAA example (Tyler Getzlaff and Dylan Miller, The Collier Companies). Award lists are public and free. Measured coverage is about 4%, mostly multifamily. L1 winners can't buy, so expect thank-yous. Merge with 'An award they or their leasing team won'.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Chapter leader",
+    "score": 5,
+    "keep": true,
+    "reason": "Board pages are free and name person plus firm. Coverage is about 5% (estimate), higher at single-family firms. Pages are often a year out of date, so check the role is current. The example cites the 'affiliate packet', which is a vendor sponsorship document and gives us away as a vendor. Fine as a personal rung.",
+    "fixed_example": "Kathy, the NARPM tampa bay chapter site has you as president this year."
+   },
+   {
+    "name": "Quoted in the local paper",
+    "score": 5,
+    "keep": true,
+    "reason": "Same as the other news-quote hooks. The example's LNP piece is from 2026-02-04, which is past this hook's own 6-month window. It's also about renting versus buying, which has no bridge to leasing calls. Merge into the news rung.",
+    "fixed_example": "Craig, the LNP piece on Lancaster rents had you making the case for renting until people are ready to buy."
+   },
+   {
+    "name": "Spoke about leasing on a show or panel",
+    "score": 6,
+    "keep": true,
+    "reason": "Same artifact and query as 'Their talk or podcast episode' ($0.007 to $0.014). The measured podcast artifact rate is 10% of L4 and 2% of L3, and on-topic ones are rarer. Episode dates are often missing. The example packs two claims into one sentence. Merge.",
+    "fixed_example": "Tope, I was listening to your Unscripted Small Business episode on speed to lead. Running a few hundred Houston doors from San Diego is a ballsy setup."
+   },
+   {
+    "name": "Their forum answer",
+    "score": 3,
+    "keep": false,
+    "reason": "I verified the example: Patrick O'Sullivan's answer is real, the age shows as '5mo', and there's a company card. But BiggerPockets posters are mostly brokers, self-managing landlords and vendors, and most of their firms have fewer than 11 staff. Matching a forum name to our contact is fuzzy. Allow it as an artifact if research happens to hit one, but it doesn't earn a row.",
+    "fixed_example": "Patrick, your biggerpockets answer on showings, pre-screen first and group the vacant units, made a lot of sense."
+   },
+   {
+    "name": "New in the seat [trigger]",
+    "score": 5,
+    "keep": true,
+    "reason": "Duplicate of the first New in the seat. Reading profiles through our Unipile seats spends the seats the LinkedIn engine sends from, so use the Harvest roster we already pay for. The '7% of contacts' figure is an estimate. The example uses 'congrats on the new role', which the other two versions rightly ban. Merge.",
+    "fixed_example": "Dana, your linkedin has you running leasing at Pure since August."
+   },
+   {
+    "name": "Named in a Google review",
+    "score": 2,
+    "keep": false,
+    "reason": "Reviews usually give only a first name, so matching the staffer to our contact risks naming the wrong person. It targets L1/L2, who can't buy. The drawing-board brief puts reviews that name staff under Never. It also needs a new paid source.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their own written promise",
+    "score": 5,
+    "keep": true,
+    "reason": "Near-duplicate of 'How they describe their leasing on their site'. I spot-checked Prosperity: the 24-hour line sits under 'Email Us', and office hours are Mon-Fri 8-6 and Sat 9-4. So the example's 'a call on a Sunday night' question twists what the page actually promises, which is exactly the wrong-fact risk. Prosperity also looks smaller than 11 staff. Merge.",
+    "fixed_example": "Maria, your contact page promises a reply to every email inquiry within 24 hours."
+   },
+   {
+    "name": "Their job post's own words",
+    "score": 5,
+    "keep": true,
+    "reason": "Apify/Indeed is PAYG and cheap, and the firm's own wording is the strongest form of the hiring signal. Aggregator posts (SimplyHired) are often stale reposts, so re-check before sending. It's Luka's H2 in sharper form (it says so itself). Merge into H2.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Just took over a community",
+    "score": 6,
+    "keep": true,
+    "reason": "I verified the release: Madison McCarron is quoted, and 'a renewed leasing effort' is the release's own wording, so the example is accurate. Coverage is third-party multifamily only, and 11-250 firms announce less often. Merge into Growth news.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Local market shift",
+    "score": 2,
+    "keep": false,
+    "reason": "Easy to find and broad, but it's a data recital about a market they know better than we do. Luka ruled that out on 09-03 ('data selects, curiosity speaks'), and it explains their business to them (rule 10). Use it only to choose metros or add a why-now inside a magnet.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their team post on LinkedIn",
+    "score": 5,
+    "keep": true,
+    "reason": "Cheap ($0.0015 fetchinio, $0.007 Exa). A real milestone post is rare, and a thin shout-out leads straight into the 'sleazy, very forced' failure. The example reads back an occupancy number (97% leased), which is a recital. Merge into the LinkedIn post rung.",
+    "fixed_example": "Jen, your linkedin post about the Riverside team's lease-up is the reason I'm writing."
+   }
+  ],
+  "merges": [
+   "UMBRELLA (Luka 10-25: the researched hook is person + company, personal first, same as podcast/advice): one Live row 'Researched insight (sales): personal first, company second'. These are its rungs, not separate rows, or the even split double counts people: Their talk or podcast episode | Their LinkedIn post on staffing, leasing or renters | Quoted in local news on the rental market | An award they or their leasing team won | Chapter leader | Their forum answer (artifact only) | How they describe their leasing on their site | Why they started the firm | Growth news: new community, lease-up, new market | Still true? (their own words, asked back) as the way older current-practice artifacts get written",
+   "Talk/podcast rung: Their talk or podcast episode | Spoke on a panel, session or podcast | Spoke about leasing on a show or panel | Their own show or newsletter",
+   "LinkedIn post rung: Their LinkedIn post on staffing, leasing or renters | Their post on leasing (LinkedIn first, bylined blog second) | Their team post on LinkedIn",
+   "News quote rung: Quoted in local news on the rental market | Their quote in local news | Quoted in the local paper",
+   "Award rung: An award they or their leasing team won | Leasing award winner",
+   "Company site rung: How they describe their leasing on their site | Their own written promise",
+   "Growth news (company rung; personal rung when the person is quoted): Growth news: new community, lease-up, new market | Took over management of a community | Just took over a community | Lease-up or pre-leasing a new community | Opened a new office or entered a new market",
+   "New in the seat, its own trigger row from Harvest roster startedOn (remove 'new role' from the umbrella's rungs): New in the seat (head of leasing or ops started in the last 4 months) | New in the seat [personal insight (trigger)] | New in the seat [trigger]",
+   "Luka's H2 hiring hook, one row, one firm gets one version: Weekend, part-time or after-hours leasing role posted | Their job post's own words | How much of that job is the phones? | Their own hiring post (personal layer on H2) | New leasing agents on the team (selector only, never the line)",
+   "Luka's H3 direct hook, one row: Cold email, here's why it's you (with-insight version) | Upfront about the sale | Just a yes or no",
+   "After-hours: Office closed on weekends (Google hours) is only the optional input that picks who gets Voicemail or cell?, never its own row"
+  ]
+ },
+ {
+  "scores": [
+   {
+    "name": "New in the seat (head of leasing or ops started in the last 4 months)",
+    "score": 7,
+    "keep": true,
+    "reason": "As the Texas head of leasing, if I'm new this reads as chosen. It cites my own public LinkedIn date and isn't a dig, since I inherited the team. 'Outside look ... early on' leads into a baseline check. It doesn't say who's writing until line 2, and 'might help early on' comes close to saying I need help. The signal is free from the roster we already pull, but only 3-6% of accounts have it.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Spoke on a panel, session or podcast",
+    "score": 7,
+    "keep": true,
+    "reason": "As the Ohio owner who spoke at NARPM, this feels very chosen. A public stage invites contact, and the source is real and simple. The bridge depends on the session topic. 'Second market' leading to a speed test across markets works. A session with no leasing angle doesn't. Line 1 doesn't say who's writing.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their LinkedIn post on staffing, leasing or renters",
+    "score": 5,
+    "keep": true,
+    "reason": "Turning my post about keeping good agents into 'who answers Pure's phone while you're hiring' uses my struggle as the opening for a pitch. That borders on Luka's 'forced' rule. 'Got me thinking' is a stock AI-SDR phrase. The idea survives inside the post rung. Use its sibling's line shape.",
+    "fixed_example": "Your linkedin post about how hard it's been to keep good leasing agents is why I'm writing."
+   },
+   {
+    "name": "Quoted in local news on the rental market",
+    "score": 8,
+    "keep": true,
+    "reason": "It's built the same way as the approved H6 line, from a quote they chose to give. It's chosen and not a dig. 'Renters tour five or six places' leads naturally into the you-vs-3-nearby check. That's the best hook-to-magnet bridge in the set. Quote the idea, never figures.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Weekend, part-time or after-hours leasing role posted",
+    "score": 6,
+    "keep": true,
+    "reason": "It's Luka's own approved source form, plain and not stalky, and it leads into a Saturday check. The problem is the subject: 'weekend leasing role' plus this line from an unknown sender reads like a job applicant, the cousin of the renter misread. Put a business word in the subject, like 'weekend leasing calls at Pure'. For the Florida leasing manager, a Saturday test of my line is a test of my team. Carroway hiring lists ran 0.4-0.6x.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Took over management of a community",
+    "score": 7,
+    "keep": true,
+    "reason": "As the Texas head of leasing: they announced it, so it reads as chosen and not stalked. A takeover is a real why-now, and checking the new community's line fits. It rarely applies to the Ohio single-family owner. 'Is the reason for this email' appears in 3 candidates, so vary it.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Lease-up or pre-leasing a new community",
+    "score": 6,
+    "keep": true,
+    "reason": "Strong why-now, and the demo on the new community fits. But 'with pre-leasing open ahead of August move-ins' tacks on a fact they already know. That's the recital pattern, and it reads stiff. Keep 'lease-up' in the line so it can't read as a renter.",
+    "fixed_example": "The Lofts North lease-up is why I'm writing to you."
+   },
+   {
+    "name": "Opened a new office or entered a new market",
+    "score": 7,
+    "keep": true,
+    "reason": "Short and human, and the why-now is true. The speed test in a metro they're new to tells them something they don't know, which is the cleanest bridge here. 'Congrats' is templated, so use it once per batch. Nothing says who's writing.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Office closed on weekends (Google hours)",
+    "score": 4,
+    "keep": false,
+    "reason": "It reads their own hours back to them, which is the failed recital pattern. For the Ohio owner, closed on weekends is normal. 'Curious where weekend calls go' reads as the after-hours pitch every competitor sends. Use the hours to pick who gets the after-hours magnet, not as line 1.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Renter review about not hearing back",
+    "score": 3,
+    "keep": false,
+    "reason": "A dig at my team. As the Texas head of leasing, a stranger opening with a bad review of us reads as a jab or as reputation-management spam. L1/L2 must never get it. At most, use it to pick who gets an email.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Student housing pre-lease season",
+    "score": 3,
+    "keep": false,
+    "reason": "Pre-leasing happens every year, so it's no reason to write to me now. The subject 'fall 2027 pre-leasing' next to a community name reads like a student or parent asking about a unit, which is the renter misread again. It covers about 2% of accounts.",
+    "fixed_example": ""
+   },
+   {
+    "name": "New leasing agents on the team",
+    "score": 2,
+    "keep": false,
+    "reason": "Counting their hires on LinkedIn is surveillance. As the Florida leasing manager, this reads like someone tracking my team, or my turnover. Use it only to pick who gets an email, never in the line.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Researched insight (sales): personal first, company second",
+    "score": 9,
+    "keep": true,
+    "reason": "This is exactly Luka's 10-25 framing: the same researched hook as podcast/advice, person first, company as fallback. In the example, their own words about leasing calls lead straight into the call-it-yourself demo. Like every personal hook, line 1 shows why me but not who's writing, so the magnet line has to show we're a vendor. Run it as ONE Live row with the personal-insight hooks as its rungs.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their post on leasing (LinkedIn first, bylined blog second)",
+    "score": 7,
+    "keep": true,
+    "reason": "Better than the staffing-post version: the post's topic is the magnet's topic, so the email reads like a reply to the post. It's chosen and not a dig. Caveat: LinkedIn-post hooks got 0 engaged replies from 11 in podcast L4.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their talk or podcast episode",
+    "score": 8,
+    "keep": true,
+    "reason": "The strongest type in our data: all 3 podcast yeses came from the person's own spoken words. As the Ohio owner, I'd feel listened to, not stalked. 'Past 500 doors without adding leasing staff' leads straight into the demo. Coverage is low.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their quote in local news",
+    "score": 8,
+    "keep": true,
+    "reason": "Same strength as the other news-quote hook. One light phrase of their own idea leads into the competitor check. 'Last month' must be true on the send date, so use the month name.",
+    "fixed_example": ""
+   },
+   {
+    "name": "An award they or their leasing team won",
+    "score": 7,
+    "keep": true,
+    "reason": "'Pretty cool that' is Luka's own register, the award is public, and they're proud of it. It's chosen and not a dig. The bridge to the speed test is weak unless it's a leasing award. As the Florida leasing manager, my own award is warm, but I can't buy.",
+    "fixed_example": ""
+   },
+   {
+    "name": "New in the seat [kind: personal insight (trigger)]",
+    "score": 7,
+    "keep": true,
+    "reason": "The cleanest line of the three new-in-seat versions, with no congrats and no presumption. 'As a starting point' in the magnet frames the check as their baseline, not a grade. The line alone is a fact they know, so the why-now rests on line 2.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their own show or newsletter",
+    "score": 7,
+    "keep": true,
+    "reason": "As an Ohio owner with a show, this is very chosen. 'Results for an episode' gives two wins. The source is named. It fits as a rung of the spoken-words hook. Skip firm shows with no leasing episode.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their own hiring post (personal layer on H2)",
+    "score": 6,
+    "keep": true,
+    "reason": "Using their own words beats a job-board fact. But 'while you hire, I can set up a number that answers' reads as 'hire us instead'. The Texas head of leasing who posted may feel the post was used against them. Keep it as a rung of Luka's H2.",
+    "fixed_example": ""
+   },
+   {
+    "name": "How they describe their leasing on their site",
+    "score": 7,
+    "keep": true,
+    "reason": "As the Ohio single-family owner with a 21-day guarantee, 'Ballsy promise' is a compliment in Luka's own register. A benchmark I might win is marketing I can use, so the win is mine. It's a company insight, so it's the second rung. Never frame it as checking whether the claim is true.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Why they started the firm",
+    "score": 6,
+    "keep": true,
+    "reason": "A perfect bridge when it exists: they started the shop over missed calls. But it's thin (5-10%), and an about page is the frame rule's last resort. 'I was reading your about page, the part where' is wordy. A company rung.",
+    "fixed_example": "Your about page says you started the shop because the managers you'd hired kept missing calls."
+   },
+   {
+    "name": "Growth news: new community, lease-up, new market",
+    "score": 6,
+    "keep": true,
+    "reason": "Right idea, and it covers the takeover, lease-up and new-market hooks in one. The example is clunky: 'a fresh leasing push from the first day you took it over' is hard to say out loud.",
+    "fixed_example": "The Maple Ridge release had you planning a fresh leasing push from day one."
+   },
+   {
+    "name": "Still true? (their own words, asked back)",
+    "score": 8,
+    "keep": true,
+    "reason": "As the Ohio owner, a question about my own words that I can answer in one word feels human and chosen. 'No, we have a service now' is still a reply. 'Still' appears twice, and the double ask needs 'If it is' to read as one thought. This is a way to write the researched hook, not a separate signal.",
+    "fixed_example": "A Columbus Business First piece last year had you taking the weekend leasing calls yourself. Is that still how it works?"
+   },
+   {
+    "name": "Cold email, here's why it's you",
+    "score": 7,
+    "keep": true,
+    "reason": "Best 5-second test in the set. 'Cold email' says a vendor is writing, and the next sentence says why me. Template tools now ship 'this is a cold email', so it only survives with a real insight. The magnet ('time how fast that team picks up') grades the team the L3 built. Use a city benchmark instead.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Operator and vendor, both said plainly",
+    "score": 6,
+    "keep": true,
+    "reason": "The clearest who's-writing line of all, and the Ohio owner respects the honesty. There's no why-me and it's long for line 1, so the city or firm has to sit in the magnet line. A good catch-all for L1/L2 with the pointer ask. Luka should confirm that 'answers leasing calls' is fine under the no-'ai' rule.",
+    "fixed_example": ""
+   },
+   {
+    "name": "How much of that job is the phones?",
+    "score": 6,
+    "keep": true,
+    "reason": "Luka's source form plus a question you can answer in one word. That earns a reply. But it leads toward 'replace your hire', and the subject 'the leasing agent role at Pure' reads like a job applicant. This is the question form of H2: never send both to one firm.",
+    "fixed_example": ""
+   },
+   {
+    "name": "I called my own line first",
+    "score": 3,
+    "keep": false,
+    "reason": "A fabricated story unless it's literally true, and Luka would have to confirm it. With no context it reads like a small landlord shopping for a manager. It's a story opener close to the 'no clever openers' ban, with no why-me.",
+    "fixed_example": ""
+   },
+   {
+    "name": "You're one of a few in Columbus",
+    "score": 4,
+    "keep": false,
+    "reason": "Admitting a batch kills the 'chosen' feeling. 'Whoever runs leasing' sent to a named person reads like a mail merge. The Ohio owner thinks 'so this is a mass email'. The city belongs in the magnet line, not the hook.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Voicemail or cell?",
+    "score": 4,
+    "keep": false,
+    "reason": "Our own setup questions got 0 engaged replies from 450. It reads like a gotcha setting up the after-hours pitch every competitor sends, and the first 5 seconds don't say who's asking. Keep the Google hours only for picking recipients.",
+    "fixed_example": ""
+   },
+   {
+    "name": "For a piece I'm making",
+    "score": 5,
+    "keep": true,
+    "reason": "It says who's writing (Luka's approved 'I make content' identity) and gives a non-sales reason for the test. But the Texas head of leasing worries about ending up in a report, and 'free content' sounds a bit like lead-gen. Only valid while the piece really exists.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Upfront about the sale",
+    "score": 5,
+    "keep": true,
+    "reason": "Blunt, human, and clear about who's writing. The Ohio owner who likes plain talk respects it. There's no why-me, and readers who hate vendors delete on the admission. It's a wording of Luka's H3 direct hook, not a new hook.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Just a yes or no",
+    "score": 3,
+    "keep": false,
+    "reason": "No who and no why-me. It repeats the closing 'just say yes', which is Luka's 10-24 'you are forcing two lines'. It's the weakest proof that a person wrote the email.",
+    "fixed_example": ""
+   },
+   {
+    "name": "What owners tell me on the podcast",
+    "score": 4,
+    "keep": false,
+    "reason": "The Texas head of leasing reads 'I host a podcast' as an invite, and then gets a sales magnet. That feels like bait and switch, and it could hurt the one lane that works if colleagues compare emails. No why-me.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Personal note in the P.S.",
+    "score": 5,
+    "keep": true,
+    "reason": "Keeps the personal insight Luka prefers for people whose artifact doesn't connect to leasing. But it changes his 3-part shape and needs his OK. A flattering P.S. under a pitch can read as personalization theater. 'Building the shop ... from one building' repeats a word, and 'great story' is soft flattery.",
+    "fixed_example": "P.S. Pretty cool that Daily Record profile on you growing the shop in annapolis from one building."
+   },
+   {
+    "name": "Leasing award winner",
+    "score": 6,
+    "keep": true,
+    "reason": "'Congrats' is natural for an award. L1 winners can't buy, so expect thank-yous. The L3 version (the team's two awards) is stronger than the L1 one. Merge with the other award hook.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Chapter leader",
+    "score": 5,
+    "keep": true,
+    "reason": "It reads their title back, which is little insight. 'Affiliate packet' is a sponsor document, so it says 'vendor who read the sponsor kit', and chapter presidents get those pitches all the time. Saving it: the 'numbers for a chapter meeting' magnet gives them a real win. A weak personal rung.",
+    "fixed_example": "Kathy, the NARPM tampa bay site has you as chapter president this year."
+   },
+   {
+    "name": "Quoted in the local paper",
+    "score": 5,
+    "keep": true,
+    "reason": "Long and polished ('made the case that ... is the sound move'). A rent-vs-buy quote is consumer advice with no bridge to phones, so the pairing falls back on reciting market facts. Merge into the news-quote rung and prefer quotes about renters or leasing.",
+    "fixed_example": "Craig, an LNP piece on Lancaster rents had you telling people to rent until they're ready to buy."
+   },
+   {
+    "name": "Spoke about leasing on a show or panel",
+    "score": 7,
+    "keep": true,
+    "reason": "'Speed to lead' is the ideal bridge to the speed test, and 'ballsy' is Luka's register. But one sentence packs in two claims (the episode and the remote setup), which breaks the one-claim-per-sentence rule.",
+    "fixed_example": "Tope, I was listening to your Unscripted Small Business episode on speed to lead. Running a few hundred Houston doors from San Diego is a ballsy setup."
+   },
+   {
+    "name": "Their forum answer",
+    "score": 6,
+    "keep": true,
+    "reason": "Fits the Ohio owner type exactly (small single-family owners answer on BiggerPockets to win owner leads), and no one else uses this angle. But 'the clearest one there' is flattery, and the line reads their advice back. Showings lead fine into the competitor check.",
+    "fixed_example": "Patrick, I was reading a biggerpockets thread on showings and your answer was pre-screening first, then group showings for the vacant units."
+   },
+   {
+    "name": "New in the seat [kind: trigger]",
+    "score": 5,
+    "keep": true,
+    "reason": "'Congrats on the new role' is the most templated trigger line in outbound, as the hook's own risk notes say. New L2 hires have no budget, and a baseline of their own line must never go to L1/L2. The idea survives in the merged new-in-seat hook.",
+    "fixed_example": "Dana, your linkedin has you running leasing at Pure since August."
+   },
+   {
+    "name": "Named in a Google review",
+    "score": 3,
+    "keep": false,
+    "reason": "As the Florida leasing manager, the praise is nice, but it feels watched, and the pitch ('calls while you're out on a tour') implies replacing my responsiveness. The brief lists reviews that name staff under Never. L1s can't buy.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their own written promise",
+    "score": 4,
+    "keep": false,
+    "reason": "'Does that hold for a call on a Sunday night?' is an audit threat. The Texas head of leasing reads it as a gotcha aimed at the team. The idea lives on in 'How they describe their leasing on their site', with the benchmark-they-might-win framing.",
+    "fixed_example": "Maria, Prosperity's contact page promises a reply to every inquiry within 24 hours. Ballsy thing to put in writing."
+   },
+   {
+    "name": "Their job post's own words",
+    "score": 6,
+    "keep": true,
+    "reason": "Their own words ('weekend traffic is when most leases get signed') lead straight into a Saturday competitor check without a dig. It's the sharpest form of H2. The subject 'your weekend leasing post' risks the job-applicant misread, and posts go stale.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Just took over a community",
+    "score": 7,
+    "keep": true,
+    "reason": "Plain and sourced, and it uses the plan they announced. The competitor check around the new property fits. It's chosen and not a dig. Keep 'taking over' in the subject so the community name can't read as a renter.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Local market shift",
+    "score": 2,
+    "keep": false,
+    "reason": "It tells them about their own market, which is both lecturing and the data recital Luka ruled out on 09-03. Every Richmond firm would get the same line, so nothing feels chosen. Use it only to pick metros or as a why-now inside the magnet.",
+    "fixed_example": ""
+   },
+   {
+    "name": "Their team post on LinkedIn",
+    "score": 5,
+    "keep": true,
+    "reason": "It reads an occupancy number back (a recital) behind a templated 'congrats'. 'How far ahead your team is' in the magnet is flattery bait. A real team milestone is a fine personal rung once the number is cut.",
+    "fixed_example": "Jen, your linkedin post had the Riverside team hitting its leasing goal before summer."
+   }
+  ],
+  "merges": [
+   "New in the seat (head of leasing or ops started in the last 4 months) + New in the seat [kind: personal insight (trigger)] + New in the seat [kind: trigger] -> one hook: the first one's signal (Harvest roster startedOn, already paid for, needs storing), the second one's line ('Your linkedin has you running leasing at X since August'), L3/L4 only, never 'congrats'.",
+   "Spoke on a panel, session or podcast + Their talk or podcast episode + Spoke about leasing on a show or panel + Their own show or newsletter -> one 'their spoken words' rung (all 3 podcast yeses came from spoken words).",
+   "Their LinkedIn post on staffing, leasing or renters + Their post on leasing (LinkedIn first, bylined blog second) + Their team post on LinkedIn -> one 'their post' rung, using the second one's line shape (post topic = magnet topic).",
+   "Quoted in local news on the rental market + Their quote in local news + Quoted in the local paper -> one 'their quote' rung, limited to quotes about renters or leasing.",
+   "An award they or their leasing team won + Leasing award winner -> one award rung.",
+   "Weekend, part-time or after-hours leasing role posted + Their job post's own words + How much of that job is the phones? + Their own hiring post (personal layer on H2) -> rungs and forms of Luka's H2 hiring hook, one per firm, subject never reads like a job application. New leasing agents on the team stays selection-only.",
+   "Took over management of a community + Just took over a community + Growth news: new community, lease-up, new market + Lease-up or pre-leasing a new community + Opened a new office or entered a new market -> one growth trigger with three rungs (takeover, lease-up, new market). The subject keeps the business word ('taking over', 'lease-up', 'the Charlotte office').",
+   "How they describe their leasing on their site + Their own written promise -> one company rung, keeping the first one's 'benchmark you might win' framing and dropping the 'does that hold' gotcha.",
+   "Researched insight (sales): personal first, company second + Still true? (their own words, asked back) + Cold email, here's why it's you + Personal note in the P.S. -> ONE Live row, per Luka 10-25 (the same researched hook as podcast/advice: person and company, personal preferred). The other three are ways to write the same artifact, so pick one form per person. The personal groups above (spoken words, post, quote, award, new in seat, forum answer, chapter leader) are its personal rungs. Site promise, why they started and growth news are its company rungs. Any of those that runs as its own Live row comes out of this row, or the even split double counts.",
+   "Office closed on weekends (Google hours) + Voicemail or cell? -> one after-hours idea, used only to pick who gets the after-hours magnet, never as line 1.",
+   "Upfront about the sale + Just a yes or no + Luka's H3 'This is a cold email, so I'll be direct' -> wordings of H3. 'Upfront about the sale' is the only alternate worth testing.",
+   "Operator and vendor, both said plainly + I called my own line first -> one identity line (Luka's family-units company). The second only if Luka confirms it's literally true."
+  ]
+ }
+]

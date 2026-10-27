@@ -60,6 +60,16 @@ from datetime import date, datetime, time as dtime, timedelta, timezone
 CAL_API = "https://api.cal.com/v2"
 SLOTS_VERSION = "2024-09-04"
 BOOKINGS_VERSION = "2024-08-13"
+# Owner bookings outside the open hours (Luka 2026-10-27, Brandy: "Friday
+# morning, before 1pm CT" with nothing open in it): `allowConflicts` +
+# `allowBookingOutOfBounds` need the owner's key and this API version
+# (verified live 2026-10-27, booking oqt1t9rWFt77Z8Xaf7KWj5).
+OVERRIDE_VERSION = "2026-02-25"
+# A window with no edge named ("Friday morning" names only the end).
+WINDOW_DEFAULT = ("08:00", "17:00")
+# The time proposed when nothing is open in their window: this long before
+# its end, on the hour ("before 1pm" -> 11am, Luka 2026-10-27).
+PROPOSE_BEFORE_END = timedelta(hours=2)
 DAYS_AHEAD = 10
 MIN_LEAD_HOURS = 20
 MAX_DAYS = 3
@@ -365,6 +375,49 @@ def first_offered_start(offered: dict | None) -> datetime | None:
     return min(starts) if starts else None
 
 
+def _clock_at(day: date, hhmm: str | None, tz: str, fallback: str) -> datetime | None:
+    """`day` at 'HH:MM' local in `tz` as UTC (`fallback` when unreadable)."""
+    for value in (hhmm, fallback):
+        match = re.fullmatch(r"\s*(\d{1,2}):(\d{2})\s*", str(value or ""))
+        if match and int(match.group(1)) < 24 and int(match.group(2)) < 60:
+            return to_utc(f"{day.isoformat()}T{int(match.group(1)):02d}:{match.group(2)}", tz)
+    return None
+
+
+def _round_up(moment: datetime) -> datetime:
+    moment = moment.replace(second=0, microsecond=0)
+    return moment + timedelta(minutes=(-moment.minute) % ROUND_MINUTES)
+
+
+def window_pick(ranges: list[tuple[datetime, datetime]], day: date, *, tz: str,
+                start: str | None, end: str | None, now: datetime,
+                ) -> tuple[datetime | None, datetime | None]:
+    """A day and a window, no exact time (Luka 2026-10-27, Brandy: "Friday
+    morning?? I'm central time so anything before 1PM would work"): (the
+    first open time in it, the time to propose when none is open). Both on
+    :00 or :30, never before 8am in `tz` or within the hour, starting at
+    least 30 minutes before the window closes. The proposal is
+    `PROPOSE_BEFORE_END` before the end, on the hour (before 1pm -> 11am),
+    for Luka to approve outside his open hours; None when the window is
+    already gone."""
+    lo = _clock_at(day, start, tz, WINDOW_DEFAULT[0])
+    hi = _clock_at(day, end, tz, WINDOW_DEFAULT[1])
+    floor = _clock_at(day, f"{EARLIEST_LOCAL_HOUR:02d}:00", tz, WINDOW_DEFAULT[0])
+    if lo is None or hi is None:
+        return None, None
+    lo = _round_up(max(lo, floor, now + timedelta(hours=1)))
+    last = hi - timedelta(minutes=ROUND_MINUTES)
+    found = None
+    for s_, e_ in sorted(r for r in ranges or [] if r[1] is not None):
+        moment = _round_up(max(s_, lo))
+        if moment <= last and inside(ranges, moment):
+            found = moment
+            break
+    local = to_local(hi - PROPOSE_BEFORE_END, tz).replace(minute=0, second=0, microsecond=0)
+    proposal = max(local.astimezone(timezone.utc), lo)
+    return found, (proposal if proposal <= last else None)
+
+
 def inside(ranges: list[tuple[datetime, datetime]], moment: datetime) -> bool:
     """True when `moment` falls inside an open range, at any minute
     (2026-10-09). A range with no end matches its exact start only."""
@@ -417,7 +470,7 @@ def when_label(start_utc: datetime, tz: str = TZ) -> str:
 
 
 def booking_body(cal: dict, start_utc: datetime, *, name: str, email: str, tz: str,
-                 metadata: dict, guests: list[str] | None = None) -> dict:
+                 metadata: dict, guests: list[str] | None = None, override: bool = False) -> dict:
     """POST /v2/bookings: `username` for Luka's own events, `teamSlug` for
     the team event. `guests` (2024-08-13 body, a list of emails): a
     colleague booked as the attendee keeps the lead on the invite."""
@@ -428,6 +481,9 @@ def booking_body(cal: dict, start_utc: datetime, *, name: str, email: str, tz: s
             "metadata": {k: str(v)[:200] for k, v in (metadata or {}).items()}}
     if guests:
         body["guests"] = [g for g in guests if g and g != email]
+    if override:
+        # Luka approved a time outside his open hours (Book it, 2026-10-27).
+        body.update(allowConflicts=True, allowBookingOutOfBounds=True)
     return body
 
 
@@ -531,10 +587,17 @@ class Cal:
     def book(self, body: dict) -> tuple[bool, dict, int]:
         """(accepted, data, http status). Accepted = 2xx and status
         'accepted'; any other answer is a refusal, not an error. A non-2xx
-        carries Cal.com's own message as `data["error"]` (`is_taken`)."""
+        carries Cal.com's own message as `data["error"]` (`is_taken`). An
+        override body (`allowConflicts`) goes as the owner (`key`), the only
+        way Cal.com honours it; with no key it is refused here."""
+        headers = {"cal-api-version": BOOKINGS_VERSION}
+        if body.get("allowConflicts"):
+            if not self.key:
+                return False, {"error": "no CAL_API_KEY to book outside the open hours"}, 0
+            headers = {"cal-api-version": OVERRIDE_VERSION, "Authorization": f"Bearer {self.key}"}
         try:
             status, data = self.http.call("POST", f"{CAL_API}/bookings", body=body, timeout=30,
-                                          headers={"cal-api-version": BOOKINGS_VERSION})
+                                          headers=headers)
         except Exception as e:
             raise CalError(f"bookings unreachable ({type(e).__name__})") from None
         payload = (data or {}).get("data") if isinstance(data, dict) else None

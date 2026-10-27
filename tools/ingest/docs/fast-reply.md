@@ -175,6 +175,13 @@ async `lambda.invoke`) → `deploy/reply_handler.py` → `reply_agent.Agent`.
       company, state → `tools/linkedin/timezones.py`; else ET). Labels stay ET. Both deploy zips
       ship `linkedin/timezones.py`; without it every lead reads ET.
   - `offered_day_no_time`: asks which time, with that day's ranges.
+  - **A day and a window, no exact time (`day_window`, Luka 2026-10-27, Brandy: "Friday morning?? I'm central
+    time so anything before 1PM would work").** The model fills `day`, `tz`, `window_start`/`window_end`;
+    `cal.window_pick` takes the first open time in it (:00/:30, never before 8am theirs) and books it like a
+    named time. Nothing open: a **Book it** draft proposing a time inside it, 2 h before its end on the hour
+    ("before 1pm" -> 11am), `book.override`; the tap books it as the owner past the open hours
+    (`allowConflicts` + `allowBookingOutOfBounds`, CAL_API_KEY, cal-api-version 2026-02-25). A held turn
+    (question, not auto-sendable) gets the same pick as a Book it draft.
   - `new_time_no_tz`: a draft with a **Book it** button (`fastreply_book`,
     read as ET); the click books first and sends only when accepted.
   - `their_calendar_link`, `cancel_or_reschedule`: a draft for Luka.
