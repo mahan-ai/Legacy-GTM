@@ -457,25 +457,25 @@ def test_group_jobs():
     with repo() as (root, rp):
         g = lambda *a, **k: rp.group_jobs(*a, **dict({'listings_firms': 0}, **k))   # the rules before 2026-10-24
         ps = lambda tag, n: [f'{tag}-{i:02d}' for i in range(1, n + 1)]
-        jobs = g([('b1', 'listings', ps('b1L', 13)), ('b2', 'listings', ps('b2L', 2)), ('b1', 'openers', ps('b1O', 5)),
+        jobs = g([('b1', 'listings', ps('b1L', 13)), ('b2', 'listings', ps('b2L', 2)), ('b1', 'email1', ps('b1E', 5)),
                   ('b2', 'identify', ps('b2I', 9))], ['b1', 'b2'], 6)
         check('six jobs, no split needed', [(j['b'], j['kind'], len(j['prompts'])) for j in jobs],
               [('b1', 'listings', 13), ('b2', 'listings', 2), ('b2', 'identify', 3), ('b2', 'identify', 3),
-               ('b2', 'identify', 3), ('b1', 'openers', 5)])
-        jobs = g([('b1', 'listings', ps('b1L', 13)), ('b1', 'openers', ps('b1O', 5))], ['b1'], 4)
+               ('b2', 'identify', 3), ('b1', 'email1', 5)])
+        jobs = g([('b1', 'listings', ps('b1L', 13)), ('b1', 'email1', ps('b1E', 5))], ['b1'], 4)
         check('spare slots split the biggest listings job', [len(j['prompts']) for j in jobs if j['kind'] == 'listings'],
               [4, 3, 6])
         check('every prompt once, in order', [p for j in jobs if j['kind'] == 'listings' for p in j['prompts']],
               ps('b1L', 13))
-        check('openers never split', [len(j['prompts']) for j in jobs if j['kind'] == 'openers'], [5])
-        jobs = g([('b1', 'openers', ps('o', 5)), ('b1', 'write', ps('w', 4)), ('b1', 'judge', ps('j', 4))], ['b1'], 6)
-        check('openers/write/judge one job each even with free slots', len(jobs), 3)
-        pend = [(b, k, ps(f'{b}{k}', 1)) for b in ('b1', 'b2', 'b3', 'b4') for k in ('judge', 'write', 'openers', 'listings')]
+        check('email1 never split', [len(j['prompts']) for j in jobs if j['kind'] == 'email1'], [5])
+        jobs = g([('b1', 'email1', ps('e', 5)), ('b1', 'write', ps('w', 4)), ('b1', 'judge', ps('j', 4))], ['b1'], 6)
+        check('email1/write/judge one job each even with free slots', len(jobs), 3)
+        pend = [(b, k, ps(f'{b}{k}', 1)) for b in ('b1', 'b2', 'b3', 'b4') for k in ('judge', 'write', 'email1', 'listings')]
         jobs = g(pend, ['b1', 'b2', 'b3', 'b4'], 6)
-        check('over the cap: listings first, then openers, batch order',
+        check('over the cap: listings first, then email1, batch order',
               [(j['b'], j['kind']) for j in jobs],
-              [('b1', 'listings'), ('b2', 'listings'), ('b3', 'listings'), ('b4', 'listings'), ('b1', 'openers'),
-               ('b2', 'openers')])
+              [('b1', 'listings'), ('b2', 'listings'), ('b3', 'listings'), ('b4', 'listings'), ('b1', 'email1'),
+               ('b2', 'email1')])
         jobs = g([('b1', 'identify', ps('i', 9))], ['b1'], 3)
         check('identify in even chunks of 4 at most', [len(j['prompts']) for j in jobs], [3, 3, 3])
         jobs = g([('b1', 'identify', ps('i', 13))], ['b1'], 1)
@@ -489,9 +489,9 @@ def test_group_jobs():
         g = rp.group_jobs
         check('listings: 5 firms per job, up to 12 jobs, by default',
               (rp.LISTINGS_FIRMS_PER_JOB, rp.LISTINGS_MAX_JOBS), (5, 12))
-        jobs = g([('b1', 'listings', ps('b1L', 4)), ('b2', 'listings', ps('b2L', 3)), ('b1', 'openers', ps('o', 1))],
+        jobs = g([('b1', 'listings', ps('b1L', 4)), ('b2', 'listings', ps('b2L', 3)), ('b1', 'email1', ps('e', 1))],
                  ['b1', 'b2'], 6)
-        check('on: one listings prompt per job, the wave widens to 7 for them; openers wait',
+        check('on: one listings prompt per job, the wave widens to 7 for them; email1 wait',
               [(j['b'], j['kind'], j['prompts']) for j in jobs],
               [('b1', 'listings', ['b1L-01']), ('b1', 'listings', ['b1L-02']), ('b1', 'listings', ['b1L-03']),
                ('b1', 'listings', ['b1L-04']), ('b2', 'listings', ['b2L-01']), ('b2', 'listings', ['b2L-02']),
@@ -504,9 +504,9 @@ def test_group_jobs():
         check('a small listings wave keeps --max-jobs and still splits identify into spare slots',
               sorted((j['kind'], len(j['prompts'])) for j in jobs),
               [('identify', 1), ('identify', 1), ('identify', 1), ('identify', 1), ('listings', 1), ('listings', 1)])
-        jobs = g([('b1', 'listings', ps('L', 4)), ('b1', 'openers', ps('o', 1))], ['b1'], 2, listings_firms=0)
+        jobs = g([('b1', 'listings', ps('L', 4)), ('b1', 'email1', ps('e', 1))], ['b1'], 2, listings_firms=0)
         check('off (LISTINGS_FIRMS_PER_JOB=0): one listings job per batch at --max-jobs',
-              [(j['kind'], len(j['prompts'])) for j in jobs], [('listings', 4), ('openers', 1)])
+              [(j['kind'], len(j['prompts'])) for j in jobs], [('listings', 4), ('email1', 1)])
         jobs = g([('b1', 'listings', ps('L', 5))], ['b1'], 6, listings_firms=10)
         check('10 firms: chunks of 2 prompts, spare slots still split', sorted(len(j['prompts']) for j in jobs),
               [1, 1, 1, 1, 1])

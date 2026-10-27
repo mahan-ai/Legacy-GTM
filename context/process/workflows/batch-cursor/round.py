@@ -78,9 +78,10 @@ W = 'context/process/workflows/batch'
 X = 'context/process/workflows/batch-cursor'
 RUNS = 'tools/planner/runs'
 
-SUBAGENTS = {'listings': 'batch-listings', 'openers': 'batch-openers', 'identify': 'batch-identify',
+SUBAGENTS = {'listings': 'batch-listings', 'identify': 'batch-identify',
+             'email1': 'batch-email1-writer', 'verify1': 'batch-email1-verifier',
              'write': 'batch-hook-writer', 'judge': 'batch-hook-judge'}
-PRIORITY = ('listings', 'identify', 'openers', 'write', 'judge')
+PRIORITY = ('listings', 'identify', 'email1', 'write', 'verify1', 'judge')
 SPLITTABLE = ('listings', 'identify')   # openers/write/judge: one writer per batch keeps sentence shapes distinct
 IDENTIFY_MAX = 4                        # prompts per identify job
 # At most this many firms per listings subagent (a listings prompt holds up to 5
