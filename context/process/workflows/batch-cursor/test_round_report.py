@@ -552,8 +552,11 @@ def quiet(fn, *a):
     return rc, buf.getvalue()
 
 
-def gate_case(root, b='b1', approved=3, before=False, **mut):
-    """The gate on one fake dry-run report, with one field changed."""
+def gate_case(root, b='b1', approved=3, before=False, review_problem=None, prior_pushed=0, **mut):
+    """The gate on one fake dry-run report, with one field changed.
+    `review_problem`/`prior_pushed` pass straight through to rd.gate (ORC-CUR
+    rev 5: the review-report-complete check and the --rerun push-count fold-in);
+    test_round_dispatch.py reuses this harness for those cases."""
     B = f'{L}-{b}'
     scripts = FakeScripts(root)
     if not before:
@@ -593,7 +596,8 @@ def gate_case(root, b='b1', approved=3, before=False, **mut):
             leads.setdefault('failures', []).append(
                 {'record_id': pid(b, v[0]), 'code': 'hook_not_approved', 'reason': v[1]})
     g = rd.gate(rep, plan=plan, routing=routing, review=review, approved=approved,
-                before_approval=before, provider_env=provider_env)
+                before_approval=before, provider_env=provider_env, review_problem=review_problem,
+                prior_pushed=prior_pushed)
     return g['ok'], [c['check'] for c in g['checks'] if not c['ok']]
 
 

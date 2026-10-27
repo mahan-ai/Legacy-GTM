@@ -564,6 +564,7 @@ def gate(rep: dict, *, plan: dict, routing: dict, review: dict, approved: int | 
     holds_full = holds_detailed(rep)
     enrolled = {pid for pid, r, _ in holds_full if resumed and r == 'push:already_enrolled'}
     rejected_hooks = rejected_hook_ids(rep)
+    listed_ids: set = set()
     for pid, reason, detail in holds_full:
         if pid in unseen:
             expected += 1
@@ -572,7 +573,15 @@ def gate(rep: dict, *, plan: dict, routing: dict, review: dict, approved: int | 
         elif reason in LUKA_HOLDS or (reason == 'gate:hook_not_approved' and pid in rejected_hooks):
             luka.append(pid)
         elif reason in EXPECTED_PER_LEAD_HOLDS or (reason == 'push:per_lead_stale' and cross_batch_stale(detail)):
+            # Attio may already read this person's hook_status as approved
+            # (sales_send.per_lead_hold checks these after status ==
+            # APPROVED, or without caring about status at all for a stale
+            # pick), so approve_drafts.py's read-back can count them in
+            # `approved` without them ever being pushed this run. Treated
+            # like `enrolled`: not held for the push-count arithmetic,
+            # exactly as an already-enrolled resumed push is.
             listed.append(f'{pid} {reason}')
+            listed_ids.add(pid)
         elif before_approval and reason in APPROVAL_HOLDS and pid in rendered:
             waiting += 1
         else:
@@ -590,12 +599,12 @@ def gate(rep: dict, *, plan: dict, routing: dict, review: dict, approved: int | 
     # side must be the approved drafts plus the content picks.
     content = sum(1 for x in stops if x.get('reason') == 'review:not_personalized')
     chan = routing.get('person_channel') if isinstance(routing.get('person_channel'), dict) else {}
-    held_ids = {pid for pid, _, _ in holds_full} - enrolled
+    held_ids = {pid for pid, _, _ in holds_full} - enrolled - listed_ids
     is_li = {p: (chan.get(p) or (picks.get(p) or {}).get('channel')) == 'LinkedIn' for p in set(people)}
     email_push = sum(1 for p, li in is_li.items() if not li and p not in held_ids)
     li_push = sum(1 for p, li in is_li.items() if li and p not in held_ids)
     li_total = sum(is_li.values())
-    n = would_push(rep) + len(enrolled) + prior_pushed
+    n = would_push(rep) + len(enrolled) + len(listed_ids) + prior_pushed
     if approved is None:
         add('push count = approved + content picks', False,
             f'would push {n}; the approved count is not readable from approve_drafts.py output')
