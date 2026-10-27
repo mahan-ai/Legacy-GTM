@@ -1472,12 +1472,151 @@ def test_f18_5_placeholder_rule() -> None:
           did and r.get("action") == "sent" and "[it covers weekends too]" in sent_text(t))
 
 
+def test_f18_10_open_draft() -> None:
+    print("F18.10 · an open yes-plus-question draft never blocks the delivery: superseded, its question answered")
+    t = magnet_yes(L2, outs=mout("question", False, "Happy to send it. It covers weekends too."),
+                   text="Yes please, does it cover weekends?")
+    st = state(t, L2)
+    old = (st.get("open_drafts") or [""])[0]
+    check("setup: the yes plus a question is a draft and the magnet is registered",
+          old and (st.get("magnet") or {}).get("status") == "needed")
+    r = chase_run(t, DUE_RUN, [dout("Hi Riley, the after-hours check is ready. It covers weekends too.")])
+    did, st, words = drafted_id(r, L2), state(t, L2), prompt(t)
+    check("the delivery draft lands on draft_due although a draft was open",
+          did and did != old and st.get("open_drafts") == [did] and (st.get("magnet") or {}).get("draft_id") == did)
+    check("the older draft is superseded (the one-open-draft rule)",
+          t.store.data[t.agent.draft_key(old)].get("status") == "superseded")
+    check("the delivery prompt carries their open question and the unsent draft's text",
+          "OPEN QUESTION" in words and "does it cover weekends?" in words and "It covers weekends too." in words)
+    check("the delivery draft names the draft it replaced",
+          t.store.data[t.agent.draft_key(did)].get("replaces_draft") == old)
+
+
+def test_f18_11_reconcile() -> None:
+    print("F18.11 · the magnet follows what actually went out (reconcile before re-open)")
+    sat = datetime(2026, 10, 10, 13, 0, tzinfo=timezone.utc)
+    t = magnet_yes()
+    did = drafted_id(chase_run(t, DUE_RUN, [dout()]), L4)
+    key = t.agent.draft_key(did)
+    t.store.data[key].update(status="sent", sent_at="2026-10-09T15:00:00.000Z", sent_by="luka",
+                             reply_text=t.store.data[key]["reply_text"].replace(SLOT, DEMO))
+    r = chase_run(t, sat)
+    st = state(t, L4)
+    rec = st.get("magnet") or {}
+    check("a delivery draft `sent` while the magnet reads drafted: delivered via send at the draft's sent_at",
+          rec.get("status") == "delivered" and rec.get("delivered_via") == "send" and rec.get("delivered_by") == "luka"
+          and rec.get("delivered_at") == "2026-10-09T15:00:00.000Z"
+          and st.get("chase_answer_at") == "2026-10-09T15:00:00.000Z"
+          and "reconciled: its delivery draft was sent" in str(item_for(r, L4).get("magnet")))
+    check("...and its Magnet needed entry removed", t.mods.ml.removed == [(PERSON, "magnet_needed")])
+
+    t = magnet_yes()
+    did = drafted_id(chase_run(t, DUE_RUN, [dout()]), L4)
+    t.agent.now = lambda: DUE_RUN + timedelta(hours=2)
+    click_edit(t, did)
+    t.fakes.history = history() + [{"type": "SENT", "time": ra._iso(DUE_RUN + timedelta(hours=1)), "stats_id": "st-1",
+                                    "message_id": "<s9@naironscale.com>", "email_body": f"<p>Here it is: {DEMO}</p>"}]
+    answered = click_send(t, did)
+    models = len(model_bodies(t))
+    r = chase_run(t, sat)
+    st = state(t, L4)
+    rec = st.get("magnet") or {}
+    check("setup: an uncertain Send that landed, then a click: superseded ANSWERED_IN_SMARTLEAD, nothing sent",
+          answered.get("status") == "answered_in_smartlead" and len(send_bodies(t)) == 1
+          and t.store.data[t.agent.draft_key(did)].get("superseded_header") == ra.ANSWERED_IN_SMARTLEAD)
+    check("the next run: delivered via manual, never re-drafted (no model call), entry removed",
+          rec.get("status") == "delivered" and rec.get("delivered_via") == "manual"
+          and rec.get("delivered_at") == t.store.data[t.agent.draft_key(did)].get("superseded_at")
+          and len(model_bodies(t)) == models and t.mods.ml.removed == [(PERSON, "magnet_needed")])
+    check("...and the nudges resume from it",
+          ra.chase_mod.plan(st, sat)["status"] != ra.chase_mod.MAGNET and ra.chase_mod.plan(st, sat)["touch"] == 1)
+
+    t = magnet_yes()
+    did = drafted_id(chase_run(t, DUE_RUN, [dout()]), L4)
+    t.agent.now = lambda: DUE_RUN + timedelta(hours=2)
+    run(t, L4, MAGNET_CID, mout("question", False, "It's on its way, Quinn.", magnet_yes=False), mid="<r2@mail.com>",
+        text="When will it come?", reply_at=DUE_RUN + timedelta(hours=1, minutes=58), before=_second_reply_history())
+    old = t.store.data[t.agent.draft_key(did)]
+    check("their reply supersedes the delivery draft as REPLACED_BY_REPLY",
+          old.get("status") == "superseded" and old.get("superseded_header") == ra.REPLACED_BY_REPLY
+          and (state(t, L4).get("magnet") or {}).get("status") == "drafted")
+    r = chase_run(t, datetime(2026, 10, 12, 13, 0, tzinfo=timezone.utc), [dout("Hi Quinn, here it is, sorry for the wait.")])
+    again, st = drafted_id(r, L4), state(t, L4)
+    rec = st.get("magnet") or {}
+    check("the next run re-opens it to needed and redrafts it (its question carried)",
+          again and again != did and rec.get("status") == "drafted" and rec.get("draft_id") == again
+          and rec.get("replaced_drafts") == [did] and "When will it come?" in prompt(t))
+    stages = [v.get("stage") for _, v in t.mods.ml.synced]
+    check("Magnet needed stage: Draft in Slack, back to Needed, Draft in Slack again",
+          stages[-3:] == ["Draft in Slack", "Needed", "Draft in Slack"])
+
+
+def test_f18_8_edges() -> None:
+    print("F18.8 · an opt-out cancels and removes; a booking keeps the step; a dry run writes nothing; --as-of")
+    t = magnet_yes()
+    st = state(t, L4)
+    st["opted_out"] = True
+    t.store.put(t.agent.thread_key(L4), st)
+    r = chase_run(t, DUE_RUN, [dout()])
+    rec = state(t, L4).get("magnet") or {}
+    check("an opt-out after the yes: cancelled on the next run, no draft, no model call, the entry removed",
+          rec.get("status") == "cancelled" and rec.get("cancel_reason") == "opted out" and not drafted_id(r, L4)
+          and len(model_bodies(t)) == 1 and t.mods.ml.removed == [(PERSON, "magnet_needed")])
+    t = magnet_yes()
+    with contextlib.redirect_stdout(io.StringIO()):
+        t.agent._chase_on_reply(event(L4, MAGNET_CID), L4, {"ok": True, "action": "objection_closed"})
+    rec = state(t, L4).get("magnet") or {}
+    check("a stop on their reply (_chase_on_reply) cancels it at once and removes the entry",
+          rec.get("status") == "cancelled" and rec.get("cancel_reason") and rec.get("cancelled_at")
+          and t.mods.ml.removed == [(PERSON, "magnet_needed")])
+    t = magnet_yes()
+    st = state(t, L4)
+    st["bookings"] = [{"uid": "u-1", "start": "2026-10-14T14:00:00.000Z", "status": "accepted"}]
+    t.store.put(t.agent.thread_key(L4), st)
+    r = chase_run(t, DUE_RUN, [dout()])
+    st = state(t, L4)
+    check("a booking keeps the magnet step: the delivery is drafted, the magnet never cancelled",
+          drafted_id(r, L4) and (st.get("magnet") or {}).get("status") == "drafted"
+          and ra.chase_mod.plan(st, DUE_RUN)["status"] == ra.chase_mod.BOOKED)
+    t = magnet_yes()
+    before, n_posts, n_model = json.dumps(t.store.data, sort_keys=True), len(posts(t)), len(model_bodies(t))
+    r = chase_run(t, DUE_RUN, [dout()], apply=False)
+    check("a dry run on draft_due writes nothing, posts nothing, calls no model; it says what it would do",
+          json.dumps(t.store.data, sort_keys=True) == before and len(posts(t)) == n_posts
+          and len(model_bodies(t)) == n_model
+          and f"would draft the delivery (due {DRAFT_DUE})" in str(item_for(r, L4).get("magnet")))
+    dry = t.agent.magnet_draft(L4, apply=False)
+    check("magnet-draft dry: the same line, nothing written",
+          dry.get("ok") and "would draft the delivery" in dry.get("line", "")
+          and json.dumps(t.store.data, sort_keys=True) == before)
+    calls: list = []
+    saved = (ra._invoke, ra.chase_mod.AwsCliStore)
+    ra._invoke = lambda fn, payload, read_timeout=None: calls.append((fn, payload)) or {"ok": True, "threads": []}
+    ra.chase_mod.AwsCliStore = lambda bucket: ra.MemoryStore()
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            prod_apply = ra.main(["chase", "--env", "prod", "--apply", "--as-of", "2026-10-09"])
+            dev_apply = ra.main(["chase", "--env", "dev", "--apply", "--as-of", "2026-10-09"])
+            prod_dry = ra.main(["chase", "--env", "prod", "--as-of", "2026-10-09"])
+    finally:
+        ra._invoke, ra.chase_mod.AwsCliStore = saved
+    check("--as-of with --apply in prod: refused, exit 2, no invoke",
+          prod_apply == 2 and "refused: --as-of with --apply runs in dev only" in out.getvalue()
+          and all(fn != "gtm-reply-agent" for fn, _ in calls))
+    check("--as-of with --apply in dev: one invoke of the dev Lambda carrying as_of",
+          dev_apply == 0 and calls == [("gtm-reply-agent-dev", {"kind": "chase", "apply": True, "as_of": "2026-10-09"})])
+    check("a dry --as-of runs in prod, locally, as of that day",
+          prod_dry == 0 and "chase · prod · today 2026-10-09 (ET) · dry run" in out.getvalue())
+
+
 TESTS = [test_1_clean_yes, test_2_yes_plus_question, test_3_late_promise, test_4_unreadable_config,
          test_5_no_ref, test_6_old_sales_unchanged, test_7_podcast_no_lookup, test_8_l1_l2_on_it,
          test_9_links, test_10_repeat_yes, test_11_canary, test_f16_10_referral, test_f16_11_asset_token,
          test_f16_12_times, test_f16_13_named_times, test_f16_15_magnet_yes_flag, test_f16_16_card,
          test_f16_17_stores, test_f16_19_replay, test_f19_5_no_new_posts, test_dev_overlay,
-         test_probe0_send_body, test_ra4b_draft_refuse_deliver, test_f18_5_placeholder_rule]
+         test_probe0_send_body, test_ra4b_draft_refuse_deliver, test_f18_5_placeholder_rule,
+         test_f18_10_open_draft, test_f18_11_reconcile, test_f18_8_edges]
 
 
 def main() -> int:
